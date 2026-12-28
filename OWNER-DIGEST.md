@@ -6,6 +6,26 @@ Each entry: **Shipped** (commit + live version) · **Verified how** · **Decisio
 
 > Dates corrected 2026-10-16: earlier headings counted work sessions as days and ran ahead of the calendar. They now follow the real commit dates.
 
+## 2026-12-28 — Renewals pilot (`?v=254`)
+
+### Shipped
+- **Renewals in My applications.** For an approved program you type the date printed on your own letter or permit and
+  pick a reminder date 1, 3 or 6 months ahead. **Upcoming renewals** lists them, and the calendar file includes them.
+- Pilot programs: Disability Tax Credit, Canada Disability Benefit (April 30 tax filing), RDSP (December 31), ODSP
+  medical reviews, AISH and ADAP, and the accessible parking permits we list in ten provinces.
+- Guides for these programs have a "Renewing or keeping it" section with the official source.
+- **Parking facts corrected:** SPARC BC's fee is $31 and it has a third, conditional permit; Alberta has a permanent
+  placard; Nova Scotia's "no fee" claim was removed because the official page and form do not say it.
+
+### Decisions we made for you (reversible)
+- We never work out a renewal date. AISH, ADAP, Nova Scotia and PEI parking publish none, so they say to ask the program.
+- The page says plainly that we cannot send reminders; they come from the person's own calendar.
+
+### Still open
+- **Codex review owed** on v252, v253 and v254. New French wording has had no native review.
+- Quebec's SAAQ permit page blocks automated reading; only its PDF was used.
+- Next up: the tax-time checklist (January to April), then the "AISH or ADAP?" guide.
+
 ## 2026-12-28 — My applications (`?v=253`)
 
 ### Shipped
@@ -20,8 +40,6 @@ Each entry: **Shipped** (commit + live version) · **Verified how** · **Decisio
 
 ### Still open
 - **Codex review owed.** French wording has had no native review, and no screen-reader test was done.
-- Next up: the renewals pilot (DTC, AISH/ODSP reviews, RDSP, parking permits), then a tax-time checklist and an
-  "AISH or ADAP?" guide.
 
 ## 2026-12-28 — December refresh and program status (`?v=252`)
 

@@ -1,5 +1,32 @@
 /* Public record of material catalog and guide changes. Keep newest entries first. */
 const DATA_CHANGELOG = [
+  { date: "2026-12-28", text: "My applications now has renewal information for some programs. For an approved program you can type the date on your own letter or permit, choose a reminder date, and add both to your own calendar. The site does not send reminders. Dates you type stay in this browser only. No date is estimated." },
+  { date: "2026-12-28", text: "Renewal information was added to guides from official and program pages. The SPARC BC, Alberta placard and Nova Scotia parking records were corrected.",
+    revision: 16,
+    changes: [
+      { recordId: "sparc-parking-permit", kind: "rule", summary: "Added the conditional permit, which cannot be renewed." },
+      { recordId: "sparc-parking-permit", kind: "amount", summary: "The processing fee is now listed." },
+      { recordId: "parking-placard", kind: "rule", summary: "Added the permanent placard and how it is renewed." },
+      { recordId: "ns-accessible-parking", kind: "amount", summary: "Removed the statement that permits have no fee. Ask about any fee when you apply." },
+      { recordId: "dtc", kind: "application", summary: "Added information about renewing or keeping the program." },
+      { recordId: "cdb-adult", kind: "application", summary: "Added information about renewing or keeping the program." },
+      { recordId: "rdsp", kind: "application", summary: "Added information about renewing or keeping the program." },
+      { recordId: "odsp", kind: "application", summary: "Added information about renewing or keeping the program." },
+      { recordId: "aish", kind: "application", summary: "Added information about renewing or keeping the program." },
+      { recordId: "adap", kind: "application", summary: "Added information about renewing or keeping the program." },
+      { recordId: "on-parking-permit", kind: "application", summary: "Added information about renewing or keeping the program." },
+      { recordId: "parking-placard", kind: "application", summary: "Added information about renewing or keeping the program." },
+      { recordId: "sparc-parking-permit", kind: "application", summary: "Added renewal information." },
+      { recordId: "sk-accessible-parking", kind: "application", summary: "Added information about renewing or keeping the program." },
+      { recordId: "saskatoon-accessible-parking-permit-subsidy", kind: "application", summary: "Added information about renewing or keeping the program." },
+      { recordId: "mb-accessible-parking", kind: "application", summary: "Added information about renewing or keeping the program." },
+      { recordId: "nb-accessible-parking", kind: "application", summary: "Added information about renewing or keeping the program." },
+      { recordId: "nl-accessible-parking", kind: "application", summary: "Added information about renewing or keeping the program." },
+      { recordId: "qc-vignette-stationnement", kind: "application", summary: "Added information about renewing or keeping the program." },
+      { recordId: "ns-accessible-parking", kind: "application", summary: "Added information about renewing or keeping the program." },
+      { recordId: "pe-accessible-parking", kind: "application", summary: "Added information about renewing or keeping the program." }
+    ]
+  },
   { date: "2026-12-28", text: "New page: My applications. It lists the programs you are tracking, shows one next step for each, and keeps a dated history in this browser only. You can now also track a program from its guide. Benefit amounts and program rules are unchanged." },
   { date: "2026-12-28", text: "Programs whose listed application period has ended are now shown separately under \u201cNot taking applications right now\u201d in results. Programs you track stay in their usual place." },
   { date: "2026-12-28", text: "December 28 corrections from official pages. Nova Scotia’s Seniors Care Grant deadline is December 31, 2026, not December 1. Alberta’s AISH and ADAP, federal benefit and several B.C., Ontario, Nova Scotia and New Brunswick guides were corrected, January 2027 amounts were added for Calgary transit, Port Coquitlam and Quebec programs, and moved official links were replaced.",

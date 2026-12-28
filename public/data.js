@@ -380,7 +380,7 @@ const BENEFIT_VALUES = {
   "ns-community-bus-pass": { kind: "access", note: "Free annual bus pass; no dollar value published." },
   "ns-childrens-oral-health": { kind: "access", note: "Covered basic dental care each year; no dollar value published." },
   "ns-poverty-reduction-credit": { kind: "grant", note: "Four tax-free payments of $125 a year, as the page lists them (page dated 2013)." },
-  "ns-accessible-parking": { kind: "access", note: "Parking access; permits have no fee" },
+  "ns-accessible-parking": { kind: "access", note: "Parking access" },
   "ns-rent-supplement": { kind: "grant", note: "Monthly rent supplement; amount varies" },
   "ns-housing-repair-accessibility": { kind: "grant", note: "Up to $10,000 grant and $8,000 forgivable loan per stream" },
   "ns-seniors-property-tax-rebate": { kind: "grant", note: "Rebate of up to $800" },
@@ -723,7 +723,7 @@ const BENEFIT_VALUES = {
   "bc-workbc-employment-services": { kind: "services", excludeFromEstimate: true, note: "free employment services" },
   "bc-work-able-internship": { kind: "access", excludeFromEstimate: true, note: "paid BC Public Service internship (up to 24 months)" },
   "bc-pwd-designation": { kind: "access", excludeFromEstimate: true, note: "gateway designation — no payment on its own" },
-  "sparc-parking-permit": { kind: "access", excludeFromEstimate: true, note: "accessible parking placard; fee set by SPARC BC" },
+  "sparc-parking-permit": { kind: "access", excludeFromEstimate: true, note: "accessible parking placard; $31 processing fee" },
 };
 
 /* difficulty (1 easy … 5 hard), effort to apply, and typical wait to hear back */
@@ -810,6 +810,132 @@ const BENEFIT_DATES = {
   "richmond-rec-fee-subsidy": [
     { kind: "ends", date: "2027-08-31", label: "Current approval period ends", text: "Current 2026–2027 applications cover September 1, 2026 to August 31, 2027." },
   ],
+};
+
+/* How a program's approval is kept or renewed, restated only from the pages quoted in
+   research/2026-12-renewals/RENEWALS.md. We never compute or estimate a renewal date.
+   kind: "own-date" (the person types the date on their letter or permit), "own-year"
+   (they type a year), "yearly" (a published fixed date: month and day), "none" (no date
+   is published). ask: where to find the date. steps: 1 to 4 short lines.
+   official: a lead time or notice the program publishes, if any. Record language applies. */
+const ON_RENEWAL_SOURCE = "https://www.ontario.ca/page/get-accessible-parking-permit";
+const BENEFIT_RENEWALS = {
+  "dtc": { kind: "own-year", ask: "Last year shown on your notice of determination",
+    steps: [
+      "No expiry date on your notice? You do not need to apply again unless the CRA asks.",
+      "With an expiry date, re-apply at the end of that period, or earlier if the CRA asks.",
+      "The Canada Disability Benefit needs DTC approval. So do new RDSP contributions, grants and bonds.",
+    ],
+    official: "The CRA says it tells you one year ahead, and again in the year it expires, on your notice of assessment. You may re-apply at any time in the year.",
+    source: "https://www.canada.ca/en/revenue-agency/services/tax/individuals/segments/tax-credits-deductions-persons-disabilities/disability-tax-credit/cra-decision-dtc.html", verified: "2026-12" },
+  "cdb-adult": { kind: "yearly", month: 4, day: 30, ask: "Yearly date: April 30, for your tax return",
+    steps: [
+      "File your tax return by April 30. Your spouse or common-law partner files too, if you have one.",
+      "Your eligibility is reviewed every year. You do not have to reapply.",
+      "Payments paused for more than 24 months? You will need to reapply.",
+    ],
+    source: "https://www.canada.ca/en/services/benefits/disability/canada-disability-benefit/payments.html", verified: "2026-12" },
+  "rdsp": { kind: "yearly", month: 12, day: 31, ask: "Yearly date: December 31, the end of the calendar year",
+    steps: [
+      "Contributions made by December 31 count toward that year’s grant, if you can get one.",
+      "Ask your financial institution about its own cut-off date. It is not published.",
+      "Contributions, grants and bonds need DTC approval.",
+      "File tax returns for the past two years and every year after.",
+    ],
+    source: "https://www.canada.ca/en/employment-social-development/programs/disability/savings/how-much.html", verified: "2026-12" },
+  "odsp": { kind: "own-date", ask: "Date on your medical review letter or package. Leave empty if you have neither.",
+    steps: [
+      "A medical review date is set when your condition may improve over time.",
+      "When it is time, you are told and sent a Medical Review Package.",
+      "You have 90 days to send the forms. You can ask the Disability Adjudication Unit for more time.",
+    ],
+    source: "https://www.ontario.ca/page/ontario-disability-support-program-eligibility-income-support", verified: "2026-12" },
+  "aish": { kind: "none",
+    steps: [
+      "No fixed review date is published. Ask your worker.",
+      "Report changes to your AISH or ADAP worker as soon as possible.",
+      "Income is updated at least once a year. Alberta may ask for a review at any time.",
+    ],
+    source: "https://manuals.alberta.ca/dia-policy-manual/aish-adap-program-policy/income/income-reporting/", verified: "2026-12" },
+  "adap": { kind: "none",
+    steps: [
+      "No fixed review date is published. Ask your worker.",
+      "Report changes to your AISH or ADAP worker as soon as possible.",
+      "Income is updated at least once a year. Alberta may ask for a review at any time.",
+    ],
+    source: "https://manuals.alberta.ca/dia-policy-manual/aish-adap-program-policy/income/income-reporting/", verified: "2026-12" },
+  "on-parking-permit": { kind: "own-date", ask: "Expiry date printed on your permit",
+    steps: [
+      "Permanent permit: valid 5 years. You can renew without being re-certified.",
+      "Subject-to-change permit: valid 5 years. A healthcare practitioner must re-certify you to renew.",
+      "Temporary permit: valid up to 12 months. You must be re-certified to renew.",
+      "A renewed permit can take up to 7 weeks to arrive if you renew in person.",
+    ],
+    source: ON_RENEWAL_SOURCE, verified: "2026-12" },
+  "parking-placard": { kind: "own-date", ask: "Expiry date on your placard or registration certificate",
+    steps: [
+      "Temporary or long-term placard: apply again, with healthcare provider approval.",
+      "Permanent placard: complete the self-declaration section of the application.",
+      "Already expired? You can renew it at a registry agent.",
+    ],
+    source: "https://www.alberta.ca/renew-parking-placard-disabilities", verified: "2026-12" },
+  "sparc-parking-permit": { kind: "own-date", ask: "Expiry date on your permit. If it shows only a month, choose the first day of that month.",
+    steps: [
+      "Permanent permit: you can renew as early as 5 weeks before it expires.",
+      "Temporary or conditional permit: reapply and be assessed by a medical physician.",
+      "Permanent permit expired more than 24 months? You will need to reapply.",
+    ],
+    official: "SPARC BC says it mails a renewal form one month before a permanent permit expires.",
+    source: "https://www.sparc.bc.ca/parking-permits/frequently-asked-questions/", verified: "2026-12" },
+  "sk-accessible-parking": { kind: "own-date", ask: "Expiry date on your permit",
+    steps: [
+      "Short-term or long-term permit: reapply, with the form completed by your healthcare professional.",
+      "Permanent permit: fill in Section 1 only. You do not resubmit medical information.",
+      "A completed professional form must reach SaskAbilities within 3 months.",
+    ],
+    official: "SaskAbilities says it sends reminders to permanent permit holders when it is time to renew.",
+    source: "https://www.saskabilities.ca/services/independent-living/accessible-parking/", verified: "2026-12" },
+  "saskatoon-accessible-parking-permit-subsidy": { kind: "yearly", month: 10, day: 31, ask: "Yearly date: the permit ends October 31",
+    steps: [
+      "Permits expire every year at the end of October.",
+      "New permits are on sale from the beginning of October.",
+    ],
+    source: "https://www.saskatoon.ca/moving-around/parking/parking-programs-permits/parking-people-disability/accessible-parking-permit", verified: "2026-12" },
+  "mb-accessible-parking": { kind: "own-date", ask: "Month printed on your permit. Choose the last day of that month.",
+    steps: [
+      "The permit expires at the end of the month printed on it.",
+      "Permanent permit: you renew without seeing a healthcare provider.",
+      "Temporary permit: see your healthcare provider, who sends a new application.",
+    ],
+    official: "Manitoba Possible says it contacts permanent permit holders four to six weeks before expiry.",
+    source: "https://www.manitobapossible.ca/parking-permits", verified: "2026-12" },
+  "nb-accessible-parking": { kind: "own-date", ask: "Expiry date on your placard, if you can see one",
+    steps: [
+      "A placard can be issued for up to 5 years.",
+      "Ask Service New Brunswick if a health professional must sign again.",
+    ],
+    source: "https://www.pxw1.snb.ca/snb7001/b/1000/CSS-FOL-78-9300B.pdf", verified: "2026-12" },
+  "nl-accessible-parking": { kind: "own-date", ask: "Expiry date on your permit",
+    steps: [
+      "Permanent permit: renew online or on paper. You do not need to see a doctor again.",
+      "Temporary permit: it cannot be renewed. Complete a new application.",
+    ],
+    source: "https://www.gov.nl.ca/motorregistration/accessible-parking-permit/application/", verified: "2026-12" },
+  "qc-vignette-stationnement": { kind: "own-date", ask: "Date d’expiration de votre vignette, seulement si vous en avez une",
+    steps: [
+      "Le document de la SAAQ ne décrit pas le renouvellement. Communiquez avec la SAAQ.",
+    ],
+    source: "https://saaq.gouv.qc.ca/blob/saaq/documents/publications/vignette-stationnement-handicapees.pdf", verified: "2026-12" },
+  "ns-accessible-parking": { kind: "none",
+    steps: [
+      "How long a permit lasts is not published. Confirm with the program.",
+      "The application form has a renewal section for permanent permits.",
+      "A temporary certification covers six months at most.",
+    ],
+    source: "https://novascotia.ca/sns/pdf/ans-rmv-accessible-parking-permits-and-plates.pdf", verified: "2026-12" },
+  "pe-accessible-parking": { kind: "none",
+    steps: ["No expiry date is published. Confirm with the program."],
+    source: "https://resourceabilities.ca/parking-permits/", verified: "2026-12" },
 };
 
 const BENEFIT_META = {
@@ -4189,7 +4315,6 @@ const BENEFITS = [
       ],
       tips: [
         "There is no fee to get, renew, or replace the permit.",
-        "A permanent permit is valid for 5 years and renews without needing to be re-certified. Temporary and subject-to-change permits need re-certification to renew.",
         "Municipalities set their own privileges (for example free or extended metered parking), so check your city's bylaws.",
         "Travelling outside Ontario? If you hold a valid permit, you can get a traveller's permit. It lets you park the car you leave behind (for example at an Ontario airport or train station) while you take your regular permit on the trip.",
       ],
@@ -4288,7 +4413,7 @@ const BENEFITS = [
         "Banking details, if you choose direct deposit",
       ],
       tips: [
-        "File by April 30 every year, even with no income. Payments are calculated from your return.",
+        "File even with no income. Payments are calculated from your return.",
         "For July 2026 to June 2027, up to $10,210 of working income is exempt for a single person. For a couple, up to $14,294 of combined working income is exempt.",
         "From fall 2026, you may get a separate fixed $150 lump sum for each approved DTC certificate that makes you eligible for monthly payments. You do not need to apply. It is not included in the monthly maximum.",
         "You may still get the $150 if you were paid before September 2026 and payments stopped. It is not paid for someone who died before September 2026.",
@@ -5391,6 +5516,7 @@ const BENEFITS = [
       tips: [
         "You don't need to own a vehicle. The placard belongs to you, not a car.",
         "A physician, occupational therapist, physiotherapist, surgeon, podiatrist, nurse practitioner or chiropractor can complete the medical section.",
+        "A permanent placard is renewed every 5 years without new medical certification.",
       ],
       time: "Issued at the registry, often same-day.",
       phone: "Any Alberta registry agent",
@@ -6790,20 +6916,20 @@ const BENEFITS = [
     "name": "Accessible Parking Permit (SPARC BC)",
     "level": "British Columbia",
     "category": "Parking",
-    "amount": "Fees are set by SPARC BC; confirm the current fee on their site. Permanent permits are valid 3 years; temporary permits are valid 1-12 months and are not renewable.",
+    "amount": "$31 processing fee. Permanent permits are valid 3 years; temporary permits 1-12 months; conditional permits 3 years. Temporary and conditional permits are not renewable.",
     "summary": "BC's accessible parking placard for people with mobility limitations. Hang it from the rear-view mirror. It is valid whether you drive or ride as a passenger.",
     "requires": ["bc", "bcParkingMobility"],
     "requiresNote": "Mobility limitation confirmed by a medical professional — for example you use a wheelchair or a mobility aid like a cane or crutches, or your health prevents you from walking far. You don't need to own a vehicle.",
-    "note": "SPARC BC is the non-profit that runs BC's permit program. SPARC BC sets the fees. Check the current fee and any hardship help on its site.",
+    "note": "SPARC BC is the non-profit that runs BC's permit program. Hardship assistance is available if you cannot pay the fee.",
     "applyText": "Apply through SPARC BC",
     "applyUrl": "https://www.sparc.bc.ca/parking-permits/",
     "source": "https://www.sparc.bc.ca/parking-permits/",
     "detail": {
-      "about": "SPARC BC issues the accessible parking permits recognized in designated spaces across British Columbia. Two types exist: permanent (valid 3 years, renewable) and temporary (1 to 12 months, not renewable — reapply if still needed). The permit belongs to the person, not a car, and must be displayed on the rear-view mirror while parked.",
-      "aboutList": { "lead": "SPARC BC issues the accessible parking permits recognized in designated spaces across British Columbia.", "items": ["Two types exist: permanent (valid 3 years, renewable) and temporary (1 to 12 months, not renewable — reapply if still needed).", "The permit belongs to the person, not a car, and must be displayed on the rear-view mirror while parked."] },
-      "steps": ["Download the application form from sparc.bc.ca or call 604-718-7744 / 1-888-718-7794 for a copy", "Have the referral section completed by a medical professional with a valid MSP number", "Check SPARC BC's site for the current fee and submit it with the application; ask about hardship assistance if needed", "Allow 2 to 3 weeks for processing", "Display the permit on the rear-view mirror whenever parked in an accessible space"],
-      "documents": ["Application form including the medical professional referral section", "Payment of the current fee listed by SPARC BC, unless hardship assistance applies"],
-      "tips": ["The permit is yours, not the vehicle's. Use it in any car you drive or ride in.", "Renew permanent permits online at online.sparc.bc.ca before they expire. Expired permits can't be renewed online.", "Temporary permits can't be renewed. Send a new application if you still need one.", "Email permits@sparc.bc.ca with questions"],
+      "about": "SPARC BC issues the accessible parking permits recognized in designated spaces across British Columbia. There are three types: permanent (valid 3 years, renewable), temporary (1 to 12 months) and conditional (3 years). Temporary and conditional permits are not renewable. The permit belongs to the person, not a car, and must be displayed on the rear-view mirror while parked.",
+      "aboutList": { "lead": "SPARC BC issues the accessible parking permits recognized in designated spaces across British Columbia.", "items": ["There are three types: permanent (valid 3 years, renewable), temporary (1 to 12 months) and conditional (3 years). Temporary and conditional permits are not renewable.", "The permit belongs to the person, not a car, and must be displayed on the rear-view mirror while parked."] },
+      "steps": ["Download the application form from sparc.bc.ca or call 604-718-7744 / 1-888-718-7794 for a copy", "Have the referral section completed by a medical professional with a valid MSP number", "Send the $31 processing fee with the application; ask about hardship assistance if needed", "Allow 2 to 3 weeks for processing", "Display the permit on the rear-view mirror whenever parked in an accessible space"],
+      "documents": ["Application form including the medical professional referral section", "Payment of the $31 processing fee, unless hardship assistance applies"],
+      "tips": ["The permit is yours, not the vehicle's. Use it in any car you drive or ride in.", "Renew permanent permits online at online.sparc.bc.ca before they expire. Expired permits can't be renewed online.", "Email permits@sparc.bc.ca with questions"],
       "time": "2 to 3 weeks from when your application is received",
       "phone": "604-718-7744 or toll-free 1-888-718-7794"
     }
@@ -13412,7 +13538,6 @@ const BENEFITS = [
       "tips": [
         "Emailed and faxed forms are not accepted.",
         "The health professional may charge their own fee to complete the form.",
-        "Permanent permit holders can renew by filling in Section 1 only.",
         "If you are denied, you can appeal in writing within 30 days."
       ],
       "phone": "306.385.7213"
@@ -14139,7 +14264,6 @@ const BENEFITS = [
         "Your provincial disability placard and a piece of ID, when you buy the permit."
       ],
       "tips": [
-        "Permits expire at the end of October each year.",
         "Questions go to parkingsubsidy@saskatoon.ca."
       ]
     }
@@ -14861,8 +14985,6 @@ const BENEFITS = [
         "Application completed online by your healthcare provider"
       ],
       "tips": [
-        "Permanent permits are renewed without seeing a provider.",
-        "Temporary permits need a new application from your provider.",
         "New residents need a Manitoba permit within three months."
       ],
       "time": "About 10 business days",
@@ -17525,8 +17647,8 @@ const BENEFITS = [
     "name": "Accessible Parking Permits and Plates",
     "level": "Nova Scotia",
     "category": "Daily living supports",
-    "amount": "Permit: no fee",
-    "summary": "Permits and licence plates let you park in spaces set aside for people with disabilities. Permits have no fee. Plates carry regular registration fees.",
+    "amount": "Ask about any fee when you apply.",
+    "summary": "Permits and licence plates let you park in spaces set aside for people with disabilities. Ask about any fee when you apply. Plates carry regular registration fees.",
     "note": "A qualified medical practitioner must certify your application. The doctor may charge a fee. Plates are for vehicles where the principal driver has the disability.",
     "requires": [
       "ns",
@@ -21035,8 +21157,6 @@ const BENEFITS = [
       "tips": [
         "A temporary permit is valid for six months and a permanent one for five years; the Registrar decides the length.",
         "Processing takes 5 to 10 business days, and may change with volume.",
-        "Renew a permanent permit online at MyGovNL; no new doctor visit is needed.",
-        "A temporary permit cannot be renewed; send a new application.",
         "Email accessparkingpermits@gov.nl.ca or fax 709-729-4360."
       ],
       "phone": "1-877-636-6867"

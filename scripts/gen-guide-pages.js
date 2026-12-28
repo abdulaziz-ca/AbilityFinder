@@ -27,6 +27,7 @@ vm.runInContext(
     '\n;globalThis.__B = typeof BENEFITS !== "undefined" ? BENEFITS : null;' +
     '\n;globalThis.__M = typeof BENEFIT_META !== "undefined" ? BENEFIT_META : null;' +
     '\n;globalThis.__D = typeof BENEFIT_DATES !== "undefined" ? BENEFIT_DATES : {};' +
+    '\n;globalThis.__R = typeof BENEFIT_RENEWALS !== "undefined" ? BENEFIT_RENEWALS : {};' +
     '\n;globalThis.__STATUS = typeof BENEFIT_STATUS !== "undefined" ? BENEFIT_STATUS : {};' +
     '\n;globalThis.__GLOSS = typeof glossaryTermsFor === "function" ? glossaryTermsFor : () => [];' +
     '\n;globalThis.__BC_CITIES = typeof BC_CITIES !== "undefined" ? BC_CITIES : null;' +
@@ -47,6 +48,7 @@ const allBenefits = ctx.__B;
 const benefitMeta = ctx.__M || {};
 const benefitDates = ctx.__D || {};
 const STATUS = ctx.__STATUS || {};
+const benefitRenewals = ctx.__R || {};
 const glossaryTermsFor = ctx.__GLOSS || (() => []);
 if (!Array.isArray(allBenefits) || allBenefits.length === 0) {
   console.error("gen:guides — could not read BENEFITS from data.js");
@@ -269,6 +271,16 @@ const staticDates = (b, L) => {
   return `<section class="guide-block dates-to-know"><h2 class="guide-h">${L.dates}</h2><p>${esc(L.datesAsOf(ctx.guideFreshness(b).label))}</p><ul class="dates-list">${entries.slice().sort((a, z) => a.date.localeCompare(z.date)).map((entry) => `<li><p class="date-when">${esc(formatDate(entry))}</p><h3>${esc(entry.label)}${entry.expected && !/expect/i.test(entry.label) ? ` ${L.expected}` : ""}</h3><p>${esc(entry.text)}</p></li>`).join("")}</ul></section>`;
 };
 
+// The same renewal lines, source and check month the app shows.
+const renewing = (b, L) => {
+  const rule = benefitRenewals[b.id];
+  if (!rule) return "";
+  const lang = L.html.slice(0, 2);
+  const [year, month] = rule.verified.split("-").map(Number);
+  const checked = new Intl.DateTimeFormat(L.html === "en" ? "en-CA" : L.html, { month: "long", year: "numeric" }).format(new Date(year, month - 1, 1));
+  return `<section class="guide-block renew-guide"><h2 class="guide-h">${t("renew.guideTitle", lang)}</h2><ul class="guide-list">${rule.steps.map((line) => `<li>${esc(line)}</li>`).join("")}</ul>${rule.official ? `<p class="detail-about">${esc(rule.official)}</p>` : ""}<p class="detail-about"><a class="guide-link" href="${esc(rule.source)}" rel="noopener">${t("renew.source", lang)}</a> · ${esc(t("renew.checked", lang).replace("{month}", checked))}</p></section>`;
+};
+
 const list = (title, items, ordered = false, cls = "") => {
   if (!Array.isArray(items) || !items.length) return "";
   const tag = ordered ? "ol" : "ul";
@@ -397,6 +409,7 @@ ${header(L)}
             ${difficulty || meta.effort || (meta.wait && !detail.time) ? `<section class="guide-block"><h2 class="guide-h">${L.glance}</h2><dl class="guide-list">${difficulty ? `<div><dt>${L.difficulty}</dt><dd>${esc(difficulty)}</dd></div>` : ""}${meta.effort ? `<div><dt>${L.application}</dt><dd>${esc(meta.effort)}</dd></div>` : ""}${meta.wait && !detail.time ? `<div><dt>${L.howLong}</dt><dd>${esc(meta.wait)}</dd></div>` : ""}</dl></section>` : ""}
             ${detail.coversList && detail.coversList.items && detail.coversList.items.length ? `<section class="guide-block"><h2 class="guide-h">${L.covers}</h2>${detail.coversList.lead ? `<p class="eligibility-lead">${esc(detail.coversList.lead)}</p>` : ""}<ul class="eligibility-list">${detail.coversList.items.map((it) => `<li>${esc(it)}</li>`).join("")}</ul></section>` : ""}
             ${staticDates(b, L)}
+            ${renewing(b, L)}
             ${list(L.how, steps, true)}
             ${list(L.need, detail.documents, false, "doc-list")}
             ${list(L.tips, detail.tips, false, "tip-list")}

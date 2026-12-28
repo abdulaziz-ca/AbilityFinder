@@ -17,11 +17,43 @@
     return isoOf(new Date(y, m - 1, d + days));
   }
 
+  // Month-length safe: 31 May less three months is the last day of February.
+  function inMonth(year, monthIndex, day) {
+    const first = new Date(year, monthIndex, 1);
+    const last = new Date(first.getFullYear(), first.getMonth() + 1, 0).getDate();
+    return isoOf(new Date(first.getFullYear(), first.getMonth(), Math.min(day, last)));
+  }
+
+  const REMIND_MONTHS = Object.freeze([1, 3, 6]);
+
+  /* Where one program's renewal stands. The only dates used are the one the person
+     typed and the published yearly ones; nothing is estimated. "soon" starts on the
+     reminder date the person chose, and a date is "passed" from the day after it. */
+  function renewalFor(record, saved, now) {
+    const out = (state, date = null, remindOn = null) => ({ state, date, remindOn });
+    if (!record || record.kind === "none") return out("none");
+    const today = typeof now === "string" ? now.slice(0, 10) : isoOf(now);
+    let date = null;
+    if (record.kind === "yearly") {
+      const year = Number(today.slice(0, 4));
+      date = inMonth(year, record.month - 1, record.day);
+      if (date < today) date = inMonth(year + 1, record.month - 1, record.day);
+    } else if (record.kind === "own-year") {
+      if (saved && saved.noEnd === true) return out("noEnd");
+      if (saved && Number.isInteger(saved.year)) date = `${saved.year}-12-31`;
+    } else date = (saved && saved.date) || null;
+    if (!date) return out("ask");
+    const months = saved && REMIND_MONTHS.includes(saved.remind) ? saved.remind : 3;
+    const [y, m, d] = date.split("-").map(Number);
+    const remindOn = inMonth(y, m - 1 - months, d);
+    return out(today > date ? "passed" : today >= remindOn ? "soon" : "ahead", date, remindOn);
+  }
+
   // Waits that say there is no published wait, in either language of the catalogue.
   const UNPUBLISHED = /^\s*(not published|non précisé)/i;
 
   // Lower comes first. "none" is never picked as the next thing to do.
-  const RANK = Object.freeze({ deadline: 0, check: 1, review: 2, gathering: 3, saved: 4, date: 5, none: 9 });
+  const RANK = Object.freeze({ deadline: 0, check: 1, renewal: 2, review: 3, gathering: 4, saved: 5, date: 6, none: 9 });
 
   const step = (key, urgency, due = null, params = {}) => ({ key, params, due, urgency });
 
@@ -49,7 +81,7 @@
   }
 
   function nextStep(item, now) {
-    const { stage, sentOn, waitDays, waitText, dates = [], status = null, phone = null, hasAppeal = false } = item;
+    const { stage, sentOn, waitDays, waitText, dates = [], status = null, phone = null, hasAppeal = false, renewal = null, yearOnly = false } = item;
     const today = typeof now === "string" ? now.slice(0, 10) : isoOf(now);
     if (stage === "saved" || stage === "gathering") {
       return deadlineStep(stage, dates, status, today)
@@ -70,6 +102,10 @@
     if (stage === "approved") {
       const upcoming = dates.filter(e => endKey([e.date, ...(e.conflict || [])].sort().pop()) >= today)
         .sort((a, b) => endKey(a.date).localeCompare(endKey(b.date)));
+      if (renewal && (renewal.state === "soon" || renewal.state === "passed")) {
+        const shown = yearOnly ? renewal.date.slice(0, 4) : renewal.date;
+        return step(renewal.state === "soon" ? "renewSoon" : "renewPassed", "renewal", renewal.date, { date: shown, dates: upcoming });
+      }
       return step("approved", "none", null, { dates: upcoming });
     }
     if (stage === "denied") return step(hasAppeal ? "deniedAppeal" : "deniedLetter", "review");
@@ -83,5 +119,5 @@
       (a.step.due ? endKey(a.step.due) : "9999").localeCompare(b.step.due ? endKey(b.step.due) : "9999"));
   }
 
-  return Object.freeze({ nextStep, sortCases });
+  return Object.freeze({ nextStep, sortCases, renewalFor, REMIND_MONTHS });
 });

@@ -197,6 +197,39 @@
     return kept;
   }
 
+  // Renewal dates the person typed. One date field, matching the program's rule; a
+  // tracked program only; anything else is dropped rather than guessed.
+  function cleanRenewals(candidate, progress, validSelections = {}) {
+    const plain = (value) => value && typeof value === "object" && !Array.isArray(value);
+    const kinds = validSelections.renewalKinds;
+    if (!plain(candidate) || !plain(kinds)) return {};
+    const clean = {};
+    const now = new Date();
+    const maxYear = now.getFullYear() + 30;
+    const maxDate = `${maxYear}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
+    const own = (object, key) => Object.prototype.hasOwnProperty.call(object, key);
+    Object.keys(progress).forEach((id) => {
+      if (!own(candidate, id) || !own(kinds, id) || !plain(candidate[id])) return;
+      const entry = candidate[id];
+      const kind = kinds[id];
+      const remind = [1, 3, 6].includes(entry.remind) ? entry.remind : 3;
+      if (kind === "yearly") clean[id] = { remind };
+      else if (kind === "own-year") {
+        const noEnd = entry.noEnd === true;
+        const year = Number.isInteger(entry.year) && entry.year >= 2000 && entry.year <= maxYear;
+        if (noEnd !== year) clean[id] = noEnd ? { noEnd: true, remind } : { year: entry.year, remind };
+      } else if (kind === "own-date") {
+        const value = entry.date;
+        if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return;
+        const [y, m, d] = value.split("-").map(Number);
+        const date = new Date(y, m - 1, d);
+        if (date.getFullYear() !== y || date.getMonth() !== m - 1 || date.getDate() !== d) return;
+        if (y >= 2000 && value <= maxDate) clean[id] = { date: value, remind };
+      }
+    });
+    return clean;
+  }
+
   // The dated history of stage changes: known programs that are still tracked, known
   // stages, real past dates, one entry per day and stage, the latest twelve.
   const LOG_LIMIT = 12;
@@ -260,6 +293,7 @@
       progress: cleanProgress(live.progress, validSelections),
       progressDates: datesForSent(cleanProgressDates(live.progressDates, validSelections), cleanProgress(live.progress, validSelections)),
       progressLog: cleanProgressLog(live.progressLog, cleanProgress(live.progress, validSelections), validSelections),
+      renewals: cleanRenewals(live.renewals, cleanProgress(live.progress, validSelections), validSelections),
       ui: {
         ...(live.appsOnlyNext === true ? { appsOnlyNext: true } : {}),
         programChanges: cleanProgramChanges(live.programChanges, validSelections),
@@ -303,6 +337,7 @@
       progress: cleanProgress(source.progress, validSelections),
       progressDates: datesForSent(cleanProgressDates(source.progressDates, validSelections), cleanProgress(source.progress, validSelections)),
       progressLog: cleanProgressLog(source.progressLog, cleanProgress(source.progress, validSelections), validSelections),
+      renewals: cleanRenewals(source.renewals, cleanProgress(source.progress, validSelections), validSelections),
       appsOnlyNext: ui.appsOnlyNext === true,
       programChanges: cleanProgramChanges(ui.programChanges, validSelections),
       groupMode: ui.groupMode === "category" ? "category" : "priority",
@@ -334,6 +369,7 @@
       progress: source.progress,
       progressDates: source.progressDates,
       progressLog: source.progressLog,
+      renewals: source.renewals,
       appsOnlyNext: ui.appsOnlyNext,
       groupMode: source.groupMode === "category" ? "category" : ui.groupMode,
       browseQuery: ui.browseQuery,

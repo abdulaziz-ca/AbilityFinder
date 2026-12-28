@@ -184,6 +184,7 @@ let confirmedFacts = {}; // program + gate + version + component choices; device
 let progress = {};      // { benefitId: stageKey } — where the user is in each application
 let progressDates = {}; // { benefitId: "YYYY-MM-DD" } — the day the person says they submitted (never guessed)
 let progressLog = {};   // { benefitId: [{ stage, date }] } — when the person changed each stage
+let renewals = {};      // { benefitId: { date | year | noEnd, remind } } — what the person typed; see BENEFIT_RENEWALS
 let appsOnlyNext = false; // "My applications": show only the next step
 let lifeEventNote = null; // note for a home-page starting point (e.g. "Just moved"); session only
 let editingReturn = false; // when true, editing one answer returns to results
@@ -4439,6 +4440,8 @@ const PERSISTENCE_SELECTIONS = {
   browseNeeds: BROWSE_NEEDS,
   benefitIds: CATALOGUE_INDEX.map(row => row[0]),
   progressStages: STAGES.map((stage) => stage.key),
+  renewalKinds: Object.fromEntries(Object.entries(BENEFIT_RENEWALS)
+    .filter(([, rule]) => rule.kind !== "none").map(([id, rule]) => [id, rule.kind])),
 };
 
 /* =============================================================================
@@ -4448,7 +4451,7 @@ const stateChanges = new AbilityFinderState.StateChangeEmitter();
 
 function persistentState() {
   return AbilityFinderState.buildPersistedState({
-    answers, confirmedFacts, view, stepIndex, detailId, detailFrom, progress, progressDates, progressLog, appsOnlyNext, groupMode,
+    answers, confirmedFacts, view, stepIndex, detailId, detailFrom, progress, progressDates, progressLog, renewals, appsOnlyNext, groupMode,
     browseQuery, browseTheme, browseLevel, browseDis, browseNeed, a11y, lang: LANG,
     helpTopic, helpReturnStep, programChanges,
     theme: document.documentElement.getAttribute("data-theme"), askConsent,
@@ -4497,6 +4500,7 @@ async function loadState() {
   progress = restored.progress;
   progressDates = restored.progressDates || {};
   progressLog = restored.progressLog || {};
+  renewals = restored.renewals || {};
   appsOnlyNext = restored.appsOnlyNext;
   groupMode = restored.groupMode;
   browseQuery = restored.browseQuery;
@@ -4868,7 +4872,7 @@ function render() {
       document.getElementById("app").innerHTML = renderSafely(() => { throw error; }, "program data");
       document.getElementById("reRetry")?.addEventListener("click", () => render());
       document.getElementById("reReset")?.addEventListener("click", () => {
-        answers = BLANK(); confirmedFacts = {}; progress = {}; progressDates = {}; progressLog = {}; stepIndex = 0; detailId = null;
+        answers = BLANK(); confirmedFacts = {}; progress = {}; progressDates = {}; progressLog = {}; renewals = {}; stepIndex = 0; detailId = null;
         setState("landing");
       });
     });
@@ -4998,7 +5002,7 @@ function render() {
   const reReset = document.getElementById("reReset");
   if (reReset)
     reReset.addEventListener("click", () => {
-      answers = BLANK(); confirmedFacts = {}; progress = {}; progressDates = {}; progressLog = {}; stepIndex = 0; detailId = null;
+      answers = BLANK(); confirmedFacts = {}; progress = {}; progressDates = {}; progressLog = {}; renewals = {}; stepIndex = 0; detailId = null;
       setState("landing");
     });
   // Content CTAs can appear on results and information pages as well as the
@@ -5789,7 +5793,7 @@ function startFromLifeEvent(startingPoint) {
   // Preseeds are applied by the same validated selection helper the wizard's own taps use.
   answers = BLANK();
   confirmedFacts = {};
-  progress = {}; progressDates = {}; progressLog = {};
+  progress = {}; progressDates = {}; progressLog = {}; renewals = {};
   editingReturn = false;
   selections.forEach(([key, value]) => {
     const step = STEPS.find((candidate) => candidate.key === key);
@@ -6135,7 +6139,7 @@ function renderPrivacy() {
     <h1 class="legal-title">Your information stays with you</h1>
     <p class="legal-lede">AbilityFinder is built to be private by default. Here's exactly how it works — in plain language.</p>
 
-    ${block("What stays on your device", `<p>AbilityFinder has no accounts, sign-up, or advertising. Your wizard answers, progress, bookmarks, browse search, and settings live only in <b>your own browser</b>, in this site's IndexedDB database. We can't see that local state, and it is not sent to our Worker.</p>`)}
+    ${block("What stays on your device", `<p>AbilityFinder has no accounts, sign-up, or advertising. Your wizard answers, progress, bookmarks, browse search, and settings live only in <b>your own browser</b>, in this site's IndexedDB database. We can't see that local state, and it is not sent to our Worker. Renewal dates you type stay in your browser too.</p>`)}
     ${block("Two optional ways information leaves your browser", `<p><b>Assistant:</b> The Ask a question button opens an optional assistant. Before you type, you must agree to send data. Each time you send, the entire current in-memory conversation (up to 20 messages) is sent through our Worker to <b>Cloudflare's AI service</b>. It is not saved in IndexedDB or linked to an AbilityFinder account, but the words leave your browser, so <b>please don't type your name, address, or health details you would rather not send</b>.</p><p><b>Feedback:</b> Choosing “Send feedback” posts the type, message, and optional reply email to our Worker. The feedback is emailed to AbilityFinder's pinned inbox and the emailed copy may be retained by the mail provider. Choosing “Open my email app instead” does not submit the form through our Worker.</p><p>The assistant can be <b>wrong</b>. It can explain confusing wording, explain what a form asks for, and point to a guide. It cannot tell you whether you qualify or quote dollar amounts — the checked guides and official pages are the final word.</p>`)}
     ${block("Visit statistics", `<p>AbilityFinder uses <b>Cloudflare Web Analytics</b> to count visits and see which pages and guides are viewed, so we can tell whether the site is helping people. It does not use cookies, does not follow you to other websites, and never sees your answers to the questions, which stay on your device. It records things like the page address, the website that sent you here, your country, your type of device and browser, and how fast the page loaded.</p>`)}
     ${block("No tracking cookies, no ads", `<p>There is no advertising and no tracking across other websites. We don't set tracking cookies.</p>`)}
@@ -6838,16 +6842,20 @@ function applicationCases(now = new Date()) {
     const phone = PHONE_RE.exec(phoneText)?.[0] || null;
     const waitText = (BENEFIT_META[id] && BENEFIT_META[id].wait) || "";
     const appeal = (BENEFIT_EXTRA[id] && BENEFIT_EXTRA[id].appeal) || "";
+    const rule = progress[id] === "approved" ? BENEFIT_RENEWALS[id] || null : null;
+    const renewal = rule ? AbilityFinderApplications.renewalFor(rule, renewals[id], now) : null;
     const step = AbilityFinderApplications.nextStep({
+      renewal, yearOnly: !!rule && rule.kind === "own-year",
       stage: progress[id], sentOn: progressDates[id], waitDays: waitToDays(waitText), waitText,
       dates: BENEFIT_DATES[id] || [], status: statusFor(id, now), phone, hasAppeal: !!appeal,
     }, now);
-    cases.push({ id, b, step, phone, phoneText, appeal });
+    cases.push({ id, b, step, phone, phoneText, appeal, rule, renewal });
   }
   return AbilityFinderApplications.sortCases(cases);
 }
 
-const appsDay = (iso) => localDateFromIso(iso).toLocaleDateString(LANG === "fr" ? "fr-CA" : "en-CA",
+// A year alone stays a year.
+const appsDay = (iso) => iso.length === 4 ? iso : localDateFromIso(iso).toLocaleDateString(LANG === "fr" ? "fr-CA" : "en-CA",
   { year: "numeric", month: "long", day: iso.length === 7 ? undefined : "numeric" });
 const appsRecordText = (b, text) => `<span lang="${recLang(b)}">${reqEscape(text)}</span>`;
 const appsOfficial = (b) => resolveUrl(b.applyUrl || b.source);
@@ -6860,7 +6868,7 @@ function appsStepText({ b, step }) {
 }
 function appsStepDetail({ b, step, appeal }) {
   if (step.key === "deniedAppeal") return `<p class="apps-quote" lang="${recLang(b)}">${reqEscape(appeal)}</p>`;
-  if (step.key === "approved" && step.params.dates.length) {
+  if (step.params.dates && step.params.dates.length) {
     return `<ul class="apps-dates">${step.params.dates.map((e) =>
       `<li><b>${reqEscape(appsDay(e.date))}</b> <span lang="${recLang(b)}">${reqEscape(e.text)}</span></li>`).join("")}</ul>`;
   }
@@ -6880,7 +6888,7 @@ function appsPhone({ b, phone, phoneText }) {
 }
 function appsLinks(item) {
   // The official page is offered wherever the step is to check or contact someone.
-  const official = ["closed", "passed", "applyExpected", "applyConflict", "callPhone", "callPage", "unpublished", "timing"].includes(item.step.key);
+  const official = ["closed", "passed", "applyExpected", "applyConflict", "callPhone", "callPage", "unpublished", "timing", "renewPassed"].includes(item.step.key);
   return `<p class="apps-links">${appsGuideLink(item.b, item.step.key)}
     ${official ? `<a class="apps-link" href="${reqEscape(appsOfficial(item.b))}" target="_blank" rel="noopener noreferrer" data-ext>${t("apps.official")} ${icon("external")}<span class="sr-only">: ${reqEscape(item.b.name)}</span></a>` : ""}
     ${appsPhone(item)}</p>`;
@@ -6917,8 +6925,89 @@ function appsCard(item) {
     <div class="apps-control">${statusControl(b)}</div>
     ${statusBadge(b)}
     <div class="apps-step">${appsCardBody(item)}</div>
+    ${appsRenewal(item)}
     ${appsHistory(id)}
   </article>`;
+}
+
+/* Renewal: the person types the date printed on their own letter or permit. */
+const renewalMonth = (ym) => new Date(Number(ym.slice(0, 4)), Number(ym.slice(5, 7)) - 1, 1)
+  .toLocaleDateString(LANG === "fr" ? "fr-CA" : "en-CA", { year: "numeric", month: "long" });
+const renewalShown = (rule, renewal) => appsDay(rule.kind === "own-year" ? renewal.date.slice(0, 4) : renewal.date);
+function renewalStatus({ rule, renewal }) {
+  if (renewal.state === "none") return "";
+  if (renewal.state === "ask") return t("renew.status.ask");
+  if (renewal.state === "noEnd") return t("renew.status.noEnd");
+  if (renewal.state === "passed") return t("apps.step.renewPassed");
+  return t(`renew.status.${rule.kind === "yearly" ? "yearly" : rule.kind === "own-year" ? "year" : "date"}`)
+    .replace("{date}", renewalShown(rule, renewal)).replace("{remind}", appsDay(renewal.remindOn));
+}
+// Steps, the published notice and the source: the same lines a guide shows.
+function renewalFacts(b, rule) {
+  const A = recAttr(b);
+  return `<ul class="renew-steps">${rule.steps.map((line) => `<li${A}>${reqEscape(line)}</li>`).join("")}</ul>
+    ${rule.official ? `<p class="renew-official"${A}>${reqEscape(rule.official)}</p>` : ""}
+    <p class="renew-source"><a class="apps-link" href="${reqEscape(rule.source)}" target="_blank" rel="noopener noreferrer" data-ext>${t("renew.source")} ${icon("external")}<span class="sr-only">: ${reqEscape(b.name)}</span></a>
+    <span>${reqEscape(t("renew.checked").replace("{month}", renewalMonth(rule.verified)))}</span></p>`;
+}
+function appsRenewal(item) {
+  const { b, id, rule } = item;
+  if (!rule) return "";
+  const saved = renewals[id] || {};
+  const year = new Date().getFullYear() + 30;
+  const label = rule.ask ? `<span lang="${recLang(b)}">${reqEscape(rule.ask)}</span>` : "";
+  const field = rule.kind === "own-date"
+    ? `<label class="renew-field">${label}<input type="date" data-renew-date value="${saved.date || ""}" min="2000-01-01" max="${year}-12-31"></label>`
+    : rule.kind === "own-year"
+      ? `<label class="renew-field">${label}<input type="number" inputmode="numeric" data-renew-year min="2000" max="${year}" step="1" value="${saved.year || ""}"${saved.noEnd ? " disabled" : ""}></label>
+         <label class="renew-check"><input type="checkbox" data-renew-noend${saved.noEnd ? " checked" : ""}><span>${t("renew.noEnd")}</span></label>`
+      : rule.kind === "yearly" ? `<p class="renew-yearly">${label}</p>` : "";
+  const remind = rule.kind === "none" ? "" : `<label class="renew-field"><span>${t("renew.remind")}</span><select data-renew-remind>${
+    AbilityFinderApplications.REMIND_MONTHS.map((n) => `<option value="${n}"${(saved.remind || 3) === n ? " selected" : ""}>${t(`renew.months.${n}`)}</option>`).join("")}</select></label>`;
+  return `<section class="apps-renewal" data-renewal="${id}" aria-labelledby="renew-${id}">
+    <h4 id="renew-${id}">${t("renew.title")}<span class="sr-only">: ${reqEscape(b.name)}</span></h4>
+    ${field}${remind}
+    ${rule.kind === "none" ? "" : `<p class="renew-status">${reqEscape(renewalStatus(item))}</p><p class="renew-hint">${t("renew.hint")}</p>`}
+    ${renewalFacts(b, rule)}
+  </section>`;
+}
+function appsUpcoming(cases) {
+  const rows = cases.filter((c) => c.renewal && c.renewal.date)
+    .sort((a, b) => a.renewal.date.localeCompare(b.renewal.date));
+  if (!rows.length) return "";
+  return `<section class="apps-section" aria-labelledby="apps-renewals"><h2 id="apps-renewals">${t("renew.upcoming")}</h2><ul class="apps-list renew-list">${rows.map(({ b, rule, renewal }) => {
+    const note = renewal.state === "passed" ? t("renew.passed") : rule.kind === "yearly" ? t("renew.yearlyNote") : "";
+    return `<li><span lang="${recLang(b)}">${reqEscape(b.name)}</span> <b>${reqEscape(renewalShown(rule, renewal))}</b>${note ? ` <span class="renew-note">${note}</span>` : ""}</li>`;
+  }).join("")}</ul></section>`;
+}
+/* Saved on change, without re-rendering a field the person may still be typing in.
+   Returns false while a value is half-typed or out of range. */
+function saveRenewal(box) {
+  const id = box.dataset.renewal;
+  const rule = BENEFIT_RENEWALS[id];
+  const remind = Number(box.querySelector("[data-renew-remind]").value);
+  const maxYear = new Date().getFullYear() + 30;
+  let entry = { remind };
+  if (rule.kind === "own-date") {
+    const value = box.querySelector("[data-renew-date]").value;
+    if (!value) entry = null;
+    else if (value < "2000-01-01" || value > `${maxYear}-12-31`) return false;
+    else entry.date = value;
+  } else if (rule.kind === "own-year") {
+    const input = box.querySelector("[data-renew-year]");
+    const noEnd = box.querySelector("[data-renew-noend]").checked;
+    input.disabled = noEnd;
+    if (noEnd) { input.value = ""; entry.noEnd = true; }
+    else if (!input.value) entry = null;
+    else {
+      const year = Number(input.value);
+      if (!Number.isInteger(year) || year < 2000 || year > maxYear) return false;
+      entry.year = year;
+    }
+  }
+  if (entry) renewals[id] = entry; else delete renewals[id];
+  notifyStateChange("progress-change");
+  return true;
 }
 
 function renderApplications() {
@@ -6935,7 +7024,8 @@ function renderApplications() {
   }
   const group = (item) => ["approved", "denied"].includes(progress[item.id]) ? "decided"
     : ["submitted", "waiting"].includes(progress[item.id]) && item.step.urgency === "none" ? "waiting" : "needs";
-  const sections = ["needs", "waiting", "decided"].map((key) => {
+  const sections = ["needs", "upcoming", "waiting", "decided"].map((key) => {
+    if (key === "upcoming") return `<div id="appsUpcoming">${appsUpcoming(cases)}</div>`;
     const items = cases.filter((item) => group(item) === key);
     return items.length ? `<section class="apps-section" aria-labelledby="apps-${key}"><h2 id="apps-${key}">${t(`apps.group.${key}`)}</h2><div class="apps-list">${items.map(appsCard).join("")}</div></section>` : "";
   }).join("");
@@ -6979,6 +7069,19 @@ function wireApplications() {
         if (heading) { heading.tabIndex = -1; heading.focus(); }
         appsAnnounce(t("apps.removed").replace("{name}", name));
       }
+      return;
+    }
+    const box = event.target.closest("[data-renewal]");
+    if (box) {
+      if (!saveRenewal(box)) return;
+      const cases = applicationCases();
+      const item = cases.find((c) => c.id === box.dataset.renewal);
+      root.querySelector(".apps-next").outerHTML = appsNextCard(cases);
+      root.querySelector("#appsUpcoming").innerHTML = appsUpcoming(cases);
+      box.closest(".apps-card").querySelector(".apps-step").innerHTML = appsCardBody(item);
+      const status = renewalStatus(item);
+      box.querySelector(".renew-status").textContent = status;
+      appsAnnounce(`${item.b.name}. ${status}`);
       return;
     }
     const date = event.target.closest("[data-track-date]");
@@ -8190,6 +8293,23 @@ function buildReminderIcs() {
     });
   }
 
+  // Renewals of approved programs: one on the person's reminder date, one on the date.
+  const today = isoToday();
+  for (const b of BENEFITS) {
+    const rule = BENEFIT_RENEWALS[b.id];
+    if (!rule || progress[b.id] !== "approved") continue;
+    const { state, date, remindOn } = AbilityFinderApplications.renewalFor(rule, renewals[b.id], now);
+    if (state !== "ahead" && state !== "soon") continue;
+    const tomorrow = addDays(1);
+    const remind = remindOn < today ? tomorrow : localDateFromIso(remindOn);
+    const source = rule.kind === "yearly" ? "yearly" : rule.kind === "own-year" ? "year" : "date";
+    const desc = `${t(`renew.ics.${source}`).replace("{date}", rule.kind === "own-year" ? date.slice(0, 4) : appsDay(date))} ${t("renew.ics.page")} ${rule.source}`;
+    if (icsDate(remind) < icsDate(localDateFromIso(date))) {
+      events.push({ uid: `renewal-remind-${b.id}-${date}@abilityfinder.ca`, date: remind, summary: `${t("renew.ics.remind")}: ${b.name}`, desc });
+    }
+    events.push({ uid: `renewal-date-${b.id}-${date}@abilityfinder.ca`, date: localDateFromIso(date), summary: `${t("renew.ics.on")}: ${b.name}`, desc });
+  }
+
   // Amounts and rules change every year; a yearly nudge costs nothing.
   events.push({
     uid: `recheck-${icsDate(addDays(365))}@abilityfinder.ca`,
@@ -8251,6 +8371,7 @@ function setStage(id, value) {
   } else {
     delete progress[id];
     delete progressLog[id];
+    delete renewals[id];
   }
   // First time it is marked as sent: assume today, editable right below the select.
   if (SUBMITTED_STAGES.has(progress[id])) { if (!progressDates[id]) progressDates[id] = isoToday(); }
@@ -8754,7 +8875,7 @@ function wireResults() {
     r.addEventListener("click", () => {
       answers = BLANK();
       confirmedFacts = {};
-      progress = {}; progressDates = {}; progressLog = {};
+      progress = {}; progressDates = {}; progressLog = {}; renewals = {};
       stepIndex = 0;
       detailId = null;
       setState("landing", {}, true);
@@ -9561,6 +9682,7 @@ function renderGuideBody(b, r = evaluate(b), options = {}) {
         ${b.id === "dtc" ? `<div class="dtc-prep-guide-cta"><button class="apply" type="button" data-open-dtc-prep>${icon("print")}${t("dtcPrep.guideButton")}</button></div>` : ""}
         ${p2.tax}
         ${renderBenefitDates([b], { headingId: `dates-to-know-${reqEscape(b.id)}` })}
+        ${typeof renewalFacts === "function" && BENEFIT_RENEWALS[b.id] ? `<section class="guide-block renew-guide"><h2 class="guide-h">${t("renew.guideTitle")}</h2>${renewalFacts(b, BENEFIT_RENEWALS[b.id])}</section>` : ""}
         ${listBlock(t("guide.how"), "compass", guideSteps, true, d.steps && d.steps.length ? A : "")}
         ${b.needsPractitioner && !inline ? practitionerFinder(b) : ""}
         ${p2.related}
@@ -10099,7 +10221,7 @@ document.addEventListener("DOMContentLoaded", async () => {
       stopReadAloud();
       answers = BLANK();
       confirmedFacts = {};
-      progress = {}; progressDates = {}; progressLog = {};
+      progress = {}; progressDates = {}; progressLog = {}; renewals = {};
       stepIndex = 0;
       detailId = null;
       setState("landing");
