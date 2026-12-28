@@ -3,6 +3,9 @@
 const fs = require("fs");
 const path = require("path");
 const vm = require("vm");
+const { programStatus } = require("../public/programStatus.js");
+const { t } = require("../public/i18n.js");
+const buildDay = new Date().toISOString().slice(0, 10);
 
 const ROOT = path.join(__dirname, "..");
 const DATA = path.join(ROOT, "public", "data.js");
@@ -289,6 +292,7 @@ function head({ title, desc, canonical }) {
     <meta property="og:site_name" content="AbilityFinder" />
     <link rel="stylesheet" href="${esc(styleHref)}" />
     <script src="/dbManager.js${esc(assetQuery)}"></script>
+    <script defer src="/programStatus.js${esc(assetQuery)}"></script>
     <script src="/guide-prefs.js${esc(assetQuery)}"></script>
     <script defer src="/analytics.js"></script>
     <style>
@@ -335,6 +339,21 @@ function footer(L = GUIDE_LABELS.en) {
       </footer>`;
 }
 
+function guideStatus(b, lang) {
+  const entry = STATUS[b.id];
+  const dates = (benefitDates[b.id] || []).filter(e => e.intake || e.kind === "opens");
+  if (!entry && !dates.length) return "";
+  // Ship only this guide's data and localized templates, not the app catalogue.
+  const messages = {};
+  for (const key of ["status.passed", "status.expected", "status.reopens", "status.due"]) messages[key] = t(key, lang);
+  const data = { id: b.id, entry, dates, lang, messages };
+  const status = programStatus(b.id, buildDay, entry, dates, lang);
+  const replacement = allBenefits.find(item => item.id === entry?.replacedBy);
+  const link = replacement ? ` <a href="/guides/${slugify(replacement.id)}"${status?.replacedBy ? "" : " hidden"}>${esc(replacement.name)}</a>` : "";
+  const asOf = lang === "fr" ? "En date du" : "As of";
+  return `<p class="status-badge${status ? ` status-${status.state}` : ""}" data-program-status="${esc(JSON.stringify(data))}" data-as-of="${buildDay}"${status ? "" : " hidden"}><span aria-hidden="true">◷ </span><noscript>${asOf} ${buildDay}: </noscript><span data-status-text>${esc(status?.text)}</span>${link}</p>`;
+}
+
 function benefitPage(b) {
   const slug = slugify(b.id);
   const canonical = `https://abilityfinder.ca/guides/${slug}`;
@@ -356,7 +375,7 @@ ${header(L)}
         <header class="detail-hero">
           <p class="eyebrow">${esc(L.level(b.level))} · ${esc(L.category(b.category))}</p>
           <h1 class="detail-title">${esc(b.name)}</h1>
-          ${STATUS[b.id] ? `<p class="status-badge status-${esc(STATUS[b.id].kind)}">${esc(STATUS[b.id].text)}</p>` : ""}
+          ${guideStatus(b, L.html.slice(0, 2))}
           <p class="detail-lede">${esc(b.summary)}</p>
         </header>
         ${(() => { const N = ctx.__NOTICES || {}; const n = benefitIsManitoba(b) ? N.MB : benefitIsQuebec(b) && N.QC ? (N.QC.fr || N.QC) : null; return n ? `<div class="callout province-notice" role="note"><div><b>${esc(n.title)}</b><p>${esc(n.lede)}</p><ul>${n.items.map((it) => `<li>${esc(it)}</li>`).join("")}</ul></div></div>` : ""; })()}

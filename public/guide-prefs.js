@@ -81,3 +81,16 @@ var DESIGN_V2 = true;
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", build, { once: true });
   else build();
 })();
+
+// The page can outlive both a deadline and the following reopening.
+document.addEventListener("DOMContentLoaded", function () {
+  const badge = document.querySelector("[data-program-status]");
+  if (!badge || !window.AbilityFinderProgramStatus) return;
+  const { id, entry, dates, lang, messages } = JSON.parse(badge.dataset.programStatus);
+  const status = AbilityFinderProgramStatus.programStatus(id, new Date(), entry, dates, lang, key => messages[key]);
+  badge.hidden = !status;
+  badge.className = status ? "status-badge status-" + status.state : "status-badge";
+  badge.querySelector("[data-status-text]").textContent = status ? status.text : "";
+  const link = badge.querySelector("a");
+  if (link) link.hidden = !status?.replacedBy;
+});

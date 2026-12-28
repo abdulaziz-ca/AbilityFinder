@@ -1,0 +1,29 @@
+https://www.finances.gouv.qc.ca/ministere/finances_publiques/indexation_regime_fiscal.asp
+Fetched 2026-12-28
+200 https://validate.perfdrive.com/dd26da74d57f6828700fdafa27530db9/?ssa=2658d6c7-fce0-4ddb-9ab0-746c1f914a28&ssb=22890262713&ssc=https%3A%2F%2Fwww.finances.gouv.qc.ca%2Fministere%2Ffinances_publiques%2Findexation_regime_fiscal.asp&ssi=9a22f315-cngn-424e-b833-9641ddc2f688&ssk=botmanager_support@radware.com&ssm=16341748644855081102193348264714&ssn=9acbfab53f773059a8993f19787aca9c0650d09d5846-f41d-4ac4-b25e3f&sso=a1ff4749-3918ec04e7aba2a72895aa666f97807416fa1a7593855baa&ssp=07558751581798462959179846451397134&ssq=49359498425784503655384257914151339241974&ssr=MTcyLjIxOS4xNzEuMw==&sst=Mozilla/5.0+(Macintosh;+Intel+Mac+OS+X+10_15_7)+AppleWebKit/537.36+(KHTML,+like+Gecko)+Chrome/143.0.0.0+Safari/537.36&ssu=&ssv=&ssw=&ssx=eyJfX3V6bWYiOiI3ZjkwMDBkMDlkNTg0Ni1mNDFkLTRhYzQtYjc0OS0zOTE4ZWMwNGU3YWIxLTE3OTg0ODQyNTcyMzYwLTAwNmNkZjAzMjA4ZThmODRmNWQxMCJ9 
+Radware Bot Manager Captcha
+Ministère des Finances | Protection contre les robots
+Protection contre les robots du ministère des Finances
+Nous joindre
+Protection contre les robots du ministère des Finances
+Nous nous excusons pour le désagrément...
+...mais votre activité et votre comportement sur ce site nous ont fait penser que vous êtes un robot.
+Remarque : Plusieurs raisons peuvent expliquer cette situation.
+Si vous tentez d'accéder à ce site en utilisant un réseau privé/proxy anonyme, veuillez le désactiver et réessayer d'accéder au site.
+En raison d'un comportement malveillant détecté précédemment provenant du réseau que vous utilisez, veuillez demander le déblocage du site.
+Veuillez résoudre ce CAPTCHA pour demander le déblocage du site
+Identifiant de l'incident : 9a22f315-cngn-424e-b833-9641ddc2f688
+© Gouvernement du Québec,
+LINKS
+https://d210stscommwafpto01.blob.core.windows.net/radware/botmanager/src/images/favicon/apple-icon-180x180.png
+https://d210stscommwafpto01.blob.core.windows.net/radware/botmanager/src/images/favicon/favicon-32x32.png
+https://d210stscommwafpto01.blob.core.windows.net/radware/botmanager/src/images/favicon/favicon-16x16.png
+https://d210stscommwafpto01.blob.core.windows.net/radware/botmanager/src/images/favicon/manifest.json
+https://d210stscommwafpto01.blob.core.windows.net/radware/botmanager/src/PIV/src/css/piv.css
+https://d210stscommwafpto01.blob.core.windows.net/radware/botmanager/src/css/bootstrap.min.css
+https://d210stscommwafpto01.blob.core.windows.net/radware/botmanager/src/css/sdg.css
+https://d210stscommwafpto01.blob.core.windows.net/radware/botmanager/src/css/botmanager.css
+https://www.quebec.ca/
+https://www.quebec.ca/gouvernement/ministere/finances/coordonnees-du-ministere/
+https://www.quebec.ca/gouvernement/ministeres-organismes/finances/
+https://www.quebec.ca/droit-auteur

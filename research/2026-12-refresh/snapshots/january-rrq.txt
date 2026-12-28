@@ -1,0 +1,325 @@
+https://www.retraitequebec.gouv.qc.ca/fr/montants-prestations-et-donnees-base
+Fetched 2026-12-28
+200 https://www.retraitequebec.gouv.qc.ca/fr/montants-prestations-et-donnees-base 
+Montants des prestations et données de base - Retraite Québec
+{
+atTop = window.scrollY { windowWidth = window.innerWidth });
+"
+>
+Retraite Québec
+Nous joindre
+English
+MENU
+Fermer menu principal
+Citoyens
+Union et séparation
+Enfants
+Travail
+Retraite et planification
+Invalidité
+Décès
+Mon dossier
+Professionnels et employeurs
+Nous joindre
+English
+Fil d'Ariane
+Accueil
+Montants des prestations et données de base
+Montants des prestations et données de base 2027
+Si vous recevez actuellement une prestation de Retraite Québec, visitez Mon dossier
+pour voir quels montants vous seront versés en 2027.
+Tout afficher
+Allocation famille
+Les montants de l’Allocation famille, du supplément pour l’achat de fournitures scolaires et des suppléments pour enfant handicapé, si vous y avez droit, peuvent être rajustés au coût de la vie chaque année.
+Montants annuels de l'Allocation famille maximaux et minimaux – 2027 Taux d'indexation des prestations au 1 er janvier 2027 3,15 %
+Allocation maximale
+Par enfant 3 165 $
+Famille monoparentale + 1 111 $
+Allocation minimale
+Par enfant 1 259 $
+Famille monoparentale + 444 $
+Montant annuel pour l'achat de fournitures scolaires – 2027 Supplément pour l'achat de fournitures scolaires 131 $
+Montants annuels pour un enfant handicapé – 2027 Supplément pour enfant handicapé 2 988 $
+Supplément pour enfant handicapé nécessitant des soins exceptionnels
+Palier 1 15 036 $
+Palier 2 9 996 $
+Le montant est également mis à jour chaque année en juillet selon :
+le nombre d'enfants à charge de moins de 18 ans qui habitent avec la famille;
+le nombre d'enfants en garde partagée ou exclusive;
+la situation conjugale (célibataire ou avec conjoint ou conjointe);
+le revenu familial (montant inscrit à la ligne 275 de la déclaration de revenus du Québec
+), établi selon l'une de ces situations : revenus additionnés des deux parents qui forment un couple;
+revenus additionnés des deux personnes qui forment une famille recomposée;
+le revenu personnel du parent, dans le cas d'une famille monoparentale.
+Il est possible de voir les nouveaux montants des versements chaque année à la mi-juin dans l'avis annuel déposé dans Mon dossier
+.
+Régime de rentes du Québec
+Données de base pour l'année 2027 Exemption générale 3 500 $
+Maximum des revenus de travail admissibles par année, aussi appelé maximum des gains admissibles (MGA) 76 700 $
+Maximum supplémentaire
+des revenus de travail admissibles par année, aussi appelé maximum supplémentaire des gains admissibles (MSGA) 87 400 $
+Taux de cotisation
+L'employeur et la salariée ou le salarié payent chacun la moitié de la cotisation au Régime. Les travailleurs et travailleuses autonomes payent les deux parts, c'est-à-dire celle de l'employeur et celle de la personne salariée.
+Sur les revenus compris entre 3 500 $ et 76 700 $
+Régime de base 10,60 %
+Régime supplémentaire 2,00 %
+Sur les revenus compris entre 76 700 $ et 87 400 $
+Régime supplémentaire 8,00 %
+Cotisation maximale pour le salarié ou la salariée et l'employeur
+Sur 73 200 $ (revenus compris entre 3 500 $ et 76 700 $ [ MGA ])
+Régime de base (5,3 %) 3 879,60 $
+Régime supplémentaire (1 %) 732,00 $
+Sur 10 700 $ (revenus compris entre 76 700 $ et 87 400 $ [MSGA])
+Régime supplémentaire (4 %) 428,00 $
+Cotisation maximale pour le travailleur ou la travailleuse autonome
+Sur 73 200 $ (revenus compris entre 3 500 $ et 76 700 $ [ MGA ])
+Régime de base (10,6 %) 7 759,20 $
+Régime supplémentaire (2 %) 1 464,00 $
+Sur 10 700 $ (revenus compris entre 76 700 $ et 87 400 $ [MSGA])
+Régime supplémentaire (8 %) 856,00 $
+Taux d'indexation des prestations au 1 er janvier 2027 2,7 %
+Montant maximal du versement unique Montant maximal de la prestation de décès 2 500 $
+Montants maximaux par mois Les sommes versées en vertu du régime supplémentaire sont incluses dans les maximums présentés et étaient à jour au 1 er janvier 2027. Rente de retraite Note 1
+à 65 ans (100 % de la rente maximale) 1 578,42 $ Voir la Note 2
+à 60 ans (64 % de la rente maximale) 1 010,19 $
+à 72 ans (158,8 % de la rente maximale) 2 506,53 $
+Prestations d'invalidité
+Rente d'invalidité pour les personnes de 18 à 59 ans 1 807,11 $
+Rente d'invalidité pour les personnes de 60 à 65 ans 626,91 $
+Montant additionnel pour invalidité destiné aux bénéficiaires de la rente de retraite 626,91 $
+Rente d'enfant de cotisant invalide 100,38 $
+Prestations de survivants
+Rente d'orphelin 316,12 $
+Rente de conjoint survivant
+Il s'agit de la rente calculée pour des cotisants et cotisantes qui ne recevaient pas la rente de retraite.
+Bénéficiaire ayant moins de 45 ans et n'étant pas invalide, sans enfant à charge 759,33 $
+Bénéficiaire ayant moins de 45 ans et n'étant pas invalide, avec enfant à charge 1 180,86 $
+Bénéficiaire ayant moins de 45 ans et étant invalide, avec ou sans enfant à charge 1 225,67 $
+Bénéficiaire de 45 à 64 ans 1 225,67 $
+Bénéficiaire de 65 ans ou plus 931,80 $
+Note 1 Pour connaître les calculs effectués par Retraite Québec au moment où elle établit le montant d’une rente de retraite, consultez la Méthode de calcul de la rente de retraite du Régime de rentes du Québec
+. Revenir à la référence
+Note 2 La rente de retraite maximale à 65 ans pour le régime de base est de 1 490,42 $. Revenir à la référence
+Régimes de retraite du secteur public ( RREGOP , RRPE , etc.)
+Données de base de 2027 Taux d'augmentation de l'indice des rentes (TAIR) (Ce taux est utilisé selon la formule d'indexation prévue pour chacun des régimes.) 2,70 %
+Maximum des gains admissibles (MGA) 76 700 $
+Exemption générale au RRQ 3 500 $
+Exemption du régime ( RREGOP , RRCE ) 19 175 $ Voir la (Note 1)
+Exemption du régime ( RRPE , RRAS ) 26 845 $
+Facteur de réduction ( RREGOP , RRCE ) 0,0144
+Taux de cotisation au :
+RREGOP et RRCE (S Voir la (Note 2)
+) 8,12 %
+RRCE (NS Voir la (Note 3)
+) 7,12 %
+RRCHCN S. O.
+RREFQ 0 %
+RREFQ (NS) 0 %
+RREM 4,11 %
+RRCJAJ S. O.
+RRCJQ 9 % et 1 % après 21,7 années
+RRMAN 9 %
+RRMSQ 11,50 %
+RRPE 11,23 %
+RRAS 11,23 %
+RRAPSC 10,73 %
+RRAPSC (QP Voir la (Note 4)
+) 11,73 % Voir la (Note 5)
+Salaire admissible maximum (SAMAX) :
+RREGOP , RRPE , RRE , RRF , RRCE Voir la (Note 6)
+, RREFQ , RRCHCN 229 012 $
+RRCJAJ 269 555 $
+RRCJQ 289 478 $
+RRMAN 231 047 $
+RRMSQ , RREM , RRMCM 202 167 $
+RRAPSC 221 342 $
+RRAS Voir la (Note 7)
+237 843 $
+Taux d'intérêt du régime du 1 er juin 2026 au 31 mai 2027 (établi en fonction des taux de rendement)
+RREGOP , RRCE 7,48 %
+RRAPSC 7,66 %
+RRPE , RRAS 7,54 %
+Taux d'intérêt administratif du 1 er juin 2026 au 31 mai 2027 (établi en fonction d'un indice externe) 2,77 %
+Montant annuel maximal de la rente donnant droit au paiement de sa valeur actuarielle 2 178 $
+Plafond REER 35 390 $
+Facteur d'équivalence (FE) maximum 35 790 $
+Plafond des prestations déterminées 4 043,33 $
+Plafond rachat d'années avant 1990 2 695,55 $
+Note 1 Il n'y a aucune cotisation à verser si le salaire est inférieur ou égal à 26 845 $, soit 35 % du MGA . Revenir à la référence
+Note 2 S : syndicable. Revenir à la référence
+Note 3 NS : non syndicable. Revenir à la référence
+Note 4 Personne qualifiée pour le RRAPSC qui occupe un emploi visé par le RREGOP ou le RRPE . Revenir à la référence
+Note 5 La cotisation salariale doit correspondre au moindre des montants suivants : [salaire admissible - le plus petit montant entre (salaire admissible x 25 %) et (25 % du MGA x service harmonisé)] x taux de cotisation. Revenir à la référence
+Note 6 Le salaire admissible maximum pour les années à 1,6 % est de 286 264 $. Revenir à la référence
+Note 7 Le salaire admissible maximum utilisé pour limiter la prestation pour les années à 2 % est de 202 167 $. Revenir à la référence
+Comptes de retraite immobilisés (CRI) et fonds de revenu viager (FRV)
+Données pour l'année 2027 Taux prescrit 2027 relatif au calcul du plafond du revenu viager pour les moins de 55 ans 6,75 %
+Maximum des gains admissibles (MGA) Voir la Note 1
+76 700 $
+Maximum de revenu temporaire (50 % du MGA ) 38 350 $
+Mensualité maximale de revenu temporaire pour les moins de 55 ans 3 195,83 $
+Note 1 Donnée utilisée pour établir des revenus ou des remboursements. Revenir à la référence
+Régimes de retraite des secteurs privé, municipal et universitaire
+Donnée pour l'année 2027 Maximum des gains admissibles (MGA) Voir la Note 1
+76 700 $
+Recherche d'une personne introuvable 30,85 $ pour chaque nom
+Droits exigibles par personne participante ou bénéficiaire À compter du 31 décembre 2026 13,75 $ par personne participante ou bénéficiaire
+La section tarification
+fournit les détails pour la déclaration annuelle de renseignements
+, l'enregistrement
+et la terminaison
+d'un régime de retraite.
+Note 1 Donnée utilisée pour établir des prestations ou des remboursements. Revenir à la référence
+Régimes volontaires d'épargne-retraite (RVER)
+Données pour l'année 2027 Taux de cotisation par défaut de la personne participante ( article 22 du Règlement sur les régimes volontaires d'épargne-retraite
+) 4 % du salaire brut
+Maximum des gains admissibles (MGA) Voir la Note 1
+76 700 $
+Recherche d'une personne introuvable 30,85 $ pour chaque nom
+Droits exigibles par personne participante à un RVER ou bénéficiaire d’un fonds de rentes viagères à paiements variables (RVPV) Déclaration annuelle au 31 décembre 2026 ( articles 5.2 et 5.3 du Règlement sur les régimes volontaires d'épargne-retraite
+) 6,75 $ par personne participante ou bénéficiaire
+Obligation de l'employeur visé Au plus tard le 31 décembre 2027 L'employeur doit offrir un RVER ou un autre régime permis par la Loi sur les régimes volontaires d'épargne-retraite s'il compte:
+au moins 5 employés visés le 31 décembre 2026, et
+10 employés visés ou plus le 30 juin 2027.
+Note 1 Donnée prise en compte pour des remboursements. Revenir à la référence
+À regarder
+Patientez
+Visionnez la
+vidéo
+sur notre chaîne YouTube.
+À consulter aussi
+Dates de paiement
+Montants des prestations et des données de base 2026
+Retraite Québec
+À propos de nous
+Programmes
+Déclaration de services
+Carrière
+Salle de presse
+ul]:tw-flex [&>ul]:tw-pl-0 [&>ul]:tw-flex-col tw-text-base tw-font-normal rq-menu-links">
+Services en ligne et outils
+Formulaires
+Publications
+Dates de paiement
+Montants des prestations
+ul]:tw-flex [&>ul]:tw-flex-col [&>ul]:tw-pl-0 tw-text-base rq-menu-links tw-mb-4">
+Nous joindre
+Infolettres
+Suivez-nous sur les médias sociaux
+Accessibilité
+Accès à l'information
+Plan du site
+Sécurité et Politique de confidentialité
+© Gouvernement du Québec
+Faites défiler vers le haut
+LINKS
+https://www.retraitequebec.gouv.qc.ca/fr/montants-prestations-et-donnees-base
+https://www.retraitequebec.gouv.qc.ca/sites/default/files/2026-05/og-1200-630-siteweb-rq.jpg
+https://challenges.cloudflare.com
+https://www.retraitequebec.gouv.qc.ca/profiles/custom/miza_wingsuit/themes/wingsuit/apps/drupal/favicon.ico
+https://www.retraitequebec.gouv.qc.ca/en/benefits-amounts-key-data
+https://www.retraitequebec.gouv.qc.ca/themes/contrib/stable/css/system/components/align.module.css?tq6kox
+https://www.retraitequebec.gouv.qc.ca/themes/contrib/stable/css/system/components/container-inline.module.css?tq6kox
+https://www.retraitequebec.gouv.qc.ca/themes/contrib/stable/css/system/components/clearfix.module.css?tq6kox
+https://www.retraitequebec.gouv.qc.ca/themes/contrib/stable/css/system/components/hidden.module.css?tq6kox
+https://www.retraitequebec.gouv.qc.ca/themes/contrib/stable/css/system/components/js.module.css?tq6kox
+https://www.retraitequebec.gouv.qc.ca/modules/custom/rtqe_core/assets/css/external_links.css?tq6kox
+https://www.retraitequebec.gouv.qc.ca/modules/contrib/ckeditor_tooltips/css/front-end-minimal.css?tq6kox
+https://www.retraitequebec.gouv.qc.ca/modules/contrib/ckeditor_tooltips/css/front-end.css?tq6kox
+https://www.retraitequebec.gouv.qc.ca/modules/contrib/ckeditor_tooltips/css/tippy-scale.css?tq6kox
+https://www.retraitequebec.gouv.qc.ca/modules/contrib/ckeditor_tooltips/css/tippy-overrides.css?tq6kox
+https://www.retraitequebec.gouv.qc.ca/core/modules/layout_discovery/layouts/onecol/onecol.css?tq6kox
+https://www.retraitequebec.gouv.qc.ca/modules/contrib/sitewide_alert/css/sitewide_alert.css?tq6kox
+https://www.retraitequebec.gouv.qc.ca/profiles/custom/miza_wingsuit/themes/wingsuit/dist/app-drupal/vendors/bootstrap.css?tq6kox
+https://www.retraitequebec.gouv.qc.ca/profiles/custom/miza_wingsuit/themes/wingsuit/dist/app-drupal/tokens.css?tq6kox
+https://www.retraitequebec.gouv.qc.ca/profiles/custom/miza_wingsuit/themes/wingsuit/dist/app-drupal/rich-text.css?tq6kox
+https://www.retraitequebec.gouv.qc.ca/profiles/custom/miza_wingsuit/themes/wingsuit/dist/app-drupal/forms.css?tq6kox
+https://www.retraitequebec.gouv.qc.ca/profiles/custom/miza_wingsuit/themes/wingsuit/dist/app-drupal/image.css?tq6kox
+https://www.retraitequebec.gouv.qc.ca/profiles/custom/miza_wingsuit/themes/wingsuit/dist/app-drupal/menu-primary.css?tq6kox
+https://www.retraitequebec.gouv.qc.ca/profiles/custom/miza_wingsuit/themes/wingsuit/dist/app-drupal/header.css?tq6kox
+https://www.retraitequebec.gouv.qc.ca/profiles/custom/miza_wingsuit/themes/wingsuit/dist/app-drupal/slide.css?tq6kox
+https://www.retraitequebec.gouv.qc.ca/profiles/custom/miza_wingsuit/themes/wingsuit/dist/app-drupal/font.css?tq6kox
+https://www.retraitequebec.gouv.qc.ca/profiles/custom/miza_wingsuit/themes/wingsuit/dist/app-drupal/accordion.css?tq6kox
+https://www.retraitequebec.gouv.qc.ca/profiles/custom/miza_wingsuit/themes/wingsuit/dist/app-drupal/tiles.css?tq6kox
+https://www.retraitequebec.gouv.qc.ca/profiles/custom/miza_wingsuit/themes/wingsuit/dist/app-drupal/button.css?tq6kox
+https://www.retraitequebec.gouv.qc.ca/profiles/custom/miza_wingsuit/themes/wingsuit/dist/app-drupal/submenu.css?tq6kox
+https://www.retraitequebec.gouv.qc.ca/profiles/custom/miza_wingsuit/themes/wingsuit/dist/app-drupal/filters.css?tq6kox
+https://www.retraitequebec.gouv.qc.ca/profiles/custom/miza_wingsuit/themes/wingsuit/dist/app-drupal/employer-guide.css?tq6kox
+https://www.retraitequebec.gouv.qc.ca/profiles/custom/miza_wingsuit/themes/wingsuit/dist/app-drupal/publication-html.css?tq6kox
+https://www.retraitequebec.gouv.qc.ca/profiles/custom/miza_wingsuit/themes/wingsuit/dist/app-drupal/rq-explications.css?tq6kox
+https://www.retraitequebec.gouv.qc.ca/profiles/custom/miza_wingsuit/themes/wingsuit/dist/app-drupal/migration-b4.css?tq6kox
+https://www.retraitequebec.gouv.qc.ca/profiles/custom/miza_wingsuit/themes/wingsuit/dist/app-drupal/to-consult.css?tq6kox
+https://www.retraitequebec.gouv.qc.ca/profiles/custom/miza_wingsuit/themes/wingsuit/dist/app-drupal/table.css?tq6kox
+https://www.retraitequebec.gouv.qc.ca/profiles/custom/miza_wingsuit/themes/wingsuit/dist/app-drupal/webinars.css?tq6kox
+https://www.retraitequebec.gouv.qc.ca/profiles/custom/miza_wingsuit/themes/wingsuit/source/default/tokens/rq-components/google-cse.css?tq6kox
+https://use.typekit.net/pwc4ncl.css
+https://www.retraitequebec.gouv.qc.ca/fr
+https://www.retraitequebec.gouv.qc.ca/fr/nous-joindre
+https://www.retraitequebec.gouv.qc.ca/fr/citoyens/union-et-separation
+https://www.retraitequebec.gouv.qc.ca/fr/citoyens/enfants
+https://www.retraitequebec.gouv.qc.ca/fr/citoyens/travail
+https://www.retraitequebec.gouv.qc.ca/fr/citoyens/retraite-et-planification
+https://www.retraitequebec.gouv.qc.ca/fr/citoyens/invalidite
+https://www.retraitequebec.gouv.qc.ca/fr/citoyens/deces
+https://www.retraitequebec.gouv.qc.ca/fr/services-ligne-et-outils/dossier
+https://www.retraitequebec.gouv.qc.ca/fr/professionnels-et-employeurs
+https://www.retraitequebec.gouv.qc.ca/fr/enfants/allocation-famille/Pages/declaration-revenus.aspx
+https://www.retraitequebec.gouv.qc.ca/fr/services/services_en_ligne/mon_dossier_regie/Pages/mon_dossier_regie.aspx
+https://www.retraitequebec.gouv.qc.ca/fr/landing/indexation/comprendre-indexation-rentes-rrq/Pages/comprendre-indexation-rentes-rrq.aspx
+https://www.retraitequebec.gouv.qc.ca/fr/programmes/regime_rentes/Pages/regime-supplementaire.aspx
+https://www.retraitequebec.gouv.qc.ca/fr/montants-prestations-et-donnees-base#note1
+https://www.retraitequebec.gouv.qc.ca/fr/montants-prestations-et-donnees-base#note2
+https://www.retraitequebec.gouv.qc.ca/fr/publications/programmes/regime-rentes-quebec-rrq/retraite/methode-calcul-rente-retraite-regime-rentes-quebec
+https://www.retraitequebec.gouv.qc.ca/fr/montants-prestations-et-donnees-base#_note1
+https://www.retraitequebec.gouv.qc.ca/fr/montants-prestations-et-donnees-base#_note2
+https://www.retraitequebec.gouv.qc.ca/fr/montants-prestations-et-donnees-base#note4
+https://www.retraitequebec.gouv.qc.ca/fr/montants-prestations-et-donnees-base#note5
+https://www.retraitequebec.gouv.qc.ca/fr/montants-prestations-et-donnees-base#note6
+https://www.retraitequebec.gouv.qc.ca/fr/montants-prestations-et-donnees-base#note09
+https://www.retraitequebec.gouv.qc.ca/fr/montants-prestations-et-donnees-base#note10
+https://www.retraitequebec.gouv.qc.ca/fr/montants-prestations-et-donnees-base#note11
+https://www.retraitequebec.gouv.qc.ca/fr/montants-prestations-et-donnees-base#note12
+https://www.retraitequebec.gouv.qc.ca/fr/montants-prestations-et-donnees-base#_note4
+https://www.retraitequebec.gouv.qc.ca/fr/montants-prestations-et-donnees-base#_note5
+https://www.retraitequebec.gouv.qc.ca/fr/montants-prestations-et-donnees-base#_note6
+https://www.retraitequebec.gouv.qc.ca/fr/montants-prestations-et-donnees-base#_note09
+https://www.retraitequebec.gouv.qc.ca/fr/montants-prestations-et-donnees-base#_note10
+https://www.retraitequebec.gouv.qc.ca/fr/montants-prestations-et-donnees-base#_note11
+https://www.retraitequebec.gouv.qc.ca/fr/montants-prestations-et-donnees-base#_note12
+https://www.retraitequebec.gouv.qc.ca/fr/montants-prestations-et-donnees-base#note13
+https://www.retraitequebec.gouv.qc.ca/fr/montants-prestations-et-donnees-base#_note13
+https://www.retraitequebec.gouv.qc.ca/fr/montants-prestations-et-donnees-base#note14
+https://www.retraitequebec.gouv.qc.ca/fr/administrateur/tarification/Pages/tarification.aspx
+https://www.retraitequebec.gouv.qc.ca/fr/administrateur/tarification/Pages/tarification.aspx#dar
+https://www.retraitequebec.gouv.qc.ca/fr/administrateur/tarification/Pages/tarification.aspx#nouveau_avec
+https://www.retraitequebec.gouv.qc.ca/fr/administrateur/tarification/Pages/tarification.aspx#_terminaison_d_un_r_gime_de_retraite
+https://www.retraitequebec.gouv.qc.ca/fr/montants-prestations-et-donnees-base#_note14
+http://legisquebec.gouv.qc.ca/fr/ShowDoc/cr/R-17.0.1%2c%20r.%203/#se:22
+https://www.retraitequebec.gouv.qc.ca/fr/montants-prestations-et-donnees-base#note15
+https://www.legisquebec.gouv.qc.ca/fr/document/rc/R-17.0.1,%20r.%203?langCont=fr#se:5_2
+https://www.retraitequebec.gouv.qc.ca/fr/montants-prestations-et-donnees-base#_note15
+https://www.youtube.com/watch?v=lbBz2So9K9k
+https://www.retraitequebec.gouv.qc.ca/fr/dates-de-paiement/Pages/dates-de-paiement.aspx
+https://www.retraitequebec.gouv.qc.ca/fr/montants-prestations-et-donnees-base-2026
+https://www.retraitequebec.gouv.qc.ca/fr/propos-nous
+https://www.retraitequebec.gouv.qc.ca/fr/programmes
+https://www.retraitequebec.gouv.qc.ca/fr/declaration-services-citoyennes-et-citoyens
+https://www.retraitequebec.gouv.qc.ca/fr/carriere/choisir-retraite-quebec
+https://www.retraitequebec.gouv.qc.ca/fr/communiques-de-presse
+https://www.retraitequebec.gouv.qc.ca/fr/services-ligne-et-outils
+https://www.retraitequebec.gouv.qc.ca/fr/formulaires
+https://www.retraitequebec.gouv.qc.ca/fr/publications
+https://www.retraitequebec.gouv.qc.ca/fr/dates-paiement
+https://www.retraitequebec.gouv.qc.ca/fr/informez-vous
+https://www.facebook.com/RetraiteQuebec/
+https://www.linkedin.com/company/retraitequ%C3%A9bec/
+https://www.instagram.com/retraite_quebec/
+https://twitter.com/RetraiteQuebec
+https://www.youtube.com/c/retraitequebec
+https://www.retraitequebec.gouv.qc.ca/fr/propos-nous/retraite-quebec-certifiee-entreprise-sante-elite
+https://www.retraitequebec.gouv.qc.ca/fr/politique-accessibilite
+https://www.retraitequebec.gouv.qc.ca/fr/acces-information
+https://www.retraitequebec.gouv.qc.ca/fr/plan-site
+https://www.retraitequebec.gouv.qc.ca/fr/securite-et-politique-confidentialite
+https://www.retraitequebec.gouv.qc.ca/fr/droits-auteur
+https://www.retraitequebec.gouv.qc.ca/fr/montants-prestations-et-donnees-base#top-content

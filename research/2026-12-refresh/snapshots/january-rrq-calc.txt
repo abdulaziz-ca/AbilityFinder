@@ -1,0 +1,165 @@
+https://www.retraitequebec.gouv.qc.ca/fr/invalidite/prestations-invalidite-rrq/Pages/calcul-rente-invalidite-rrq.aspx
+Fetched 2026-12-28
+200 https://www.retraitequebec.gouv.qc.ca/fr/citoyens/invalidite/prestations-invalidite-regime-rentes-quebec/calcul-rente-invalidite-regime-rentes-quebec 
+Calcul de votre rente d’invalidité du Régime de rentes du Québec - Retraite Québec
+{
+atTop = window.scrollY { windowWidth = window.innerWidth });
+"
+>
+Retraite Québec
+Nous joindre
+English
+MENU
+Fermer menu principal
+Citoyens
+Union et séparation
+Enfants
+Travail
+Retraite et planification
+Invalidité
+Décès
+Mon dossier
+Professionnels et employeurs
+Nous joindre
+English
+Fil d'Ariane
+Accueil
+Citoyens
+Invalidité
+Prestations d’invalidité du Régime de rentes du Québec
+Calcul de votre rente d’invalidité du Régime de rentes du Québec
+Prestations d’invalidité du Régime de rentes du Québec
+Prestations d’invalidité du Régime de rentes du Québec
+Rente d'invalidité
+Rente d’enfant de cotisant invalide
+Revenu de travail et prestations d'invalidité
+Demander des prestations d’invalidité
+Calcul de votre rente d'invalidité du Régime de rentes du Québec
+Une partie de votre rente d'invalidité du Régime de rentes du Québec (RRQ) est calculée selon les revenus de travail inscrits à votre dossier au
+RRQ . Ceux-ci apparaissent sur le
+relevé de participation au
+RRQ
+que vous trouverez dans Mon dossier.
+Les revenus de travail qui servent au calcul de votre rente sont ceux que vous avez gagnés entre le mois de votre 18 e anniversaire et la fin du mois avant le début du versement de votre rente d'invalidité.
+Vos revenus qui dépassent
+​3 500 $ par année sont pris en compte dans ce calcul. Cependant, si vous n'avez pas travaillé durant une année, cela pourrait faire baisser la moyenne utilisée pour calculer votre rente.
+Si vos revenus de l'année sont plus élevés que le
+maximum des revenus de travail admissibles
+, ce maximum sera utilisé pour calculer votre rente.
+Quels revenus sont exclus du calcul de votre rente d'invalidité du RRQ ?
+Nous excluons du calcul de votre rente les mois où vous avez eu droit, selon le cas, à :
+une rente d'invalidité du Régime de rentes du Québec ou du Régime de pensions du Canada;
+une indemnité de remplacement du revenu non réduite de la Commission des normes, de l'équité, de la santé et de la sécurité du travail (CNESST) pendant au moins 24 mois de suite;
+des prestations familiales du Québec ou du Canada pour un enfant de moins de 7 ans. Cette période peut parfois se prolonger jusqu'à la fin de l'année où l'enfant atteint 18 ans. C'est le cas si vous recevez pour cet enfant un supplément pour enfant handicapé nécessitant des soins exceptionnels (SEHNSE).
+De plus, si cela vous avantage, nous excluons de ce calcul les mois où vous avez gagné des revenus de travail plus faibles pendant ces mêmes périodes.
+Nous pouvons aussi enlever du calcul de votre rente jusqu'à 15 % de vos revenus de travail les plus faibles.
+Pourquoi ces revenus sont-ils exclus du calcul de votre rente?
+Tout simplement pour faire augmenter la moyenne utilisée pour calculer votre rente. Si ces revenus étaient pris en compte, votre rente pourrait être moins élevée.
+À consulter aussi
+Rente d'invalidité du Régime de rentes du Québec
+Retraite Québec
+À propos de nous
+Programmes
+Déclaration de services
+Carrière
+Salle de presse
+ul]:tw-flex [&>ul]:tw-pl-0 [&>ul]:tw-flex-col tw-text-base tw-font-normal rq-menu-links">
+Services en ligne et outils
+Formulaires
+Publications
+Dates de paiement
+Montants des prestations
+ul]:tw-flex [&>ul]:tw-flex-col [&>ul]:tw-pl-0 tw-text-base rq-menu-links tw-mb-4">
+Nous joindre
+Infolettres
+Suivez-nous sur les médias sociaux
+Accessibilité
+Accès à l'information
+Plan du site
+Sécurité et Politique de confidentialité
+© Gouvernement du Québec
+Faites défiler vers le haut
+LINKS
+https://www.retraitequebec.gouv.qc.ca/fr/citoyens/invalidite/prestations-invalidite-regime-rentes-quebec/calcul-rente-invalidite-regime-rentes-quebec
+https://www.retraitequebec.gouv.qc.ca/sites/default/files/2026-05/og-1200-630-siteweb-rq.jpg
+https://challenges.cloudflare.com
+https://www.retraitequebec.gouv.qc.ca/profiles/custom/miza_wingsuit/themes/wingsuit/apps/drupal/favicon.ico
+https://www.retraitequebec.gouv.qc.ca/en/citizens/disability/disability-benefits-quebec-pension-plan/calculation-your-disability-pension-quebec-pension-plan
+https://www.retraitequebec.gouv.qc.ca/themes/contrib/stable/css/system/components/align.module.css?tq6kox
+https://www.retraitequebec.gouv.qc.ca/themes/contrib/stable/css/system/components/container-inline.module.css?tq6kox
+https://www.retraitequebec.gouv.qc.ca/themes/contrib/stable/css/system/components/clearfix.module.css?tq6kox
+https://www.retraitequebec.gouv.qc.ca/themes/contrib/stable/css/system/components/hidden.module.css?tq6kox
+https://www.retraitequebec.gouv.qc.ca/themes/contrib/stable/css/system/components/js.module.css?tq6kox
+https://www.retraitequebec.gouv.qc.ca/themes/contrib/stable/css/filter/filter.caption.css?tq6kox
+https://www.retraitequebec.gouv.qc.ca/modules/contrib/entity_embed/css/entity_embed.filter.caption.css?tq6kox
+https://www.retraitequebec.gouv.qc.ca/modules/custom/rtqe_core/assets/css/external_links.css?tq6kox
+https://www.retraitequebec.gouv.qc.ca/modules/contrib/ckeditor_tooltips/css/front-end-minimal.css?tq6kox
+https://www.retraitequebec.gouv.qc.ca/modules/contrib/ckeditor_tooltips/css/front-end.css?tq6kox
+https://www.retraitequebec.gouv.qc.ca/modules/contrib/ckeditor_tooltips/css/tippy-scale.css?tq6kox
+https://www.retraitequebec.gouv.qc.ca/modules/contrib/ckeditor_tooltips/css/tippy-overrides.css?tq6kox
+https://www.retraitequebec.gouv.qc.ca/core/modules/layout_discovery/layouts/onecol/onecol.css?tq6kox
+https://www.retraitequebec.gouv.qc.ca/modules/contrib/sitewide_alert/css/sitewide_alert.css?tq6kox
+https://www.retraitequebec.gouv.qc.ca/profiles/custom/miza_wingsuit/themes/wingsuit/dist/app-drupal/vendors/bootstrap.css?tq6kox
+https://www.retraitequebec.gouv.qc.ca/profiles/custom/miza_wingsuit/themes/wingsuit/dist/app-drupal/tokens.css?tq6kox
+https://www.retraitequebec.gouv.qc.ca/profiles/custom/miza_wingsuit/themes/wingsuit/dist/app-drupal/rich-text.css?tq6kox
+https://www.retraitequebec.gouv.qc.ca/profiles/custom/miza_wingsuit/themes/wingsuit/dist/app-drupal/forms.css?tq6kox
+https://www.retraitequebec.gouv.qc.ca/profiles/custom/miza_wingsuit/themes/wingsuit/dist/app-drupal/image.css?tq6kox
+https://www.retraitequebec.gouv.qc.ca/profiles/custom/miza_wingsuit/themes/wingsuit/dist/app-drupal/menu-primary.css?tq6kox
+https://www.retraitequebec.gouv.qc.ca/profiles/custom/miza_wingsuit/themes/wingsuit/dist/app-drupal/header.css?tq6kox
+https://www.retraitequebec.gouv.qc.ca/profiles/custom/miza_wingsuit/themes/wingsuit/dist/app-drupal/slide.css?tq6kox
+https://www.retraitequebec.gouv.qc.ca/profiles/custom/miza_wingsuit/themes/wingsuit/dist/app-drupal/font.css?tq6kox
+https://www.retraitequebec.gouv.qc.ca/profiles/custom/miza_wingsuit/themes/wingsuit/dist/app-drupal/accordion.css?tq6kox
+https://www.retraitequebec.gouv.qc.ca/profiles/custom/miza_wingsuit/themes/wingsuit/dist/app-drupal/tiles.css?tq6kox
+https://www.retraitequebec.gouv.qc.ca/profiles/custom/miza_wingsuit/themes/wingsuit/dist/app-drupal/button.css?tq6kox
+https://www.retraitequebec.gouv.qc.ca/profiles/custom/miza_wingsuit/themes/wingsuit/dist/app-drupal/submenu.css?tq6kox
+https://www.retraitequebec.gouv.qc.ca/profiles/custom/miza_wingsuit/themes/wingsuit/dist/app-drupal/filters.css?tq6kox
+https://www.retraitequebec.gouv.qc.ca/profiles/custom/miza_wingsuit/themes/wingsuit/dist/app-drupal/employer-guide.css?tq6kox
+https://www.retraitequebec.gouv.qc.ca/profiles/custom/miza_wingsuit/themes/wingsuit/dist/app-drupal/publication-html.css?tq6kox
+https://www.retraitequebec.gouv.qc.ca/profiles/custom/miza_wingsuit/themes/wingsuit/dist/app-drupal/rq-explications.css?tq6kox
+https://www.retraitequebec.gouv.qc.ca/profiles/custom/miza_wingsuit/themes/wingsuit/dist/app-drupal/migration-b4.css?tq6kox
+https://www.retraitequebec.gouv.qc.ca/profiles/custom/miza_wingsuit/themes/wingsuit/dist/app-drupal/to-consult.css?tq6kox
+https://www.retraitequebec.gouv.qc.ca/profiles/custom/miza_wingsuit/themes/wingsuit/dist/app-drupal/table.css?tq6kox
+https://www.retraitequebec.gouv.qc.ca/profiles/custom/miza_wingsuit/themes/wingsuit/dist/app-drupal/webinars.css?tq6kox
+https://www.retraitequebec.gouv.qc.ca/profiles/custom/miza_wingsuit/themes/wingsuit/source/default/tokens/rq-components/google-cse.css?tq6kox
+https://use.typekit.net/pwc4ncl.css
+https://www.retraitequebec.gouv.qc.ca/fr
+https://www.retraitequebec.gouv.qc.ca/fr/nous-joindre
+https://www.retraitequebec.gouv.qc.ca/fr/citoyens/union-et-separation
+https://www.retraitequebec.gouv.qc.ca/fr/citoyens/enfants
+https://www.retraitequebec.gouv.qc.ca/fr/citoyens/travail
+https://www.retraitequebec.gouv.qc.ca/fr/citoyens/retraite-et-planification
+https://www.retraitequebec.gouv.qc.ca/fr/citoyens/invalidite
+https://www.retraitequebec.gouv.qc.ca/fr/citoyens/deces
+https://www.retraitequebec.gouv.qc.ca/fr/services-ligne-et-outils/dossier
+https://www.retraitequebec.gouv.qc.ca/fr/professionnels-et-employeurs
+https://www.retraitequebec.gouv.qc.ca/fr/citoyens/invalidite/prestations-invalidite-regime-rentes-quebec
+https://www.retraitequebec.gouv.qc.ca/fr/citoyens/invalidite/prestations-invalidite-regime-rentes-quebec/rente-invalidite
+https://www.retraitequebec.gouv.qc.ca/fr/citoyens/invalidite/prestations-invalidite-regime-rentes-quebec/rente-enfant-cotisant-invalide
+https://www.retraitequebec.gouv.qc.ca/fr/citoyens/invalidite/prestations-invalidite-regime-rentes-quebec/revenu-travail-et-prestations-invalidite
+https://www.retraitequebec.gouv.qc.ca/fr/citoyens/invalidite/prestations-invalidite-regime-rentes-quebec/demander-prestations-invalidite
+https://www.retraitequebec.gouv.qc.ca/fr/services-en-ligne-outils/Pages/releve-de-participation.aspx
+https://www.retraitequebec.gouv.qc.ca/fr/programmes/regime_rentes/travail_cotisations/Pages/revenus-de-travail-admissibles-et-cotisations.aspx
+https://www.retraitequebec.gouv.qc.ca/fr/invalidite/prestations-invalidite-rrq/Pages/rente-invalidite-rrq.aspx
+https://www.retraitequebec.gouv.qc.ca/fr/propos-nous
+https://www.retraitequebec.gouv.qc.ca/fr/programmes
+https://www.retraitequebec.gouv.qc.ca/fr/declaration-services-citoyennes-et-citoyens
+https://www.retraitequebec.gouv.qc.ca/fr/carriere/choisir-retraite-quebec
+https://www.retraitequebec.gouv.qc.ca/fr/communiques-de-presse
+https://www.retraitequebec.gouv.qc.ca/fr/services-ligne-et-outils
+https://www.retraitequebec.gouv.qc.ca/fr/formulaires
+https://www.retraitequebec.gouv.qc.ca/fr/publications
+https://www.retraitequebec.gouv.qc.ca/fr/dates-paiement
+https://www.retraitequebec.gouv.qc.ca/fr/montants-prestations-et-donnees-base
+https://www.retraitequebec.gouv.qc.ca/fr/informez-vous
+https://www.facebook.com/RetraiteQuebec/
+https://www.linkedin.com/company/retraitequ%C3%A9bec/
+https://www.instagram.com/retraite_quebec/
+https://twitter.com/RetraiteQuebec
+https://www.youtube.com/c/retraitequebec
+https://www.retraitequebec.gouv.qc.ca/fr/propos-nous/retraite-quebec-certifiee-entreprise-sante-elite
+https://www.retraitequebec.gouv.qc.ca/fr/politique-accessibilite
+https://www.retraitequebec.gouv.qc.ca/fr/acces-information
+https://www.retraitequebec.gouv.qc.ca/fr/plan-site
+https://www.retraitequebec.gouv.qc.ca/fr/securite-et-politique-confidentialite
+https://www.retraitequebec.gouv.qc.ca/fr/droits-auteur
+https://www.retraitequebec.gouv.qc.ca/fr/citoyens/invalidite/prestations-invalidite-regime-rentes-quebec/calcul-rente-invalidite-regime-rentes-quebec#top-content

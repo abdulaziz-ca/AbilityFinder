@@ -165,11 +165,13 @@
   /* evaluated: [{ b, r }] already limited to the person's results scope.
      received: benefit ids the person says they already get (validated by the
      caller). Returns new arrays; the inputs are not modified. */
-  function classifyResults(evaluated, answers, received = []) {
-    const out = { g0: [], g1: [], g2: [], g3: [], no: [] };
+  function classifyResults(evaluated, answers, received = [], isUnavailable = () => false) {
+    const out = { g0: [], g1: [], g2: [], g3: [], paused: [], no: [] };
     for (const e of evaluated) {
       const group = groupOf(e, answers, received);
-      if (group === "g2") out.g2.push({ ...e, situation: situationFor(e.r, answers) });
+      // Keep recipients and nonmatches in their own groups. Intake never changes r.
+      if (group !== "g0" && group !== "no" && isUnavailable(e.b.id)) out.paused.push(e);
+      else if (group === "g2") out.g2.push({ ...e, situation: situationFor(e.r, answers) });
       else if (group === "g3") out.g3.push({ ...e, reason: laterReason(e, answers) });
       else out[group].push(e);
     }

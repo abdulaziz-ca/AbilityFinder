@@ -1,0 +1,281 @@
+https://www.grt.ca/mobilityplus/taxi-coupons/
+Fetched 2026-12-28
+200 https://www.grt.ca/mobilityplus/taxi-coupons/ 
+Taxi coupons | Grand River Transit
+This website uses cookies to enhance usability and provide you with a more personal experience. By using this website, you agree to our use of cookies as explained in our Privacy Policy
+.
+Agree
+Winter service change
+Winter service starts on Monday, Jan. 4. View details
+.
+Close alert
+Winter holiday service
+Winter holiday service runs Dec. 21 to Jan. 3. View details
+.
+Close alert
+Skip to main content
+Skip to footer
+Grand River Transit
+Menu
+Schedules and Maps
+Expand sub pages Schedules and Maps
+Alerts and detours
+Bus and train schedules
+Holiday service
+Late night service
+Maps
+Fares and Payment
+Expand sub pages Fares and Payment
+Affordable transit program
+Fare prices
+GO Transit customers
+How to pay your fare
+Older adult day pass
+Tickets and passes
+Where to buy
+Rider Info
+Expand sub pages Rider Info
+Accessibility on buses and trains
+Connect with other transit services
+Get there with GRT
+How to ride
+Lost and found
+Plan your trip
+Transit support person program
+Travel training
+TravelWise
+Winter and snow clearing
+MobilityPLUS
+Expand sub pages MobilityPLUS
+Accessibility on buses and trains
+Apply for MobilityPLUS
+MobilityPLUS booking, riding and notifications
+Specialized transit services for township residents
+Taxi coupons
+Transit support person program
+Travel training
+About GRT
+Expand sub pages About GRT
+About us
+Advertising on GRT
+Career opportunities
+Contact us
+GRT blog
+Media and filming requests
+News
+Open data
+Plans and projects
+Policies
+Public art installations
+Ridership and performance
+Transit customer panel
+Quick links
+Reload your fare card
+Expand Search
+Grand River Transit
+MobilityPLUS
+Taxi coupons
+Taxi coupons
+Section Menu
+MobilityPLUS customers who live and travel in Cambridge, Kitchener and Waterloo can purchase taxi coupons. Taxi coupons can be used to pay for taxi trips taken within the boundaries of the three cities.
+Taxi coupon books have coupons that represent a cash value. When a taxi is called and arrives at the scheduled pick-up location, a MobilityPLUS customer can pay for their ride using the coupons in the book. Taxi coupons cannot be used for travel within the townships and customers on MobilityPLUS North Dumfries or Kiwanis Transit services are not eligible for taxi coupons.
+Taxi coupons are for the personal use of the MobilityPLUS customer. Coupons cannot be resold or transferred to anyone else. Proven abuse of this policy will result in taxi coupon privileges being revoked. Lost or stolen taxi coupons will not be reimbursed.
+Taxi coupon book
+Buying coupon books
+Using taxi coupons
+Questions or concerns
+A taxi coupon book
+Contains $5, $2 and $1 coupons that add up to a total value of $60
+Is sold to MobilityPLUS customers for $30
+Has holes punched to identify each coupon value
+Does not expire and is not refundable
+Buying taxi coupon books
+Customers may purchase up to 30 coupon books between January 1 and December 31. Customers with seasonal eligibility may only purchase during active registration periods.
+Taxi coupon orders of three books or fewer will be sent via Canada Post. GRT is not responsible for any orders that are lost or delayed by Canada Post. Orders of four books or more will be sent by courier and will be delivered between 9 a.m. and 5 p.m. You will have to be home between those hours to accept the delivery.
+By telephone
+519-585-7597 ext. 7347 Monday to Friday: 8:30 a.m.-4 p.m. A valid credit card is required for purchase by telephone.
+In person
+GRT customer service locations
+By mail
+Send a cheque payable to: Region of Waterloo 250 Strasburg Rd. Kitchener, ON, N2E 3M6 Write your MobilityPLUS ID number on the front. Please allow two weeks for delivery.
+Using taxi coupons
+Arranging a ride
+You must tell the taxi company:
+You are using taxi coupons
+If you use a mobility device so that a suitable vehicle can be arranged
+Cambridge: Golden Triangle Taxi
+Kitchener and Waterloo: City Cabs
+United Taxi
+Waterloo Taxi
+Paying the taxi driver
+Use your taxi coupons to pay the fare shown on the meter. If the meter fare is not an even dollar amount then you pay the extra amount in coins. For example, a $5.80 fare is paid with five dollars in coupons and 80 cents cash. The driver will not provide change from taxi coupons.
+Tipping is at your discretion. If you wish to tip the driver, you must do so with your own money, not with taxi coupons.
+Others may travel with you, up to the capacity of the vehicle, at no extra cost.
+If you are travelling outside of Cambridge, Kitchener or Waterloo, you can only use taxi coupons to pay for the portion of your trip that occurs within the three cities. Beyond that, you will be required to pay using cash, credit or debit for the remaining portion of the fare.
+Questions or concerns
+About the taxi service, contact the taxi company manager directly
+About the taxi coupon program, complete the GRT customer feedback form
+or call GRT customer service
+MobilityPLUS
+Taxi coupons
+Toggle Menu Html.Raw(currentTopLevel.Value ("subNavigationLinkText")).ToString() : currentTopLevel.Name)
+Taxi coupons
+View Full Menu
+Toggle Menu Taxi coupons
+Accessibility on buses and trains
+Apply for MobilityPLUS
+MobilityPLUS booking, riding and notifications
+Toggle Section
+Booking MobilityPLUS trips
+Toggle Section
+Online booking
+Ride notifications
+Riding and paying your fare
+Cancellation and no-show policy
+Specialized transit services for township residents
+Transit support person program
+Travel training
+Contact Us
+Grand River Transit 250 Strasburg Rd Kitchener, ON N2E 3M6 Phone: 519-585-7555
+Contact Us
+Grand River Transit 250 Strasburg Rd Kitchener, ON N2E 3M6 Phone: 519-585-7555
+Customer feedback form
+Resources
+Sitemap
+Accessibility
+Privacy Policy
+Alerts
+Connect With Us
+Facebook
+Twitter/X
+Instagram
+LinkedIn
+YouTube
+© 2026 Grand River Transit
+Made with
+Govstack
+Back to top
+I want to...
+Apply for the Affordable Transit Program
+Apply for MobilityPLUS
+Find PDF schedules
+See the schedule for my route
+See next departures from my stop
+Report an issue
+Find a lost item
+Reload a fare card online
+LINKS
+https://www.google-analytics.com
+https://fonts.googleapis.com
+https://fonts.gstatic.com
+https://www.gstatic.com
+https://www.google.com
+https://www.grt.ca/css/GOV/icons/ionicons.woff2?v=4.5.4
+https://www.grt.ca/css/GOV/icons/ionicons.woff?v=4.5.4
+https://www.grt.ca/mobilityplus/taxi-coupons/
+https://www.grt.ca/sb/sitebuilder-ltr-css-bundle.css.v1-11-1-0
+https://www.grt.ca/sb/sitebuilder-css-bundle.css.v1-11-1-0
+https://www.grt.ca/sb/sitebuilder-css-small-bundle.css.v1-11-1-0
+https://www.grt.ca/sb/sitebuilder-css-large-bundle.css.v1-11-1-0
+https://www.grt.ca/uSkinned/css/generated/92a5e896-b26e-4a8a-8346-9b3f1f29275a.css?version=639185936615670000
+https://www.grt.ca/sb/sitebuilder-css-prnt-bundle.css.v1-11-1-0
+https://www.grt.ca/sb/gov-css-bundle.css.v1-11-1-0
+https://www.grt.ca/css/GOV/modules/alert/alert.css
+https://www.grt.ca/media/m5fggloq/grt-favicon.svg?width=32&height=32
+https://www.grt.ca/media/m5fggloq/grt-favicon.svg?width=57&height=57
+https://www.grt.ca/media/m5fggloq/grt-favicon.svg?width=60&height=60
+https://www.grt.ca/media/m5fggloq/grt-favicon.svg?width=72&height=72
+https://www.grt.ca/media/m5fggloq/grt-favicon.svg?width=76&height=76
+https://www.grt.ca/media/m5fggloq/grt-favicon.svg?width=114&height=114
+https://www.grt.ca/media/m5fggloq/grt-favicon.svg?width=120&height=120
+https://www.grt.ca/media/m5fggloq/grt-favicon.svg?width=144&height=144
+https://www.grt.ca/media/m5fggloq/grt-favicon.svg?width=152&height=152
+https://www.grt.ca/media/m5fggloq/grt-favicon.svg?width=180&height=180
+https://www.grt.ca/media/m5fggloq/grt-favicon.svg?width=16&height=16
+https://www.grt.ca/media/m5fggloq/grt-favicon.svg?width=96&height=96
+https://www.grt.ca/media/m5fggloq/grt-favicon.svg?width=192&height=192
+https://www.grt.ca/css/GOV/themes/gs-theme-prestige.css
+https://www.grt.ca/privacy-policy/
+https://www.grt.ca/alerts-and-detours/posts/winter-service-starts-monday-jan-4/
+https://www.grt.ca/alerts-and-detours/posts/holiday-service-on-monday-dec-21/
+https://www.grt.ca/mobilityplus/taxi-coupons/#site-content
+https://www.grt.ca/mobilityplus/taxi-coupons/#site-footer
+https://www.grt.ca/
+https://www.grt.ca/schedules-and-maps/
+https://www.grt.ca/alerts-and-detours/
+https://www.grt.ca/schedules-and-maps/bus-and-train-schedules/
+https://www.grt.ca/schedules-and-maps/holiday-service/
+https://www.grt.ca/schedules-and-maps/late-night-service/
+https://www.grt.ca/schedules-and-maps/maps/
+https://www.grt.ca/fares-and-payment/
+https://www.grt.ca/fares-and-payment/affordable-transit-program/
+https://www.grt.ca/fares-and-payment/fare-prices/
+https://www.grt.ca/fares-and-payment/go-transit-customers/
+https://www.grt.ca/fares-and-payment/how-to-pay-your-fare/
+https://www.grt.ca/fares-and-payment/older-adult-day-pass/
+https://www.grt.ca/fares-and-payment/tickets-and-passes/
+https://www.grt.ca/fares-and-payment/where-to-buy/
+https://www.grt.ca/rider-information/
+https://www.grt.ca/rider-information/accessibility-on-buses-and-trains/
+https://www.grt.ca/rider-information/connect-with-other-transit-services/
+https://www.grt.ca/rider-information/get-there-with-grt/
+https://www.grt.ca/rider-information/how-to-ride/
+https://www.grt.ca/rider-information/lost-and-found/
+https://www.grt.ca/rider-information/plan-your-trip/
+https://www.grt.ca/rider-information/transit-support-person-program/
+https://www.grt.ca/rider-information/travel-training/
+https://www.grt.ca/rider-information/travelwise/
+https://www.grt.ca/rider-information/winter-and-snow-clearing/
+https://www.grt.ca/mobilityplus/
+https://www.grt.ca/rider-information/accessibility/
+https://www.grt.ca/mobilityplus/apply-for-mobilityplus/
+https://www.grt.ca/mobilityplus/mobilityplus-booking-riding-and-notifications/
+https://www.grt.ca/mobilityplus/specialized-transit-services-for-township-residents/
+https://www.grt.ca/rider-information/transit-support-person/
+https://www.grt.ca/about-grt/
+https://www.grt.ca/about-grt/about-us/
+https://www.grt.ca/about-grt/advertising-on-grt/
+https://www.grt.ca/about-grt/career-opportunities/
+https://www.grt.ca/about-grt/contact-us/
+https://www.grt.ca/about-grt/grt-blog/
+https://www.grt.ca/about-grt/media-and-filming-requests/
+https://www.grt.ca/about-grt/news/
+https://www.grt.ca/about-grt/open-data/
+https://www.grt.ca/about-grt/plans-and-projects/
+https://www.grt.ca/about-grt/policies/
+https://www.grt.ca/about-grt/public-art-installations/
+https://www.grt.ca/about-grt/ridership-and-performance/
+https://www.grt.ca/about-grt/transit-customer-panel/
+https://www.grt.ca/mobilityplus/taxi-coupons/#modal_2343
+https://grteasygofarecard.ca/grt-web/pages/public/login.jsf
+javascript:void(0)
+https://www.grt.ca/mobilityplus/taxi-coupons/#couponbook
+https://www.grt.ca/mobilityplus/taxi-coupons/#buyingbooks
+https://www.grt.ca/mobilityplus/taxi-coupons/#usingcoupons
+https://www.grt.ca/mobilityplus/taxi-coupons/#questions
+https://goldentriangletaxi.com/
+https://www.citycabs.ca/
+https://unitedtaxi.ca/
+https://waterlootaxi.ca/
+https://waterloo.form.ca.empro.verintcloudservices.com/form/auto/grt_main
+https://www.grt.ca/mobilityplus/mobilityplus-booking-riding-and-notifications/booking-mobilityplus-trips/
+https://www.grt.ca/mobilityplus/mobilityplus-booking-riding-and-notifications/booking-mobilityplus-trips/online-booking/
+https://www.grt.ca/mobilityplus/mobilityplus-booking-riding-and-notifications/booking-mobilityplus-trips/ride-notifications/
+https://www.grt.ca/mobilityplus/mobilityplus-booking-riding-and-notifications/riding-and-paying-your-fare/
+https://www.grt.ca/mobilityplus/mobilityplus-booking-riding-and-notifications/cancellation-and-no-show-policy/
+tel:519-585-7555
+https://www.regionofwaterloo.ca/
+https://www.grt.ca/sitemap/
+https://www.regionofwaterloo.ca/programs-and-services/accessibility-supports/website-accessibility/
+https://www.regionofwaterloo.ca/government-and-council/transparency-and-accountability/privacy-and-collection-notices/
+https://www.grt.ca/subscribe/
+https://www.facebook.com/GRTROW/
+https://x.com/GRT_ROW
+https://www.instagram.com/grt_row
+https://www.linkedin.com/company/grand-river-transit
+https://www.youtube.com/@GrandRiverTransit
+https://www.govstack.com/
+https://webapps.regionofwaterloo.ca/ATP/ApplicationWizard/Step/Info
+https://schedule.grt.ca/
+https://stoptimes.grt.ca/
+https://www.grteasygofarecard.ca/grt-web/pages/public/login.jsf

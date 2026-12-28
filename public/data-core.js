@@ -659,7 +659,7 @@ const BENEFIT_VALUES = {
   "airdrie-fair-access": { kind: "discount", note: "25–75% off transit + Genesis Place recreation" },
   "woodbuffalo-lift": { kind: "discount", note: "$10/mo transit pass + 75% off SMART Bus + 60% off recreation" },
   "sprucegrove-low-income-transit": { kind: "discount", note: "$25/mo local or $50/mo commuter transit pass" },
-  "leduc-subsidies": { kind: "discount", note: "half-price monthly bus pass of your choice (local, commuter or LATS); recreation program now closed, reopening for new applications in January 2027" },
+  "leduc-subsidies": { kind: "discount", note: "half-price monthly bus pass of your choice (local, commuter or LATS); 2026 recreation funding fully allocated; January 2027 listed for new applications" },
   "cochrane-connect-card": { kind: "discount", note: "25% off local transit + 50% off SLS Centre monthly passes" },
   "okotoks-fee-assistance": { kind: "discount", note: "80% off most Town programs, passes and admission" },
   "canmore-affordable-services": { kind: "discount", note: "discounts on Regional ROAM Transit, recreation and community services" },
@@ -774,18 +774,18 @@ const DTC_SIGNER_SOURCE =
    test/benefit-dates.test.js checks every date also appears in the record's own text. */
 const BENEFIT_DATES = {
   "london-ontario-renovates": [
-    { kind: "deadline", date: "2026-10-30", time: "16:30", label: "Applications close", text: "Applications close October 30, 2026 at 4:30 p.m." },
+    { kind: "deadline", date: "2026-10-30", intake: true, time: "16:30", label: "Applications close", text: "Applications close October 30, 2026 at 4:30 p.m." },
     { kind: "opens", date: "2027-04-01", expected: true, label: "Expected to reopen", text: "The program is expected to reopen April 1, 2027." },
   ],
   "waterloo-ontario-renovates": [
-    { kind: "deadline", date: "2026-11-15", conflict: ["2026-12-01"], label: "Apply by (the official dates differ)", text: "The fact sheet says to apply before November 15, 2026. It also says the deadline to submit an application is December 1, 2026. Check the current deadline with the Region." },
+    { kind: "deadline", date: "2026-11-15", intake: true, conflict: ["2026-12-01"], label: "Apply by (the official dates differ)", text: "The fact sheet says to apply before November 15, 2026. It also says the deadline to submit an application is December 1, 2026. Check the current deadline with the Region." },
     { kind: "deadline", date: "2026-12-15", label: "Signed agreement needed", text: "You also need a signed agreement by December 15, 2026." },
   ],
   "ns-seniors-care-grant": [
-    { kind: "deadline", date: "2026-12-01", label: "Apply by", text: "You can apply until 1 December 2026." },
+    { kind: "deadline", date: "2026-12-01", intake: true, label: "Apply by", text: "Listed application deadline: 1 December 2026." },
   ],
   "ns-seniors-property-tax-rebate": [
-    { kind: "deadline", date: "2026-12-31", label: "Apply by", text: "You can apply until 31 December 2026." },
+    { kind: "deadline", date: "2026-12-31", intake: true, label: "Apply by", text: "Listed application deadline: 31 December 2026." },
   ],
   "passport-program": [
     { kind: "deadline", date: "2027-03-31", label: "Claim older receipts by", text: "Claims for a service or product you received on or before March 31, 2026 must be submitted by March 31, 2027." },
@@ -810,7 +810,7 @@ const BENEFIT_DATES = {
     { kind: "ends", date: "2026-12", label: "Current adult $1,000 window ends", text: "The current $1,000 window runs January 2025 through December 2026. Unused room disappears in January 2027." },
   ],
   "leduc-subsidies": [
-    { kind: "opens", date: "2027-01", label: "Recreation program reopens", text: "The Recreation Assistance Program is now closed and will reopen for new applications in January 2027." },
+    { kind: "opens", date: "2027-01", label: "Recreation program reopens", text: "Leduc listed January 2027 for new Recreation Assistance Program applications." },
   ],
   "richmond-rec-fee-subsidy": [
     { kind: "ends", date: "2027-08-31", label: "Current approval period ends", text: "Current 2026–2027 applications cover September 1, 2026 to August 31, 2027." },
@@ -2605,12 +2605,35 @@ function glossaryTermsFor(b) {
 }
 
 const BENEFIT_STATUS = {
-  "bc-autism-funding-under-6": { kind: "closing", text: "Ending: new applications until March 2027; the program ends March 31, 2027" },
-  "bc-autism-funding-6-18": { kind: "closing", text: "Ending: new applications until March 2027; the program ends March 31, 2027" },
-  "bc-at-home-medical": { kind: "closing", text: "New families can apply until March 2027" },
-  "bc-at-home-saet": { kind: "closing", text: "Available until March 31, 2027, or until your child moves to the new benefit" },
-  "waterloo-ontario-renovates": { kind: "deadline", text: "Deadline: the Region lists December 1, 2026 in one place; check the current date with the Region" },
-  "leduc-subsidies": { kind: "closed", text: "Recreation Assistance is closed until January 2027; the bus pass support is separate" },
+  "bc-autism-funding-under-6": {
+    kind: "closing", text: "Ending: new applications until March 2027; the program ends March 31, 2027", until: "2027-03-31",
+    after: { kind: "ended", text: "The program ended March 31, 2027." },
+    source: "https://www2.gov.bc.ca/gov/content/health/managing-your-health/child-behaviour-development/support-needs/autism-spectrum-disorder/autism-funding/funding-amount", verified: "2026-07",
+  },
+  "bc-autism-funding-6-18": {
+    kind: "closing", text: "Ending: new applications until March 2027; the program ends March 31, 2027", until: "2027-03-31",
+    after: { kind: "ended", text: "The program ended March 31, 2027." },
+    source: "https://www2.gov.bc.ca/gov/content/health/managing-your-health/child-behaviour-development/support-needs/autism-spectrum-disorder/autism-funding/funding-amount", verified: "2026-10",
+  },
+  "bc-at-home-medical": {
+    kind: "closing", text: "New families can apply until March 2027", until: "2027-03",
+    after: { kind: "paused", text: "The listed application period for new families ended in March 2027. Check the official page." },
+    source: "https://www2.gov.bc.ca/gov/content/health/managing-your-health/child-behaviour-development/support-needs/complex-health-needs/at-home-program", verified: "2026-07", // Inherited DATA_VERIFIED_MONTH; no individual review recorded.
+  },
+  "bc-at-home-saet": {
+    kind: "closing", text: "Available until March 31, 2027, or until your child moves to the new benefit", until: "2027-03-31",
+    after: { kind: "replaced", text: "SAET ended by March 31, 2027. Check eligibility for therapy under the new benefit:" },
+    replacedBy: "bc-cy-disability-benefit",
+    source: "https://www2.gov.bc.ca/assets/gov/family-and-social-supports/children-teens-with-support-needs/at_home_program_guide.pdf", verified: "2026-10",
+  },
+  "waterloo-ontario-renovates": {
+    kind: "deadline", text: "Deadline: the Region lists December 1, 2026 in one place; check the current date with the Region", until: "2026-12-01",
+    source: "https://www.regionofwaterloo.ca/programs-and-services/employment-and-financial-supports/financial-support-for-renters-and-homeowners/funding-for-home-repairs/", verified: "2026-10",
+  },
+  "leduc-subsidies": {
+    kind: "paused", text: "Recreation Assistance is closed until January 2027; the bus pass support is separate", until: "2026-12",
+    source: "https://www.leduc.ca/community/family-community-support-services/housing-financial-support", verified: "2026-10",
+  },
 };
 
 const BENEFIT_VERIFIED = {

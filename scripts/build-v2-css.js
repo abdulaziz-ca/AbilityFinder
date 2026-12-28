@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Copies the v2 design layer into the marked block at the end of public/styles.css,
-// so the site keeps shipping one versioned stylesheet (pages and guides carry
-// exactly three ?v= assets; see test/data-procedure.test.js).
+// so the site keeps shipping one versioned stylesheet (guides carry
+// four ?v= assets; see test/data-procedure.test.js).
 "use strict";
 const fs = require("node:fs");
 const path = require("node:path");

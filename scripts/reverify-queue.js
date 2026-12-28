@@ -10,7 +10,7 @@ const DAY = 86400000;
 function buildQueue({ rootDir = ROOT, today = new Date() } = {}) {
   const context = vm.createContext({ window: {}, document: {}, console });
   vm.runInContext(fs.readFileSync(path.join(rootDir, 'public/data.js'), 'utf8') +
-    ';globalThis.catalogue = { benefits: BENEFITS, dates: BENEFIT_VERIFIED };', context);
+    ';globalThis.catalogue = { benefits: BENEFITS, dates: BENEFIT_VERIFIED, events: BENEFIT_DATES, statuses: BENEFIT_STATUS };', context);
   const app = fs.readFileSync(path.join(rootDir, 'public/app.js'), 'utf8');
   const month = app.match(/const\s+DATA_VERIFIED_MONTH\s*=\s*["'](\d{4}-\d{2})["']/)?.[1] || null;
   const now = new Date(today);
@@ -32,7 +32,16 @@ function buildQueue({ rootDir = ROOT, today = new Date() } = {}) {
     }
     const amountFields = Object.entries(b).filter(([key]) => key === 'summary' || /^amount/i.test(key)).map(([, value]) => value);
     const hasDollarFigures = /\$\d/.test(JSON.stringify(amountFields));
-    return { id: b.id, name: b.name, scope: b.level || null, verified, inherited, ageDays, urls,
+    const events = context.catalogue.events[b.id] || [];
+    const until = context.catalogue.statuses[b.id]?.until;
+    const listed = new Set(events.flatMap(e => [e.date, ...(e.conflict || [])]));
+    if (until) listed.add(until);
+    const reviewDates = [...listed].filter(value => {
+      const [y, m, d] = value.split('-').map(Number);
+      const end = d ? Date.UTC(y, m - 1, d) : Date.UTC(y, m, 0);
+      return end <= midnight + 30 * DAY;
+    }).sort();
+    return { reviewDates, id: b.id, name: b.name, scope: b.level || null, verified, inherited, ageDays, urls,
       hasDollarFigures, priority: ageDays + (inherited ? 60 : 0) + (hasDollarFigures ? 30 : 0) };
   }).sort((a, b) => b.priority - a.priority || a.id.localeCompare(b.id));
 }
@@ -123,9 +132,11 @@ async function main() {
   const summary = [`Generated: ${date}`, `Records: ${queue.length}`, `Inherited: ${inherited}`, `Own-date: ${queue.length - inherited}`,
     `Oldest: ${oldest ? `${oldest.verified} (${oldest.ageDays} days)` : 'none'}`];
   const cell = value => String(value ?? '').replace(/\|/g, '&#124;').replace(/[\r\n]/g, ' ');
+  const due = queue.filter(b => b.reviewDates.length).map(b => `- ${cell(b.id)}: ${b.reviewDates.join(', ')}`);
+  const review = `## Listed dates passed or within 30 days\n\n${due.join('\n') || 'None'}\n\n## All records`;
   const rows = queue.map((b, i) => `| ${i + 1} | ${cell(b.id)} | ${cell(b.name)} | ${b.verified || 'unknown'} | ${b.inherited} | ${b.ageDays} | ${b.urls.map(cell).join('<br>')} |`);
   fs.mkdirSync(directory, { recursive: true });
-  fs.writeFileSync(path.join(directory, 'QUEUE.md'), `# Benefit re-verification queue\n\n${summary.join('  \n')}\n\nMonth-only ages use the first day of the month, not an asserted verification day. Priority = age + 60 inherited + 30 dollar figures. This queue never changes facts.\n\n| rank | id | name | verified | inherited | age (days) | official URL |\n|---:|---|---|---|---|---:|---|\n${rows.join('\n')}\n`);
+  fs.writeFileSync(path.join(directory, 'QUEUE.md'), `# Benefit re-verification queue\n\n${summary.join('  \n')}\n\nMonth-only ages use the first day of the month, not an asserted verification day. Priority = age + 60 inherited + 30 dollar figures. This queue never changes facts.\n\n${review}\n\n| rank | id | name | verified | inherited | age (days) | official URL |\n|---:|---|---|---|---|---:|---|\n${rows.join('\n')}\n`);
   console.log(summary.join('\n'));
   if (options.selected) await snapshots(options.selected, path.join(directory, 'snapshots'), options.diff);
 }

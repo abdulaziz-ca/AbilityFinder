@@ -10,12 +10,12 @@ const escape = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;')
 const fn = name => app.match(new RegExp(`function ${name}\\([^]*?\\n\\}`))[0];
 function context() {
   const ctx = vm.createContext({ window: {}, document: {}, console,
-    icon: () => '', wizardDone: () => false,
+    AbilityFinderProgramStatus: require('../public/programStatus'), icon: () => '', wizardDone: () => false,
     verifiedFor: () => ({ wording: 'test', stale: false }),
     p2Sections: () => ({}), listBlock: () => '', practitionerFinder: () => '', renderBenefitDates: () => '',
     resolveUrl: s => s,
   });
-  vm.runInContext(data + '\n' + translations + '\n' + fn('reqEscape') + '\n' + fn('recLang') + '\n' + fn('recAttr') + '\n' + fn('glossaryBlock') + '\n' + fn('applyLabel') + '\n' + fn('statusBadge') + '\n' + fn('valueParts') + '\n' + fn('difficultyInfo') + '\n' + fn('renderGuideBody') + '\n' + fn('resultsBlurb') + '\nglobalThis.benefits = BENEFITS; globalThis.render = renderGuideBody;', ctx);
+  vm.runInContext(data + '\n' + translations + '\n' + fn('reqEscape') + '\n' + fn('recLang') + '\n' + fn('recAttr') + '\n' + fn('glossaryBlock') + '\n' + fn('applyLabel') + '\n' + fn('statusFor') + '\n' + fn('statusBadge') + '\n' + fn('valueParts') + '\n' + fn('difficultyInfo') + '\n' + fn('renderGuideBody') + '\n' + fn('resultsBlurb') + '\nglobalThis.benefits = BENEFITS; globalThis.render = renderGuideBody;', ctx);
   return ctx;
 }
 test('every live guide amount equals the qualified catalogue amount and generated static guide', () => {
@@ -72,10 +72,11 @@ test('French scope follows both province flags and French results match the Engl
 test('changelog is newest-first, has no future dates, and October review count matches the data', () => {
   const ctx = context();
   vm.runInContext(fs.readFileSync('public/changelog.js', 'utf8') + '\nglobalThis.entries = DATA_CHANGELOG;', ctx);
-  assert.equal(ctx.entries[0].date, '2026-10-22');
+  assert.equal(ctx.entries[0].date, '2026-12-28');
+  assert.equal(ctx.entries[1].date, '2026-10-22');
   assert.equal(ctx.entries[0].revision, undefined);
   for (let i = 0; i < ctx.entries.length; i++) {
-    assert.ok(ctx.entries[i].date <= '2026-10-22');
+    assert.ok(ctx.entries[i].date <= '2026-12-28');
     if (i) assert.ok(ctx.entries[i-1].date >= ctx.entries[i].date, ctx.entries[i].text);
   }
   // Records first published after the October review carry 2026-10 from their own

@@ -11,6 +11,8 @@ function personaSeed(id) {
 }
 
 async function openResults(page, id, edit = (a) => a) {
+  // These group fixtures include BC programs before their March 2027 transition.
+  await page.clock.setFixedTime(new Date('2026-10-15T12:00:00Z'));
   const answers = edit(personaSeed(id));
   await page.goto('/robots.txt', { waitUntil: 'domcontentloaded' });
   await page.evaluate((snippet) => (0, eval)(snippet), seedSnippet({ id, answers, label: id }));

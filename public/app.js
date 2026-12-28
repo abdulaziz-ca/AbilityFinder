@@ -3942,11 +3942,17 @@ function glossaryBlock(b) {
   return `<details class="guide-block guide-glossary" lang="en"><summary><h2 class="guide-h">Abbreviations on this page</h2></summary><dl class="glossary-list">${terms.map(([a, e]) => `<div><dt><abbr title="${reqEscape(e)}">${reqEscape(a)}</abbr></dt><dd>${reqEscape(e)}</dd></div>`).join("")}</dl></details>`;
 }
 
-/* Time-limited program badge (BENEFIT_STATUS in data.js). English-only copy. */
+function statusFor(id, now = new Date()) {
+  return AbilityFinderProgramStatus.programStatus(id, now, BENEFIT_STATUS[id], BENEFIT_DATES[id], LANG);
+}
 function statusBadge(b) {
-  const s = typeof BENEFIT_STATUS !== "undefined" && BENEFIT_STATUS[b.id];
+  const s = statusFor(b.id);
   if (!s) return "";
-  return `<p class="status-badge status-${reqEscape(s.kind)}" lang="en">${reqEscape(s.text)}</p>`;
+  const replacement = s.replacedBy && BENEFITS.find(item => item.id === s.replacedBy);
+  const record = BENEFIT_STATUS[b.id];
+  const lang = record && (record.text === s.text || record.after?.text === s.text) ? recLang(b) : LANG;
+  const link = replacement ? ` <a href="/guides/${guideSlug(replacement)}">${reqEscape(replacement.name)}</a>` : "";
+  return `<p class="status-badge status-${reqEscape(s.state)}" lang="${lang}">${icon("clock")}${reqEscape(s.text)}${link}</p>`;
 }
 
 /* -------------------------------------------------------------- engine */
@@ -7297,7 +7303,9 @@ function wireProgramUpdates() {
 
 /* Presentation groups (public/resultsGroups.js). Pure: never changes a status. */
 function resultGroups(evaluated, model = answers) {
-  return AbilityFinderResultsGroups.classifyResults(evaluated, model, receivedIds(model));
+  const now = new Date();
+  return AbilityFinderResultsGroups.classifyResults(evaluated, model, receivedIds(model), id =>
+    !progress[id] && ["paused", "ended", "replaced"].includes(statusFor(id, now)?.state));
 }
 
 // New results copy is English-only for now; mark it so French pages stay honest.
@@ -7310,13 +7318,27 @@ function guideLink(b, text = t("grp.readGuide")) {
   return `<a class="row-guide-link js-guide-link" href="/guides/${reqEscape(guideSlug(b))}" data-id="${reqEscape(b.id)}">${reqEscape(text)}<span class="sr-only">: ${reqEscape(b.name)}</span></a>`;
 }
 
+function renderPaused(items, print = false) {
+  if (!items.length) return "";
+  const heading = `${t("grp.paused")} (${items.length})`;
+  const rows = items.map(({ b }) => print
+    ? `<li><b>${reqEscape(b.name)}</b> ${statusBadge(b)} ${reqEscape(resolveUrl(b.source))}</li>`
+    : `<li class="compact-row" data-result-group="paused" data-id="${reqEscape(b.id)}">
+        <h3 class="cr-name" lang="${recLang(b)}">${reqEscape(b.name)}</h3>
+        ${statusBadge(b)}<div>${guideLink(b)}</div></li>`).join("");
+  return `<section${print ? "" : ' class="result-group result-group-paused" aria-labelledby="paused-title"'}>
+    <h2${print ? "" : ' class="result-group-h" id="paused-title"'}>${heading}</h2>
+    <p class="result-group-sub">${t("grp.pausedSub")}</p>
+    <ul${print ? "" : ' class="compact-rows"'}>${rows}</ul></section>`;
+}
+
 /* G0: programs the person says they already get. One line each. */
 function renderAlreadyGet(items) {
   if (!items.length) return "";
   return `<section class="result-group result-group-have" aria-labelledby="g0-title" lang="en">
     <h2 class="result-group-h" id="g0-title">${t("grp.g0")} (${items.length})</h2>
     <p class="result-group-sub">${t("grp.g0Sub")}</p>
-    <ul class="compact-rows">${items.map((e) => `<li class="compact-row" data-result-group="g0" data-id="${reqEscape(e.b.id)}"><b class="cr-name"${recLang(e.b) !== "en" ? ` lang="${recLang(e.b)}"` : ""}>${reqEscape(e.b.name)}</b> — <span class="cr-have">${t("grp.g0Tag")}</span> · ${guideLink(e.b)}</li>`).join("")}</ul>
+    <ul class="compact-rows">${items.map((e) => `<li class="compact-row" data-result-group="g0" data-id="${reqEscape(e.b.id)}"><b class="cr-name"${recLang(e.b) !== "en" ? ` lang="${recLang(e.b)}"` : ""}>${reqEscape(e.b.name)}</b> — <span class="cr-have">${t("grp.g0Tag")}</span> · ${guideLink(e.b)}${statusBadge(e.b)}</li>`).join("")}</ul>
   </section>`;
 }
 
@@ -7326,7 +7348,7 @@ function renderOtherPrograms(items) {
   return `<section class="result-group result-group-other" aria-labelledby="g2-title" lang="en">
     <h2 class="result-group-h" id="g2-title">${t("grp.g2")} (${items.length})</h2>
     <p class="result-group-sub">${t("grp.g2Sub")}</p>
-    <ul class="compact-rows">${items.map((e) => `<li class="compact-row" data-result-group="g2" data-id="${reqEscape(e.b.id)}"><span class="cr-if">If ${reqEscape(e.situation)}:</span> <b class="cr-name"${recLang(e.b) !== "en" ? ` lang="${recLang(e.b)}"` : ""}>${reqEscape(e.b.name)}</b> — ${guideLink(e.b)}</li>`).join("")}</ul>
+    <ul class="compact-rows">${items.map((e) => `<li class="compact-row" data-result-group="g2" data-id="${reqEscape(e.b.id)}"><span class="cr-if">If ${reqEscape(e.situation)}:</span> <b class="cr-name"${recLang(e.b) !== "en" ? ` lang="${recLang(e.b)}"` : ""}>${reqEscape(e.b.name)}</b> — ${guideLink(e.b)}${statusBadge(e.b)}</li>`).join("")}</ul>
   </section>`;
 }
 
@@ -7346,7 +7368,7 @@ function renderNotNow(items) {
     const startRecord = start && BENEFITS.find((b) => b.id === start);
     return `<div class="later-reason" data-later-reason="${reason}">
       <p class="later-why"><b>${head}</b>${startRecord ? ` — ${guideLink(startRecord, link)}` : ""}</p>
-      <ul class="compact-rows">${rows.map((e) => `<li class="compact-row" data-result-group="g3" data-id="${reqEscape(e.b.id)}"><b class="cr-name"${recLang(e.b) !== "en" ? ` lang="${recLang(e.b)}"` : ""}>${reqEscape(e.b.name)}</b> — ${guideLink(e.b)}</li>`).join("")}</ul>
+      <ul class="compact-rows">${rows.map((e) => `<li class="compact-row" data-result-group="g3" data-id="${reqEscape(e.b.id)}"><b class="cr-name"${recLang(e.b) !== "en" ? ` lang="${recLang(e.b)}"` : ""}>${reqEscape(e.b.name)}</b> — ${guideLink(e.b)}${statusBadge(e.b)}</li>`).join("")}</ul>
     </div>`;
   }).join("");
   return `<details class="result-group result-group-later" lang="en">
@@ -7459,6 +7481,7 @@ function v2ResultsOverview(groups, ready, almost) {
     almost.length && ["q", almost.length, t("grp.almost"), t("l2r.almostSub"), byCategory ? "" : ".group-title.almost"],
     groups.g0.length && ["have", groups.g0.length, t("l2r.have"), t("l2r.haveSub"), "#g0-title"],
     groups.g2.length && ["other", groups.g2.length, t("l2r.other"), t("l2r.otherSub"), "#g2-title"],
+    groups.paused.length && ["paused", groups.paused.length, t("grp.pausedTile"), t("grp.pausedHint"), "#paused-title"],
   ].filter(Boolean);
   if (!tiles.length) return "";
   const pct = g1.length ? Math.round((tracked / g1.length) * 100) : 0;
@@ -7493,9 +7516,9 @@ function renderResults() {
     return !p || p === answers.province;
   });
 
-  // Every in-scope ready/almost program, each exactly once (G1, G2, G3), plus
+  // Every in-scope ready/almost program, each exactly once (G1, G2, G3, paused), plus
   // programs the person already gets (G0, any status).
-  const matched = [...groups.g0, ...groups.g1, ...groups.g2, ...groups.g3];
+  const matched = [...groups.g0, ...groups.g1, ...groups.g2, ...groups.g3, ...groups.paused];
 
   let html = `
   <div class="results-head">
@@ -7504,7 +7527,7 @@ function renderResults() {
     <p>${resultsBlurb(ready.length, almost.length)}</p>
     ${isDesignV2() ? v2ResultsOverview(groups, ready, almost) : ""}
   </div>
-  ${renderBenefitDates([...groups.g1, ...groups.g2].map((e) => e.b))}
+  ${renderBenefitDates([...groups.g1, ...groups.g2, ...groups.paused].map((e) => e.b))}
   ${provinceNoticeHtml(answers.province)}
   ${renderProgramUpdates(matched)}
   ${renderMoneyBand(ready, almost)}
@@ -7519,11 +7542,12 @@ function renderResults() {
   <p class="results-privacy">${icon("lock")}<span>${t("res.privacyLine")}</span></p>
   ${renderAnswerChips()}
   ${localCoverageNote()}
-  ${renderPrintActionPlan(groups.g1)}`;
+  ${renderPrintActionPlan(groups.g1, groups.paused)}`;
 
   html += renderAlreadyGet(groups.g0);
   html += renderMatchedGroups(ready, almost);
   html += renderOtherPrograms(groups.g2);
+  html += renderPaused(groups.paused);
   html += renderNotNow(groups.g3);
   html += renderScenarioPanel(evaluated);
   const documents = buildDocumentChecklist(actionPlanBenefits(groups.g1));
@@ -8549,7 +8573,7 @@ function actionPlanBenefits(matched) {
 }
 
 /* ---- print-only action plan; built entirely from the local catalog ---- */
-function renderPrintActionPlan(matched) {
+function renderPrintActionPlan(matched, paused = []) {
   const esc = reqEscape; // one shared helper that also escapes quotes (site audit D-ENGINEERING P3)
   const plan = actionPlanBenefits(matched);
   const listed = plan.map((e) => e.b);
@@ -8568,7 +8592,7 @@ function renderPrintActionPlan(matched) {
       <h2>${esc(b.name)}</h2>
       <p class="print-match-status">${matchStatusLabel(r.status)}</p>
       ${matchStatusNote(r.status)}${r.checkedFacts ? '<p class="checked-facts-note" lang="en">Includes facts you checked on this device.</p>' : ""}
-      <p>${esc(b.summary)}</p>
+      ${statusBadge(b)}<p>${esc(b.summary)}</p>
       ${url ? `<p class="print-url"><b>Official link:</b> ${esc(url)}</p>` : ""}
       ${reqPrint(r.needs)}
       ${nextStep}
@@ -8577,7 +8601,8 @@ function renderPrintActionPlan(matched) {
   }).join("");
   return `<article class="print-action-plan" aria-hidden="true">
     <header><h1>AbilityFinder — My action plan</h1><p class="print-date">${esc(printDate)}</p><p>${t("res.acknowledgement")}</p></header>
-    ${items || "<p>No matched or tracked benefits yet.</p>"}
+    ${items || (paused.length ? "" : "<p>No matched or tracked benefits yet.</p>")}
+    ${renderPaused(paused, true)}
     ${documentsToGather.length ? `<section class="print-document-checklist" lang="en"><h2>Documents to gather</h2>${renderDocumentChecklist(documentsToGather)}</section>` : ""}
     <footer>Generated by abilityfinder.ca — free, independent, not affiliated with any government. Details change; confirm with official sources.</footer>
   </article>`;
@@ -8613,8 +8638,10 @@ function printResults() {
   // Programs the person already gets are not printed as ones to apply for.
   const received = new Set(receivedIds());
   const evaluated = browseCatalog().filter((b) => benefitInResultsScope(b, answers) && !received.has(b.id)).map((b) => ({ b, r: evaluate(b) }));
-  const ready = evaluated.filter((e) => e.r.status === "ready").sort((a, b) => priorityScore(b.b) - priorityScore(a.b));
-  const almost = evaluated.filter((e) => e.r.status === "almost").sort((a, b) => priorityScore(b.b) - priorityScore(a.b));
+  const groups = resultGroups(evaluated);
+  const available = [...groups.g1, ...groups.g2, ...groups.g3];
+  const ready = available.filter((e) => e.r.status === "ready").sort((a, b) => priorityScore(b.b) - priorityScore(a.b));
+  const almost = available.filter((e) => e.r.status === "almost").sort((a, b) => priorityScore(b.b) - priorityScore(a.b));
 
   const section = ({ b, r }, i) => {
     const v = valueParts(b);
@@ -8639,7 +8666,7 @@ function printResults() {
       ${tracked ? `<p>Application progress: ${esc(tracked)}</p>` : ""}
       <p class="meta">${esc(b.level)}${metaBits ? " · " + metaBits : ""}</p>
       <p class="amt">${value}</p>
-      <p>${esc(b.summary)}</p>
+      ${statusBadge(b)}<p>${esc(b.summary)}</p>
       ${reqPrint(r.needs)}
       ${steps}
       ${docs}
@@ -8689,7 +8716,8 @@ function printResults() {
     <p>${t("res.acknowledgement")}</p>
     ${readyRows ? `<p class="grp">${t("grp.ready")} (${ready.length})</p>${matchStatusNote("ready")}${readyRows}` : ""}
     ${almostRows ? `<p class="grp">${t("grp.almost")} (${almost.length})</p>${almostRows}` : ""}
-    ${!readyRows && !almostRows ? "<p>No matches yet — try adjusting your answers in AbilityFinder.</p>" : ""}
+    ${renderPaused(groups.paused, true)}
+    ${!readyRows && !almostRows && !groups.paused.length ? "<p>No matches yet — try adjusting your answers in AbilityFinder.</p>" : ""}
     <footer>
       Amounts are published amounts or limits, not a personal payment estimate. Always confirm current rules and amounts on each official government page before applying.
       This report is a helper, not legal, medical, or financial advice. Each guide shows when it was last checked.

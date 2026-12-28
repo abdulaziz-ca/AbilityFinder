@@ -1,0 +1,180 @@
+https://www.retraitequebec.gouv.qc.ca/fr/citoyens/enfants/enfant-handicape/supplement-enfant-handicape-necessitant-soins-exceptionnels-sehnse/montant-et-versement
+Fetched 2026-12-28
+200 https://www.retraitequebec.gouv.qc.ca/fr/citoyens/enfants/enfant-handicape/supplement-enfant-handicape-necessitant-soins-exceptionnels-sehnse/montant-et-versement 
+Montant et versement - Retraite Québec
+{
+atTop = window.scrollY { windowWidth = window.innerWidth });
+"
+>
+Retraite Québec
+Nous joindre
+English
+MENU
+Fermer menu principal
+Citoyens
+Union et séparation
+Enfants
+Travail
+Retraite et planification
+Invalidité
+Décès
+Mon dossier
+Professionnels et employeurs
+Nous joindre
+English
+Fil d'Ariane
+Accueil
+Citoyens
+Enfants
+Un enfant handicapé
+Supplément pour enfant handicapé nécessitant des soins exceptionnels (SEHNSE)
+Montant et versement
+Un enfant handicapé
+Un enfant handicapé
+Supplément pour enfant handicapé (SEH)
+Critères d'admissibilité et situation de handicap
+Montant et versement
+Supplément pour enfant handicapé nécessitant des soins exceptionnels (SEHNSE)
+Critères d’admissibilité et situation de handicap
+Montant et versement
+Faire une demande
+Signaler un changement
+Réévaluation médicale
+Contester une décision
+Montant et versement
+Le montant du supplément pour enfant handicapé nécessitant des soins exceptionnels (SEHNSE) est le même pour tout le monde, peu importe la condition de l'enfant et le revenu de sa famille. En 2026 , le montant du SEHNSE est de 1 215 $ par mois pour le palier 1 et de 808 $ par mois pour le palier 2, pour chaque enfant admissible. Les conditions d'admissibilité sont plus exigeantes pour le palier 1 que pour le palier 2. C'est pourquoi un montant plus élevé est accordé au premier palier 1 qu'au deuxième. Ces montants sont indexés, c'est-à-dire réajustés au coût de la vie, en janvier de chaque année et ne sont pas imposables.
+Le SEHNSE est versé à la personne qui reçoit le paiement de l'Allocation famille. Si l'enfant est en garde partagée, chacun des deux parents reçoit la moitié du SEHNSE. Nous déterminons qu'une garde partagée existe quand l'enfant habite en alternance entre 40 % et 60 % du temps par mois avec chaque parent.
+Fréquence des versements
+Le SEHNSE est versé avec l' Allocation famille
+quatre fois par année, soit en janvier, en avril, en juillet et en octobre, aux dates de paiement
+prévues.
+Pour recevoir les versements tous les mois, vous devez faire une demande de changement de fréquence des versements
+.
+Il est recommandé de vous inscrire au dépôt direct
+pour recevoir vos versements.
+Période de rétroactivité de l'admissibilité
+La rétroactivité potentielle permet d'obtenir un versement rétroactif pour une période maximale de 11 mois à compter de la date où nous recevons votre demande. Votre enfant doit remplir les critères d'admissibilité au SEHNSE pendant tout ce temps. Ainsi, les familles admissibles ne perdent aucune somme à cause du délai de traitement de leur demande.
+Si ce n'est pas la situation de votre enfant, nous déterminons une date précise de début de l'admissibilité au SEHNSE en fonction du moment où la condition de votre enfant satisfait à ces critères. La période de rétroactivité débute à cette date, et aucune somme ne peut être accordée avant.
+Fin de l'admissibilité d'un enfant
+Les versements cessent dans l'une ou l'autre des situations suivantes :
+L'enfant ne répond plus aux critères d'admissibilité parce que sa condition s'est améliorée
+.
+L'enfant atteint l'âge de 18 ans.
+La ou le bénéficiaire n'est plus admissible
+à l'Allocation famille.
+L'enfant est placé ou hébergé de façon temporaire en continu (plus de 50 % du temps). Vous devez communiquer avec nous
+pour vérifier si les conditions de placement sont respectées.
+Retraite Québec
+À propos de nous
+Programmes
+Déclaration de services
+Carrière
+Salle de presse
+ul]:tw-flex [&>ul]:tw-pl-0 [&>ul]:tw-flex-col tw-text-base tw-font-normal rq-menu-links">
+Services en ligne et outils
+Formulaires
+Publications
+Dates de paiement
+Montants des prestations
+ul]:tw-flex [&>ul]:tw-flex-col [&>ul]:tw-pl-0 tw-text-base rq-menu-links tw-mb-4">
+Nous joindre
+Infolettres
+Suivez-nous sur les médias sociaux
+Accessibilité
+Accès à l'information
+Plan du site
+Sécurité et Politique de confidentialité
+© Gouvernement du Québec
+Faites défiler vers le haut
+LINKS
+https://www.retraitequebec.gouv.qc.ca/fr/citoyens/enfants/enfant-handicape/supplement-enfant-handicape-necessitant-soins-exceptionnels-sehnse/montant-et-versement
+https://www.retraitequebec.gouv.qc.ca/sites/default/files/2026-05/og-1200-630-siteweb-rq.jpg
+https://challenges.cloudflare.com
+https://www.retraitequebec.gouv.qc.ca/profiles/custom/miza_wingsuit/themes/wingsuit/apps/drupal/favicon.ico
+https://www.retraitequebec.gouv.qc.ca/en/citizens/children/handicapped-child/supplement-handicapped-children-requiring-exceptional-care/amount-payment
+https://www.retraitequebec.gouv.qc.ca/themes/contrib/stable/css/system/components/align.module.css?tq6kox
+https://www.retraitequebec.gouv.qc.ca/themes/contrib/stable/css/system/components/container-inline.module.css?tq6kox
+https://www.retraitequebec.gouv.qc.ca/themes/contrib/stable/css/system/components/clearfix.module.css?tq6kox
+https://www.retraitequebec.gouv.qc.ca/themes/contrib/stable/css/system/components/hidden.module.css?tq6kox
+https://www.retraitequebec.gouv.qc.ca/themes/contrib/stable/css/system/components/js.module.css?tq6kox
+https://www.retraitequebec.gouv.qc.ca/themes/contrib/stable/css/filter/filter.caption.css?tq6kox
+https://www.retraitequebec.gouv.qc.ca/modules/contrib/entity_embed/css/entity_embed.filter.caption.css?tq6kox
+https://www.retraitequebec.gouv.qc.ca/modules/custom/rtqe_core/assets/css/external_links.css?tq6kox
+https://www.retraitequebec.gouv.qc.ca/modules/contrib/ckeditor_tooltips/css/front-end-minimal.css?tq6kox
+https://www.retraitequebec.gouv.qc.ca/modules/contrib/ckeditor_tooltips/css/front-end.css?tq6kox
+https://www.retraitequebec.gouv.qc.ca/modules/contrib/ckeditor_tooltips/css/tippy-scale.css?tq6kox
+https://www.retraitequebec.gouv.qc.ca/modules/contrib/ckeditor_tooltips/css/tippy-overrides.css?tq6kox
+https://www.retraitequebec.gouv.qc.ca/core/modules/layout_discovery/layouts/onecol/onecol.css?tq6kox
+https://www.retraitequebec.gouv.qc.ca/modules/contrib/sitewide_alert/css/sitewide_alert.css?tq6kox
+https://www.retraitequebec.gouv.qc.ca/profiles/custom/miza_wingsuit/themes/wingsuit/dist/app-drupal/vendors/bootstrap.css?tq6kox
+https://www.retraitequebec.gouv.qc.ca/profiles/custom/miza_wingsuit/themes/wingsuit/dist/app-drupal/tokens.css?tq6kox
+https://www.retraitequebec.gouv.qc.ca/profiles/custom/miza_wingsuit/themes/wingsuit/dist/app-drupal/rich-text.css?tq6kox
+https://www.retraitequebec.gouv.qc.ca/profiles/custom/miza_wingsuit/themes/wingsuit/dist/app-drupal/forms.css?tq6kox
+https://www.retraitequebec.gouv.qc.ca/profiles/custom/miza_wingsuit/themes/wingsuit/dist/app-drupal/image.css?tq6kox
+https://www.retraitequebec.gouv.qc.ca/profiles/custom/miza_wingsuit/themes/wingsuit/dist/app-drupal/menu-primary.css?tq6kox
+https://www.retraitequebec.gouv.qc.ca/profiles/custom/miza_wingsuit/themes/wingsuit/dist/app-drupal/header.css?tq6kox
+https://www.retraitequebec.gouv.qc.ca/profiles/custom/miza_wingsuit/themes/wingsuit/dist/app-drupal/slide.css?tq6kox
+https://www.retraitequebec.gouv.qc.ca/profiles/custom/miza_wingsuit/themes/wingsuit/dist/app-drupal/font.css?tq6kox
+https://www.retraitequebec.gouv.qc.ca/profiles/custom/miza_wingsuit/themes/wingsuit/dist/app-drupal/accordion.css?tq6kox
+https://www.retraitequebec.gouv.qc.ca/profiles/custom/miza_wingsuit/themes/wingsuit/dist/app-drupal/tiles.css?tq6kox
+https://www.retraitequebec.gouv.qc.ca/profiles/custom/miza_wingsuit/themes/wingsuit/dist/app-drupal/button.css?tq6kox
+https://www.retraitequebec.gouv.qc.ca/profiles/custom/miza_wingsuit/themes/wingsuit/dist/app-drupal/submenu.css?tq6kox
+https://www.retraitequebec.gouv.qc.ca/profiles/custom/miza_wingsuit/themes/wingsuit/dist/app-drupal/filters.css?tq6kox
+https://www.retraitequebec.gouv.qc.ca/profiles/custom/miza_wingsuit/themes/wingsuit/dist/app-drupal/employer-guide.css?tq6kox
+https://www.retraitequebec.gouv.qc.ca/profiles/custom/miza_wingsuit/themes/wingsuit/dist/app-drupal/publication-html.css?tq6kox
+https://www.retraitequebec.gouv.qc.ca/profiles/custom/miza_wingsuit/themes/wingsuit/dist/app-drupal/rq-explications.css?tq6kox
+https://www.retraitequebec.gouv.qc.ca/profiles/custom/miza_wingsuit/themes/wingsuit/dist/app-drupal/migration-b4.css?tq6kox
+https://www.retraitequebec.gouv.qc.ca/profiles/custom/miza_wingsuit/themes/wingsuit/dist/app-drupal/to-consult.css?tq6kox
+https://www.retraitequebec.gouv.qc.ca/profiles/custom/miza_wingsuit/themes/wingsuit/dist/app-drupal/table.css?tq6kox
+https://www.retraitequebec.gouv.qc.ca/profiles/custom/miza_wingsuit/themes/wingsuit/dist/app-drupal/webinars.css?tq6kox
+https://www.retraitequebec.gouv.qc.ca/profiles/custom/miza_wingsuit/themes/wingsuit/source/default/tokens/rq-components/google-cse.css?tq6kox
+https://use.typekit.net/pwc4ncl.css
+https://www.retraitequebec.gouv.qc.ca/fr
+https://www.retraitequebec.gouv.qc.ca/fr/nous-joindre
+https://www.retraitequebec.gouv.qc.ca/fr/citoyens/union-et-separation
+https://www.retraitequebec.gouv.qc.ca/fr/citoyens/enfants
+https://www.retraitequebec.gouv.qc.ca/fr/citoyens/travail
+https://www.retraitequebec.gouv.qc.ca/fr/citoyens/retraite-et-planification
+https://www.retraitequebec.gouv.qc.ca/fr/citoyens/invalidite
+https://www.retraitequebec.gouv.qc.ca/fr/citoyens/deces
+https://www.retraitequebec.gouv.qc.ca/fr/services-ligne-et-outils/dossier
+https://www.retraitequebec.gouv.qc.ca/fr/professionnels-et-employeurs
+https://www.retraitequebec.gouv.qc.ca/fr/citoyens/enfants/enfant-handicape
+https://www.retraitequebec.gouv.qc.ca/fr/citoyens/enfants/enfant-handicape/supplement-enfant-handicape-necessitant-soins-exceptionnels-sehnse
+https://www.retraitequebec.gouv.qc.ca/fr/citoyens/enfants/enfant-handicape/supplement-enfant-handicape-seh/criteres-admissibilite-et-situation-handicap
+https://www.retraitequebec.gouv.qc.ca/fr/citoyens/enfants/enfant-handicape/supplement-enfant-handicape-seh/montant-et-versement
+https://www.retraitequebec.gouv.qc.ca/fr/citoyens/enfants/enfant-handicape/supplement-enfant-handicape-necessitant-soins-exceptionnels-sehnse/criteres-admissibilite-et-situation-handicap
+https://www.retraitequebec.gouv.qc.ca/fr/citoyens/enfants/enfant-handicape/faire-demande
+https://www.retraitequebec.gouv.qc.ca/fr/citoyens/enfants/enfant-handicape/signaler-changement
+https://www.retraitequebec.gouv.qc.ca/fr/citoyens/enfants/enfant-handicape/reevaluation-medicale
+https://www.retraitequebec.gouv.qc.ca/fr/citoyens/enfants/enfant-handicape/contester-decision
+https://www.retraitequebec.gouv.qc.ca/fr/programmes/soutien_enfants/paiement
+https://www.retraitequebec.gouv.qc.ca/fr/dates-de-paiement/Pages/dates-de-paiement.aspx#3
+https://www.retraitequebec.gouv.qc.ca/fr/services/services_en_ligne/soutien_aux_enfants/Pages/changement_frequence_sae.aspx
+https://www.retraitequebec.gouv.qc.ca/fr/services/services_en_ligne/depot_direct/Pages/depot_direct.aspx
+https://www.retraitequebec.gouv.qc.ca/node/46846#etat-sante-enfant
+https://www.retraitequebec.gouv.qc.ca/fr/programmes/soutien_enfants/paiement/Pages/admissibilite.aspx
+https://www.retraitequebec.gouv.qc.ca/fr/nous-joindre/Pages/telephone.aspx#allocation-famille
+https://www.retraitequebec.gouv.qc.ca/fr/propos-nous
+https://www.retraitequebec.gouv.qc.ca/fr/programmes
+https://www.retraitequebec.gouv.qc.ca/fr/declaration-services-citoyennes-et-citoyens
+https://www.retraitequebec.gouv.qc.ca/fr/carriere/choisir-retraite-quebec
+https://www.retraitequebec.gouv.qc.ca/fr/communiques-de-presse
+https://www.retraitequebec.gouv.qc.ca/fr/services-ligne-et-outils
+https://www.retraitequebec.gouv.qc.ca/fr/formulaires
+https://www.retraitequebec.gouv.qc.ca/fr/publications
+https://www.retraitequebec.gouv.qc.ca/fr/dates-paiement
+https://www.retraitequebec.gouv.qc.ca/fr/montants-prestations-et-donnees-base
+https://www.retraitequebec.gouv.qc.ca/fr/informez-vous
+https://www.facebook.com/RetraiteQuebec/
+https://www.linkedin.com/company/retraitequ%C3%A9bec/
+https://www.instagram.com/retraite_quebec/
+https://twitter.com/RetraiteQuebec
+https://www.youtube.com/c/retraitequebec
+https://www.retraitequebec.gouv.qc.ca/fr/propos-nous/retraite-quebec-certifiee-entreprise-sante-elite
+https://www.retraitequebec.gouv.qc.ca/fr/politique-accessibilite
+https://www.retraitequebec.gouv.qc.ca/fr/acces-information
+https://www.retraitequebec.gouv.qc.ca/fr/plan-site
+https://www.retraitequebec.gouv.qc.ca/fr/securite-et-politique-confidentialite
+https://www.retraitequebec.gouv.qc.ca/fr/droits-auteur
+https://www.retraitequebec.gouv.qc.ca/fr/citoyens/enfants/enfant-handicape/supplement-enfant-handicape-necessitant-soins-exceptionnels-sehnse/montant-et-versement#top-content

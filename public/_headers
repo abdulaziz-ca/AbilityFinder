@@ -57,6 +57,8 @@
   Cache-Control: public, max-age=31536000, immutable
 /orgs-data.js
   Cache-Control: public, max-age=31536000, immutable
+/programStatus.js
+  Cache-Control: public, max-age=31536000, immutable
 /resultsGroups.js
   Cache-Control: public, max-age=31536000, immutable
 /styles.css

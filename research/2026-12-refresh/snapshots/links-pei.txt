@@ -1,0 +1,17 @@
+https://www.princeedwardisland.ca/en/information/health-pei/provincial-dental-care-program
+Fetched 2026-12-28
+200 https://validate.perfdrive.com/?ssa=1af291af-a574-43f2-b3db-6b5d0323439f&ssb=72661218115&ssc=https%3A%2F%2Fwww.princeedwardisland.ca%2Fen%2Finformation%2Fhealth-pei%2Fprovincial-dental-care-program&ssi=4c8ef638-cbnf-4662-9de5-8b9964dc1bcc&ssk=botmanager_support@radware.com&ssm=12488289630508527103384619625469&ssn=f593d6b86324ad6ccec334131b3dc4ebb9be4bb04e56-7e5c-4dc3-90363a&sso=e26b408e-29bff9a78ebf25b3ec4d62a587143bc1d8f66546c5de9376&ssp=20667075881798447843179844447852910&ssq=62184538398837850190083988480139205614604&ssr=MTcyLjIxOS4xNzEuMw==&sst=Mozilla/5.0+(Macintosh;+Intel+Mac+OS+X+10_15_7)+AppleWebKit/537.36+(KHTML,+like+Gecko)+Chrome/143.0.0.0+Safari/537.36&ssu=&ssv=&ssw=&ssx=eyJyZCI6InByaW5jZWVkd2FyZGlzbGFuZC5jYSIsInV6bXgiOiI3ZmMwMDA5M2JlYjY3Mi04OGRjLTQ5OTktODFiMy1kODFiOGIzMmRjNzkxLTE3OTg0ODM5ODg2MDIwLTAxNDdlZjFmMTEyMmNiNTM3YzAxMCIsIl9fdXptZiI6IjdmOTAwMDRiYjA0ZTU2LTdlNWMtNGRjMy05MDhlLTI5YmZmOWE3OGViZjEtMTc5ODQ4Mzk4ODYwMjAtMDA2YmEzYzg0NmVmNzE2M2YxNjEwIn0= 
+Radware Captcha Page
+We apologize for the inconvenience...
+...but your activity and behavior on this site made us think that you are a bot.
+Note: A number of things could be going on here.
+If you are attempting to access this site using an anonymous Private/Proxy network, please disable that and try accessing site again.
+Due to previously detected malicious behavior which originated from the network you're using, please request unblock to site.
+Incident ID: 4c8ef638-cbnf-4662-9de5-8b9964dc1bcc
+Please solve this CAPTCHA to request unblock to the website
+You reached this page when trying to access
+https://www.princeedwardisland.ca/en/information/health-pei/provincial-dental-care-program from
+172.219.171.3 on
+December 28 2026, 18:53:08 UTC
+LINKS
+https://captcha.perfdrive.com/captcha-public/css/shieldsquare_styles.min.css

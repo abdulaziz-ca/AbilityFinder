@@ -1,0 +1,163 @@
+https://www.retraitequebec.gouv.qc.ca/fr/citoyens/enfants/enfant-handicape/supplement-enfant-handicape
+Fetched 2026-12-28
+200 https://www.retraitequebec.gouv.qc.ca/fr/citoyens/enfants/enfant-handicape/supplement-enfant-handicape 
+Supplément pour enfant handicapé - Retraite Québec
+{
+atTop = window.scrollY { windowWidth = window.innerWidth });
+"
+>
+Retraite Québec
+Nous joindre
+English
+MENU
+Fermer menu principal
+Citoyens
+Union et séparation
+Enfants
+Travail
+Retraite et planification
+Invalidité
+Décès
+Mon dossier
+Professionnels et employeurs
+Nous joindre
+English
+Fil d'Ariane
+Accueil
+Citoyens
+Enfants
+Un enfant handicapé
+Supplément pour enfant handicapé
+Un enfant handicapé
+Un enfant handicapé
+Supplément pour enfant handicapé (SEH)
+Critères d'admissibilité et situation de handicap
+Montant et versement
+Supplément pour enfant handicapé nécessitant des soins exceptionnels (SEHNSE)
+Critères d’admissibilité et situation de handicap
+Montant et versement
+Faire une demande
+Signaler un changement
+Réévaluation médicale
+Contester une décision
+Supplément pour enfant handicapé
+Conditions d'admissibilité au supplément pour enfant handicapé
+Le supplément pour enfant handicapé (SEH) est une aide financière pour les parents qui ont à leur charge un enfant de moins de 18 ans qui présente une déficience physique ou un trouble des fonctions mentales qui le limite de façon importante dans la réalisation de ses habitudes de vie par rapport à ce qui est attendu d'un enfant de son âge. La durée prévisible des incapacités doit être d'au moins un an .
+Une équipe de professionnelles et professionnels de la santé de Retraite Québec évalue les demandes de SEH. Elle est composée de médecins, d'orthophonistes, de psychologues et de personnel infirmier.
+L'admissibilité au SEH est établie à partir de l'ensemble des renseignements contenus dans le dossier de votre enfant. En plus des renseignements fournis par la famille qui dépose une demande, l'équipe de professionnelles et professionnels de la santé de Retraite Québec tient compte de toute information pertinente qui provient de sources médicales ou paramédicales (littérature scientifique contemporaine, rapports d'évaluation et notes de suivi rédigés par des professionnelles et professionnels du réseau de la santé, résultats d'examen, etc.). Les renseignements transmis par l'école, la garderie, les intervenantes psychosociales ou les intervenants psychosociaux qui connaissent bien votre enfant sont également considérés.
+Conditions préalables
+Les parents doivent recevoir l' Allocation famille
+pour l'enfant concerné par la demande de SEH. Si ce n'est pas votre cas, vous devez faire une demande d'Allocation famille
+avant de transmettre votre demande de SEH ou au même moment.
+Notez que les critères d'admissibilité au SEH diffèrent des critères d'autres programmes, dont les programmes administrés par l'Agence du revenu du Canada, en raison des lois qui les régissent. Par conséquent, un enfant peut être admissible à un programme sans nécessairement l'être à un autre.
+À regarder
+Visionnez la vidéo Quelle aide financière pour un enfant en situation d'handicap?
+sur notre chaîne Youtube.
+Retraite Québec
+À propos de nous
+Programmes
+Déclaration de services
+Carrière
+Salle de presse
+ul]:tw-flex [&>ul]:tw-pl-0 [&>ul]:tw-flex-col tw-text-base tw-font-normal rq-menu-links">
+Services en ligne et outils
+Formulaires
+Publications
+Dates de paiement
+Montants des prestations
+ul]:tw-flex [&>ul]:tw-flex-col [&>ul]:tw-pl-0 tw-text-base rq-menu-links tw-mb-4">
+Nous joindre
+Infolettres
+Suivez-nous sur les médias sociaux
+Accessibilité
+Accès à l'information
+Plan du site
+Sécurité et Politique de confidentialité
+© Gouvernement du Québec
+Faites défiler vers le haut
+LINKS
+https://www.retraitequebec.gouv.qc.ca/fr/citoyens/enfants/enfant-handicape/supplement-enfant-handicape
+https://www.retraitequebec.gouv.qc.ca/sites/default/files/2026-05/og-1200-630-siteweb-rq.jpg
+https://challenges.cloudflare.com
+https://www.retraitequebec.gouv.qc.ca/profiles/custom/miza_wingsuit/themes/wingsuit/apps/drupal/favicon.ico
+https://www.retraitequebec.gouv.qc.ca/en/citizens/children/handicapped-child/supplement-handicapped-children
+https://www.retraitequebec.gouv.qc.ca/themes/contrib/stable/css/system/components/align.module.css?tq6kox
+https://www.retraitequebec.gouv.qc.ca/themes/contrib/stable/css/system/components/container-inline.module.css?tq6kox
+https://www.retraitequebec.gouv.qc.ca/themes/contrib/stable/css/system/components/clearfix.module.css?tq6kox
+https://www.retraitequebec.gouv.qc.ca/themes/contrib/stable/css/system/components/hidden.module.css?tq6kox
+https://www.retraitequebec.gouv.qc.ca/themes/contrib/stable/css/system/components/js.module.css?tq6kox
+https://www.retraitequebec.gouv.qc.ca/modules/custom/rtqe_core/assets/css/external_links.css?tq6kox
+https://www.retraitequebec.gouv.qc.ca/modules/contrib/ckeditor_tooltips/css/front-end-minimal.css?tq6kox
+https://www.retraitequebec.gouv.qc.ca/modules/contrib/ckeditor_tooltips/css/front-end.css?tq6kox
+https://www.retraitequebec.gouv.qc.ca/modules/contrib/ckeditor_tooltips/css/tippy-scale.css?tq6kox
+https://www.retraitequebec.gouv.qc.ca/modules/contrib/ckeditor_tooltips/css/tippy-overrides.css?tq6kox
+https://www.retraitequebec.gouv.qc.ca/core/modules/layout_discovery/layouts/onecol/onecol.css?tq6kox
+https://www.retraitequebec.gouv.qc.ca/modules/contrib/sitewide_alert/css/sitewide_alert.css?tq6kox
+https://www.retraitequebec.gouv.qc.ca/profiles/custom/miza_wingsuit/themes/wingsuit/dist/app-drupal/vendors/bootstrap.css?tq6kox
+https://www.retraitequebec.gouv.qc.ca/profiles/custom/miza_wingsuit/themes/wingsuit/dist/app-drupal/tokens.css?tq6kox
+https://www.retraitequebec.gouv.qc.ca/profiles/custom/miza_wingsuit/themes/wingsuit/dist/app-drupal/rich-text.css?tq6kox
+https://www.retraitequebec.gouv.qc.ca/profiles/custom/miza_wingsuit/themes/wingsuit/dist/app-drupal/forms.css?tq6kox
+https://www.retraitequebec.gouv.qc.ca/profiles/custom/miza_wingsuit/themes/wingsuit/dist/app-drupal/image.css?tq6kox
+https://www.retraitequebec.gouv.qc.ca/profiles/custom/miza_wingsuit/themes/wingsuit/dist/app-drupal/menu-primary.css?tq6kox
+https://www.retraitequebec.gouv.qc.ca/profiles/custom/miza_wingsuit/themes/wingsuit/dist/app-drupal/header.css?tq6kox
+https://www.retraitequebec.gouv.qc.ca/profiles/custom/miza_wingsuit/themes/wingsuit/dist/app-drupal/slide.css?tq6kox
+https://www.retraitequebec.gouv.qc.ca/profiles/custom/miza_wingsuit/themes/wingsuit/dist/app-drupal/font.css?tq6kox
+https://www.retraitequebec.gouv.qc.ca/profiles/custom/miza_wingsuit/themes/wingsuit/dist/app-drupal/accordion.css?tq6kox
+https://www.retraitequebec.gouv.qc.ca/profiles/custom/miza_wingsuit/themes/wingsuit/dist/app-drupal/tiles.css?tq6kox
+https://www.retraitequebec.gouv.qc.ca/profiles/custom/miza_wingsuit/themes/wingsuit/dist/app-drupal/button.css?tq6kox
+https://www.retraitequebec.gouv.qc.ca/profiles/custom/miza_wingsuit/themes/wingsuit/dist/app-drupal/submenu.css?tq6kox
+https://www.retraitequebec.gouv.qc.ca/profiles/custom/miza_wingsuit/themes/wingsuit/dist/app-drupal/filters.css?tq6kox
+https://www.retraitequebec.gouv.qc.ca/profiles/custom/miza_wingsuit/themes/wingsuit/dist/app-drupal/employer-guide.css?tq6kox
+https://www.retraitequebec.gouv.qc.ca/profiles/custom/miza_wingsuit/themes/wingsuit/dist/app-drupal/publication-html.css?tq6kox
+https://www.retraitequebec.gouv.qc.ca/profiles/custom/miza_wingsuit/themes/wingsuit/dist/app-drupal/rq-explications.css?tq6kox
+https://www.retraitequebec.gouv.qc.ca/profiles/custom/miza_wingsuit/themes/wingsuit/dist/app-drupal/migration-b4.css?tq6kox
+https://www.retraitequebec.gouv.qc.ca/profiles/custom/miza_wingsuit/themes/wingsuit/dist/app-drupal/to-consult.css?tq6kox
+https://www.retraitequebec.gouv.qc.ca/profiles/custom/miza_wingsuit/themes/wingsuit/dist/app-drupal/table.css?tq6kox
+https://www.retraitequebec.gouv.qc.ca/profiles/custom/miza_wingsuit/themes/wingsuit/dist/app-drupal/webinars.css?tq6kox
+https://www.retraitequebec.gouv.qc.ca/profiles/custom/miza_wingsuit/themes/wingsuit/source/default/tokens/rq-components/google-cse.css?tq6kox
+https://use.typekit.net/pwc4ncl.css
+https://www.retraitequebec.gouv.qc.ca/fr
+https://www.retraitequebec.gouv.qc.ca/fr/nous-joindre
+https://www.retraitequebec.gouv.qc.ca/fr/citoyens/union-et-separation
+https://www.retraitequebec.gouv.qc.ca/fr/citoyens/enfants
+https://www.retraitequebec.gouv.qc.ca/fr/citoyens/travail
+https://www.retraitequebec.gouv.qc.ca/fr/citoyens/retraite-et-planification
+https://www.retraitequebec.gouv.qc.ca/fr/citoyens/invalidite
+https://www.retraitequebec.gouv.qc.ca/fr/citoyens/deces
+https://www.retraitequebec.gouv.qc.ca/fr/services-ligne-et-outils/dossier
+https://www.retraitequebec.gouv.qc.ca/fr/professionnels-et-employeurs
+https://www.retraitequebec.gouv.qc.ca/fr/citoyens/enfants/enfant-handicape
+https://www.retraitequebec.gouv.qc.ca/fr/citoyens/enfants/enfant-handicape/supplement-enfant-handicape-seh/criteres-admissibilite-et-situation-handicap
+https://www.retraitequebec.gouv.qc.ca/fr/citoyens/enfants/enfant-handicape/supplement-enfant-handicape-seh/montant-et-versement
+https://www.retraitequebec.gouv.qc.ca/fr/citoyens/enfants/enfant-handicape/supplement-enfant-handicape-necessitant-soins-exceptionnels-sehnse/criteres-admissibilite-et-situation-handicap
+https://www.retraitequebec.gouv.qc.ca/fr/citoyens/enfants/enfant-handicape/supplement-enfant-handicape-necessitant-soins-exceptionnels-sehnse/montant-et-versement
+https://www.retraitequebec.gouv.qc.ca/fr/citoyens/enfants/enfant-handicape/faire-demande
+https://www.retraitequebec.gouv.qc.ca/fr/citoyens/enfants/enfant-handicape/signaler-changement
+https://www.retraitequebec.gouv.qc.ca/fr/citoyens/enfants/enfant-handicape/reevaluation-medicale
+https://www.retraitequebec.gouv.qc.ca/fr/citoyens/enfants/enfant-handicape/contester-decision
+https://www.retraitequebec.gouv.qc.ca/fr/citoyens/enfants/allocation-famille
+https://www.retraitequebec.gouv.qc.ca/fr/services/services_en_ligne/soutien_aux_enfants/Pages/demande_paiement_sae.aspx
+https://www.youtube.com/watch?v=t0e5zDVk6QY
+https://www.retraitequebec.gouv.qc.ca/fr/propos-nous
+https://www.retraitequebec.gouv.qc.ca/fr/programmes
+https://www.retraitequebec.gouv.qc.ca/fr/declaration-services-citoyennes-et-citoyens
+https://www.retraitequebec.gouv.qc.ca/fr/carriere/choisir-retraite-quebec
+https://www.retraitequebec.gouv.qc.ca/fr/communiques-de-presse
+https://www.retraitequebec.gouv.qc.ca/fr/services-ligne-et-outils
+https://www.retraitequebec.gouv.qc.ca/fr/formulaires
+https://www.retraitequebec.gouv.qc.ca/fr/publications
+https://www.retraitequebec.gouv.qc.ca/fr/dates-paiement
+https://www.retraitequebec.gouv.qc.ca/fr/montants-prestations-et-donnees-base
+https://www.retraitequebec.gouv.qc.ca/fr/informez-vous
+https://www.facebook.com/RetraiteQuebec/
+https://www.linkedin.com/company/retraitequ%C3%A9bec/
+https://www.instagram.com/retraite_quebec/
+https://twitter.com/RetraiteQuebec
+https://www.youtube.com/c/retraitequebec
+https://www.retraitequebec.gouv.qc.ca/fr/propos-nous/retraite-quebec-certifiee-entreprise-sante-elite
+https://www.retraitequebec.gouv.qc.ca/fr/politique-accessibilite
+https://www.retraitequebec.gouv.qc.ca/fr/acces-information
+https://www.retraitequebec.gouv.qc.ca/fr/plan-site
+https://www.retraitequebec.gouv.qc.ca/fr/securite-et-politique-confidentialite
+https://www.retraitequebec.gouv.qc.ca/fr/droits-auteur
+https://www.retraitequebec.gouv.qc.ca/fr/citoyens/enfants/enfant-handicape/supplement-enfant-handicape#top-content

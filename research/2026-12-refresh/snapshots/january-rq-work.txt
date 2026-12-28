@@ -1,0 +1,168 @@
+https://www.retraitequebec.gouv.qc.ca/fr/citoyens/invalidite/prestations-invalidite-regime-rentes-quebec/revenu-travail-et-prestations-invalidite
+Fetched 2026-12-28
+200 https://www.retraitequebec.gouv.qc.ca/fr/citoyens/invalidite/prestations-invalidite-regime-rentes-quebec/revenu-travail-et-prestations-invalidite 
+Revenu de travail et prestations d'invalidité - Retraite Québec
+{
+atTop = window.scrollY { windowWidth = window.innerWidth });
+"
+>
+Retraite Québec
+Nous joindre
+English
+MENU
+Fermer menu principal
+Citoyens
+Union et séparation
+Enfants
+Travail
+Retraite et planification
+Invalidité
+Décès
+Mon dossier
+Professionnels et employeurs
+Nous joindre
+English
+Fil d'Ariane
+Accueil
+Citoyens
+Invalidité
+Prestations d’invalidité du Régime de rentes du Québec
+Revenu de travail et prestations d'invalidité
+Prestations d’invalidité du Régime de rentes du Québec
+Prestations d’invalidité du Régime de rentes du Québec
+Rente d'invalidité
+Rente d’enfant de cotisant invalide
+Revenu de travail et prestations d'invalidité
+Demander des prestations d’invalidité
+Revenu de travail et prestations d'invalidité du Régime de rentes du Québec
+Tout revenu de travail de 22 593 $ ou plus gagné en 2026 a des conséquences sur vos prestations d'invalidité. En effet, le versement de votre rente d'invalidité pourrait se terminer si :
+vous n'êtes plus invalide;
+le total de vos revenus bruts (avant impôt) est de 22 593 $ ou plus par année.
+Si vous pensez que vos revenus de travail pourraient atteindre ce montant, communiquez avec nous
+. Vous éviterez ainsi de devoir rembourser une somme que vous n'auriez pas dû recevoir. En effet, si vos revenus ne nous permettent plus de vous reconnaître invalide, nous considérons que vous n’avez plus droit à la rente d'invalidité à partir du mois qui suit le mois où le montant de 22 593 $ a été atteint.
+Revenu Québec nous envoie chaque année les renseignements qui concernent vos revenus de travail. S'ils atteignent 22 593 $, vous devrez peut-être rembourser une partie des prestations que vous avez reçues.
+Vous travaillez ou retournez au travail au cours de l'année où nous recevons votre demande de rente d'invalidité? Le revenu de travail que vous pouvez gagner tout en recevant cette rente est recalculé. En effet, nous tenons compte seulement du revenu de travail que vous gagnez dans les mois qui suivent celui où nous recevons votre demande de rente d'invalidité. Par exemple, nous recevons votre demande de rente d’invalidité le 1 er mars. Votre revenu de travail du 1 er avril au 31 décembre (9 mois) ne peut alors pas atteindre un certain montant pour que vous puissiez continuer à recevoir cette rente. Pour déterminer ce montant, nous multiplions le montant à ne pas atteindre pour l’année ( 22 593 $) par le nombre de mois travaillés (9) depuis que nous avons reçu votre demande. Nous divisons ensuite le résultat par 12, soit le nombre de mois que compte une année complète. Dans cet exemple, vous devez donc gagner moins de 16 994,75 $ pour le reste de l’année. Si votre revenu de travail atteint ce montant, nous considérons que vous n’avez plus droit à la rente d’invalidité à partir du mois qui suit. Si vous pensez que votre revenu de travail pourrait atteindre ce montant, communiquez avec nous. Vous éviterez ainsi de devoir rembourser une somme reçue en trop.
+Pouvez-vous continuer à recevoir vos prestations?
+Nous n'arrêtons pas automatiquement de vous verser des prestations quand vous avez un revenu de travail. Nous évaluons d'abord si vous pouvez continuer à les recevoir. Nous pourrions alors faire une vérification auprès de votre employeur.
+Nous considérons comme des revenus de travail :
+votre salaire brut (avant impôt);
+votre revenu net (après impôt) d'entreprise si vous êtes un travailleur ou une travailleuse autonome;
+un paiement net (après impôt) pour vos activités comme ressource intermédiaire ou de type familial (après déduction des dépenses pour des services d'assistance ou de remplacement);
+des avantages imposables (exemples : logement, automobile, primes d'assurance salaire et d'assurance collective, etc.);
+une indemnité de vacances et des bonis;
+un revenu provenant d'une charge (exemple : membre d'un conseil municipal);
+un revenu de location, si cette dernière nécessite un travail de votre part.
+Nous pourrions ne plus vous reconnaître invalide parce que vous retournez au travail ou que vos revenus de travail augmentent.
+Incapacité de travailler après un retour au travail
+Si vous n'êtes plus capable de travailler pour des raisons de santé après l'arrêt du versement de vos prestations, votre demande pourrait être traitée plus rapidement.
+Moins de 24 mois après la fin du versement de votre rente, vous pourrez remplir le formulaire simplifié de nouvelle demande de prestations pour invalidité
+. Nous traiterons alors votre demande en priorité pour que vous receviez des versements rapidement.
+Plus de 24 mois après la fin du versement de votre rente, vous devrez refaire une demande de prestations d'invalidité
+.
+Recevoir à nouveau des prestations pour une même invalidité
+Nous pourrions vous reconnaître de nouveau invalide pour la même cause dans les cinq ans après la fin du versement de votre rente. Dans ce cas, vous recevrez votre rente d'invalidité sans attendre.
+Retraite Québec
+À propos de nous
+Programmes
+Déclaration de services
+Carrière
+Salle de presse
+ul]:tw-flex [&>ul]:tw-pl-0 [&>ul]:tw-flex-col tw-text-base tw-font-normal rq-menu-links">
+Services en ligne et outils
+Formulaires
+Publications
+Dates de paiement
+Montants des prestations
+ul]:tw-flex [&>ul]:tw-flex-col [&>ul]:tw-pl-0 tw-text-base rq-menu-links tw-mb-4">
+Nous joindre
+Infolettres
+Suivez-nous sur les médias sociaux
+Accessibilité
+Accès à l'information
+Plan du site
+Sécurité et Politique de confidentialité
+© Gouvernement du Québec
+Faites défiler vers le haut
+LINKS
+https://www.retraitequebec.gouv.qc.ca/fr/citoyens/invalidite/prestations-invalidite-regime-rentes-quebec/revenu-travail-et-prestations-invalidite
+https://www.retraitequebec.gouv.qc.ca/sites/default/files/2026-05/og-1200-630-siteweb-rq.jpg
+https://challenges.cloudflare.com
+https://www.retraitequebec.gouv.qc.ca/profiles/custom/miza_wingsuit/themes/wingsuit/apps/drupal/favicon.ico
+https://www.retraitequebec.gouv.qc.ca/en/citizens/disability/disability-benefits-quebec-pension-plan/employment-earnings-disability-benefits
+https://www.retraitequebec.gouv.qc.ca/themes/contrib/stable/css/system/components/align.module.css?tq6kox
+https://www.retraitequebec.gouv.qc.ca/themes/contrib/stable/css/system/components/container-inline.module.css?tq6kox
+https://www.retraitequebec.gouv.qc.ca/themes/contrib/stable/css/system/components/clearfix.module.css?tq6kox
+https://www.retraitequebec.gouv.qc.ca/themes/contrib/stable/css/system/components/hidden.module.css?tq6kox
+https://www.retraitequebec.gouv.qc.ca/themes/contrib/stable/css/system/components/js.module.css?tq6kox
+https://www.retraitequebec.gouv.qc.ca/themes/contrib/stable/css/filter/filter.caption.css?tq6kox
+https://www.retraitequebec.gouv.qc.ca/modules/contrib/entity_embed/css/entity_embed.filter.caption.css?tq6kox
+https://www.retraitequebec.gouv.qc.ca/modules/custom/rtqe_core/assets/css/external_links.css?tq6kox
+https://www.retraitequebec.gouv.qc.ca/modules/contrib/ckeditor_tooltips/css/front-end-minimal.css?tq6kox
+https://www.retraitequebec.gouv.qc.ca/modules/contrib/ckeditor_tooltips/css/front-end.css?tq6kox
+https://www.retraitequebec.gouv.qc.ca/modules/contrib/ckeditor_tooltips/css/tippy-scale.css?tq6kox
+https://www.retraitequebec.gouv.qc.ca/modules/contrib/ckeditor_tooltips/css/tippy-overrides.css?tq6kox
+https://www.retraitequebec.gouv.qc.ca/core/modules/layout_discovery/layouts/onecol/onecol.css?tq6kox
+https://www.retraitequebec.gouv.qc.ca/modules/contrib/sitewide_alert/css/sitewide_alert.css?tq6kox
+https://www.retraitequebec.gouv.qc.ca/profiles/custom/miza_wingsuit/themes/wingsuit/dist/app-drupal/vendors/bootstrap.css?tq6kox
+https://www.retraitequebec.gouv.qc.ca/profiles/custom/miza_wingsuit/themes/wingsuit/dist/app-drupal/tokens.css?tq6kox
+https://www.retraitequebec.gouv.qc.ca/profiles/custom/miza_wingsuit/themes/wingsuit/dist/app-drupal/rich-text.css?tq6kox
+https://www.retraitequebec.gouv.qc.ca/profiles/custom/miza_wingsuit/themes/wingsuit/dist/app-drupal/forms.css?tq6kox
+https://www.retraitequebec.gouv.qc.ca/profiles/custom/miza_wingsuit/themes/wingsuit/dist/app-drupal/image.css?tq6kox
+https://www.retraitequebec.gouv.qc.ca/profiles/custom/miza_wingsuit/themes/wingsuit/dist/app-drupal/menu-primary.css?tq6kox
+https://www.retraitequebec.gouv.qc.ca/profiles/custom/miza_wingsuit/themes/wingsuit/dist/app-drupal/header.css?tq6kox
+https://www.retraitequebec.gouv.qc.ca/profiles/custom/miza_wingsuit/themes/wingsuit/dist/app-drupal/slide.css?tq6kox
+https://www.retraitequebec.gouv.qc.ca/profiles/custom/miza_wingsuit/themes/wingsuit/dist/app-drupal/font.css?tq6kox
+https://www.retraitequebec.gouv.qc.ca/profiles/custom/miza_wingsuit/themes/wingsuit/dist/app-drupal/accordion.css?tq6kox
+https://www.retraitequebec.gouv.qc.ca/profiles/custom/miza_wingsuit/themes/wingsuit/dist/app-drupal/tiles.css?tq6kox
+https://www.retraitequebec.gouv.qc.ca/profiles/custom/miza_wingsuit/themes/wingsuit/dist/app-drupal/button.css?tq6kox
+https://www.retraitequebec.gouv.qc.ca/profiles/custom/miza_wingsuit/themes/wingsuit/dist/app-drupal/submenu.css?tq6kox
+https://www.retraitequebec.gouv.qc.ca/profiles/custom/miza_wingsuit/themes/wingsuit/dist/app-drupal/filters.css?tq6kox
+https://www.retraitequebec.gouv.qc.ca/profiles/custom/miza_wingsuit/themes/wingsuit/dist/app-drupal/employer-guide.css?tq6kox
+https://www.retraitequebec.gouv.qc.ca/profiles/custom/miza_wingsuit/themes/wingsuit/dist/app-drupal/publication-html.css?tq6kox
+https://www.retraitequebec.gouv.qc.ca/profiles/custom/miza_wingsuit/themes/wingsuit/dist/app-drupal/rq-explications.css?tq6kox
+https://www.retraitequebec.gouv.qc.ca/profiles/custom/miza_wingsuit/themes/wingsuit/dist/app-drupal/migration-b4.css?tq6kox
+https://www.retraitequebec.gouv.qc.ca/profiles/custom/miza_wingsuit/themes/wingsuit/dist/app-drupal/to-consult.css?tq6kox
+https://www.retraitequebec.gouv.qc.ca/profiles/custom/miza_wingsuit/themes/wingsuit/dist/app-drupal/table.css?tq6kox
+https://www.retraitequebec.gouv.qc.ca/profiles/custom/miza_wingsuit/themes/wingsuit/dist/app-drupal/webinars.css?tq6kox
+https://www.retraitequebec.gouv.qc.ca/profiles/custom/miza_wingsuit/themes/wingsuit/source/default/tokens/rq-components/google-cse.css?tq6kox
+https://use.typekit.net/pwc4ncl.css
+https://www.retraitequebec.gouv.qc.ca/fr
+https://www.retraitequebec.gouv.qc.ca/fr/nous-joindre
+https://www.retraitequebec.gouv.qc.ca/fr/citoyens/union-et-separation
+https://www.retraitequebec.gouv.qc.ca/fr/citoyens/enfants
+https://www.retraitequebec.gouv.qc.ca/fr/citoyens/travail
+https://www.retraitequebec.gouv.qc.ca/fr/citoyens/retraite-et-planification
+https://www.retraitequebec.gouv.qc.ca/fr/citoyens/invalidite
+https://www.retraitequebec.gouv.qc.ca/fr/citoyens/deces
+https://www.retraitequebec.gouv.qc.ca/fr/services-ligne-et-outils/dossier
+https://www.retraitequebec.gouv.qc.ca/fr/professionnels-et-employeurs
+https://www.retraitequebec.gouv.qc.ca/fr/citoyens/invalidite/prestations-invalidite-regime-rentes-quebec
+https://www.retraitequebec.gouv.qc.ca/fr/citoyens/invalidite/prestations-invalidite-regime-rentes-quebec/rente-invalidite
+https://www.retraitequebec.gouv.qc.ca/fr/citoyens/invalidite/prestations-invalidite-regime-rentes-quebec/rente-enfant-cotisant-invalide
+https://www.retraitequebec.gouv.qc.ca/fr/citoyens/invalidite/prestations-invalidite-regime-rentes-quebec/demander-prestations-invalidite
+https://www.retraitequebec.gouv.qc.ca/fr/nous-joindre#rrq
+https://www.retraitequebec.gouv.qc.ca/fr/services/formulaires/regime_rentes/rente_invalidite/Pages/B-004.aspx
+https://www.retraitequebec.gouv.qc.ca/fr/invalidite/prestations-invalidite-rrq/Pages/demander-prestations-invalidite-rrq.aspx
+https://www.retraitequebec.gouv.qc.ca/fr/propos-nous
+https://www.retraitequebec.gouv.qc.ca/fr/programmes
+https://www.retraitequebec.gouv.qc.ca/fr/declaration-services-citoyennes-et-citoyens
+https://www.retraitequebec.gouv.qc.ca/fr/carriere/choisir-retraite-quebec
+https://www.retraitequebec.gouv.qc.ca/fr/communiques-de-presse
+https://www.retraitequebec.gouv.qc.ca/fr/services-ligne-et-outils
+https://www.retraitequebec.gouv.qc.ca/fr/formulaires
+https://www.retraitequebec.gouv.qc.ca/fr/publications
+https://www.retraitequebec.gouv.qc.ca/fr/dates-paiement
+https://www.retraitequebec.gouv.qc.ca/fr/montants-prestations-et-donnees-base
+https://www.retraitequebec.gouv.qc.ca/fr/informez-vous
+https://www.facebook.com/RetraiteQuebec/
+https://www.linkedin.com/company/retraitequ%C3%A9bec/
+https://www.instagram.com/retraite_quebec/
+https://twitter.com/RetraiteQuebec
+https://www.youtube.com/c/retraitequebec
+https://www.retraitequebec.gouv.qc.ca/fr/propos-nous/retraite-quebec-certifiee-entreprise-sante-elite
+https://www.retraitequebec.gouv.qc.ca/fr/politique-accessibilite
+https://www.retraitequebec.gouv.qc.ca/fr/acces-information
+https://www.retraitequebec.gouv.qc.ca/fr/plan-site
+https://www.retraitequebec.gouv.qc.ca/fr/securite-et-politique-confidentialite
+https://www.retraitequebec.gouv.qc.ca/fr/droits-auteur
+https://www.retraitequebec.gouv.qc.ca/fr/citoyens/invalidite/prestations-invalidite-regime-rentes-quebec/revenu-travail-et-prestations-invalidite#top-content

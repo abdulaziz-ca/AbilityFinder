@@ -8,6 +8,14 @@ const LANGS = [{ code: "en", label: "EN", name: "English" }, { code: "fr", label
 
 const I18N = {
   en: {
+    "grp.paused": "Not taking applications right now",
+    "grp.pausedSub": "These may fit your answers, but the listed application period is over. Check the official page for the next one.",
+    "grp.pausedTile": "Application period over",
+    "grp.pausedHint": "Check the official page",
+    "status.passed": "The listed application deadline, {date}, has passed. Check the official page for the next one.",
+    "status.expected": "The listed application period ended {date}. It is expected to reopen {opens}.",
+    "status.reopens": "The listed application period ended {date}. It will reopen {opens}.",
+    "status.due": "Applications were due to open {date}. Check the official page.",
     "req.heading": "Requirements to check",
     "req.count.one": "1 requirement to confirm",
     "req.count.other": "{n} requirements to confirm",
@@ -672,6 +680,15 @@ const I18N = {
   },
 
   fr: {
+    "grp.readGuide": "Lire le guide",
+    "grp.paused": "Demandes non acceptées pour le moment",
+    "grp.pausedSub": "Ces programmes pourraient vous convenir, mais la période de demande indiquée est terminée. Consultez la page officielle pour connaître la prochaine période.",
+    "grp.pausedTile": "Période de demande terminée",
+    "grp.pausedHint": "Consultez la page officielle",
+    "status.passed": "La date limite indiquée ({date}) est passée. Consultez la page officielle pour connaître la prochaine date limite.",
+    "status.expected": "La période de demande indiquée a pris fin ({date}). Réouverture prévue : {opens}.",
+    "status.reopens": "La période de demande indiquée a pris fin ({date}). Réouverture : {opens}.",
+    "status.due": "Début prévu des demandes : {date}. Consultez la page officielle.",
     "nav.tag": "Canada",
     "skip.main": "Passer au contenu principal",
     "lang.switch": "changer la langue pour l’anglais",
@@ -1328,8 +1345,8 @@ const STEP_I18N = {
   },
 };
 
-function t(key) {
-  const d = I18N[LANG];
+function t(key, language = LANG) {
+  const d = I18N[language];
   const raw = d && d[key] != null ? d[key] : (I18N.en[key] != null ? I18N.en[key] : key);
   const bc = typeof BC_ENABLED !== "undefined" && BC_ENABLED;
   const on = typeof ON_ENABLED !== "undefined" && ON_ENABLED;
@@ -1340,7 +1357,7 @@ function t(key) {
   const pe = typeof PE_ENABLED !== "undefined" && PE_ENABLED;
   const nl = typeof NL_ENABLED !== "undefined" && NL_ENABLED;
   const qc = typeof QC_ENABLED !== "undefined" && QC_ENABLED;
-  const scope = LANG === "fr"
+  const scope = language === "fr"
     ? {
         scopeBenefits: ["Alberta", ...(bc ? ["C.-B."] : []), ...(on ? ["Ontario"] : []), ...(sk ? ["Saskatchewan"] : []), ...(mb ? ["Manitoba"] : []), ...(nb ? ["N.-B."] : []), ...(ns ? ["N.-É."] : []), ...(pe ? ["Î.-P.-É."] : []), ...(nl ? ["T.-N.-L."] : []), ...(qc ? ["QC"] : [])].join(" · ") + " + prestations fédérales",
         scopeResidents: ["Albertains", ...(bc ? ["Britanno-Colombiens"] : []), ...(on ? ["Ontariens"] : []), ...(sk ? ["Saskatchewanais"] : []), ...(mb ? ["Manitobains"] : []), ...(nb ? ["Néo-Brunswickois"] : []), ...(ns ? ["Néo-Écossais"] : []), ...(pe ? ["Insulaires"] : []), ...(nl ? ["Terre-Neuviens et Labradoriens"] : []), ...(qc ? ["Québécois"] : [])].join(" et "),
@@ -1380,3 +1397,5 @@ function optionText(step, o) {
   }
   return typeof o.label === "function" ? o.label() : o.label;
 }
+
+if (typeof module === "object" && module.exports) module.exports = { t };

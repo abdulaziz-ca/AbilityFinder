@@ -1,0 +1,332 @@
+https://www.retraitequebec.gouv.qc.ca/fr/citoyens/enfants/allocation-famille
+Fetched 2026-12-28
+200 https://www.retraitequebec.gouv.qc.ca/fr/citoyens/enfants/allocation-famille 
+Allocation famille - Retraite Québec
+{
+atTop = window.scrollY { windowWidth = window.innerWidth });
+"
+>
+Retraite Québec
+Nous joindre
+English
+MENU
+Fermer menu principal
+Citoyens
+Union et séparation
+Enfants
+Travail
+Retraite et planification
+Invalidité
+Décès
+Mon dossier
+Professionnels et employeurs
+Nous joindre
+English
+Fil d'Ariane
+Accueil
+Citoyens
+Enfants
+Allocation famille
+Allocation famille
+Allocation famille
+Je suis un nouveau parent
+Je suis un parent immigrant
+J'adopte un enfant
+Ma situation conjugale change
+Mon temps de garde change
+Mon enfant est placé ou hébergé
+Mon enfant est handicapé
+Je suis une famille d’accueil
+Ma famille quitte le Québec
+Mon enfant est décédé
+Allocation famille
+L'Allocation famille est une aide financière qui comprend trois types de prestations : l'Allocation famille, le supplément pour l'achat de fournitures scolaires et les suppléments pour enfant handicapé.
+Tout afficher
+Allocation famille
+L'Allocation famille est une aide financière versée à toutes les familles admissibles qui ont à leur charge un enfant de moins de 18 ans qui habite avec elles.
+Pouvez-vous recevoir l'Allocation famille?
+Pour pouvoir recevoir l'Allocation famille, vous ou encore votre conjointe ou conjoint devez remplir toutes ces conditions :
+Être responsable des soins et de l'éducation d'un enfant de moins de 18 ans.
+Habiter avec l'enfant ou avoir habité avec lui juste avant qu'il soit placé ou hébergé temporairement par un établissement du réseau de la santé et des services sociaux.
+Vivre au Québec (selon la Loi sur les impôts
+).
+Avoir l'un des statuts suivants : citoyen canadien;
+résident permanent;
+résident temporaire qui habite au Canada depuis les 18 derniers mois;
+personne protégée.
+Vous ne pouvez pas recevoir l'Allocation famille si vous êtes dans l'une des situations suivantes :
+vous êtes la famille d'accueil d'un enfant
+. Cependant, si vous ne recevez pas de soutien financier d'un centre jeunesse, vous pourriez avoir droit à l'Allocation famille;
+vous n'avez pas à produire une déclaration de revenus du Québec;
+vous détenez le statut de résident temporaire et vous vivez au Canada depuis moins de 18 mois;
+vous attendez d'obtenir le statut de personne protégée (demandeur d'asile);
+votre enfant est marié ou vit en union de fait.
+Consultez la section Quand faire une demande d'Allocation famille ou un changement dans votre dossier?
+pour connaître les démarches à effectuer selon votre situation.
+Bon à savoir
+Pour continuer de recevoir l'Allocation famille, vous devez produire chaque année votre déclaration de revenus
+du Québec, même si vous n'avez aucun revenu à déclarer. Si vous êtes en couple, votre conjointe ou conjoint doit aussi en produire une. Si une déclaration n’a pas été transmise à Revenu Québec avant la date limite, vos versements de l’Allocation famille seront suspendus. Vous recommencerez à les recevoir après que la déclaration manquante aura été transmise.
+Chaque printemps, Retraite Québec recalcule vos versements de l’Allocation famille en fonction des revenus que vous avez déclarés et de votre situation conjugale. À la mi-juin, vous pouvez connaître les sommes auxquelles vous aurez droit pour la prochaine année (de juillet à juin) en consultant votre avis annuel. Vous pouvez le trouver dans la section « Mes documents » de Mon dossier
+.
+Changement de situation conjugale ou familiale
+Le montant de l'Allocation famille est calculé deux fois par année, à moins d'un changement de situation conjugale (séparation ou union) et/ou d'un changement de situation familiale (modification des conditions de garde d'un enfant).
+Vous devez nous aviser de tout changement apporté à votre situation familiale en cours d'année. Vous vous assurez ainsi de recevoir tous les versements auxquels vous avez droit et évitez de devoir rembourser des sommes reçues en trop. La section Mon temps de garde change
+présente les démarches à faire selon votre temps de garde par mois.
+Pour savoir comment nous informer d’un changement de situation conjugale, consultez les sections Démarches en cas de séparation
+ou Démarches lors d'une union
+.
+Fin des versements de l'Allocation famille
+Vous recevrez l’Allocation famille et ses suppléments, si vous y avez droit, jusqu’au mois qui suit le 18 e anniversaire de votre enfant.
+Bon à savoir
+Nous excluons du calcul de votre rente de retraite du Régime de rentes du Québec les mois où vous avez eu droit à des prestations familiales du Québec ou du Canada, comme l’Allocation famille et l’allocation canadienne pour enfants, pour un enfant de moins de 7 ans. Cette période peut parfois se prolonger jusqu’à la fin de l’année où l’enfant atteint 18 ans. C’est le cas si vous recevez pour cet enfant le supplément pour enfant handicapé nécessitant des soins exceptionnels (SEHNSE).
+Ces mois sont exclus du calcul de votre rente seulement si vous recevez ces prestations à votre nom. Cela fait augmenter la moyenne utilisée pour calculer votre rente, ce qui vous avantage. En effet, si vos revenus de cette période étaient pris en compte, votre rente pourrait être moins élevée.
+Supplément pour l'achat de fournitures scolaires
+Il est versé chaque année en juillet pour l'année scolaire à venir. Son montant est le même pour tous les enfants admissibles. Consultez la section Supplément pour l'achat de fournitures scolaires
+pour en savoir plus.
+Suppléments pour enfant handicapé
+Deux aides financières pour enfant handicapé sont offertes : le supplément pour enfant handicapé et le supplément pour enfant handicapé nécessitant des soins exceptionnels. Consultez la section Un enfant handicapé
+pour en savoir plus.
+Outil de calcul et montants
+L' outil CalculAide
+permet d'estimer le montant de l'Allocation famille lors d'une première demande ou à la suite d'un changement de situation familiale ou conjugale.
+Calcul de l'Allocation famille en fonction de la situation familiale et conjugale
+Le montant de l'Allocation famille est déterminé en fonction de votre revenu familial et de votre situation conjugale. Il est basé sur les renseignements que vous avez indiqués dans votre déclaration de revenus du Québec.
+Ainsi, le montant de l'Allocation famille varie d'une famille à l'autre. Il est calculé chaque année et mis à jour en juillet selon :
+le nombre d'enfants à charge de moins de 18 ans qui habitent avec la famille;
+le nombre d'enfants en garde partagée ou exclusive;
+la situation conjugale (célibataire ou avec conjoint ou conjointe);
+le revenu familial (montant inscrit à la ligne 275 de la déclaration de revenus du Québec
+). Ce revenu est établi selon l'une de ces situations : revenus additionnés des deux parents qui forment un couple;
+revenus additionnés des deux conjoints ou conjointes qui forment une famille recomposée;
+revenu personnel du parent, dans le cas d'une famille monoparentale.
+Le montant du supplément pour l'achat de fournitures scolaires est le même pour chaque enfant admissible, peu importe le revenu familial.
+Les montants des suppléments pour enfant handicapé (SEH et SEHNSE) sont les mêmes pour chaque enfant admissible, peu importe la condition de l'enfant et le revenu familial.
+Bon à savoir
+Pour continuer de recevoir l’Allocation famille, vous devez produire chaque année votre déclaration de revenus
+du Québec, même si vous n’avez aucun revenu à déclarer. Si vous êtes en couple, votre conjointe ou conjoint doit aussi en produire une. Si une déclaration n’a pas été transmise à Revenu Québec avant la date limite, vos versements de l’Allocation famille seront suspendus. Vous recommencerez à les recevoir après que la déclaration manquante aura été transmise.
+Rajustement du montant de l'Allocation famille en fonction du coût de la vie
+Les montants de l’Allocation famille, du supplément pour l’achat de fournitures scolaires et des suppléments pour enfant handicapé, si vous y avez droit, sont rajustés au coût de la vie chaque année en janvier. Vous pouvez connaître le montant de vos versements à la suite de ce rajustement en consultant la section « Mes prestations » de Mon dossier dès la fin du mois de décembre.
+Montants de l'Allocation famille, du supplément pour l'achat de fournitures scolaires et des suppléments pour enfant handicapé en 2026
+Allocation famille
+Supplément pour l'achat de fournitures scolaires
+Suppléments pour enfant handicapé
+Allocation famille
+Montant annuel maximal par enfant : 3 068 $ + 1 077 $ famille monoparentale
+Montant annuel minimal par enfant : 1 221 $ + 430 $ famille monoparentale
+Supplément pour l'achat de fournitures scolaires
+Montant annuel fixe par enfant : 127 $
+Suppléments pour enfant handicapé
+Montant annuel fixe par enfant pour le SEH : 2 892 $
+Montant annuel fixe par enfant pour le SEHNSE : 14 580 $ (palier 1) 9 696 $ (palier 2)
+Pour plus de détails sur les montants de l'Allocation famille, consultez nos tableaux
+.
+Montants de l'Allocation famille selon le revenu familial en 2026 Revenu familial Montants de l'Allocation famille
+Couple avec enfant
+60 000 $ ou moins 3 068 $
+107 000 $ ou plus 1 221 $
+Personne seule avec enfant(s)
+44 000 $ ou moins 4 145 $
+107 000 $ ou plus 1 651 $
+Consultez votre avis annuel en juin
+Dès la mi-juin, vous pouvez voir les nouveaux montants de vos versements de l’Allocation famille dans votre avis annuel. Celui-ci est déposé dans la section « Mes documents » de Mon dossier
+. Il présente les sommes que vous recevrez pendant 12 mois, de juillet à juin.
+Il est important de vérifier que les renseignements inscrits dans la section « Votre profil » sont exacts, car ils peuvent faire varier le montant de votre Allocation famille. S’ils ne sont pas exacts, vous devez nous en informer rapidement. Vous pouvez le faire par Internet en remplissant la ou les demandes
+qui correspondent à votre nouvelle situation. Vous pouvez aussi nous en informer par téléphone
+. Vous vous assurez ainsi de recevoir tous les versements auxquels vous avez droit et évitez d'avoir à rembourser des sommes reçues en trop.
+Avis annuel à zéro
+Le montant de votre Allocation famille est tombé à zéro? C’est parce que vous ou votre partenaire de vie n’avez pas produit votre déclaration de revenus auprès de Revenu Québec. Vous devez le faire, même si vous n’avez eu aucun revenu. Vos versements sont donc suspendus. Après que vous aurez produit votre déclaration de revenus, nous pourrons calculer le montant de l’aide financière à laquelle vous avez droit.
+Une fois que vous aurez reçu votre avis de cotisation de Revenu Québec, vos versements de l'Allocation famille recommenceront dans les 20 jours ouvrables. Le montant de ces versements sera rajusté selon le nouveau calcul annuel. Nous pouvons vous verser l'Allocation famille à laquelle vous aviez droit, mais que vous n’avez pas reçue, pour une période maximale de trois ans.
+Dans Mon dossier
+, vous pourrez choisir le mode de communication 100 % numérique. Grâce aux notifications, vous saurez tout de suite quand votre avis annuel sera disponible dans votre espace numérique Mon dossier.
+Avis annuel concernant l'Allocation famille
+Bon à savoir
+Vous ne payez pas d’impôt sur l'Allocation famille, le supplément pour l'achat de fournitures scolaires et les suppléments pour enfant handicapé que vous recevez. Vous n’aurez donc pas de relevé d'impôt pour ces aides financières.
+Dates et modalités de versement
+Vous recevez l'Allocation famille quatre fois par année , soit :
+en juillet pour juillet, août et septembre;
+en octobre pour octobre, novembre et décembre;
+en janvier pour janvier, février et mars;
+en avril pour avril, mai et juin.
+Pour recevoir vos versements tous les mois , vous devez faire une demande de changement de fréquence des versements
+. Dans ce cas, vos versements sont faits le premier jour ouvrable de chaque mois .
+Consultez notre page Web sur les dates de paiement
+pour plus de détails.
+Évitez les retards postaux. Inscrivez-vous au dépôt direct
+!
+Modalités de versement
+L'Allocation famille et ses suppléments sont versés à une seule personne par famille. Des règles servent à déterminer qui recevra les versements pour la famille :
+À la suite d'une première naissance au Québec, l'Allocation famille est versée à la mère.
+Quand la famille s'agrandit ou qu'une nouvelle demande d’Allocation famille est faite pour cette même famille, l'Allocation famille est versée à la personne qui reçoit déjà les versements pour cette famille.
+Quand un parent fait une demande d'Allocation famille (ex. : il est nouvellement arrivé au Québec ou sa situation familiale a changé), l’Allocation famille lui est versée.
+La personne qui reçoit l’Allocation famille peut demander que les versements soient transférés à sa conjointe ou à son conjoint
+.
+Garde de l'enfant
+Vous assumez plus de 60 % du temps de garde de votre enfant? Il est en garde partagée? Vous assumez moins de 40 % du temps de garde de votre enfant ou vous n’en avez plus la garde? Le montant de l'Allocation famille versée pour un enfant peut changer. Pour savoir comment nous informer d'une modification des conditions de garde d'un enfant, consultez la section Mon temps de garde change
+.
+Famille recomposée
+L'Allocation famille peut être versée à une seule personne par famille. Nous déterminons qui est cette personne selon les règles suivantes :
+Si chaque conjointe ou conjoint est admissible à l’Allocation famille, celle-ci est versée à la personne qui a le plus grand nombre d'enfants.
+Si chaque conjointe ou conjoint est admissible à l’Allocation famille et que les deux membres du couple ont le même nombre d'enfants, celle-ci est versée à la personne qui a l'enfant le plus jeune. Cependant, si celui-ci est l'enfant du couple, la mère reçoit les versements.
+Pour en savoir plus sur le calcul de l’Allocation famille pour les familles recomposées et le moyen de nous aviser d’un changement, consultez la page Famille recomposée
+.
+Versement rétroactif
+Nous pouvons vous verser l’Allocation famille à laquelle vous aviez droit, mais que vous n’avez pas reçue, pour une période maximale de 11 mois, si vous respectez tous les critères. Cette période commence à la date où nous recevons votre demande.
+Somme à rembourser
+Un changement de situation familiale peut avoir un effet sur les montants auxquels vous avez droit. Si vous avez reçu des sommes en trop, vous devrez les rembourser. Selon votre situation, ce remboursement sera égal à :
+50 % de vos prochains versements si votre revenu familial annuel est inférieur ou égal à 50 000 $. Si ces 50 % ne suffisent pas à rembourser votre dette, nous pourrions retenir un pourcentage plus élevé de vos versements;
+100 % de vos prochains versements si votre revenu familial annuel dépasse 50 000 $.
+Si vous n'êtes plus admissible à l'Allocation famille et que vous avez reçu des sommes en trop, vous devez les rembourser. Vous recevrez une communication qui vous informera des sommes que vous devrez rembourser et des différents moyens de le faire.
+Bon à savoir
+Pour continuer de recevoir l’Allocation famille, vous devez produire chaque année votre déclaration de revenus
+du Québec, même si vous n’avez aucun revenu à déclarer. Si vous êtes en couple, votre conjointe ou conjoint doit aussi en produire une. Si une déclaration n’a pas été transmise à Revenu Québec avant la date limite, vos versements de l’Allocation famille seront suspendus. Vous recommencerez à les recevoir après que la déclaration manquante aura été transmise.
+Quand faire une demande ou un changement dans votre dossier?
+Je suis un nouveau parent
+Je suis un parent immigrant
+J'adopte un enfant
+Ma situation conjugale change
+Mon temps de garde change
+Mon enfant est handicapé
+Mon enfant est placé ou hébergé
+Je suis une famille d'accueil
+Ma famille quitte le Québec
+Mon enfant est décédé
+À consulter aussi
+CalculAide
+Banque de prénoms
+Régime québécois d'assurance parentale
+Grossesse et parentalité
+Union parentale
+Retraite Québec
+À propos de nous
+Programmes
+Déclaration de services
+Carrière
+Salle de presse
+ul]:tw-flex [&>ul]:tw-pl-0 [&>ul]:tw-flex-col tw-text-base tw-font-normal rq-menu-links">
+Services en ligne et outils
+Formulaires
+Publications
+Dates de paiement
+Montants des prestations
+ul]:tw-flex [&>ul]:tw-flex-col [&>ul]:tw-pl-0 tw-text-base rq-menu-links tw-mb-4">
+Nous joindre
+Infolettres
+Suivez-nous sur les médias sociaux
+Accessibilité
+Accès à l'information
+Plan du site
+Sécurité et Politique de confidentialité
+© Gouvernement du Québec
+Faites défiler vers le haut
+LINKS
+https://www.retraitequebec.gouv.qc.ca/fr/citoyens/enfants/allocation-famille
+https://www.retraitequebec.gouv.qc.ca/sites/default/files/2026-05/og-1200-630-siteweb-rq.jpg
+https://challenges.cloudflare.com
+https://www.retraitequebec.gouv.qc.ca/profiles/custom/miza_wingsuit/themes/wingsuit/apps/drupal/favicon.ico
+https://www.retraitequebec.gouv.qc.ca/en/citizens/children/family-allowance
+https://www.retraitequebec.gouv.qc.ca/themes/contrib/stable/css/system/components/align.module.css?tq6kox
+https://www.retraitequebec.gouv.qc.ca/themes/contrib/stable/css/system/components/container-inline.module.css?tq6kox
+https://www.retraitequebec.gouv.qc.ca/themes/contrib/stable/css/system/components/clearfix.module.css?tq6kox
+https://www.retraitequebec.gouv.qc.ca/themes/contrib/stable/css/system/components/hidden.module.css?tq6kox
+https://www.retraitequebec.gouv.qc.ca/themes/contrib/stable/css/system/components/js.module.css?tq6kox
+https://www.retraitequebec.gouv.qc.ca/themes/contrib/stable/css/filter/filter.caption.css?tq6kox
+https://www.retraitequebec.gouv.qc.ca/modules/contrib/entity_embed/css/entity_embed.filter.caption.css?tq6kox
+https://www.retraitequebec.gouv.qc.ca/modules/custom/rtqe_core/assets/css/external_links.css?tq6kox
+https://www.retraitequebec.gouv.qc.ca/modules/contrib/ckeditor_tooltips/css/front-end-minimal.css?tq6kox
+https://www.retraitequebec.gouv.qc.ca/modules/contrib/ckeditor_tooltips/css/front-end.css?tq6kox
+https://www.retraitequebec.gouv.qc.ca/modules/contrib/ckeditor_tooltips/css/tippy-scale.css?tq6kox
+https://www.retraitequebec.gouv.qc.ca/modules/contrib/ckeditor_tooltips/css/tippy-overrides.css?tq6kox
+https://www.retraitequebec.gouv.qc.ca/core/modules/layout_discovery/layouts/onecol/onecol.css?tq6kox
+https://www.retraitequebec.gouv.qc.ca/modules/contrib/sitewide_alert/css/sitewide_alert.css?tq6kox
+https://www.retraitequebec.gouv.qc.ca/profiles/custom/miza_wingsuit/themes/wingsuit/dist/app-drupal/vendors/bootstrap.css?tq6kox
+https://www.retraitequebec.gouv.qc.ca/profiles/custom/miza_wingsuit/themes/wingsuit/dist/app-drupal/tokens.css?tq6kox
+https://www.retraitequebec.gouv.qc.ca/profiles/custom/miza_wingsuit/themes/wingsuit/dist/app-drupal/rich-text.css?tq6kox
+https://www.retraitequebec.gouv.qc.ca/profiles/custom/miza_wingsuit/themes/wingsuit/dist/app-drupal/forms.css?tq6kox
+https://www.retraitequebec.gouv.qc.ca/profiles/custom/miza_wingsuit/themes/wingsuit/dist/app-drupal/image.css?tq6kox
+https://www.retraitequebec.gouv.qc.ca/profiles/custom/miza_wingsuit/themes/wingsuit/dist/app-drupal/menu-primary.css?tq6kox
+https://www.retraitequebec.gouv.qc.ca/profiles/custom/miza_wingsuit/themes/wingsuit/dist/app-drupal/header.css?tq6kox
+https://www.retraitequebec.gouv.qc.ca/profiles/custom/miza_wingsuit/themes/wingsuit/dist/app-drupal/slide.css?tq6kox
+https://www.retraitequebec.gouv.qc.ca/profiles/custom/miza_wingsuit/themes/wingsuit/dist/app-drupal/font.css?tq6kox
+https://www.retraitequebec.gouv.qc.ca/profiles/custom/miza_wingsuit/themes/wingsuit/dist/app-drupal/accordion.css?tq6kox
+https://www.retraitequebec.gouv.qc.ca/profiles/custom/miza_wingsuit/themes/wingsuit/dist/app-drupal/tiles.css?tq6kox
+https://www.retraitequebec.gouv.qc.ca/profiles/custom/miza_wingsuit/themes/wingsuit/dist/app-drupal/button.css?tq6kox
+https://www.retraitequebec.gouv.qc.ca/profiles/custom/miza_wingsuit/themes/wingsuit/dist/app-drupal/submenu.css?tq6kox
+https://www.retraitequebec.gouv.qc.ca/profiles/custom/miza_wingsuit/themes/wingsuit/dist/app-drupal/filters.css?tq6kox
+https://www.retraitequebec.gouv.qc.ca/profiles/custom/miza_wingsuit/themes/wingsuit/dist/app-drupal/employer-guide.css?tq6kox
+https://www.retraitequebec.gouv.qc.ca/profiles/custom/miza_wingsuit/themes/wingsuit/dist/app-drupal/publication-html.css?tq6kox
+https://www.retraitequebec.gouv.qc.ca/profiles/custom/miza_wingsuit/themes/wingsuit/dist/app-drupal/rq-explications.css?tq6kox
+https://www.retraitequebec.gouv.qc.ca/profiles/custom/miza_wingsuit/themes/wingsuit/dist/app-drupal/migration-b4.css?tq6kox
+https://www.retraitequebec.gouv.qc.ca/profiles/custom/miza_wingsuit/themes/wingsuit/dist/app-drupal/to-consult.css?tq6kox
+https://www.retraitequebec.gouv.qc.ca/profiles/custom/miza_wingsuit/themes/wingsuit/dist/app-drupal/table.css?tq6kox
+https://www.retraitequebec.gouv.qc.ca/profiles/custom/miza_wingsuit/themes/wingsuit/dist/app-drupal/webinars.css?tq6kox
+https://www.retraitequebec.gouv.qc.ca/profiles/custom/miza_wingsuit/themes/wingsuit/source/default/tokens/rq-components/google-cse.css?tq6kox
+https://use.typekit.net/pwc4ncl.css
+https://www.retraitequebec.gouv.qc.ca/fr
+https://www.retraitequebec.gouv.qc.ca/fr/nous-joindre
+https://www.retraitequebec.gouv.qc.ca/fr/citoyens/union-et-separation
+https://www.retraitequebec.gouv.qc.ca/fr/citoyens/enfants
+https://www.retraitequebec.gouv.qc.ca/fr/citoyens/travail
+https://www.retraitequebec.gouv.qc.ca/fr/citoyens/retraite-et-planification
+https://www.retraitequebec.gouv.qc.ca/fr/citoyens/invalidite
+https://www.retraitequebec.gouv.qc.ca/fr/citoyens/deces
+https://www.retraitequebec.gouv.qc.ca/fr/services-ligne-et-outils/dossier
+https://www.retraitequebec.gouv.qc.ca/fr/professionnels-et-employeurs
+https://www.retraitequebec.gouv.qc.ca/fr/citoyens/enfants/allocation-famille/je-suis-nouveau-parent
+https://www.retraitequebec.gouv.qc.ca/fr/citoyens/enfants/allocation-famille/je-suis-parent-immigrant
+https://www.retraitequebec.gouv.qc.ca/fr/citoyens/enfants/allocation-famille/adopte-enfant
+https://www.retraitequebec.gouv.qc.ca/fr/citoyens/enfants/allocation-famille/situation-conjugale-change
+https://www.retraitequebec.gouv.qc.ca/fr/citoyens/enfants/allocation-famille/temps-garde-change
+https://www.retraitequebec.gouv.qc.ca/fr/citoyens/enfants/allocation-famille/enfant-est-place-ou-heberge
+https://www.retraitequebec.gouv.qc.ca/fr/citoyens/enfants/enfant-handicape
+https://www.retraitequebec.gouv.qc.ca/fr/citoyens/enfants/allocation-famille/je-suis-famille-accueil
+https://www.retraitequebec.gouv.qc.ca/fr/citoyens/enfants/allocation-famille/famille-quitte-quebec
+https://www.retraitequebec.gouv.qc.ca/fr/citoyens/enfants/allocation-famille/enfant-est-decede
+https://www.publicationsduquebec.gouv.qc.ca/index.php?eID=dumpFile&t=f&f=39208&token=9cc93cd7671333dd258c9a0212b1a14a91817e16
+https://www.retraitequebec.gouv.qc.ca/fr/enfants/allocation-famille/Pages/je-suis-une-famille-accueil.aspx
+https://www.retraitequebec.gouv.qc.ca/fr/citoyens/enfants/allocation-famille#quand
+https://www.retraitequebec.gouv.qc.ca/fr/citoyens/enfants/allocation-famille/declaration-revenus-quebec
+https://www.retraitequebec.gouv.qc.ca/fr/union-separation/Pages/separation-demarches.aspx
+https://www.retraitequebec.gouv.qc.ca/fr/union-separation/Pages/demarche-suite-union.aspx
+https://www.retraitequebec.gouv.qc.ca/fr/enfants/Pages/supplement-achat-fournitures-scolaires.aspx
+https://www.retraitequebec.gouv.qc.ca/fr/enfants/enfant-handicape/Pages/enfant-handicape.aspx
+https://calculaide.svc.retraitequebec.gouv.qc.ca/fr-CA/CalculAide/CalculAide
+https://www.retraitequebec.gouv.qc.ca/fr/landing/indexation/Pages/montants-donnees-base.aspx#1
+https://www.retraitequebec.gouv.qc.ca/node/64296
+https://www.retraitequebec.gouv.qc.ca/fr/formulaires/formulaires-concernant-allocation-famille
+https://www.retraitequebec.gouv.qc.ca/fr/nous-joindre/Pages/telephone.aspx#allocation-famille
+https://www.retraitequebec.gouv.qc.ca/sites/default/files/SiteCollectionDocuments/RetraiteQuebec/fr/enfants/Exemple-avis-annuel-AF-FR.pdf
+https://www.retraitequebec.gouv.qc.ca/fr/services-ligne-et-outils/demande-changement-frequence-versements-allocation-famille
+https://www.retraitequebec.gouv.qc.ca/fr/dates-paiement
+https://www.retraitequebec.gouv.qc.ca/fr/services-ligne-et-outils/depot-direct
+https://www.retraitequebec.gouv.qc.ca/fr/formulaires/formulaires-concernant-allocation-famille/changement-beneficiaire-entre-2-conjoints-meme-famille
+https://rtq1prod.prod.acquia-sites.com/fr/temps-garde-change
+https://www.retraitequebec.gouv.qc.ca/fr/citoyens/union-et-separation/famille-recomposee
+https://rtq1prod.prod.acquia-sites.com/fr/situation-conjugale-change
+https://rtq1prod.prod.acquia-sites.com/fr/enfant-est-decede
+https://calculaide.svc.retraitequebec.gouv.qc.ca/
+https://www.retraitequebec.gouv.qc.ca/fr/banque-de-prenoms
+https://www.quebec.ca/famille-et-soutien-aux-personnes/grossesse-parentalite/aide-financiere-prestations/regime-quebecois-assurance-parentale
+https://www.quebec.ca/famille-et-soutien-aux-personnes/grossesse-parentalite
+https://www.quebec.ca/famille-et-soutien-aux-personnes/mariage-union/union-parentale
+https://www.retraitequebec.gouv.qc.ca/fr/propos-nous
+https://www.retraitequebec.gouv.qc.ca/fr/programmes
+https://www.retraitequebec.gouv.qc.ca/fr/declaration-services-citoyennes-et-citoyens
+https://www.retraitequebec.gouv.qc.ca/fr/carriere/choisir-retraite-quebec
+https://www.retraitequebec.gouv.qc.ca/fr/communiques-de-presse
+https://www.retraitequebec.gouv.qc.ca/fr/services-ligne-et-outils
+https://www.retraitequebec.gouv.qc.ca/fr/formulaires
+https://www.retraitequebec.gouv.qc.ca/fr/publications
+https://www.retraitequebec.gouv.qc.ca/fr/montants-prestations-et-donnees-base
+https://www.retraitequebec.gouv.qc.ca/fr/informez-vous
+https://www.facebook.com/RetraiteQuebec/
+https://www.linkedin.com/company/retraitequ%C3%A9bec/
+https://www.instagram.com/retraite_quebec/
+https://twitter.com/RetraiteQuebec
+https://www.youtube.com/c/retraitequebec
+https://www.retraitequebec.gouv.qc.ca/fr/propos-nous/retraite-quebec-certifiee-entreprise-sante-elite
+https://www.retraitequebec.gouv.qc.ca/fr/politique-accessibilite
+https://www.retraitequebec.gouv.qc.ca/fr/acces-information
+https://www.retraitequebec.gouv.qc.ca/fr/plan-site
+https://www.retraitequebec.gouv.qc.ca/fr/securite-et-politique-confidentialite
+https://www.retraitequebec.gouv.qc.ca/fr/droits-auteur
+https://www.retraitequebec.gouv.qc.ca/fr/citoyens/enfants/allocation-famille#top-content
