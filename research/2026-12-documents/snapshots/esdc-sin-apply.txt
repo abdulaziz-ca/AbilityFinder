@@ -1,0 +1,477 @@
+URL: https://www.canada.ca/en/employment-social-development/services/sin/apply.html
+Requested: https://www.canada.ca/en/employment-social-development/services/sin/apply.html
+Read: 2026-12-28
+HTTP: 200
+
+
+Apply for a SIN
+A Social Insurance Number (SIN) is a 9-digit number you need to work in Canada or access government programs and benefits.
+Find or get a copy of your SIN online
+If you know your SIN, you do not need to apply, you can view and print it by signing in or registering for My Service Canada Account (MSCA).
+Service Canada no longer issues plastic SIN cards.
+When to apply
+You must apply and provide all required documents (even if you already have a SIN) when you:
+need a first-time SIN
+want to confirm a SIN for yourself or your child
+need to update information or correct an error on your SIN record
+need to extend the expiry date of your temporary SIN that starts with ‘9‘
+are a legal representative of an estate requesting a Confirmation of SIN for a deceased person
+want a SIN for a newborn in a Territory 
+Who can apply
+Anyone 12 years or older can apply for their own SIN
+For children under the age of majority (the legal adult age in their province or territory), a parent or legal guardian can apply on their behalf
+A legal guardian or representative can also apply for adults in their care
+How to apply
+Use the tool below to select your situation and how you want to apply. We’ll tell you exactly which documents you need and how to submit them. 
+You are applying for yourself
+Select your status in Canada
+You are a Canadian citizen
+How would you like to apply?
+Online
+By mail
+In person
+You are a permanent resident
+How would you like to apply?
+Online
+By mail
+In person
+You are a temporary resident
+How would you like to apply?
+Online
+By mail
+In person
+You are an individual born outside Canada who is registered under the Indian Act
+How would you like to apply?
+Online
+By mail
+In person
+You are an individual residing outside Canada with no legal status in Canada
+How would you like to apply?
+Online
+By mail
+In person
+You are a parent or legal guardian applying on behalf of a minor or a dependent adult child
+Select your status in Canada
+You are a Canadian citizen
+Select the child’s status in Canada
+The child is a Canadian citizen
+How would you like to apply?
+Online
+By mail
+In person
+The child is a permanent resident
+How would you like to apply?
+Online
+By mail
+In person
+The child is a temporary resident
+How would you like to apply?
+Online
+By mail
+In person
+The child is an individual born outside Canada who is registered under the Indian Act
+How would you like to apply?
+Online
+By mail
+In person
+The child is an individual residing outside Canada with no legal status in Canada
+How would you like to apply?
+Online
+By mail
+In person
+You are a permanent resident
+Select the child’s status in Canada
+The child is a Canadian citizen
+How would you like to apply?
+Online
+By mail
+In person
+The child is a permanent resident
+How would you like to apply?
+Online
+By mail
+In person
+The child is a temporary resident
+How would you like to apply?
+Online
+By mail
+In person
+The child is an individual born outside Canada who is registered under the Indian Act
+How would you like to apply?
+Online
+By mail
+In person
+The child is an individual residing outside Canada with no legal status in Canada
+How would you like to apply?
+Online
+By mail
+In person
+You are an individual born outside Canada who is registered under the Indian Act
+Select the child’s status in Canada
+The child is a Canadian citizen
+How would you like to apply?
+Online
+By mail
+In person
+The child is a permanent resident
+How would you like to apply?
+Online
+By mail
+In person
+The child is a temporary resident
+How would you like to apply?
+Online
+By mail
+In person
+The child is an individual born outside Canada who is registered under the Indian Act
+How would you like to apply?
+Online
+By mail
+In person
+The child is an individual residing outside Canada with no legal status in Canada
+How would you like to apply?
+Online
+By mail
+In person
+You are a temporary resident
+Select the child’s status in Canada
+The child is a Canadian citizen
+How would you like to apply?
+Online
+By mail
+In person
+The child is a permanent resident
+How would you like to apply?
+Online
+By mail
+In person
+The child is a temporary resident
+How would you like to apply?
+Online
+By mail
+In person
+The child is an individual born outside Canada who is registered under the Indian Act
+How would you like to apply?
+Online
+By mail
+In person
+The child is an individual residing outside Canada with no legal status in Canada
+How would you like to apply?
+Online
+By mail
+In person
+You are a legal representative applying on behalf of someone else
+Select the represented person’s status in Canada
+The represented person is a Canadian citizen
+How would you like to apply?
+Online
+By mail
+In person
+The represented person is a permanent resident
+How would you like to apply?
+Online
+By mail
+In person
+The represented person is a temporary resident
+How would you like to apply?
+Online
+By mail
+In person
+The represented person is an individual born outside Canada who is registered under the Indian Act
+How would you like to apply?
+Online
+By mail
+In person
+The represented person is an individual residing outside Canada with no legal status in Canada
+How would you like to apply?
+Online
+By mail
+In person
+You are a legal representative of an estate requesting a confirmation of SIN for a deceased person
+Select your status in Canada
+You are a Canadian citizen
+Select the deceased person’s status in Canada
+The deceased person was a Canadian citizen
+How would you like to apply?
+Online
+By mail
+In person
+The deceased person was a permanent resident
+How would you like to apply?
+Online
+By mail
+In person
+The deceased person was a temporary resident
+How would you like to apply?
+Online
+By mail
+In person
+The deceased person was an individual born outside Canada who is registered under the Indian Act
+How would you like to apply?
+Online
+By mail
+In person
+The deceased person was an individual residing outside Canada with no legal status in Canada
+How would you like to apply?
+Online
+By mail
+In person
+You are a permanent resident
+Select the deceased person’s status in Canada
+The deceased person was a Canadian citizen
+How would you like to apply?
+Online
+By mail
+In person
+The deceased person was a permanent resident
+How would you like to apply?
+Online
+By mail
+In person
+The deceased person was a temporary resident
+How would you like to apply?
+Online
+By mail
+In person
+The deceased person was an individual born outside Canada who is registered under the Indian Act
+How would you like to apply?
+Online
+By mail
+In person
+The deceased person was an individual residing outside Canada with no legal status in Canada
+How would you like to apply?
+Online
+By mail
+In person
+You are a temporary resident
+Select the deceased person’s status in Canada
+The deceased person was a Canadian citizen
+How would you like to apply?
+Online
+By mail
+In person
+The deceased person was a permanent resident
+How would you like to apply?
+Online
+By mail
+In person
+The deceased person was a temporary resident
+How would you like to apply?
+Online
+By mail
+In person
+The deceased person was an individual born outside Canada who is registered under the Indian Act
+How would you like to apply?
+Online
+By mail
+In person
+The deceased person was an individual residing outside Canada with no legal status in Canada
+How would you like to apply?
+Online
+By mail
+In person
+You are an individual born outside Canada who is registered under the Indian Act
+Select the deceased person’s status in Canada
+The deceased person was a Canadian citizen
+How would you like to apply?
+Online
+By mail
+In person
+The deceased person was a permanent resident
+How would you like to apply?
+Online
+By mail
+In person
+The deceased person was a temporary resident
+How would you like to apply?
+Online
+By mail
+In person
+The deceased person was an individual born outside Canada who is registered under the Indian Act
+How would you like to apply?
+Online
+By mail
+In person
+The deceased person was an individual residing outside Canada with no legal status in Canada
+How would you like to apply?
+Online
+By mail
+In person
+You are an individual residing outside Canada with no legal status in Canada
+Select the deceased person’s status in Canada
+The deceased person was a Canadian citizen
+How would you like to apply?
+Online
+By mail
+In person
+The deceased person was a permanent resident
+How would you like to apply?
+Online
+By mail
+In person
+The deceased person was a temporary resident
+How would you like to apply?
+Online
+By mail
+In person
+The deceased person was an individual born outside Canada who is registered under the Indian Act
+How would you like to apply?
+Online
+By mail
+In person
+The deceased person was an individual residing outside Canada with no legal status in Canada
+How would you like to apply?
+Online
+By mail
+In person
+Documents required to apply
+All documents must be:
+digital copies of original documents
+valid (not expired)
+clear, legible and complete by showing the entire document including the bordersclear and legible;
+in English or French (if your document is in another language, please see translation requirements)
+Required documents for yourselfthe legal representativethe parent or legal guardianthe legal representative of the estate:
+Primary identity document
+You must provide 1 of the following documents:
+birth certificate issued by the vital statistics agency in the province or territory of birth
+certificate of Canadian Citizenship issued by IRCC or CIC
+certificate of Registration of Birth Abroad issued by CIC before 1977
+Note:
+Most original certificates of birth and birth certificates are acceptable to get a SIN. However, some birth certificates may no longer be considered valid or meet the requirements by the issuing province or meet the requirements for various reasons. The SIN Program must review the document to determine its validity
+The SIN Program does not accept Quebec proof of birth documents issued prior to 1994
+You must provide 1 of the following documents:
+Permanent Resident card issued by IRCC or CIC
+Confirmation of Permanent Residence (COPR) issued by IRCC
+Note: If the COPR is used within one year of becoming a permanent resident, it is acceptable. After this period, the Permanent Resident Card is required
+Record of Landing issued by CIC before June 28, 2002
+When a Record of Landing or a COPR is not available
+The following may be submitted when the above documents cannot be provided:
+Verification of Landing issued by IRCC or CIC
+Status Verification issued by IRCC or CIC
+These documents will only be accepted for making changes to a SIN record or to get a confirmation of an existing SIN.
+You must provide 1 of the following documents:
+work permit issued by IRCC or CIC
+study permit issued by IRCC or CIC which indicates the permit holder “may accept employment” or “may work” in Canada
+visitor record issued by IRCC or CIC showing that you are authorized to work in Canada
+diplomatic identity card and a work authorization issued by Department of Foreign Affairs, Trade and Development
+Additional information for permits
+If you don’t have a work permit, or have issues with your study permit requirements, please contact IRCC.
+If your SIN is expired, you may continue to work while waiting for your new immigration document if you maintain your status during the processing.
+Once IRCC authorizes you to continue working in Canada, you must apply to Service Canada with your new immigration document to update the expiry date on your SIN record. The expiry date on both your SIN record and your immigration document must match.
+You must provide bothone of the following documents:
+birth certificate issued by a state authority from the country of birth or a valid foreign passport. If the document is not in English or French, see Translation requirements
+statement of contribution or letter confirming eligibility for pension or benefits from Canada Pension Plan, Old Age Security or Régime des rentes du Québec
+You must provide both following documents:
+birth certificate issued by a state authority from the country of birth. If the document is not in English or French, see Translation requirements; and
+A Certificate of Indian Status issued by Indigenous Services Canada
+Secondary document
+If you have reached the age of majority in your province or territory of residence, yYYou must provide 1 of the following documents. It must contain the legal name (family name and given name) and the date of birth.
+a passport (Canadian or foreign)
+a Canadian provincial or territorial ID card or driver’s license
+any other Canadian government-issued ID
+SIN application form completed and signed
+If you are unable to print the application form, you can order one by phone at:
+1-866-274-6627 (toll free number) or,
+if outside Canada, at 1-506-548-7961 (long distance charges will apply)
+Proof of legal representation
+You must provide an original or certified copy of a document proving that you are legally authorized to represent the estate
+Government issued identification
+You must provide one of the following documents:
+a passport (Canadian or foreign)
+a Canadian territorial or provincial ID card or driver’s licence 
+any other Canadian government-issued ID 
+Note: Provincial and territorial employees must submit their employee photo identification
+Documentation confirming your legal representation
+issued by a Canadian provincial or territorial authority
+Letter of Authorization (Provincial and Territorial employees only)
+A letter of authorization issued by the agency and signed by the agency’s director or administrator, authorizing you to apply for a SIN on behalf of the agency; this letter must be on the agency’s letterhead
+Documentation confirming legal guardianship (legal guardian only)
+Document issued by a Canadian provincial or territorial authority. In Quebec, a notarized will is an acceptable document.
+Supporting documents (for name changes)
+You must provide a legal document that shows the link between the name on your primary document and your current legal name. Your supporting document must show your original name and your new name.
+Multiple Name Changes
+If you changed your name more than once after your primary identity document was issued, you must provide supporting documents for each change. These documents must show how your original name became your current legal name.
+Find out examples of acceptable supporting documents.
+Required documents for the childthe deceased personthe represented person:
+Primary identity document
+You must provide 1 of the following documents:
+birth certificate issued by the vital statistics agency in the province or territory of birth
+certificate of Canadian Citizenship issued by IRCC or CIC
+certificate of Registration of Birth Abroad issued by CIC before 1977
+Note:
+Most original certificates of birth and birth certificates are acceptable to get a SIN. However, some birth certificates may no longer be considered valid or meet the requirements by the issuing province or meet the requirements for various reasons. The SIN Program must review the document to determine its validity
+The SIN Program does not accept Quebec proof of birth documents issued prior to 1994
+You must provide 1 of the following documents:
+Permanent Resident card issued by IRCC or CIC
+Confirmation of Permanent Residence (COPR) issued by IRCC
+Note: If the COPR is used within one year of becoming a permanent resident, it is acceptable. After this period, the Permanent Resident Card is required
+Record of Landing issued by CIC before June 28, 2002
+When a Record of Landing or a COPR is not available
+The following may be submitted when the above documents cannot be provided:
+Verification of Landing issued by IRCC or CIC
+Status Verification issued by IRCC or CIC
+These documents will only be accepted for making changes to a SIN record or to get a confirmation of an existing SIN.
+You must provide 1 of the following documents:
+work permit issued by IRCC or CIC
+study permit issued by IRCC or CIC which indicates the permit holder “may accept employment” or “may work” in Canada
+visitor record issued by IRCC or CIC showing that you are authorized to work in Canada
+diplomatic identity card and a work authorization issued by Department of Foreign Affairs, Trade and Development
+Additional information for permits
+If you don’t have a work permit, or have issues with your study permit requirements, please contact IRCC.
+If your SIN is expired, you may continue to work while waiting for your new immigration document if you maintain your status during the processing.
+Once IRCC authorizes you to continue working in Canada, you must apply to Service Canada with your new immigration document to update the expiry date on your SIN record. The expiry date on both your SIN record and your immigration document must match.
+You must provide both following documents:
+birth certificate issued by a state authority from the country of birth. If the document is not in English or French, see Translation requirements
+statement of contribution or letter confirming eligibility for pension or benefits from Canada Pension Plan, Old Age Security or Régime des rentes du Québec
+You must provide both following documents:
+birth certificate issued by a state authority from the country of birth. If the document is not in English or French, see Translation requirements; and
+A Certificate of Indian Status issued by Indigenous Services Canada
+Death certificate
+Supporting documents (for name changes)
+You must provide a legal document that shows the link between the name on your primary document and your current legal name. Your supporting document must show your original name and your new name.
+Multiple Name Changes
+If you changed your name more than once after your primary identity document was issued, you must provide supporting documents for each change. These documents must show how your original name became your current legal name.
+Find out examples of acceptable supporting documents.
+Mail your SIN application
+ Service Canada
+ Social Insurance Registration Office
+ PO Box 7000
+ Bathurst NB E2A 4T1
+ Canada
+If you submit your application by mail, we will return your documents by mail once your application is complete. Service Canada is not responsible for documents lost in the mail.
+Find out if your local Service Canada Centre is open
+To request an appointment, please use the online service request form.
+If everything is in order, you will get your SIN during your visit and you will not need to part with your documents.
+Please visit the SIN required documents page for detailed information about all required documents, examples, translation requirements and useful links.
+There is no fee to apply for a SIN. 
+Apply online for faster processing, make sure you have the required documents ready, and protect your SIN as soon as it is issued.
+Apply online
+When applying online
+never leave your device unattended
+always close your browser when finished
+Correcting an error in your application
+If you made a mistake or forgot a document, you cannot go back to your application and must:
+submit a new application and
+include all required documents again
+Registering a newborn
+If your child is under one year old and you haven‘t registered their birth, you can apply for their SIN through your province‘s Newborn Registration Service.
+This service is available in all Canadian provinces but not yet in the Territories.
+If you live in a Territory, you can apply for your child‘s SIN directly through Service Canada.
+To register your child‘s birth and apply for your child‘s SIN, visit your provincial government‘s website
+Select your province...
+Alberta
+British Columbia
+Manitoba
+New Brunswick
+Newfoundland and Labrador
+Nova Scotia
+Ontario
+Prince Edward Island
+Quebec
+Saskatchewan
+Contact us
+Contact the SIN program
+Find a Service Canada location
+Page details
+ 2026-07-15
+ 

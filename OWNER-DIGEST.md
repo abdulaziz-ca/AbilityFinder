@@ -6,6 +6,28 @@ Each entry: **Shipped** (commit + live version) · **Verified how** · **Decisio
 
 > Dates corrected 2026-10-16: earlier headings counted work sessions as days and ran ahead of the calendar. They now follow the real commit dates.
 
+## 2026-12-28 — Working on assistance and help with papers (`?v=256`)
+
+### Shipped
+- **Working while on disability assistance.** One page, ten provinces plus federal benefits: what you can earn, what
+  happens above that, what to report, health coverage after leaving for work, and how to come back. A known province
+  opens first. The Quebec section is in French. No calculator.
+- **Papers programs ask for.** Eleven kinds of paper: what it is, how to get it, cost and time where published, and what
+  to ask if you do not have it. 275 guides link to the parts that match their own document list, as do My applications
+  cards while papers are being gathered.
+- **Records:** short working tips added to nine records; the old "CareCard" name removed from BC Healthy Kids.
+- The topic page text now loads only when a topic page is opened.
+
+### Decisions we made for you (reversible)
+- What governments do not publish is said plainly instead of guessed.
+- The shared checklist on the results page has no paper links: it groups by exact wording, so links could be wrong.
+
+### Still open
+- **Codex review skipped**, on your word. New French wording has had no native review. No screen reader test.
+- Blocked to automated reading: PEI pages for ID, birth certificates, health cards and the patient registry; the PEI
+  AccessAbility handbook; the New Brunswick work services page; Quebec's photo card and health card pages.
+- To re-check in January: CPP disability and Quebec amounts for 2027.
+
 ## 2026-12-28 — Tax-time checklist and "AISH or ADAP?" (`?v=255`)
 
 ### Shipped

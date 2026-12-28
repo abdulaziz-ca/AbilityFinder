@@ -1,0 +1,30 @@
+URL: https://www.ehealthsask.ca/residents/health-cards
+Requested: https://www.ehealthsask.ca/residents/health-cards
+Read: 2026-12-28
+HTTP: 200
+
+
+Health cards
+If you live in Saskatchewan, you need an active Saskatchewan health card for yourself and your dependents to receive provincial health benefits. 
+You may be asked to show your health card when you receive health services. If you don’t have valid health coverage, you may be responsible for the cost of your services.
+2026 is a health card renewal year. Health card renewal stickers have been sent to all Saskatchewan households. The stickers let health care providers know you’re eligible for health coverage until Dec. 31, 2029.​
+Eligibility for health benefits
+Find out who can receive Saskatchewan health coverage.
+https://www.ehealthsask.ca/residents/health-cards/apply-for-a-health-card/eligibility-for-health-benefits
+Apply for a health card
+Apply for health cards for yourself and your dependents.
+https://www.ehealthsask.ca/residents/health-cards/apply-for-a-health-card
+Update or replace a health card
+Request a new card or renewal sticker. Update your information (including changes to your address, family unit or residency). Report lost, stolen or damaged card.
+https://www.ehealthsask.ca/residents/health-cards/update-or-replace-health-card
+Related items
+MySaskHealthRecord
+View your personal health information anytime, anywhere with MySaskHealthRecord, Saskatchewan's secure online health portal.
+https://www.ehealthsask.ca/residents/mysaskhealthrecord
+Birth, marriage and death certificates
+Request birth, marriage, and death certificates. Find out which document you need, who can apply and how to apply.
+https://www.ehealthsask.ca/residents/birth-marriage-death-certificates
+Privacy and access
+Find privacy and access information in Saskatchewan, including how to request records, protect your personal health information and get support.
+https://www.ehealthsask.ca/residents/privacy-and-access
+

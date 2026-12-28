@@ -37,13 +37,24 @@ function ensurePacks(provs) {
     return packRequests.get(p);
   }));
 }
+/* The topic pages' text is only needed once a topic is opened; topicIndex.js has
+   what the rest of the app needs about them. */
+let topicsRequest = null;
+function ensureTopics() {
+  if (typeof AbilityFinderTopics !== "undefined") return Promise.resolve();
+  if (!topicsRequest) {
+    topicsRequest = loadDataScript(`topics.js?v=${dataAssetVersion()}`)
+      .catch(error => { topicsRequest = null; throw error; });
+  }
+  return topicsRequest;
+}
 function packsForIds(ids) {
   const selected = new Set(ids);
   return CATALOGUE_INDEX.filter(row => selected.has(row[0])).map(row => row[2]).filter(Boolean);
 }
 function packsForView() {
   if (view === "applications") return packsForIds(Object.keys(progress));
-  if (view === "topic") return packsForIds(AbilityFinderTopics.topicById(topicId)?.related || []);
+  if (view === "topic") return typeof AbilityFinderTopics === "undefined" ? [] : packsForIds(AbilityFinderTopics.topicById(topicId)?.related || []);
   if (["browse", "coverage", "updates", "impact"].includes(view)) return COVERED_PROVINCES;
   if (["results", "detail"].includes(view)) {
     return [answers.province, ...packsForIds([...Object.keys(progress), ...(view === "detail" ? [detailId, ...(BENEFIT_EXTRA[detailId]?.related || [])] : [])])];
@@ -4443,8 +4454,8 @@ const PERSISTENCE_SELECTIONS = {
   browseLevels: BROWSE_LEVELS.map((level) => level.key),
   browseNeeds: BROWSE_NEEDS,
   benefitIds: CATALOGUE_INDEX.map(row => row[0]),
-  topicIds: AbilityFinderTopics.TOPICS.map(topic => topic.id),
-  topicTickIds: AbilityFinderTopics.TICK_IDS,
+  topicIds: AbilityFinderTopicIndex.IDS,
+  topicTickIds: AbilityFinderTopicIndex.TICK_IDS,
   progressStages: STAGES.map((stage) => stage.key),
   renewalKinds: Object.fromEntries(Object.entries(BENEFIT_RENEWALS)
     .filter(([, rule]) => rule.kind !== "none").map(([id, rule]) => [id, rule.kind])),
@@ -4803,7 +4814,7 @@ window.addEventListener("popstate", (e) => {
     stepIndex = s.stepIndex ?? stepIndex;
     detailId = s.detailId ?? null;
     topicId = s.topicId ?? null;
-    if (view === "topic" && !AbilityFinderTopics.topicById(topicId)) view = "landing";
+    if (view === "topic" && !AbilityFinderTopicIndex.IDS.includes(topicId)) view = "landing";
   } else {
     view = "landing";
   }
@@ -4874,10 +4885,11 @@ let packRenderRevision = 0;
 function render() {
   const revision = ++packRenderRevision;
   const required = packsForView();
-  if (DATA_PACKS && typeof AF_LOADED_PACKS !== "undefined" && required.some(p => COVERED_PROVINCES.includes(p) && !AF_LOADED_PACKS.has(p))) {
+  const needsTopics = view === "topic" && typeof AbilityFinderTopics === "undefined";
+  if (needsTopics || DATA_PACKS && typeof AF_LOADED_PACKS !== "undefined" && required.some(p => COVERED_PROVINCES.includes(p) && !AF_LOADED_PACKS.has(p))) {
     // Keep the current page visible while its successor downloads. A newer
     // navigation wins over an older in-flight render (including Back/Forward).
-    void ensurePacks(required).then(() => {
+    void Promise.all([needsTopics ? ensureTopics() : null, ensurePacks(required)]).then(() => {
       if (revision === packRenderRevision) render();
     }).catch(error => {
       if (revision !== packRenderRevision) return;
@@ -5029,6 +5041,9 @@ function render() {
   wireReveals();
   if (document.documentElement.classList.contains("v2")) v2Enhance(view, app);
   lastRenderKey = renderKey;
+  // A link to one section of a topic waits for the page to be there.
+  if (view === "topic" && pendingTopicSection) showTopicSection(pendingTopicSection);
+  pendingTopicSection = null;
 }
 
 /* =============================================================================
@@ -5773,9 +5788,27 @@ function navigateDtcPrep(from = "professionals") {
   setState("dtc-prep");
 }
 
-function navigateTopic(id, from = null) {
+let pendingTopicSection = null;
+function navigateTopic(id, from = null, section = null) {
   topicFrom = from;
-  if (AbilityFinderTopics.topicById(id)) setState("topic", { topicId: id });
+  if (!AbilityFinderTopicIndex.IDS.includes(id)) return;
+  pendingTopicSection = section ? `topic-${section}` : null;
+  setState("topic", { topicId: id });
+}
+
+// Printing from the browser menu shows collapsed provinces and sources too.
+window.addEventListener("beforeprint", () => document.querySelectorAll(".topic-page details").forEach((el) => { el.open = true; }));
+
+/* Opens a topic section (a province may be collapsed), scrolls to it and moves focus there. */
+function showTopicSection(id) {
+  const section = document.getElementById(id);
+  if (!section) return;
+  const body = section.querySelector(".topic-region-body");
+  if (body) body.open = true;
+  section.scrollIntoView();
+  const heading = section.querySelector("h2");
+  heading.tabIndex = -1;
+  heading.focus({ preventScroll: true });
 }
 
 /* Shared by the landing-page footer and content CTAs. */
@@ -6459,8 +6492,8 @@ function renderTopic() {
       <button class="tool-btn topic-print" type="button" data-topic-print>${icon("print")}${t("topic.print")}</button>
     </header>
     <div class="detail-main">
-      ${AbilityFinderTopics.renderSections(topic, { sourcesLabel: t("topic.sources"), contentAttrs: en, linkAttrs: ' target="_blank" rel="noopener noreferrer" data-ext', ticks: topicTicks })}
-      <section class="guide-block topic-section"><h2 class="guide-h">${t("topic.related")}</h2><ul class="topic-links">${related.map((b) => `<li><button class="linklike" type="button" data-topic-related="${b.id}"${en}>${b.name}</button></li>`).join("")}</ul></section>
+      ${AbilityFinderTopics.renderSections(topic, { sourcesLabel: t("topic.sources"), lang: LANG, province: answers.province, labels: { provinces: t("topic.provinces"), showAll: t("topic.showAll"), showRegion: t("topic.showRegion") }, contentAttrs: en, linkAttrs: ' target="_blank" rel="noopener noreferrer" data-ext', ticks: topicTicks })}
+      ${related.length ? `<section class="guide-block topic-section"><h2 class="guide-h">${t("topic.related")}</h2><ul class="topic-links">${related.map((b) => `<li><button class="linklike" type="button" data-topic-related="${b.id}"${en}>${b.name}</button></li>`).join("")}</ul></section>` : ""}
     </div>
     ${back}
   </article>`;
@@ -6470,7 +6503,8 @@ function wireTopic() {
   const topic = AbilityFinderTopics.topicById(topicId);
   if (!topic) return;
   document.querySelectorAll("[data-topic-back]").forEach((el) => el.addEventListener("click", () =>
-    setState(topicFrom || (detailId && topic.related.includes(detailId) ? "detail" : "landing"))));
+    setState(topicFrom || (detailId && ([...topic.related, ...topic.guideLinks].includes(detailId)
+      || topic.id === "documents" && AbilityFinderTopicIndex.docTypesFor(detailId).length) ? "detail" : "landing"))));
   document.querySelectorAll("[data-topic-tick]").forEach((box) => box.addEventListener("change", () => {
     const id = box.dataset.topicTick;
     topicTicks = box.checked ? [...new Set([...topicTicks, id])] : topicTicks.filter((other) => other !== id);
@@ -6481,6 +6515,16 @@ function wireTopic() {
     detailFrom = "results";
     setState("detail", { detailId: el.dataset.topicGuide });
   }));
+  document.querySelectorAll("[data-topic-open]").forEach((el) => el.addEventListener("click", (event) => {
+    event.preventDefault();
+    navigateTopic(el.dataset.topicOpen);
+  }));
+  document.querySelectorAll("[data-topic-jump]").forEach((el) => el.addEventListener("click", (event) => {
+    event.preventDefault();
+    showTopicSection(el.dataset.topicJump);
+  }));
+  document.querySelector("[data-topic-show-all]")?.addEventListener("click", () =>
+    document.querySelectorAll(".topic-region-body").forEach((el) => { el.open = true; }));
   document.querySelector("[data-topic-print]")?.addEventListener("click", () => {
     document.querySelectorAll(".topic-page details").forEach((el) => { el.open = true; });
     window.print();
@@ -6934,8 +6978,8 @@ const appsOfficial = (b) => resolveUrl(b.applyUrl || b.source);
 
 // Seasonal topic pages (tax time) are offered only between their two dates.
 function appsSeasonLinks() {
-  return AbilityFinderTopics.TOPICS.filter((topic) => AbilityFinderTopics.inSeason(topic, isoToday()))
-    .map((topic) => `<p class="topic-cta apps-season"><button class="linklike" type="button" data-apps-topic="${topic.id}">${t("apps.taxTime")} ${icon("arrowRight")}</button></p>`).join("");
+  return AbilityFinderTopicIndex.IDS.filter((id) => AbilityFinderTopicIndex.inSeason(AbilityFinderTopicIndex.META[id].season, isoToday()))
+    .map((id) => `<p class="topic-cta apps-season"><button class="linklike" type="button" data-apps-topic="${id}">${t("apps.taxTime")} ${icon("arrowRight")}</button></p>`).join("");
 }
 
 /* The next step as plain HTML: one translated sentence, record text marked with its language. */
@@ -6967,7 +7011,9 @@ function appsPhone({ b, phone, phoneText }) {
 function appsLinks(item) {
   // The official page is offered wherever the step is to check or contact someone.
   const official = ["closed", "passed", "applyExpected", "applyConflict", "callPhone", "callPage", "unpublished", "timing", "renewPassed"].includes(item.step.key);
+  const help = progress[item.id] === "gathering" && AbilityFinderTopicIndex.docTypesFor(item.id).length;
   return `<p class="apps-links">${appsGuideLink(item.b, item.step.key)}
+    ${help ? `<a class="apps-link" href="/guides/${guideSlug(item.b)}" data-apps-help="${item.id}">${AbilityFinderTopicIndex.DOC_HELP_TITLE[LANG === "fr" ? "fr" : "en"]}<span class="sr-only">: ${reqEscape(item.b.name)}</span></a>` : ""}
     ${official ? `<a class="apps-link" href="${reqEscape(appsOfficial(item.b))}" target="_blank" rel="noopener noreferrer" data-ext>${t("apps.official")} ${icon("external")}<span class="sr-only">: ${reqEscape(item.b.name)}</span></a>` : ""}
     ${appsPhone(item)}</p>`;
 }
@@ -7176,12 +7222,21 @@ function wireApplications() {
     appsAnnounceStep(id);
   });
   root.addEventListener("click", (event) => {
-    const guide = event.target.closest("[data-apps-guide]");
+    const guide = event.target.closest("[data-apps-guide], [data-apps-help]");
     if (guide) {
       if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
       detailFrom = "applications";
-      setState("detail", { detailId: guide.dataset.appsGuide });
+      setState("detail", { detailId: guide.dataset.appsGuide || guide.dataset.appsHelp });
+      if (guide.hasAttribute("data-apps-help")) {
+        const box = document.querySelector(".detail .doc-help");
+        if (box) {
+          box.open = true;
+          const summary = box.querySelector("summary");
+          summary.focus({ preventScroll: true });
+          summary.scrollIntoView({ block: "center" });
+        }
+      }
       if (guide.hasAttribute("data-checklist")) {
         const heading = document.querySelector(".detail .doc-list")?.closest("section")?.querySelector("h2");
         if (heading) { heading.tabIndex = -1; heading.focus({ preventScroll: true }); heading.scrollIntoView({ block: "start" }); }
@@ -9754,7 +9809,7 @@ function renderGuideBody(b, r = evaluate(b), options = {}) {
               "More …" expanders below so the page isn't a wall of text (#201). */ ""}
         ${aboutVisible}
         ${b.note ? `<section class="guide-block"><h2 class="guide-h">${t("guide.goodToKnow")}</h2><div class="note"${A}>${b.note}</div></section>` : ""}
-        ${(typeof AbilityFinderTopics === "undefined" ? [] : AbilityFinderTopics.TOPICS).filter((topic) => topic.guideLinks.includes(b.id)).map((topic) => `<p class="topic-cta"><button class="linklike" type="button" data-open-topic="${topic.id}">${topic.linkText[LANG === "fr" ? "fr" : "en"]} ${icon("arrowRight")}</button></p>`).join("")}
+        ${Object.entries(typeof AbilityFinderTopicIndex === "undefined" ? {} : AbilityFinderTopicIndex.META).filter(([, topic]) => topic.guideLinks.includes(b.id)).map(([id, topic]) => `<p class="topic-cta"><button class="linklike" type="button" data-open-topic="${id}" data-topic-section="${topic.anchors?.[b.id] || ""}">${topic.linkText[LANG === "fr" ? "fr" : "en"]} ${icon("arrowRight")}</button></p>`).join("")}
         ${b.eligibility && b.eligibility.items && b.eligibility.items.length
           ? `<section class="guide-block"><h2 class="guide-h">${t("guide.mustMeet")}</h2><p class="eligibility-lead">${b.eligibility.mode === "any" ? t("guide.mustMeetAny") : t("guide.mustMeetAll")}</p><ul class="eligibility-list"${A}>${b.eligibility.items.map((it) => `<li>${it}</li>`).join("")}</ul>${b.eligibility.note ? (b.eligibility.note.items ? `<p class="eligibility-lead"${A}>${b.eligibility.note.lead}</p><ul class="eligibility-list"${A}>${b.eligibility.note.items.map((it) => `<li>${it}</li>`).join("")}</ul><p class="detail-about eligibility-note"${A}>${b.eligibility.note.after}</p>` : `<p class="detail-about eligibility-note"${A}>${b.eligibility.note}</p>`) : ""}${guideLimit}</section>`
           : b.requiresNote ? `<section class="guide-block"><h2 class="guide-h">${t("guide.mustMeet")}</h2><p class="detail-about"${A}>${b.requiresNote}</p>${guideLimit}</section>` : guideLimit}
@@ -9770,6 +9825,7 @@ function renderGuideBody(b, r = evaluate(b), options = {}) {
         ${p2.related}
         ${aboutMore}
         ${documentsMore}
+        ${documentsMore && typeof AbilityFinderTopicIndex !== "undefined" && AbilityFinderTopicIndex.docHelpHtml(b.id, { lang: LANG, app: true })}
         ${tipsMore}
         ${denialsMore}
         ${appealMore}
@@ -9881,12 +9937,14 @@ function wireGuideInteractions(root) {
 
   // The DTC guide links to the printable practitioner-visit preparation sheet.
   root.querySelectorAll("[data-open-topic]").forEach((btn) =>
-    btn.addEventListener("click", () => {
+    btn.addEventListener("click", (event) => {
+      if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
       // Back returns to this guide, also when it was open inside the results list.
       if (btn.closest(".inline-guide")) detailFrom = "results";
       const benefit = btn.closest(".inline-guide")?.id.replace("guide-panel-", "");
       if (benefit) detailId = benefit;
-      navigateTopic(btn.dataset.openTopic);
+      navigateTopic(btn.dataset.openTopic, null, btn.dataset.topicSection);
     }));
   root.querySelectorAll("[data-open-dtc-prep]").forEach((btn) =>
     btn.addEventListener("click", () => navigateDtcPrep("detail"))
@@ -10247,6 +10305,8 @@ document.addEventListener("DOMContentLoaded", async () => {
   await loadState();
   // Restore all records needed by results, saved follow-ups and deep links
   // before readiness is signalled. Landing never waits for province data.
+  // A topic that cannot download is reported by render(), with a retry.
+  if (view === "topic") await ensureTopics().catch(() => {});
   if (view !== "landing") await ensurePacks([answers.province, ...packsForView()]);
   // Stable deep link for static guide footers. Only this one value is honoured.
   let pendingFix = null;

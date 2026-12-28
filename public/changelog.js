@@ -1,5 +1,25 @@
 /* Public record of material catalog and guide changes. Keep newest entries first. */
 const DATA_CHANGELOG = [
+  { date: "2026-12-28", text: "New page: Working while on disability assistance. For each province it shows what you can earn, what to report, health coverage after work and how to come back, with official sources. It is linked from the matching guides. Another new page, Papers programs ask for, explains common documents, how to get them and what to ask if you do not have one. Guides and My applications link to it." },
+  { date: "2026-12-28", text: "Short tips about working were added to assistance and disability pension records from official pages.",
+    revision: 18,
+    changes: [
+      { recordId: "sk-said", kind: "rule", summary: "Added how job earnings are treated." },
+      { recordId: "mb-supports-persons-disabilities", kind: "rule", summary: "Added how job earnings are treated." },
+      { recordId: "mb-supports-persons-disabilities", kind: "coverage", summary: "Added health coverage after leaving." },
+      { recordId: "mb-eia", kind: "coverage", summary: "Added health coverage after moving to work." },
+      { recordId: "bc-disability-assistance-pwd", kind: "coverage", summary: "Added health coverage after earnings end assistance. It has an income test." },
+      { recordId: "cpp-disability", kind: "rule", summary: "Added when to report work and how reinstatement works." },
+      { recordId: "nb-social-assistance", kind: "rule", summary: "Added how job earnings are treated." },
+      { recordId: "nb-social-assistance", kind: "coverage", summary: "Added the health card after leaving for work." },
+      { recordId: "ns-income-assistance", kind: "rule", summary: "Added how job earnings are treated." },
+      { recordId: "ns-income-assistance", kind: "coverage", summary: "Added drug coverage after leaving." },
+      { recordId: "qc-solidarite-sociale", kind: "rule", summary: "Added how job earnings are treated." },
+      { recordId: "qc-solidarite-sociale", kind: "amount", summary: "Noted that the official amounts page does not state its year." },
+      { recordId: "qc-revenu-base", kind: "rule", summary: "Added how job earnings are treated." },
+      { recordId: "bc-healthy-kids", kind: "rule", summary: "Removed the old card name. The BC Services Card replaced it." }
+    ]
+  },
   { date: "2026-12-28", text: "New page: AISH or ADAP? It puts Alberta’s two disability income programs side by side, with work duties, appeals and official sources. It is linked from both guides. A second new page is a tax-time checklist, with dates, papers to gather, free help and scam warnings. Ticks stay in this browser." },
   { date: "2026-12-28", text: "Alberta AISH, ADAP and Adult Health Benefit records were corrected on appeals, work duties, other income, reporting and health coverage after leaving. Tax amounts, the Canada Disability Benefit reporting rule and a federal benefit name were also updated.",
     revision: 17,

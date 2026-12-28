@@ -97,5 +97,16 @@ document.addEventListener("DOMContentLoaded", function () {
 
 // Topic pages keep sources and long wording closed on screen; print them open.
 window.addEventListener("beforeprint", function () {
-  Array.prototype.forEach.call(document.querySelectorAll("details.topic-more"), function (d) { d.open = true; });
+  Array.prototype.forEach.call(document.querySelectorAll("details.topic-more, details.topic-region-body"), function (d) { d.open = true; });
 });
+
+// Topic pages: a link to a collapsed province section opens it.
+(function () {
+  function openTarget() {
+    var target = location.hash && document.getElementById(location.hash.slice(1));
+    var body = target && target.querySelector(".topic-region-body");
+    if (body) { body.open = true; target.scrollIntoView(); }
+  }
+  document.addEventListener("DOMContentLoaded", openTarget);
+  window.addEventListener("hashchange", openTarget);
+})();

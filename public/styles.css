@@ -3157,6 +3157,22 @@ html.v2 .topic-cta a, html.v2 .topic-cta .linklike { display: inline-flex; align
 html.v2 .topic-more { margin-top: 8px; }
 html.v2 .topic-more > summary { min-height: 44px; padding: 10px 0; cursor: pointer; color: var(--accent-hi); }
 html.v2 .topic-sources > summary { color: var(--text-dim); font-size: 0.92rem; }
+html.v2 .topic-section, html.v2 .doc-help > summary { scroll-margin-top: 84px; }
+html.v2 .topic-sub { margin: 16px 0 6px; color: var(--text); font-size: 1rem; }
+html.v2 .doc-help > summary { display: flex; align-items: center; gap: 8px; }
+html.v2 .doc-help a { color: var(--accent-hi); }
+html.v2 .doc-help > summary::before { content: "▸"; }
+html.v2 .doc-help[open] > summary::before { content: "▾"; }
+html.v2 .topic-region { scroll-margin-top: 84px; }
+html.v2 .topic-region-body > summary { min-height: 44px; padding: 10px 0; cursor: pointer; color: var(--accent-hi); }
+html.v2 .topic-jump { margin: 0 0 8px; }
+html.v2 .topic-jump ul { display: flex; flex-wrap: wrap; gap: 0 20px; }
+html.v2 .topic-jump button { min-height: 44px; }
+html.v2 .topic-facts { margin: 8px 0 0; }
+html.v2 .topic-facts > div { display: grid; grid-template-columns: minmax(0, 11rem) minmax(0, 1fr); gap: 4px 16px; padding: 12px 0; border-top: 1px solid var(--hair-2); }
+html.v2 .topic-facts dt { color: var(--text); font-weight: 600; }
+html.v2 .topic-facts dd { margin: 0; line-height: 1.55; }
+html.v2 .topic-facts dd p { margin: 0 0 6px; }
 @media (max-width: 640px) {
   html.v2 .topic-table, html.v2 .topic-table tbody, html.v2 .topic-table tr, html.v2 .topic-table th, html.v2 .topic-table td { display: block; width: auto; }
   html.v2 .topic-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
@@ -3164,12 +3180,15 @@ html.v2 .topic-sources > summary { color: var(--text-dim); font-size: 0.92rem; }
   html.v2 .topic-table th, html.v2 .topic-table td { padding: 10px 0; }
   html.v2 .topic-table tbody th { border-top: 0; }
   html.v2 .topic-table td::before { content: attr(data-col); display: block; font-weight: 600; color: var(--text); }
+  html.v2 .topic-facts > div { grid-template-columns: minmax(0, 1fr); }
 }
 @media print {
   html.v2:has(.topic-page), html.v2[data-theme="light"]:has(.topic-page) { --bg: #fff; --bg-2: #fff; --panel: #fff; --panel-2: #fff; --text: #000; --text-dim: #111; --text-dimmer: #333; --accent: #000; --accent-hi: #000; --hair: #bbb; --hair-2: #999; --accent-line: #000; background: #fff; }
   html.v2:has(.topic-page) body { background: #fff; color: #000; }
   html.v2 .topic-page ul, html.v2 .topic-page .topic-table tr { background: #fff !important; }
-  html.v2 .topic-print, html.v2 .topic-page .back-link { display: none !important; }
+  html.v2 .topic-print, html.v2 .topic-page .back-link, html.v2 .topic-jump { display: none !important; }
+  html.v2 .topic-region-body::details-content { content-visibility: visible; display: block; }
+  html.v2 .topic-facts > div { break-inside: avoid; }
   html.v2 .topic-more::details-content { content-visibility: visible; display: block; }
   html.v2 .topic-table tr, html.v2 .topic-page li { break-inside: avoid; }
 }

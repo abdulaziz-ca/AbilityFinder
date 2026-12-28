@@ -1,0 +1,188 @@
+SOURCE: https://www2.gnb.ca/content/gnb/en/departments/social_development/policy_manual/assets_and_income/content/wages_.html
+FINAL: https://www2.gnb.ca/content/gnb/en/departments/social_development/policy_manual/assets_and_income/content/wages_.html
+READ: 2026-12-28 HTTP 200
+
+2.10 - Wages
+New Brunswick Site Search
+Departments
+Services
+Search
+Services
+Departments
+Français
+Contacts
+GNB Home
+GNB
+Departments
+Agriculture, Aquaculture and Fisheries
+Education and Early Childhood Development
+Environment and Local Government
+Executive Council Office
+Finance and Treasury Board
+Health
+Departments
+Indigenous Affairs
+Intergovernmental Affairs
+Justice and Public Safety
+Natural Resources and Energy Development
+Office of the Premier
+Post-Secondary Education, Training and Labour
+Departments
+Regional Development Corporation
+Service New Brunswick
+Social Development
+Tourism, Heritage and Culture
+Transportation and Infrastructure
+Office of Women and Gender Equity
+Legislature
+Auditor General of New Brunswick
+Office of the New Brunswick Advocate
+Commissioner of Official Languages
+Office of the Integrity Commissioner
+Consumer Advocate for Insurance
+Elections New Brunswick
+Legislative Assembly
+Lieutenant Governor
+Ombud NB
+Courts
+Government Websites
+Basic Needs
+Business
+Community and Culture
+Driving and Vehicles
+Education
+Employment
+Environment and Land Planning
+Health
+Identification
+Land and Property
+Recreation and Sports
+Safety and Courts
+Tourism
+Your Government
+Search Services
+Social Development
+Toggle navigation Social Development
+submit
+About Us
+Minister of Social Development
+Minister responsible for Seniors
+Emergency Social Services
+Regional Offices
+Contact Us
+Mandate
+Agencies, Boards and Commissions
+Expenses
+Acts and Regulations
+Services
+Publications
+Children & Youth
+Individuals & Families
+Seniors
+Persons
+with Disabilities
+Social Development
+Policy Manual
+2. Assets and Income
+Government of New Brunswick
+2.1 - Assets
+2.2 - Awaiting Employment Insurance
+2.3 - Awaiting Income other than Emloyment Insurance
+2.4 - Criteria For Verification Of Paystubs
+2.5 - Income Other Than Wages
+2.6 - Lump Sum
+2.7 - Self-Employed
+2.8 - Trust Funds
+2.9 - Wage Exemptions
+2.10 - Wages
+2.11 - Spousal Threshold
+2.10 - Wages
+For applicants/clients who are not in receipt of, but are awaiting wages, see Awaiting Income Other than Employment Insurance.
+Applicants
+For applicants who are employed, actual income stubs are to be used for both the initial interim cheque as well as for the first month for which assistance is given.
+Note: Income stubs for the reporting period prior to the current date are required in order for the interim cheque to be calculated correctly.
+The calculation of the amount of the first cheque for an applicant who is no longer employed is dependent upon the last pay received. If the last pay has been received within the current month, eligibility begins subsequent to that pay. If it is a two week pay, eligibility begins two weeks later whereas if it is a one week pay, eligibility will begin in one week.
+Assistance will be calculated by use of the following calculation:
+Number of days to be paid divided by
+Number of days in the month - this total is multiplied by
+The total of: the Basic Household Rate minus
+- Monthly income from any remaining employment
+- Any prior assistance for the same period
+- Any deductions
+Business Deduction
+A deduction to allow for business expenses may be provided for the following types of wages, and may be provided in addition to a wage exemption:
+Shelter Income - 25%
+Self-Employed - up to a maximum of 50%
+Clients Who Become Employed
+The intent of this policy is to ensure Clients have enough resources to meet their basic needs at the first of a month when they first become employed. It is also to ensure they transition from assistance without being placed in a hardship situation due to finding employment. Clients who become employed either through their own initiatives or those of SD must begin reporting wages immediately.
+Eligibility is manually predetermined, taking the wage exemption into account, to determine if the client has sufficient resources.
+Clients No Longer Employed
+Clients who are no longer employed, and who had been reporting wages; may be issued a cheque for the amount required to bring their total monthly income up to the basic household rate. When calculating the amount of assistance for which the client will qualify, the duration (1 or 2 weeks) of the final cheque should be taken into account and it should be verified by the case manager that there was no additional wages or vacation pay which have been or will be received after the client's final pay. Any additional wages/vacation pay should be deducted from the assistance cheque issued following receipt of these pays.
+A record of employment must be provided in order to determine the reason for termination of employment. Quitting (E), Return to school (C), and Strike or lockout (B) are all examples of reasons for termination of employment whereby the client would not be eligible for the Wage Top-Up because there is no emergency. For Dismissal (M) and Other (K), a more comprehensive assessment of the reason is necessary.
+For clients who are employed, see Reporting Wages.
+Harvesting
+Part-time or casual wages which do not generate Employment Insurance benefits and which are related to harvesting only (picking strawberries, apples, potatoes, blueberries etc,) are not to be considered when calculating the budget deficit. No special benefits will be issued to these clients during the period of harvesting.
+Income Tax
+Clients and applicants reporting wages should ensure that income tax is being deducted at the minimal rate. The completion of the Canada Customs and Revenue Agency’s TD1 form allows for income tax to be deducted based on household size and anticipated yearly income. It may take a client/applicant up to a month to have their employer adjust the amount of income tax being deducted in which case the actual amount of income tax is to be considered an allowable deduction. A large percentage of clients should not have income tax deducted from their wages.
+Reporting Wages
+All full or part-time wages of any household member must be included in the calculation of the household's assistance. Net income from wages refers to the gross monthly wages less deductions for Canada Pension Plan, Employment Insurance, union dues, private health insurance, and compulsory income tax. Real net income is client's actual take home pay. Pay stubs should be read very carefully. Wages will be calculated based on the previous month's wages, (e.g. wages received during the month of April will be used to calculate assistance for the May cheque), and pay stubs should be received before the 21st day of each month (or the last business day before) in order for the cheque to be issued by the first of the month.
+Documentation used by the client to verify wage income can either be a pay stub or written confirmation from the employer.
+It must include the following characteristics:
+Name of client
+Gross amount of pay
+Details of all deductions
+Net pay amount
+Pay period - Pay from and to dates
+Date that the pay was actually received
+Number of hours worked, and
+Employers name
+An income stub will be considered inappropriate if it is informally written (i.e. on a scrap of paper), or if information listed above is either unclear or missing.
+For clients within the Extended Benefits Program, only those who earn a wage over $500/m must report their income monthly.
+For clients within the Extended Benefits Program, who consistently earn under $500 per month, an annual review of their wages will be required.
+If wages are under $500/month, enter “Stub not Required” as the pay type.
+An annual task will be generated for case manager to review income.
+The client is still responsible to notify their case manager if their income exceeds $500.
+Rent Reduced in Lieu of Wages
+When a tenant's rent is reduced by the landlord for work performed by the tenant (client) for the landlord, the amount by which the rent is reduced would be considered a wage. Example: Tenant/client would normally pay $500.00 per month for rent. Tenant/client works for landlord (painting, cleaning, superintendent duties, etc.) and the client rent is reduced by $250 per month. The monthly income from wages would be $250.00. This amount would be set up as an income on the client's file (not as a Third Party payment). The monthly rental amount would be recorded as $500.00 in the address window.
+Self-Employed Wages
+See Self Employed.
+Severance Pay
+Severance pay is compensation paid to an employee who has his or her employment "severed". It compensates an employee for loss of seniority and job-related benefits. It also recognizes an employee's years of service.
+Applicant's who have received a severance pay will have the income prorated based on their regular wage (weekly, bi-weekly, semi monthly or monthly). This will determine the number of weeks the severance covers and the future date of eligibility. The regular wage would be the applicant's net income allowing for any mandatory deductions.
+For clients where a severance pay is paid for a period in the past where social assistance benefits were paid, the income would be prorated as above and set up for the appropriate period to establish an overpayment. Where the severance is paid for a period where the client was not in receipt of social assistance, the severance would be prorated as above for an applicant.
+Example - If an applicant received a $10,000.00 severance and their weekly pay is $500.00, they would be ineligible for 20 weeks (10000/500) from the date of their severance payment. This calculation should compare with the calculation for Employment Insurance benefits.
+Shelter Income
+Money received by an applicant or client for the use or occupancy of a room or unit within a residence the applicant or client’s residence owns or is responsible for (rents, etc.).
+When the applicant or client resides in the same dwelling as the other individuals paying them to stay there, a shelter income calculation is used to determine the amount and income type to be recorded:
+If the unit’s location expense is greater than the shelter income, no deduction is made.
+If the unit’s location expense is less than the shelter income being generated, the surplus amount is considered as Shelter Income, The surplus amount is determined by deducting the unit’s eligible location expense from the shelter income being received.
+Only the applicant’s or clients rent, lot rent or mortgage amount may be considered as eligible location expenses.
+A 25% business expense deduction will automatically be applied to this income when the income stubs are entered.
+For applicants, this income is deducted from the Basic Unit Rate with no Wage Exemption applied. For clients, this income is deducted from the (BUR) and the Wage Exemption also applies. This income must be reported monthly and is used in determining the eligibility of applicants and clients.
+Student's Wages
+Clients
+Clients who are students (full or part-time) are subject to the same wage and wage exemption calculations as all other employed clients.
+Dependents
+Wages for dependents who are under 21 years old, are totally exempt.
+Summer Jobs
+For students who re clients and whose wages from a summer job will make them ineligible for assistance, a Health Card may be considered under Section 4(4) if the case plan indicates the client will be returning to their studies in the fall.
+Tips
+For wage earners who receive tips from employment, a deduction of their gross wages will be made, normally at the following rates:
+waiters and waitresses in unlicensed premises - 10%
+waiters and waitresses in licensed premises - 15%
+bartenders - 25%
+All content © Government of New Brunswick. All rights reserved.
+Feedback
+Social Media
+Privacy
+Disclaimer
+×
+Feedback
+Name
+Email
+Comments
+Address
+Phone Number
+Fax Number
+Send Feedback
+Cancel

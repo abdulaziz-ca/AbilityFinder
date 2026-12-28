@@ -1,0 +1,2661 @@
+SOURCE: https://publications.saskatchewan.ca/api/v1/products/82417/formats/94463/download
+FINAL: https://publications.saskatchewan.ca/api/v1/products/82417/formats/94463/download
+READ: 2026-12-28 HTTP 200
+
+                                                                Consolidated to March 9, 2015
+                                                                                  1
+                      SASKATCHEWAN ASSURED
+                       INCOME FOR DISABILITY                        S-8 REG 11
+
+
+
+
+          The
+     Saskatchewan
+   Assured Income for
+       Disability
+    Regulations, 2012
+
+                                 being
+
+Chapter S-8 Reg 11 (effective December 6, 2012) as amended
+         by Saskatchewan Regulations 111/2014.
+
+
+
+
+                               NOTE:
+ This consolidation is not official. Amendments have been
+ incorporated for convenience of reference and the original statutes
+ and regulations should be consulted for all purposes of interpretation
+ and application of the law. In order to preserve the integrity of the
+ original statutes and regulations, errors that may have appeared
+ are reproduced in this consolidation.
+                                                                                              Consolidated to March 9, 2015
+         2
+                                                SASKATCHEWAN ASSURED
+         S-8 REG 11                              INCOME FOR DISABILITY
+
+
+
+                                                   Table of Contents
+
+
+                         PART I                                24   Funeral expenses benefits
+                   Preliminary Matters                         25   Benefits re services of advocate
+1    Title                                                     26   Northern living supplement benefits
+2    Interpretation                                            27   Extraordinary circumstances benefits
+3    Program continued                                         28   Benefit re security deposits
+                        PART II                                                         PART IV
+         Application, Eligibility and Approval                                      Payment of Benefits
+                         DIVISION 1                            29   Payment to trustee
+                         Application                           30   Payment of benefits to family units
+4    Application
+                                                                                     PART V
+                          DIVISION 2                                  Report of Changes, Reviews and Appeals
+                          Eligibility                          31   Report of changes
+5    Interpretation of Division                                32   Reviewing financial eligibility criteria
+6    Eligibility criteria – individuals                        33   Changes in benefit amounts
+7    Eligibility criteria – family units                       34   Alienation or transfer of benefits
+8    Ineligible individuals                                    35   Suspension or cancellation of benefits
+9    Disability impact assessments                             36   Review with eligible beneficiary before taking
+10   Budget shortfall – individuals                                   certain actions
+11   Budget shortfall – family units                           37   Appeals and reconsideration
+12   Other rules respecting budget shortfalls                  38   Appeal with regard to financial benefits
+13   Determining monthly income                                39   Appeals to the appeal board
+14   Determining liquid assets                                 40   Appeal of disability assessment
+15   Determining excess assets                                                           PART VI
+                         DIVISION 3                                                       Other
+                      Approval or Denial                       41   Emergency payments – where previous
+16   Approval or denial                                              benefit not applied to purpose
+                                                               41.1 Recovery of payment – transition benefit for children
+                           PART III
+                                                               42   Rules re other benefits
+                           Benefits
+                                                               43   Minister may set schedule of rates
+17   Temporary benefit
+                                                               44   Maintaining eligibility
+18   Benefit to be provided in accordance with
+       this Part and Table 2                                   45   Assignment of other payments to minister
+19   When no benefit is to be provided – disposal of assets,                          PART VII
+      unusual expenditures                                                  Repeal and Coming into Force
+20   When no benefit to be provided – period of self-support   46   R.R.S. c.S-8 Reg 9 repealed
+21   Date benefits commence                                    47   Coming into force
+22   Amount of benefits payable                                                          Appendix
+23   Emergency benefits                                        Table 1   Income and Asset Exemptions
+                                                               Table 2   Benefits
+                                                                          Consolidated to March 9, 2015
+                                                                                            3
+                                SASKATCHEWAN ASSURED
+                                 INCOME FOR DISABILITY                        S-8 REG 11
+
+
+
+
+                              CHAPTER S-8 REG 11
+                          The Saskatchewan Assistance Act
+
+
+                                          PART I
+
+                                  Preliminary Matters
+
+Title
+    1 These regulations may be cited as The Saskatchewan Assured Income for
+    Disability Regulations, 2012.
+Interpretation
+    2   In these regulations:
+         (a)     “Act” means The Saskatchewan Assistance Act;
+         (b) “appeal board” means the Social Services Appeal Board established
+         pursuant to subsection 10(2) of The Department of Social Services Act;
+         (c) “appeal committee” means an appeal committee established pursuant
+         to subsection 10(1) of The Department of Social Services Act;
+         (d) “applicant” means an individual who or family unit that applies for a
+         benefit or on whose behalf an application for a benefit has been made;
+         (e) “benefit” means a benefit provided in accordance with these
+         regulations;
+         (f)     “child” means an individual who is less than 18 years of age;
+         (g) “disability impact assessment” means an assessment of disability
+         conducted pursuant to section 9;
+         (h) “eligible beneficiary” means an individual or family unit whose
+         application for a benefit has been approved pursuant to section 16 and includes
+         an individual who was deemed to be an eligible beneficiary pursuant to The
+         Saskatchewan Assured Income for Disability Regulations, as those regulations
+         existed before the coming into force of these regulations;
+         (i) “eligible family member” means a family member described in
+         clause 7(2)(a);
+         (j) “excess asset” means:
+                 (i) any real property of an applicant or eligible beneficiary other than
+                 the principal residence of an applicant or eligible beneficiary; or
+                 (ii) any real or personal property used a farming or business operation
+                 of an applicant or eligible beneficiary other than:
+                       (A) the quarter section on which the applicant’s or eligible
+                       beneficiary’s principal residence is located; and
+                       (B) any property that, in the opinion of the minister, is essential
+                       to the farming or business operation;
+                                                                       Consolidated to March 9, 2015
+4
+                            SASKATCHEWAN ASSURED
+S-8 REG 11                   INCOME FOR DISABILITY
+
+
+
+       (k) “family member” means a member of a family unit;
+       (l) “family unit” means a unit composed of the following members:
+             (i) an individual;
+             (ii) the spouse, if any, of the individual mentioned in subclause (i);
+             and
+             (iii) the children, if any, of the individual mentioned in subclause (i) or
+             the individual’s spouse mentioned in subclause (ii), including any children
+             to whom the individual or the individual’s spouse stands in the place of
+             a parent but not including children who:
+                  (A) are living separate and apart from the individual and the
+                  individual’s spouse; or
+                  (B) are not dependent on the individual and the individual’s spouse
+                  for support;
+       (m)   “financial institution” means:
+             (i) a bank to which the Bank Act (Canada) applies;
+             (ii) a credit union incorporated or continued pursuant to The Credit
+             Union Act, 1998; or
+             (iii) a corporation licensed pursuant to The Trust and Loan Corporations
+             Act, 1997;
+       (n) “financial resources” means, with respect to an individual, the
+       individual’s monthly income, liquid assets and excess assets as determined in
+       accordance with these regulations;
+       (o) “individual with a significant and enduring disability” means an
+       individual who is determined by the minister pursuant to section 9 to have a
+       significant and enduring disability;
+       (p) “inheritance” means any real or personal property, including any liquid
+       asset, that is received from the estate of a decedent and includes:
+             (i) the proceeds of a life insurance policy; and
+             (ii) lump sum payments and transfers of property received pursuant to
+             section 7 of The Dependant’s Relief Act, 1996;
+       (q)   “liquid asset” includes:
+             (i) cash;
+             (ii) an amount on deposit in a financial institution;
+             (iii) the cash surrender value of an insurance policy; and
+             (iv) the realizable value of:
+                  (A) a stock, bond or other security;
+                  (B) an investment certificate;
+                                                                Consolidated to March 9, 2015
+                                                                                  5
+                    SASKATCHEWAN ASSURED
+                     INCOME FOR DISABILITY                          S-8 REG 11
+
+
+
+         (C) a bequest pursuant to a will;
+         (D) an award of damages pursuant to a court order; and
+         (E) a settlement of a claim;
+(r) “program” means the Saskatchewan Assured Income for Disability
+Program continued pursuant to section 3;
+(s) “resident of a facility” means:
+    (i) an individual who resides in:
+         (A) a facility designated as a special-care home in accordance with
+         The Facility Designation Regulations;
+         (B) an approved home as defined in The Mental Health Services
+         Act;
+         (C) a personal care home for which a licence is issued pursuant to
+         The Personal Care Homes Act;
+         (D) a residential-service facility for which a licence is issued
+         pursuant to The Residential Services Act; or
+         (E) a private-service home for which a certificate of approval is
+         issued pursuant to The Residential Services Act;
+    (ii) a patient in a facility designated as a hospital in accordance with The
+    Facility Designation Regulations, or a hospital operated by the Athabasca
+    Health Authority, who, by reason of receiving long-term care, is being
+    assessed a resident charge; or
+    (iii) an individual who resides with a relative, as defined in clause
+    2(f) of The Personal Care Homes Act, and who requires supervision and
+    assistance with personal care;
+(t) “significant and enduring disability” means a disability that, in
+accordance with section 9:
+    (i) is assessed to be long standing or permanent; and
+    (ii) is assessed as, either periodically or continuously:
+         (A) having a substantial impact on the individual’s daily living
+         activities; and
+         (B) causing the individual to require support in the form of an
+         assistive device, the assistance of another individual, a service
+         animal, a modified environment or other accommodation;
+                                                                                Consolidated to March 9, 2015
+6
+                               SASKATCHEWAN ASSURED
+S-8 REG 11                      INCOME FOR DISABILITY
+
+
+
+         (u) “spouse” means:
+              (i) the legal spouse of an individual; or
+              (ii) if an individual does not have a legal spouse or is living separate and
+              apart from his or her legal spouse, another individual who:
+                    (A) has cohabited with the individual for a period of not less than
+                    three months and shares financial resources with the individual;
+                    (B) represents himself or herself as the spouse of the individual or
+                    as the father or mother of a child of the individual;
+                    (C) is the father or mother of a child of the individual; or
+                    (D) for any purpose identifies the individual or a child of the
+                    individual as his or her dependant.
+                                                  14 Dec 2012 cS-8 Reg 11 s2.
+
+
+Program continued
+    3(1) The Saskatchewan Assured Income for Disability Program is continued.
+    (2) The purpose of the program is to provide long-term income support for
+    individuals who:
+         (a) have significant and enduring disabilities, irrespective of whether the
+         disabilities are physical, psychiatric, cognitive or intellectual in nature;
+         (b) do not have sufficient income from employment or other sources to permit
+         self-sufficiency; and
+         (c) are not expected, based on available treatments or support, to attain long-
+         term financial self-sufficiency through employment or self-employment.
+                                                  14 Dec 2012 cS-8 Reg 11 s3.
+
+
+
+
+                                      PART II
+                       Application, Eligibility and Approval
+
+
+                                      DIVISION 1
+                                      Application
+
+Application
+    4(1) In this section, “health services number” means the unique number
+    assigned to an individual who is registered as a beneficiary to receive insured services
+    pursuant to The Saskatchewan Medical Care Insurance Act.
+    (2) An applicant may apply to the minister for a benefit in any manner acceptable
+    to the minister.
+                                                                          Consolidated to March 9, 2015
+                                                                                            7
+                          SASKATCHEWAN ASSURED
+                           INCOME FOR DISABILITY                              S-8 REG 11
+
+
+
+(3) An applicant shall:
+     (a) provide the minister with the information required by these regulations
+     and any additional information that the minister considers reasonably
+     necessary to establish:
+          (i) the eligibility of the applicant for a benefit; and
+          (ii) the amount of a benefit to which the applicant may be entitled;
+     (b) subject to subsections (4) and (5), provide the minister with the social
+     insurance numbers and health services numbers of:
+          (i) in the case of an application by or on behalf of an individual, the
+          applicant and the applicant’s spouse, if any; or
+          (ii) in the case of an application by or on behalf of a family unit, each
+          individual in the family unit other than any dependent children; and
+     (c) provide to the minister a consent to use the social insurance numbers and
+     health services numbers mentioned in clause (b):
+          (i) in the case of the social insurance numbers, to verify the eligibility
+          of the applicant; and
+          (ii) in the case of the health services numbers, for the purposes of
+          nominating the applicant to receive supplementary health benefits
+          specified in the Saskatchewan Assistance Plan Supplementary Health
+          Benefits Regulations, being Saskatchewan Regulations 65/66.
+(4) For the purposes of an application, if an individual or an individual’s spouse
+has applied for a health services number or social insurance number but has not
+yet received it, the minister may accept evidence of that application as supplied by
+the individual.
+(5) In lieu of providing a social insurance number, the minister may accept
+documents provided by Citizenship and Immigration Canada establishing that the
+individual:
+     (a) has made a claim for refugee protection that has not been rejected; and
+     (b) is not able to obtain a social insurance number.
+(6) On receipt of an application pursuant to this section, the minister shall:
+     (a) review the application; and
+     (b) determine whether the applicant has a budget shortfall and meets the
+     other criteria set out in Division 2.
+                                            14 Dec 2012 cS-8 Reg 11 s4.
+                                                                                 Consolidated to March 9, 2015
+8
+                                     SASKATCHEWAN ASSURED
+S-8 REG 11                            INCOME FOR DISABILITY
+
+
+
+                                          DIVISION 2
+                                          Eligibility
+
+Interpretation of Division
+    5 In this Division, “residency requirements” means, with respect to an
+    individual, that the individual:
+          (a) is a Canadian citizen;
+          (b) is authorized pursuant to an Act of the Parliament of Canada to take up
+          permanent residence in Canada;
+          (c) is determined pursuant to the Immigration and Refugee Protection Act
+          (Canada) or the Immigration Act (Canada) to be a Convention refugee;
+          (d) is in Canada under a temporary resident permit issued pursuant to the
+          Immigration and Refugee Protection Act (Canada) or on a minister’s permit
+          issued pursuant to the Immigration and Refugee Protection Act (Canada);
+          (e) is in the process of having his or her claim for refugee protection, or
+          application for protection, determined or decided pursuant to the Immigration
+          and Refugee Protection Act (Canada); or
+          (f) is subject to a removal order pursuant to the Immigration and Refugee
+          Protection Act (Canada) that cannot be executed.
+                                                   14 Dec 2012 cS-8 Reg 11 s5.
+
+
+Eligibility criteria – individuals
+    6(1) This section applies to an applicant who is an individual.
+    (2) An applicant who is an individual may be approved as an eligible beneficiary
+    only if the application made by or on behalf of the individual complies with section
+    4 and the individual:
+          (a) is a Saskatchewan resident;
+          (b) is 18 years of age or older;
+          (c) meets the residency requirements;
+          (d) is an individual with a significant and enduring disability;
+          (e) is determined pursuant to this Division to have a budget shortfall; and
+          (f) satisfies the minister that the individual has explored every reasonable
+          possibility of providing for his or her needs and the needs of his or her family
+          unit, if any, including applying for any benefits provided by the Government
+          of Canada, the Government of Saskatchewan or any other government, or any
+          agency of that government, for which the individual or any member of the
+          individual’s family unit may be eligible.
+    (3) Notwithstanding any other provision of these regulations, no benefit is to be
+    paid to or on behalf of an individual who does not meet the criteria set out in this
+    section.
+                                                   14 Dec 2012 cS-8 Reg 11 s6.
+                                                                                   Consolidated to March 9, 2015
+                                                                                                     9
+                                      SASKATCHEWAN ASSURED
+                                       INCOME FOR DISABILITY                           S-8 REG 11
+
+
+
+Eligibility criteria - family units
+    7(1) This section applies to an applicant that is a family unit.
+    (2) A family unit may be approved as an eligible beneficiary only if the application
+    by or on behalf of the family unit complies with section 4 and:
+           (a) at least one of the family members:
+                 (i) is a Saskatchewan resident;
+                 (ii) is 18 years of age or older;
+                 (iii) meets the residency requirements; and
+                 (iv) is an individual with a significant and enduring disability;
+           (b) the family unit is determined pursuant to this Division to have a budget
+           shortfall; and
+           (c) the family unit satisfies the minister that it has explored every reasonable
+           possibility of providing for its needs, including applying for any benefits
+           provided by the Government of Canada, the Government of Saskatchewan or
+           any other government, or any agency of that government, for which the family
+           unit may be eligible.
+    (3) Subject to any other provision of these regulations, if a family unit includes an
+    individual who does not meet the residency requirements, that individual’s income
+    and assets must be included in determining the income and assets of the family unit
+    for the purposes of determining whether the family unit has a budget shortfall.
+    (4) Notwithstanding any other provision of these regulations, no benefit is to be
+    paid to or on behalf of a family unit that does not meet the criteria set out in this
+    section.
+                                                     14 Dec 2012 cS-8 Reg 11 s7.
+
+
+Ineligible individuals
+    8 Notwithstanding sections 6 and 7, no benefit is to be paid to or on behalf of an
+    individual who:
+           (a) is detained under a sentence of imprisonment of more than 30 days in:
+                 (i) a correctional facility as defined in The Correctional Services Act;
+                 or
+                 (ii) a custody facility as defined in The Youth Justice Administration
+                 Act;
+           (b) is an inmate as defined in the Corrections and Conditional Release
+           Act (Canada) or a prisoner as defined in the Prisons and Reformatories Act
+           (Canada); or
+           (c) is ordinarily resident on an Indian reserve as defined in the Indian Act
+           (Canada).
+                                                     14 Dec 2012 cS-8 Reg 11 s8.
+                                                                                Consolidated to March 9, 2015
+10
+                                 SASKATCHEWAN ASSURED
+S-8 REG 11                        INCOME FOR DISABILITY
+
+
+
+Disability impact assessments
+     9(1) For the purposes of determining whether an individual is an individual with
+     a significant and enduring disability, the minister shall:
+          (a) establish acceptable methods and procedures for conducting disability
+          impact assessments;
+          (b) determine the qualifications of persons who may conduct disability impact
+          assessments; and
+          (c) establish a minimum disability impact assessment threshold that is to
+          be determined through the disability impact assessment mentioned in clause
+          (a).
+     (2) The minister shall determine whether or not an individual has a significant
+     and enduring disability based on a disability impact assessment conducted in
+     accordance with subsection (1).
+     (3) If the minister determines that an individual does not have a significant and
+     enduring disability, the minister shall also inform the individual of the individual’s
+     right to an appeal and reconsideration pursuant to sections 37 to 40.
+                                                  14 Dec 2012 cS-8 Reg 11 s9.
+
+
+Budget shortfall – individuals
+     10(1) This section applies to an applicant who is an individual.
+     (2) Subject to subsections (3) to (5) and section 12, an individual has a budget
+     shortfall if the individual’s monthly income determined pursuant to clause (3)(a) is
+     less than the monthly total of benefits to which the individual would be entitled as
+     determined pursuant to clause (3)(b).
+     (3) For the purposes of determining if an individual has a budget shortfall, the
+     minister:
+          (a) shall determine the individual’s monthly income in accordance with
+          section 13 and subsection 15(3);
+          (b) shall determine the monthly total of the benefits to which the individual
+          would be entitled if he or she were an eligible beneficiary;
+          (c) shall determine the total of all liquid assets owned by the individual in
+          accordance with section 14;
+          (d) shall determine whether the individual owns excess assets in accordance
+          with section 15; and
+          (e) may review the circumstances surrounding a disposal of assets or an
+          unusual expenditure by the individual within the six months preceding the
+          month in which his or her application was made.
+     (4) For the purposes of this section, if the minister determines that an individual
+     would be entitled to a benefit only with respect to health services, the minister
+     shall:
+          (a) determine the health services that would be required over 12 months;
+          (b) include any costs for the health services mentioned in clause (a) that the
+          minister is satisfied are reasonably anticipated;
+                                                                                Consolidated to March 9, 2015
+                                                                                                11
+                                  SASKATCHEWAN ASSURED
+                                   INCOME FOR DISABILITY                            S-8 REG 11
+
+
+
+          (c) determine the individual’s needs based on whether the individual’s monthly
+          income, as determined in accordance with section 13 and subsection 15(3), will
+          be sufficient to cover the costs of the health services mentioned in clause (b);
+          and
+          (d) if the minister is satisfied that the individual’s monthly income is not
+          sufficient to cover the costs of the health services, declare that the individual
+          has a budget shortfall for the purposes of these regulations.
+    (5) An individual does not have a budget shortfall if, at the time of his or her
+    application, the total value of the individual’s liquid assets is greater than $1,500.
+                                                 14 Dec 2012 cS-8 Reg 11 s10.
+
+
+Budget shortfall – family units
+    11(1) In this section, “family unit’s monthly income” means the monthly income
+    of all of its family members.
+    (2) This section applies to an applicant that is a family unit.
+    (3) Subject to subsections (4) to (6) and section 12, a family unit has a budget
+    shortfall if the family unit’s monthly income determined pursuant to clause (4)(a)
+    is less than the monthly total of benefits to which the family unit would be entitled
+    as determined pursuant to clause (4)(b).
+    (4) For the purposes of determining if a family unit has a budget shortfall, the
+    minister:
+          (a) shall determine the family unit’s monthly income in accordance with
+          subsection 7(3), section 13 and subsection 15(3);
+          (b) shall determine the monthly total of the benefits to which the family unit
+          would be entitled if it were an eligible beneficiary;
+          (c) shall determine the total of all liquid assets owned by the family unit in
+          accordance with section 14;
+          (d) shall determine whether the family unit owns excess assets in accordance
+          with section 15; and
+          (e) may review the circumstances surrounding a disposal of assets or an
+          unusual expenditure by the family unit within the six months preceding the
+          month in which its application was made.
+    (5) For the purposes of this section, if the minister determines that a family unit
+    would be entitled to a benefit only with respect to health services, the minister
+    shall:
+          (a) determine the health services that would be required over 12 months;
+          (b) include any costs for the health services mentioned in clause (a) that the
+          minister is satisfied are reasonably anticipated;
+                                                                                 Consolidated to March 9, 2015
+12
+                                SASKATCHEWAN ASSURED
+S-8 REG 11                       INCOME FOR DISABILITY
+
+
+
+          (c) determine the family unit’s needs based on whether the family unit’s
+          monthly income, as determined in accordance with subsection 7(3), section 13
+          and subsection 15(3), will be sufficient to cover the costs of the health services
+          mentioned in clause (b); and
+          (d) if the minister is satisfied that the family unit’s monthly income is not
+          sufficient to cover the costs of the health services, declare that the family unit
+          has a budget shortfall for the purposes of these regulations.
+     (6) A family unit does not have a budget shortfall if, at the time of its application,
+     the total value of the family unit’s liquid assets is greater than an amount equal
+     to the sum of:
+          (a) $1,500 for the first family member;
+          (b) $1,500 for the second family member; and
+          (c) $500 for each family member in addition to those mentioned in clauses (a)
+          and (b).
+                                                  14 Dec 2012 cS-8 Reg 11 s11.
+
+
+Other rules respecting budget shortfalls
+     12(1) Subject to subsection (2) and to section 13, an applicant does not have a
+     budget shortfall if the minister is satisfied that:
+          (a) the applicant owns excess assets; or
+          (b) a disposal of assets or an unusual expenditure, within the six months
+          preceding the month in which the applicant’s application was made, was carried
+          out for the purpose of causing the applicant to have a budget shortfall.
+     (2) The minister may decide not to consider a liquid asset as a financial resource
+     if the minister is satisfied that the applicant has genuine reasons for delaying or
+     not converting the liquid asset into cash.
+     (3) Notwithstanding any other provision of these regulations, the minister may,
+     in a particular case, do any of the following:
+          (a) when determining monthly income, exclude any amount of income that,
+          in the minister’s opinion, should not be included;
+          (b) when determining liquid assets:
+               (i) exclude any liquid asset that, in the minister’s opinion, should not
+               be included; or
+               (ii) include any liquid asset that, in the minister’s opinion, should be
+               included;
+          (c) when determining excess assets, exclude any asset that, in the minister’s
+          opinion, should not be considered an excess asset.
+                                                  14 Dec 2012 cS-8 Reg 11 s12.
+                                                                               Consolidated to March 9, 2015
+                                                                                               13
+                             SASKATCHEWAN ASSURED
+                              INCOME FOR DISABILITY                                S-8 REG 11
+
+
+
+Determining monthly income
+   13(1) This section applies to determining the monthly income of:
+        (a) an applicant who is an individual; and
+        (b) each family member of an applicant that is a family unit.
+   (2) Subject to subsections (3) to (8), the monthly income of an individual or family
+   member is the net amount of moneys due to him or her from all sources as determined
+   by the minister other than the items set out in Table 1 of the Appendix.
+   (3) The minister shall determine monthly income pursuant to this section:
+        (a) based on the individual’s or family member’s monthly income for the month
+        before the date on which the application was received by the minister; or
+        (b) if the minister is satisfied that the individual or family member has an
+        irregular or fluctuating monthly income, based on what the minister is satisfied
+        is his or her average monthly income over a period not to exceed 12 months
+        before the date on which the application was received by the minister.
+   (4) Any employment income of a child attending school is not to be included in
+   determining monthly income.
+   (5) If an applicant receives revenue for providing room only or room and board in
+   the applicant’s principal residence to a person who is not a member of the applicant’s
+   family unit, 25% of that revenue, but not less than $25 per month is to be included
+   in determining monthly income.
+   (6) If an applicant receives revenue for renting a self-contained suite in the
+   applicant’s principal residence to a person who is not a member of the applicant’s
+   family unit, 40% of that revenue, but not less than $40 per month is to be included
+   in determining monthly income.
+   (7) If an individual’s or family member’s income is subject to attachment or
+   garnishment or other similar process, the amount attached or garnished is not to
+   be deducted when determining monthly income.
+   (8) The amount of any overpayment recovered from an individual or family
+   member by set-off or any other means is to be included when determining monthly
+   income.
+   (9) In subsection (8), “overpayment” means a payment to an individual of an
+   amount in excess of the individual’s entitlement pursuant to a funding program that
+   is established pursuant to another Act or regulation, an Act of the Parliament of
+   Canada or a regulation made pursuant to an Act of the Parliament of Canada, an Act
+   of the legislature of another province or territory of Canada or the regulations made
+   pursuant to an Act of the legislature of another province or territory of Canada.
+                                                14 Dec 2012 cS-8 Reg 11 s13.
+                                                                          Consolidated to March 9, 2015
+14
+                               SASKATCHEWAN ASSURED
+S-8 REG 11                      INCOME FOR DISABILITY
+
+
+
+Determining liquid assets
+     14(1) In determining an applicant’s liquid assets, the minister may allow the
+     applicant a period, not to exceed 90 days after the date on which the application
+     is received by the minister, to convert a liquid asset that is not in the form of cash
+     into cash.
+     (2) Any payment received on an a liquid asset that cannot be converted into cash
+     within the 90-day period mentioned in subsection (1) is to be included in determining
+     the applicant’s monthly income pursuant to section 13.
+     (3) The following are not to be included in determining an applicant’s liquid
+     assets:
+          (a) money held in trust pursuant to a registered education savings plan within
+          the meaning of the Income Tax Act (Canada);
+          (b) contributions made to the Saskatchewan Pension Plan to a maximum
+          yearly amount established by the Saskatchewan Pension Plan by or on behalf
+          of:
+               (i) if the applicant is an individual, the applicant; or
+               (ii) if the applicant is a family unit, the members of the family unit on
+               whose behalf the application is made;
+          (c) the capital and income from a trust fund established pursuant to
+          subsection 9(2) of The Dependants’ Relief Act, 1996;
+          (d) funds held in, or money withdrawn from, a registered disability savings
+          plan within the meaning of section 146.4 of the Income Tax Act (Canada);
+          (e) funds held in a discretionary trust for the benefit of:
+               (i) if the applicant is an individual, the applicant; or
+               (ii) if the applicant is a family unit, the members of the family unit on
+               whose behalf the application is made;
+          (f) a payment from a discretionary trust mentioned in clause (e) if:
+               (i) the payment is contributed as soon as is practicable to a registered
+               disability savings plan mentioned in clause (d);
+               (ii) with the approval of the minister, the payment is used for an expense
+               that is related to the applicant’s disability; or
+               (iii) with the approval of the minister, the payment is used for an expense
+               that is not provided for pursuant to these regulations;
+          (g) subject to subsection (2), an amount saved from a benefit payment provided
+          to the applicant that:
+               (i) is held in an account or invested with a financial institution or is
+               held in a trust account; and
+                                                                                 Consolidated to March 9, 2015
+                                                                                                 15
+                                   SASKATCHEWAN ASSURED
+                                    INCOME FOR DISABILITY                            S-8 REG 11
+
+
+
+               (ii) does not exceed:
+                    (A) in the case of an individual, $1,500; or
+                    (B) in the case of a family unit, the sum of:
+                            (I) $1,500 for the first family member;
+                            (II)   $1,500 for the second family member; and
+                            (III) $500 for each family member in addition to those
+                            mentioned in paragraphs (I) and (II);
+         (h)   prepaid funeral expenses.
+    (4) The limits mentioned in clause (3)(g) do not apply to an applicant if the amount
+    saved:
+         (a) is contributed to a registered disability savings plan within the meaning
+         of section 146.4 of the Income Tax Act (Canada); or
+         (b) with the approval of the minister, is used as to meet costs related to the
+         applicant’s disability.
+                                                  14 Dec 2012 cS-8 Reg 11 s14.
+
+
+Determining excess assets
+    15(1) In determining an applicant’s excess assets, the minister may allow the
+    applicant a period, not to exceed 90 days after the date on which the application is
+    received by the minister, to convert an excess asset into cash, either by using it as
+    security for borrowing or by selling it.
+    (2) The minister may decide not to consider an asset as an excess asset if the
+    minister is satisfied that the applicant has genuine social or economic reasons for
+    delaying or not converting the asset into cash.
+    (3) If the minister permits an applicant to retain an excess asset, the net income
+    from that excess asset is to be included when determining the applicant’s monthly
+    income.
+    (4) If an applicant has as a principal residence a property acquired by
+    inheritance, the property is not to be considered as an excess asset pursuant to
+    clause 10(3)(d).
+    (5) An applicant may sell property used as the applicant’s principal residence and
+    use the proceeds of the sale for any or all of the following:
+         (a) to purchase another principal residence if the proceeds are used to
+         purchase the new principal residence within 12 months after the receipt of
+         the proceeds;
+         (b) to contribute as soon as is practicable to a registered disability savings
+         plan;
+         (c) with the approval of the minister, to pay an expense related to the
+         applicant’s disability.
+                                                                                 Consolidated to March 9, 2015
+16
+                               SASKATCHEWAN ASSURED
+S-8 REG 11                      INCOME FOR DISABILITY
+
+
+
+     (6) Any portion of the proceeds of the sale of a principal residence not used pursuant
+     to clauses (5)(a) to (c) must be included as an excess asset.
+     (7) Notwithstanding subsection (6), with the prior approval of the minister, an
+     applicant may use any portion of the proceeds of the sale of the applicant’s principal
+     residence that remains after the purchase of another principal residence for the
+     purpose of reasonable renovations or accessibility modifications to the new principal
+     residence if the renovations or accessibility modifications are completed within 24
+     months from the date on which the proceeds are received.
+                                                  14 Dec 2012 cS-8 Reg 11 s15.
+
+
+
+
+                                     DIVISION 3
+                                  Approval or Denial
+
+Approval or denial
+     16(1) The minister may:
+          (a) approve the applicant as an eligible beneficiary if the minister is satisfied
+          that the applicant has a budget shortfall and meets the other criteria set out
+          in Division 2; or
+          (b) deny the application.
+     (2) For the purposes of making a decision pursuant to this section, the minister
+     may require an applicant to confirm the information provided in the application
+     in person by:
+          (a) meeting with a representative of the ministry;
+          (b) reviewing the information supplied by the applicant as set out in a form
+          supplied by the minister;
+          (c) correcting any errors in the information mentioned in clause (b); and
+          (d) making a statutory declaration respecting the correctness of the
+          information.
+     (3) The form mentioned in clause (2)(b) must include:
+          (a) a declaration that the applicant is aware of the obligation to report any
+          changes in circumstances that affect the eligibility of the applicant to receive
+          a benefit or the amount of the benefit to which the applicant is entitled; and
+          (b) if the application is made by or on behalf of a family unit, a consent by all
+          members of the family unit who are 18 years of age or older to the disclosure
+          to the minister of personal information with respect to the members of the
+          family unit in the records of other ministries and agencies and other bodies
+          for the purpose of determining the eligibility of the family unit for a benefit
+          and the amount of that benefit.
+                                                                                  Consolidated to March 9, 2015
+                                                                                                  17
+                                SASKATCHEWAN ASSURED
+                                 INCOME FOR DISABILITY                                S-8 REG 11
+
+
+
+    (4) The minister shall notify an applicant in writing of the minister’s decision as
+    soon as possible after making the decision and provide the applicant with written
+    reasons for the decision.
+    (5) If the minister denies an application, the minister shall also inform the applicant
+    of the applicant’s right to an appeal and reconsideration pursuant to sections 37
+    to 40.
+                                                   14 Dec 2012 cS-8 Reg 11 s16.
+
+
+
+
+                                          PART III
+                                          Benefits
+
+Temporary benefit
+    17(1) Notwithstanding any other provision of these regulations, the minister may
+    provide a benefit to an applicant pursuant to this Part on a temporary basis if:
+          (a) either:
+               (i) the minister is satisfied that the applicant is likely to be eligible
+               for that benefit, but the applicant’s eligibility cannot be determined
+               immediately on receipt of the application; or
+               (ii) the applicant is awaiting the outcome of:
+                     (A) an appeal to an appeal committee pursuant to section 38 or to
+                     the appeal board pursuant to section 39; or
+                     (B) a review by an adjudicator appointed pursuant to section 40;
+                     and
+          (b) the minister is satisfied that the applicant is urgently in need of that
+          benefit.
+    (2) The amount of a benefit provided pursuant to subsection (1) is the amount
+    that the minister determines the applicant requires to meet immediate needs until
+    eligibility is determined, the appeal is completed or the review is finished.
+    (3) The minister may provide a benefit pursuant to subsection (1) to an applicant
+    for a period not to exceed 60 days after the date on which the application was
+    received by the minister.
+    (4) If the minister is satisfied that exceptional circumstances exist, the minister
+    may extend the 60-day period mentioned in subsection (3) for a reasonable period
+    to permit a determination of the applicant’s eligibility or the outcome of an appeal
+    or review mentioned in subsection (1).
+                                                   14 Dec 2012 cS-8 Reg 11 s17.
+
+
+Benefit to be provided in accordance with this Part and Table 2
+    18 Subject to sections 19 and 20, the minister may provide a benefit to an eligible
+    beneficiary in accordance with this Part and Table 2 of the Appendix.
+                                                   14 Dec 2012 cS-8 Reg 11 s18.
+                                                                               Consolidated to March 9, 2015
+18
+                                SASKATCHEWAN ASSURED
+S-8 REG 11                       INCOME FOR DISABILITY
+
+
+
+When no benefit is to be provided – disposal of assets, unusual expenditures
+     19(1) The minister may refuse to provide a benefit to an eligible beneficiary for
+     the period calculated in accordance with subsection 20(2) if the minister is satisfied
+     that:
+          (a) the eligible beneficiary disposed of assets or had an unusual expenditure
+          for the purpose of causing the eligible beneficiary to be eligible or to continue
+          to be eligible for a benefit; or
+          (b) the eligible beneficiary’s failure to realize on an agreement for sale,
+          mortgage or other security caused the eligible beneficiary to be eligible or to
+          continue to be eligible for a benefit.
+     (2) If the minister refuses to provide a benefit to an eligible beneficiary pursuant
+     to subsection (1) for a period, the minister may reduce the period if the minister is
+     satisfied that:
+          (a) the proceeds of the disposal of an asset mentioned in clause (1)(a) can be
+          recovered and that the proceeds of disposition will be less than the amount
+          that may have been originally calculated pursuant to subsection 20(2);
+          (b) an asset acquired as a result of a transaction mentioned in clause (1)(a)
+          can be disposed of, that proceeds can be obtained from the disposition and that
+          the proceeds of disposition will be less than the amount that may have been
+          originally calculated pursuant to subsection 20(2);
+          (c) income can be obtained from an asset acquired as a result of a transaction
+          mentioned in clause (1)(a) and that the income from the asset will be less
+          than the amount that may have been originally calculated pursuant to
+          subsection 20(2);
+          (d) proceeds or income can be obtained by realizing on the agreement for sale,
+          mortgage or other security mentioned in clause (1)(b) and that the proceeds
+          obtained by the realization will be less than the amount that may have been
+          originally calculated pursuant to subsection 20(2); or
+          (e) exceptional circumstances result in an immediate threat to the health and
+          safety of the eligible beneficiary or any member of the eligible beneficiary’s
+          family unit.
+     (3) An eligible beneficiary is not eligible to receive a benefit during the period
+     mentioned in this section.
+                                                    14 Dec 2012 cS-8 Reg 11 s19.
+                                                                                   Consolidated to March 9, 2015
+                                                                                                   19
+                                SASKATCHEWAN ASSURED
+                                 INCOME FOR DISABILITY                                 S-8 REG 11
+
+
+
+When no benefit to be provided – period of self-support
+    20(1) If an eligible beneficiary receives income in the form of a lump sum payment,
+    the eligible beneficiary is not eligible to receive a benefit for the period T, expressed
+    in months, determined in accordance with the following formula:
+
+                        V
+          T =
+                 (115% x N) – I
+
+    where:
+          L is the amount of the lump sum payment;
+          N is the total of the benefits that the eligible beneficiary would otherwise
+          receive for a month; and
+          I is the eligible beneficiary’s monthly income, determined pursuant to section 13
+          but without taking into account the lump sum payment.
+    (2) For the purposes of subsection 19(1), if the minister is satisfied that the disposal
+    of an asset or an unusual expenditure by an eligible beneficiary has caused the
+    eligible beneficiary to be eligible for a benefit or the failure of an eligible beneficiary
+    to realize on an agreement for sale, mortgage or other security has caused the
+    eligible beneficiary to be eligible for a benefit, the eligible beneficiary is not entitled
+    to receive benefits for the period T, expressed in months, determined in accordance
+    with the following formula:
+
+                            L
+           T =
+                  (115% x N) – I
+
+    where:
+          V is the market value, as determined by the minister, of:
+                (a) the asset disposed of;
+                (b) the amount of the unusual expenditure; or
+                (c) the amount of the eligible beneficiary’s equity in the agreement for
+                sale, mortgage or other security not realized, as the case may be;
+          N is the total of the benefits that the eligible beneficiary would otherwise
+          receive for a month; and
+          I is the eligible beneficiary’s monthly income, determined pursuant to section 13
+          but without taking into account the amount V.
+                                                    14 Dec 2012 cS-8 Reg 11 s20.
+
+
+Date benefits commence
+    21 An eligible beneficiary is eligible for a benefit calculated from the date on which
+    the eligible beneficiary’s application was received by the minister.
+                                                    14 Dec 2012 cS-8 Reg 11 s21.
+                                                                                   Consolidated to March 9, 2015
+20
+                                 SASKATCHEWAN ASSURED
+S-8 REG 11                        INCOME FOR DISABILITY
+
+
+
+Amount of benefits payable
+     22 Notwithstanding any other provision of these regulations, the amount of benefits
+     that may be paid to an eligible beneficiary pursuant to this Part is the amount of
+     total benefits TB calculated in accordance with the following formula:
+          TB = AB – PMI
+     where:
+     AB is total of all benefits for which the eligible beneficiary is determined to be eligible
+     in accordance with this Part and Table 2 of the Appendix; and
+     PMI is the amount of any income determined in accordance with Division 2 that is
+     received by the eligible beneficiary in the previous month.
+                                                    14 Dec 2012 cS-8 Reg 11 s22.
+
+
+Emergency benefits
+     23(1) An emergency benefit may be provided to an eligible beneficiary with respect
+     to any of the following:
+          (a) provision of temporary accommodation and other benefits determined by
+          the minister to be essential to health and safety of eligible beneficiaries:
+                (i) whose accommodation has been destroyed by fire or other disaster;
+                and
+                (ii) who satisfy the minister that they have no resources available to
+                pay for temporary accommodation;
+          (b) essential repairs to a home owned by, and used as the principal residence
+          of, an eligible beneficiary;
+          (c) pest control.
+     (2) The amount of the benefit pursuant to this section is the actual and reasonable
+     amount the minister is satisfied is required to cover the costs associated with the
+     immediate threat.
+                                                    14 Dec 2012 cS-8 Reg 11 s23.
+
+
+Funeral expenses benefits
+     24(1) On an application pursuant to this section, the minister may provide a
+     benefit for funeral expenses respecting an eligible beneficiary or an eligible family
+     member.
+     (2) An application for the purposes of this section must be made in accordance
+     with the following rules:
+          (a) it must be made by:
+                (i) the eligible beneficiary or eligible family member; or
+                (ii) if the funeral is for that individual or eligible family member, by
+                any other person;
+                                                                                 Consolidated to March 9, 2015
+                                                                                                 21
+                                   SASKATCHEWAN ASSURED
+                                    INCOME FOR DISABILITY                            S-8 REG 11
+
+
+
+          (b) it must be made in any manner acceptable to the minister; and
+          (c) it must be made within 90 days after the date of the funeral or any longer
+          period that the minister may allow if the minister is satisfied that there are
+          reasonable grounds for not submitting the application within the 90-day
+          period.
+    (3) On receipt of an application pursuant to this section, the minister may approve
+    the application if the minister is satisfied that it is reasonable to do so.
+    (4) The amount of the benefit for funeral expenses pursuant to this section is the
+    sum of:
+          (a) the actual and reasonable amount the minister is satisfied is required to
+          cover the costs of a funeral of a deceased individual whose estate is insufficient
+          to cover the costs of burial or cremation to a maximum amount determined
+          by the minister; and
+          (b) the costs that the minister is satisfied are reasonable with respect to
+          transportation for a funeral service or for the transportation of the deceased
+          individual.
+                                                  14 Dec 2012 cS-8 Reg 11 s24.
+
+
+Benefits re services of advocate
+    25(1) Subject to subsection (2), a benefit may be provided to an eligible beneficiary
+    or eligible family member with respect to the services of a person chosen by the
+    eligible beneficiary or eligible family member to act as an advocate on his or her
+    behalf for the purposes of:
+          (a) subject to subsection (4), a hearing conducted with respect to an application
+          for an order pursuant to The Residential Tenancies Act, 2006 determining the
+          disposition of a security deposit; or
+          (b) a hearing of an appeal pursuant to these regulations.
+    (2) No benefit is to be provided pursuant to this section with respect to an advocate
+    who is:
+          (a) the spouse or a dependent child of the eligible beneficiary or eligible
+          family member; or
+          (b) an employee or agent of an organization that receives funding from the
+          ministry to provide advocacy services.
+    (3) The amount of a benefit that may be provided pursuant to subsection (1) is
+    not to exceed the sum of:
+          (a) a hearing fee in an amount approved by the minister; and
+          (b) an amount to reimburse the advocate’s travel expenses in relation to the
+          hearing, calculated in accordance with the amounts approved for employees
+          in the classified division of the public service of Saskatchewan.
+    (4) Only one hearing fee is to be provided with respect to a hearing conducted
+    pursuant to The Residential Tenancies Act, 2006.
+    (5) Only one hearing fee is to be provided with respect to a hearing of an appeal
+    pursuant to these regulations.
+                                                  14 Dec 2012 cS-8 Reg 11 s25.
+                                                                                 Consolidated to March 9, 2015
+22
+                               SASKATCHEWAN ASSURED
+S-8 REG 11                      INCOME FOR DISABILITY
+
+
+
+Northern living supplement benefits
+     26(1) In addition to any other benefit that may be provided to an eligible
+     beneficiary, a benefit in the form of a northern living supplement may be provided
+     to an eligible beneficiary who resides north of the fifty-fourth parallel of latitude,
+     in the Northern Village of Cumberland House or in the communities of Pemmican
+     Portage or Barthel.
+     (2) For the purposes of subsection (1), the minister may establish rates that vary
+     in accordance with all or any of the following:
+          (a) the number of adults in an eligible beneficiary’s family unit;
+          (b) the number of children in an eligible beneficiary’s family unit;
+          (c) the municipality in which the eligible beneficiary’s accommodation is
+          situated;
+          (d) the date on which the eligible beneficiary’s application for a benefit was
+          received by the minister.
+     (3) The amount of a northern living supplement that may be provided to an eligible
+     beneficiary is to be calculated in accordance with the following rules:
+          (a) subject to clause (b), the benefit is to be calculated from the date on which
+          the application was received by the minister;
+          (b) if the application was received by the minister after the start of a month,
+          the benefit for the first month must be prorated based on the number of days in
+          the month for which the eligible beneficiary is eligible to receive the benefit.
+     (4) For the purposes of subsection (3), the number of days in a month is deemed
+     to be 30.
+                                                  14 Dec 2012 cS-8 Reg 11 s26.
+
+
+Extraordinary circumstances benefits
+     27 If the minister is satisfied that extraordinary circumstances exist, the minister
+     may provide a benefit to an eligible beneficiary for an item of exceptional need not
+     otherwise provided for in this Part.
+                                                  14 Dec 2012 cS-8 Reg 11 s27.
+
+
+Benefit re security deposits
+     28(1) In this section, “living income benefit” means a benefit mentioned in
+     item 1 of sction 4 of Table 2 of the Appendix.
+     (2) Pursuant to The Residential Tenancies Act, 2006, a benefit in the form of a
+     security deposit guarantee may be provided to an eligible beneficiary:
+          (a) in the amount of the accommodation portion of the eligible beneficiary’s
+          living income benefit that is approved by the minister; or
+          (b) in any other case, the amount of the shelter cost that is approved by the
+          minister.
+                                                                                 Consolidated to March 9, 2015
+                                                                                                 23
+                               SASKATCHEWAN ASSURED
+                                INCOME FOR DISABILITY                                S-8 REG 11
+
+
+
+    (3) If an order is made pursuant to The Residential Tenancies Act, 2006 against an
+    eligible beneficiary who is a tenant, the minister shall pay all or part of the security
+    deposit pursuant to subsection 13.1(2) of the Act only if:
+         (a) the events with respect to which the order is made occurred while the
+         eligible beneficiary was receiving or was eligible to receive a benefit; and
+         (b) the eligible beneficiary was a tenant of the premises that are the subject
+         of the order.
+    (4) The amount to be paid on behalf of an eligible beneficiary pursuant to
+    subsection 13.1(2) or (3) of the Act is not to exceed the amount applicable to the
+    eligible beneficiary that is established pursuant to the schedule of rates mentioned
+    in section 2 of Table 2 of the Appendix or the actual amount of the accommodation
+    portion of the eligible beneficiary’s benefit that is approved by the minister.
+    (5) For the purposes of subsection 13.1(5) of the Act, a payment by the minister
+    pursuant to subsection 13.1(2) or (3) of the Act is deemed not to be an overpayment
+    if the eligible beneficiary is unable to give the appropriate notice of termination of
+    the tenancy in accordance with The Residential Tenancies Act, 2006 because of any
+    of the following circumstances:
+         (a) the eligible beneficiary moves based on a requirement for accessible
+         or modified accommodation due to the impact of the eligible beneficiary’s
+         disability;
+         (b) the eligible beneficiary moves to commence employment or to take up an
+         opportunity for training;
+         (c) the eligible beneficiary moves because of family violence;
+         (d) the eligible beneficiary dies.
+                                                  14 Dec 2012 cS-8 Reg 11 s28.
+
+
+
+
+                                     PART IV
+                                 Payment of Benefits
+
+Payment to trustee
+    29(1) This section applies to an eligible beneficiary who is an individual.
+    (2) The minister may direct that a benefit be paid to a trustee designated by the
+    minister if the minister is satisfied that the eligible beneficiary is incapable of
+    managing his or her own affairs.
+    (3) A trustee to whom a benefit is paid pursuant to subsection (2) shall administer
+    that benefit in the best interests of the eligible beneficiary.
+    (4) Payment of a benefit to a trustee on behalf of an eligible beneficiary is a valid
+    discharge of the minister’s obligation with respect to the payment of that benefit
+    to the eligible beneficiary.
+                                                                                  Consolidated to March 9, 2015
+24
+                                SASKATCHEWAN ASSURED
+S-8 REG 11                       INCOME FOR DISABILITY
+
+
+
+     (5) The minister may:
+          (a) enter into an agreement with a trustee acting for an eligible beneficiary
+          pursuant to this section that sets out the responsibilities of the trustee; and
+          (b) pay fees to the trustee for the provision of the trustee’s services at a rate
+          established by the minister.
+                                                   14 Dec 2012 cS-8 Reg 11 s29.
+
+
+Payment of benefits to family units
+     30 If a benefit is payable to an eligible beneficiary that is a family unit, the minister
+     may designate the family member to whom the benefit is to be paid.
+                                                   14 Dec 2012 cS-8 Reg 11 s30.
+
+
+
+
+                                     PART V
+                      Report of Changes, Reviews and Appeals
+
+Report of changes
+     31 An eligible beneficiary or eligible family member shall report immediately to
+     the minister:
+          (a) any changes in the composition of the eligible beneficiary’s or eligible
+          family member’s family unit;
+          (b) any changes in:
+                (i) the financial resources of:
+                     (A) the eligible beneficiary or eligible family member; or
+                     (B) the spouse of the eligible beneficiary or eligible family
+                     member;
+                (ii) the place of residence or the mailing address of the eligible beneficiary
+                or eligible family member;
+                (iii) the type of the eligible beneficiary’s or eligible family member’s
+                accommodation; or
+                (iv) the number or type of utilities that the eligible beneficiary or eligible
+                family member pays for; and
+          (c) a significant change in the health condition or disability of the eligible
+          beneficiary or eligible family member.
+                                                   14 Dec 2012 cS-8 Reg 11 s31.
+                                                                                 Consolidated to March 9, 2015
+                                                                                                 25
+                                 SASKATCHEWAN ASSURED
+                                  INCOME FOR DISABILITY                              S-8 REG 11
+
+
+
+Reviewing financial eligibility criteria
+    32(1) The minister shall review whether an eligible beneficiary continues to meet
+    the eligibility criteria set out in Part II and the amount of any benefit provided
+    pursuant to Part III:
+          (a) at any time that the minister is satisfied a significant change in the eligible
+          beneficiary’s circumstances has occurred; and
+          (b) at least once every three years.
+    (2) For the purposes of determining whether an eligible beneficiary continues to
+    meet the eligibility criteria set out in Part II, that Part applies with any necessary
+    modification to the determination.
+    (3) A record of each review carried out pursuant to this section must be entered
+    in the eligible beneficiary’s file.
+                                                  14 Dec 2012 cS-8 Reg 11 s32.
+
+
+Changes in benefit amounts
+    33(1) In this section, “change in the eligible beneficiary’s circumstances”
+    means a change in:
+          (a) the eligible beneficiary’s financial resources;
+          (b) the eligible beneficiary’s needs; or
+          (c) the number of the eligible beneficiary’s dependants.
+    (2) If the minister is satisfied that there is a change in the eligible beneficiary’s
+    circumstances, the minister shall vary the amount of a benefit provided to an
+    eligible beneficiary in accordance with the change in the eligible beneficiary’s
+    circumstances:
+          (a) as of the day on which the minister is advised of the change in the eligible
+          beneficiary’s circumstances; or
+          (b) if the minister is satisfied that special circumstances so warrant, as of the
+          day on which the eligible beneficiary’s circumstances changed.
+                                                  14 Dec 2012 cS-8 Reg 11 s33.
+
+
+Alienation or transfer of benefits
+    34 A benefit is not subject to alienation or transfer by an eligible beneficiary, to
+    attachment or seizure in satisfaction of any claim nor to any judgment enforcement
+    measure pursuant to The Enforcement of Money Judgments Act.
+                                                  14 Dec 2012 cS-8 Reg 11 s34.
+
+
+Suspension or cancellation of benefits
+    35 Notwithstanding any other provision of these regulations, the minister may
+    suspend or cancel the provision of a benefit to an eligible beneficiary if:
+          (a) changes in circumstances affect the eligibility of the eligible beneficiary
+          to receive the benefit or, after a review pursuant to section 32, the minister
+          is satisfied that the eligible beneficiary no longer has a budget shortfall or no
+          longer meets the other eligibility criteria set out in Part II;
+                                                                                   Consolidated to March 9, 2015
+26
+                                SASKATCHEWAN ASSURED
+S-8 REG 11                       INCOME FOR DISABILITY
+
+
+
+          (b) the eligible beneficiary relocates outside Saskatchewan; or
+          (c) the eligible beneficiary refuses or neglects:
+               (i) to comply with any provision of these regulations;
+               (ii) to furnish any information that is required by the minister; or
+               (iii) to co-operate as is reasonably required by the minister.
+                                                    14 Dec 2012 cS-8 Reg 11 s35.
+
+
+Review with eligible beneficiary before taking certain actions
+     36 Before varying, suspending, cancelling or reinstating a benefit, the minister
+     shall:
+          (a) whenever reasonably possible, either:
+               (i) review the eligible beneficiary’s circumstances with the eligible
+               beneficiary; or
+               (ii) in lieu of a review pursuant to subclause (i) and with the eligible
+               beneficiary’s knowledge, make any inquiry and obtain any information
+               that the minister is satisfied is necessary; and
+          (b) notify in writing the eligible beneficiary of the minister’s decision and
+          inform the eligible beneficiary of the eligible beneficiary’s right to an appeal
+          and a reconsideration pursuant to sections 37 to 40.
+                                                    14 Dec 2012 cS-8 Reg 11 s36.
+
+
+Appeals and reconsideration
+     37(1) In this section and in sections 38 to 40, “eligible beneficiary” includes a
+     former eligible beneficiary.
+     (2) Within 30 days after the date of a decision with respect to any of the following
+     matters, an applicant or eligible beneficiary may appeal, in writing, the decision
+     to the minister:
+          (a) a determination of financial eligibility;
+          (b) a variation, suspension or cancellation of entitlement to receive a
+          benefit;
+          (c) the assessment of an overpayment;
+          (d) a decision respecting the amount of a benefit;
+          (e) in the case of an applicant, a decision respecting a disability impact
+          assessment.
+     (3) On receipt of a request pursuant to subsection (2), the minister shall reconsider
+     the decision that is the subject of the request within 10 days after receiving the
+     request and provide the applicant or eligible beneficiary with a written decision as
+     soon as is reasonably possible.
+                                                    14 Dec 2012 cS-8 Reg 11 s37.
+                                                                        Consolidated to March 9, 2015
+                                                                                        27
+                                SASKATCHEWAN ASSURED
+                                 INCOME FOR DISABILITY                      S-8 REG 11
+
+
+
+Appeal with regard to financial benefits
+    38(1) Following an appeal pursuant to section 37, the minister shall arrange for
+    an appeal hearing if:
+          (a) on the reconsideration, the minister determines that no error has been
+          made with respect to the decision or that an adjustment to the satisfaction of
+          the applicant or eligible beneficiary is not possible; and
+          (b) the applicant or eligible beneficiary notifies the minister that he or she
+          would like to appeal the decision.
+    (2) An appeal pursuant to this section may be made only with respect to any of
+    the following matters:
+          (a) a determination of financial eligibility;
+          (b) a variation, suspension or cancellation of entitlement to receive a
+          benefit;
+          (c) an assessment of an overpayment;
+          (d) a decision respecting the amount of a benefit.
+    (3) A hearing respecting an appeal pursuant to this section must be held with an
+    appeal committee in private within 20 days after the date on which the minister
+    notifies the appeal committee of the appeal.
+    (4) The minister shall advise the applicant or eligible beneficiary making the
+    appeal in writing of:
+          (a) the date, time and place of the hearing; and
+          (b) the right of the applicant or eligible beneficiary:
+               (i) to present supporting evidence and witnesses at the hearing; and
+               (ii) to designate a representative or advocate.
+    (5) The testimony of the applicant or eligible beneficiary and any other witnesses
+    at the hearing must relate to the issue under appeal.
+    (6) The minister must be given the opportunity to present additional evidence
+    and to question the applicant or eligible beneficiary or his or her representative or
+    advocate.
+    (7) The applicant or eligible beneficiary, or his or her representative or advocate,
+    must be given the opportunity:
+          (a) to question the minister and witnesses of the minister; and
+          (b) to examine any documents submitted by the minister.
+    (8) The appeal committee or its representative may:
+          (a) examine:
+               (i) the applicant or eligible beneficiary or his or her representative or
+               advocate;
+               (ii) the minister;
+               (iii) any other witnesses; and
+          (b) inspect any document submitted at the hearing.
+                                                                                Consolidated to March 9, 2015
+28
+                               SASKATCHEWAN ASSURED
+S-8 REG 11                      INCOME FOR DISABILITY
+
+
+
+     (9) The appeal committee may adjourn a hearing from time to time.
+     (10) On completing the hearing, the appeal committee shall briefly summarize the
+     issues and evidence and policies relating to those issues.
+     (11) If an applicant or eligible beneficiary fails to appear in person or by a
+     representative or advocate on the date and at the time and place set out in
+     clause (4)(a), the appeal committee may:
+          (a) proceed in the absence of the applicant or eligible beneficiary; and
+          (b) make a decision on the basis of the written statement of the applicant or
+          eligible beneficiary and the evidence provided by the minister.
+     (12) The appeal committee may make an immediate decision on the conclusion
+     of the hearing.
+     (13) The appeal committee shall give a written decision and reasons for the
+     decision to:
+          (a) the applicant or eligible beneficiary; and
+          (b) the minister.
+     (14) If the appeal committee is unable to make a decision within seven days after
+     the hearing, it shall notify the applicant or eligible beneficiary in writing of that
+     fact.
+     (15) The written decision must also advise the applicant or eligible beneficiary of
+     the right to appeal to the appeal board.
+     (16) A quorum of the appeal committee is three members.
+                                                 14 Dec 2012 cS-8 Reg 11 s38.
+
+
+Appeals to the appeal board
+     39(1) An applicant or eligible beneficiary who is dissatisfied with the decision
+     of an appeal committee made pursuant to section 38 may notify the minister in
+     writing of:
+          (a) his or her intention to appeal the appeal committee’s decision to the
+          appeal board; and
+          (b) the grounds of the appeal.
+     (2) An applicant or eligible beneficiary who intends to appeal to the appeal board
+     shall provide the written notice pursuant to subsection (1) within 20 days after the
+     appeal committee’s decision is received by the applicant or eligible beneficiary.
+     (3) If the minister is dissatisfied with the decision of the appeal committee made
+     pursuant to section 38, the minister:
+          (a) may notify, in writing, the secretary of the board that the minister intends
+          to appeal the decision to the appeal board and the grounds of the appeal;
+          and
+          (b) if the minister provides notice pursuant to clause (a), shall promptly
+          provide a written copy of the notice to the applicant or eligible beneficiary who
+          is the subject of the decision.
+                                                                      Consolidated to March 9, 2015
+                                                                                        29
+                           SASKATCHEWAN ASSURED
+                            INCOME FOR DISABILITY                         S-8 REG 11
+
+
+
+(4) A notice to the secretary of the appeal board pursuant to subsection (3) must
+be provided within 20 days after the appeal committee’s decision is received by
+the minister.
+(5) If the minister is notified of an appeal by the applicant or eligible beneficiary
+pursuant to subsection (1) or if the minister intends to appeal pursuant to
+subsection (3), the minister shall:
+     (a) in the case of an appeal by an applicant or eligible beneficiary, send
+     the notice of appeal and the grounds of appeal to the secretary of the appeal
+     board;
+     (b) transmit to the secretary of the appeal board:
+          (i) any documents and records in the possession of the minister
+          relating to the matter under appeal;
+          (ii) a copy of the written decision and reasons of the appeal committee
+          received pursuant to subsection 38(13); and
+          (iii) promptly on their being received pursuant to subsection (6),
+          a summary of the issues and evidence presented before the appeal
+          committee; and
+     (c) notify the appeal committee of the appeal.
+(6) On being notified pursuant to subsection (5), the appeal committee shall
+promptly provide to the minister a summary of the issues and evidence presented
+before the appeal committee.
+(7) The appeal board shall hear and determine an appeal within 30 days after
+receipt of the notice of appeal by the secretary of the appeal board.
+(8) The appeal board shall give not less than five days’ written notice of the
+date, time and place of the hearing to the minister and the applicant or eligible
+beneficiary.
+(9) All hearings pursuant to this section are to be held in private.
+(10) The appeal board may adjourn a hearing from time to time.
+(11) If an applicant or eligible beneficiary fails to appear in person or by a
+representative or advocate on the date and at the time and place set out in
+subsection (8), the appeal board may:
+     (a) proceed in the absence of the applicant or eligible beneficiary; and
+     (b) make a decision on the basis of the written statement of the applicant
+     or eligible beneficiary and the evidence provided by the minister.
+(12) The decision of the appeal board on an appeal is final.
+                                                                                Consolidated to March 9, 2015
+30
+                                  SASKATCHEWAN ASSURED
+S-8 REG 11                         INCOME FOR DISABILITY
+
+
+
+     (13) The appeal board shall provide a written copy of its decision and any reasons
+     for the decision to the minister and the applicant or eligible beneficiary as soon as
+     possible after it is made.
+     (14) A quorum of the appeal board is three members.
+                                                 14 Dec 2012 cS-8 Reg 11 s39.
+
+
+Appeal of disability assessment
+     40(1) In this section, “adjudicator” means an individual who is appointed to the
+     list of adjudicators established pursuant to subsection (2).
+     (2) The minister may establish a list of adjudicators composed of individuals
+     who:
+          (a) have an understanding of the essential elements for the conduct of a fair
+          and objective appeal;
+          (b) are not employees, or have not been employees within the past six months,
+          in the ministry;
+          (c) do not have a personal, professional, financial or other interest in matters
+          coming before adjudicators that would cause a reasonably informed person to
+          have a reasonable perception that the adjudicators would not be independent
+          and impartial; and
+          (d) have demonstrated experience and qualifications in performing disability
+          impact assessments.
+     (3) Following a reconsideration pursuant to section 37 of a decision respecting a
+     disability impact assessment, the minister shall arrange for a review of the decision
+     by an adjudicator if:
+          (a) on the reconsideration, the minister determines that no error has been
+          made with respect to the decision or that an adjustment to the satisfaction of
+          the applicant or eligible beneficiary is not possible; and
+          (b) the applicant or eligible beneficiary notifies the minister that he or she
+          would like to appeal the decision to an adjudicator.
+     (4) A request pursuant to subsection (3) must be made to the minister orally or
+     in writing.
+     (5) If the minister receives a request pursuant to subsection (4), the minister shall
+     select an adjudicator from the list of adjudicators to conduct the review.
+     (6) In conducting a review of an assessment decision, the adjudicator may:
+          (a) ask the applicant, eligible beneficiary or eligible family member and the
+          minister for further information, and, on receipt of that request, the applicant,
+          eligible beneficiary or eligible family member or the minister shall provide the
+          requested information within the period set by the adjudicator; and
+          (b) require a new disability impact assessment of the applicant that the
+          adjudicator considers necessary and, for that purpose, section 9 applies with
+          any necessary modification.
+                                                                                Consolidated to March 9, 2015
+                                                                                                31
+                              SASKATCHEWAN ASSURED
+                               INCOME FOR DISABILITY                                S-8 REG 11
+
+
+
+    (7) The adjudicator shall:
+         (a) subject to subsection (8), make a decision within 20 days after the day on
+         which the request was received by the adjudicator; and
+         (b) provide the applicant, eligible beneficiary or eligible family member
+         and the minister with a written copy of the decision and the reasons for the
+         decision.
+    (8) If the adjudicator has requested further information pursuant to
+    clause (6)(a) or has required that a new disability impact assessment of the applicant
+    be made pursuant to clause (6)(b), the adjudicator may wait for a reasonable period
+    after receiving that information or disability impact assessment until making a
+    decision.
+    (9) The decision of the adjudicator is final.
+                                                 14 Dec 2012 cS-8 Reg 11 s40.
+
+
+
+
+                                        PART VI
+                                         Other
+
+Emergency payments – where previous benefit not applied to purpose
+    41(1) Notwithstanding any other provision of these regulations, the minister may
+    provide a benefit to an eligible beneficiary in the following circumstances:
+         (a) a benefit was paid to the eligible beneficiary with respect to a need or
+         purpose mentioned in Part III or Table 2 of the Appendix;
+         (b) the eligible beneficiary did not use the benefit for that need or purpose;
+         and
+         (c) the minister is satisfied that:
+              (i) there is a threat to the health and safety of the eligible beneficiary
+              or a member of the eligible beneficiary’s family unit resulting from not
+              meeting that need or purpose; and
+              (ii) the eligible beneficiary cannot otherwise meet the need or fulfil that
+              purpose.
+    (2) If the minister provides an amount pursuant to subsection (1), the minister
+    may recover that amount by either or all of the following:
+         (a) deducting it from any future benefit that may be provided to the eligible
+         beneficiary;
+         (b) declaring the benefit to be an overpayment for the purposes of section 29.3
+         of the Act.
+                                                 14 Dec 2012 cS-8 Reg 11 s41.
+                                                                                  Consolidated to March 9, 2015
+32
+                                SASKATCHEWAN ASSURED
+S-8 REG 11                       INCOME FOR DISABILITY
+
+
+
+Recovery of payment – transition benefit for children
+     41.1(1) On and from the coming into force of this section, any person who is
+     receiving or who has received benefits pursuant to item 26(b) or (c) of section 4 of
+     Table 2 of the Appendix may be required to repay to the minister the amount of the
+     benefits provided.
+     (2) The minister may require an applicant, an eligible beneficiary or an eligible
+     family member, as a condition of eligibility for a benefit set out in item 26(b) or (c)
+     of section 4 of Table 2 of the Appendix, to repay to the minister the amount of the
+     benefits provided.
+     (3) The minister may take an assignment of the eligible beneficiary’s benefits for
+     the purposes of subsection (1) and in that case section 45 applies, with any necessary
+     modification.
+     (4) An amount payable pursuant to this section is a debt due to and recoverable by
+     the Crown in right of Saskatchewan and may be recovered in any manner authorized
+     by The Financial Administration Act, 1993 or in any other manner authorized by
+     law.
+                                                   2 Jan 2015 RS 111/2014 s3.
+
+
+Rules re other benefits
+     42(1) An eligible beneficiary is not entitled to benefits pursuant to the Saskatchewan
+     Assistance Regulations, being Saskatchewan Regulations 78/66, or The Transitional
+     Employment Allowance Regulations, 2005.
+     (2) Supplementary health benefits specified in the Saskatchewan Assistance
+     Plan Supplementary Health Benefits Regulations, being Saskatchewan
+     Regulations 65/66, may be provided to an eligible beneficiary.
+                                                   14 Dec 2012 cS-8 Reg 11 s42.
+
+
+Minister may set schedule of rates
+     43 The minister may establish a schedule of rates for the purposes of determining
+     the amount of any benefit pursuant to these regulations for which the amount of
+     the benefit or the manner of determining the amount of the benefit is not otherwise
+     provided.
+                                                   14 Dec 2012 cS-8 Reg 11 s43.
+
+
+Maintaining eligibility
+     44(1) In this section:
+          (a) “maintenance order” means a maintenance order as defined in The
+          Enforcement of Maintenance Orders Act, 1997;
+          (b) “rights with respect to a maintenance order” means the rights set
+          out in section 6 of The Enforcement of Maintenance Orders Act, 1997.
+                                                                                Consolidated to March 9, 2015
+                                                                                                33
+                                SASKATCHEWAN ASSURED
+                                 INCOME FOR DISABILITY                              S-8 REG 11
+
+
+
+    (2) If required to do so by the minister, an eligible beneficiary shall:
+          (a) assign in writing any of the eligible beneficiary’s rights with respect to a
+          maintenance order to the minister; or
+          (b) ensure that any of the eligible beneficiary’s dependants with respect to
+          whom a maintenance order mentioned in clause (a) is to be pursued or enforced
+          assign his or her rights to the minister.
+    (3) If an assignment is made pursuant to subsection (2), the eligible beneficiary
+    or the eligible beneficiary’s dependants, as the case may be, shall:
+          (a) supply to the minister any information the minister may require; and
+          (b) co-operate with the minister in any manner the minister considers
+          necessary to give effect to the assignment.
+    (4) The minister may suspend or cancel an eligible beneficiary’s benefits if the
+    eligible beneficiary does not comply with this section.
+                                                 14 Dec 2012 cS-8 Reg 11 s44.
+
+
+Assignment of other payments to minister
+    45(1) Subject to subsections (2) and (3), if required to do so by the minister, an
+    eligible beneficiary shall assign to the minister payments from any person, including
+    any department or agency of the government of Canada or the government of any
+    province or territory of Canada, during the period in which the eligible beneficiary
+    receives benefits.
+    (2) The total amount recovered during a period by the minister by an assignment
+    pursuant to subsection (1) shall not exceed the total amount of the benefits paid to
+    the eligible beneficiary during that period.
+    (3) Subsection (1) does not apply to a benefit that was taken into account in
+    determining eligibility or calculating the income of the eligible beneficiary.
+                                                 14 Dec 2012 cS-8 Reg 11 s45.
+
+
+
+
+                                        PART VII
+                              Repeal and Coming into Force
+
+R.R.S. c.S-8 Reg 9 repealed
+    46   The Saskatchewan Assured Income for Disability Regulations are repealed.
+                                                 14 Dec 2012 cS-8 Reg 11 s46.
+
+
+Coming into force
+    47 These regulations come into force on the day on which they are filed with the
+    Registrar of Regulations.
+                                                 14 Dec 2012 cS-8 Reg 11 s47.
+                                                                          Consolidated to March 9, 2015
+34
+                               SASKATCHEWAN ASSURED
+S-8 REG 11                      INCOME FOR DISABILITY
+
+
+
+                                       Appendix
+                                     TABLE 1
+                           Income and Asset Exemptions
+                                 [Subsection 13(2)]
+
+     (1) In this Table:
+          (a) “combined amount” means an amount determined in accordance with
+          subsection (3);
+          (b) “Federal Child Support Guidelines” means the Federal Child Support
+          Guidelines established pursuant to section 26.1 of the Divorce Act (Canada).
+     (2) For the purposes of section 13 of the regulations, the following items are to be
+     excluded when determining the monthly income of an individual:
+          (a) an amount of earned income and honoraria in the month received by the
+          individual equal to:
+               (i) $200 if the individual has one or more dependent children but no
+               dependent spouse;
+               (ii) $200 if the individual has one or more dependent children and a
+               dependent spouse;
+               (iii) $200 plus 25% of the remaining monthly earned income and
+               honoraria, to a maximum exemption of $325 per month, if the individual
+               has no dependants; and
+               (iv) $250 plus 25% of the remaining monthly earned income and
+               honoraria, to a maximum exemption of $425 per month, if the individual
+               has a dependent spouse but no dependent children;
+          (b) any amount received by the individual for work performed for a non-
+          profit organization or institution in a program that is educational, therapeutic
+          or rehabilitative and to which subsection 13(1) of The Labour Standards
+          Regulations, 1995 applies;
+          (c) honoraria paid to the individual by the ministry;
+          (d) the portion of all amounts received after January 31, 2011 by the
+          individual as a result of inheritances that does not exceed the combined amount
+          of $100,000;
+          (e) interest earned on an inheritance by the individual if:
+               (i) the total amount of the inheritance and interest earned on the
+               inheritance does not exceed the combined amount mentioned in
+               clause (d);
+               (ii) the interest is contributed as soon as is practicable to a registered
+               disability savings plan; or
+               (iii) with the approval of the minister, the interest is used for an expense
+               related to the disability of the individual or member of the individual’s
+               family unit;
+                                                                Consolidated to March 9, 2015
+                                                                                35
+                     SASKATCHEWAN ASSURED
+                      INCOME FOR DISABILITY                         S-8 REG 11
+
+
+
+(f) the portion of payments of compensation received by the individual after
+the date on which the application is received by the minister, other than
+payments for lost income, that:
+     (i) is related to a claim for pain and suffering and out-of-pocket expenses
+     incurred as a result of a personal injury, other than out-of-pocket expenses
+     with respect to which benefits pursuant to these regulations have been
+     provided;
+     (ii) is:
+          (A) made by an insurance company, whether or not the insurance
+          company is:
+                (I) licensed pursuant to The Saskatchewan Insurance Act;
+                and
+                (II) making the payment in accordance with the terms of a
+                contract of insurance entered into with the person who suffered
+                the personal injury or who caused the personal injury;
+          (B) ordered by the Workers’ Compensation Board pursuant to The
+          Workers’ Compensation Act, 1979;
+          (C) granted pursuant to The Victims of Crime Act, 1995; or
+          (D) ordered pursuant to The Victims of Domestic Violence Act;
+          and
+     (iii) does not exceed the amount of $10,000;
+(g) the portion of payments of compensation received by the individual after
+the date on which the application is received by the minister in the form of a
+lump sum for permanent impairment pursuant to Division 6 of Part VIII of The
+Automobile Accident Insurance Act that does not exceed the total of $10,000
+times the number of family members in the individual’s family unit;
+(h) the portion of payments of compensation received by the individual after
+the date on which the application is received by the minister in the form of a
+death benefit pursuant to Division 5 of Part VIII of The Automobile Accident
+Insurance Act for a deceased victim within the meaning of section 145 of that Act
+that does not exceed the total of $10,000 times the number of family members
+in the individual’s family unit;
+(i) the portion of payments of compensation received by the individual after
+the date on which the application is received by the minister, other than
+payments for lost income, that:
+     (i) is related to a claim arising from a contravention of:
+          (A) The Saskatchewan Human Rights Code or similar legislation
+          of any other province or territory of Canada;
+          (B) the Canadian Human Rights Act; or
+          (C) the Employment Equity Act (Canada); and
+     (ii) does not exceed the product of $10,000 and the number of members
+     in the individual’s family unit;
+                                                                      Consolidated to March 9, 2015
+36
+                            SASKATCHEWAN ASSURED
+S-8 REG 11                   INCOME FOR DISABILITY
+
+
+
+       (j) payments of compensation to the individual, other than payments for rent
+       or a security deposit, that are:
+             (i) related to a residential tenancy dispute; and
+             (ii) ordered pursuant to The Residential Tenancies Act, 2006;
+       (k) a payment of compensation to the individual that is related to a claim with
+       respect to abuse sustained while attending an Indian residential school;
+       (l) a payment of compensation to the individual, other than a payment for
+       lost income, that is related to a claim with respect to child abuse, other than
+       a claim to which clause (k) applies;
+       (m) a Saskatchewan Employment Supplement benefit, as defined in The
+       Employment Supplement Regulations, paid to the individual;
+       (n) Repealed. 2 Jan 2015 SR 111/2014 s3.
+       (o) a Rental Housing Supplement benefit, as defined in The Rental Housing
+       Supplement Regulations, provided to the individual;
+       (p) a Disability Housing Supplement benefit, as defined in The Disability
+       Housing Supplement Regulations, provided to the individual;
+       (q) an amount provided to the individual made pursuant to The Rehabilitation
+       Act for individual supports for persons with a cognitive disability;
+       (r) individualized funding for support services provided by a regional health
+       authority to the individual;
+       (s) a respite benefit payment received by the individual from the Community
+       Living Services Division pursuant to The Rehabilitation Act and section 5 of
+       The Child and Family Services Act;
+       (t) rebate payments to the individual for Saskatchewan auto insurance
+       premiums received from Saskatchewan Government Insurance;
+       (u) a refund to the individual of Saskatchewan Pension Plan contributions
+       due to over contributions if the refunded amount is deposited in a long-term
+       investment;
+       (v) the active families benefit amounts provided to the individual or a member
+       of the individual’s family unit pursuant to The Active Families Benefit Act and
+       The Income Tax Act, 2000;
+       (w) a benefit payment made to the individual pursuant to The Saskatchewan
+       Income Plan Act;
+       (x) financial assistance payments to the individual or a member of the
+       individual’s family unit from the Provincial Disaster Assistance Program
+       pursuant to The Emergency Planning Act to eligible individuals in a municipality
+       that has been designated as a result of substantial loss or damage caused by
+       a natural disaster to uninsurable, essential property;
+                                                                Consolidated to March 9, 2015
+                                                                                37
+                     SASKATCHEWAN ASSURED
+                      INCOME FOR DISABILITY                         S-8 REG 11
+
+
+
+(y) a Canada Child Tax Benefit within the meaning of the Income Tax
+Act (Canada) paid to the individual, with the exception of any amount
+that the eligible beneficiary may be required to repay pursuant to
+section 41.1;
+(z) a payment by the minister to the individual in his or her capacity as the
+primary caregiver:
+     (i) pursuant to The Child and Family Services Act or by an agency with
+     which the minister has entered into an agreement pursuant to section
+     61 of that Act;
+     (ii) pursuant to an agreement made pursuant to section 10 of The Child
+     and Family Services Act;
+     (iii) with respect to a child placed in the custody of a person having a
+     sufficient interest in the child pursuant to clause 37(1)(b) of The Child
+     and Family Services Act;
+     (iv) with respect to a young person committed to open custody in a
+     place or facility of open custody within the meaning of The Youth Justice
+     Administration Act; or
+     (v) pursuant to section 50 of The Adoption Regulations, 2003;
+(aa) a payment to the individual made by the Department of Aboriginal Affairs
+and Northern Development (Canada) for the foster care of children;
+(bb) maintenance payments received by the individual as a parent pursuant
+to The Family Maintenance Act, 1997 or the Divorce Act (Canada) with respect
+to a son or daughter who is no longer considered a child pursuant to these
+regulations;
+(cc) the portion of maintenance payments to the individual that:
+     (i) is specified in an order or agreement for special or extraordinary
+     expenses, as defined by section 7 of the Federal Child Support Guidelines;
+     and
+     (ii) is not related to or is over and above the amount set out in the Tables
+     to the Federal Child Support Guidelines as determined based on:
+          (A) the number of children to whom the order or agreement relates;
+          and
+          (B) the annual income of the parent who is required by the order
+          or agreement to make those payments;
+(dd) a payment to the individual made pursuant to the Universal Child Care
+Benefit Act (Canada);
+(ee) the amount of a Canada Student Grant for Persons with Permanent
+Disabilities paid to the individual;
+(ff) the amount of a Canada/Saskatchewan Student Grant for Services and
+Equipment for Persons with Permanent Disabilities paid to the individual;
+                                                                     Consolidated to March 9, 2015
+38
+                           SASKATCHEWAN ASSURED
+S-8 REG 11                  INCOME FOR DISABILITY
+
+
+
+       (gg) scholarships, fellowships and non-government bursaries received by the
+       individual, other than the value of free room and board provided as part of a
+       scholarship, fellowship or non-government bursary;
+       (hh) money paid to the individual by a board of education or the conseil
+       scolaire for costs associated with home schooling a child within the family
+       unit who is enrolled in a registered home-based education program, within
+       the meaning of The Education Act, 1995;
+       (ii) a refund to the individual of the Saskatchewan low-income tax credit
+       within the meaning of section 39 of The Income Tax Act, 2000;
+       (jj) a refund to the individual of the goods and services tax credit within the
+       meaning of the Income Tax Act (Canada);
+       (kk) an income tax refund within the meaning of the Income Tax Act (Canada)
+       paid to the individual;
+       (ll) payments to the individual made under the Government of Canada’s
+       Working Income Tax Benefit Program;
+       (mm) payments to the individual of the Guaranteed Income Supplement
+       top-up benefit provided through the Supporting Vulnerable Seniors and
+       Strengthening Canada’s Economy Act pursuant to the Old Age Security Act
+       (Canada);
+       (nn) the amount of any rebate, grant or allowance from the Government of
+       Canada or the Government of Saskatchewan for the purpose of alleviating
+       hardship resulting from high utility costs paid to the individual;
+       (oo) the portion of gifts received by the individual in the 12 months before
+       the date on which the determination of income is made that does not exceed
+       the combined amount of $200;
+       (pp) subject to subsection (4), the amount of prizes and winnings received by
+       the individual in the 12 months before the date on which the determination of
+       income is made that does not the amount of $200;
+       (qq) contributions received by the individual with respect to the costs of
+       funerals of members of the individual’s family unit, unless the contribution is
+       made by the surviving spouse or the parent of a deceased child;
+       (rr) subject to subsection (5), the portion of Federated Cooperative patronage
+       dividends received by the individual in the 12 months before the date on
+       which the determination of income is made that does not exceed the number
+       of members in the individual’s family unit;
+       (ss) awards to the individual for meritorious conduct or service;
+                                                                          Consolidated to March 9, 2015
+                                                                                          39
+                                SASKATCHEWAN ASSURED
+                                 INCOME FOR DISABILITY                        S-8 REG 11
+
+
+
+         (tt) the portion of all amounts received by the individual pursuant to an
+         agreement with respect to the settlement of an outstanding treaty land
+         entitlement claim or other land claim of an Indian band that does not
+         exceed:
+               (i) if the individual has no other members in his or her family unit, the
+               combined amount of $1,500; or
+               (ii) if the individual has at least one other member in his or her family
+               unit, the combined amount equal to the sum of:
+                     (A) $3,000 for the individual and one other member in the family
+                     unit; and
+                     (B) $500 for each additional member of the family unit.
+    (3) If an amount in a clause of subsection (2) is stated to be a combined amount,
+    the combined amount is to be determined by adding:
+         (a) all amounts described in that clause that are received by the individual;
+         and
+         (b) all amounts described in that clause that are received by all other members
+         of the individual’s family unit.
+    (4) For the purposes of clause (2)(pp), if the amount of prizes and winnings received
+    by any member of the individual’s family unit in the 12 months before the date on
+    which the determination of income is made exceeds $200, the amount in excess
+    of $200 must be added to the individual’s income.
+    (5) For the purposes of clause (2)(rr), if the portion of Federated Cooperative
+    patronage dividends received by any member of the individual’s family unit in the 12
+    months before the date on which the determination of income is made exceeds $200,
+    the amount in excess of $200 must be added to the individual’s income.
+
+
+                                        TABLE 2
+                                       Benefits
+                                      [Section 18]
+
+General provisions re Table 2
+    1(1) The minister may provide a benefit to an eligible beneficiary in accordance
+    with this Table.
+    (2) In this Table:
+         (a) column 1 sets out the type of benefit and when it is payable;
+         (b) column 2 sets out the criteria that must be met to be eligible for the benefit
+         and the purpose of the benefit; and
+         (c) column 3 sets out the amount of the benefit.
+    (3) No type of benefit is payable unless the minister is satisfied that the criteria
+    set out in column 2 for that type of benefit has been met.
+                                                                            Consolidated to March 9, 2015
+40
+                                SASKATCHEWAN ASSURED
+S-8 REG 11                       INCOME FOR DISABILITY
+
+
+
+     (4) In column 1, if a benefit is stated to be paid:
+          (a) monthly, the benefit is to be paid:
+                (i) in accordance with the monthly schedule of payments established by
+                the minister and posted on the ministry’s website; or
+                (ii) if the minister considers it appropriate to do so, at any other intervals
+                that the minister may determine; or
+          (b) periodically, the benefit is to be paid at those intervals that the minister
+          may determine.
+Schedule of rates and rules for living income and personal benefits
+     2(1) For a benefit described in items 1 to 4 of the Table, the minister may establish
+     a schedule of rates that vary in accordance with all or any of the following:
+          (a) the number of adults in an eligible beneficiary’s family unit;
+          (b) the number of children in an eligible beneficiary’s family unit;
+          (c) the municipality in which an eligible beneficiary’s accommodation is
+          situated;
+          (d) the date on which the eligible beneficiary’s application for a benefit was
+          received by the minister.
+     (2) If an eligible beneficiary establishes eligibility for a benefit mentioned in items 1
+     to 4 of the Table, the benefit that may be paid to the eligible beneficiary is to be
+     calculated in accordance with the following rules:
+          (a) subject to clauses (b) and (c), the benefit is to be calculated from the date
+          on which the eligible beneficiary’s application was received by the minister;
+          (b) if the application for the benefit is received by the minister after the start
+          of a month and the eligible beneficiary has paid accommodation costs for that
+          month before making the application, the benefit for the first month must
+          be prorated based on the number of days in the month for which the eligible
+          beneficiary is eligible to receive the benefit;
+          (c) if the application for the benefit is received by the minister after the start
+          of a month and the eligible beneficiary has not paid accommodation costs for
+          that month before making the application:
+                (i) with respect to the accommodation portion of the living income benefit
+                as set out in item 1 of this Table, the minister may pay the full amount
+                as set out in the schedule of rates established by the minister for that
+                month; and
+                (ii) with respect to the remaining portions of the living income benefit as
+                set out in item 1 of this Table, the minister may pay a prorated amount
+                for that month based on the number of days in the month for which the
+                eligible beneficiary is eligible to receive benefits.
+     (3) For the purposes of subsection (2), the number of days in a month is deemed
+     to be 30.
+                                                                              Consolidated to March 9, 2015
+                                                                                              41
+                                 SASKATCHEWAN ASSURED
+                                  INCOME FOR DISABILITY                           S-8 REG 11
+
+
+
+Schedule of rates and rules for laundry and utilities benefits
+    3(1) For a benefit described in item 6 of the Table, the minister may establish a
+    schedule of rates that vary in accordance with all or any of the following:
+          (a) the number and type of utilities that an eligible beneficiary pays for;
+          (b) the number of members of the eligible beneficiary’s family unit with respect
+          to whom the benefit is being provided;
+          (c) the municipality in which the eligible beneficiary’s accommodation is
+          situated.
+    (2) The rate paid for utilities described in subsection (1) may be either the actual
+    amount of the utility cost or a fixed-rate amount determined by a schedule of rates
+    approved by the minister.
+    (3) If an eligible beneficiary establishes eligibility for a benefit described in item 6
+    of the Table, the benefit that may be provided to the eligible beneficiary is to be
+    calculated in accordance with the following rules:
+          (a) subject to clauses (b) and (c), the benefit is to be calculated from the date
+          on which the eligible beneficiary’s application was received by the minister;
+          (b) if the application for the benefit is received by the minister after the
+          start of a month and the eligible beneficiary has paid the utilities costs for
+          that month before making the application, no benefit is payable to the eligible
+          beneficiary for the first month;
+          (c) if the application for the benefit is received by the minister after the start
+          of a month and the eligible beneficiary has not paid the utility costs for that
+          month before making the application, the benefit for the first month is the
+          amount for the month as set out in the schedule of rates established by the
+          minister.
+    (4) For the purposes of subsection (3), the number of days in a month is deemed
+    to be 30.
+    (5) If the minister is satisfied that an eligible beneficiary had the resources to pay
+    for the utilities that are in arrears at the time of the eligible beneficiary’s application,
+    the amount of any benefit provided pursuant to item 9 of the Table to pay the arrears
+    is deemed to be excess assistance for the purposes of section 29.3 of the Act.
+                                                                         Consolidated to March 9, 2015
+42
+                              SASKATCHEWAN ASSURED
+S-8 REG 11                     INCOME FOR DISABILITY
+
+
+
+Benefit amounts
+     4   Benefits may be paid in accordance with the following items:
+
+          Column 1                      Column 2                        Column 3
+     Type and when                    Criteria and                      Amount
+        payable                         Purpose
+A. Living income and
+Personal Benefits
+1 Living income benefit      Criteria: eligible beneficiary      amount approved by the
+(monthly)                    who lives in self-contained         minister in accordance
+                             accommodation that has its          with the schedule
+                             own bathroom and cooking            mentioned in section 2
+                             facilities for which the eligible   of this Table
+                             beneficiary pays an amount
+                             that does not include the
+                             provision of food
+                             Purpose: to pay the costs of
+                             accommodation, food, clothing,
+                             household expenses, personal
+                             needs and incidental expenses
+2 Modified living income Criteria: eligible beneficiary          amount approved by the
+benefit (monthly)        who:                                    minister in accordance
+                                (a) lives in board and room      with the schedule
+                                accommodation where the          mentioned in section 2
+                                beneficiary receives food; or    of this Table
+
+                                (b) lives in accommodation
+                                where the eligible
+                                beneficiary rents a room and
+                                no food is provided
+                             Purpose: to pay for the costs
+                             of accommodation, food,
+                             clothing, personal needs and
+                             incidental expenses
+                                                                      Consolidated to March 9, 2015
+                                                                                      43
+                            SASKATCHEWAN ASSURED
+                             INCOME FOR DISABILITY                        S-8 REG 11
+
+
+
+       Column 1                      Column 2                       Column 3
+    Type and when                  Criteria and                      Amount
+       payable                       Purpose
+3 Personal living benefit Criteria: an eligible               amount approved by the
+(monthly)                 beneficiary who:                    minister in accordance
+                             (a) is a resident of a facility; with the schedule
+                                                              mentioned in section 2
+                             (b) is residing in a hotel       of this Table
+                             room where restaurant
+                             meals are required;
+                             (c) is residing in a long-
+                             term residence that provides
+                             partial personal supports
+                             and is approved by the
+                             minister for the purposes of
+                             this clause;
+                             (d) is residing in a
+                             temporary residential
+                             facility or treatment centre;
+                             (e) is residing with a
+                             relative, as defined in
+                             The Personal Care Homes
+                             Act, and is provided with
+                             supervision and assistance
+                             with personal care; or
+                             (f) is residing in other
+                             accommodation approved by
+                             the minister.
+                           Purpose: to pay for the costs
+                           of clothing, personal needs and
+                           incidental expenses
+4 Meals and                Criteria: eligible beneficiary    (a) for meals:
+accommodation away         or eligible family member         (i) breakfast - $5.00;
+from principal residence   away from principal residence
+(periodically)                                               (ii) dinner - $6.00;
+                           Purpose: to pay for meals and
+                           accommodation                     (iii) supper - $9.00;
+                                                             (b) for accommodation,
+                                                             the actual and
+                                                             reasonable cost.
+                                                                     Consolidated to March 9, 2015
+44
+                         SASKATCHEWAN ASSURED
+S-8 REG 11                INCOME FOR DISABILITY
+
+
+
+
+        Column 1                    Column 2                        Column 3
+     Type and when               Criteria and                       Amount
+        payable                    Purpose
+5 Meal allowance        Criteria: (1) eligible              $10 per day
+(monthly)               beneficiary is an individual
+                        who rents a room with no
+                        access to cooking facilities and
+                        the eligible beneficiary eats
+                        meals in a restaurant; or
+                        (2) eligible beneficiary is an
+                        individual who rents a room
+                        with access to cooking facilities
+                        but is not capable of safely
+                        cooking meals
+                        Purpose: to pay for meals
+B. Utilities and
+laundry benefits
+6 Utilities benefit     Criteria: eligible beneficiary      at the option of the
+(monthly)               is eligible for a living income     eligible beneficiary,
+                        benefit mentioned in item           either
+                        1 and pays for the utilities        (a) an amount
+                        mentioned below                     determined in
+                        Purpose: to pay for all or any      accordance with the
+                        of the following utilities:         schedule mentioned in
+                        (a) electricity;                    section 3 of this Table;
+                                                            or
+                        (b) home heating;
+                                                            (b) the actual cost of
+                        (c) sewer and water;                the utility.
+                        (d) telephone;
+                        (e) laundry;
+7 Telephone (monthly)   Criteria: eligible beneficiary      amount approved by the
+                        is eligible for a modified living   minister
+                        income benefit mentioned in
+                        item 2 and pays for telephone
+                        utility
+                        Purpose: to pay for the
+                        telephone utility
+                                                                    Consolidated to March 9, 2015
+                                                                                    45
+                          SASKATCHEWAN ASSURED
+                           INCOME FOR DISABILITY                        S-8 REG 11
+
+
+
+        Column 1                    Column 2                       Column 3
+    Type and when                 Criteria and                     Amount
+       payable                      Purpose
+8 Laundry benefit        Criteria: (1) the eligible         an amount calculated
+(monthly)                beneficiary is an individual       in accordance with
+                         receiving a personal income        the schedule of rates
+                         benefit mentioned in item 3;       established by the
+                         (2) laundry services are not       minister
+                         part of the services for which
+                         the personal income benefit is
+                         paid; and
+                         (3) minister is satisfied
+                         that any of the following
+                         circumstances exist:
+                           (a) the eligible beneficiary
+                           lacks access to laundry
+                           facilities;
+                           (b) the eligible beneficiary
+                           is required to pay for the use
+                           of laundry facilities.
+                         Purpose: to pay for laundry
+                         services
+9 Arrears of utilities   Criteria: the minister is          the amount of arrears
+(periodic)               satisfied that there is a threat   that accrued before
+                         to the health and safety of an     the date on which the
+                         eligible beneficiary resulting     eligible beneficiary’s
+                         from the disconnection or          application was received
+                         imminent disconnection of a        by the minister
+                         utility mentioned in item 6
+                         Purpose: to pay for arrears
+10 High utility cost     Criteria: the minister is          the amount determined
+benefit (monthly)        satisfied that it is necessary     by the minister
+                         to alleviate hardship resulting
+                         from high utility costs
+                         Purpose: to pay for utility
+                         costs
+                                                                  Consolidated to March 9, 2015
+46
+                        SASKATCHEWAN ASSURED
+S-8 REG 11               INCOME FOR DISABILITY
+
+
+
+
+       Column 1                   Column 2                      Column 3
+     Type and when              Criteria and                     Amount
+        payable                   Purpose
+Disability income
+benefits
+
+11 Disability income   Criteria: the eligible            (a) in the case of an
+benefit (monthly)      beneficiary is an individual      individual - $70
+                       or, if the eligible beneficiary   (b) in the case of a
+                       is a family unit, there is one    family unit - $70 for
+                       member of the family unit         each eligible family
+                       who is assessed as being an       member who is assessed
+                       individual with a significant     as being an individual
+                       and enduring disability.          with a significant and
+                       Purpose: to cover the costs of    enduring disability
+                       the impact of disability
+12 Benefit to spouse   Criteria: the spouse of eligible $70
+(monthly)              beneficiary or eligible family
+                       member who:
+                         (a) has a disability or
+                         medical condition that
+                         limits the spouse’s ability
+                         for training or employment
+                         for a period of 12 months or
+                         longer; and
+                         (b) is not assessed as being
+                         an individual having a
+                         significant and enduring
+                         disability.
+                       Purpose: to support spouse
+Family and
+residential supports
+13 Family care         Criteria: eligible beneficiary amount calculated
+(monthly)              or eligible family member:     in accordance with
+                         (a) requires supervision and a schedule of rates
+                         assistance with personal     established by the
+                         care; and                    minister
+                         (b) resides with a spouse,
+                         son, daughter, sister,
+                         brother, parent, aunt,
+                         uncle, great aunt, great
+                         uncle, grandparent, great
+                         grandparent, cousin,
+                         nephew or niece, whether
+                         that person is related by
+                         blood or by marriage or as a
+                         result of adoption.
+                       Purpose: to assist with care
+                                                                     Consolidated to March 9, 2015
+                                                                                     47
+                            SASKATCHEWAN ASSURED
+                             INCOME FOR DISABILITY                       S-8 REG 11
+
+
+
+        Column 1                      Column 2                      Column 3
+    Type and when                   Criteria and                    Amount
+       payable                        Purpose
+14 Residential support     Criteria: eligible beneficiary    amount calculated
+(monthly)                  or eligible family member         in accordance with
+                           resides in:                       a schedule of rates
+                             (a) an approved home            established by the
+                             as defined in The Mental        minister
+                             Health Services Act;
+                             (b) a private-service home
+                             for which a certificate of
+                             approval is issued pursuant
+                             to The Residential Services
+                             Act;
+                             (c) a personal care home
+                             for which a licence is issued
+                             pursuant to The Personal
+                             Care Homes Act;
+                             (d) the home of a relative,
+                             as defined in The Personal
+                             Care Homes Act, and is
+                             provided supervision and
+                             assistance with personal
+                             care; or
+                             (e) a residential-service
+                             facility for which a licence
+                             is issued pursuant to The
+                             Residential Services Act.
+                           Purpose: to assist with paying
+                           for residential costs
+15 Special care facility   Criteria: eligible beneficiary    An amount not to
+benefit (monthly)          or eligible family member:        exceed the amount
+                           (a) is residing in a facility     being charged to
+                           designated as special-care        residents of the
+                           home pursuant to The Facility     special-care home or
+                           Designation Regulations; or       to individuals in the
+                                                             special-care program
+                           (b) is in long-term care in
+                           a special-care program in a
+                           hospital within the meaning
+                           of subclause 2(s)(ii) of the
+                           regulations.
+                           Purpose: to pay for special-
+                           care and special-care
+                           programming
+                                                                  Consolidated to March 9, 2015
+48
+                        SASKATCHEWAN ASSURED
+S-8 REG 11               INCOME FOR DISABILITY
+
+
+
+
+       Column 1                  Column 2                       Column 3
+     Type and when             Criteria and                      Amount
+        payable                  Purpose
+Exceptional needs
+benefits
+16 Exceptional needs   Criteria: the minister is         (1) Subject to
+(periodic or monthly   satisfied that the eligible       subsection (2), each of
+as approved by the     beneficiary or eligible           the items of the benefit
+minister)              family member has needs           for exceptional needs
+                       that are dictated by              is to be established by
+                       exceptional circumstances or      one of the following
+                       considerations and are not        methods:
+                       provided for otherwise in these   (a) a benefit schedule
+                       regulations                       established by the
+                       Purpose: to pay for               minister;
+                       exceptional needs                 (b) a range of amounts
+                                                         established by the
+                                                         minister;
+                                                         (c) a flat amount
+                                                         established by the
+                                                         minister;
+                                                         (d) a formula
+                                                         established by the
+                                                         minister by which the
+                                                         appropriate amount is
+                                                         computed for each case.
+
+                                                         (2) The amount of a
+                                                         benefit for exceptional
+                                                         needs is not to exceed:
+                                                         (a) the amount stated
+                                                         in the benefit schedule,
+                                                         range of amounts, flat
+                                                         amount or formula
+                                                         mentioned in subsection
+                                                         (1); or
+                                                         (b) the actual cost of
+                                                         the item of exceptional
+                                                         need if an amount is
+                                                         not stated in the benefit
+                                                         schedule, range of
+                                                         amounts, flat amount or
+                                                         formula mentioned in
+                                                         subsection (1).
+                                                                   Consolidated to March 9, 2015
+                                                                                   49
+                          SASKATCHEWAN ASSURED
+                           INCOME FOR DISABILITY                       S-8 REG 11
+
+
+
+       Column 1                     Column 2                      Column 3
+   Type and when                  Criteria and                     Amount
+      payable                       Purpose
+Exceptional
+disability-related
+supports benefits
+17 Clothing benefit      Criteria: clothing is              amount approved by the
+(monthly)                recommended by a health care       minister
+                         professional recognized by the
+                         minister
+                         Purpose: to pay for clothing
+18 Special food items    Criteria: special food             amount approved by the
+(monthly)                during pregnancy, lactation,       minister not to exceed
+                         convalescence or for treatment     the actual cost of the
+                         purposes is recommended by a       food items
+                         health professional recognized
+                         by the minister
+                         Purpose: to pay for special
+                         food
+19 Home care services    Criteria: minister is satisfied    amount approved by the
+(monthly)                that home care services            minister
+                         provided through a regional
+                         health authority are necessary
+                         Purpose: to pay for home care
+20 Home care services    Criteria: eligible beneficiary     amount approved by the
+provided other than      or eligible family member          minister
+through a regional       receives home care services
+health authority         other than through a regional
+(monthly)                health authority and the
+                         minister is satisfied that
+                         exceptional circumstances
+                         exist
+                         Purpose: to pay for home care
+21 Exceptional laundry   Criteria: unusual amounts of       amount approved by the
+costs (monthly)          laundry are required because       minister
+                         of a medical condition of the
+                         eligible beneficiary or eligible
+                         family member
+                         Purpose: to pay for laundry
+                         expenses
+                                                                 Consolidated to March 9, 2015
+50
+                          SASKATCHEWAN ASSURED
+S-8 REG 11                 INCOME FOR DISABILITY
+
+
+
+
+       Column 1                     Column 2                    Column 3
+     Type and when               Criteria and                    Amount
+        payable                    Purpose
+22 Household tasks       Criteria: required to enable     amount approved by the
+(monthly)                the eligible beneficiary or      minister
+                         eligible family member to pay
+                         for household tasks that he
+                         or she is unable to perform
+                         because of the disability
+                         Purpose: to pay for household
+                         tasks
+23 Specially trained     Criteria: eligible beneficiary   amount approved by the
+service animals          or eligible family member        minister
+(monthly)                requires a specially trained
+                         animal to enable him or her to
+                         live independently
+                         Purpose: to pay for food,
+                         veterinary and hygienic
+                         grooming costs for specially
+                         trained animals
+24 Respite care          Criteria: eligible beneficiary  amount approved by the
+(monthly)                or spouse of the eligible       minister
+                         beneficiary requires assistance
+                         to attend an adult day program
+                         or a respite facility
+                         Purpose: to pay for adult day
+                         programs or respite care
+Disability related
+mobility aids, devices
+and equipment
+benefits
+25 Repair of mobility    Criteria: mobility aids,         amount and type
+aids, devices and        devices and equipment that       approved by the
+equipment (periodic)     require repairs                  minister
+                         Purpose: to pay for repair
+                         costs not covered by another
+                         plan or program administered
+                         by another ministry or
+                         agency of the Government of
+                         Saskatchewan, by a regional
+                         health authority or by a
+                         community-based organization
+                                                                     Consolidated to March 9, 2015
+                                                                                     51
+                           SASKATCHEWAN ASSURED
+                            INCOME FOR DISABILITY                        S-8 REG 11
+
+
+
+       Column 1                      Column 2                       Column 3
+   Type and when                   Criteria and                     Amount
+      payable                        Purpose
+Special benefits for
+children
+26 Transition benefit for Criteria: A benefit may           with respect to clause (a)
+children                  be provided to an eligible        of the Criteria, $160 per
+(monthly)                 beneficiary with respect to       child per month or if the
+                          each child in the family unit     period before the eligible
+                          for the purpose of meeting the    beneficiary is eligible
+                          needs of the child:               to receive payments of
+                                                            the Canada Child Tax
+                                (a) for the period before
+                                                            Benefit is less than a
+                                the eligible beneficiary
+                                                            month, the portion of
+                                is eligible to receive
+                                                            that amount that is
+                                the Canada Child Tax
+                                                            proportionate to the
+                                Benefit payment;
+                                                            number of days in the
+                                (b) before the eligible     month before eligibility
+                                beneficiary begins to       for those payments
+                                receive payments of         begins;
+                                the Canada Child Tax
+                                                            with respect to clause (b)
+                                Benefit; or
+                                                            or (c) of the Criteria, the
+                                (c) in any other            amount of a benefit is
+                                circumstances approved      an amount the minister
+                                by the minister.            considers reasonable in
+                                                            the circumstances, to a
+                          Purpose: to pay for child costs
+                                                            maximum of $160 per
+                                                            child per month.
+                                                            if the transition benefit
+                                                            for children has been
+                                                            paid to an eligible
+                                                            beneficiary pursuant
+                                                            to clause (b) or (c) and
+                                                            the eligible beneficiary
+                                                            receives a retroactive
+                                                            payment of the Canada
+                                                            Child Tax Benefit with
+                                                            respect to the same
+                                                            period, the amount of
+                                                            the transition benefit for
+                                                            children that was paid
+                                                            may be recoverable by
+                                                            the minister pursuant to
+                                                            section 41.1.
+                                                                   Consolidated to March 9, 2015
+52
+                          SASKATCHEWAN ASSURED
+S-8 REG 11                 INCOME FOR DISABILITY
+
+
+
+
+       Column 1                     Column 2                      Column 3
+     Type and when               Criteria and                     Amount
+        payable                    Purpose
+27 School expenses       Criteria: child of eligible      (a) $50 if the child is
+(periodic)               beneficiary or eligible family   less than six years of
+                         member is enrolled, as of        age;
+                         August 1, in a school or a       (b) $85 if the child is
+                         registered independent school    six years of age or older
+                         within the meaning of The        but less than 14 years of
+                         Education Act, 1995              age; or
+                         Purpose: to pay for associated   (c) $130 if the child is
+                         school costs                     14 years of age or older.
+28 Special school fees   Criteria: child of eligible      not more than the
+(periodic)               beneficiary or eligible family   actual and verified costs
+                         member is enrolled, as of
+                         August 1, in a school or a
+                         registered independent school
+                         within the meaning of The
+                         Education Act, 1995
+                         Purpose: to pay for home
+                         economics, industrial and
+                         graphic arts projects and
+                         for-credit physical education
+                         classes
+                                                                      Consolidated to March 9, 2015
+                                                                                       53
+                           SASKATCHEWAN ASSURED
+                            INCOME FOR DISABILITY                         S-8 REG 11
+
+
+
+       Column 1                      Column 2                        Column 3
+   Type and when                  Criteria and                       Amount
+      payable                       Purpose
+29 Child care (monthly)   Criteria: eligible beneficiary amount approved by the
+                          or eligible family member has  minister
+                          a dependent child and no adult
+                          members of the family unit are
+                          able to care for the child due
+                          to:
+                            (a) employment;
+                            (b) a medical condition,
+                            illness or disability;
+                            (c) hospitalization;
+                            (d) involvement in training
+                            or a structured program;
+                            (e) attendance in court;
+                            (f) attendance in court
+                            ordered programming;
+                            (g) attendance at an
+                            approved addictions
+                            treatment program; or
+                            (h) travel outside the
+                            community of residence in
+                            which the child is unable to
+                            accompany the adult.
+                          Purpose: to pay for child care
+                          costs
+30 Maternity and          Criteria: clothing for             amount approved by
+infants clothing          maternity and infants and          the minister not to
+(periodic)                children is required and a         exceed the actual and
+                          benefit for that clothing is not   reasonable costs of the
+                          provided for elsewhere in these    clothing
+                          regulations
+                          Purpose: to pay for clothing
+31 Child access           Criteria: eligible beneficiary     amount approved by the
+(periodic)                or eligible family member has      minister to a maximum
+                          access rights to a child and       of:
+                          child is staying with eligible     (a) for a visit of at
+                          beneficiary or eligible family     least one month, $160
+                          member                             per child for each full
+                          Purpose: to pay for costs          month; and
+                          associated with the child          (b) for a visit of at least
+                                                             24 hours but for less
+                                                             than one month, the
+                                                             portion of $160 that is
+                                                             proportionate to the
+                                                             number of days of the
+                                                             visit.
+                                                                  Consolidated to March 9, 2015
+54
+                         SASKATCHEWAN ASSURED
+S-8 REG 11                INCOME FOR DISABILITY
+
+
+
+
+       Column 1                    Column 2                      Column 3
+     Type and when               Criteria and                    Amount
+        payable                    Purpose
+Transportation
+benefits
+32 Transportation       Criteria: a benefit for           amount determined
+benefit (monthly)       transportation expenses is        in accordance with
+                        not provided for elsewhere        the schedule of rates
+                        in these regulations and the      established by the
+                        minister is satisfied that the    minister
+                        transportation is required
+                        by an eligible beneficiary or
+                        eligible family member for any
+                        of the following:
+                          (a) medical treatment;
+                          (b) attendance at day
+                          programs;
+                          (c) attendance by children
+                          at school;
+                          (d) attendance at a funeral;
+                          (e) attendance at work; or
+                          (f) any reason other than
+                          one described in clauses
+                          (a) to (e) that the minister
+                          considers appropriate.
+                        Purpose: to pay for
+                        transportation
+Housing supports
+benefits
+33 Arrears of shelter   Criteria: eligible beneficiary    the amount the
+payments (periodic)     has accumulated arrears of        minister is satisfied is
+                        shelter payments and the          the minimum amount
+                        minister is satisfied that:       to prevent eviction from
+                          (a) the health and safety       the shelter
+                          of the eligible beneficiary
+                          or the eligible beneficiary’s
+                          family unit are threatened;
+                          and
+                          (b) the failure to pay the
+                          arrears was because of lack
+                          of resources.
+                        Purpose: to pay for arrears of
+                        shelter payments
+                                                                       Consolidated to March 9, 2015
+                                                                                       55
+                            SASKATCHEWAN ASSURED
+                             INCOME FOR DISABILITY                         S-8 REG 11
+
+
+
+       Column 1                       Column 2                       Column 3
+    Type and when                   Criteria and                      Amount
+       payable                        Purpose
+34 Excess living income    Criteria: the minister is          an amount not
+benefit (monthly)          satisfied that exceptional         exceeding the amount of
+                           circumstances exist.               the eligible beneficiary’s
+                           Purpose: to pay for shelter        actual rental costs
+                           costs
+35 Security deposit        Criteria: individual has           an amount not
+(periodic)                 ceased to be an eligible           exceeding the maximum
+                           beneficiary and the minister is    monthly accommodation
+                           satisfied that it is appropriate   portion of the living
+                           to provide this benefit            income benefit that may
+                           Purpose: to pay security           be granted to an eligible
+                           deposit on behalf of individual    beneficiary pursuant to
+                                                              section 18
+36 Purchase, repair        Criteria: eligible beneficiary     amount approved by the
+or replacement of          requires assistance to             minister
+equipment, furniture,      purchase, repair or replace
+furnishings and supplies   equipment, furniture,
+(periodic)                 furnishings and supplies
+                           for the eligible beneficiary’s
+                           principal residence
+                           Purpose: to pay for the costs
+                           mentioned above
+37 Moving expenses         Criteria: the minister is          amount approved by the
+(periodic)                 satisfied that a change of the     minister
+                           eligible beneficiary’s principal
+                           residence is necessary
+                           Purpose: to pay for moving
+                           expenses
+Employment, training
+and transitions
+benefits
+38 Training or             Criteria: an eligible              amount approved by the
+graduation (periodic)      beneficiary or eligible family     minister
+                           member is in training or
+                           graduating from training
+                           Purpose: to pay for training or
+                           graduation costs
+                                                                           Consolidated to March 9, 2015
+56
+                          SASKATCHEWAN ASSURED
+S-8 REG 11                 INCOME FOR DISABILITY
+
+
+
+
+       Column 1                      Column 2                             Column 3
+     Type and when                Criteria and                            Amount
+        payable                     Purpose
+39 Commencement          Criteria: an eligible                  amount approved by the
+of employment costs      beneficiary or eligible family         minister
+(periodic)               member is commencing
+                         employment and the minister
+                         is satisfied that other
+                         arrangements for meeting
+                         the expenses associated with
+                         commencing employment
+                         cannot be made
+                         Purpose: to pay for expenses
+                         necessary to commence
+                         employment, including
+                         costs associated with special
+                         clothing, mandatory licences,
+                         fees or permits, and minor
+                         essential tools
+40 Participation costs   Criteria: an eligible                  (1) Subject to
+to attend a training     beneficiary or eligible family         subsection (2), $40
+program or a secondary   member, or the spouse of an            per month, for each
+or post-secondary        eligible beneficiary or eligible       individual mentioned in
+education (monthly)      family member, is attending:           this item who attends
+                           (a) a training program               the training program
+                           approved by the minister;            or secondary or post-
+                                                                secondary educational
+                           (b) a secondary educational          institution
+                           institution; or
+                                                         (2) If the minister
+                           (c) a post-secondary          is satisfied that
+                           educational institution.      exceptional
+                         Purpose: to assist with costs   circumstances exist, the
+                         to attend training or secondary minister may approve
+                         or post-secondary education     an amount greater than
+                                                         $40 per month for each
+                                                         individual.
+41 School supplies       Criteria: an eligible                  $130 per year for each
+(periodic)               beneficiary or eligible family         individual mentioned
+                         member, or the spouse of an            in this item who
+                         eligible beneficiary or eligible       attends the program or
+                         family member is attending:            secondary educational
+                           (a) a training program               institution
+                           approved by the minister; or
+                           (b) a secondary educational
+                           institution.
+                         Purpose: to pay for school
+                         supplies
+
+                                               14 Dec 2012 cS-8 Reg 11.
+
+                               REGINA, SASKATCHEWAN
+                             Printed by the authority of
+                                THE QUEEN’S PRINTER
+                                  Copyright©2015
+

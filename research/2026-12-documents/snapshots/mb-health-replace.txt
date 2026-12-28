@@ -1,0 +1,67 @@
+URL: https://www.gov.mb.ca/health/mhsip/health-card-information.html
+Requested: https://www.gov.mb.ca/health/mhsip/health-card-information.html
+Read: 2026-12-28
+HTTP: 200
+
+
+Health Card Information and FAQ
+On This Page:
+Health Card Information
+New Plastic and Digital Manitoba Health Card FAQ
+Manitoba Health, Seniors and Long-Term Care issues a card (or registration certificate) to all Manitoba residents, which includes a nine-digit lifetime identification number for each Manitoban.
+Manitoba is transitioning to a new plastic Health Card that can be requested as of January 15, 2025. Existing paper cards will continue to be accepted at health care facilities.
+The Manitoba Health Card includes the cardholder’s name, six digit registration number, Personal Health Identification Number (PHIN), birthdate and official language.
+*As of March 1, 2024 Manitoba Health, Seniors and Long-Term Care is issuing six-digit registration numbers on Manitoba Health Cards that include one alphanumeric character (ie: A12345).
+Registration certificates issued by the Insured Benefits Branch confirm eligibility, provided you continue to live in Manitoba. Carry your certificate with you at all times and present it whenever you or your dependants require health services.
+Your registration is affected by any change in location or family status. Please report a new address, a marriage, birth, adoption, death, divorce or legal separation to the Insured Benefits Branch.
+Registration certificates entitle persons named on the certificate to health benefits. It is an offense under The Health Services Insurance Act to allow a person to use the certificate whose name is not recorded on the certificate. If you lose your certificate, be sure to write or telephone the Insured Benefits Branch for a replacement.
+ Register for a Manitoba Health Card
+ Update your Manitoba Health Card
+Information about how to register to be an organ and tissue donor and program contact information will be included with your new Manitoba Health Card. For more details or to register, please visit www.signupforlife.ca.
+New Plastic and Digital Manitoba Health Card FAQ
+When will the new plastic and digital Health Cards be available? 
+Manitobans can apply for their new plastic Health Cards as of January 15, 2025, and the digital health cards are now also available.
+What can I do now to prepare for the new Manitoba Health Card? 
+One way to assist in the transition to the new plastic Manitoba Health Card is to ensure all the information on your current card is correct, such as your address. If you need to make any changes to your Health Card, please visit: Update or Replace Your Manitoba Health Card | Health | Province of Manitoba (gov.mb.ca) before requesting your new plastic Manitoba Health Card.
+Why does the new Health Card include a QR code? 
+The QR code will enable front desk staff at health care facilities to efficiently and accurately input data, rather than needing to input all information manually. In the coming months, health care facilities will begin to rollout QR code readers.
+Who will be able to access my information using the QR code on the new plastic Health Card?
+The QR code can be accessed by medical personnel and health care facilities and will be used for data entry of information. The QR code on the new plastic Manitoba Health Card will only provide the information listed on the card and does not provide access to any personal medical information.
+Will I need to own a smart phone to use the new plastic Health Card? 
+A smart phone is not needed to use the new plastic Manitoba Health Card to access health care services. Manitobans who want to use the digital health card will need a smart phone to access.
+Will family cards still be available with the new plastic Health Cards? 
+Manitoba is enhancing health care access for children and youth by transitioning to individual Health Cards for all residents, including children who were previously listed on a family card. This change ensures every child and youth in Manitoba has their own Health Card, promoting independence and better safeguarding the privacy of medical information. Aligning with practices across Canada, this update reflects our commitment to improving health care services for all Manitobans.
+Now that family cards are no longer offered, will my dependants and spouse still be linked to my registration profile?
+Yes, even though all individuals will now receive their own cards, families that share a Manitoba Registration Number will still be linked to each other within the registration system.
+Am I required to switch over to the new plastic Health Card?
+Manitoba residents will not be required to switch to the new plastic Health Cards as the current paper Health Card will continue to be valid and will continue to be accepted for accessing medical services. 
+However, the next time you update your information for the following reasons, a new plastic Health Card will automatically be sent to you:
+Change of name
+Add a spouse 
+Add a dependant 
+Divorce (for the spouse being removed from the card)
+As a province, why do we need to transition to a plastic Health Card?
+Plastic Health Cards are durable and reduce the risk of counterfeit cards being created. Additionally, the transition to a plastic card will allows Manitoba to align with the Health Card standards of other Canadian provinces and territories. 
+Why doesn’t the new card include photo identification?
+Adding a photo will not be a part of the first phase but will remain under consideration and reviewed in future phases of this initiative.
+Has there been any consideration to offer a comprehensive services card like the ones offered in other provinces?
+The new plastic Manitoba Health Card will be exclusively used to access health care services in this initial phase. As this is a multi-phased initiative, the option to make this card a comprehensive services card will remain under consideration and will be reviewed in future phases of this initiative. 
+Will there be accessible options available for the new plastic Manitoba Health Card?
+Manitoba Health, Seniors and Long-Term Care has the responsibility to ensure its materials are made available in an accessible format upon request. If you anticipate you may have any accessibility barriers related to the new plastic Manitoba Health Card, please contact: insuredben@gov.mb.ca.
+Will this new vertical card fit in my wallet?
+Yes.
+Why can’t we just re-use the Covid-19 vaccination cards?
+The immunization card was used specifically to provide proof of Covid-19 immunizations and is not linked to the Manitoba Health Card.
+Will this card be an official form of identification?
+The new plastic Manitoba Health Card will not be considered an official form of identification in the first phase of this initiative, but this capability will be considered and reviewed in future phases of the initiative.
+Why is my address not listed on the new Health Card?
+Addresses will no longer be listed on the Health Card to prevent the need for card holders to request a new Health Card any time their address changes and is not needed for accessing medical services. Despite this change to exclude addresses from the new Health Card, it is still important to ensure your address is current with Manitoba Health, Seniors and Long-Term Care. Please report any changes within 30 days at: Address Change | Health | Province of Manitoba.
+When will a digital Health Card option be available?
+The digital health card is now available, and will allow the Health Cards of applicants and their dependants to be added to a digital wallet. 
+Can the format of the date of birth on the new plastic Manitoba Health Card be changed to better differentiate between the month and day of birth?
+Yes, based on feedback received from Manitobans and from front-line health care staff, Manitoba Health, Seniors, and Long-Term Care will change this field to alphanumeric to ensure greater clarity and reduce errors related to the date of birth. For example, the date of birth field will now look like: 2024-JA-15. The birth month will be displayed as a bilingual two letter abbreviation.
+After I’ve requested my new plastic Manitoba Health Card, how long can I expect to wait until I receive it?
+Based on expected demand, wait times could be higher than usual. If you need a card to access health care services urgently, please contact: Registration and Client Services General Inquires Line at 204-786-7101.
+I’ve recently applied for a Health Card or updated my information; do I need to also request a plastic Health Card?
+If you have applied for or made changes to your information as of January 6, 2025, a plastic Health Card will be mailed to you without you needing to do anything further.
+

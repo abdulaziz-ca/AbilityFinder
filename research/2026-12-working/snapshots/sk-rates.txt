@@ -1,0 +1,49 @@
+SOURCE: https://publications.saskatchewan.ca/api/v1/products/69228/formats/76951/download
+FINAL: https://publications.saskatchewan.ca/api/v1/products/69228/formats/76951/download
+READ: 2026-12-28 HTTP 200
+
+ Saskatchewan Assured Income for Disability Rates
+ (SAID)
+Living Income Benefit – A benefit for clients who rent or own their home.
+                                    Tier A     Tier B          Tier A: Lloydminster, Regina, Saskatoon, Estevan, and the
+                                                               bedroom communities of: Allan, Asquith, Balgonie, Belle
+      One Adult                    $1,289    $1,214            Plaine, Bradwell, Buena Vista, Clavet, Colonsay, Dalmeny,
+      Two Adults                   $1,757    $1,646            Delisle, Disley, Dundurn, Edenwold, Elstow, Grand
+                                                               Coulee, Langham, Lumsden, Lumsden Beach,
+      Single Parent                                            Martensville, Meacham, Osler, Pense, Pilot Butte, Regina
+         1 or 2 children           $1,566    $1,419            Beach, Shields, Thode, Vanscoy, Warman, White City
+         3 or more children        $1,721    $1,574            Tier B: All other communities.
+      Two Parents
+         1 or 2 children           $1,901    $1,754
+         3 or more children        $2,056    $1,909
+
+Personal Living Benefit
+A $315 per month benefit for adult clients residing in a residential care facility, a hospital, a temporary residential
+facility or treatment centre, or other arrangements where the Living Income benefit is not provided.
+
+Modified Living Benefit         One Adult     $975             Two Adults $1,515
+
+Transportation
+Benefits may be provided for travel circumstances by the most economical means for: attending day
+programming; exceptional medical circumstances; medical services not provided within the community of
+residence; or other approved reasons.
+
+Utilities
+Clients who are renting or own their homes can receive the actual verified costs of power/electricity,
+energy/home heating, water/sewer services and alternate heating, such as propane, oil, coal, and wood.
+
+Other Benefits
+Northern Living Supplement – a monthly benefit may be provided to meet the additional costs of living in
+northern communities ($70 per month per adult and $65 per month per child).
+
+Exceptional Needs Activity Benefit – a $25 per month benefit may be provided to an eligible client who
+resides in approved private-service homes licensed through The Mental Health Services Act or The
+Residential Services Act or in homes licensed through The Personal Care Homes Act
+
+      SAID applicants may call the Ministry’s Client Service Centre at 1-888-567-7243
+      or TTY number 1-866-995-0099.
+
+
+
+ saskatchewan.ca
+

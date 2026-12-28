@@ -1,0 +1,31 @@
+URL: https://needafamilypractice.nshealth.ca/
+Requested: https://needafamilypractice.nshealth.ca/
+Read: 2026-12-28
+HTTP: 200
+
+
+Need a Family Practice Registry
+ The Need a Family Practice Registry supports Nova Scotians who are looking for a primary care provider (family doctor or nurse practitioner).
+ If you do not have a primary care provider, or your provider is moving, retiring, or closing their practice, there are two ways you can request to join the registry:
+ Register online by clicking the Register/Update button below.
+ Register by phone by calling 811, Monday through Friday, from 10:00 a.m. to 6:00 p.m.
+ You must choose this option if you are new to Nova Scotia and do not have a Nova Scotia Health Card.
+ For more information about the Need a Family Practice Registry and to access our Frequently Asked Questions, please click
+ here.
+ Register/Update
+ Confirm
+ Remove
+ reCAPTCHA verification is required to proceed on this website.
+ Click the checkbox to get a verification challenge. Verification
+ challenges are random and may require several challenge attempts
+ before verification is complete.
+VOLUNTARY PARTICIPATION
+ Your participation in the Need a Family Practice registry is voluntary.
+PRIVACY
+ The personal health information you voluntarily provide in the health questionnaire is collected,
+ used and shared to help find you a family practice and to identify services that best match your needs.
+ We follow Nova Scotia’s Personal Health Information Act (PHIA) to ensure your personal health information is protected.
+ Any personal health information you provide through this site will be handled and stored securely to protect it from unauthorized access or disclosure.
+ If you have any questions about how we manage your personal health information, please see our
+ Nova Scotia Health Privacy Statement.
+ 

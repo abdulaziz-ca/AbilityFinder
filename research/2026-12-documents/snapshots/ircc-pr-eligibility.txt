@@ -1,0 +1,20 @@
+URL: https://www.canada.ca/en/immigration-refugees-citizenship/services/permanent-residents/card/eligibility.html
+Requested: https://www.canada.ca/en/immigration-refugees-citizenship/services/permanent-residents/card/eligibility.html
+Read: 2026-12-28
+HTTP: 200
+
+
+Who can apply
+To be eligible for a PR card, you must
+have permanent residence status in Canada
+be in Canada (because we don’t mail PR cards outside Canada)
+not have lost your PR status by, for example
+being issued a removal order
+becoming a Canadian citizen or
+failing to meet residence requirements (time lived in Canada)
+If you’re outside Canada
+If you don’t have a valid PR card, you must apply for a permanent resident (PR) travel document to travel back to Canada.
+Find out how to apply for a PR travel document.
+Page details
+ 2025-05-28
+ 

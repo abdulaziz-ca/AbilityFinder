@@ -1,0 +1,143 @@
+URL: https://www.canada.ca/en/services/benefits/publicpensions/cpp-disability-benefit/apply.html
+Requested: https://www.canada.ca/en/services/benefits/publicpensions/cpp-disability-benefit/apply.html
+Read: 2026-12-28
+HTTP: 200
+
+
+Apply
+What to know before you start
+Apply as soon as you develop a severe and prolonged disability
+You should apply for CPP disability benefits if you have a severe and prolonged disability that prevents you from working regularly.
+The date Service Canada receives your application could affect when your benefit starts. 
+If you're a parent or guardian
+You can request the child-rearing provision and the children's benefit (both are included in the application form).
+Keep track of your documents and correspondence
+Keep photocopies of everything you submit. If you call us, write down the name of the person you speak to and the date and time of your conversation.
+How to apply
+To apply for Canada Pension Plan disability benefits, follow these 2 steps:
+Step 1: Apply
+Step 2: Submit your medical form (after you have submitted your application)
+Step 1: Apply
+Apply online through your My Service Canada Account (MSCA). It’s fast, easy and secure.
+Apply online
+Steps to apply using MSCA 
+Sign in to your MSCA or create an account using the "Apply using MSCA" button 
+Once signed into MSCA, go to "Canada Pension Plan" section on your MSCA dashboard 
+Click on "Apply for Canada Pension Plan disability benefits" and follow the instructions. After you have submitted your application, complete step 4.
+Complete the consent form: Print, sign and upload the Consent for Service Canada to Collect Personal Information form (ISP-2502) in MSCA
+Upload document
+Sign in to MSCA anytime to update additional documents. To upload documents, select “Submit documents for Canada Pension Plan disability benefits” from the Canada Pension Plan section
+Apply using MSCA
+Other way to apply
+By mail
+Apply with a paper form
+If you download a form
+Check your “Downloads” folder, even if the page indicates the form is loading.
+1. Choose and complete the form that applies to you:
+Terminal illness: Option 1
+Terminal Illness Application for Disability Benefits under the Canada Pension Plan form (ISP-2530A)
+Severe and prolonged disability (non-terminal illness): Option 2
+Application for Canada Pension Plan Disability Benefits (ISP-1151)
+2. Choose and complete an option (if required):
+If someone is helping you communicate with Service Canada
+You can authorize another person to communicate with Service Canada on your behalf by: 
+Completing the Consent to Communicate Information to an Authorized Person form (ISP-1603)
+This does not give someone consent to:
+Apply for benefits on your behalf
+Change your payment address
+Request or change the withholding of tax
+If you are applying on someone's behalf
+To act as an administrator for someone who cannot manage their own pension and benefits, you must:
+Have a medical professional complete the Certificate of Incapability form (ISP-3505)
+Choose and complete the form that applies to you:
+Individual administration: Option 1
+Agreement to administer benefits under the Old Age Security Act and/or the Canada Pension Plan by a Private Trustee form (ISP-3506)
+Agencies, charitable organizations, or municipalities: Option 2
+Agreement to administer benefits under the Old Age Security Act and/or the Canada Pension Plan by an Agency or Institution form (ISP-3507)
+3. Submit the form(s) by mail
+Tips for applying with a paper form
+Download and save a fillable form to your computer
+Write your Social Insurance Number at the top of each page
+Sign every section that requires your signature using a pen
+If you need more space, use extra blank paper, attach it to your application, and include your Social Insurance Number on each additional page
+“Large print, braille, MP3 (audio), e-text and DAISY formats are available on demand by ordering online or calling 1 800 O-Canada (1-800-622-6232). If you use a teletypewriter (TTY), call 1-800-926-9105” 
+Step 2: Submit your medical form
+Once your application is submitted, you must submit your medical form.
+If you are currently receiving a disability benefit from an insurance company or a provincial/territorial agency:
+You can ask them to mail us your most recent medical report(s)
+If you aren't currently receiving a disability benefit from an insurance company or a provincial/territorial agency:
+You will need to work with your medical professional to complete the following form
+1. Choose the form that applies to you:
+Terminal illness : Option 1
+Terminal Illness Medical Attestation form (ISP-2530B)
+Severe and prolonged disability (non-terminal illness): Option 2
+Medical report (ISP-2519)
+2. Before giving the form to your healthcare professional:
+Complete Sections 1 and 2 of the form
+3. If your healthcare professional returns the form to you, submit the form:
+Upload it online (MSCA)
+Other way to submit documents
+If you are unable to submit documents by logging in to your MSCA and uploading your documents, you can mail them.
+Healthcare Professional Reimbursement
+Service Canada will pay up to $175 to your healthcare professional for filling out the medical form. If your healthcare professional charges more than $175, you will need to pay the extra amount.
+Consult the amounts that Service Canada will reimburse your health care professional.
+When you’ll hear back
+We aim to make a decision on your eligibility within 120 calendar days (4 months).
+Priority processing
+Some applications may be reviewed faster:
+Priority processing time for terminal illnesses
+If we confirm you have a terminal illness, we aim to process your application within 5 business days.
+A "terminal illness" is a disease that cannot be cured or adequately treated and is likely to result in death within 6 months.
+Priority processing time for grave conditions
+If we confirm your condition is grave, we aim to process your application within 30 calendar days.
+A "grave condition" is a rapidly progressive medical condition. A list of grave conditions was developed based on extensive research by ESDC. These medical conditions have a high probability of meeting the CPP disability eligibility criteria.
+Grave conditions include:
+Acute Lymphoblastic Leukemia
+Acute Myeloid Leukemia
+Adrenocortical Cancer 
+Aggressive non-Hodgkin lymphoma
+Alzheimer's Disease (early onset, less than age 60)
+Amyloidosis
+Amyotrophic Lateral Sclerosis (ALS)
+Anal Cancer (stage IV/disease with urinary or fecal incontinence)
+Appendiceal Cancer
+Bladder Cancer (Metastatic, Stage IV)
+Brain Cancer
+Breast Cancer (Metastatic/recurrent/inoperable)
+Cervical Carcinoma(recurrent stage III/IV) 
+Chronic Kidney Disease (end stage/in receipt of dialysis)
+Chronic Liver Disease (end stage)
+Colorectal Cancer (Metastatic/recurrent)
+Endometrial Cancer (stage III/stage IV)
+Esophageal Cancer
+Frontotemporal Dementia (FTD)
+Gallbladder Cancer and cancer of the bile ducts
+Huntington’s Disease
+Idiopathic Pulmonary Fibrosis (IPF)
+Kidney Cancer
+Liver Cancer
+Lung Cancer (Metastatic/inoperable)
+Malignant Melanoma
+Malignant Tumours of Small Intestine, including duodenum (recurrent)
+Multiple Myeloma
+Muscular Dystrophy (Adult onset)
+Ovarian Cancer
+Pancreatic Cancer
+Parkinson's Disease
+Post-inflammatory Pulmonary Fibrosis/Interstitial (non-idiopathic) pulmonary fibrosis
+Primary cerebellar degeneration/Cerebellar ataxia
+Progressive Polyneuropathy
+Quadriplegia and Quadriparesis
+Schizophrenia (paranoid/residual)
+Stomach Cancer
+Thymus Cancer
+Uterine Sarcoma (stage III/stage IV)
+Vascular Dementia
+Contact us
+Need help applying for the Canada Pension Plan disability benefits? Contact us.
+A disability is considered severe only if the CPP determines that it usually or always prevents you from doing any substantially gainful work. 
+A disability is considered prolonged only if the CPP determines that it is likely to be long-term and of indefinite duration or is likely to result in death. 
+A "terminal illness" is a disease that cannot be cured or adequately treated and is likely to result in death within 6 months.
+Page details
+ 2026-12-21
+ 

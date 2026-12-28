@@ -1,0 +1,25 @@
+URL: https://www.sac-isc.gc.ca/eng/1695837901058/1695837939989
+Requested: https://www.sac-isc.gc.ca/eng/1695837901058/1695837939989
+Read: 2026-12-28
+HTTP: 200
+
+
+Get your first secure status card
+How to apply for a card.
+Did you find what you were looking for?
+ Yes
+ No
+If not, tell us why:
+ What was wrong?
+ I can't find the information
+ The information is hard to understand
+ There was an error or something didn't work
+ Other reason
+ Please provide more details
+ You will not receive a reply. Don't include personal information (telephone, email, SIN, financial, medical, or work details).
+ Maximum 300 characters
+ Submit
+ Thank you for your feedback
+Date modified: 
+ 2026-02-26
+ 

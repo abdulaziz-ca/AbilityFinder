@@ -1,0 +1,34 @@
+URL: https://www.canada.ca/en/immigration-refugees-citizenship/services/permanent-residents/card.html
+Requested: https://www.canada.ca/en/immigration-refugees-citizenship/services/permanent-residents/card.html
+Read: 2026-12-28
+HTTP: 200
+
+
+Get a permanent resident card
+A permanent resident (PR) card shows that you’re a permanent resident of Canada. You need it to return to Canada after travelling.
+Find out how to submit an application to
+get your first PR card
+renew an expired or expiring card
+report or replace a lost card
+update the information on your card, such as your name
+Fees
+Error loading fee. Check the fee list.
+Your first card won’t cost anything if you send your photo and address within 180 days of becoming a permanent resident.
+Processing times ?
+New PR card: Error loading the number of days. Try again. 
+Renewal: Error loading the number of days. Try
+ again.
+Processing times will vary based on
+the type of application submitted
+if the application is complete
+how quickly we expect to process applications we’ve already received
+how easily we can verify your information
+how long you take to respond to any requests or concerns
+other factors
+Learn how processing times are calculated. 
+Features
+Your first tax year
+Learn about your first tax year, benefits and credits.
+Page details
+ 2026-03-05
+ 

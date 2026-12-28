@@ -4586,6 +4586,8 @@ const BENEFITS = [
         "Service Canada pays your health professional up to $175 for the medical form. You pay any extra.",
         "If you recently turned 65, you may still get a back payment.",
         "If your disability began on or after your CPP pension started, you may be eligible for a post-retirement disability benefit before 65. Service Canada checks this when you apply.",
+        "In 2026, contact Service Canada if you return to work and earn over $7,400 before tax.",
+        "Benefits stopped under 2 years ago and you had to stop work again? Ask about automatic reinstatement."
       ],
       time: "Around 120 days for a decision.",
       phone: "Service Canada: 1-800-277-9914",
@@ -6469,7 +6471,7 @@ const BENEFITS = [
       "about": "Dental is up to $2,000 of basic services every two years. Optical is prescription glasses once a year, including lenses and basic frames. Hearing instruments include hearing aids, bone-anchored hearing aids, cochlear implants, repairs and related items — the least expensive appropriate option, based on an assessment by an audiologist or hearing instrument practitioner, when the family has no other resources to pay. Adjusted net income is your net income after deductions for age, family size, disability, and income from the Universal Child Care Benefit and a Registered Disability Savings Plan.",
       "aboutList": { "lead": "Dental is up to $2,000 of basic services every two years.", "items": ["Optical is prescription glasses once a year, including lenses and basic frames.", "Hearing instruments include hearing aids, bone-anchored hearing aids, cochlear implants, repairs and related items — the least expensive appropriate option, based on an assessment by an audiologist or hearing instrument practitioner, when the family has no other resources to pay.", "Adjusted net income is your net income after deductions for age, family size, disability, and income from the Universal Child Care Benefit and a Registered Disability Savings Plan."] },
       "steps": ["Apply for MSP supplementary benefits through the provincial health and drug coverage application", "File income taxes every year and keep the family's MSP information current", "Before treatment, ask the dental, optical or hearing provider to confirm the child's Healthy Kids coverage and any amount you would have to pay", "Show the child's BC Services Card or CareCard at the appointment", "For hearing instruments, have the provider obtain any required pre-authorization before ordering"],
-      "documents": ["Child's BC Services Card or CareCard", "Family income information used for MSP supplementary benefits", "Provider assessment and recommendation for hearing instruments, when applicable"],
+      "documents": ["Child's BC Services Card", "Family income information used for MSP supplementary benefits", "Provider assessment and recommendation for hearing instruments, when applicable"],
       "tips": ["Not every provider charges only the program fee; ask about extra charges before agreeing to treatment", "Tell Health Insurance BC when the family size, address or marital status changes", "Families on income, disability or hardship assistance receive comparable dental and optical supplements through the ministry instead"],
       "time": "Ask Health Insurance BC when you apply",
       "phone": "1-866-866-0800"
@@ -6680,7 +6682,7 @@ const BENEFITS = [
       "aboutList": { "lead": "Disability assistance is BC's core income program for people with the PWD designation.", "items": ["A single person receives a $983.50 monthly support allowance plus a shelter allowance of up to $500 (for one person the minimum is $75 if your actual shelter costs are less), and every PWD recipient gets a $52 transportation supplement as cash or an in-kind bus pass.", "It also opens the door to dental, optical, medical equipment, medical transportation and nutrition supplements, and 100% drug coverage under PharmaCare Plan C."] },
       "steps": ["Create an account at myselfserve.gov.bc.ca (or call 1-866-866-0800) and complete the online application so the ministry can check financial eligibility", "Request the PWD designation application and complete the applicant section (form HR2883)", "Have your doctor or nurse practitioner complete the medical report section", "Have a doctor, nurse practitioner or prescribed professional (e.g., occupational therapist, social worker) complete the assessor report", "Submit everything and respond to any ministry follow-up. If you are approved for the designation and are financially eligible, assistance is paid in the month following designation (payments begin in the month of your 18th birthday if you were designated before turning 18).", "Report income and changes monthly as required to keep payments accurate"],
       "documents": ["ID and Social Insurance Number for all adults in the family unit", "Bank statements and details of assets and income", "Rent receipt, lease or proof of shelter costs", "Completed PWD application (applicant, medical and assessor sections)"],
-      "tips": ["Already on CPP Disability, Community Living BC, the At Home Program, PharmaCare Plan P (palliative) or ISC PWD? A simplified prescribed-class application (HR3642) skips most of the medical paperwork", "You can take the $52 transportation supplement as a BC Bus Pass instead of cash. Choose whichever you actually use.", "PWD has higher asset limits than regular income assistance, so savings do not disqualify you as quickly", "At 65 most recipients move to federal Old Age Security and GIS. The ministry will contact you before then.", "The earnings exemption runs January 1 to December 31 and does not carry over. Anything you do not use is gone, and you get a fresh limit each year.", "There is no monthly limit. You can earn the whole exemption in one busy month or spread it across the year without your assistance changing.", "Going over the limit does not cost you your earnings. Your assistance is reduced by the amount you went over, and you keep 100% of what you earned.", "The ministry sends you a letter once you reach 75% of your exemption, and you can check what is left any time on My Self Serve.", "If you start disability assistance partway through the year, your exemption is prorated for the months left in the year. A change in your family also changes your limit.", "File monthly report HR0081 by the fifth of the month if you have income or any change to report. Report your income even when it is exactly the same as last month."],
+      "tips": ["Already on CPP Disability, Community Living BC, the At Home Program, PharmaCare Plan P (palliative) or ISC PWD? A simplified prescribed-class application (HR3642) skips most of the medical paperwork", "You can take the $52 transportation supplement as a BC Bus Pass instead of cash. Choose whichever you actually use.", "PWD has higher asset limits than regular income assistance, so savings do not disqualify you as quickly", "At 65 most recipients move to federal Old Age Security and GIS. The ministry will contact you before then.", "The earnings exemption runs January 1 to December 31 and does not carry over. Anything you do not use is gone, and you get a fresh limit each year.", "There is no monthly limit. You can earn the whole exemption in one busy month or spread it across the year without your assistance changing.", "Going over the limit does not cost you your earnings. Your assistance is reduced by the amount you went over, and you keep 100% of what you earned.", "The ministry sends you a letter once you reach 75% of your exemption, and you can check what is left any time on My Self Serve.", "If you start disability assistance partway through the year, your exemption is prorated for the months left in the year. A change in your family also changes your limit.", "File monthly report HR0081 by the fifth of the month if you have income or any change to report. Report your income even when it is exactly the same as last month.", "If job earnings end assistance, Medical Services Only may continue health coverage. Under 65, it has a family income test of $42,000 a year."],
       "time": "Financial eligibility is usually confirmed within days; the PWD designation decision commonly takes several weeks to a few months once all three report sections are submitted",
       "phone": "1-866-866-0800"
     }
@@ -12632,7 +12634,8 @@ const BENEFITS = [
         "If your application is denied, you have 15 days from the date on the letter to appeal.",
         "Report changes such as a new job or a move right away. You may have to repay money if you do not.",
         "Current Saskatchewan Income Support clients who want to apply for SAID should speak with their Planning and Support Specialist first.",
-        "A trustee or direct payment of shelter costs may be arranged if managing money is hard."
+        "A trustee or direct payment of shelter costs may be arranged if managing money is hard.",
+        "Job earnings above a yearly limit lower SAID dollar for dollar. Report income by the 10th of the month after you are paid."
       ],
       "time": "Allow 25 minutes or more to apply online.",
       "phone": "1-888-567-SAID (7243)"
@@ -14441,7 +14444,9 @@ const BENEFITS = [
       "documents": [],
       "tips": [
         "The pages we read do not list amounts, so ask the program what you would receive.",
-        "Application depends on your current situation, so read the How To Apply page first."
+        "Application depends on your current situation, so read the How To Apply page first.",
+        "Job earnings up to $12,000 a year per person, and $18,000 per household, are not counted.",
+        "After you leave, health benefits can last 24 months if you have no other coverage."
       ]
     }
   },
@@ -14491,7 +14496,8 @@ const BENEFITS = [
         "If you have children or need accessibility services, the Winnipeg page says to go to 128 Market Avenue.",
         "A first-come, first-served visit may not start if you arrive after 3:00 p.m.",
         "For dental, the Canadian Dental Care Plan comes first unless you have other dental coverage.",
-        "Tell EIA if you have any private insurance."
+        "Tell EIA if you have any private insurance.",
+        "Moving from EIA to work? The Rewarding Work Health Plan gives eligible people drug, dental and optical benefits for up to two years."
       ],
       "phone": "204-948-4000 (Winnipeg) or 1-855-944-8111"
     }
@@ -15499,7 +15505,9 @@ const BENEFITS = [
       ],
       "tips": [
         "Bring the checklist of documents the department lists to your appointment.",
-        "Assets means what each family member owns, like a car or a house."
+        "Assets means what each family member owns, like a car or a house.",
+        "Extended Benefits and Transitional Assistance do not count the first $500 a month of household wages, plus half the rest.",
+        "Leaving for long-term work with no other coverage? The health card should be extended for 12 to 36 months."
       ],
       "phone": "1-833-733-7835"
     }
@@ -17048,7 +17056,9 @@ const BENEFITS = [
       "tips": [
         "Some people qualify for a co-pay exemption. Ask your caseworker.",
         "You may appeal any decision about your application or the amount of your assistance.",
-        "Active clients can submit monthly income statements online."
+        "Active clients can submit monthly income statements online.",
+        "The first $350 a month of job earnings is not counted, and part of the rest.",
+        "Drug coverage can continue up to one year after leaving, if you have no other drug plan."
       ]
     }
   },
@@ -21853,7 +21863,9 @@ const BENEFITS = [
         "Le montant varie selon votre situation familiale, votre hébergement, vos revenus et vos contraintes de santé.",
         "Un conjoint ou une conjointe peut être, entre autres, une personne mariée, unie civilement ou en union de fait (depuis au moins 12 mois) avec vous.",
         "Appel sans frais : 1 877 767-8773.",
-        "Les montants officiels sont sur la page Montants et dates de versement des prestations."
+        "Les montants officiels sont sur la page Montants et dates de versement des prestations.",
+        "Travail (règlement à jour en 2026) : 200 $ par mois sont exclus pour un adulte seul, 300 $ pour deux adultes.",
+        "La page officielle lue en décembre 2026 affiche 1 253 $ + 103 $ pour un adulte seul, sans préciser l’année."
       ],
       "phone": "514 873-4000"
     }
@@ -21970,7 +21982,8 @@ const BENEFITS = [
         "Transmettez les formulaires par Mon dossier, en personne ou par la poste à Services Québec.",
         "Pour la réadmission, le critère des 66 mois de solidarité sociale n'est plus requis.",
         "Un montant additionnel pour invalidité après la retraite compte aussi comme rente d'invalidité.",
-        "Appel sans frais : 1 877 767-8773."
+        "Appel sans frais : 1 877 767-8773.",
+        "En 2027, vous pouvez gagner 16 536 $ par année sans baisse. Au-delà, chaque dollar réduit la prestation suivante de 55 cents."
       ],
       "phone": "514 873-4000"
     }

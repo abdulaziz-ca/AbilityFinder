@@ -1,0 +1,151 @@
+SOURCE: https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-45300-canada-workers-benefit-cwb/how-much-you-can-get.html
+FINAL: https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-45300-canada-workers-benefit-cwb/how-much-you-can-get.html
+READ: 2026-12-28 HTTP 200
+
+How much you can get - Canada.ca
+Skip to main content
+Skip to "About government"
+Language selection
+Français
+fr
+/
+Gouvernement du Canada
+Search
+Search CRA
+Search
+Menu
+Main Menu
+Jobs and the workplace
+Immigration and citizenship
+Travel and tourism
+Business and industry
+Benefits
+Health
+Taxes
+Environment and natural resources
+National security and defence
+Culture, history and sport
+Policing, justice and emergencies
+Transport and infrastructure
+Canada and the world
+Money and finances
+Science and innovation
+Manage life events
+Sign in
+Sign inCRA sign in
+You are here:
+Canada.ca
+Taxes
+Income tax
+Personal income tax
+Claiming deductions, credits, and expenses
+All deductions, credits, and expenses
+Canada workers benefit (CWB)
+Canada workers benefit (CWB): Personal income tax
+Who is eligible
+How much you can get
+How to claim
+How much you can get
+Federal: Line 45300
+Tax year: 2025| Prior tax years: 2024 and earlier
+The amount you can expect to receive for the Canada Workers Benefit (CWB) depends on your income and your province or territory of residence.
+On this page
+Basic benefit maximum amount
+Disability supplement maximum amount
+How we calculate your CWB refundable tax credit
+Calculating your advanced payments
+How we determine the recipient for married or common-law spouses for advanced payments
+Life changes that affect the advanced payments
+Advanced payment dates
+Basic benefit maximum amount
+The maximum basic amount for the CWB for 2025 is:
+$1,633 for single individuals
+The amount is gradually reduced if your adjusted net income is more than $26,855. No basic amount is paid if your adjusted net income is more than $37,742.
+$2,813 for families
+The amount is gradually reduced if your adjusted family net income is more than $30,639. No basic amount is paid if your adjusted family net income is more than $49,393.
+The maximum basic CWB amount will vary for residents of Quebec, Nunavut and Alberta.
+Disability supplement maximum amount
+The maximum amount for the disability supplement is:
+$843 for single individuals
+The CWB disability supplement is gradually reduced if your adjusted net income is more than $37,740. No disability supplement is paid if your adjusted net income is more than $43,360.
+$843 for families
+The CWB disability supplement is gradually reduced if your adjusted family net income is more than $49,389. No disability supplement is paid if one spouse is eligible for the disability tax credit and your adjusted family net income is more than $55,009, or if both spouses are eligible for the disability tax credit and your adjusted family net income is more than $60,629.
+The maximum amount for the disability supplement will vary for residents of Quebec, Nunavut and Alberta.
+How we calculate your CWB refundable tax credit
+The Canada Revenue Agency (CRA) uses all of the following information to calculate your CWB:
+Marital status – eligible spouse
+Province or territory of residence
+Earned working income
+Adjusted family net income
+Eligible dependant
+Eligibility for the disability tax credit
+Calculating your advanced payments
+If you are entitled to receive the CWB, you will get up to 50% of your CWB in advanced payments under what is referred to as the Advanced Canada workers benefit (ACWB). If you are entitled to receive the disability supplement, you will also receive 50% of your disability supplement amount with your basic advanced payments.
+You must be a resident of Canada on the first day of the period to be eligible for the advanced payments.
+You can estimate your advanced payments by using the child and family benefit calculator.
+Note: You must enter the information based on your situation as of December 31 provided on your income tax and benefit return.
+How we determine the recipient for married or common-law spouses for the advanced payments
+Only one spouse will receive the advanced payments for the family.
+When neither spouse is entitled to a disability supplement
+For couples, the basic advanced payment amount is sent to the spouse with the higher working income. If both spouses have the same working income, the basic advanced payment amount is paid to the first filer.
+When one or both spouses is entitled to receive the disability supplement
+If you and your spouse are both eligible for the advanced payments and one of you is also eligible for the disability tax credit, the person with the disability will receive the basic advanced payment amount for the family and their disability supplement payment.
+If you and your spouse are both eligible for the advanced payments and the disability tax credit, only one of you will receive the basic ACWB amount for the family. However, each of you will receive your own disability supplement.
+Life changes that affect the advanced payments
+The only life event changes that will affect the advanced payments are death, incarceration, or emigration.
+If there is another change to your situation (like a change in marital status, eligible dependant(s) or a move) it will not be reflected in your advanced payments unless you request a reassessment and your CWB amount changes.
+Circumstances that change your eligibility for the advanced payments
+You are not eligible for any remaining advanced payments for the benefit year if you:
+Are incarcerated for a period of 90 consecutive days or more
+Emigrated from Canada
+However, you remain eligible for any payment periods prior to the event.
+Deceased individuals are not eligible for advanced payments
+An individual deceased prior to July 1 of the benefit year is not eligible to receive advanced payments.
+A change in the eligibility which occurs during a peiod will not impact the advanced payment amount for the current quarter.
+Advanced payment dates
+The advanced payments are issued in 3 payments, on:
+July 12
+October 11
+January 10
+When the issuance date falls on a Saturday, a Sunday, or a federal statutory holiday, the payment will be made on the last business day prior to the issuance date.
+If you did not get your payment on the expected date, please wait 10 working days before contacting the CRA.
+Go to My Account to see your next payment or sign up to receive benefit and credit payment reminders about one week before the payment is issued.
+Document navigation
+Next: How to claim
+Page details
+2026-04-08
+About this site
+Canada Revenue Agency (CRA)
+Contact the CRA
+Update your information
+About the CRA
+Government of Canada
+All contacts
+Departments and agencies
+About government
+Themes and topics
+Jobs
+Immigration and citizenship
+Travel and tourism
+Business
+Benefits
+Health
+Taxes
+Environment and natural resources
+National security and defence
+Culture, history and sport
+Policing, justice and emergencies
+Transport and infrastructure
+Canada and the world
+Money and finances
+Science and innovation
+Indigenous Peoples
+Veterans and military
+Youth
+Manage life events
+Government of Canada Corporate
+Social media
+Mobile applications
+About Canada.ca
+Terms and conditions
+Privacy

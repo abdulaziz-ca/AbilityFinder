@@ -30,13 +30,13 @@ test('annotated changelog batches have known ids, allowed kinds, neutral short s
     }
     count++;
   }
-  assert.equal(count, 17);
+  assert.equal(count, 18);
   assert.equal(watermark, previous);
 });
 
 test('initial batches and Kelowna follow release order and only applied fixes are annotated', () => {
   const released = [...entries].reverse().filter(entry => entry.revision);
-  assert.deepEqual(Array.from(released, entry => entry.revision), Array.from({length: 17}, (_, i) => i + 1));
+  assert.deepEqual(Array.from(released, entry => entry.revision), Array.from({length: 18}, (_, i) => i + 1));
   assert.match(released[0].text, /^Corrected Healthy Kids/);
   assert.match(released[1].text, /^Applied twenty-four/);
   assert.match(released[2].text, /^Corrected the Kelowna/);

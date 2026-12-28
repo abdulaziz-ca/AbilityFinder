@@ -1,0 +1,34 @@
+URL: https://www.gov.mb.ca/health/mhsip/updatehealthcard.html
+Requested: https://www.gov.mb.ca/health/mhsip/updatehealthcard.html
+Read: 2026-12-28
+HTTP: 200
+
+
+Update your Manitoba Health Card
+You are required to report any changes in personal information, location, immediate family, or immigration status to Manitoba Health, Seniors and Long-Term Care within 30 days to remain eligible for coverage.
+Select the change you want to report:
+ Address change
+ Name change
+ Divorce or separation
+ Add a spouse
+ Add a minor child
+ Notification of death
+ Moving out of Manitoba
+ Change of sex designation
+ Replace your Health Card
+ New Work Permits and Temporary Permit Extensions
+ Change in Immigration Status
+ Legal Decision Maker or Shared Custody
+ Need help?
+ Should you have any questions or require further assistance, contact Registration and Client Services at 204-786-7101 or 1-800-392-1207 (toll free).
+Public Access Computers are available at the following locations:
+ Winnipeg
+ Bilingual Service Centre
+ Main floor, 170 Goulet St, Winnipeg MB
+ Rural areas
+ Contact the city or municipal office in your area, or visit the Bilingual Service Centre nearest you:
+ 51 Rogers St, Notre-Dame-de-Lourdes MB
+ Unit A, 30 Dawson Rd, Ste Anne MB
+ Recreational Centre on Hwy 6, St. Laurent MB
+ 427 Sabourin St, St-Pierre-Jolys MB
+

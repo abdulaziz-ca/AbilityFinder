@@ -1,0 +1,30 @@
+URL: https://www.sac-isc.gc.ca/eng/1695839158633/1695839193332
+Requested: https://www.sac-isc.gc.ca/eng/1695839158633/1695839193332
+Read: 2026-12-28
+HTTP: 200
+
+
+Find a guarantor, if necessary
+When you need a guarantor to confirm your identity and who can act as one.
+You need a guarantor if: 
+applying by mail
+providing identification that doesn't meet all valid acceptable identification requirements
+applying in person as a third party
+Find out who can act as a guarantor.
+Did you find what you were looking for?
+ Yes
+ No
+If not, tell us why:
+ What was wrong?
+ I can't find the information
+ The information is hard to understand
+ There was an error or something didn't work
+ Other reason
+ Please provide more details
+ You will not receive a reply. Don't include personal information (telephone, email, SIN, financial, medical, or work details).
+ Maximum 300 characters
+ Submit
+ Thank you for your feedback
+Date modified: 
+ 2026-02-26
+ 

@@ -1,0 +1,93 @@
+URL: https://www.canada.ca/en/revenue-agency/services/tax/representative-authorization/legal-representative.html
+Requested: https://www.canada.ca/en/revenue-agency/services/tax/representative-authorization/legal-representative.html
+Read: 2026-12-28
+HTTP: 200
+
+
+Legal representative
+On this page
+Determine who is the legal representative
+Types of legal representatives
+Notify the CRA that you are the legal representative and access tax records
+Authorize additional representatives
+Determine who is the legal representative
+A legal representative is an individual or organization appointed by a legal document. The limit of the actual authority is defined in the legal document.
+You are the legal representative if you are in one of the following situations:
+You are appointed as the guardian, trustee or committee by a court
+You are named as the power of attorney
+You are named in a representation agreement
+You are requesting to be recognized as the person who will manage the Canada Revenue Agency (CRA) tax matters for a resident of Quebec; visit Revenu Québec for additional information
+The CRA has received a copy of legal documents giving you the authority to be the legal representative for a non-resident tax account
+Types of legal representatives
+For more information on representing deceased individuals, go to Legal representative for a deceased person.
+Power of attorney
+A power of attorney is an authority, given by one person (the donor) to another person (the attorney), to act on behalf of the donor, often in conducting their financial affairs.
+The authority granted by a power of attorney may be general in nature, which could include all acts the donor may perform themselves, or it may be limited to specific acts such as the conduct of banking business or the sale of specified real estate. The authority granted by a power of attorney may also be limited to a specific time frame, such as during the absence of the donor from the country.
+Since powers of an attorney can be very broad and are generally only subject to the conditions and restrictions found in the document appointing them, each power of attorney must be closely examined to determine the extent of the authority granted by it.
+The CRA does accept foreign powers of attorney.
+Guardianship
+A guardian is an individual or a trust corporation who is appointed by a court following the mental incapacity of a person. The guardian makes decisions on behalf of a mentally incapable adult. There are two types of guardians:
+a guardian of the person, who has the right to make decisions about personal care, such as living arrangements, health care, nutrition, etc.
+a guardian of property, who has the right to make financial decisions and decisions
+Guardianship of a minor
+It is assumed the parent is the legal guardian, if the parent and the child have the same address, unless there is evidence to the contrary.
+The parent can represent the child as the legal representative until the child reaches the age of adulthood in their province or territory of residence:
+18 years old in Alberta, Manitoba, Ontario, Prince Edward Island, Quebec and Saskatchewan
+19 years old in British Columbia, New Brunswick, Newfoundland and Labrador, Northwest Territories, Nova Scotia, Nunavut and Yukon
+However, legal guardianship can be given to other individuals under certain circumstances. Court documentation is required in those cases.
+Committeeship
+A committeeship is a person or a group of persons appointed by the provincial court, or by the public trustee, in certain provinces to manage the personal or financial affairs of a person who is mentally incapable of doing so themselves.
+Joint legal representatives
+Joint legal representatives are two or more individuals or organizations who have the authority to act on behalf of a person as if they were the person themselves. A joint legal representative may act jointly (in unity or in concert) or severally (seperately) depending on what has been specified in the legal documents.
+Notify the CRA that you are the legal representative and access tax records
+You must submit documents in order to notify the CRA that you are the legal representative, to provide updated contact information, and to gain access to tax records.
+Register for Represent a Client
+To get online access to tax records, you will need to register as a representative in your CRA account.
+Once you are registered, you will receive a Representative Identifier (RepID) and access to an account where you can send documents to the CRA online.
+Mail or fax
+If you do not want online access to tax records, you do not need to register for a CRA account, and can send the documents by mail or fax.
+Prepare the documents required to request authorization
+You will need to submit the following:
+A legal document naming a power of attorney or legal guardian, such as a power of attorney agreement or a court order
+An updated mailing address, if there have been changes
+Your telephone number for contact purposes
+On each document, ensure that you include:
+the person's SIN
+your RepID for access to Represent a Client within your CRA account, if you are requesting online access to tax records
+Submit the documents
+Submit the documents using the "Submit documents" service in your Represent a Client account. Select the option: "Update to owner/legal representative/executor".
+If you need online access to tax records, make sure you put your RepID on each of the documents you submit.
+Mail or fax
+Mail or fax the documents to the mailing address or fax number of the person's tax centre. If you have registered for Represent a Client but are submitting documents by mail or fax, make sure you put your RepID on each of the documents to be given online access to tax records.
+How to find the fax number
+Once you have determined the person's tax centre, you can look up the tax centre's fax number.
+Processing time
+Documents are generally processed 28 business days from the date the documents are received.
+Online services are now available to legal representatives for business accounts. You must register for Represent a Client, as mentioned above. Make sure to provide your RepID, in addition to the business number, when you are submitting all the required documents.
+If you are already on file as the legal representative, you may submit a letter requesting online access that includes the taxpayer's SIN (or the business number) and your RepID and telephone number using "Submit documents" in Represent a Client.
+For specific situations, please contact Individual Tax Enquiries at 1-800-959-8281 or Business Enquiries at 1-800-959-5525.
+Authorize additional representatives
+As the legal representative, you can also authorize additional representatives, such as accountants or lawyers, and grant them access to the tax records. For more information, go to Representative authorization.
+For online access to tax records
+There are two ways to authorize online access to additional representatives:
+The legal representative adds an additional representative from their Represent a Client
+In Represent a Client, enter the SIN of the person to access their online tax account
+Select Profile from the left-side menu
+Select Add in the "Authorized representative(s)" section
+You will need the authorized representative's RepID, Business Number or GroupID
+Once you complete the steps to add them, you will receive an onscreen confirmation. They will have immediate online and offline access to the account
+The additional representative submits an authorization request through their Represent a Client
+The additional representative submits an authorization request through their Represent a Client account
+An additional representative should not submit an authorization request in Represent a Client certified by a legal representative until the CRA has been notified who the legal representative is, and the documents have been processed
+The authorization request generates a signature page with a reference number that needs to be printed by the additional representative and signed by the legal representative
+The additional representative will need to submit the signed copy of this page using the Submit button in their Represent a Client account, located in their "Pending authorization requests" table, within 30 business days.
+Do not mail or fax a copy of the signature page to the CRA, as it will not be processed nor returned to you
+You, as the legal representative, may be contacted by the CRA to verify the additional representative's authorization request
+For offline access to tax records (mail, phone, or fax)
+Authorize a representative for offline access
+Download and complete Form AUT-01, Authorize a Representative for Offline Access
+Submit the AUT-01 with the other documents indicated in Submit the documents
+Online access to tax records is only available by registering for Represent a Client.
+Page details
+ 2026-11-10
+ 

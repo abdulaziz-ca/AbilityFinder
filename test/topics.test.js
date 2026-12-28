@@ -12,11 +12,13 @@ const ROOT = path.join(__dirname, "..");
 const ctx = vm.createContext({ window: {}, document: {}, console });
 vm.runInContext(fs.readFileSync(path.join(ROOT, "public/data.js"), "utf8") + "\nglobalThis.ids = BENEFITS.map(b => b.id);", ctx);
 const known = new Set(ctx.ids);
-const KINDS = new Set(["text", "table", "steps", "checklist", "list", "links"]);
+const KINDS = new Set(["text", "table", "steps", "checklist", "list", "links", "facts", "doc"]);
 // Each topic names the official hosts it may cite.
 const OFFICIAL = {
   "aish-or-adap": /^(?:www\.|manuals\.|open\.)?alberta\.ca$/,
+  documents: /^(?:(?:www2?|sgi|manuals|open|partners|ircc|catalogue|vitalstats|etatcivil)\.){0,2}(?:canada|gc|servicecanada\.gc|sac-isc\.gc|alberta|albertafindaprovider|gov\.bc|bclaws\.gov\.bc|healthlinkbc|sk|ehealthsask|saskatchewan|gov\.mb|mpi\.mb|ontario|quebec|gouv\.qc|gnb|novascotia|nshealth|gov\.nl)\.ca$|^(?:www\.|www\.partners\.)icbc\.com$|^albertafindaprovider\.ca$/,
   "tax-time": /^(?:(?:www|budget)\.)?(?:canada|quebec|revenuquebec)\.ca$/,
+  "working-on-assistance": /^(?:(?:www2?|web2|laws|manuals|publications)\.)?(?:gov\.bc|alberta|saskatchewan|gov\.mb|ontario|gouv\.qc|legisquebec\.gouv\.qc|quebec|gnb|novascotia|princeedwardisland|gov\.nl|canada)\.ca$/,
 };
 
 test("topics have a complete, unambiguous shape", () => {
@@ -115,4 +117,68 @@ test("only known checklist ids are saved or restored", () => {
   }
   assert.deepEqual(AFState.restorePersistedState({ topicTicks: ["t4a"] }, {}).topicTicks, []);
   assert.equal("topicTicks" in AFState.buildPersistedState({ validSelections }), false);
+});
+
+const working = topicById("working-on-assistance");
+const regions = working.sections.filter((s) => s.region);
+const rowLines = (s) => (s.rows || []).flatMap((r) => r.lines);
+const sectionLines = (s) => [...rowLines(s), ...(s.more ? s.more.lines : []), ...(s.items || [])];
+
+test("every province has the five rows, a source and an amount with a period", () => {
+  assert.deepEqual(regions.map((s) => s.region), ["AB", "BC", "SK", "MB", "ON", "QC", "NB", "NS", "PE", "NL"]);
+  const en = ["You can earn", "Above that", "Report", "Health coverage if work ends your payment", "Coming back"];
+  const fr = ["Vous pouvez gagner", "Au-delà", "Déclarer", "Santé si le travail met fin à votre paiement", "Revenir"];
+  for (const s of regions) {
+    assert.deepEqual(s.rows.map((r) => r.label), s.region === "QC" ? fr : en, s.region);
+    for (const row of s.rows) assert.ok(row.lines.length && row.lines.every(Boolean), `${s.region} ${row.label}`);
+    assert.ok(s.sources.length, s.region);
+    assert.ok(rowLines(s).some((line) => /\$.*(month|year|mois|année)|(month|year|mois|année).*\$/.test(line)), s.region);
+  }
+});
+
+test("every dollar amount in the working topic carries a period", () => {
+  const lines = working.sections.flatMap(sectionLines).filter((line) => line.includes("$"));
+  assert.ok(lines.length > 40);
+  for (const line of lines) assert.match(line, /month|year|week|\b20\d\d\b|mois|année|par jour|times/i, line);
+});
+
+test("the Quebec section is French and says so in English", () => {
+  const html = renderSections(working);
+  const qc = html.slice(html.indexOf('id="topic-qc"'), html.indexOf('id="topic-nb"'));
+  assert.match(qc, /<h2[^>]* lang="fr"/);
+  assert.match(qc, /<div lang="fr">/);
+  assert.match(qc, /<p class="detail-about" lang="en">This section is in French, like our Quebec guides\.<\/p>/);
+  assert.match(qc, /2027/);
+});
+
+test("a known province comes first and open, and an unknown one gets a jump list", () => {
+  const first = (html) => html.match(/topic-region" id="topic-([a-z]+)"/)[1];
+  const known = renderSections(working, { province: "SK" });
+  assert.equal(first(known), "sk");
+  assert.equal((known.match(/topic-region-body" open/g) || []).length, 1);
+  assert.match(known, /data-topic-show-all/);
+  assert.doesNotMatch(known, /data-topic-jump/);
+  for (const province of [undefined, "other", "YT"]) {
+    const html = renderSections(working, { province });
+    assert.equal(first(html), "ab");
+    assert.doesNotMatch(html, /topic-region-body" open|data-topic-show-all/);
+    assert.equal((html.match(/data-topic-jump=/g) || []).length, 10);
+  }
+});
+
+test("the working topic stays neutral and its advice claims no source", () => {
+  const all = working.sections.flatMap(sectionLines).join(" ");
+  assert.doesNotMatch(all, /you(?:'|’)ll keep|you will keep|you qualify|\bsafe\b|you should (?:not )?work/i);
+  assert.doesNotMatch(JSON.stringify(working.advice), /\$|\d|https?:/);
+  assert.match(renderSections(working), /Questions to ask:/);
+});
+
+test("every guide link and anchor on the working topic points somewhere real", () => {
+  const ids = new Set(working.sections.map((s) => s.id));
+  assert.deepEqual(Object.keys(working.anchors).sort(), [...working.guideLinks].sort());
+  for (const anchor of Object.values(working.anchors)) assert.ok(ids.has(anchor), anchor);
+  for (const s of working.sections) for (const link of [...(s.links || []), ...(s.more?.links || [])]) {
+    if (link.guide) assert.ok(known.has(link.guide), link.guide);
+    if (link.topic) assert.ok(topicById(link.topic), link.topic);
+  }
 });

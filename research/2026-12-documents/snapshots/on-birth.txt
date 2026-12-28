@@ -1,0 +1,282 @@
+URL: https://www.ontario.ca/page/get-or-replace-ontario-birth-certificate
+Requested: https://www.ontario.ca/page/get-or-replace-ontario-birth-certificate
+Read: 2026-12-28
+HTTP: 200
+
+
+ ServiceOntario
+Get or replace an Ontario birth certificate
+Order or replace a birth certificate online if a birth took place in Ontario and has been registered with the province.
+Use the 5-in-1 newborn bundle to register the birth of your child and apply for a birth certificate at the same time.
+Order a birth certificate online
+Image
+ On this page
+ Skip this page navigation
+Overview
+When a child is born in Ontario, their birth must be registered with the Government of Ontario.
+Once a child’s birth is registered, the parent(s) or guardian(s) may request a birth certificate for that child.
+A birth certificate is a record of a birth that happened in Ontario. It is a government document that can be used as proof of identity.
+You can order an Ontario birth certificate online, in-person (at the 47 Sheppard Avenue East, Toronto or the 110 Laurier Avenue West, Ottawa locations) or by mail.
+Ontario birth certificates can only be issued for people whose births are/were registered in Ontario.
+Types of birth certificates
+There are 3 types of birth certificates you can order:
+a birth certificate
+birth certificate with parental information
+certified copy of birth registration
+Note: 
+We can only issue one of each type of birth certificate for a person. For security reasons, this means that if you or anyone who is authorized (for example, a parent/guardian) orders a replacement certificate, the previously issued certificate is no longer valid.
+If you don’t know which kind of birth certificate you need, please check with the government agency or person requesting the document before you order.
+Who can apply
+You can apply for a birth certificate for:
+yourself, if you are at least 13 years old
+your child, if you are named as a parent on your child’s birth registration
+a child, if you are the legal guardian and can provide court documents proving that you have custody of the child. If you are applying online, you will need to submit the supporting documentation together with a letter quoting the online order number by mail
+If you require a birth certificate urgently, you can submit an urgent request.
+If you are applying for a birth certificate for a person who is deceased, you can only get a certified copy of birth registration if you are the next of kin, executor or estate trustee and/or administrator (supporting documents are required).
+Next of kin are:
+parents
+spouse or common-law partner
+children
+siblings
+If all the next of kin are deceased, extended next of kin or their authorized representative may apply.
+Extended next of kin are:
+aunts
+uncles
+first cousins
+grandchildren
+grandparents
+nephews
+nieces
+Birth certificate
+A birth certificate is an extract of information from the original birth registration and includes:
+name
+date of birth
+sex
+birthplace
+date of registration
+registration number
+date of issue
+certificate number
+This certificate is recommended for those 16 years of age and older and can be used to get other government documentation, such as:
+adult’s passport in Canada
+Social Insurance Number (SIN)
+Ontario driver’s licence
+Ontario health card
+Find out how much it costs and how long it takes to get a birth certificate.
+Birth certificate with parental information
+A birth certificate with parental information is an extract of information from the original birth registration and includes:
+all of the information included in the birth certificate
+the name(s) and place(s) of birth of the subject’s parent(s)
+This certificate is recommended for newborns and children under 16 years of age where parental information is required. It can be used for the same identification purposes as a birth certificate with only subject information, but also for:
+a child’s passport in Canada
+child health insurance
+Indian Status
+certain immigration or citizenship applications
+Find out how much it costs and how long it takes to get a birth certificate with parental information.
+Certified copy of birth registration
+When a child is born in Ontario, their parent(s) or guardian(s) must register their birth with the Government of Ontario. A certified copy of birth registration is a copy of the original registration and:
+includes all details of the birth registration
+is endorsed as authentic by the Office of the Registrar General
+is printed on legal-sized paper
+contains a raised seal for security and verification purposes
+contains any changes that have been made to the birth registration including any name changes and corrections of information (as a historical record)
+You can use a certified copy of birth registration to apply for ID that requires more detailed information, such as:
+adopting a child abroad
+certain immigration or citizenship applications
+visa applications
+Find out how much it costs and how long it takes to get a certified copy of birth registration.
+It’s important to protect your personal and sensitive information. Given the amount of information in a certified copy of birth registration, we recommend you do not share this document with others unless absolutely required.
+Cost and delivery
+There may be delays due to higher than normal volumes of requests. We will do our best to complete your order in a timely manner and apologize for any inconvenience.
+Payment options
+Online
+We accept Visa, Visa Debit, Mastercard and Debit Mastercard.
+In-person at 47 Sheppard Avenue East in Toronto
+Cash, money order, Visa, Visa Debit, Mastercard, Debit Mastercard and Interac® (personal cheques will not be accepted in person).
+Mail
+Visa and Mastercard, personal cheques, money orders in Canadian dollars issued from a Canadian financial institution.
+Birth Certificate with parental information
+ | Service type | Estimated processing and delivery | Cost
+ | Regular online service | 
+15 business days plus delivery by Canada Post
+No service guarantee applies
+ | $25
+ | Premium online service | Not available at this time | N/A
+ | Replacement birth certificate with parental information | 
+15 business days plus delivery by Canada Post
+No service guarantee applies
+ | $35
+Birth Certificate
+ | Service type | Estimated processing and delivery | Cost
+ | Regular online service | 
+15 business days plus delivery by Canada Post
+ | $25
+ | Premium online service | 
+5 business days including delivery by courier
+ | $55
+ | Emergency service (in-person at 47 Sheppard Avenue East, Toronto) | 
+5 business days including delivery by courier
+(proof of urgency is required)
+No Service guarantees apply
+ | $55
+ | Replacement regular online: birth certificate | 
+15 business days plus delivery by Canada Post
+ | $35
+ | Replacement premium online: birth certificate | 
+5 business days including delivery by courier
+ | $65
+ | Replacement emergency: birth certificate | 
+5 business days including delivery by courier
+(proof of urgency is required)
+No Service guarantees apply
+ | $65
+Certified copy of birth registration
+ | Service type | Estimated processing and delivery | Cost
+ | Regular online service | 
+15 business days plus delivery by Canada Post
+ | $35
+ | Premium online service | 5 business days including delivery by courier | $65
+ | Emergency service (in-person at 47 Sheppard Avenue East, Toronto) | 5 business days including delivery by courier
+(proof of urgency is required) | $65
+ | Replacement regular: certified copy of birth registration | 15 business days plus delivery by Canada Post | $45
+ | Replacement premium online: birth certificate | 
+5 business days including delivery by courier
+ | $75
+ | Replacement emergency: birth certificate | 
+5 business days including delivery by courier (proof of urgency is required)
+No Service guarantees apply
+ | $75
+Order online
+To order online you will need:
+Your first, middle and last name or single name, mailing address, and phone number.
+Information about the person named on the birth certificate:
+all given names, last name or single name, date of birth, sex, city of birth and other birth information
+any previous legal names for the person named on the birth certificate (if applicable)
+parents’ information (first names, middle and last names or single names, dates of birth and places of birth)
+A guarantor if the subject is 9 years and older.
+A Visa, Visa Debit, Mastercard or Debit Mastercard.
+Order a birth certificate online
+If you’re having trouble applying online, check to see if your browser supports TLS 1.2.
+If you have not registered the birth of your child and they are less than 1 year old, please use our Newborn Bundle.
+Note: The status of your online application becomes available 1 business day after you submit it. If you did not receive a payment receipt, please contact ServiceOntario after 1 full business day. If you’ve had trouble applying online and have not entered any payment information you will need to start the application process again.
+Order by mail or in-person
+Apply by mail
+Download and complete the application form
+Send it by mail to:
+ServiceOntario
+Office of the Registrar General
+P.O. Box 4600 
+189 Red River Road 
+Thunder Bay, Ontario
+P7B 6L8
+Apply in-person
+Go to one of the following ServiceOntario centres:
+Sheppard and Doris (Toronto) 
+Note: this is the only location that accepts emergency service applications
+Ottawa City Hall (Ottawa)
+Children under the age of 16
+If you are the parent or guardian of a child under the age of 16, you only need the child’s birth certificate with parental information for most purposes, including a passport.
+If you are applying for a passport, make sure to check with Immigration, Refugees and Citizenship Canada for a list of acceptable documents.
+If you already have a certified copy of birth registration, it may be accepted. Please check with the ministry, government agency or the person requesting the document before you order.
+Adoptive parents
+When completing the application for a birth certificate, provide the names of the adoptive parents and the current legal name of the adopted person.
+You cannot apply for a birth certificate with parental information or a certified copy of birth registration unless the original birth registration has been replaced by a substituted birth registration. Please contact the Office of the Registrar General at 807-475-1171 or 807-475-1180 for information about an application for substituted registration on adoption.
+Deceased persons
+If you’re ordering a birth certificate for a person who is deceased, you can only get a certified copy of birth registration.
+When you order the certified copy of birth registration for a deceased person, you need to:
+be the next of kin, executor or estate administrator
+include a death certificate or a funeral director’s proof of death, and any other documentation requested by ServiceOntario
+an Order under the Declarations or Death Act, 2002
+You may submit the application form including all the supplementary documents to ServiceOntario:
+by mail (all documents must be submitted together)
+in-person (all documents must be submitted together)
+You may also submit the application form online and mail the supplementary documents to ServiceOntario separately:
+complete the online application
+write down your online order number 
+submit the documents by mail including the online order number
+Please note: all of the documents you provide must be in French or English or translated by an accredited translator.
+For more information, contact us
+Change or don’t display sex designation
+You can now change your sex designation on your birth registration to one of the following:
+male (M)
+female (F)
+non-binary (X)
+You also have the option to request a birth certificate that does not display the sex designation field. This option does not change your birth registration.
+Learn more about changing or not displaying sex designation.
+Replace a lost, stolen or damaged birth certificate
+You can use the online application to order a replacement birth certificate.
+Emergency service (5 business days including delivery by courier)
+If you need the birth certificate quickly, you can use one of the following options:
+premium online service (within 5 business days)
+in-person emergency service
+Note: You must provide a printed proof of urgency to qualify for an emergency or expedited birth certificate.
+The only location that accepts emergency service applications in person is the ServiceOntario location at Sheppard and Doris (Toronto).
+Emergency service is not available for:
+birth certificates with parental information
+births within the first 16 weeks
+births before 1930 (this may take up to 8 weeks to process)
+Change or correct information on a birth registration/certificate
+You can send a request to the Office of the Registrar General for a registration amendment application form to change information on a birth registration. The amended change will be reflected on any birth certificate or certified copy of the birth registration you apply for in the future. The birth must be currently registered in Ontario to make a change.
+You can submit a request for a registration amendment form online or by phone, and the form will be mailed to you.
+Order a birth search letter
+If you’re looking for a birth record for yourself or someone else, you can request a birth search.
+When ordering a birth search, you will need to provide either:
+a range of years to be searched
+a specific year
+If you provide a specific year, we will conduct a 5-year search — 2 years prior and 2 years after the year you specified. You can request searches for longer periods of time for an additional fee of $15 for every 5-year interval searched.
+You will receive a letter in the mail confirming whether or not a birth is registered that matches the criteria you provided, for the years searched. This letter:
+confirms whether or not a birth is registered or occurred in Ontario
+cannot be used as an identity document
+To request a search
+Go to the Online Certificate Application.
+Select the birth search letter option.
+Indicate a specific year or range of years you would like to search.
+Enter the required information and complete payment.
+Order a birth search letter
+Note: There is no service guarantee or emergency service offered for a search product.
+Cost and delivery
+ | Type of service | Estimated processing and delivery | Cost
+ | Regular online service | 
+15 business days plus delivery by Canada Post. 
+No service guarantees apply.
+ | $15 for every 5-year period searched (example: year 2000 to 2004)
+ | Premium online service | Not available at this time | N/A
+ | In-person emergency service (at 47 Sheppard Avenue East in Toronto only) | Not available at this time | N/A
+ | Mail | 6-8 weeks, mailed to you by Canada Post | $15 for every 5 year period searched (example: year 2000 to 2004)
+Check the status of your application
+You can check the status of your birth certificate application 1 business day after you submit it.
+Certified copy of birth registration
+You may be asked by a government agency or person to submit a certified copy of birth registration.
+Always check with the government agency or person requesting the document to confirm what information they need before ordering a birth certificate or certified copy of birth registration.
+Proof of urgency
+If you have already applied for a birth certificate through the regular online service or by mail and now need your certificate urgently, you may be eligible to expedite your application. An additional fee of $30 per certificate applies.
+To expedite:
+the birth must be registered in Ontario
+you must provide proof of urgency along with your complete and correct application
+Proof of urgency may include:
+documentation of a medical emergency
+a letter confirming new employment
+a letter from a consulate or embassy confirming an appointment
+travel reservations including airline tickets, reservations or travel itinerary
+a letter confirming an appointment for an immigration hearing
+a wedding invitation, where the applicant is a party to the marriage
+a letter from a Registered Education Savings Plan dealer
+To submit your proof of urgency and upgrade your existing application you must:
+Complete and submit Request for certificate services with payment form (Download as PDF).
+Attach your proof of urgency documents and/or supporting documents to the form (for example, court documents) if applicable and submit your form.
+Pay the additional fee of $30.00 per certificate.
+Note: Do not include credit card information in your application form. Once you have completed your form, you will be directed to a payment page to enter your details. 
+This service is only available for urgent requests.
+If your request is not urgent, you may order a birth certificate through the online certificate application or submit your application by mail. 
+Contact us
+If you have any questions or need more information, please call us at:
+Toll-free: 1-800-461-2156 if you’re outside of Toronto but within North America
+416-325-8305 if you’re within the Greater Toronto Area or outside of North America
+TTY: 416-325-3408
+ Related information
+Request for birth certificate form
+Search for adoption records
+Learn about ServiceOntario’s commitment to privacy and security
+ Updated: September 02, 2026
+ Published: September 04, 2012
+ 

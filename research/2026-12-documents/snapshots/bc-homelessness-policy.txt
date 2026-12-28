@@ -1,0 +1,118 @@
+URL: https://www2.gov.bc.ca/gov/content/governments/policies-for-government/bcea-policy-and-procedure-manual/case-administration/homelessness
+Requested: https://www2.gov.bc.ca/gov/content/governments/policies-for-government/bcea-policy-and-procedure-manual/case-administration/homelessness
+Read: 2026-12-28
+HTTP: 200
+
+Homelessness - Province of British Columbia
+Home/British Columbians and our governments/Policies for Government/BCEA Policy and Procedure Manual/Case administration/Homelessness
+More topics
+Case administration
+Individual case administration
+Protection of children
+Homelessness
+Persons fleeing abuse
+Homelessness
+ Last updated on December 8, 2026
+Overview
+The ministry works in partnership with various community services and agencies to provide homeless people with assistance and support services. The objective is to reduce the likelihood of continued homelessness and promote long term housing stability.
+Policy
+Homeless indicator guidelines
+Effective: February 9, 2009
+The homeless indicator assists staff to identify clients who have been homeless, in order to provide appropriate and specialized services. 
+A client will be considered homeless if they have been:
+Living in public spaces, such as living on the streets, in abandoned buildings, or in tent cities and/or a homeless shelter for more than 30 days
+Brought to a ministry office by a BC Housing Outreach Worker through the Homeless Outreach Program
+Procedures
+Expand All | Collapse All
+Homeless indicator
+Effective: February 9, 2009
+The target population for the homeless indicator is chronically homeless people who have been homeless for long periods of time, or who are street entrenched. The homeless indicator should only be selected if the client meets the criteria.
+To determine whether to activate the homeless indicator flag, use the following as a guideline.
+When the homeless indicator flag should be set 
+A client has been:
+Living in public spaces, such as living on the streets, in abandoned buildings, or in tent cities and/or a homeless shelter for more than 30 days
+Brought to a ministry office by a BC Housing Outreach Worker through the Homeless Outreach Program
+Note: If in future the client does meet these criteria, the homeless indicator should be set.
+The homeless indicator should not be set in the following scenarios
+A client is housed or has been living in: 
+Temporary accommodation, for example, staying in a guest room or couch surfing
+Inadequate accommodation such as no running water, no heat, or substandard housing conditions
+Time-limited housing designed to help them transition from being homeless to living in a permanent form of housing, for example, transitional housing or second-stage housing
+Accommodation where tenancy will be terminated within three months of application such as being given notice by the landlord
+A new location because their previous residence became uninhabitable due to a human-caused or natural disaster such as fire or earthquake
+When to remove the homeless indicator
+If the housing situation of a client changes from homeless to any of the above housing scenarios, or if the client received a shelter allowance greater than $75 per month for 12 consecutive months, then the homeless indicator should be removed. 
+Applicants
+During the application process, staff must determine whether an applicant is homeless and set the homeless indicator.
+Existing client cases
+When staff are aware that a recipient has become homeless (based on guidelines above), the homeless indicator must be set. 
+Homeless – application protocol
+Effective: September 1, 2024
+When staff are aware an applicant is homeless or the applicant is accompanied by a BC Housing Outreach Worker through the Homeless Outreach Program, the application process is expedited. Homeless applicants should be seen immediately upon arrival to the office. All homeless applicants should receive the same service delivery whether they are accompanied by a BC Housing Outreach Worker or not.
+Four key application issues
+Eligibility requirements 
+Applicants complete the Application for Assistance. Applicants should have the Application for Assistance completed within the one business day service standard. The orientation is waived and the EAW is to ensure that the information in the orientation is covered. For more information see the policy on application requirements
+Immediate needs assessment (INA) criteria to be applied, applications are expedited (same day)
+Third party checks to be completed prior to issuing, if possible
+Consent to Disclosure of Information forms (HR3189) must be signed for staff to discuss the case with a BC Housing Outreach Worker 
+Income assistance payment, same day service
+Shelter Information forms (HR3037) are to be processed immediately with security and/or pet damage deposits and shelter issued on the same day
+Shelter payments should be made direct to the landlord to ensure the continuity of housing after discussion with the applicant or after careful consideration by staff to administer funds
+If an applicant requires a security and/or pet damage deposit, review security deposit and/or pet security deposit for more information
+When outstanding documentation such as required ID is subsequently submitted, ensure the application process is completed, an eligibility determination is communicated, and applicants are provided the applicable assistance in a timely manner. Review eligibility assessment
+Medical Service Plan coverage is to be provided. For further information, review medical service plan and medical coverage. If applicant is accompanied by a BC Housing Outreach Worker, the Outreach Worker will assist the applicant to connect with doctors to get medical reports or PWD designation application completed 
+Articulate requirements clearly
+ Reporting and follow up to be explained to the applicant, including:
+Identification requirements. Note closed offsite files often have the required ID. Applicants without the required ID can also proceed with the Client Identification Process
+Need to report all changes and the importance of the Monthly Report (HR0081)
+Next month's cheque issue day
+Caseload management
+All cases where the applicant was accompanied by a BC Housing Outreach Worker will be placed on caseload identified by HOM (Homeless Outreach Program)
+BC Housing Outreach Worker must be notified for follow up when clients in the Homeless Outreach Program are not returning to the ministry office for income assistance. A proactive approach to finding or reconnecting the client is optimal
+Close cases if client circumstances are known. For example, they moved to another province or are deceased. If client has a BC Housing Outreach Worker, consult with Outreach Worker prior to closing the case
+If client has not returned to the office for assistance and their circumstances are unknown, allow cases to auto-close after six months of no contact from the client
+Related information
+Expand All | Collapse All
+Acts and regulations
+Employment and Assistance Act
+Section 1, Interpretation
+Section 2, Eligibility of Family Unit
+Employment and Assistance Regulation
+Section 1, Definitions
+Section 28, Amount of income assistance
+Employment and Assistance for Persons with Disabilities Act
+Section 1, Interpretation
+Section 2, Eligibility of Family Unit
+Employment and Assistance for Persons with Disabilities Regulation
+Section 1, Definitions
+Section 24, Amount of disability assistance
+Definitions
+Applicant
+Assistance
+Client
+Income assistance 
+Hardship assistance
+ID
+Immediate need
+Recipient
+Shelter allowance
+Resources
+Rate tables
+All rate tables
+Forms and letters 
+Consent to Disclosure of Information, HR3189
+Monthly Report, HR0081
+Shelter Information, HR3037
+Related links
+Application for assistance
+Application requirements
+Eligibility assessment
+Identification requirements
+Individual case administration 
+Medical Service Plan and medical coverage
+Pet damage deposits
+Security deposits
+Did you find what you were looking for?
+YesNo
+The B.C. Public Service acknowledges the territories of First Nations around B.C. and is grateful to carry out our work on these lands. We acknowledge the rights, interests, priorities, and concerns of all Indigenous Peoples - First Nations, Métis, and Inuit - respecting and acknowledging their distinct cultures, histories, rights, laws, and governments.
+

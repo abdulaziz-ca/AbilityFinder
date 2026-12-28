@@ -1,0 +1,31 @@
+URL: https://www.gov.mb.ca/health/mhsip/registration.html
+Requested: https://www.gov.mb.ca/health/mhsip/registration.html
+Read: 2026-12-28
+HTTP: 200
+
+
+Register for a Manitoba Health Card
+A Manitoba Health Card is essential for accessing health coverage in the province. This page will provide step-by-step instructions on how to register.
+Already have a paper health card and want to request a new plastic one?
+ Click here 
+Follow these steps to register:
+1.
+Check that you are eligible
+ Before applying for coverage, check that you meet the eligibility requirements.
+ View who is eligible
+2.
+Complete the registration form
+ When registering online, you will need to upload copies of your required documents while registering.
+ Register online here 
+ Need help registering?
+ Public Access Computers are available at the following locations:
+ Winnipeg
+ Bilingual Service Centre
+ Main floor, 170 Goulet St, Winnipeg MB
+ Rural areas
+ Contact the city or municipal office in your area, or visit the Bilingual Service Centre nearest you:
+ 51 Rogers St, Notre-Dame-de-Lourdes MB
+ Unit A, 30 Dawson Rd, Ste Anne MB
+ Recreational Centre on Hwy 6, St. Laurent MB
+ 427 Sabourin St, St-Pierre-Jolys MB
+

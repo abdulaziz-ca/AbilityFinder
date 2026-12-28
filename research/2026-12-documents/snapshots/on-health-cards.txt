@@ -1,0 +1,44 @@
+URL: https://www.ontario.ca/page/health-cards
+Requested: https://www.ontario.ca/page/health-cards
+Read: 2026-12-28
+HTTP: 200
+
+
+ ServiceOntario
+Health cards, eligibility and coverage
+You need a health card to get healthcare services covered by the Ontario Health Insurance Plan (OHIP).
+Help shape the future of digital credentials in Ontario
+Ontario is planning to introduce optional digital credentials – secure, digital versions of government-issued licences or cards that a person could store on a mobile device.
+We want your input on how digital credentials could be issued, used and verified.
+Share your feedback through the Ontario Regulatory Registry.
+Submit your comments today.
+Health cards
+Card-holders
+change your address
+change your name
+renew a card
+switch a red-and-white card to a photo card
+replace a lost, stolen, or damaged card
+health card options for Francophones
+cancel a health card
+First card
+apply for a card:
+English
+French
+other languages
+eligibility rules
+OHIP coverage
+Found card
+found a lost health card
+List of documents needed
+To renew, switch, replace, re-apply or apply for the first time.
+Health coverage outside Ontario and for visitors
+Travelling to other Canadian provinces or territories
+Travelling outside Canada
+Longer absences from Ontario
+Refund claims for out-of-province expenses in Canada
+Refund claims for out-of-country expenses
+Visitors are not eligible for OHIP coverage.
+ Updated: December 14, 2026
+ Published: June 14, 2016
+ 

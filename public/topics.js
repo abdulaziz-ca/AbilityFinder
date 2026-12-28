@@ -5,15 +5,19 @@
 
    Section: { id, heading, kind, sources: [{label, url}], body?: [line],
      more?: { summary, lines: [line] }, links?: [{text, url}] } plus, by kind:
+     "facts"                        rows: [{label, lines: [line]}]
      "text"                         body only
      "steps" | "checklist" | "list" items: [line]
      "table"                        columns: [name], rows: [{label, cells: [line]}]
-     "links"                        links only */
+     "links"                        links only
+     "doc"                          what, get, cost?, without, provinces? */
 (function (root, factory) {
   if (typeof module === "object" && module.exports) module.exports = factory();
   else root.AbilityFinderTopics = factory();
 })(typeof globalThis !== "undefined" ? globalThis : this, function () {
   "use strict";
+
+  const INDEX = typeof module === "object" && module.exports ? require("./topicIndex.js") : globalThis.AbilityFinderTopicIndex;
 
   const src = (label, url) => ({ label, url });
   const manual = (label, path) => src(label, `https://manuals.alberta.ca/dia-policy-manual/aish-adap-program-policy/${path}/`);
@@ -42,6 +46,627 @@
   const SETTLE = src("Quebec government: taxes", "https://www.quebec.ca/en/immigration/settle-and-integrate-in-quebec");
   const PROPOSED = "Proposed. Not law yet.";
 
+  // Working while on assistance: facts from research/2026-12-working/WORKING.md only.
+  const bc = (label, page) => src(label, `https://www2.gov.bc.ca/gov/content/${page}`);
+  const BC_POLICY = "governments/policies-for-government/bcea-policy-and-procedure-manual";
+  const onSrc = (label, page) => src(label, `https://www.ontario.ca/${page}`);
+  const ON_DIR = "document/ontario-disability-support-program-policy-directives-income-support";
+  const qcSrc = (label, page) => src(label, `https://www.quebec.ca/famille-et-soutien-aux-personnes/programmes-assistance-sociale-aide-financiere/${page}`);
+  const QC_AMOUNTS = "montants-dates-versements-prestations/montant-prestation-reguliere";
+  const nbPolicy = (label, page) => src(label, `https://www2.gnb.ca/content/gnb/en/departments/social_development/policy_manual/${page}.html`);
+  const peFile = (label, path) => src(label, `https://www.princeedwardisland.ca/sites/default/files/${path}`);
+  const nl = (label, page) => src(label, `https://www.gov.nl.ca/sswb/${page}`);
+  const cpp = (label, page) => cra(label, `services/benefits/publicpensions/cpp-disability-benefit/${page}`);
+
+  const WORK_ROWS = ["You can earn", "Above that", "Report", "Health coverage if work ends your payment", "Coming back"];
+  const WORK_ROWS_FR = ["Vous pouvez gagner", "Au-delà", "Déclarer", "Santé si le travail met fin à votre paiement", "Revenir"];
+  const facts = (values, labels = WORK_ROWS) => values.map((lines, i) => ({ label: labels[i], lines }));
+  const moreSummary = "Example, couples, self-employment, job help and phone";
+  const province = (region, en, fr, heading, rows, lines, phones, guides, sources, extra = {}) => ({
+    id: region.toLowerCase(), region, regionName: { en, fr }, heading, kind: "facts", rows: facts(rows),
+    more: { summary: moreSummary, lines, links: phones }, links: guides, sources, ...extra,
+  });
+  const tel = (text, number) => ({ text, url: `tel:${number}` });
+  const guide = (text, id) => ({ text, guide: id });
+
+  const WORKING = {
+    id: "working-on-assistance",
+    title: "Working while on disability assistance",
+    place: "Canada-wide",
+    lead: "What you can earn, what to report, what happens to health coverage, and how to get back on.",
+    updated: "2026-12",
+    kickerKey: "topic.kickerGuide",
+    related: ["cpp-disability", "cdb-adult"],
+    // Our own suggestions, so no official source is claimed for them.
+    advice: {
+      id: "before", heading: "Before you start or change work",
+      body: ["Tell your worker or program first. Ask for the answer in writing.", "Questions to ask:"],
+      items: ["How much can I earn?", "What do I report, and when?", "What happens to my health, drug and dental coverage?", "How do I come back?"],
+    },
+    sections: [
+      province("AB", "Alberta", "Alberta", "Alberta: AISH and ADAP", [
+        ["AISH: $350 a month of job earnings is not counted, single or with children (July 2026 policy).", "ADAP: $700 a month if single, or $1,100 a month with a dependent child (July 2026 policy)."],
+        ["AISH: every dollar above that is taken off your payment.", "ADAP: your payment goes down gradually."],
+        ["Tell your worker right away about any change in your or your partner’s income or assets.", "Income is also reported monthly or once a year, as assigned."],
+        ["AISH: official pages differ. One says you are moved to ADAP. Another says you get the Alberta Adult Health Benefit. Ask which one you get.", "ADAP: you may get Enduring Health Benefits up to age 65, with conditions."],
+        ["Off less than 24 months, and not because your medical condition changed? Ask about rapid reinstatement."],
+      ], [
+        "Published example: an AISH client earns $200 a month. Their partner, who is not on AISH or ADAP, earns $1,800 a month. All of the $200 and $1,500 a month of the partner’s pay are not counted. The other $300 a month is partly counted.",
+        "Partners cannot share unused exempt amounts.",
+        "Self-employed: some CRA business deductions are used to work out your net earnings.",
+        "Job help: the July 2026 summary lists the employment and training benefit for ADAP only. Official documents differ, so ask.",
+      ], [tel("Application status: 1-877-759-6810", "18777596810"), tel("Online help: 1-877-644-9992", "18776449992")],
+      [{ text: "AISH or ADAP? See the differences", topic: "aish-or-adap" }, guide("AISH guide", "aish"), guide("ADAP guide", "adap")],
+      [EMPLOYMENT, manual("Policy manual: income reporting", "income/income-reporting"), manual("Policy manual: Adult Health Benefit", "benefits/health-benefits/alberta-adult-health-benefit"), manual("Policy manual: Enduring Health Benefits", "benefits/health-benefits/enduring-health-benefits"), manual("Policy manual: rapid reinstatement", "eligibility/rapid-reinstatement")]),
+      province("BC", "British Columbia", "Colombie-Britannique", "British Columbia: PWD disability assistance", [
+        ["$16,200 a year (2026): a single person with the PWD designation.", "$23,400 a year (2026): two adults, one with PWD.", "$32,400 a year (2026): two adults, both with PWD.", "There is no monthly limit."],
+        ["The amount over the yearly limit is taken off your assistance. Your earnings are not reduced."],
+        ["If you earn income or have changes, send monthly report HR0081 by the 5th of the month."],
+        ["Medical Services Only (MSO) can continue medical, no-deductible PharmaCare, dental, optical and some other coverage.", "Under 65, there is an income test: adjusted net family income of $42,000 a year or less.", "If you then go over the test, MSO may continue for one year."],
+        ["With MSO, you may be eligible for assistance again after a job loss or lower income, or when a new earnings year starts.", "A shorter application may be available within six months. The ministry decides.", "Keep sending monthly reports while on MSO."],
+      ], [
+        "Published example: John is single with PWD. He got assistance for 3 months and earned $1,000 each month. He left for 3 months for a job outside B.C. He came back with 6 months left in the year. What he had already earned counts. His limit is then $9,150 for the rest of that year (2026).",
+        "Starting partway through a year, the limit is based on the months left.",
+        "First time on disability assistance? There is a one-month wait before this exemption, unless you got income assistance in at least one of the six months before.",
+        "No separate amount for children is listed. No 2027 amounts are shown.",
+        "Self-employment Program: some business costs and assets are not counted.",
+        "A confirmed job supplement may help with transportation and work items for a job that lets the family leave assistance. No amount is published.",
+      ], [tel("Ministry: 1-866-866-0800", "18668660800")], [guide("BC Disability Assistance guide", "bc-disability-assistance-pwd")], [
+        bc("BC: annual earnings exemption", "family-social-supports/services-for-people-with-disabilities/disability-assistance/on-disability-assistance/annual-earnings-exemption"),
+        bc("BC policy: income exemptions", `${BC_POLICY}/eligibility/income-treatment-and-exemptions`),
+        bc("BC policy: Medical Services Only", `${BC_POLICY}/health-supplements-and-programs/medical-services-only`),
+        bc("BC policy: streamlined application", `${BC_POLICY}/application-and-intake/streamlined-application`),
+        bc("BC policy: confirmed job supplement", `${BC_POLICY}/general-supplements-and-programs/confirmed-job-supplement`),
+        bc("BC policy: employability supports", `${BC_POLICY}/eppe/employability-supports`),
+      ]),
+      province("SK", "Saskatchewan", "Saskatchewan", "Saskatchewan: SAID", [
+        ["$7,500 a calendar year: single.", "$8,700 a year: couples.", "$9,500 a year: families.", "In effect since April 1, 2025. It is prorated in the year you become eligible."],
+        ["SAID goes down one dollar for each dollar above the yearly limit."],
+        ["Report income by the 10th of the month after it is paid. If late, the next month’s benefits may be held back."],
+        ["Coverage after leaving SAID for work is not published."],
+        ["If you already did a Disability Impact Assessment, you do not need a new one. You still must meet the money rules. No time limit is stated."],
+      ], [
+        "Published example: a single person who becomes eligible in April has a $5,625 exemption until December 31 of that year.",
+        "Families with children earning more than $500 a month can apply for the Saskatchewan Employment Incentive.",
+        "The Employment and Training Benefit can cover supplies to start a job or attend training. No amount is published.",
+        "Self-employment rules are not published on the pages we read.",
+      ], [tel("SAID: 1-888-567-7243", "18885677243"), tel("TTY: 1-866-995-0099", "18669950099")], [guide("SAID guide", "sk-said")], [
+        src("Saskatchewan: SAID earned income questions (PDF)", "https://publications.saskatchewan.ca/api/v1/products/104001/formats/115679/download"),
+        src("Saskatchewan: income support for people with disabilities", "https://www.saskatchewan.ca/residents/family-and-social-support/people-with-disabilities/income-support-for-people-with-disabilities"),
+        src("Saskatchewan: rates and contacts (PDF)", "https://publications.saskatchewan.ca/api/v1/products/69228/formats/76951/download"),
+      ]),
+      province("MB", "Manitoba", "Manitoba", "Manitoba: Supports for Persons with Disabilities (MSPD) and EIA", [
+        ["MSPD: up to $12,000 a year of net earnings for each person, to a maximum of $18,000 a year per household, is not counted (regulation current since October 1, 2026).", "EIA: the first $200 a month of net earnings, plus 30% of the rest, is not counted. The page gives no effective date."],
+        ["MSPD: benefits go down one dollar for each dollar over the limit.", "EIA: the other 70% lowers your benefit."],
+        ["MSPD: report any important change right away. No monthly earnings date is published.", "EIA: fill in the monthly Income Declaration Statement after your last pay of the month."],
+        ["MSPD: health benefits for 24 months after you leave, if you have no other coverage.", "EIA: the Rewarding Work Health Plan gives drug, dental and optical benefits for up to two years to eligible clients and children who move to work."],
+        ["No quick way back is published for MSPD or EIA."],
+      ], [
+        "Published MSPD example: earning $1,000 a month for 12 months never reduces benefits. Earning $2,000 a month, reductions start after six months.",
+        "MSPD does not count the earnings of children in full-time school.",
+        "MSPD also allows for essential work costs, including child care and work clothing.",
+        "MSPD self-employment program: business income is not counted for up to 44 weeks in a row, if what is left after expenses goes back into the business. Up to 8 more weeks, once per household.",
+      ], [tel("MSPD: 1-877-830-1044", "18778301044"), tel("EIA: 1-855-944-8111", "18559448111")], [guide("MSPD guide", "mb-supports-persons-disabilities"), guide("EIA guide", "mb-eia")], [
+        src("Manitoba: MSPD regulation", "https://web2.gov.mb.ca/laws/regs/current/164-2022.php"),
+        src("Manitoba: MSPD plain language guide (PDF)", "https://www.gov.mb.ca/fs/manitobasupports/_files/disp-regulation-plain-language.pdf"),
+        src("Manitoba: about MSPD", "https://www.gov.mb.ca/fs/manitobasupports/about/index.html"),
+        src("Manitoba: EIA for people with disabilities", "https://www.gov.mb.ca/fs/eia/eia_disability.html"),
+        src("Manitoba: MSPD contacts", "https://www.gov.mb.ca/fs/manitobasupports/contact/index.html"),
+      ]),
+      province("ON", "Ontario", "Ontario", "Ontario: ODSP", [
+        ["The first $1,000 a month of net earnings, for each family member with a disability, is not counted.", "25% of net earnings above $1,000 a month is not counted either.", "Other adults: $200 a month plus 50% of the rest.", "Children under 18 and full-time students: not counted.", "In effect since February 1, 2023."],
+        ["For a person with a disability, 75% of net earnings above $1,000 a month is taken off income support."],
+        ["Report by the 7th day of the following month. Missing it can stop payments and benefits for a time."],
+        ["The Transitional Health Benefit can continue drug, dental, vision and some mobility device coverage, unless an employer gives similar coverage.", "If your health costs are high, the Extended Health Benefit is checked first. You do not get both."],
+        ["With rapid reinstatement, there is no new disability decision. You must still meet the money and other rules.", "Why you left and how long you were away do not matter for this. A medical review may come later. It is not for people removed after a medical review."],
+      ], [
+        "Published example: gross pay of $2,100 a month, payroll deductions, child support taken from pay and $400 a month of disability work costs. After the ODSP rules, $356 a month is counted.",
+        "Published self-employment example: Nancy averages $1,200 a month of net profit and gets $1,178 a month from ODSP, a total of $2,378 a month.",
+        "Self-employment income is averaged over the year.",
+        "Work-Related Benefit: up to $100 a month for each eligible family member.",
+        "Start-up costs: up to $500 in a 12-month period for each eligible family member.",
+        "Disability work costs: up to $1,000 a month can be deducted.",
+        "Child care: licensed care in full. Unlicensed care up to $600 per child in a 12-month period.",
+        "Leaving for work: a $500 Employment Transition Benefit may be paid once in 12 months.",
+      ], [tel("ServiceOntario: 1-888-789-4199", "18887894199")], [guide("ODSP guide", "odsp"), guide("ODSP employment supports guide", "on-odsp-employment-supports")], [
+        onSrc("Ontario: working and earning on ODSP", "page/working-and-earning-ontario-disability-support-program"),
+        onSrc("ODSP directive: deductions", `${ON_DIR}/53-deductions`),
+        onSrc("ODSP directive: self-employment", `${ON_DIR}/54-self-employment`),
+        onSrc("ODSP directive: transitional health", `${ON_DIR}/919-transitional`),
+        onSrc("ODSP directive: extended health", `${ON_DIR}/910-extended-health`),
+        onSrc("ODSP directive: rapid reinstatement", `${ON_DIR}/13-rapid-reinstatement`),
+        onSrc("Ontario: ODSP health and disability benefits", "page/ontario-disability-support-program-health-and-disability-benefits"),
+      ]),
+      {
+        id: "qc", region: "QC", regionName: { en: "Quebec", fr: "Québec" }, lang: "fr", kind: "facts",
+        heading: "Québec : solidarité sociale et revenu de base",
+        note: "This section is in French, like our Quebec guides.",
+        rows: facts([
+          ["Solidarité sociale : 200 $ par mois (un adulte) ou 300 $ par mois (deux adultes), en revenus de travail nets (règlement à jour au 1er septembre 2026).", "Revenu de base : 16 536 $ par année, par adulte (2027)."],
+          ["Solidarité sociale : l’excédent est retiré de la prestation. Un supplément de 25 % de l’excédent est ajouté si au moins 1 $ par mois de prestation reste à verser.", "Revenu de base : chaque dollar au-dessus de 16 536 $ par année réduit la prestation de l’année suivante de 55 cents."],
+          ["Solidarité sociale : avisez le ministère avec diligence de tout changement. Aucune date fixe n’est publiée.", "Revenu de base : transmettez votre déclaration de revenus au plus tard le 31 octobre de chaque année."],
+          ["Solidarité sociale : les services dentaires et pharmaceutiques peuvent continuer jusqu’à 48 mois consécutifs, à certaines conditions.", "Revenu de base : pendant que vous le recevez, vous pouvez garder votre carnet de réclamation. La règle après une sortie due au travail n’est pas publiée."],
+          ["Solidarité sociale : aucun retour accéléré n’est nommé sur les pages lues.", "Revenu de base : vous pouvez demander une réadmission. La condition des 66 mois n’est plus requise. Aucune limite de temps n’est indiquée."],
+        ], WORK_ROWS_FR),
+        more: { summary: "Exemple, couples, travail autonome, aide à l’emploi et téléphone", lines: [
+          "Exemple publié : une personne seule reçoit 1 356 $ par mois et gagne 360 $ par mois. On retire 160 $, puis on ajoute 40 $. La prestation est de 1 236 $ par mois.",
+          "Revenu de base : chaque adulte d’un couple a son propre montant. Les revenus du conjoint au-delà de 31 854 $ par année (2027) peuvent réduire le montant.",
+          "Aucun montant pour les enfants n’est indiqué dans ces règles sur le travail.",
+          "Revenu de base : une baisse du revenu annuel de 50 % ou plus, sur au moins 2 mois, peut servir à refaire le calcul.",
+          "Travail autonome : les revenus nets sont établis selon la méthode de la comptabilité d’exercice.",
+          "Supplément à la prime au travail : au plus 12 mois consécutifs, pour chaque mois avec un revenu de travail de 200 $ ou plus. Il faut avoir reçu de l’aide pendant 24 des 30 derniers mois et être admissible à la prime au travail. Le montant n’a pas été lu.",
+        ], links: [tel("Téléphone : 514 873-4000", "5148734000"), tel("Sans frais : 1 877 767-8773", "18777678773")] },
+        links: [guide("Guide : solidarité sociale", "qc-solidarite-sociale"), guide("Guide : revenu de base", "qc-revenu-base")],
+        sources: [
+          src("Règlement sur l’aide aux personnes et aux familles", "https://www.legisquebec.gouv.qc.ca/fr/document/rc/A-13.1.1,%20r.%201"),
+          src("Loi sur l’aide aux personnes et aux familles", "https://www.legisquebec.gouv.qc.ca/fr/document/lc/A-13.1.1"),
+          qcSrc("Montants : solidarité sociale", `${QC_AMOUNTS}/montants-prestations-programme-solidarite-sociale`),
+          qcSrc("Montants : revenu de base", `${QC_AMOUNTS}/montants-prestations-programme-revenu-base`),
+          qcSrc("Programme de revenu de base", "presentation-programmes-aide-financiere/programme-revenu-base"),
+          qcSrc("Supplément à la prime au travail", "presentation-programmes-aide-financiere/supplement-prime-travail"),
+        ],
+      },
+      province("NB", "New Brunswick", "Nouveau-Brunswick", "New Brunswick: Social Assistance and Extended Benefits", [
+        ["Extended Benefits (certified blind, deaf or disabled) or Transitional Assistance: the first $500 a month of household wages, plus 50% of the rest, is not counted (regulation current to October 1, 2026)."],
+        ["The other 50% of the rest is taken off your monthly cheque."],
+        ["Start reporting wages right away. Send pay stubs before the 21st of each month.", "Extended Benefits: monthly reports are only for those earning over $500 a month."],
+        ["Leaving for long-term or permanent work with no other coverage: the health card should be extended for 12 months, renewable to 36 months."],
+        ["The wage exemption applies if you apply again within 30 days of being a Basic Assistance client. It is not clear that this covers Extended Benefits.", "No rapid reinstatement is published."],
+      ], [
+        "Published example at the Transitional rate: a single person earns $650 a month. $575 is not counted. $75 comes off a $675 monthly cheque, leaving $600.",
+        "The exemption is not for new applicants.",
+        "Self-employed and certified blind, deaf or disabled: your case manager must approve a case plan. One time only, business income is not counted during three of the first twelve months. Expenses up to 50% of income are subtracted. Businesses with employees or partners are not eligible.",
+        "Some career programs have an extended dental plan, with a fee.",
+        "Job start-up help: the work services page could not be read by us.",
+      ], [], [guide("New Brunswick Social Assistance guide", "nb-social-assistance")], [
+        nbPolicy("NB policy: wage exemptions", "assets_and_income/content/wage_exemptions"),
+        nbPolicy("NB policy: reporting wages", "assets_and_income/content/wages_"),
+        nbPolicy("NB policy: health card", "benefits/content/health_card"),
+        nbPolicy("NB policy: self-employment", "assets_and_income/content/self_employed"),
+        nbPolicy("NB policy: special benefits", "benefits/content/special_benefits"),
+        src("New Brunswick: regulation 95-61", "https://laws.gnb.ca/en/document/cr/95-61"),
+      ]),
+      province("NS", "Nova Scotia", "Nouvelle-Écosse", "Nova Scotia: Income Assistance", [
+        ["For you and your spouse each: the first $350 a month of earnings is not counted.", "Then 75% from $350 to $500, 50% from $500 to $750, and 25% over $750 a month is not counted.", "Supported employment (disability, needing ongoing support): the first $450 a month, then 75% to $500, 50% to $750, and 25% above."],
+        ["The part of your earnings that is not exempt lowers your payment."],
+        ["Report changes right away, or before if you know. Send the monthly Income Statement."],
+        ["Transitional Pharmacare: drug coverage for up to one year after you stop being financially eligible, if there is no other drug plan.", "Dental coverage after leaving is not published."],
+        ["No quick way back is published.", "When you first become eligible, earned income counts in full."],
+      ], [
+        "Published examples, with $700 a month of assistance: $350 a month in wages gives a total of $1,050 a month. $1,000 a month in wages gives $1,350 a month.",
+        "Child care, transportation and special needs amounts are added to your cheque first.",
+        "A training allowance: the first $150 a month is not counted.",
+        "Self-employment in your employment plan: net business income may not be counted for up to the first 18 months.",
+        "A 2026 rule adds an exemption of up to $3,000 a year for some high-demand work.",
+      ], [tel("Income Assistance: 1-877-424-1177", "18774241177")], [guide("Nova Scotia Income Assistance guide", "ns-income-assistance")], [
+        src("Nova Scotia: assistance regulations", "https://novascotia.ca/just/regulations/regs/esiaregs.htm"),
+        src("Nova Scotia: policy manual (PDF)", "https://novascotia.ca/coms/employment/documents/ESIA_Program_Policy_Manual.pdf"),
+        src("Nova Scotia: information for clients", "https://novascotia.ca/coms/employment/income_assistance/information-for-clients.html"),
+        src("Nova Scotia: employment incentives", "https://novascotia.ca/coms/employment/employment_services/incentives.html"),
+      ]),
+      province("PE", "Prince Edward Island", "Île-du-Prince-Édouard", "Prince Edward Island: Assured Income and Social Assistance", [
+        ["Assured Income: the first $500 a month of earnings, plus 30% of the rest, is not counted (policy revised April 1, 2022).", "Social Assistance, a different program: $250 a month plus 30% if single, or $400 a month plus 30% with dependants or a spouse (regulation current to March 1, 2025)."],
+        ["The remaining 70% counts against your payment."],
+        ["Report all earned income to your AccessAbility Support Coordinator. Report changes right away.", "No fixed monthly date is published."],
+        ["Not published on the pages we read.", "The AccessAbility Supports handbook page could not be read by us."],
+        ["If payment was suspended for 30 days or less, it can be restarted without a new application.", "A quick way back after leaving for work is not published."],
+      ], [
+        "Published example: John earns $700 a month. $560 of it is not counted.",
+        "Earnings of dependent children are not counted for Assured Income.",
+        "Self-employment expenses are deducted.",
+        "A job start-up benefit is not published.",
+      ], [tel("AccessAbility Supports: 1-877-569-0546", "18775690546")], [guide("AccessAbility Supports guide", "pe-accessability-supports"), guide("PEI Social Assistance guide", "pe-social-assistance")], [
+        peFile("PEI policy: income exemptions (PDF)", "publications/4.4_income_exemptions.pdf"),
+        peFile("PEI: social assistance regulations (PDF)", "legislation/s04-3g-social_assistance_act_regulations.pdf"),
+        peFile("PEI: AccessAbility Supports booklet (PDF)", "publications/aasbooklet.pdf"),
+      ]),
+      province("NL", "Newfoundland and Labrador", "Terre-Neuve-et-Labrador", "Newfoundland and Labrador: Income Support", [
+        ["This is a pilot (revised August 2025). The first $150 a month is not counted.", "Then 75% from $151 to $225, 50% from $226 to $300, and 25% from $301 a month is not counted.", "Households needing supportive services: the first $250 a month is not counted."],
+        ["The part of your earnings that is not exempt lowers Income Support."],
+        ["Report job earnings each month."],
+        ["Drug card for 12 months, for you and your family. A government flyer says up to 80% drug coverage may be possible after that.", "Dental coverage is not published."],
+        ["If earnings are above your needs, your file is still checked for 90 days. After that, you must apply again if the job ends or income drops."],
+      ], [
+        "Start work and you get 60 days of both pay and Income Support. This can happen up to two times in 12 months. It applies to work started on or after December 1, 2023.",
+        "Single parents are also assessed for the Earned Income Supplement.",
+        "Job Start benefit: $250, up to two times a year.",
+        "Continuation bonuses for unbroken work: $250 at 6 months, $500 at 12 months and $1,000 at 24 months.",
+        "Employment Stability Assistance: up to $1,000 if a money emergency may stop you working (flyer, November 2025).",
+        "The Newfoundland and Labrador Disability Benefit, up to $400 a month since July 2025, is not counted as income.",
+        "No worked example of a whole payment is published.",
+      ], [tel("Income Support: 1-877-729-7888", "18777297888")], [guide("Newfoundland Income Support guide", "nl-income-support")], [
+        nl("NL policy: enhanced earnings exemptions (PDF)", "policymanual/files/Enhanced-Earnings-Exemptions-and-Overlap-1.pdf"),
+        nl("NL: moving into the workforce (PDF)", "files/November-Moving-Into-The-Workforce.pdf"),
+        nl("NL: Income Support", "income-support/overview/"),
+        nl("NL policy: exempt income (PDF)", "policymanual/files/policymanual-pdf-is-assess-exempt-income.pdf"),
+        nl("NL: Disability Benefit", "newfoundland-and-labrador-disability-benefit/"),
+      ]),
+      {
+        id: "federal", heading: "Federal benefits", kind: "list",
+        items: [
+          "CPP disability: if you return to work and earn over $7,400 before tax in 2026, contact Service Canada.",
+          "CPP disability: report school or volunteering of more than 15 hours a week for 4 months or longer.",
+          "Work trial: you may be able to get CPP disability for 3 months after returning to regular work.",
+          "Automatic reinstatement: if benefits stopped less than 2 years ago. Ask within 1 year of the month you stopped work, volunteering or school because of your disability.",
+          "Fast-track reapplication: up to 5 years after benefits stopped, if you worked longer than 2 years. The same medical and other rules apply.",
+          "Vocational rehabilitation is voluntary. Your regular CPP disability continues during it.",
+          "Canada Disability Benefit, July 2026 to June 2027: up to $10,210 a year of working income is exempt if you are single. With a spouse or partner, up to $14,294 a year combined.",
+          "Above that, the Canada Disability Benefit goes down only once family net income passes its limit.",
+          "Several programs can each have their own rules. Ask each one.",
+        ],
+        links: [tel("CPP: 1-800-277-9914", "18002779914"), guide("CPP disability guide", "cpp-disability"), guide("Canada Disability Benefit guide", "cdb-adult")],
+        sources: [
+          cpp("CPP disability: while you get it", "receive-benefits.html"),
+          cpp("CPP disability: reinstatement", "reinstatement.html"),
+          cpp("CPP disability: vocational rehabilitation", "vocational-rehabilitation.html"),
+          cra("Canada Disability Benefit: amount", "services/benefits/disability/canada-disability-benefit/amount.html"),
+          cra("Service Canada: CPP contacts", "employment-social-development/corporate/contact/cpp.html"),
+        ],
+      },
+      {
+        id: "unclear", heading: "Not clear or not published", kind: "list",
+        items: [
+          "Alberta: official pages differ on AISH health coverage after earnings end the payment.",
+          "Saskatchewan: health coverage after work, self-employment rules and start-up amounts are not published.",
+          "Manitoba: no quick way back, and no monthly reporting date for MSPD.",
+          "Quebec: the solidarity amounts page does not state its year. The base income partner limit differs between the page (2027) and the regulation (2026).",
+          "New Brunswick: the work services page could not be read by us.",
+          "Nova Scotia: one government page still shows older exempt amounts. We use the regulation.",
+          "Prince Edward Island: health coverage and quick return are not published.",
+          "Newfoundland and Labrador: the regulation still shows older amounts than the pilot.",
+          "The CPP disability earnings limit for 2027 is not published.",
+        ],
+        sources: [PROGRAMS, src("Nova Scotia: employment incentives", "https://novascotia.ca/coms/employment/employment_services/incentives.html"), cpp("CPP disability: while you get it", "receive-benefits.html")],
+      },
+    ],
+  };
+
+  // "Papers programs ask for". Facts: research/2026-12-documents/DOCUMENTS.md.
+  const link = (label, url) => src(label, url);
+  const canada = (label, path) => src(label, `https://www.canada.ca/en/${path}`);
+  const isc = (label, id) => src(label, `https://www.sac-isc.gc.ca/eng/${id}`);
+  const bcgov = (label, path) => src(label, `https://www2.gov.bc.ca/gov/content/${path}`);
+  const gnl = (label, path) => src(label, `https://www.gov.nl.ca/${path}`);
+  const ontario = (label, page) => src(label, `https://www.ontario.ca/page/${page}`);
+  const by = (map) => Object.entries(map).map(([region, lines]) => ({ region, lines }));
+  const UNREAD = "We could not read the official page. Ask the province.";
+  const ASK = "Ask the program if it accepts another paper instead.";
+
+  const CRA_NOA = canada("CRA: notice of assessment", "services/taxes/income-tax/personal-income-tax/after-you-file/noa-nor.html");
+  const CRA_INCOME = canada("CRA: proof of income statement (page dated 2019)", "revenue-agency/services/e-services/digital-services-individuals/a-proof-income-statement-option-print.html");
+  const CRA_NOFIXED = canada("CRA: if you have no fixed home", "revenue-agency/services/tax/individuals/segments/housing-insecurity.html");
+  const BC_ATTEST = link("ICBC: help from a non-profit with ID or an address", "https://www.partners.icbc.com/driver-services/secondary-id-alternative-address-attestation");
+  const AB_CERT = link("Alberta identity certification tip sheet (undated, older)", "https://open.alberta.ca/dataset/a1a9c381-2fa2-41f2-9ee9-1359ea622a2a/resource/d69b0438-06d8-4fed-8964-36278e57d667/download/homelessness-identity-certification-process-tipsheet.pdf");
+  const MB_ID = link("Manitoba: identification card", "https://www.mpi.mb.ca/how-to-apply-for-an-identification-card/");
+  const NL_DOCS = gnl("Newfoundland and Labrador: identification papers", "motorregistration/new-drivers/identification-documentation/");
+  const SIN_APPLY = canada("Service Canada: apply for a SIN", "employment-social-development/services/sin/apply.html");
+  const CPP_PRO = canada("Service Canada: CPP disability, medical professionals", "services/benefits/publicpensions/cpp-disability-benefit/medical-professionals.html");
+
+  const DOCUMENTS = {
+    id: "documents",
+    title: "Papers programs ask for",
+    place: "Canada-wide",
+    lead: "What each paper is, how to get it, and what to ask if you do not have it. Each program decides which papers it takes.",
+    updated: "2026-12",
+    kickerKey: "topic.kickerGuide",
+    related: [],
+    sections: [
+      {
+        id: "tax-notice", heading: "Notice of assessment or proof of income", kind: "doc",
+        what: "A notice of assessment is the Canada Revenue Agency’s (CRA) summary of your tax return. A proof of income statement is a simpler version.",
+        get: [
+          "Online: sign in to your CRA account to view or print your notices.",
+          "Proof of income statement: in your account, open “Tax returns”, then “Proof of income statement”.",
+          "Paper notice by mail: call the CRA at 1-800-959-8281.",
+          "Proof of income by mail: use the CRA automated line. Have your SIN, name, birth date, address and line 15000 from your latest assessment.",
+        ],
+        cost: ["A mailed proof of income statement can take up to 10 days."],
+        without: [
+          "Not filed yet? You need to file every year to keep getting benefit and credit payments.",
+          "Free tax clinics help people with a modest income. The suggested limit for one person is $40,000 of family income a year.",
+          "Bring government photo ID and your SIN or temporary SIN to a clinic. In Quebec, clinics run through the Income Tax Assistance – Volunteer Program.",
+          "No SIN? If Service Canada cannot issue one, the CRA may give you a temporary tax number.",
+          "Ask the program if it accepts a proof of income statement or another paper instead.",
+        ],
+        links: [{ text: "Tax-time checklist and free tax clinics", topic: "tax-time" }, { text: "CRA: 1-800-959-8281", url: "tel:18009598281" }],
+        sources: [CRA_NOA, CRA_INCOME, CRA_NOFIXED,
+          canada("CRA: free tax clinics", "revenue-agency/services/tax/individuals/community-volunteer-income-tax-program/need-a-hand-complete-your-tax-return.html")],
+      },
+      {
+        id: "address", heading: "Proof of address", kind: "doc",
+        what: "A paper that shows where you live.",
+        get: [
+          "Read the program’s own list first. Each program chooses what it takes.",
+          "Programs in our guides often name a utility or phone bill, lease or rent receipt, photo card, government mail, bank statement or property tax bill.",
+          "Ask how recent it must be, and if a post office box is allowed. Some programs have limits.",
+        ],
+        without: [
+          "CRA mail: with no permanent home, you can use a temporary address, such as a shelter or a friend’s address.",
+          "B.C. photo ID: with no fixed address, a registered non-profit may let you use its address.",
+          "Alberta ID card: an older, undated tip sheet describes help through approved homeless-serving agencies. You still pay for the card. Ask if it still runs.",
+          "Manitoba ID card: a Guarantor Declaration may be accepted instead.",
+          "Newfoundland and Labrador licence or ID: complete a Guarantor Declaration.",
+          "Living with family? The pages we read do not cover it. Ask the program what it accepts.",
+        ],
+        sources: [CRA_NOFIXED, BC_ATTEST, AB_CERT, MB_ID, NL_DOCS],
+      },
+      {
+        id: "photo-id", heading: "Photo ID if you do not drive", kind: "doc",
+        what: "A provincial card with your photo, for people without a driver’s licence.",
+        get: [
+          "Open your province below for where to apply and the fee.",
+          "Before you go, ask what proof of identity and address to bring.",
+        ],
+        provinces: by({
+          AB: ["Alberta ID card, at a registry agent. Government fee $10 a year, up to $50 for 5 years, plus a service charge of $6.30 to $9.45.", "Replacement: $20 plus $13.65. It arrives by mail within 3 weeks."],
+          BC: ["B.C. Identification card, at an ICBC office. $35 new. $15 to renew, replace, or if you are 65 or older.", "Renewal is free on income or disability assistance. On assistance? Ask your worker about the identification supplement."],
+          SK: ["SGI photo ID, at a motor licence issuer. The first card is free if you never had one or a licence. Renewal $15.", "A replacement is free. Free at 65 or older. It can take up to 2 weeks."],
+          MB: ["Manitoba Identification Card, at an Autopac agent. $20, or $10 to replace. The fee may be waived: ask.", "It is mailed within 10 business days."],
+          ON: ["Ontario Photo Card, at ServiceOntario. Age 16 or older with no driver’s licence. $35, or $10 to replace.", "It is mailed within 4 to 6 weeks."],
+          QC: ["We could not read the official page about a photo card. Ask the SAAQ."],
+          NB: ["Photo identification card, at a Service New Brunswick centre. Any resident of any age. $48, or $15 to replace.", "It arrives in about 14 days."],
+          NS: ["Photo ID card. Apply in person. $17.70. Confirm the fee: the official page looks old.", "It arrives within 14 days."],
+          PE: [UNREAD],
+          NL: ["Photo ID card. Book an appointment at Motor Registration.", "The fee list shows $25 and $16. Confirm the fee: it is not clear which applies to you."],
+        }),
+        without: [
+          "B.C.: if getting a second ID would be an undue hardship, a registered non-profit may vouch for you. It must have known you 6 months, or had one substantial contact with you.",
+          "Alberta: ask a homeless-serving agency about identity certification. The tip sheet is older and undated.",
+          "Manitoba: a Guarantor Declaration may be accepted if you have no paper with your photo or address.",
+          "Newfoundland and Labrador: a Guarantor Declaration is used when you have no paper with your photo or address.",
+          ASK,
+        ],
+        sources: [
+          link("Alberta: get an ID card", "https://www.alberta.ca/get-id-card"),
+          link("Alberta registry fees (PDF)", "https://open.alberta.ca/dataset/4883fcbd-8a22-400f-80d0-89f590100a9b/resource/b012651f-1677-40fc-8f97-5107111b3534/download/sartr-registry-agent-product-catalogue-2026-10.pdf"),
+          AB_CERT,
+          link("B.C. identification card fees", "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/334_91"),
+          bcgov("B.C.: identification supplement", "governments/policies-for-government/bcea-policy-and-procedure-manual/general-supplements-and-programs/identification-supplement"),
+          BC_ATTEST,
+          link("SGI: photo ID", "https://sgi.sk.ca/photo-id"),
+          MB_ID,
+          ontario("Ontario Photo Card", "ontario-photo-card"),
+          link("New Brunswick: photo ID card", "https://www.gnb.ca/en/topic/driving-transportation/driving-licensing/photo-id.html"),
+          link("Nova Scotia: photo ID card (older page)", "https://novascotia.ca/sns/paal/RMV/paal275.asp"),
+          gnl("Newfoundland and Labrador: photo ID card", "motorregistration/new-drivers/photo-identification-card/"),
+          gnl("Newfoundland and Labrador fees (PDF)", "motorregistration/files/drivers-fees.pdf"),
+          NL_DOCS,
+        ],
+      },
+      {
+        id: "sin", heading: "Social Insurance Number (SIN)", kind: "doc",
+        what: "A 9-digit number you need to work in Canada or use government programs.",
+        get: [
+          "Have one already? Sign in to My Service Canada Account to view and print it. It is also on tax returns and T4 slips.",
+          "No SIN, or need a Confirmation of SIN letter? Apply online, by mail or in person.",
+          "Born in Canada: bring a provincial birth certificate and a second ID. Other papers depend on your status.",
+          "For the paper form, call 1-866-274-6627.",
+        ],
+        cost: ["No fee. In person, if everything is in order, you get your SIN during the visit and keep your papers.", "The pages we read give no time for online or mail applications."],
+        without: [
+          "Keep your SIN letter or card somewhere safe, not in your wallet or bag. It is not ID.",
+          "Give your SIN by phone only if you made the call and know the law requires it.",
+          "You do not have to give it to rent a home, apply for a credit card or fill out a job application.",
+          "A new number is issued only with clear proof that yours was used for fraud.",
+          "Ask the program if it needs your SIN, and if there is another way.",
+        ],
+        links: [{ text: "Call Service Canada about a SIN: 1-866-274-6627", url: "tel:18662746627" }],
+        sources: [
+          canada("Service Canada: Social Insurance Number", "employment-social-development/services/sin.html"),
+          SIN_APPLY,
+          canada("Service Canada: lost SIN", "employment-social-development/services/sin/lost.html"),
+          canada("Service Canada: protect your SIN", "employment-social-development/services/sin/protection.html"),
+        ],
+      },
+      {
+        id: "birth-certificate", heading: "Birth certificate", kind: "doc",
+        what: "A paper from the province where you were born, showing your name and birth date.",
+        get: [
+          "Order it from the province where you were born, not where you live now.",
+          "Open that province below.",
+        ],
+        provinces: by({
+          AB: ["Order online or at a registry agent. $20 government fee, plus an agent fee."],
+          BC: ["$27 by mail, or $60 by courier. 4 to 6 weeks for regular service.", "The fee may be waived to avoid undue hardship: ask."],
+          SK: ["eHealth Saskatchewan. $35 for the short form, $40 for the long form. Check its current processing date."],
+          MB: ["Vital Statistics. $30 for each certificate. Check its current processing time."],
+          ON: ["$25 first certificate, $35 replacement. 15 business days plus mail.", "A 2023 report describes a fee waiver through community partners. Ask if it still runs."],
+          QC: ["Directeur de l’état civil. $38.50 online, $55 by mail. 10 business days plus delivery."],
+          NB: ["$40 online, $45 in person or by mail."],
+          NS: ["$33 short form, $39.90 long form. 4 to 6 weeks."],
+          PE: [UNREAD],
+          NL: ["$35, or $30 online."],
+        }),
+        without: ["Born outside Canada? Ask the program what proof of age it takes.", ASK],
+        sources: [
+          link("Alberta: order a birth certificate", "https://www.alberta.ca/order-birth-certificate"),
+          bcgov("B.C.: birth certificates", "life-events/births/birth-certificates"),
+          link("B.C. fee rules", "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/69_82"),
+          link("eHealth Saskatchewan: birth certificates", "https://www.ehealthsask.ca/residents/birth-marriage-death-certificates/birth-certificates"),
+          link("Manitoba Vital Statistics fees", "https://vitalstats.gov.mb.ca/fees_and_services.html"),
+          ontario("Ontario: birth certificate", "get-or-replace-ontario-birth-certificate"),
+          ontario("Ontario poverty reduction report, 2023 (fee waiver)", "poverty-reduction-strategy-2023-annual-report"),
+          link("Quebec civil status fees 2026-2027 (PDF)", "https://etatcivil.gouv.qc.ca/publications/Tableau%20des%20tarifs%202026-2027.pdf"),
+          link("New Brunswick: birth certificate", "https://www.gnb.ca/en/topic/family-home-community/vital-statistics/birth-certificate.html"),
+          link("Nova Scotia: apply for a birth certificate", "https://www.novascotia.ca/apply-birth-certificate"),
+          gnl("Newfoundland and Labrador: birth certificate", "gs/birth/birth-certificate/"),
+        ],
+      },
+      {
+        id: "status-papers", heading: "Citizenship, permanent resident or Indian Status papers", kind: "doc",
+        what: "Proof of your citizenship, permanent residence or Indian Status.",
+        get: [
+          "Citizenship certificate: apply online or on paper. $75.",
+          "Permanent resident card: apply through the Permanent Residence Portal. $50.",
+          "Secure status card: apply at a regional office or by mail. If yours is lost or damaged, call Public Enquiries.",
+          "Older Certificate of Indian Status card lost or damaged: contact your First Nations office.",
+        ],
+        cost: [
+          "Old citizenship cards are no longer given out. Faster citizenship processing may be possible in some cases.",
+          "Urgent permanent resident card processing takes at least 3 weeks.",
+          "Status card: the service standard is 8 to 12 weeks. Ask about free ways to get photos.",
+        ],
+        without: [
+          "Waiting for a status card? A Temporary Confirmation of Registration Document is valid for 1 year.",
+          "An expired status card does not end your registration.",
+          "Lost permanent resident card and you do not need a new one? You can send a solemn declaration.",
+          "Ask the program what else it accepts as proof of your status.",
+        ],
+        sources: [
+          canada("IRCC: proof of citizenship", "immigration-refugees-citizenship/services/canadian-citizenship/proof-citizenship/about.html"),
+          canada("IRCC: apply for proof of citizenship", "immigration-refugees-citizenship/services/canadian-citizenship/proof-citizenship/apply.html"),
+          link("IRCC: fees", "https://ircc.canada.ca/english/information/fees/fees.asp"),
+          canada("IRCC: permanent resident card", "immigration-refugees-citizenship/services/permanent-residents/card/apply.html"),
+          isc("Indigenous Services: replace a status card", "1695840983601/1695841067623"),
+          isc("Indigenous Services: submit a status card application", "1695839818435/1695839847447"),
+          isc("Indigenous Services: after you apply", "1771875678901/1771875758710"),
+          isc("Indigenous Services: photos and papers", "1695838923064/1695838953647"),
+          isc("Indigenous Services: temporary confirmation", "1551364517335/1572460866709"),
+          isc("Indigenous Services: your status card", "1100100032424/1572461852643"),
+        ],
+      },
+      {
+        id: "health-card", heading: "Health card", kind: "doc",
+        what: "The card for your provincial health plan.",
+        get: ["Lost, stolen or damaged? Open your province below."],
+        provinces: by({
+          AB: ["Stand-alone card: call the health insurance plan at 780-427-1432. For toll free, dial 310-0000 first.", "The replacement fee is not published."],
+          BC: ["Call Health Insurance BC, or go to an ICBC office for a photo card. No fee for the BC Services Card. A combined driver’s licence has licence fees."],
+          SK: ["Use your Saskatchewan Account online, send the form by mail, or go to the Regina desk."],
+          MB: ["Request it with the online form or the paper form."],
+          ON: ["Photo card not expired and nothing changed: call ServiceOntario at 1-800-664-8988. Otherwise, go to ServiceOntario with ID.", "A new card arrives in 4 to 6 weeks."],
+          QC: ["We could not read the official page. Ask the RAMQ."],
+          NB: ["Go to a Service New Brunswick office or mail the form. $10.", "No fee for income assistance recipients, seniors who get the GIS, or a damaged or misprinted card."],
+          NS: ["Contact MSI Resident Services. The replacement fee is not published.", "Changing your information is free and takes 4 to 6 weeks."],
+          PE: [UNREAD],
+          NL: ["Use the MCP replacement form. It is free."],
+        }),
+        without: ["No fixed address? We found no official rule for this. Ask your health plan.", ASK],
+        sources: [
+          link("Alberta: stand-alone health card", "https://www.alberta.ca/standalone-alberta-personal-health-card"),
+          bcgov("B.C.: BC Services Card", "health/health-drug-coverage/msp/bc-residents/personal-health-identification/your-bc-services-card"),
+          link("eHealth Saskatchewan: replace a health card", "https://www.ehealthsask.ca/residents/health-cards/update-or-replace-health-card"),
+          link("Manitoba: replacement health card", "https://www.gov.mb.ca/health/mhsip/update-requests/replacement-card.html"),
+          ontario("Ontario: replace your health card", "replace-cancel-or-change-information-your-health-card"),
+          link("New Brunswick: Medicare card", "https://www2.gnb.ca/content/gnb/en/departments/health/DrugPlans/content/medicare/RenewalorReplacement.html"),
+          link("Nova Scotia: apply for a health card", "https://www.novascotia.ca/apply-health-card"),
+          link("Nova Scotia: update a health card", "https://www.novascotia.ca/update-your-health-card-information"),
+          gnl("Newfoundland and Labrador: MCP questions", "hcs/faq/mcp/"),
+        ],
+      },
+      {
+        id: "medical-form", heading: "Medical form", kind: "doc",
+        what: "A form a health professional fills in about your condition and how it limits you.",
+        get: [
+          "Check who the program says can fill it in.",
+          "Ask the office about a fee before the visit.",
+          "Bring the program’s own form.",
+        ],
+        cost: [
+          "Disability Tax Credit (DTC): you pay any fee. You may be able to claim it as a medical expense.",
+          "CPP disability: Service Canada pays up to $175 per medical form. You pay anything above that.",
+          "Alberta AISH and ADAP: you pay the fee. On Income Support, it may be covered.",
+          "Ontario Disability Support Program: the professional is paid for the forms. B.C. disability designation: they are paid through the Medical Services Plan.",
+          "Other programs: ask who pays.",
+        ],
+        provinces: by({
+          AB: ["Alberta Find a Provider (albertafindaprovider.ca) lists who is taking patients. Health Link: 811."],
+          BC: ["Register with the Health Connect Registry. For help, call 8-1-1."],
+          SK: ["We did not find a sign-up list on the official pages. HealthLine 811 gives health advice only."],
+          MB: ["Family Doctor Finder: 204-786-7111 or 1-866-690-8260."],
+          ON: ["Health Care Connect. You need your health card number. Phone 811."],
+          QC: ["Join the waiting list with the Québec Family Doctor Finder (GAMF)."],
+          NB: ["NB Health Link keeps a list. We could not confirm its phone number."],
+          NS: ["Need a Family Practice Registry. No health card yet? Start by calling 811."],
+          PE: [UNREAD],
+          NL: ["Patient Connect NL: 1-833-913-4679. You can register without an MCP card."],
+        }),
+        provinceHeading: "Find a family doctor or nurse practitioner",
+        without: [
+          "A walk-in or online clinic may not fill in program forms. Ask before you book.",
+          "CPP disability: already get disability benefits from an insurer or a provincial agency? Your medical professional can send their latest report straight to Service Canada.",
+          ASK,
+        ],
+        sources: [
+          canada("CRA: apply for the DTC", "revenue-agency/services/tax/individuals/segments/tax-credits-deductions-persons-disabilities/disability-tax-credit/how-apply-dtc.html"),
+          canada("Service Canada: apply for CPP disability", "services/benefits/publicpensions/cpp-disability-benefit/apply.html"),
+          CPP_PRO,
+          link("Alberta: your guide to disability income assistance (PDF)", "https://open.alberta.ca/dataset/05e07999-8214-47b9-a1dd-e924e7aae4cf/resource/01099106-afdb-43ce-9b2b-daa778e74c7b/download/alss-your-guide-to-disability-income-assistance-2026-11.pdf"),
+          ontario("Ontario: disability determination package", "ontario-disability-support-program-disability-determination-package"),
+          bcgov("B.C.: disability designation policy", "governments/policies-for-government/bcea-policy-and-procedure-manual/pwd-designation-and-application/designation-application"),
+          link("Alberta Find a Provider", "https://albertafindaprovider.ca/"),
+          link("HealthLink BC: Health Connect Registry", "https://www.healthlinkbc.ca/find-care/health-connect-registry"),
+          link("Saskatchewan: HealthLine 811", "https://www.saskatchewan.ca/residents/health/accessing-health-care-services/healthline"),
+          link("Manitoba: Family Doctor Finder", "https://www.gov.mb.ca/health/familydoctorfinder/"),
+          ontario("Ontario: Health Care Connect", "health-care-connect-find-family-doctor-or-nurse-practitioner"),
+          link("Quebec: register with a family doctor", "https://www.quebec.ca/en/health/finding-a-resource/registering-with-a-family-doctor"),
+          link("New Brunswick: NB Health Link", "https://www.gnb.ca/en/campaign/accessing-health-care-nb.html"),
+          link("Nova Scotia Health: family practice registry", "https://www.nshealth.ca/clinics-programs-and-services/need-family-practice-registry"),
+          gnl("Newfoundland and Labrador: Patient Connect questions (PDF)", "hcs/files/Frequently-Asked-Questions.pdf"),
+        ],
+      },
+      {
+        id: "bank-details", heading: "Bank account and direct deposit", kind: "doc",
+        what: "Your account numbers, so a program can pay you by direct deposit, or statements from your account.",
+        get: [
+          "No account yet? Go to a bank branch with original ID, not copies.",
+          "Option 1: one paper with your name and address, and one with your name and birth date.",
+          "Option 2: one paper with your name and birth date, and a person who confirms who you are.",
+          "Ask your bank how to get your direct deposit details. For CRA payments, use the CRA direct deposit page.",
+        ],
+        cost: [
+          "A low-cost account has a monthly fee of $4 or less.",
+          "Some people may get one with no monthly fee, such as people with the DTC, some social assistance or an RDSP, and seniors who get the GIS.",
+        ],
+        without: [
+          "Recent benefit statements from the federal or provincial government can count as ID.",
+          "You have the right to a personal account if you meet certain conditions.",
+          "If a bank refuses to open one, it must tell you in writing.",
+          "Ask the program if it can pay you another way, or accept another paper.",
+        ],
+        sources: [
+          canada("Financial Consumer Agency: opening an account", "financial-consumer-agency/services/banking/opening-bank-account.html"),
+          canada("Financial Consumer Agency: low-cost and no-cost accounts", "financial-consumer-agency/services/banking/bank-accounts/low-cost-no-cost.html"),
+          canada("Financial Consumer Agency: your rights", "financial-consumer-agency/services/rights-responsibilities/rights-banking/accounts-rights-responsibilities.html"),
+          canada("CRA: direct deposit", "revenue-agency/services/about-canada-revenue-agency-cra/direct-deposit.html"),
+        ],
+      },
+      {
+        id: "dtc-proof", heading: "Proof of Disability Tax Credit approval", kind: "doc",
+        what: "The CRA’s notice of determination says whether your Disability Tax Credit (DTC) application was approved.",
+        get: [
+          "The CRA sends you the notice. With CRA email, you get a message when it is in your account.",
+          "To check your status, open the Benefits and Credits page in your CRA account, under “Disability tax credit”.",
+        ],
+        without: [
+          "Lost the notice? We did not find a way to reprint it. Call the CRA at 1-800-959-8281.",
+          "Ask the program if it accepts your CRA account status instead.",
+        ],
+        links: [{ text: "Disability Tax Credit guide", guide: "dtc" }, { text: "CRA: 1-800-959-8281", url: "tel:18009598281" }],
+        sources: [
+          canada("CRA: your DTC decision", "revenue-agency/services/tax/individuals/segments/tax-credits-deductions-persons-disabilities/disability-tax-credit/cra-decision-dtc.html"),
+          canada("CRA: check DTC status", "revenue-agency/services/tax/individuals/segments/tax-credits-deductions-persons-disabilities/disability-tax-credit/cra-review-dtc.html"),
+        ],
+      },
+      {
+        id: "helper-consent", heading: "Someone to act for you", kind: "doc",
+        what: "Permission for another person to act or speak for you.",
+        get: [
+          "Taxes: authorize a representative with the CRA.",
+          "CPP or Old Age Security: use form ISP1603, Consent to Communicate Information to an Authorized Person.",
+          "Money and property: a power of attorney is a legal document that gives someone authority. Laws differ by province. Get legal advice.",
+        ],
+        without: ["Some programs have their own consent form. Ask the program which paper it needs."],
+        sources: [
+          canada("CRA: authorize a representative", "revenue-agency/services/tax/representative-authorization/overview.html"),
+          canada("CRA: legal representatives", "revenue-agency/services/tax/representative-authorization/legal-representative.html"),
+          link("Service Canada: form ISP1603", "https://catalogue.servicecanada.gc.ca/content/EForms/en/Detail.html?Form=ISP1603"),
+          link("Federal power of attorney brochure, 2013 (PDF)", "https://www.canada.ca/content/dam/esdc-edsc/documents/corporate/seniors/forum/brochure_attorney.pdf"),
+        ],
+      },
+    ],
+  };
+
   const TOPICS = [{
     id: "aish-or-adap",
     title: "AISH or ADAP?",
@@ -49,8 +674,6 @@
     lead: "Two Alberta programs, one application. See how they differ.",
     updated: "2026-12",
     related: ["aish", "adap"],
-    guideLinks: ["aish", "adap"],
-    linkText: { en: "AISH or ADAP? See the differences", fr: "AISH ou ADAP? Voir les différences" },
     sections: [
       {
         id: "short-answer", heading: "Short answer", kind: "text",
@@ -232,10 +855,7 @@
     lead: "For filing your 2026 tax return. This is not tax advice. A free tax clinic or the CRA can answer your questions.",
     updated: "2026-12",
     kickerKey: "topic.kickerChecklist",
-    season: { from: "2027-01-01", to: "2027-04-30" },
     related: ["dtc", "medical-expense-tax-credit", "canada-caregiver-credit", "cdb-adult", "child-disability-benefit", "rdsp"],
-    guideLinks: ["dtc", "medical-expense-tax-credit", "canada-caregiver-credit", "cdb-adult"],
-    linkText: { en: "Filing your taxes? Open the tax-time checklist", fr: "Impôts : voir la liste à cocher (en anglais)" },
     sections: [
       {
         id: "why-file", heading: "Why file, even with no income", kind: "list",
@@ -454,34 +1074,78 @@
         sources: [CGEB],
       },
     ],
-  }];
+  }, WORKING, DOCUMENTS];
+  // What the app needs before this file is loaded lives in topicIndex.js.
+  TOPICS.forEach((topic) => Object.assign(topic, INDEX.META[topic.id]));
 
   const topicById = id => TOPICS.find(topic => topic.id === id) || null;
   // The only ids a saved tick may carry.
   const TICK_IDS = TOPICS.flatMap(topic => topic.sections.filter(s => s.tick).flatMap(s => s.items.map(item => item.id)));
-  const inSeason = (topic, isoDay) => !!topic.season && isoDay >= topic.season.from && isoDay <= topic.season.to;
+  const inSeason = (topic, isoDay) => INDEX.inSeason(topic.season, isoDay);
   const escapeHtml = value => String(value).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
   /* opts: { sourcesLabel, linkAttrs (for https links), contentAttrs (e.g. ' lang="en"'),
      linkClass, ticks (ticked item ids; given only by the app, the static page
-     prints plain boxes) } */
+     prints plain boxes), lang ("en"/"fr", for province names), province (the
+     visitor's known province code), labels: { provinces, showAll, showRegion } }
+
+     Sections with a `region` are collapsed under their headings. A known
+     province comes first and open. topic.advice is our own guidance, shown
+     first without official sources. */
   function renderSections(topic, opts = {}) {
     const e = escapeHtml;
     const content = opts.contentAttrs || "";
+    const labels = { provinces: "Jump to a province", showAll: "Show all provinces", showRegion: "Details: {name}", ...opts.labels };
     const linkClass = opts.linkClass ? ` class="${opts.linkClass}"` : "";
     const link = (text, url) => `<a${linkClass} href="${e(url)}"${url.startsWith("https:") ? opts.linkAttrs || ' rel="noopener"' : ""}>${e(text)}</a>`;
-    const anyLink = x => x.guide ? `<a${linkClass} href="/guides/${e(x.guide)}" data-topic-guide="${e(x.guide)}">${e(x.text)}</a>` : link(x.text, x.url);
+    const anyLink = x => x.guide ? `<a${linkClass} href="/guides/${e(x.guide)}" data-topic-guide="${e(x.guide)}">${e(x.text)}</a>`
+      : x.topic ? `<a${linkClass} href="/guides/${e(x.topic)}" data-topic-open="${e(x.topic)}">${e(x.text)}</a>` : link(x.text, x.url);
+    const linkList = list => list && list.length ? `<ul class="topic-links">${list.map(x => `<li>${anyLink(x)}</li>`).join("")}</ul>` : "";
     const lines = list => list.map(line => `<p class="detail-about">${e(line)}</p>`).join("");
     const table = s => `<table class="topic-table" role="table" aria-labelledby="topic-h-${e(s.id)}"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader"><span class="topic-vh">${e(s.rowHead || "Question")}</span></th>${s.columns.map(c => `<th scope="col" role="columnheader">${e(c)}</th>`).join("")}</tr></thead><tbody role="rowgroup">${s.rows.map(row => `<tr role="row"><th scope="row" role="rowheader">${e(row.label)}</th>${row.cells.map((cell, i) => `<td role="cell" data-col="${e(s.columns[i])}">${e(cell)}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
-    return topic.sections.map(s => {
+    const provinceNames = { AB: "Alberta", BC: "British Columbia", SK: "Saskatchewan", MB: "Manitoba", ON: "Ontario", QC: "Quebec", NB: "New Brunswick", NS: "Nova Scotia", PE: "Prince Edward Island", NL: "Newfoundland and Labrador" };
+    /* kind "doc": what it is, how to get it, cost and time, what to do without it,
+       and one line per province. A known province is open; the rest share an expander. */
+    const provinceBlock = s => {
+      if (!s.provinces) return "";
+      const facts = list => `<dl class="topic-facts">${list.map(p => `<div><dt>${e(provinceNames[p.region])}</dt><dd>${lines(p.lines)}</dd></div>`).join("")}</dl>`;
+      const own = s.provinces.find(p => p.region === opts.province);
+      const rest = s.provinces.filter(p => p !== own);
+      return `<h3 class="topic-sub">${e(s.provinceHeading || "By province")}</h3>${own ? `<details class="topic-more topic-prov topic-prov-own" open><summary>${e(provinceNames[own.region])}</summary>${lines(own.lines)}</details>` : ""}<details class="topic-more topic-prov"><summary>${e(own ? "Other provinces" : "Choose your province")}</summary>${facts(rest)}</details>`;
+    };
+    const docBody = s => {
+      const sub = (title, html) => `<h3 class="topic-sub">${title}</h3>${html}`;
+      const bullets = list => `<ul class="eligibility-list">${list.map(line => `<li>${e(line)}</li>`).join("")}</ul>`;
+      return `${lines([s.what])}${sub("How to get it", `<ol class="guide-list">${s.get.map(line => `<li>${e(line)}</li>`).join("")}</ol>`)}${s.cost ? sub("Cost and time", bullets(s.cost)) : ""}${provinceBlock(s)}${sub("If you do not have it", bullets(s.without))}`;
+    };
+    const factList = s => `<dl class="topic-facts">${s.rows.map(row => `<div><dt>${e(row.label)}</dt><dd>${lines(row.lines)}</dd></div>`).join("")}</dl>`;
+    const known = topic.sections.find(s => s.region && s.region === opts.province);
+    const regions = topic.sections.filter(s => s.region);
+    const ordered = [...topic.sections];
+    if (known) {
+      ordered.splice(ordered.indexOf(known), 1);
+      ordered.splice(ordered.indexOf(regions.find(s => s !== known)), 0, known);
+    }
+    const regionName = s => s.regionName[opts.lang === "fr" ? "fr" : "en"];
+    const jump = !regions.length ? "" : known
+      ? `<p class="topic-jump"><button class="tool-btn" type="button" data-topic-show-all>${e(labels.showAll)}</button></p>`
+      : `<nav class="topic-jump" aria-label="${e(labels.provinces)}"><ul class="topic-links">${regions.map(s => `<li><a${linkClass} href="#topic-${e(s.id)}" data-topic-jump="topic-${e(s.id)}">${e(regionName(s))}</a></li>`).join("")}</ul></nav>`;
+    const render = s => {
+      const attrs = s.lang ? ` lang="${e(s.lang)}"` : content;
       const tag = s.kind === "steps" ? "ol" : "ul";
       const listClass = s.kind === "steps" ? "guide-list" : s.kind === "checklist" ? "guide-list doc-list" : "eligibility-list";
       const itemText = item => typeof item === "string" ? item : item.text;
       const items = !s.items ? "" : s.tick && opts.ticks
         ? `<ul class="topic-ticks">${s.items.map(item => `<li><label><input type="checkbox" data-topic-tick="${e(item.id)}"${opts.ticks.includes(item.id) ? " checked" : ""}> <span>${e(item.text)}</span></label></li>`).join("")}</ul>`
         : `<${tag} class="${listClass}">${s.items.map(item => `<li>${e(itemText(item))}</li>`).join("")}</${tag}>`;
-      return `<section class="guide-block topic-section" id="topic-${e(s.id)}"><h2 class="guide-h" id="topic-h-${e(s.id)}"${content}>${e(s.heading)}</h2><div${content}>${lines(s.body || [])}${items}${s.kind === "table" ? table(s) : ""}${s.links ? `<ul class="topic-links">${s.links.map(x => `<li>${anyLink(x)}</li>`).join("")}</ul>` : ""}${s.more ? `<details class="topic-more"><summary>${e(s.more.summary)}</summary>${lines(s.more.lines)}</details>` : ""}</div><details class="topic-more topic-sources"><summary>${e(opts.sourcesLabel || "Official sources")}</summary><ul class="topic-links"${content}>${s.sources.map(x => `<li>${link(x.label, x.url)}</li>`).join("")}</ul></details></section>`;
-    }).join("\n");
+      const inner = `<div${attrs}>${lines(s.body || [])}${items}${s.kind === "table" ? table(s) : s.kind === "facts" ? factList(s) : s.kind === "doc" ? docBody(s) : ""}${linkList(s.links)}${s.more ? `<details class="topic-more"><summary>${e(s.more.summary)}</summary>${lines(s.more.lines)}${linkList(s.more.links)}</details>` : ""}</div>${s.sources ? `<details class="topic-more topic-sources"><summary>${e(opts.sourcesLabel || "Official sources")}</summary><ul class="topic-links"${attrs}>${s.sources.map(x => `<li>${link(x.label, x.url)}</li>`).join("")}</ul></details>` : ""}`;
+      const heading = `<h2 class="guide-h" id="topic-h-${e(s.id)}"${attrs}>${e(s.heading)}</h2>`;
+      if (!s.region) return `<section class="guide-block topic-section" id="topic-${e(s.id)}">${heading}${inner}</section>`;
+      return `<section class="guide-block topic-section topic-region" id="topic-${e(s.id)}">${heading}${s.note ? `<p class="detail-about" lang="en">${e(s.note)}</p>` : ""}<details class="topic-region-body"${s === known ? " open" : ""}><summary>${e(labels.showRegion.replace("{name}", regionName(s)))}</summary>${inner}</details></section>`;
+    };
+    const html = ordered.map(s => (s.region && s === ordered.find(x => x.region) ? `${jump}\n` : "") + render(s));
+    if (topic.advice) html.unshift(render({ ...topic.advice, kind: "list" }));
+    return html.join("\n");
   }
 
   return { TOPICS, TICK_IDS, topicById, inSeason, renderSections };
