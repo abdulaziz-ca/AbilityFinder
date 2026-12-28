@@ -5,7 +5,11 @@ const path = require("path");
 const vm = require("vm");
 const { programStatus } = require("../public/programStatus.js");
 const { t } = require("../public/i18n.js");
-const buildDay = new Date().toISOString().slice(0, 10);
+// The build day comes from the changelog, not the clock, so the same sources give
+// the same files on any day. The visitor's browser refreshes each status badge.
+const buildDay = vm.runInNewContext(
+  fs.readFileSync(path.join(__dirname, "..", "public", "changelog.js"), "utf8") + "\nDATA_CHANGELOG"
+).map((entry) => entry.date).sort().at(-1);
 
 const ROOT = path.join(__dirname, "..");
 const DATA = path.join(ROOT, "public", "data.js");

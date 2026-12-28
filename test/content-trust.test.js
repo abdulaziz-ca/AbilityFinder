@@ -73,7 +73,8 @@ test('changelog is newest-first, has no future dates, and October review count m
   const ctx = context();
   vm.runInContext(fs.readFileSync('public/changelog.js', 'utf8') + '\nglobalThis.entries = DATA_CHANGELOG;', ctx);
   assert.equal(ctx.entries[0].date, '2026-12-28');
-  assert.equal(ctx.entries[1].date, '2026-10-22');
+  assert.equal(ctx.entries[1].date, '2026-12-28');
+  assert.equal(ctx.entries[2].date, '2026-10-22');
   assert.equal(ctx.entries[0].revision, undefined);
   for (let i = 0; i < ctx.entries.length; i++) {
     assert.ok(ctx.entries[i].date <= '2026-12-28');

@@ -39,8 +39,10 @@ const { BENEFITS, BENEFIT_VERIFIED, HELP_ORGS } = loadDataForTest();
      official ontario.ca page on 2026-09-04 while being written.
    - 2026-10: the October 2026 snapshot re-verification (research/reverify/
      VERIFIED-DATES-2026-10-17.md): only records whose every fact row was
-     confirmed or corrected, with no unchecked amount, threshold, age or date. */
-const REVIEWED_MONTHS = new Set(["2026-07", "2026-09", "2026-10"]);
+     confirmed or corrected, with no unchecked amount, threshold, age or date.
+   - 2026-12: the 2026-12-28 refresh (research/2026-12-refresh/), only for a
+     record whose whole visible copy was checked. */
+const REVIEWED_MONTHS = new Set(["2026-07", "2026-09", "2026-10", "2026-12"]);
 
 test("benefit review dates use month granularity", () => {
   assert.equal(typeof BENEFIT_VERIFIED, "object");

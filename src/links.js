@@ -796,7 +796,7 @@ export const LINKS = [
     "kind": "apply"
   },
   {
-    "url": "https://nrtransit.ca/fares/transit-benefit-pass/",
+    "url": "https://niagaratransit.ca/transit-benefit-pass/",
     "label": "Niagara Transit Benefit Pass — apply",
     "kind": "apply"
   },
@@ -826,7 +826,7 @@ export const LINKS = [
     "kind": "apply"
   },
   {
-    "url": "https://www.newwestcity.ca/parks-and-recreation/access-and-inclusion/sb_expander_articles/973.php",
+    "url": "https://www.newwestcity.ca/parks-recreation/strategies-plans-policies/policies-faqs/access-inclusion/financial-assistance",
     "label": "Financial Assistance Program (New Westminster) — apply",
     "kind": "apply"
   },
@@ -1556,7 +1556,7 @@ export const LINKS = [
     "kind": "apply"
   },
   {
-    "url": "https://www2.gnb.ca/content/gnb/en/departments/social_development/promos/healthy_smiles_clear_vision.html",
+    "url": "https://www.gnb.ca/en/topic/health-wellness/manage-health-disease/smiles-vision.html",
     "label": "Healthy Smiles, Clear Vision — apply",
     "kind": "apply"
   },
@@ -1596,12 +1596,12 @@ export const LINKS = [
     "kind": "apply"
   },
   {
-    "url": "https://www.gnb.ca/en/topic/family-home-community/housing-property/portable-rent.html",
+    "url": "https://www.gnb.ca/en/topic/family-home-community/renting/portable-rent.html",
     "label": "Portable Rent Supplement (persons with disabilities) — apply",
     "kind": "apply"
   },
   {
-    "url": "https://www.gnb.ca/en/topic/family-home-community/housing-property/rent-suppplement.html",
+    "url": "https://www.gnb.ca/en/topic/family-home-community/renting/rent-suppplement.html",
     "label": "Rent Supplement Program — apply",
     "kind": "apply"
   },
@@ -1651,7 +1651,7 @@ export const LINKS = [
     "kind": "apply"
   },
   {
-    "url": "https://www.gnb.ca/en/topic/family-home-community/housing-property/public-housing.html",
+    "url": "https://www.gnb.ca/en/topic/family-home-community/renting/public-housing.html",
     "label": "Public Housing (Housing NB) — apply",
     "kind": "apply"
   },

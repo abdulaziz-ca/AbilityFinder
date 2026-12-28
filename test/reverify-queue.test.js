@@ -6,7 +6,8 @@ const path = require('node:path');
 const vm = require('node:vm');
 const { buildQueue } = require('../scripts/reverify-queue');
 const rootDir = path.resolve(__dirname, '..');
-const today = '2026-10-13';
+// Not earlier than the newest review month, so no record's age is clamped to zero.
+const today = '2026-12-28';
 
 test('queue contains exactly one entry for every benefit, with identity and actual metadata', t => {
   const context = vm.createContext({ window: {}, document: {}, console });
@@ -39,6 +40,6 @@ test('priority is descending and deterministic', () => {
 
 test('injecting a later day increases every age by elapsed UTC days', () => {
   const queue = buildQueue({ rootDir, today });
-  const later = buildQueue({ rootDir, today: '2026-10-23' });
+  const later = buildQueue({ rootDir, today: '2027-01-07' });
   for (const entry of queue) assert.equal(later.find(b => b.id === entry.id).ageDays, entry.ageDays + 10);
 });
