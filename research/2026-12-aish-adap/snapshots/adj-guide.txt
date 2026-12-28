@@ -1,0 +1,803 @@
+SOURCE: https://open.alberta.ca/dataset/f0480dee-8ff6-444a-9467-b2464772343f/resource/676a188d-44f6-446a-bcb5-ca704ae72754/download/alss-adjudication-guide-2026-07.pdf
+FINAL URL: https://open.alberta.ca/dataset/f0480dee-8ff6-444a-9467-b2464772343f/resource/676a188d-44f6-446a-bcb5-ca704ae72754/download/alss-adjudication-guide-2026-07.pdf
+READ: 2026-12-28
+
+        Adjudication Guide
+
+
+
+
+                         rsed
+                             ed
+                         pe
+   Su
+         JULY 2026
+
+
+
+
+Classification: Public
+                                   rsed
+                                       ed
+                pe
+Su
+Adjudication Guide | This publication is released under the Open Government Licence open.alberta.ca/licence ©2026,
+Assisted Living and Social Services, Government of Alberta | July 3, 2026                                            ii
+        Contents
+
+
+        Disability Income Assistance .................................................................... 1
+        Eligibility determination ................................................................................. 2
+        Employment .................................................................................................. 2
+        Application Process ...................................................................................... 2
+        Incomplete Applications ................................................................................ 3
+
+
+
+
+                                                         rs
+        AISH MRP – Overview ................................................................................ 4
+
+        AISH MRP - Reviews................................................................................... 4
+
+
+
+
+                                                           ed
+        AISH MRP - Decisions ................................................................................ 4
+
+        Key Information for Applicants ................................................................. 4
+
+
+
+
+                                                             ed
+        Medical Adjudication .................................................................................. 5
+
+        Part 1 – “severe disability” adjudication .................................................. 5
+        Analysis of medical information and supporting documentation .................. 6
+        Analysis of impairment of mental or physical functioning and duration ........ 6
+        Analysis of treatment plan and history.......................................................... 7
+
+        Part 2 – Impact of impairment on ability to work .................................... 8
+
+
+
+                              pe
+        Severe disability and ability to work .............................................................. 9
+        Pattern of work .............................................................................................. 9
+        Other considerations..................................................................................... 9
+        Program Eligibility ....................................................................................... 10
+
+
+
+
+   Su   Eligibility Decision Outcome ................................................................... 10
+        1. Not Approved for ADAP ....................................................................... 10
+        2. Approved for ADAP and Not Referred to the AISH MRP .................. 10
+        3. Approved for AISH by the AISH MRP ................................................. 11
+
+
+
+
+        Adjudication Guide | alberta.ca/disability-income-assistance                                                       iii
+
+
+Classification: Public
+        Disability Income Assistance
+
+
+        Alberta has two income assistance programs that support Albertans with severe disabilities:
+
+            1. Assured Income for the Severely Handicapped (AISH) program
+            2. Alberta Disability Assistance Program (ADAP)
+
+        The AISH program provides supports to Albertans with a severe disability that permanently prevents employment,
+        and ADAP provides supports to Albertans with a severe disability that substantially impedes employment.
+
+
+
+
+                                             rs
+        To apply for Disability Income Assistance (DIA), an Albertan must complete the DIA Application. Based on
+        information submitted, the applicant may be approved for AISH or ADAP or be advised in writing if the eligibility
+        criteria are not met.
+
+        Transition
+                                               ed
+                                                 ed
+        Clients receiving AISH benefits prior to July 2, 2026, will continue to receive support and be placed in either AISH
+        or ADAP. Clients received a notification letter in mid-May 2026 about whether their file would remain on AISH or
+        transition to ADAP.
+
+        On July 2, 2026, current AISH clients who met one or more of the below criteria automatically remained on AISH,
+        unless they choose to transition to ADAP to benefit from ADAP’s higher employment income exemptions:
+
+            •
+
+            •
+            •
+            •
+                         pe
+                 individuals with a severe and profound developmental disability, or who are deemed eligible for or are
+                 receiving Persons with Developmental Disabilities services
+                 individuals with palliative or terminal medical conditions
+                 individuals living in continuing care homes
+                 individuals 60 years of age
+
+        If a client remains on AISH, no action is required—they are automatically identified and notified.
+
+
+
+   Su   If the client file transitioned to ADAP, they will receive a $200 monthly benefit until December 31, 2027 to maintain
+        current payment level. Clients can choose to stay on ADAP or apply to return to AISH at any time, and the
+        government will cover the cost of one medical reassessment.
+
+        The decision to transition client files to ADAP is not appealable.
+
+
+
+
+        Adjudication Guide | alberta.ca/disability-income-assistance                                                           1
+
+
+Classification: Public
+Eligibility determination:
+
+To be eligible for AISH or ADAP, applicants must meet the age and residency criteria, financial and medical
+eligibility criteria for the program.
+
+Application Assessors conduct an initial review of the DIA Application to ensure the necessary information and
+supporting documentation are included. They will contact applicants and/or the health professional who
+completed the Disability Income Assistance (DIA) Medical Report (physician or nurse practitioner) to coordinate
+and collect anything that is missing. Once all the required documents are received, they determine general
+
+
+
+
+                                        rs
+eligibility (age and residency). Program Assessors determine financial eligibility by reviewing the income and
+asset information and supporting documents provided with the DIA Application.
+
+
+
+
+                                          ed
+Adjudicators assess the information provided in the DIA Application, including the DIA Medical Report and
+supporting documentation, to determine medical eligibility for ADAP and AISH High Priority cases, and/or make
+recommendations to the AISH Medical Review Panel (MRP).
+
+
+
+
+                                            ed
+The Assured Income for the Severely Handicapped Medical Review Panel (AISH MRP) reviews medical
+eligibility recommendations made by the Adjudicator for the AISH program and determines final medical approval
+for AISH. The panel is comprised of health professionals.
+
+Employment
+
+
+
+
+                 pe
+To receive AISH, an individual must have a severe disability that permanently prevents employment. A Director
+may determine, without considering any factors other than the person’s severe disability and its impact on the
+person’s ability to participate in employment, whether the severe disability permanently prevents employment.
+
+To receive ADAP, an individual must have a severe disability that substantially impedes employment continuously
+
+
+
+
+Su
+or episodically. A Director may determine, without considering any factors other than the person’s severe disability
+and its impact on the person’s ability to participate in employment, whether the severe disability substantially
+impedes employment continuously or episodically.
+
+
+Application Process
+
+
+There are multiple steps to process an application and determine eligibility for AISH or ADAP.
+
+    •    The applicant submits a DIA Application.
+    •    An Application Assessor conducts an initial review to ensure all sections of the application are complete
+         (DIA Applicant Information and DIA Medical Report) and that mandatory documents and signatures are
+
+Adjudication Guide | alberta.ca/disability-income-assistance                                                         2
+         included. If information or documents are missing, the applicant and/or the health professional who
+         completed the DIA Medical Report are contacted and informed of how to submit the information.
+    •    Once the application is considered complete, the Application Assessor reviews the application for general
+         eligibility (age and residency). If the applicant meets general eligibility, the application is forwarded to
+         Program Eligibility Assessors to determine financial eligibility.
+    •    A Program Assessor will review the applicant’s and their cohabiting partners, if applicable, income and
+         assets against the program’s income and asset levels. If financial eligibility has been confirmed, the
+         application is forwarded to the Adjudicator for medical adjudication.
+    •    The Adjudicator assesses the applicant’s medical eligibility for AISH and ADAP. If the Adjudicator needs
+
+
+
+
+                                     rs
+         more information, follow-up will occur with the applicant and/or the health professional who completed the
+         DIA Medical Report. The Adjudicator will identify applicants whose application does not require further
+
+
+
+
+                                       ed
+         adjudication based on the presence of the following conditions:
+
+
+Palliative or terminal prognosis.
+
+
+
+
+                                         ed
+    •    Permanent residency in a facility or assessed as needing placement in a facility.
+    •    Severe and profound developmental disability diagnosis where severity is clearly established through a
+         documented Full Scale IQ (FSIQ) below 40.
+
+    •    The assessment of these files may be expedited and will not need recommendation to the AISH MRP.
+    •    Once the Adjudicator has the required information, they complete the medical adjudication process. If the
+         Adjudicator determines the applicant meets the medical eligibility criteria for ADAP and financial eligibility
+         criteria has been met, the application is sent to staff in the commencement team to contact the applicant.
+
+
+
+    •            pe
+         If the Adjudicator determines a recommendation to AISH is warranted, the application is forwarded to the
+         AISH MRP.
+         Recommendations to the AISH program are reviewed by the AISH MRP. If medical eligibility has been
+         confirmed, the applicant will be contacted to schedule and finalize the application process and be
+         commenced onto AISH. If medical eligibility to AISH is not confirmed, the applicant will be contacted to
+
+
+
+Su       schedule and finalize the application process and be commenced onto ADAP.
+
+All applicants will receive a decision letter. This letter explains the outcome and what steps they can take next.
+
+
+Incomplete Applications
+
+
+Applicants will be notified once their DIA Application is received and confirmed to be complete. If any required
+information is missing, applicants will be contacted to provide additional documentation. Complete applications
+support timely processing.
+Applicants have six months to submit any required additional documentation. If all required information is not
+received within this timeframe, the application will be closed and a new application will be required.
+If an application has been reviewed and a decision has been made to deny eligibility, applicants have 12 months
+from the date of the decision to submit new or additional information for reconsideration. After this period, a new
+Adjudication Guide | alberta.ca/disability-income-assistance                                                            3
+application will be required.
+
+
+AISH MRP – Overview
+The AISH MRP is a group of health professionals who will review certain applications to decide if a person
+qualifies for AISH.
+
+
+The AISH MRP makes the final medical decision for AISH eligibility.
+
+
+
+AISH MRP - Reviews
+
+
+
+                                     rs
+The AISH MRP reviews the Adjudicator’s recommendation, including the reasons for the
+recommendation.
+
+
+
+
+                                       ed
+This includes information submitted as part of the application, such as:
+
+
+             •
+             •
+             •
+                                         ed
+                  Medical reports and supporting documentation.
+                  The Adjudicator’s assessment and rationale.
+                  Other relevant information about the applicant’s situation, where needed.
+This approach allows the AISH MRP to consider the applicant’s condition and its impact on their ability
+to work.
+
+
+
+
+                 pe
+AISH MRP - Decisions
+After reviewing the file, the AISH MRP may:
+
+
+    •    Approve the applicant for AISH, or
+
+
+
+Su  •    Decide the applicant does not qualify for AISH.
+
+If an applicant is not approved for AISH but meets ADAP criteria, they may continue to be eligible for ADAP.
+
+
+Key Information for Applicants
+    •    Applicants do not communicate directly with the AISH MRP.
+    •    The AISH MRP makes decisions base don the information submitted with the DIA application.
+    •    Decisions made by the AISH MRP are final and cannot be appealed.
+
+
+
+
+Adjudication Guide | alberta.ca/disability-income-assistance                                                   4
+Medical Adjudication
+
+This Guide explains how medical eligibility is assessed for AISH and ADAP. Adjudicators review each application.
+They consider all available information and make a decision or recommendation based on program legislation
+and evidence.
+
+
+When needed, Adjudicators may seek input from medical experts. Adjudicators complete a summary of their
+eligibility decision. This summary outlines the key information considered and the reasons for the decision or
+recommendation. When reviewing an application, Adjudicators look at:
+
+
+    •
+    •
+    •
+    •
+                                     rs
+         Medical information from a doctor or nurse practitioner
+         Other medical documents, such as reports or test results
+
+
+
+
+                                       ed
+         Information from the applicant about work, school, and training
+         How the person’s condition affects their daily life
+
+
+Activities of Daily Living (ADLs)
+
+
+
+
+                                         ed
+Health professionals will evaluate how applicant’s medical conditions impact their ability to function in daily life.
+These activities include:
+
+    •
+    •
+    •
+    •
+    •
+         Moving around (for example, walking or getting out of bed)
+         Personal care (for example, bathing and getting dressed)
+         Thinking and learning (for example, reading or following instructions)
+         Daily tasks (for example, cooking or shopping)
+         Social and daily life tasks (for example, going to appointments or managing money)
+
+
+
+                 pe
+Each activity is rated as follows:
+
+
+    •
+    •
+         No limitation (e.g., applicant can carry out task completely without assistance)
+         Mild limitation (e.g., applicant can complete task with minor assistance or extra time)
+
+
+
+Su  •
+
+    •
+         Moderate limitation (e.g., applicant needs support in order to complete task; some supervision needed to
+         get task done)
+         Severe limitation (e.g., applicant completely unable to do task; task is done by someone else; does not
+         understand the concept)
+
+This helps Adjudicators understand how the condition affects the person’s daily life. It also helps them make a fair
+decision.
+
+Part 1 – “severe disability” adjudication
+Prior to determining eligibility for AISH or ADAP, the Adjudicator must determine if an applicant has a “severe
+disability” based on the definition in the AISH General Regulation, section 1(1)(i). The definition of “severe
+disability” in the context of AISH and ADAP is determined, as it relates to an applicant’s experience of disability
+impacting their capacity to work.
+
+
+Adjudication Guide | alberta.ca/disability-income-assistance                                                            5
+For AISH, “severe disability” is defined as a disability that, without considering any other factors, permanently
+prevents employment.
+
+For ADAP, “severe disability” is defined as a disability that, without considering any other factors, either
+continuously or episodically substantially impedes, but does not prevent employment.
+
+Two components must be satisfied to confirm the applicant meets the “severe disability” definition:
+
+1.   Based on relevant medical and psychological reports, does the applicant have a substantial impairment of
+     mental and/or physical functioning that is permanent or expected to last for 2 years?
+2.   Has all relevant treatment that could lessen the impairment been completed and no improvement expected?
+
+
+
+
+                                     rs
+Component 1 – Based on relevant medical and psychological reports, does the applicant have a substantial
+
+
+
+
+                                       ed
+impairment of mental and/or physical functioning that is permanent or expected to last for two years?
+
+Determining whether an applicant has an impairment of mental and/or physical functioning is based on the
+Adjudicator’s assessment of the medical information and supporting documentation provided by the physician
+
+
+
+
+                                         ed
+and/or nurse practitioner and the applicant.
+
+Analysis of medical information and supporting documentation
+
+Each application is assessed holistically and, on a case,-by-case basis. The Adjudicator conducts a
+comprehensive review of the medical information and all supporting documentation to determine the applicant’s
+level of impairment. Applicants may present with multiple diagnoses that result in varying degrees of functional
+impact. Identifying all impairments is essential to accurately adjudicate the application.
+
+
+
+                 pe
+A medical opinion stating that someone "has a disability" or "experiences substantial impairments" does not, on its
+own, establish that the applicant meets the definition of impaired mental or physical functioning.
+
+Analysis of impairment of mental or physical functioning and duration
+
+
+
+
+Su
+A diagnosis may indicate that an impairment exists; however, the applicant must provide sufficient medical
+evidence to confirm both the existence and duration of a substantial impairment of mental and/or physical
+functioning.
+
+When assessing impairment, Adjudicators review the DIA Medical Report completed by the physician or nurse
+practitioner and any other relevant supporting medical documentation submitted. This information would include:
+
+     •   Diagnosis(es) and relevant supporting information to substantiate the duration and prognosis of the
+         diagnosis(es). This would include date of onset, progression of the diagnosis and stability of the diagnosis
+         with ongoing management.
+     •   Relevant medical history and hospitalizations related to the diagnosis(es).
+     •   Degree of impairment (physical and/or mental) and effect on the level of functioning.
+
+Adjudication Guide | alberta.ca/disability-income-assistance                                                        6
+    •    Referral/involvement with specialists (consultations, regular monitoring/follow up, as needed).
+    •    Other reports/consultations/assessments confirming the diagnosis(es), diagnostic results, and
+         recommendations (e.g. specialty clinic/programming, diagnostic reports, laboratory tests, hospital
+         discharge summaries, psychological assessments or progress notes).
+
+Adjudicators conduct a thorough review of the application and supporting medical information to determine if there
+is a correlation between the applicant’s level of impairment and the medical diagnosis(es). They also consider if
+there are aspects of comorbidity. This is important, as there may be factors that influence prognosis, which are not
+only related to a diagnosis, and may impact the severity of the resulting impairment(s). When assessing duration,
+the Adjudicators review information reported by the applicant and their physician or nurse practitioner to establish
+
+
+
+
+                                     rs
+whether the impairment is permanent in nature or expected to persist for at least two years. This involves
+identifying the diagnosis and examining the severity of the resulting limitations.
+
+
+
+
+                                       ed
+Episodic, cyclical, and/or recurring conditions may recur by their very nature. With each recurrence, treatment and
+recovery can become more complex, and functioning may decline over time. Relapses may also occur at shorter
+
+
+
+
+                                         ed
+intervals and require more invasive treatment. The cumulative effect of these conditions can result in severe
+disability.
+
+Component 2 – Has relevant treatment that could lessen the impairment been completed and no improvement is
+expected?
+
+Analysis of treatment plan and history
+
+Treatment includes any therapeutic options that are prescribed or recommended by a health professional.
+
+
+
+                 pe
+Treatment options vary depending on the nature and severity of the diagnosis(es) and the applicant’s response to
+treatment. In some cases, the intent is to cure or remove the cause of the medical condition. In other cases, the
+intent is to control the medical condition from progressing, relieve symptoms, improve functional capabilities,
+and/or provide the applicant with insight and necessary coping mechanisms to adapt to their limitations.
+
+
+
+Su
+Examples of medical treatments may include prescription medication, surgery, physical and occupational therapy,
+specialist follow-up, day programs, rehabilitation, psychotherapy and the use of medical devices such as a
+wheelchair, Continuous Positive Airway Pressure [CPAP] machine, pacemaker, insulin pump or cochlear implants.
+It also includes an analysis of non-medical treatment such as art therapy, psychoeducational materials and tools,
+self-help resources, meditation/mindfulness and other mind-body practices, yoga, natural products, lifestyle
+changes, the use of therapy animals and rehabilitative measures to maintain function and skill level.
+
+Other supportive treatment measures may include assistive devices that support independence and inclusion in
+daily functioning, which may not necessarily require involvement with a health professional. Assistive devices may
+include other technology or tools available that reduce barriers and improve functional abilities.
+
+
+Adjudication Guide | alberta.ca/disability-income-assistance                                                           7
+The Adjudicator must review submitted information to confirm the applicant’s involvement in, and response to, all
+planned or completed treatment. They consider how an applicant’s current treatment (which is inclusive of
+medical information submitted and the applicant’s self-reported information) impacts the level of impairment,
+which includes the following:
+
+    •    Duration and progression of the medical condition with current treatment plan
+    •    Involvement in treatment and therapy (previous, current and future treatment planned and or referrals
+         pending)
+    •    Duration, type and availability of treatment (short -or long-term, indefinite)
+    •    Stage of treatment (recent diagnosis, referrals pending, recommendations recently initiated, full
+         engagement in treatment and if an appropriate time has lapsed to determine the response to treatment)
+    •    Response to treatment and factors impacting treatment (e.g. compliance, individual effort to lessen the
+
+
+
+
+                                     rs
+         impairment, co-morbidity, psychiatric, ability to follow treatment recommendations and social issues such
+         as medication coverage, etc.)
+    •    Other potential medical and non-medical treatment options that may not be listed or explored, but are
+         often associated with the medical condition
+
+
+
+
+                                       ed
+    •    Use of medical devices and/or assistive devices
+    •    Whether treatment is used for stabilization, ongoing management to maintain current level of functioning
+         or to improve functioning
+
+The timing of treatment is also an important consideration. The stage of treatment an applicant is in assists the
+
+
+
+
+                                         ed
+adjudicator in determining whether all relevant treatment to lessen the impairment have been completed and
+whether any further improvement is expected.
+
+When the Adjudicator determines that component 1 and 2 have been met, the applicant fulfills the eligibility criteria
+for a “severe disability,” and the application is then considered for impact on ability to work.
+
+Part 2 – Impact of impairment on ability to work
+
+
+                 pe
+Once it has been determined an applicant has a “severe disability” as defined in the AISH General Regulation, the
+Adjudicator assesses the impact the applicant’s impairment has on their ability to participate in employment.
+
+Applicants whose severe disability “permanently prevents” their ability to participate in employment will be
+
+
+
+
+Su
+recommended to the AISH MRP.
+
+Eligibility for ADAP will be determined by an applicant’s demonstrated potential or desire to work, as shown by
+their current situation or file information. Eligibility for ADAP means a person is considered ineligible for referral to
+the AISH MRP.
+
+Applicants will be placed on ADAP if any of the following situations are true:
+
+    •    The applicant is currently working above the nominal threshold of employment allowed in AISH.
+    •    The applicant has a condition that does not meet AISH criteria (e.g., non-permanent medical condition).
+    •    The applicant has expressed willingness to work.
+    •    The applicant does not have proof of prior participation in employment services (public or private).
+
+Component 3 – How does the “severe disability” impact the applicant’s ability to work?
+
+
+
+Adjudication Guide | alberta.ca/disability-income-assistance                                                                8
+Severe disability and ability to work
+
+Without considering other external factors, the application is reviewed to evaluate if an applicant’s ‘severe
+disability’ substantially impedes, continuously or episodically, their ability to participate in employment, has no
+impact on ability to participate in employment, or if they are permanently prevented from being employed. If an
+applicant is unable to work due to reasons unrelated to their severe disability, this will not be considered in the
+evaluation.
+
+The Adjudicator makes this determination by considering the applicants:
+
+    •   Highest level of education completed (e.g. high school, special/modified programming, post-secondary,
+        trade school, etc.), and reasons why the applicant did not complete the educational program, if relevant.
+
+
+
+
+                                     rs
+    • Training opportunities pursued and/or involvement in employment training and vocational supports.
+    • Reported employment history, dates of employment, part-time/full- time, type of work and reason for
+        leaving.
+    • Current work situation. If the applicant is still working, the Adjudicator will determine whether the severe
+
+
+
+
+                                       ed
+        disability substantially impedes employment.
+Pattern of work
+
+An applicant’s pattern of work, such as gaps in employment history, is requested in the employment sections of
+
+
+
+
+                                         ed
+the application form. It can be a useful indicator of an applicant’s capacity to work. When this information is
+examined with the medical information, it may show a pattern of work that is consistent with their level of
+functioning.
+
+The type of work an applicant has done previously reflects the physical and mental capacities required in those
+jobs. This includes the degree of physical work (heavy to sedentary work) and mental aptitudes. Previous job
+experiences may inform the employment options for applicants. Generally, there are more physical barriers to
+
+
+
+                 pe
+returning to heavy work than to sedentary occupations. Skills acquired in a previous job(s) may enable an
+applicant to find other work that is suitable to their limitations.
+
+When there is no current work or other work-related activity indicated in the application, the Adjudicator must rely
+on past work activity to make a decision. When there is current work activity, it must be considered in the
+
+
+
+Su
+determination of whether the severe disability significantly impedes the ability to work.
+
+Part-time employment may not be indicative of an applicant’s work capability but rather may be a matter of
+personal choice.
+
+Other considerations
+
+Applicants may have had an inclusive employment arrangement, such as extensive work accommodations that
+allowed them to perform a job. This type of position may be indicative of the applicant’s capacity to participate in
+the workforce.
+
+
+
+
+Adjudication Guide | alberta.ca/disability-income-assistance                                                           9
+Volunteer positions are often referred to as “volunteer work.” Participation in volunteer work may indicate a
+capacity to participate in employment. The Adjudicator must determine if the nature and degree of volunteer
+activity indicate capacity for paid employment when determining initial eligibility.
+
+An applicant can stop work for many reasons, which may or may not relate to their disability. The determination of
+eligibility is based on an applicant’s capacity to work based on their severe disability.
+
+Program Eligibility
+
+The Adjudicator determines whether the applicant’s past education, training and work experience is relevant to
+their current ability to participate in employment.
+
+
+
+
+                                     rs
+When making a determination for program benefits, Adjudicators have the authority to refer to the appropriate
+program based on whether the applicant’s ‘severe disability’:
+
+         •
+         •
+
+
+                                       ed
+             Substantially Impedes Employment: If yes, application is approved for ADAP
+             Permanently Prevents Employment: If yes, the Adjudicator refers the application to the AISH MRP to
+             recommend AISH. If the AISH MRP agrees, the applicant will be approved for AISH. If the AISH MRP
+             disagrees, the application will be approved for ADAP.
+
+
+
+
+                                         ed
+         •   No Impact to Employment: If the applicant is determined to have a ‘severe disability’ but it is not
+             impacting their ability to participate in employment, they will not be eligible for AISH or ADAP.
+
+
+
+Eligibility Decision Outcome
+Upon completion of the medical adjudication, applicants will be notified in writing of the decision. If approved,
+applicants will be commenced to the approved program. If applicants are deemed ineligible for program benefits
+
+
+
+                 pe
+at the time of assessment, information about options will be shared following a made decision
+
+
+Once applicants receive a decision letter, there are three (3) possible outcomes:
+
+
+1. Not Approved for ADAP
+
+
+
+Su
+If you are not approved for ADAP, your letter will explain why.
+
+
+Applicants who disagree with this decision have the right to appeal the decision or have up to twelve (12) months
+from the date of the decision letter to submit additional information for review. Any new information they provide
+will be reviewed and will lead to a new decision.
+
+
+2. Approved for ADAP and Not Referred to the AISH MRP
+
+If they are approved for ADAP but not recommended to the AISH MRP, it means they do not currently meet the
+criteria for AISH. A letter will explain this decision.
+
+
+
+Adjudication Guide | alberta.ca/disability-income-assistance                                                         10
+Applicants who are not recommended to AISH but approved for ADAP will be advised on their right to appeal this
+decision or submit new or additional information within a twelve (12)-month window.
+
+3. Approved for AISH by the AISH MRP
+
+If their application is sent to the AISH MRP, the panel will review their eligibility for AISH.
+
+
+If the AISH MRP decides they are not eligible for AISH, this decision is final and cannot be appealed.
+
+
+If they are eligible for ADAP, they will continue in that program.
+
+
+
+
+                                     rs
+For applicants enrolled in ADAP whose medical situation changes, eligibility can be assessed again through the
+Disability Employment Services case review process and submission of a Disability Income Assistance
+
+
+
+
+                                       ed
+Application.
+
+Resources:
+
+
+
+
+                                         ed
+If you have questions about applying for disability benefits in Alberta, please visit https://www.alberta.ca/alberta-
+disability-assistance-program
+
+
+
+
+                 pe
+Su
+Adjudication Guide | alberta.ca/disability-income-assistance                                                       11
+

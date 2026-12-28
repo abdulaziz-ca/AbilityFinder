@@ -1,0 +1,15 @@
+URL: https://www.canada.ca/en/revenue-agency/services/e-services/digital-services-individuals/netfile-overview.html
+Final URL: https://www.canada.ca/en/services/taxes/income-tax/personal-income-tax/how-file/tax-software.html
+Read: 2026-12-28 (local clock)
+HTTP: 200
+
+Tax software for filing personal taxes
+The NETFILE and ReFILE services are open for transmission from Monday, February 23, 2026 at 6:00 a.m. (Eastern time), until Friday, January 29, 2027. You can electronically file your 2018, 2019, 2020, 2021, 2022, 2023, 2024 and 2025 initial personal income tax and benefit return using NETFILE and you can file your amended T1 returns for 2022, 2023, 2024 and 2025 using ReFILE.
+You may be looking for:
+Filing as a professional tax preparer (EFILE)
+You can use tax software certified by the Canada Revenue Agency (CRA) to help calculate and file your personal income taxes electronically. A list of third-party software developers and their certified tax software products is provided each tax year.
+Within certified tax software, you can choose how you want to enter your tax information, and electronically send your return to the CRA.
+Electronic filing dates
+February 23, 2026: Electronic filing services are open until January 29, 2027
+Page details
+2026-02-23

@@ -1,0 +1,125 @@
+SOURCE: https://manuals.alberta.ca/dia-policy-manual/aish-adap-program-policy/income/pension-income/
+FINAL URL: https://manuals.alberta.ca/dia-policy-manual/aish-adap-program-policy/income/pension-income/
+READ: 2026-12-28
+VERSIONS LISTED: Jan 01, 2027, Jul 02, 2026, Jul 23, 2025, Jun 03, 2021, Jan 26, 2021, Apr 26, 2020
+
+===== LATEST VERSION (Last updated on Jan 01, 2027) =====
+
+## Pension Income
+AUTHORITY
+Assured Income for the Severely Handicapped Act, section 3.2 <https://kings-printer.alberta.ca/1266.cfm?page=A45p1.cfm&leg_type=Acts&isbncln=9780779808595&display=html>
+Assured Income for the Severely Handicapped General Regulation, sections 2.01(1)(c); and Schedule 1 <https://kings-printer.alberta.ca/1266.cfm?page=2026_096.cfm&leg_type=Regs&isbncln=9780779862221&display=html>
+INTENT
+To define pension income, apply appropriate AISH and ADAP exemptions and determine net income for Employment Insurance.
+POLICY
+AISH and ADAP applicants and clients must access and claim all income they are entitled to receive to enhance their financial independence. AISH and ADAP recognizes the mutual obligation of cohabiting partners to support each other. The income of the applicant, client and their cohabiting partner are considered in determining eligibility and level of benefits.
+Pension income refers to payments other than wages that are intended to cover basic living needs. Sources of pension income include:
+- Adult support payments (alimony);
+- Alberta Seniors Benefits;
+- Canada Disability Benefit (CDB);
+- Canada Pension Plan (CPP) children’s benefits (orphan’s/disabled child) for clients 18 to 25 years old;
+- CPP Disability;
+- CPP Retirement (however, clients are not required to apply for CPP – Retirement prior to age 65);
+- CPP Survivors’;
+- Employment Insurance (EI) and related benefits;
+- Guaranteed Income Supplement (GIS);
+- Lump-sum payments from pensions;
+- Military pensions;
+- Old Age Security Allowance (spouse);
+- Old Age Security;
+- Old Age Security Supplement (survivor);
+- Treaty Indian pension income;
+- Pension-related annuities;
+- Pensions;
+- Quebec Pension Plan (QPP);
+- Retirement compensation arrangement;
+- Retirement income;
+- Saskatchewan Pension Plan;
+- Sponsorship value – value of support provided by an immigrant’s sponsor; and
+- Workers’ Compensation Board (WCB) Benefits.
+Pension Income Types That Cause AISH and ADAP Ineligibility
+Applicants and clients receiving the following pension income(s) are not eligible to receive AISH or ADAP:
+- Alberta Seniors Benefits (except for where the applicant or client is 65 years old or older and they have not lived in Canada long enough to receive Old Age Security);
+- Guaranteed Income Supplement (GIS); or
+- Old Age Security.
+Treatment of an AISH or ADAP Client’s Pension Income
+Applicants and clients pension income is non-exempt and deducted dollar for dollar as this type of income is intended to cover basic living needs, similar to AISH and ADAP.
+Canada Disability Benefit (CDB) income under the Canada Disability Benefit Act that is not paid for the purpose of offsetting a person’s cost of applying for a disability tax credit is:
+- non-exempt for standard living AISH and ADAP clients; and
+- exempt for modified AISH and ADAP clients.
+If clients’ Canada Pension Plan – Disability benefits increase to the point where they are no longer eligible for the AISH or ADAP monthly living allowance, they will continue to receive the same health coverage they had on AISH or ADAP through the Alberta Adult Health Benefit (AAHB) </dia-policy-manual/aish-adap-program-policy/benefits/health-benefits/alberta-adult-health-benefit/> program. </aish-policy-manual/aish-program-policy/benefits/health-benefits/alberta-adult-health-benefit/>
+Treatment of Cohabiting Partner’s Pension Income 
+A cohabiting partner’s pension income includes:
+- Canada Disability Benefit (CDB) under the Canada Disability Benefit Act (Canada) that is not paid for the purpose of offsetting a person’s cost of applying for a disability tax credit;
+- Canada Pension Plan (CPP) income (other than a death benefit);
+- income under the Employment Insurance Act (Canada);
+- income under the Workers’ Compensation Act; and
+- pension income.
+The following exemptions are applied to cohabiting partner’s pension income who are not applicants or clients:
+- $1,224 is fully exempt, and
+- 25% of the remaining amount is exempt.
+Note: This fully exempt amount will be adjusted annually in line with core benefit adjustments.
+Treatment of Employment Insurance Income
+AISH and ADAP deduct mandatory income tax to determine net Employment Insurance income. The after-tax income is then treated as a pension income.
+ 
+
+===== PREVIOUS VERSION (Last updated on Jul 02, 2026) =====
+
+ Last updated: 07/02/2026 (Not Latest)
+## Pension Income
+AUTHORITY
+Assured Income for the Severely Handicapped Act, section 3.2 <https://kings-printer.alberta.ca/1266.cfm?page=A45p1.cfm&leg_type=Acts&isbncln=9780779808595&display=html>
+Assured Income for the Severely Handicapped General Regulation, sections 2.01(1)(c); and Schedule 1 <https://kings-printer.alberta.ca/1266.cfm?page=2026_096.cfm&leg_type=Regs&isbncln=9780779862221&display=html>
+INTENT
+To define pension income, apply appropriate AISH and ADAP exemptions and determine net income for Employment Insurance.
+POLICY
+AISH and ADAP applicants and clients must access and claim all income they are entitled to receive to enhance their financial independence. AISH and ADAP recognizes the mutual obligation of cohabiting partners to support each other. The income of the applicant, client and their cohabiting partner are considered in determining eligibility and level of benefits.
+Pension income refers to payments other than wages that are intended to cover basic living needs. Sources of pension income include:
+- Adult support payments (alimony);
+- Alberta Seniors Benefits;
+- Canada Disability Benefit (CDB);
+- Canada Pension Plan (CPP) children’s benefits (orphan’s/disabled child) for clients 18 to 25 years old;
+- CPP Disability;
+- CPP Retirement (however, clients are not required to apply for CPP – Retirement prior to age 65);
+- CPP Survivors’;
+- Employment Insurance (EI) and related benefits;
+- Guaranteed Income Supplement (GIS);
+- Lump-sum payments from pensions;
+- Military pensions;
+- Old Age Security Allowance (spouse);
+- Old Age Security;
+- Old Age Security Supplement (survivor);
+- Treaty Indian pension income;
+- Pension-related annuities;
+- Pensions;
+- Quebec Pension Plan (QPP);
+- Retirement compensation arrangement;
+- Retirement income;
+- Saskatchewan Pension Plan;
+- Sponsorship value – value of support provided by an immigrant’s sponsor; and
+- Workers’ Compensation Board (WCB) Benefits.
+Pension Income Types That Cause AISH and ADAP Ineligibility
+Applicants and clients receiving the following pension income(s) are not eligible to receive AISH or ADAP:
+- Alberta Seniors Benefits (except for where the applicant or client is 65 years old or older and they have not lived in Canada long enough to receive Old Age Security);
+- Guaranteed Income Supplement (GIS); or
+- Old Age Security.
+Treatment of an AISH or ADAP Client’s Pension Income
+Applicants and clients pension income is non-exempt and deducted dollar for dollar as this type of income is intended to cover basic living needs, similar to AISH and ADAP.
+Canada Disability Benefit (CDB) income under the Canada Disability Benefit Act that is not paid for the purpose of offsetting a person’s cost of applying for a disability tax credit is:
+- non-exempt for standard living AISH and ADAP clients; and
+- exempt for modified AISH and ADAP clients.
+If clients’ Canada Pension Plan – Disability benefits increase to the point where they are no longer eligible for the AISH or ADAP monthly living allowance, they will continue to receive the same health coverage they had on AISH or ADAP through the Alberta Adult Health Benefit (AAHB) </dia-policy-manual/aish-adap-program-policy/benefits/health-benefits/alberta-adult-health-benefit/> program. </aish-policy-manual/aish-program-policy/benefits/health-benefits/alberta-adult-health-benefit/>
+Treatment of Cohabiting Partner’s Pension Income 
+A cohabiting partner’s pension income includes:
+- Canada Disability Benefit (CDB) under the Canada Disability Benefit Act (Canada) that is not paid for the purpose of offsetting a person’s cost of applying for a disability tax credit;
+- Canada Pension Plan (CPP) income (other than a death benefit);
+- income under the Employment Insurance Act (Canada);
+- income under the Workers’ Compensation Act; and
+- pension income.
+The following exemptions are applied to cohabiting partner’s pension income who are not applicants or clients:
+- $1,200 is fully exempt, and
+- 25% of the remaining amount is exempt.
+Note: This fully exempt amount will be adjusted annually in line with core benefit adjustments.
+Treatment of Employment Insurance Income
+AISH and ADAP deduct mandatory income tax to determine net Employment Insurance income. The after-tax income is then treated as a pension income.
+ 

@@ -1,0 +1,104 @@
+SOURCE: https://manuals.alberta.ca/dia-policy-manual/aish-adap-program-policy/income/income/
+FINAL URL: https://manuals.alberta.ca/dia-policy-manual/aish-adap-program-policy/income/income/
+READ: 2026-12-28
+VERSIONS LISTED: Jul 02, 2026, Apr 20, 2026, Oct 10, 2025, Sep 05, 2024, Dec 23, 2022, Jan 14, 2022
+
+===== LATEST VERSION (Last updated on Jul 02, 2026) =====
+
+## Income
+AUTHORITY
+Assured Income for the Severely Handicapped Act, section 3.2; Schedule 1, sections 6(b) and (6)(c) <https://kings-printer.alberta.ca/1266.cfm?page=A45p1.cfm&leg_type=Acts&isbncln=9780779808595&display=html>
+Assured Income for the Severely Handicapped General Regulation, section 2.01(1)(c); Schedule 1 <https://kings-printer.alberta.ca/1266.cfm?page=2026_096.cfm&leg_type=Regs&isbncln=9780779862221&display=html>
+INTENT
+To define how income is treated in determining eligibility and the level of AISH and ADAP benefits.
+POLICY
+Income is used to determine eligibility for AISH and ADAP and the amount of living allowance or modified living allowance a client receives. AISH and ADAP recognize a mutual obligation of cohabiting partners to support each other. Therefore, income of the applicant, client, and their cohabiting partner are considered in determining eligibility for AISH or ADAP and level of benefits.
+When determining eligibility or level of benefits, AISH and ADAP consider all income that is reportable to the Canada Revenue Agency (CRA). AISH and ADAP also considers the following income:
+- Canada Disability Benefit (CDB);
+- Tax-exempt employment or self-employment income of a Treaty Indian;
+- Pension income of a Treaty Indian;
+- Value of support provided by a sponsor of an immigrant; and
+- Trust income deemed payable to a beneficiary under a trust.
+To determine total net income, allowable deductions and appropriate AISH or ADAP exemptions are applied depending on the type of income. The net amount is then used in determining the applicant or client’s maximum living allowance or modified living allowance.
+AISH and ADAP Allowable Deductions
+When calculating net income, AISH and ADAP use deductions allowable under the Income Tax Act and deductions that are a Condition of Employment.
+Note
+Deductions that are a condition of employment refer to payroll deductions that an employee cannot opt out of (that are mandatory).
+AISH and ADAP Income and Exemption Categories
+AISH and ADAP group income received by an applicant, client, or cohabiting partner into the following categories:
+- Employment/self-employment </dia-policy-manual/aish-adap-program-policy/income/employment-and-self-employment-income/>;
+- Passive business </dia-policy-manual/aish-adap-program-policy/income/passive-business-income/>; and
+- Pension </dia-policy-manual/aish-adap-program-policy/income/pension-income/>.
+Income in these categories can be fully exempt, partially exempt, or non-exempt for the purposes of AISH and ADAP.
+ | 
+Effect of Income on AISH and ADAP Benefit Calculation
+ | Fully exempt income
+ | Does not affect level of benefits
+ | Partially exempt income
+ | A certain amount is fully exempt each month before it affects benefits and often includes a percentage exemption to the amount beyond the threshold for full exemption
+ | Non-Exempt income
+ | Deducted dollar-for-dollar from level of benefits
+Note
+Money an applicant or client saves from one month to the next, including AISH and ADAP benefits and exempt income, may be included in the $100,000 asset limit the month after it was received.
+Income and Exemption Tables
+- The Income Categories Table </dia-policy-manual/aish-adap-program-policy/income/aish-and-adap-income-category-table/> provides an overview of income types grouped according to income category and exemption.
+- The Income Type Exemption Table </dia-policy-manual/aish-adap-program-policy/income/income-type-exemption-table/> provides a detailed list of income types and includes explanatory notes, income categories, and applicable income exemptions.
+ 
+
+===== PREVIOUS VERSION (Last updated on Apr 20, 2026) =====
+
+ Last updated: 04/20/2026 (Not Latest)
+## Income
+AUTHORITY
+Assured Income for the Severely Handicapped Act, section 3.2; Schedule 1, sections 6(b) and (6)(c) <http://www.qp.alberta.ca/1266.cfm?page=A45p1.cfm&leg_type=Acts&isbncln=9780779808595&display=html>
+Assured Income for the Severely Handicapped General Regulation, section 2.01(1)(c); Schedule 1.1 <http://www.qp.alberta.ca/1266.cfm?page=2007_091.cfm&leg_type=Regs&isbncln=9780779807796&display=html>
+Ministerial Order – 2020-017 – Canada Emergency Response Benefit </media/xslnkq3u/mo-2020-017.pdf>
+Ministerial Order – 2021-006 – Canada Recovery Benefits </media/25lav0wk/mo-2021-006-canada-recovery-benefits.pdf>
+Ministerial Order – 2021-020 – AISH Exemption CRB Payments Extension </media/iyapvkg5/mo-2021-020-aish-exemption-crb-payments-extension.pdf>
+INTENT
+To define how income is treated in determining eligibility and the level of AISH benefits.
+POLICY
+Income is used to determine eligibility for the AISH programs and the amount of living allowance or modified living allowance a client receives. AISH recognize a mutual obligation of cohabiting partners to support each other. Therefore, income of the applicant, client, and their cohabiting partner are considered in determining eligibility for AISH and level of benefits.
+When determining eligibility or level of benefits, AISH consider all income that is reportable to the Canada Revenue Agency (CRA). AISH also considers the following income:
+- Canada Disability Benefit (CDB)
+- Tax-exempt employment or self-employment income of a Treaty Indian;
+- Pension income of a Treaty Indian;
+- Value of support provided by a sponsor of an immigrant; and
+- Trust income deemed payable to a beneficiary under a trust.
+To determine total net income, allowable deductions and appropriate AISH exemptions are applied depending on the type of income. The net amount is then used in determining the applicant or client’s maximum living allowance or modified living allowance.
+AISH Allowable Deductions
+When calculating net income, AISH use deductions allowable under the Income Tax Act and deductions that are a Condition of Employment.
+Note
+Deductions that are a condition of employment refer to payroll deductions that an employee cannot opt out of (that are mandatory).
+AISH Income and Exemption Categories
+AISH groups income received by an applicant, client, or cohabiting partner into the following categories:
+- Employment/self-employment; </aish-policy-manual/aish-program-policy/income/employment-and-self-employment-income/>
+- Passive business </aish-policy-manual/aish-program-policy/income/employment-and-self-employment-income/>; and
+- Pension </aish-policy-manual/aish-program-policy/income/pension-income/>.
+Income in these categories can be fully exempt, partially exempt, or non-exempt for the purposes of the AISH program.
+ | 
+Effect of Income on AISH Benefit Calculation
+ | Fully exempt income
+ | Does not affect level of benefits
+ | Partially exempt income
+ | A certain amount is allowed each month before it affects level of benefits
+ | Non-Exempt income
+ | Deducted dollar-for-dollar from level of benefits
+Note
+Money an applicant or client saves from one month to the next, including AISH benefits and exempt income, may be included in the $100,000 asset limit the month after it was received.
+Canada Disability Benefit (CDB)
+CDB is non-exempt for standard living AISH clients and exempt for modified AISH clients. CDB is considered pension income for spouses regardless of standard living or modified AISH status.
+Canada Emergency Response Benefit (CERB)
+When received by the client, the CERB is combined with the client and/or cohabiting partner’s passive business income, if any, and receives the same exemption as Passive Business Income </aish-policy-manual/aish-program-policy/income/passive-business-income/>.
+When received by a client’s cohabiting partner, the CERB is combined with the spouse’s pension income, if any, and receives the same exemption as Pension Income </aish-policy-manual/aish-program-policy/income/pension-income/>.
+Canada Recovery Benefits (CRB)
+Canada Recovery Benefit payments intended as income for the eligibility periods between September 27, 2020 and June 30, 2021, are fully exempt when received by an existing AISH client or their cohabiting partner.
+Note
+The temporary exemption on CRB income does not apply to AISH applicants or their cohabiting partner when determining initial financial eligibility for the AISH program.
+Effective July 1, 2021, CRB income is treated in the same manner as EI benefits.
+Canada Worker Lockdown Benefit (CWLB)
+Canada Worker Lockdown Benefit payments are treated in the same manner as EI benefits and are non-exempt income..
+Income and Exemption Tables
+- The Income Categories Table </media/dvepph4g/2025-07-23-aish-income-category-table-cdb.pdf> provides an overview of income types grouped according to income category and exemption.
+- The Income Type Exemption Table </media/waglsrm0/2026-01-13-income-type-exemption-table.pdf> provides a detailed list of income types and includes explanatory notes, income categories, and applicable income exemptions.
+ 

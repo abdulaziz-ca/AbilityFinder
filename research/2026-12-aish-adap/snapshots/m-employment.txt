@@ -1,0 +1,181 @@
+SOURCE: https://manuals.alberta.ca/dia-policy-manual/aish-adap-program-policy/income/employment-and-self-employment-income/
+FINAL URL: https://manuals.alberta.ca/dia-policy-manual/aish-adap-program-policy/income/employment-and-self-employment-income/
+READ: 2026-12-28
+VERSIONS LISTED: Jul 02, 2026, Jan 01, 2026, Jan 01, 2025, Jan 01, 2024, Jan 01, 2023, Jan 01, 2019
+
+===== LATEST VERSION (Last updated on Jul 02, 2026) =====
+
+## Employment and Self-Employment Income
+AUTHORITY
+Assured Income for the Severely Handicapped Act, section 3.2 <https://kings-printer.alberta.ca/1266.cfm?page=A45p1.cfm&leg_type=Acts&isbncln=9780779808595&display=html>
+Assured Income for the Severely Handicapped General Regulation, section 2, 3, 4,5, Schedule 1, section 4 and 5 <https://kings-printer.alberta.ca/1266.cfm?page=2026_096.cfm&leg_type=Regs&isbncln=9780779862221&display=html>
+INTENT
+To define employment and self-employment income, determine net income using allowable deductions, and apply appropriate income exemptions.
+POLICY
+Both AISH and ADAP recognize the mutual obligation of cohabiting partners to support each other. The income of the applicant, client, and their cohabiting partner are considered in determining eligibility and level of benefits.
+Employment Income includes:
+- Employment income;
+- Awards or prizes for employment achievement;
+- Deferred profit sharing;
+- Long-term disability insurance where the employer pays the premiums;
+- Northern living allowance;
+- Retiring allowance;
+- Severance pay;
+- Sheltered workshop income;
+- Treaty Indian employment income; and
+- Training allowance.
+Self-Employment Income includes:
+- Business;
+- Commission;
+- Farming;
+- Fishing;
+- Land lease (for oil exploration);
+- Professional; and
+- Treaty Indian self-employment income.
+Calculating Net Employment Income
+To calculate net employment income, AISH and ADAP use most of the allowable Canada Revenue Agency (CRA) deductions which are:
+- Income tax;
+- Canada Pension Plan premiums;
+- Employment insurance premiums;
+- Union, professional, and like dues; and
+- Other employment related expenses.
+AISH and ADAP also use deductions that are a Condition of Employment (mandatory payroll deductions that an employee cannot opt out of) to calculate net employment income. Some examples may include:
+- Employee health plan contributions;
+- Employee retirement pension contributions;
+- Employee insurance contributions (e.g. life insurance, long term disability insurance, etc.);
+- Employee social fund contributions; and
+- Employee uniform expenses.
+Calculating Net Self-Employment Income
+The following CRA allowable deductions are used in calculating net self-employment income:
+- Canada Pension Plan contributions;
+- Union, professional, and like dues; and
+- Allowable CRA business expenses <http://www.cra-arc.gc.ca/tx/bsnss/tpcs/slprtnr/bsnssxpnss/menu-eng.html>.
+Calculating Net Income Earned by Treaty Indians
+Allowable CRA deductions, except income tax, are applied to employment or self-employment income earned on-reserve by a Treaty Indian. Deductions that are a condition of employment may also be applied to employment income earned by a Treaty Indian.
+Substantiation
+The applicant, client, and their cohabiting partner are responsible for providing documentation to substantiate deductions. In situations where deductions appear to have been increased artificially beyond what is necessary, AISH and ADAP may adjust the amount of income.
+Income Exemptions
+According to the Income Reporting </dia-policy-manual/aish-adap-program-policy/income/income-reporting/> policy, clients may report their income and their cohabiting partner’s income on a monthly or annual basis. Based on the household situation AISH and ADAP applicants, clients and cohabiting partners will each receive a full exemption up to a threshold amount of employment and self-employment income. Amounts earned in excess of the threshold are not exempt for AISH clients and ADAP clients receive progressively increasing exemptions that gradually reduce the benefits they are eligible to receive.
+ | 
+Client Situation
+ | 
+Fully exempt portion
+ | 
+Exemption after the fully exempt portion is applied
+ | 
+AISH
+ | 
+$350
+ | 
+Not exempt
+ | 
+ADAP
+ | 
+$700
+ | 
+Partially Exempt with Progressive deduction
+ | 
+ADAP client with dependent(s)
+ | 
+$1,100
+ | 
+Partially Exempt with Progressive deduction
+ | 
+Cohabiting partner (of AISH or ADAP client)
+ | 
+$1,500
+ | 
+Partially Exempt with Progressive deduction
+Program applicants, clients and cohabiting partners can use the AISH and ADAP benefit estimator <https://www.alberta.ca/aish-and-adap-benefit-estimator> to get an estimate on potential disability benefits based on household composition and employment income earned only.
+Clients in cohabiting relationships with other AISH or ADAP clients will have their income assessed individually on their respective files and do not need to report their cohabiting AISH or ADAP partner’s employment or self -employment income.
+Clients with non-AISH or non-ADAP cohabiting partners will each have their own fully exempt amounts and income earned above each respective fully exempt amount will be combined to calculate the partially exempt amount. Fully exempt amounts cannot be shared between partners. For example, if an AISH client earns $200/month with a cohabiting partner who earns $1,800/month, a full exemption is applied to the AISH client’s income and $1,500 of the cohabiting partner’s income. A partial exemption is applied to the remaining $300/month spousal income using the progressive reduction calculator. The partner cannot use the remaining $150/month full exemption).
+Note
+If income has not been reported in a timely manner or has been willfully misrepresented these exemptions are not applied.
+Alberta Adult Health Benefit (AAHB)
+AISH clients who no longer qualify due to their, or their cohabiting partner's income from employment, self-employment, the Canada Pension Plan Disability (CPP-D) program or a combination of these and other types of income that are not exempt through AISH will be enrolled in AAHB </aish-policy-manual/aish-program-policy/benefits/health-benefits/alberta-adult-health-benefit/>for health benefits coverage. AISH clients with employment income over the income exemption threshold that result in significant and prolonged reduction in AISH benefits may be moved to ADAP.
+The AAHB benefit period commences on October 1 and goes to September 30 of the following year. AAHB clients must go through an annual renewal process. Clients who begin receiving the AAHB on or after August 1 will be provided with the benefits until September 30 of the next year and then will be subject to the AAHB renewal process.
+Enduring Heath Benefits (EHB)
+ADAP clients who no longer qualify due to the client’s income from employment, self-employment or a combination of these may receive EHB.
+Rapid Reinstatement
+AISH and ADAP benefits can be reinstated </aish-policy-manual/aish-program-policy/eligibility/rapid-reinstatement/>within two years for former clients whose employment or self-employment earnings decrease to the point where they are eligible for AISH or ADAP again.
+ 
+
+===== PREVIOUS VERSION (Last updated on Jan 01, 2026) =====
+
+ Last updated: 01/01/2026 (Not Latest)
+## Employment and Self-Employment Income
+AUTHORITY
+Assured Income for the Severely Handicapped Act, section 3.2 <http://www.qp.alberta.ca/1266.cfm?page=A45p1.cfm&leg_type=Acts&isbncln=9780779808595&display=html>
+Assured Income for the Severely Handicapped General Regulation, section 2.01(1)(c), Schedule 1.1, section 1 <http://www.qp.alberta.ca/1266.cfm?page=2007_091.cfm&leg_type=Regs&isbncln=9780779807796&display=html>
+INTENT
+To define employment and self-employment income, determine net income using allowable deductions, and apply appropriate AISH exemptions.
+POLICY
+AISH encourages applicants and clients to work to the extent they are able and recognizes the mutual obligation of cohabiting partners to support each other. The income of the applicant, client, and their cohabiting partner are considered in determining eligibility and level of benefits.
+- Employment Income
+- Self-Employment Income
+- Calculating Net Employment Income
+- Calculating Net Self-Employment Income
+- Calculating Net Income Earned by Treaty Indians
+- Income Exemptions
+- Alberta Adult Health Benefit (AAHB)
+- Rapid Reinstatement
+Employment Income includes:
+- Employment income;
+- Awards or prizes for employment achievement;
+- Deferred profit sharing;
+- Long-term disability insurance where the employer pays the premiums;
+- Northern living allowance;
+- Retiring allowance;
+- Severance pay;
+- Sheltered workshop income;
+- Treaty Indian employment income; and
+- Training allowance.
+Self-Employment Income includes:
+- Business;
+- Commission;
+- Farming;
+- Fishing;
+- Land lease (for oil exploration);
+- Professional; and
+- Treaty Indian self-employment income.
+Calculating Net Employment Income
+To calculate net employment income, AISH uses most of the allowable Canada Revenue Agency (CRA) deductions which are:
+- Income tax;
+- Canada Pension Plan premiums;
+- Employment insurance premiums;
+- Union, professional, and like dues; and
+- Other employment related expenses.
+AISH also uses deductions that are a Condition of Employment (mandatory payroll deductions that an employee cannot opt out of) to calculate net employment income. Some examples may include:
+- Employee health plan contributions
+- Employee retirement pension contributions
+- Employee insurance contributions (e.g. life insurance, long term disability insurance, etc.)
+- Employee social fund contributions
+- Employee uniform expenses
+Calculating Net Self-Employment Income
+The following CRA allowable deductions are used in calculating net self-employment income:
+- Canada Pension Plan contributions;
+- Union, professional, and like dues; and
+- Allowable CRA business expenses <http://www.cra-arc.gc.ca/tx/bsnss/tpcs/slprtnr/bsnssxpnss/menu-eng.html>
+Calculating Net Income Earned by Treaty Indians
+Allowable CRA deductions, except income tax, are applied to employment or self-employment income earned on-reserve by a Treaty Indian. Deductions that are a condition of employment may also be applied to employment income earned by a Treaty Indian.
+Substantiation
+The applicant, client, and their cohabiting partner are responsible for providing documentation to substantiate deductions. In situations where deductions appear to have been increased artificially beyond what is necessary, AISH may adjust the amount of income.
+Income Exemptions
+AISH applies the following exemptions to employment and self-employment income.
+Single Exemption
+The single exemption applies to a single person, or to each of two cohabiting partners if they are both AISH eligible and have no dependent children.
+- The first $1,072 is fully exempt.
+- Any amount above $1,072, and up to $2,009, is 50% exempt to a maximum exemption of $1,541.
+Family Exemption
+The family exemption applies to an applicant and client with a cohabiting partner, a single parent with dependent children, or an applicant and client with a cohabiting partner with dependent children.
+- The first $2,612 of the applicant, client and their cohabiting partner’s combined net employment income is fully exempt.
+- Any amount above $2,612, and up to $3,349, is 50% exempt to a maximum exemption of $2,981.
+In a situation where both partners are AISH eligible and they have dependent children, one receives the family exemption and the other receives the single exemption.
+Depending on how much the income changes, clients may report their income and their cohabiting partner’s income on a monthly, quarterly or annual basis according to Income Reporting Policy. </aish-policy-manual/aish-program-policy/income/income-reporting/>
+AISH Employment Income Exemption Calculation Examples </media/wa3ml4gv/aish-employment-income-exemption-calculation-example.pdf>
+Alberta Adult Health Benefit (AAHB)
+Clients who no longer qualify for AISH due to income from employment, self-employment, or a combination of these and other types of income will be enrolled in the AAHB </aish-policy-manual/aish-program-policy/benefits/health-benefits/alberta-adult-health-benefit/> for health benefits coverage.
+The AAHB benefit period commences on July 1st and ends on June 30th of the following year. AAHB clients must go through an annual renewal process. Clients who begin receiving the AAHB on or after May 1st will be provided with the benefits until June 30th of the next year, and then will be subject to the AAHB renewal process.
+Rapid Reinstatement
+AISH benefits can be rapidly reinstated </aish-policy-manual/aish-program-policy/eligibility/rapid-reinstatement/> within two years for former clients whose employment/self-employment earnings decrease to the point where they are eligible for AISH again.
+ 

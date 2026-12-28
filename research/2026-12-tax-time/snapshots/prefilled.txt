@@ -1,0 +1,146 @@
+URL: https://www.canada.ca/en/services/taxes/income-tax/personal-income-tax/how-file/pre-filled-tax-return.html
+Final URL: https://www.canada.ca/en/services/taxes/income-tax/personal-income-tax/how-file/pre-filled-tax-return.html
+Read: 2026-12-28 (local clock)
+HTTP: 200
+
+Personal income tax
+Pre-filled tax return in your CRA account – Personal income tax
+You may be looking for:
+Auto-fill My Return in tax software
+The Canada Revenue Agency (CRA) is making tax filing easier, so you can get the benefit and credit payments you are entitled to.
+0Free
+Secure
+Fast
+What it is
+In 2027, about 1 million individuals will receive an email notification inviting them to use a pre-filled return in their CRA account to file their 2026 tax return.
+This new way to file your taxes uses information the CRA has on file to pre-fill an income tax and benefit return for eligible individuals.
+If you are eligible, you can review, update, and add any missing information to your pre-filled tax return before you accept and submit it to the CRA.
+Who is eligible
+You may be eligible if you meet all the criteria:
+You are registered for and have access to your CRA account
+You have your correspondence preference in your CRA account set to electronic mail
+You either have no income, or your income is limited to specific sources and is below a specific amount:
+Allowed income sources
+T4
+Employment income
+T4A
+Canada emergency benefits
+T4A (OAS)
+Old age security pension and net federal supplements, including the guaranteed income supplement (GIS)
+T4A (P)
+Canada Pension Plan (CPP) or Quebec Pension Plan (QPP) benefits
+T4E
+Employment insurance benefits
+T5
+Interest from Canadian sources
+T5007
+Social assistance payments, income assistance payments, or workers' compensation benefits
+Income limits
+The income limit depends on:
+which province or territory you lived in on December 31, 2026
+your age on December 31, 2026
+whether you qualify to receive the disability tax credit (DTC)
+your income source, as the following income sources are not included in the income limit calculation:
+T4A(OAS): Net federal supplements, including the guaranteed income supplement (GIS)
+T5007: Social assistance payments, income assistance payments, or workers' compensation benefits
+Maximum income level thresholds based on your age and province
+| Province or territory
+| Between 15 and
+64 years old
+| 65 years old or older
+| You don't receive the DTC
+| You receive the DTC
+| You don't receive the DTC
+| You receive the DTC
+| Alberta
+| $16,452
+| $26,793
+| $25,660
+| $36,001
+| British Columbia
+| $13,216
+| $23,129
+| $19,143
+| $29,056
+| Manitoba
+| $15,780
+| $21,960
+| $19,508
+| $25,688
+| New Brunswick
+| $13,664
+| $23,874
+| $19,822
+| $30,032
+| Newfoundland & Labrador
+| $13,094
+| $20,643
+| $20,236
+| $27,785
+| Northwest Territories
+| $16,452
+| $26,793
+| $25,660
+| $36,001
+| Nova Scotia
+| $11,932
+| $19,273
+| $17,758
+| $25,099
+| Nunavut
+| $16,452
+| $26,793
+| $25,660
+| $36,001
+| Ontario
+| $12,989
+| $23,483
+| $19,331
+| $29,825
+| Prince Edward Island
+| $15,000
+| $21,890
+| $21,510
+| $28,400
+| Quebec
+| $16,452
+| $26,793
+| $25,660
+| $36,001
+| Saskatchewan
+| $16,452
+| $26,793
+| $25,660
+| $36,001
+| Yukon
+| $16,452
+| $26,793
+| $25,660
+| $36,001
+You were a resident of Canada for tax purposes from January 1 to December 31, 2026
+You have filed your 2025 tax return
+You are filing for yourself
+You were 15 years of age or older in 2026
+You do not have exempt income under the Indian Act
+You did not sell your principal residence in 2026
+You were not bankrupt at any time in 2026
+You did not make a repayment for any of the following in 2026:
+Federal COVID-19 benefits received from 2020 to 2022
+The Home Buyers' Plan
+Lifelong Learning Plan
+You did not own specified foreign property with a total cost amount of all property of more than $100,000 in Canadian dollars in 2026
+How to access it
+This new service is available:
+Starting in March 2027
+Through your CRA account only
+Invitations are sent electronically through CRA accounts in March. If you are eligible, you will receive an email notification that your invitation is in your CRA account.
+If you are eligible, you can access your pre-filled tax return in one of the following ways:
+Select the link in your invitation
+Select “Tax returns” on the Overview page in your CRA account
+CRA sign in Register for a CRA account
+After your return is filed
+The CRA will send you a notice of assessment (NOA) with the outcome of your tax return. Keep your supporting documents for six years in case the CRA asks to see them.
+If you need to make a change
+If your pre-filled tax return has already been filed and you need to make a change, refer to changing a tax return.
+Page details
+2026-12-18

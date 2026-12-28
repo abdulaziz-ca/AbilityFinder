@@ -1,0 +1,61 @@
+SOURCE: https://manuals.alberta.ca/dia-policy-manual/aish-adap-program-policy/benefits/benefit-rate-adjustments/
+FINAL URL: https://manuals.alberta.ca/dia-policy-manual/aish-adap-program-policy/benefits/benefit-rate-adjustments/
+READ: 2026-12-28
+VERSIONS LISTED: Jul 02, 2026, Jan 01, 2025, May 15, 2024, Jan 01, 2024, Jan 01, 2023, Jan 02, 2020
+
+===== LATEST VERSION (Last updated on Jul 02, 2026) =====
+
+Benefit Rate Adjustments
+AUTHORITY
+Assured Income for the Severely Handicapped Act, 3.1(2); <https://kings-printer.alberta.ca/1266.cfm?page=A45p1.cfm&leg_type=Acts&isbncln=9780779804931&display=html>
+Assured Income for the Severely Handicapped General Regulations Section 7(3) <https://kings-printer.alberta.ca/1266.cfm?page=2026_096.cfm&leg_type=Regs&isbncln=9780779862221&display=html>
+Alberta Personal Income Tax Act, section 44.2 <https://kings-printer.alberta.ca/1266.cfm?page=a30.cfm&leg_type=Acts&isbncln=9780779847716&display=html#:~:text=The%20Alberta%20Personal%20Income%20Tax%20Act%20levies%20the,administrative%20and%20enforcement%20provisions%20related%20to%20tax%20collection.>
+INTENT
+To allow AISH and ADAP benefits to be adjusted to keep pace with cost of living increases.
+POLICY
+AISH and ADAP benefit rates are adjusted annually, effective January 1st of each year. Starting January 1, 2026, the rate of adjustment is based on the standard escalator amount established under section 44.2 of the Alberta Personal Income Tax Act <https://kings-printer.alberta.ca/1266.cfm?page=a30.cfm&leg_type=Acts&isbncln=9780779847716&display=html#:~:text=The%20Alberta%20Personal%20Income%20Tax%20Act%20levies%20the,administrative%20and%20enforcement%20provisions%20related%20to%20tax%20collection.>.
+Annual adjustments are applied to AISH and ADAP benefits as follows:
+Core Benefits
+- The following core benefits are adjusted:
+- Living allowance.
+- Personal allowance of the modified living allowance.
+- Accommodation rates are adjusted separately in accordance with section 11(1)(2) of the Continuing Care (Ministerial) Regulation <https://kings-printer.alberta.ca/1266.cfm?page=2024_044.cfm&leg_type=Regs&isbncln=9780779846375&display=html>.
+- Child benefit.
+Personal Benefits
+- Personal benefits are adjusted except in the following circumstances:
+- if they are provided for the actual cost of an item;
+- if they are based on an amount set in an agreement between the Minister and another party; or
+- if they are based on an amount set in legislation separate from AISH or ADAP or by another government program.
+- Health benefits are not adjusted as they are provided for the actual cost of an item or based on amounts set under agreements between the Alberta government and another party.
+How Benefits are Adjusted
+Annual benefit rate changes are calculated using the standard escalator amount established in the Alberta Personal Income Tax Act, which is the lesser of either two per cent, or the Alberta Consumer Price Index (CPI) amount from October through September year-over-year.  
+ 
+
+===== PREVIOUS VERSION (Last updated on Jan 01, 2025) =====
+
+ Last updated: 01/01/2025 (Not Latest)
+## Indexing of Benefits
+AUTHORITY
+Assured Income for the Severely Handicapped Act, sections 1(a.01) and 3.1; Schedule 1 <https://kings-printer.alberta.ca/1266.cfm?page=A45p1.cfm&leg_type=Acts&isbncln=9780779804931&display=html>
+Alberta Personal Income Tax Act, section 44.2 <https://kings-printer.alberta.ca/1266.cfm?page=a30.cfm&leg_type=Acts&isbncln=9780779847716&display=html#:~:text=The%20Alberta%20Personal%20Income%20Tax%20Act%20levies%20the,administrative%20and%20enforcement%20provisions%20related%20to%20tax%20collection.>
+INTENT
+To allow AISH benefits to be adjusted to reflect the increased cost of living over time.
+POLICY
+AISH benefit rates are adjusted annually, effective January 1st of each year. Starting January 1, 2026, the rate of adjustment is based on the standard escalator amount established under section 44.2 of the Alberta Personal Income Tax Act <https://kings-printer.alberta.ca/1266.cfm?page=a30.cfm&leg_type=Acts&isbncln=9780779847716&display=html#:~:text=The%20Alberta%20Personal%20Income%20Tax%20Act%20levies%20the,administrative%20and%20enforcement%20provisions%20related%20to%20tax%20collection.>.
+Annual adjustments are applied to AISH benefits as follows:
+Core Benefits
+- The following core benefits are indexed:
+- Living allowance
+- Personal allowance of the modified living allowance
+- Accommodation rates are indexed separately in accordance with section 11(1)(2) of the Continuing Care (Ministerial) Regulation <https://kings-printer.alberta.ca/1266.cfm?page=2024_044.cfm&leg_type=Regs&isbncln=9780779846375&display=html>.
+- Child benefit
+Personal Benefits
+- Personal benefits are indexed except in the following circumstances:
+- if they are provided for the actual cost of an item;
+- if they are based on an amount set in an agreement between the Minister and another party; or
+- if they are based on an amount set in legislation separate from AISH or by another government program.
+- Health benefits are not indexed as they are provided for the actual cost of an item or based on amounts set under agreements between the Alberta government and another party.
+How Benefits are Indexed
+Annual benefit rate changes are calculated using the standard escalator amount established in the Alberta Personal Income Tax Act, which is the lesser of either two per cent, or the Alberta Consumer Price Index (CPI) amount from October through September year-over-year.  
+See also: Rounding Benefits </aish-policy-manual/aish-program-policy/benefits/rounding-benefits/>. 
+ 

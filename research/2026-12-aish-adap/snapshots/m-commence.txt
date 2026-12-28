@@ -1,0 +1,63 @@
+SOURCE: https://manuals.alberta.ca/dia-policy-manual/aish-adap-program-policy/eligibility/commencement-date/
+FINAL URL: https://manuals.alberta.ca/dia-policy-manual/aish-adap-program-policy/eligibility/commencement-date/
+READ: 2026-12-28
+VERSIONS LISTED: Jul 02, 2026, Oct 21, 2019, Jul 10, 2015, Jan 06, 2015, Mar 01, 2014
+
+===== LATEST VERSION (Last updated on Jul 02, 2026) =====
+
+## Commencement Date
+AUTHORITY
+Assured Income for the Severely Handicapped General Regulation, section 6 <https://kings-printer.alberta.ca/1266.cfm?page=2026_096.cfm&leg_type=Regs&isbncln=9780779862221&display=html>
+INTENT
+To create consistency and equity in the commencement of AISH or ADAP benefits.
+POLICY
+The commencement date is the date that AISH or ADAP benefits start for approved clients.
+The commencement date for AISH or ADAP is the first of the month in which complete information supporting the decision to provide benefits was received. A commencement interview is held with the applicant to open the AISH or ADAP file.
+New Medical Information Overturns a Decision
+If an applicant who is not approved by AISH or ADAP submits new medical information that overturns the decision, the commencement date is the first of the month when complete information that supports overturning the decision was received.
+Eligibility Decision Overturned at Appeal
+If a Citizen Appeal Panel or Medical Appeal Panel overturns an eligibility decision for AISH or ADAP, the commencement date is the date specified by the appeal panel.
+If the relevant appeal panel does not specify a date, the commencement date is the first of the month when complete information supporting the decision to provide benefits was received.
+See Appealing a Decision </dia-policy-manual/aish-adap-program-policy/appeals/appealing-a-decision/> for more information.
+Retroactive Payments
+Retroactive payments are issued by lump-sum payment for the entire retroactive period to the date at which benefits should have commenced.
+Retroactive payments are not considered income.
+Health and Personal Benefits
+If eligible health and/or personal benefit costs were incurred during the period of retroactivity and have not already been approved and issued by another Government of Alberta program (e.g. Income Support), they will be:
+- paid if the client presents bills showing that the cost is still outstanding; or
+- reimbursed if the client paid for the benefit(s) and can provide substantiation (e.g. receipt).
+Commencement at Age 18
+If a Disability Income Assistance Application is completed and approved prior to an applicant turning 18, the date of commencement is the first of the month in which the approved applicant turns 18.
+Commencement from an Institution
+If a Disability Income Assistance Application is completed and approved prior to an applicant’s release or discharge from an institution, the commencement date is the first day of the month in which the approved applicant is released or discharged.
+ 
+
+===== PREVIOUS VERSION (Last updated on Oct 21, 2019) =====
+
+ Last updated: 10/21/2019 (Not Latest)
+## Commencement Date
+AUTHORITY
+Assured Income for the Severely Handicapped General Regulation, section 2.1 <http://www.qp.alberta.ca/1266.cfm?page=2007_091.cfm&leg_type=Regs&isbncln=9780779807796&display=html>
+INTENT
+To create consistency and equity in the commencement of AISH benefits.
+POLICY
+The commencement date is the date that AISH benefits start for approved clients.
+The commencement date for AISH is the first of the month in which complete information supporting the decision to provide benefits was received. A commencement interview is held with the applicant to open the AISH file.
+New Medical Information Overturns a Decision
+If an applicant who is not approved by AISH submits new medical information that overturns the decision, the commencement date is the first of the month when complete information that supports overturning the decision was received.
+Eligibility Decision Overturned at Appeal
+If an appeal panel overturns an eligibility decision made by AISH, the commencement date is the date specified by the appeal panel.
+If the appeal panel does not specify a date, the commencement date is the first of the month when complete information supporting the decision to provide benefits was received.
+See Appealing a Decision </aish-policy-manual/aish-program-policy/appeals/appealing-a-decision/> for more information.
+Retroactive Payments
+Retroactive payments are issued by lump-sum payment for the entire retroactive period to the date at which benefits should have commenced.
+Retroactive payments are not considered income.
+Health and Personal Benefits
+If eligible health and/or personal benefit costs were incurred during the period of retroactivity and have not already been approved and issued by another Government of Alberta program (e.g. Income Support), they will be:
+- Paid if the client presents bills showing that the cost is still outstanding; or
+- Reimbursed if the client paid for the benefit(s) and can provide substantiation (e.g. receipt)
+​Commencement at Age 18
+If an AISH application is completed and approved prior to an applicant turning 18, the date of commencement is the first of the month in which the approved applicant turns 18.
+Commencement from an Institution
+If an AISH application is completed and approved prior to an applicant’s release or discharge from an institution, the commencement date is the first day of the month in which the approved applicant is released or discharged.
+ 

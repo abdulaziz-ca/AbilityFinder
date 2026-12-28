@@ -1,0 +1,57 @@
+SOURCE: https://manuals.alberta.ca/dia-policy-manual/aish-adap-program-policy/appeals/after-the-appeal-hearing/
+FINAL URL: https://manuals.alberta.ca/dia-policy-manual/aish-adap-program-policy/appeals/after-the-appeal-hearing/
+READ: 2026-12-28
+VERSIONS LISTED: Jul 02, 2026, Dec 09, 2019, Apr 03, 2017, Mar 01, 2014
+
+===== LATEST VERSION (Last updated on Jul 02, 2026) =====
+
+After the Appeal Hearing
+AUTHORITY
+Assured Income for the Severely Handicapped Act, section 10.1(2) <https://kings-printer.alberta.ca/1266.cfm?page=A45p1.cfm&leg_type=Acts&isbncln=9780779808595&display=html>
+Originating Application for Judicial Review, Rules 3.15-3.24 and Form 7 (Alberta Rules of Court Forms) <http://www.qp.alberta.ca/1266.cfm?page=A45p1.cfm&leg_type=Acts&isbncln=9780779752089&display=html>
+INTENT
+To inform parties of the Appeal Panel’s decision and what options are available if a party is not satisfied with the decision.
+POLICY
+Appeal Panel Decision
+After the hearing, the Appeal Panel deliberates and considers the information provided by both parties and comes to a decision. Once the decision has been finalized, each party to the appeal is provided with a written decision (Appeal Report) that explains the reasons for their decision.
+The decision is final and the Appeal Panel has no jurisdiction to rehear an appeal once it has made a decision, unless ordered to do so by a Justice of the Court of King's Bench as a result of a judicial review.
+The following information is included in the Appeal Report:
+- The decision – The ruling made by the Appeal Panel about the decision(s) the Appellant has appealed. If the panel reverses or varies a decision of the Director, the report will outline all components and any restrictions. Restrictions may include cost, frequency, time limitations, etc.
+- Facts considered – The facts or evidence on which the Appeal Panel based its decision, presented by the Appellant, and the Director's Representative.
+- Reasons for decision – The justification for the decision reached by the Appeal Panel on the decision(s) appealed and the authority for the decision.
+For more information about the appeal process and the Appeal Report, see the Citizen’s Appeal Panel <https://www.alberta.ca/citizens-appeal-panel> webpage.
+Panel decisions are final
+A decision of an Appeal Panel is final and is the last step in the appeal process.
+Judicial Review
+Appeal Panel decisions may be subject to a judicial review by the Alberta Court of King’s Bench if any party to the appeal believes the Appeal Panel committed an error of law and/or an error of fact.
+If the Court finds that the Appeal Panel committed an error of law, it can refer the matter back to the Appeal Panel for a re-hearing. If it is determined that no error of law or fact was committed by the Appeal Panel, the matter is dismissed.
+An application for judicial review must be made within six months after the date the Appeal Panel made its decision.
+Office of the Ombudsman
+If an Appellant believes that they did not receive administrative fairness, they can contact the Office of the Ombudsman <http://ombudsman.ab.ca/>. This Office determines administrative fairness and investigates and responds to complaints of unfair treatment by provincial government authorities and some professional organizations. However, they cannot overturn an Appeal Panel decision.
+ 
+
+===== PREVIOUS VERSION (Last updated on Dec 09, 2019) =====
+
+ Last updated: 12/09/2019 (Not Latest)
+## After the Appeal Hearing
+AUTHORITY
+Assured Income for the Severely Handicapped Act, section 10(3) <https://kings-printer.alberta.ca/1266.cfm?page=A45p1.cfm&leg_type=Acts&isbncln=9780779804931&display=html>
+Originating Application for Judicial Review, Rules 3.15-3.24 and Form 7 (Alberta Rules of Court Forms) <http://www.qp.alberta.ca/1266.cfm?page=A45p1.cfm&leg_type=Acts&isbncln=9780779752089&display=html>
+INTENT
+To inform parties of the Appeal Panel’s decision and what options are available if a party is not satisfied with the decision.
+POLICY
+Appeal Panel Decision
+After the hearing, the Appeal Panel deliberates and considers the information provided by both parties and comes to a decision. Once the decision has been finalized, each party to the appeal is provided with a written decision (Appeal Report) that explains the reasons for their decision.
+The decision is final and the Appeal Panel has no jurisdiction to rehear an appeal once it has made a decision, unless ordered to do so by a Justice of the Court of King's Bench as a result of a judicial review.
+The following information is included in the Appeal Report:
+- The decision – The ruling made by the Appeal Panel about the decision(s) the Appellant has appealed. If the panel reverses or varies a decision of the Director, the report will outline all components and any restrictions. Restrictions may include: cost, frequency, time limitations, etc.
+- Facts considered – The facts or evidence on which the Appeal Panel based its decision, presented by the Appellant, any witnesses, and the Director's Representative.
+- Reasons for decision – The justification for the decision reached by the Appeal Panel on the decision(s) appealed and the authority for the decision.
+For more information about the appeal process and the Appeal Report, see the AISH – Appeal a Decision <https://www.alberta.ca/appeal-aish-decision.aspx> webpage.
+Judicial Review
+A decision of the Appeal Panel is final and is the last step in the appeal process. However, Appeal Panel decisions may be subject to a judicial review by the Alberta Court of King’s Bench if any party to the appeal believes the Appeal Panel committed an error of law and/or an error of fact.
+If the Court finds that the Appeal Panel committed an error of law, it can refer the matter back to the Appeal Panel for a re-hearing. If it is determined that no error of law or fact was committed by the Appeal Panel, the matter is dismissed.
+An application for judicial review must be made within six months after the date the Appeal Panel made its decision.
+Office of the Ombudsman
+If an Appellant believes that they did not receive administrative fairness, they can contact the Office of the Ombudsman <http://ombudsman.ab.ca/>. This Office determines administrative fairness and investigates and responds to complaints of unfair treatment by provincial government authorities and some professional organizations. However, they cannot overturn an Appeal Panel decision.
+ 

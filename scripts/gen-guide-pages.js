@@ -5,6 +5,7 @@ const path = require("path");
 const vm = require("vm");
 const { programStatus } = require("../public/programStatus.js");
 const { t } = require("../public/i18n.js");
+const { TOPICS, renderSections } = require("../public/topics.js");
 // The build day comes from the changelog, not the clock, so the same sources give
 // the same files on any day. The visitor's browser refreshes each status badge.
 const buildDay = vm.runInNewContext(
@@ -404,7 +405,7 @@ ${header(L)}
             ${b.eligibility && b.eligibility.items && b.eligibility.items.length
               ? `<section class="guide-block"><h2 class="guide-h">${L.mustMeet}</h2><p class="eligibility-lead">${b.eligibility.mode === "any" ? L.mustAny : L.mustAll}</p><ul class="eligibility-list">${b.eligibility.items.map((it) => `<li>${esc(it)}</li>`).join("")}</ul>${b.eligibility.note ? (b.eligibility.note.items ? `<p class="eligibility-lead">${esc(b.eligibility.note.lead)}</p><ul class="eligibility-list">${b.eligibility.note.items.map((it) => `<li>${esc(it)}</li>`).join("")}</ul><p class="detail-about eligibility-note">${esc(b.eligibility.note.after)}</p>` : `<p class="detail-about eligibility-note">${esc(b.eligibility.note)}</p>`) : ""}${guideLimit}</section>`
               : b.requiresNote ? `<section class="guide-block"><h2 class="guide-h">${L.mustMeet}</h2><p class="detail-about">${esc(b.requiresNote)}</p>${guideLimit}</section>` : guideLimit}
-            ${b.amount ? `<section class="guide-block"><h2 class="guide-h">${L.amount}</h2><p class="detail-amount">${esc(b.amount)}</p></section>` : ""}
+${TOPICS.filter((topic) => topic.guideLinks.includes(b.id)).map((topic) => `            <p class="topic-cta"><a class="guide-link" href="/guides/${topic.id}">${esc(topic.linkText.en)}</a></p>\n`).join("")}            ${b.amount ? `<section class="guide-block"><h2 class="guide-h">${L.amount}</h2><p class="detail-amount">${esc(b.amount)}</p></section>` : ""}
             ${b.amountTiers && b.amountTiers.rows && b.amountTiers.rows.length ? `<section class="guide-block"><h2 class="guide-h">${esc(b.amountTiers.caption || L.tiers)}</h2><div class="tier-scroll"><table class="amount-tiers"><thead><tr>${b.amountTiers.headers.map((h) => `<th scope="col">${esc(h)}</th>`).join("")}</tr></thead><tbody>${b.amountTiers.rows.map((row) => `<tr>${row.map((cell) => `<td>${esc(cell)}</td>`).join("")}</tr>`).join("")}</tbody></table></div></section>` : ""}
             ${difficulty || meta.effort || (meta.wait && !detail.time) ? `<section class="guide-block"><h2 class="guide-h">${L.glance}</h2><dl class="guide-list">${difficulty ? `<div><dt>${L.difficulty}</dt><dd>${esc(difficulty)}</dd></div>` : ""}${meta.effort ? `<div><dt>${L.application}</dt><dd>${esc(meta.effort)}</dd></div>` : ""}${meta.wait && !detail.time ? `<div><dt>${L.howLong}</dt><dd>${esc(meta.wait)}</dd></div>` : ""}</dl></section>` : ""}
             ${detail.coversList && detail.coversList.items && detail.coversList.items.length ? `<section class="guide-block"><h2 class="guide-h">${L.covers}</h2>${detail.coversList.lead ? `<p class="eligibility-lead">${esc(detail.coversList.lead)}</p>` : ""}<ul class="eligibility-list">${detail.coversList.items.map((it) => `<li>${esc(it)}</li>`).join("")}</ul></section>` : ""}
@@ -433,6 +434,36 @@ ${links.map((x) => `              <li><a class="guide-link" href="${esc(x.url)}"
         </div>
       </main>
 ${footer(L)}
+    </div>
+  </body>
+</html>
+`;
+}
+
+function topicPage(topic) {
+  const canonical = `https://abilityfinder.ca/guides/${topic.id}`;
+  const [year, month] = topic.updated.split("-").map(Number);
+  const updated = new Intl.DateTimeFormat("en-CA", { month: "long", year: "numeric" }).format(new Date(year, month - 1, 1));
+  const related = topic.related.map((id) => benefits.find((b) => b.id === id)).filter(Boolean);
+  return `<!DOCTYPE html>
+<html lang="en">
+${head({ title: `${topic.title} — AbilityFinder`, desc: description(topic.lead), canonical })}
+  <body>
+${header()}
+    <div class="wrap">
+      <main class="detail topic-page">
+        <header class="detail-hero">
+          <p class="eyebrow">${esc(t(topic.kickerKey || "topic.kicker", "en"))}</p>
+          <h1 class="detail-title">${esc(topic.title)}</h1>
+          <p class="detail-lede">${esc(topic.lead)}</p>
+          <p class="topic-updated">${esc(t("topic.updated", "en").replace("{month}", updated))}</p>
+        </header>
+        <div class="detail-main">
+${renderSections(topic, { sourcesLabel: t("topic.sources", "en"), linkClass: "guide-link" })}
+          <section class="guide-block topic-section"><h2 class="guide-h">${esc(t("topic.related", "en"))}</h2><ul class="topic-links">${related.map((b) => `<li><a class="guide-link" href="/guides/${slugify(b.id)}">${esc(b.name)}</a></li>`).join("")}</ul></section>
+        </div>
+      </main>
+${footer()}
     </div>
   </body>
 </html>
@@ -480,6 +511,12 @@ ${header()}
           <p>Browse plain-language guides to the programs in the AbilityFinder catalog.</p>
           <p><a class="btn btn-primary" href="https://abilityfinder.ca/">Answer a few questions to see benefits you may qualify for</a></p>
         </header>
+        <section class="section">
+          <h2 class="section-title">Comparisons and checklists</h2>
+          <ul class="guide-list">
+${TOPICS.map((topic) => `            <li class="gi-item"><a class="guide-link" href="/guides/${topic.id}">${esc(topic.title)}</a><span class="gi-dash"> — </span><span class="gi-sum">${esc(topic.lead)}</span><span class="gi-lvl">${esc(topic.place)}</span></li>`).join("\n")}
+          </ul>
+        </section>
 ${[...groups].map(([name, items]) => `        <section class="section">
           <h2 class="section-title">${name}</h2>
           <ul class="guide-list">
@@ -494,12 +531,15 @@ ${footer()}
 `;
 
 fs.mkdirSync(OUT_DIR, { recursive: true });
-const outputFiles = new Set(["index.html", ...publishableBenefits.map((b) => `${slugify(b.id)}.html`)]);
+const outputFiles = new Set(["index.html", ...TOPICS.map((topic) => `${topic.id}.html`), ...publishableBenefits.map((b) => `${slugify(b.id)}.html`)]);
 for (const file of fs.readdirSync(OUT_DIR)) {
   if (file.endsWith(".html") && !outputFiles.has(file)) fs.unlinkSync(path.join(OUT_DIR, file));
 }
 for (const b of publishableBenefits) {
   fs.writeFileSync(path.join(OUT_DIR, `${slugify(b.id)}.html`), cleanGeneratedWhitespace(benefitPage(b)));
+}
+for (const topic of TOPICS) {
+  fs.writeFileSync(path.join(OUT_DIR, `${topic.id}.html`), cleanGeneratedWhitespace(topicPage(topic)));
 }
 fs.writeFileSync(path.join(OUT_DIR, "index.html"), cleanGeneratedWhitespace(guideIndex));
 
@@ -507,7 +547,7 @@ const oldSitemap = fs.existsSync(SITEMAP) ? fs.readFileSync(SITEMAP, "utf8") : "
 const preserved = [...oldSitemap.matchAll(/  <url>\n[\s\S]*?  <\/url>/g)]
   .map((m) => m[0])
   .filter((block) => !/<loc>https:\/\/abilityfinder\.ca\/guides(?:\/|<)/.test(block));
-const guideUrls = ["https://abilityfinder.ca/guides/", ...publishableBenefits.map((b) => `https://abilityfinder.ca/guides/${slugify(b.id)}`)];
+const guideUrls = ["https://abilityfinder.ca/guides/", ...TOPICS.map((topic) => `https://abilityfinder.ca/guides/${topic.id}`), ...publishableBenefits.map((b) => `https://abilityfinder.ca/guides/${slugify(b.id)}`)];
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${preserved.join("\n")}

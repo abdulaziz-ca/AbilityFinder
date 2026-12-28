@@ -461,7 +461,7 @@ const BENEFIT_VALUES = {
   "regina-affordable-access": { kind: "discount", note: "50% to 80% off recreation; 20% off adult and youth transit passes" },
   "sk-cochlear-processor": { kind: "grant", note: "Cost-shared replacement; client co-pay of $840 per processor" },
   "sk-early-childhood-intervention": { kind: "access", note: "Home-based services; no cost is stated on the page" },
-  "sk-low-income-tax-credit": { kind: "grant", note: "Refundable quarterly payment for low and modest incomes, paid with the GST Credit" },
+  "sk-low-income-tax-credit": { kind: "grant", note: "Refundable quarterly payment for low and modest incomes, paid with the Canada Groceries and Essentials Benefit (formerly the GST/HST credit)" },
   "sk-active-families-benefit": { kind: "grant", note: "Refundable provincial tax benefit toward activity fees, up to $400 per child with the Disability Tax Credit" },
   "sk-accessible-parking": { kind: "access", note: "$10 fee each time a permit is issued; the health professional may charge a form fee" },
   "sk-personal-care-home-benefit": { kind: "grant", note: "Monthly amount is $3,500 minus your monthly income (half of combined income for couples)" },
@@ -854,14 +854,14 @@ const BENEFIT_RENEWALS = {
     steps: [
       "No fixed review date is published. Ask your worker.",
       "Report changes to your AISH or ADAP worker as soon as possible.",
-      "Income is updated at least once a year. Alberta may ask for a review at any time.",
+      "Income is updated at least once a year, or monthly if you have job income. Alberta may ask for a review at any time.",
     ],
     source: "https://manuals.alberta.ca/dia-policy-manual/aish-adap-program-policy/income/income-reporting/", verified: "2026-12" },
   "adap": { kind: "none",
     steps: [
       "No fixed review date is published. Ask your worker.",
       "Report changes to your AISH or ADAP worker as soon as possible.",
-      "Income is updated at least once a year. Alberta may ask for a review at any time.",
+      "Income is updated at least once a year, or monthly if you have job income. Alberta may ask for a review at any time.",
     ],
     source: "https://manuals.alberta.ca/dia-policy-manual/aish-adap-program-policy/income/income-reporting/", verified: "2026-12" },
   "on-parking-permit": { kind: "own-date", ask: "Expiry date printed on your permit",
@@ -1499,14 +1499,14 @@ const BENEFIT_EXTRA = {
   },
   aish: {
     confirm: "a severe disability that permanently prevents employment, AND income and assets under the AISH limits",
-    taxNote: "AISH is not taxable. Other income and assets can affect assistance. If you receive AISH or ADAP, Alberta requires you to report the outcome of your Canada Disability Benefit and/or Disability Tax Credit application, including the approved CDB amount or a denial.",
+    taxNote: "AISH is not taxable. Your own CPP-D and the Canada Disability Benefit are taken off dollar for dollar, except that the latter is kept on the modified living allowance. If you receive AISH or ADAP, Alberta requires you to report the outcome of your Canada Disability Benefit and/or Disability Tax Credit application, including the approved CDB amount or a denial.",
     denials: [
       "The condition wasn't shown to be permanent, or was expected to improve with treatment.",
       "The medical didn't show that the disability permanently prevents employment.",
       "Income or assets over the limit.",
       "The financial assessment did not meet the program rules.",
     ],
-    appeal: "Check whether you can appeal the decision. The deadline is 30 days. If you cannot meet it or missed it, you can ask for more time.",
+    appeal: "A medical refusal for AISH cannot be appealed. Many money and eligibility decisions can: you have 30 days, and can ask for more time.",
     faqs: [
       { q: "Do I apply separately for ADAP?", a: "No. Alberta's current application assesses both AISH and ADAP and places eligible applicants in the program that fits." },
       { q: "Do I need the DTC first?", a: "No, AISH is separate. But you and your partner must apply for other government benefits and income you may be eligible for." },
@@ -1516,10 +1516,10 @@ const BENEFIT_EXTRA = {
   },
   adap: {
     confirm: "a severe disability that significantly impedes employment continuously or episodically, plus Alberta's age, residency, status and financial rules",
-    taxNote: "Alberta's combined assessment decides the current benefit and how household income or assets affect it. If you receive ADAP or AISH, Alberta requires you to report the outcome of your Canada Disability Benefit and/or Disability Tax Credit application, including the approved CDB amount or a denial.",
-    appeal: "Check whether you can appeal the decision. The deadline is 30 days. If you cannot meet it or missed it, you can ask for more time.",
+    taxNote: "ADAP takes off your own CPP-D and, unless you get the modified living allowance, the Canada Disability Benefit, dollar for dollar. If you receive ADAP or AISH, Alberta requires you to report the outcome of your Canada Disability Benefit and/or Disability Tax Credit application, including the approved CDB amount or a denial.",
+    appeal: "You have 30 days to appeal, and can ask for more time. An ADAP medical refusal can be appealed. An AISH medical refusal cannot.",
     faqs: [
-      { q: "Do I have to choose AISH or ADAP?", a: "No. Alberta's one application assesses both programs and places eligible applicants in the program that fits." },
+      { q: "Do I have to choose AISH or ADAP?", a: "No, one application covers both. On ADAP you can later ask for an AISH assessment, and some people on AISH could choose ADAP." },
       { q: "Can a fluctuating condition count?", a: "ADAP's official eligibility describes barriers that significantly impede employment continuously or episodically. Alberta makes the decision from the full application and medical report." },
     ],
     related: ["aish", "dtc", "cdb-adult", "cpp-disability", "aadl", "adult-health-benefit"],
@@ -1557,7 +1557,7 @@ const BENEFIT_EXTRA = {
     related: ["aish", "adult-health-benefit"],
   },
   "adult-health-benefit": {
-    taxNote: "If you leave AISH or Income Support because you started working, you may be able to keep this coverage — ask specifically.",
+    taxNote: "Leaving AISH or ADAP for work? Official pages disagree about this coverage. Ask which health coverage you keep.",
     related: ["aish", "aadl"],
   },
   "parking-placard": {
@@ -4421,7 +4421,7 @@ const BENEFITS = [
         "Back payments may cover up to 24 months from when your application is received, never before June 2025. At 65 or older, you may still get them through the month you turned 65.",
         "Expect a decision in about 28 calendar days, or 49 if a legal representative applies for you.",
         "You can ask for reconsideration within 180 days of the date on your decision letter.",
-        "In Alberta: if you get AISH or ADAP, report the CDB and/or DTC application outcome to Alberta, including the approved CDB amount or a denial. Alberta says that if no CDB decision had been made by February 28, 2026, $200 was reduced from April 2026 AISH or ADAP benefits.",
+        "In Alberta: if you receive AISH or ADAP, report the outcome of your CDB and/or DTC application to Alberta, including the approved CDB amount or a denial. Not applying or not reporting costs $200 a month.",
       ],
       time: "Payments normally arrive on the third Thursday of each month after approval. If your July-to-June total is $240 or less, you get one lump sum instead.",
       phone: "Canada Disability Benefit: 1-833-486-3007",
@@ -4962,12 +4962,12 @@ const BENEFITS = [
     name: "Medical Expense Tax Credit (lines 33099 and 33199)",
     level: "Federal",
     category: "Tax",
-    amount: "Claimable on the part of your medical expenses above the lesser of 3% of net income or $2,834",
+    amount: "Claimable on the part of your medical expenses above the lesser of 3% of net income or $2,890 (2026 tax year)",
     requires: ["disabilityMedicalExpensesPaid"],
     summary:
       "The federal credit for medical expenses you pay yourself. Disability-related costs are often the largest medical expenses a household has. Most of them are claimed here.",
     note:
-      "Only the part above a threshold counts. The threshold is the lesser of 3% of net income or $2,834. On a lower income, the 3% figure usually applies, so more of your expenses count. This amount is indexed and changes by tax year. Confirm the figure for the year you are filing.",
+      "Only the part above a threshold counts. For the 2026 tax year, the threshold is the lesser of 3% of net income or $2,890. On a lower income, the 3% figure usually applies, so more of your expenses count. This amount is indexed and changes by tax year. Confirm the figure for the year you are filing.",
     requiresNote:
       "You claim expenses you paid for yourself, your spouse or common-law partner, and your children under 18 on line 33099. Expenses for a dependant who depended on you for support, other than a spouse, partner or child under 18, go on line 33199 (see CRA for who counts), where the same threshold is worked out separately using that dependant's net income. Keep all receipts.",
     applyText: "Read the CRA guidance for lines 33099 and 33199",
@@ -4975,12 +4975,12 @@ const BENEFITS = [
     source: "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/lines-33099-33199-eligible-medical-expenses-you-claim-on-your-tax-return.html",
     detail: {
       about:
-        "For line 33099 you total the eligible expenses, then subtract the lesser of 3% of your net income from line 23600 or $2,834, and the remainder, entered on the line after the threshold, is what the credit is calculated on. CRA's own worked example: Pauline's net income is $55,000, 3% of that is $1,650, and because $1,650 is less than $2,834 she subtracts $1,650 from the $6,300 of combined expenses. Expenses for children under 18 can be combined with the parents' expenses. For a dependant who depended on you for support, other than a spouse, partner or child under 18, use line 33199 (see CRA for who counts) and run the same lesser-of calculation against that dependant's own net income. The $2,834 figure is indexed and changes by tax year.",
-      aboutList: { lead: "For line 33099 you total the eligible expenses, then subtract the lesser of 3% of your net income from line 23600 or $2,834, and the remainder, entered on the line after the threshold, is what the credit is calculated on.", items: ["CRA's own worked example: Pauline's net income is $55,000, 3% of that is $1,650, and because $1,650 is less than $2,834 she subtracts $1,650 from the $6,300 of combined expenses.", "Expenses for children under 18 can be combined with the parents' expenses.", "For a dependant who depended on you for support, other than a spouse, partner or child under 18, use line 33199 (see CRA for who counts) and run the same lesser-of calculation against that dependant's own net income.", "The $2,834 figure is indexed and changes by tax year."] },
+        "For line 33099 you total the eligible expenses, then subtract the lesser of 3% of your net income from line 23600 or $2,890 for the 2026 tax year, and the remainder, entered on the line after the threshold, is what the credit is calculated on. CRA's own worked example, for 2025: Pauline's net income is $55,000, 3% of that is $1,650, and because $1,650 is less than the 2025 figure of $2,834 she subtracts $1,650 from the $6,300 of combined expenses. Expenses for children under 18 can be combined with the parents' expenses. For a dependant who depended on you for support, other than a spouse, partner or child under 18, use line 33199 (see CRA for who counts) and run the same lesser-of calculation against that dependant's own net income. The 2026 figure of $2,890 is indexed and changes by tax year.",
+      aboutList: { lead: "For line 33099 you total the eligible expenses, then subtract the lesser of 3% of your net income from line 23600 or $2,890 for the 2026 tax year, and the remainder, entered on the line after the threshold, is what the credit is calculated on.", items: ["CRA's own worked example, for 2025: Pauline's net income is $55,000, 3% of that is $1,650, and because $1,650 is less than the 2025 figure of $2,834 she subtracts $1,650 from the $6,300 of combined expenses.", "Expenses for children under 18 can be combined with the parents' expenses.", "For a dependant who depended on you for support, other than a spouse, partner or child under 18, use line 33199 (see CRA for who counts) and run the same lesser-of calculation against that dependant's own net income.", "The 2026 figure of $2,890 is indexed and changes by tax year."] },
       steps: [
         "Collect receipts for every eligible medical expense for the year, for yourself, your spouse or partner and your children under 18",
         "Total them and enter the total on line 33099",
-        "On the line below, enter the lesser of 3% of your net income from line 23600 or $2,834",
+        "On the line below, enter the lesser of 3% of your net income from line 23600 or $2,890 for 2026 ($2,834 for 2025)",
         "Subtract that amount from the line 33099 total and enter the result on the following line of your return",
         "Claim eligible expenses on line 33199 for other dependants who depended on you for support: your or your spouse's or common-law partner's children aged 18 or older at the end of the tax year, or grandchildren.",
         "Line 33199 also covers your or your spouse's or common-law partner's parents, grandparents, brothers, sisters, uncles, aunts, nephews or nieces who depended on you for support and were residents of Canada at any time in the year.",
@@ -4995,7 +4995,7 @@ const BENEFITS = [
         "The threshold is the lesser of the two figures, so a lower income means a lower threshold and more of your expenses count",
         "You can choose any 12-month period ending in the tax year, as long as those expenses were not already claimed in the prior year. Check CRA's rule before choosing",
         "If you also claim the disability supports deduction on line 21500, split each expense between the two. Do not claim it twice",
-        "The $2,834 threshold is indexed, so confirm the current figure for your filing year.",
+        "The $2,890 threshold is for 2026. It is indexed, so confirm the figure for your filing year.",
       ],
     },
   },
@@ -5005,7 +5005,7 @@ const BENEFITS = [
     name: "Canada Caregiver Credit (CCC)",
     level: "Federal",
     category: "Tax",
-    amount: "$2,687, and up to $8,601 depending on who you support and which line you claim",
+    amount: "$2,740, and up to $8,773, depending on who you support and which line you claim (2026 tax year)",
     requires: ["caregiverSupportClaim"],
     summary:
       "A federal non-refundable credit for someone who supports a spouse, common-law partner or dependant with a mental or physical impairment. The person giving the support claims it, not the person with the disability.",
@@ -5018,8 +5018,8 @@ const BENEFITS = [
     source: "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/canada-caregiver-amount.html",
     detail: {
       about:
-        "The Canada caregiver credit is a non-refundable credit for people supporting a family member with a mental or physical impairment. As CRA currently publishes it: for a spouse or common-law partner you may claim $2,687 on line 30300 and up to $8,601 on line 30425. For an eligible dependant aged 18 or older who qualifies for line 30400, you may claim $2,687 on line 30400 and up to $8,601 on line 30425. For an eligible dependant under 18 who qualifies for line 30400, you may claim $2,687 on either line 30400 or line 30500. For each of your own or your spouse's or partner's children under 18 at the end of the year, you may claim $2,687 on line 30500. For each dependant aged 18 or older who is not your spouse or partner and is not an eligible dependant claimed on line 30300 or line 30400, you may claim up to $8,601 on line 30450. All of these amounts are indexed and change by tax year.",
-      aboutList: { lead: "The Canada caregiver credit is a non-refundable credit for people supporting a family member with a mental or physical impairment. As CRA currently publishes it:", items: ["For a spouse or common-law partner you may claim $2,687 on line 30300 and up to $8,601 on line 30425.", "For an eligible dependant aged 18 or older who qualifies for line 30400, you may claim $2,687 on line 30400 and up to $8,601 on line 30425.", "For an eligible dependant under 18 who qualifies for line 30400, you may claim $2,687 on either line 30400 or line 30500.", "For each of your own or your spouse's or partner's children under 18 at the end of the year, you may claim $2,687 on line 30500.", "For each dependant aged 18 or older who is not your spouse or partner and is not an eligible dependant claimed on line 30300 or line 30400, you may claim up to $8,601 on line 30450.", "All of these amounts are indexed and change by tax year."] },
+        "The Canada caregiver credit is a non-refundable credit for people supporting a family member with a mental or physical impairment. Amounts are for the 2026 tax year: for a spouse or common-law partner you may claim $2,740 on line 30300 and up to $8,773 on line 30425. For an eligible dependant aged 18 or older who qualifies for line 30400, you may claim $2,740 on line 30400 and up to $8,773 on line 30425. For an eligible dependant under 18 who qualifies for line 30400, you may claim $2,740 on either line 30400 or line 30500. For each of your own or your spouse's or partner's children under 18 at the end of the year, you may claim $2,740 on line 30500. For each dependant aged 18 or older who is not your spouse or partner and is not an eligible dependant claimed on line 30300 or line 30400, you may claim up to $8,773 on line 30450. All of these amounts are indexed and change by tax year.",
+      aboutList: { lead: "The Canada caregiver credit is a non-refundable credit for people supporting a family member with a mental or physical impairment. Amounts are for the 2026 tax year:", items: ["For a spouse or common-law partner you may claim $2,740 on line 30300 and up to $8,773 on line 30425.", "For an eligible dependant aged 18 or older who qualifies for line 30400, you may claim $2,740 on line 30400 and up to $8,773 on line 30425.", "For an eligible dependant under 18 who qualifies for line 30400, you may claim $2,740 on either line 30400 or line 30500.", "For each of your own or your spouse's or partner's children under 18 at the end of the year, you may claim $2,740 on line 30500.", "For each dependant aged 18 or older who is not your spouse or partner and is not an eligible dependant claimed on line 30300 or line 30400, you may claim up to $8,773 on line 30450.", "All of these amounts are indexed and change by tax year."] },
       steps: [
         "Work out your relationship to the person you support and whether they have a mental or physical impairment",
         "Check which line applies to that relationship, and whether any other credit is already being claimed for them",
@@ -5082,8 +5082,8 @@ const BENEFITS = [
       tips: [
         "The medical form should focus on how your condition permanently prevents employment, not just the diagnosis.",
         "The combined application assesses AISH and ADAP. Alberta, not this tool, decides the program and benefit amount.",
-        "Use Alberta's AISH/ADAP benefit estimator for a household-specific estimate before relying on any amount.",
-        "If you receive AISH or ADAP, report the outcome of your CDB and/or DTC application to Alberta, including the approved CDB amount or a denial. Alberta says that when no CDB decision had been made by February 28, 2026, $200 was reduced from April 2026 benefits.",
+        "AISH does not require you to look for work or use employment supports.",
+        "If you receive AISH or ADAP, report the outcome of your CDB and/or DTC application to Alberta, including the approved CDB amount or a denial. Not applying or not reporting costs $200 a month.",
         "Getting help with the online application: phone the Alberta Supports Contact Centre at 1-877-644-9992, or 780-644-9992 in Edmonton.",
         "Your health professional may charge you to fill in the medical report, and you pay that fee. Income Support may cover it, so ask your worker. Alberta Supports may also help if you face financial hardship.",
         "Moved from AISH to ADAP? You can use a shorter application to return to AISH, and Alberta reuses your non-medical details. You still need a full medical report. Alberta says it will cover one report, with no time limit. Ask your worker for approval first.",
@@ -5146,12 +5146,12 @@ const BENEFITS = [
       ],
       "tips": [
         "Describe functional limits and fluctuating or episodic barriers — not only your diagnosis name.",
-        "One application is enough: Alberta decides whether AISH or ADAP is the appropriate program.",
+        "ADAP has work duties: seek and accept reasonable work, do not cut it back, and use an employment support. If supports do not lead to a job, benefits continue.",
         "Moved from AISH to ADAP? If eligible, you get $200 a month to keep your benefit at the AISH level. This rises to $204 on January 1, 2027, and runs to December 31, 2027.",
         "No transition payment goes to people on the modified living allowance, or who lost ADAP eligibility after July 2, 2026 and later got it back.",
-        "If you are single, benefits go down gradually once monthly earnings pass the amount in the earnings table. You may still get some while earning up to $45,600 a year from work. Work income does not end your health benefits.",
+        "If you are single, benefits go down gradually once monthly earnings pass the amount in the earnings table. You may still get some while net job earnings are up to $45,240 a year in 2026, or $45,600 in 2027. If earnings end your payment, health coverage can continue to age 65, with conditions.",
         "Use Alberta's AISH/ADAP benefit estimator for a household-specific estimate before relying on any amount.",
-        "If you receive ADAP or AISH, report the outcome of your CDB and/or DTC application to Alberta, including the approved CDB amount or a denial. Alberta says that when no CDB decision had been made by February 28, 2026, $200 was reduced from April 2026 benefits.",
+        "If you receive ADAP or AISH, report the outcome of your CDB and/or DTC application to Alberta, including the approved CDB amount or a denial. Alberta’s AISH fact sheet says not applying or not reporting costs $200 a month. Ask how this works on ADAP.",
         "Getting help with the online application: phone the Alberta Supports Contact Centre at 1-877-644-9992, or 780-644-9992 in Edmonton.",
         "Your health professional may charge you to fill in the medical report, and you pay that fee. Income Support may cover it, so ask your worker. Alberta Supports may also help if you face financial hardship.",
         "Moved from AISH to ADAP? You can use a shorter application to return to AISH, and Alberta reuses your non-medical details. You still need a full medical report. Alberta says it will cover one report, with no time limit. Ask your worker for approval first.",
@@ -5380,7 +5380,7 @@ const BENEFITS = [
     category: "Health",
     amount: "Dental care, prescription drugs, eye exams and glasses, and more — ask your provider what is paid for",
     summary:
-      "Health coverage for lower-income adults who are pregnant, have high ongoing drug needs, or are leaving Income Support or AISH because of work or CPP-D income. It covers prescriptions, dental, eye care, and essential diabetic supplies.",
+      "Health coverage for lower-income adults who are pregnant, have high ongoing drug needs, or are leaving Income Support, AISH or ADAP in some cases. It covers prescriptions, dental, eye care and diabetes supplies.",
     requires: ["adult", "ab", "citizenPR", "adultHealthIncome", "adultHealthGateway"],
     note:
       "Helps cover the cost of medication if you're on a lower income and not already covered by AISH.",
@@ -5401,7 +5401,7 @@ const BENEFITS = [
         "If it applies: documentation of high ongoing prescription drug needs, such as a pharmacy dispensing history report",
       ],
       tips: [
-        "If you leave AISH or Income Support because you started working, you may keep this coverage. Ask specifically.",
+        "If you leave Income Support because you started working, you may keep this coverage. Leaving AISH or ADAP? Ask which health coverage you keep.",
         "If your application is denied because of your income, Alberta describes a way to ask for a reassessment with extra income documents. The steps depend on when you were denied.",
       ],
       time: "A few weeks to process.",
@@ -20987,7 +20987,7 @@ const BENEFITS = [
         "items": [
           "It is a refundable tax credit, paid even if you owe no tax.",
           "It is the same for singles and couples.",
-          "Payments come with the federal GST Credit.",
+          "Payments come with the federal Canada Groceries and Essentials Benefit (formerly the GST/HST credit).",
           "The province pays for it and the Canada Revenue Agency runs it."
         ]
       },

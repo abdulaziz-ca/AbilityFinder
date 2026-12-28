@@ -1,0 +1,32 @@
+URL: https://www.canada.ca/en/revenue-agency/services/forms-publications/multiple-formats-order-form.html
+Final URL: https://www.canada.ca/en/revenue-agency/services/forms-publications/multiple-formats-order-form.html
+Read: 2026-12-28 (local clock)
+HTTP: 200
+
+Alternate format ordering
+Persons with a visual impairment can use this online order form to order forms and publications in alternate formats.
+This form is only for persons with disabilities. If you are looking to order forms or publications in regular print, use the Forms and publications ordering system instead.
+Your order
+Form or publication number, title, and revision year (required)
+You can enter up to five publications if needed. Enter each new form and publication on a new line.
+Language (required)
+English
+French
+Format (required)
+Digital audio (MP3)
+Electronic text (Etext)
+Braille
+Large print (18 pt font)
+Contact information
+First and last name (required)
+Street number (required)
+Street address (required)
+City (required)
+Province/Country (required)
+Postal Code (required)
+Email address
+Daytime phone number (required)
+Submit
+Clear
+Page details
+2026-01-27

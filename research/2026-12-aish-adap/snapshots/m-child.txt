@@ -1,0 +1,111 @@
+SOURCE: https://manuals.alberta.ca/dia-policy-manual/aish-adap-program-policy/benefits/core-benefits/child-benefit/
+FINAL URL: https://manuals.alberta.ca/dia-policy-manual/aish-adap-program-policy/benefits/core-benefits/child-benefit/
+READ: 2026-12-28
+VERSIONS LISTED: Jan 01, 2027, Jul 02, 2026, Dec 31, 2025, Jan 01, 2025, Jan 01, 2024, Jan 01, 2023
+
+===== LATEST VERSION (Last updated on Jan 01, 2027) =====
+
+## Child Benefit
+AUTHORITY
+Assured Income for the Severely Handicapped Act, section 3(b)(i), 3.01(3), 3.02(b)(i) and 3.03(3) <https://kings-printer.alberta.ca/1266.cfm?page=A45p1.cfm&leg_type=Acts&isbncln=9780779850990&display=html>
+Assured Income for the Severely Handicapped General Regulation, sections 7(1)(c) and 10 <https://kings-printer.alberta.ca/1266.cfm?page=2026_096.cfm&leg_type=Regs&isbncln=9780779862221&display=html>
+INTENT
+To assist clients with costs associated with raising their dependent children.
+POLICY
+AISH and ADAP provides a monthly benefit for dependent child(ren) </dia-policy-manual/aish-adap-program-policy/general-program-information/definitions/> of an AISH or ADAP client. If an AISH or ADAP client has a cohabiting partner </dia-policy-manual/aish-adap-program-policy/eligibility/cohabiting-partners/>, who is also eligible for AISH or ADAP, only one child benefit is provided for each dependent child.
+In cases of separation/divorce, a client may continue to receive the child benefit if the client has a shared parenting agreement and the dependent child resides approximately equal time with each parent in a given month. If both parents in this situation are AISH or ADAP clients, each parent may receive the full child benefit.
+Assisted Living and Social Services Child Support Services (CSS) <https://www.alberta.ca/help-receiving-child-support> program may assist an AISH or ADAP applicant or client to pursue child support payments for a dependent child. These payments are exempted as income by AISH and ADAP.
+Clients must qualify and maintain eligibility </dia-policy-manual/aish-adap-program-policy/eligibility/eligibility-criteria-for-aish-and-adap/> for AISH or ADAP to receive the child benefit. The child benefit is added to the monthly living allowance or modified living allowance.
+Rate – AISH and ADAP Monthly Child Benefit Rate by Number of Dependent Children
+ | Effective Date
+ | First Child / Only Child
+ | Second Child
+ | Third Child
+ | Fourth Child
+ | Each Additional Child
+ | Jan 1, 2027
+ | $306
+ | $120
+ | $90
+ | $61
+ | $31
+ | July 2, 2026
+ | $300
+ | $117
+ | $88
+ | $59
+ | $30
+Rate – History AISH
+ | Effective Date
+ | First Dependent Child
+ | Each Additional Dependent Child
+ | Jan 1, 2026
+ | $232
+ | $117
+ | Jan 1, 2025
+ | $227
+ | $114
+ | Jan 1, 2024
+ | $222
+ | $111
+ | Jan 1, 2023
+ | $212
+ | $106
+ | Sep 18, 2019
+ | $200
+ | $100
+ | March 1, 2018
+ | $100
+ | $100
+ 
+
+===== PREVIOUS VERSION (Last updated on Jul 02, 2026) =====
+
+ Last updated: 07/02/2026 (Not Latest)
+## Child Benefit
+AUTHORITY
+Assured Income for the Severely Handicapped Act, section 3(b)(i), 3.01(3), 3.02(b)(i) and 3.03(3) <https://kings-printer.alberta.ca/1266.cfm?page=A45p1.cfm&leg_type=Acts&isbncln=9780779850990&display=html>
+Assured Income for the Severely Handicapped General Regulation, sections 7(1)(c) and 10 <https://kings-printer.alberta.ca/1266.cfm?page=2026_096.cfm&leg_type=Regs&isbncln=9780779862221&display=html>
+INTENT
+To assist clients with costs associated with raising their dependent children.
+POLICY
+AISH and ADAP provides a monthly benefit for dependent child(ren) </dia-policy-manual/aish-adap-program-policy/general-program-information/definitions/> of an AISH or ADAP client. If an AISH or ADAP client has a cohabiting partner </dia-policy-manual/aish-adap-program-policy/eligibility/cohabiting-partners/>, who is also eligible for AISH or ADAP, only one child benefit is provided for each dependent child.
+In cases of separation/divorce, a client may continue to receive the child benefit if the client has a shared parenting agreement and the dependent child resides approximately equal time with each parent in a given month. If both parents in this situation are AISH or ADAP clients, each parent may receive the full child benefit.
+Assisted Living and Social Services Child Support Services (CSS) <https://www.alberta.ca/help-receiving-child-support> program may assist an AISH or ADAP applicant or client to pursue child support payments for a dependent child. These payments are exempted as income by AISH and ADAP.
+Clients must qualify and maintain eligibility </dia-policy-manual/aish-adap-program-policy/eligibility/eligibility-criteria-for-aish-and-adap/> for AISH or ADAP to receive the child benefit. The child benefit is added to the monthly living allowance or modified living allowance.
+Rate – AISH and ADAP Monthly Child Benefit Rate by Number of Dependent Children
+ | Effective Date
+ | First Child / Only Child
+ | Second Child
+ | Third Child
+ | Fourth Child
+ | Each Additional Child
+ | July 2, 2026
+ | $300
+ | $117
+ | $88
+ | $59
+ | $30
+Rate – History AISH
+ | Effective Date
+ | First Dependent Child
+ | Each Additional Dependent Child
+ | Jan 1, 2026
+ | $232
+ | $117
+ | Jan 1, 2025
+ | $227
+ | $114
+ | Jan 1, 2024
+ | $222
+ | $111
+ | Jan 1, 2023
+ | $212
+ | $106
+ | Sep 18, 2019
+ | $200
+ | $100
+ | March 1, 2018
+ | $100
+ | $100
+ 

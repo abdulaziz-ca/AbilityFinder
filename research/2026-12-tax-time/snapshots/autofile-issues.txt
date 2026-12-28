@@ -1,0 +1,526 @@
+URL: https://www.canada.ca/en/revenue-agency/corporate/about-canada-revenue-agency-cra/commissioner-transition-2026/important-issues.html
+Final URL: https://www.canada.ca/en/revenue-agency/corporate/about-canada-revenue-agency-cra/commissioner-transition-2026/important-issues.html
+Read: 2026-12-28 (local clock)
+HTTP: 200
+
+Important Issues
+One Agency Perspective
+Description
+The CRA has recently developed Unlocking Potential: A One Agency Perspective for 2028–2029 (OAP).
+This medium-term planning document is intended to guide decision-making over a three-year horizon [content redacted].
+Key messages
+The OAP focuses on our core responsibilities and Canadians’ expectations, ensuring that we respond to immediate priorities while building the foundations for the future.
+The OAP is structured around three key priority areas: service excellence, revenue generation, and operational efficiency, all of which are supported by workforce health and readiness as a foundational enabler.
+This structure reflects that the digital transformation necessary to achieve our objectives will be a result of technology, processes, and people working together.
+The OAP builds on the 100-Day Service Improvement Plan by articulating the CRA’s intentions to transform how we do our business and sustain momentum for service improvement to taxpayers.
+Internally, the OAP provides direction intended to foster greater integration and generate enthusiasm for our future with a sense of common purpose.
+The OAP was promoted at the Agency-wide Town Hall with senior leaders on June 4, including remarks from the Minister of National Revenue, the Secretary of State, and the acting Commissioner. Internal communications products to support internal awareness and engagement include a stand-alone page on InfoZone, as well as resources on the Management Hub to enable discussions on the OAP between managers and their teams.
+A public announcement by the Secretary of State is planned for this Summer, and a stand-alone page will be published on Canada.ca presenting this strategic perspective.
+A roadmap has also been developed with details of the key initiatives supporting the OAP, as well as key performance indicators and targets to measure progress and report to the Board of Management (Board).
+Context
+The OAP responds to interests expressed over time by the Board, the Secretary of State, and the Taxpayers’ Ombudsperson.
+It took shape as a result of discussions with the Board, as well as the Agency Management Committee (AMC) retreat in fall 2025. It was refined following the Joint Strategic Development Session of AMC and the Board in February 2026.
+The 14 objectives set out in the OAP are supported by key initiatives and measures of success. Given that some of these are unfunded or dependent on legislative change and other factors outside of the CRA’s control, the list of initiatives may be subject to adjustment over time.
+The OAP is integrated in the CRA’s 2026–2027 Departmental Plan, as well as in the CRA’s 2026–2027 Corporate Business Plan published respectively in March and April 2026. This public version does not include the specific planned initiatives. [content redacted]
+The CRA’s Transformation Commitment
+Description
+Building on direction from the Clerk of the Privy Council during the Deputy Ministers’ retreat on March 5, 2026, the Canada Revenue Agency (CRA) developed a transformation commitment for 2026–2027, supported by concrete, ambitious, yet achievable measures aimed at increasing transparency in how we provide information to Canadians.
+Key messages
+The CRA’s transformational commitment centres on pushing service to Canadians across the omni-channel digital client engagement continuum, shifting from reactive service delivery to proactive, and increasingly anticipatory, engagement.
+Key to this approach is making service improvements that will focus on making it easier for Canadians to find information, receive guidance, complete transactions, and resolve issues, while increasingly anticipating their needs before they have to contact the CRA, seamlessly across digital, mobile, and assisted channels.
+Initiatives will focus on delivering information to Canadians in ways that are accessible, efficient, and user-friendly, which aim to:
+Simplify interactions: Reduce effort and complexity for Canadians and businesses through more intuitive, integrated, and client-focused services.
+Enhance accountability: Build trust through greater transparency, timely updates, and consistent visibility across digital and assisted service channels.
+Improve service delivery: Ensure Canadians receive the information they need when they need it through advanced digital tools that make it easier to find answers, reduce frustration, and provide seamless transitions between self-service and assisted support when required.
+Tax debt self-resolution: Enable businesses to resolve outstanding tax debt through secure digital self-service, reducing early-stage debt and freeing resources for more complex files.
+Unclaimed pension entitlements: Help reconnect individuals with unclaimed pension funds while supporting pension plan administrators in locating missing members and meeting compliance obligations.
+At the strategic level, success will mean Canadians can access accurate, consistent support more easily, particularly outside traditional contact centre hours, resulting in reduced wait times, fewer calls, and a more seamless overall service journey.
+Success will be demonstrated through strong adoption rates, successful task completion, and a clear shift toward self-service channels.
+This commitment is part of your performance agreement. A mid-year review of the status of your performance commitments will provide an opportunity to confirm the Agency remains on track to deliver this commitment.
+Context
+The CRA’s transformational commitment to transparency in service delivery represents a meaningful and measurable step toward modernizing how we serve Canadians.
+By embracing digital tools within a unified omni-channel model and pushing service directly to Canadians, while integrating mobile, portal, chatbot, and assisted service experiences, this initiative seeks to deliver impactful results that align with the Government of Canada’s priorities and enable continuous service optimization through integrated data, analytics, and feedback loops.
+The transformation commitment aligns with the One Agency Perspective for 2028–2029 (OAP), as key transformational commitments (except unclaimed pension amounts) are also identified as initiatives that will support achievement of the OAP objectives.
+The transformational commitment includes the following elements:
+Making tax filing easier
+Provide a pre-filled tax return in CRA account to 1 million Canadians with a lower income and a simple tax situation by 2027.
+Simplifies the tax filing process and reduces errors, making it easier for Canadians to meet their obligations.
+Personalized push notifications via mobile app and portals
+Launch the CRA mobile app to include timely notifications for tax return progress, benefits, and correspondence.
+Enhance the web-based "progress tracker" (a status tracking tool) to provide updated target completion dates that reflect a current and realistic status to increase transparency in service delivery.
+Integrate the enhanced progress tracker tool into the mobile app to ensure status updates are consistent across digital and assisted channels, providing visibility throughout the client journey and reducing confusion and follow-up inquiries.
+Self-resolution of tax debt (Manage balance in My Business Account)
+Building on the successful launch of the Manage Balance for Individuals as part of the Agency's 100-day plan, the service is being expanded to My Business Account to serve businesses.
+Enable businesses to self-manage and resolve outstanding debt through secure, user-friendly digital service options that encourage timely debt resolution.
+Reduces early-stage tax debt while allowing resources to focus on files requiring active intervention.
+Generative artificial intelligence (AI) chatbot and search features in My Account
+Enhance the overall user experience by deploying advanced generative AI-powered guidance and search tools in My Account to guide Canadians in finding information efficiently, reducing frustrations and call volumes, while enabling intelligent escalation to live agents as needed.
+Use AI interactions to collect data on inquiry subjects and the use of the chatbot for continuous improvement.
+Enable seamless transition and context transfer between digital self-service and assisted channels when human support is required.
+Unclaimed pension amounts
+Beginning in the 2027–2028 fiscal year, the CRA will assist pension plan administrators across Canada in locating their unclaimed pension entitlements. In Ontario alone, there are nearly 200,000 missing members with unclaimed pension entitlements, representing approximately $3.8 billion.
+By leveraging existing CRA data holdings, this initiative will help reconnect individuals with funds owed to them, while enabling administrators to meet compliance obligations and reduce administrative challenges. Beyond addressing these issues, this initiative will generate tax revenues and strengthen public confidence in the government's role as a trusted steward committed to service excellence
+Over the course of the upcoming year, the CRA will complete consultations and leverage internal processes to advance the initiative with the goal of commencing automated matching and connection building for missing members early in the 2027–2028 fiscal year.
+Continuous Service Improvement
+Description
+The Canada Revenue Agency (CRA) is committed to serving Canadians by providing accurate, reliable, timely, and accessible services while continuously improving how services are designed and delivered.
+In recent years, legislative and policy changes have increased program complexity and rising client expectations created significant service and operational pressures through 2025.
+By late summer 2025, service performance challenges, including growing inventories, led to increased call demand, processing delays, and rising client frustration.
+The CRA launched the 100-day Service Improvement Plan on September 2, 2025, organized around four pillars:
+Increasing call-answer capacity
+Expanding digital self-service
+Addressing call drivers upstream
+Accelerating service modernization
+The 100-day Plan became the foundation for the CRA’s Continuous Service Improvement (CSI) approach, focused on increasing availability of CRA service representatives, reducing taxpayer effort, addressing root causes, improving digital access, strengthening readiness, and continuously improving services using evidence and results.
+Key messages
+Improved Access and Call Responsiveness
+The share of unique callers served more than doubled, from approximately 35% to over 70% through the 100-day Service Improvement Plan, while satisfaction, quality, and accuracy improved.
+Shift from Managing Demand to Reducing Demand
+The CRA increasingly focused on reducing the reasons Canadians needed to contact the Agency through expanded self-service, automation, proactive outreach, and service design improvements.
+Reduced Demand Through Digital and Upstream Fixes
+More than 470,000 taxpayers regained account access through self-service tools, avoiding approximately 394,000 assisted-service calls.
+Expansion of content in the generative AI chatbot that supported more than one million interactions and helped Canadians find answers independently.
+The new "manage balance" service facilitated approximately $1.3 billion in payments and payment arrangements without requiring assisted service.
+Backlog Reduction and Processing Improvements
+A reduction in backlog volumes was achieved across priority program inventories and benefit workloads through targeted automation and process improvements (achieving a 74% reduction).
+Foundational Modernization
+Improvements in automation and contact centre modernization are helping Canadians get to the right service faster while also better understanding the status of their requests, which improves service delivery and reliability.
+Context
+What the 100-day Plan Changed
+Beyond individual metrics, the Plan delivered important structural and cultural shifts:
+Service pressures became more visible and transparent through enterprise dashboards and performance reporting.
+Leadership gained improved visibility into operational pressures and opportunities for intervention.
+Digital services became a core service enabler, rather than an enhancement.
+The CRA demonstrated that reducing demand can be as important as increasing capacity by eliminating taxpayer effort before it generates avoidable contacts or processing delays.
+Operational readiness, workload reduction, governance, modernization, and continuous improvement led to better outcomes without relying solely on temporary staffing measures.
+2026 Filing Season Outcomes
+As a result of improvement efforts, the CRA effectively supported tax filers during the 2026 filing season, with impressive results:
+Approximately 79% of unique callers received service, exceeding the Agency target.
+Caller satisfaction reached approximately 83%, with strong quality and accuracy results.
+More than 28.5 million tax returns were filed, an increase of 2.5% from 2025, with over 95% submitted electronically.
+Over 15 million refunds were issued, totaling more than $35 billion.
+More than 795,000 tax returns were filed through free tax clinics.
+SimpleFile services enabled more than 73,000 tax returns to be filed.
+Ongoing and Sustained Service Improvements
+While the 100-day Plan stabilized service delivery, the CRA recognizes that sustained improvement requires continued effort. The Agency is now focused on embedding these gains and moving from stabilization to lasting transformation. Key areas of continued focus include:
+Expanding digital self-service, automation, and responsible use of AI.
+Modernizing contact centres through cloud-based infrastructure and enhanced agent tools.
+Addressing root causes upstream so fewer Canadians need to contact the CRA.
+Embedding Continuous Service Improvement as an ongoing management discipline focused on evidence, client feedback, and measurable outcomes.
+While meaningful progress has been achieved, ongoing attention is required to address complex workloads, workforce sustainability, evolving client expectations, and continued modernization.
+Looking Ahead
+The CRA has charted a three-year plan, Unlocking Potential: A One Agency Perspective for 2028-29.
+The experience of Filing Season 2026 reinforced the value of early preparation, enterprise-wide collaboration, digital service expansion, data-driven decision making, and Continuous Service Improvement.
+Additional government measures and new benefit initiatives may increase future service demand and require continued agility and readiness.
+Key Takeaway
+The 100-day Plan helped stabilize service delivery; Continuous Service Improvement provides the framework to sustain and build upon those gains.
+Next Generation Contact Engagement Platform
+Description
+The current on-premise contact centre platform provided by IBM has been in place since 2018 with the contract expiring October 2027. Currently, all major Canada Revenue Agency (CRA) phone lines use this service, including our three main general enquiries lines for individuals, businesses and benefits, and two critical phone services in the collection and verifications programs. The technology no longer meets the CRA’s needs for modern service delivery and the expectations of callers. It lacks resiliency and flexibility, and its rigidity and lack of industry support makes it difficult to maintain.
+On July 4, 2025, a contract was awarded to Bell Canada for a Contact Centre as a Service (CCaaS) platform for 10 years (an initial 5 years plus a 5-year option) which will provide the CRA with the latest cloud-based contact centre technology.
+Key messages
+The new contract with Bell Canada will ensure that the CRA is positioned to keep pace with industry and evolving taxpayer expectations by leveraging a proven, out-of-the-box solution, known as Contact Centre as a Service (CCaaS).
+Contact centre transformation will also enable the CRA to provide a modern contact centre service model that improves both client and agent experiences. The onboarding of this new platform will begin with the Business Enquiries line. The new platform will provide the CRA with access to the latest cloud technology as it continues to evolve, supporting continuous innovation, scalability, long-term adaptability and sustainability, and advanced capabilities, including integrated artificial intelligence. While the core new service offers powerful day-one capabilities, to fully leverage the technology, it will require continued investment and focus.
+[content redacted]
+[content redacted]
+The Spring Economic Update 2026 proposed funding for CRA to maintain a complement of agents at its call centres, and to implement a new telephony platform.
+Context
+From April 2025 to March 2026, the CRA received 37.1 million calls. Contact centre representatives answered 9.25M calls of the 13.4M unique calls for agent assistance.
+On September 2, 2025, the CRA launched a 100‑Day Service Improvement Plan to strengthen services, improve access, and reduce delays. The post‑100‑day plan to continue improvements includes accelerating the modernization of CRA’s contact centres to a new contact engagement platform for Canadians starting in summer 2026.
+The CRA and Shared Services Canada (SSC) have a shared responsibility for the contact centre contract management and related payment controls. Historically, SSC was the contract authority and technical authority. For the new contract, SSC will remain the contracting authority for all Government of Canada contact centre solutions, including those for the CRA. SSC and the CRA will share the technical authority, allowing the CRA to work directly with the vendor on day-to-day operations.
+Automatic Federal Benefits
+Description
+Filing an income tax and benefit return helps many Canadians to access important financial benefits, like the Canada Child Benefit, the Canada Disability Benefit, the Canada Groceries and Essentials Benefit, and more.
+Advancing Automatic Federal Benefits and expanding SimpleFile to serve more Canadians is a key Government of Canada commitment in Budget 2025.
+Key messages
+As announced in Budget 2025, and reinforced in the Spring Economic Update, the CRA is introducing two new measures to advance Automatic Federal Benefits:
+Automatic Tax Filing: Starting in fall 2026, pending royal assent of proposed legislation, the CRA will automatically file a tax return on behalf of certain eligible individuals with lower incomes in simple tax situations who do not owe tax and do not file themselves.
+Pre-filled Tax Returns: Starting in February 2027, the CRA will invite approximately 1 million eligible individuals to access a pre-filled income tax return online, and they must review and confirm or update the information on the pre-filled return to ensure that it is accurate and complete before they accept the return. The CRA will scale up this service to reach 5.5 million individuals by February 2029.
+Context
+Automatic Tax Filing pilot
+What it is: The CRA will file a tax return on behalf of eligible individuals who do not owe tax and who do not file themselves.
+Who is eligible: Individuals with a lower income and a simple, non-taxable situation, who are registered for a CRA account and who have not filed the most recent tax return.
+When: Launching in the Fall of 2026 pending Royal Assent of Bill C-31. In subsequent years, the program will run during the summer after the end of the tax filing season.
+How many people it will aim to serve: In 2026, up to 3K individuals; in 2027, up to 6K individuals; in 2028 onward, up to 50K individuals.
+An amendment to the Income Tax Act would provide CRA the discretionary authority to file a tax return for a taxation year on behalf of an individual (other than a trust) who meets all the following eligibility criteria:
+the individual’s taxable income for the taxation year is below the lower of either the federal basic personal amount or provincial equivalent (plus the age amount and/or disability amount, where applicable)
+all income of the individual for the taxation year is from sources for which specified information returns have been filed with the CRA
+at least once in the preceding three taxation years, the individual has not filed a return
+the individual has otherwise not filed a return for the taxation year prior to, or within 90 days following, the tax filing deadline for the year.
+The individual’s consent/acceptance is not required for the CRA to automatically file the outstanding return on their behalf.
+Pre-filled Tax Return
+What it is: Eligible individuals can review and approve a pre-filled tax return in their CRA account.
+Who is eligible: Lower-to-modest income individuals who are registered for a CRA account.
+When: 2027 filing season and ongoing.
+How many people it will aim to serve: In 2027, up to 1M individuals; in 2028, up to 2.5M individuals; and in 2029, up to 5.5M individuals.
+Individuals will be able to access a pre-filled income tax return online in a CRA portal, and they must review and confirm or update the information on the pre-filled return to ensure that it is accurate and complete before they accept the return. The returns will be pre-filled using the information that the CRA has available at the time that the individual accesses the return online.
+This approach aligns with practices used by other tax administrations that offer pre-filled returns, notably Australia. The CRA surveyed 16 international jurisdictions that have successfully implemented automatic tax filing initiatives, reviewed similarities and differences across their models, identified leading best practices, and adapted them to develop a solution tailored to the Canadian context.
+The individual’s consent/acceptance is still required to file the pre-filled return. Once the individual reviews and accepts the information on their pre-filled return, the CRA will file the return for them.
+SimpleFile Services
+What it is: Simplified tax filing methods offered to eligible individuals with a lower income and a simple tax situation outside of the CRA account:
+SimpleFile by Phone – an invitation-only service that allows eligible individuals to file an income tax and benefit return by answering a series of short questions over an automated phone system (five-to-10-minute process). There are no calculations to do or forms to fill out.
+SimpleFile Digital – a free online service that eligible individuals can use to file their income tax and benefit return, with or without an invitation, simply by answering a series of quick questions.
+SimpleFile by Paper – an invitation-only service option that eligible individuals can use to file their income tax and benefit return. This service is targeted to individuals in rural and remote areas with limited Internet access.
+The CRA uses the individual’s answers, plus the information it already has on file for them, to complete and process a tax return on the individual’s behalf. The individual’s consent/acceptance is still required for the CRA to file on their behalf via SimpleFile.
+Whereas both Automatic Tax Filing and the Pre-filled Tax Return will operate exclusively within the CRA Account, SimpleFile services will complement these measures by continuing to be offered outside the CRA Account, targeting vulnerable individuals with lower incomes who do not have access to the CRA Account - such as first-time filers, newcomers, seniors, and those in remote communities - to ensure they continue to have access to simplified tax filing methods.
+Federal Budget Process and Legislative Outlook
+Description
+The Federal Budget and the Economic Update are key Government statements outlining the Government's fiscal, social, and economic policies and priorities. These statements are critical to the work of the Canada Revenue Agency (CRA), as they often include proposed tax measures that result in new or amended legislation that the CRA is mandated to administer. As these statements reflect Cabinet decisions, they are not shared with the public until tabled in Parliament.
+Key messages
+Administering proposed legislation
+The Department of Finance Canada (FIN) establishes federal tax policy. The role of the CRA is to administer legislation, once it has been approved by Parliament and receives Royal Assent. Before the Government makes any public announcements on new tax measures, it is important that the CRA is given:
+Sufficient time to provide feedback on administrative impacts, and prepare for the implementation of the new measures, including making any necessary systems and forms changes
+The appropriate legislative authorities, time, and financial resources to administer the new measures
+Consistent with constitutional and parliamentary conventions, before making a payment of a benefit or issuing a tax refund from public funds, the CRA waits for Royal Assent of the legislative appropriation of these public funds.
+In situations other than the payment of a benefit or a refund, the CRA may administer a proposed tax measure upon announcement on a case-by-case basis. This can include updating forms and systems to allow taxpayers to voluntarily file on the basis of proposed legislation.
+The CRA will cease to administer a tax proposal if the Government indicates that it no longer reflects the Government’s intent.
+Context
+Budget process
+In October 2025, FIN announced a new budgeting approach that began with Budget 2025, shifting the tabling of the federal budget permanently to the fall. The Government also moved the Economic Update from fall to spring.
+The Minister of Finance and National Revenue directs the Budget process on behalf of the Government of Canada by sending an annual call letter to members of Cabinet, soliciting proposals and prescribing their scope.
+As part of this process, the CRA regularly puts forward funding and revenue generation proposals and/or proposals to amend legislation to improve the administration of the tax system. Proposals are included in a formal response to the Minister of Finance and National Revenue and are due in the summer.
+Prepared by FIN, the Budget is now tabled by the Government in the fall of each year. Although it is an annual document, there is no statutory requirement to present one annually.
+Additionally, FIN tables Spring Economic Updates in Parliament, providing interim fiscal and economic updates.
+Budget 2025
+On November 4, 2025, the Minister of Finance and National Revenue tabled Budget 2025 – Canada Strong.
+On March 26, 2026, Bill C-15, the Budget Implementation Act, 2025, received Royal Assent.
+Spring Economic Update 2026
+On April 28, 2026 the Minister of Finance and National Revenue tabled Canada Strong for All – Spring Economic Update 2026.
+The Spring Economic Update 2026 proposes targeted tax policy changes (for instance, Employee Ownership Trust Tax, extended Home Buyers’ Plan flexibility, and Labour Mobility Deduction for tradespeople, prioritization of certain advance income tax rulings requests) alongside new and ongoing funding for the CRA to streamline the Disability Tax Credit process, support program delivery, extend the grant for the Community Volunteer Income Tax Program, modernize contact centres, and administer previously announced benefits and credits.
+On June 18, 2026, Bill C-30, An Act to implement certain provisions of the spring economic update tabled in Parliament on April 28, 2026, received Royal Assent.
+Some previously announced measures that were confirmed in the Spring Economic Update 2026 were included in Bill C-31, A second Act to implement certain provisions of the budget tabled in Parliament on November 4, 2025, which was tabled on May 6, 2026, and is currently at consideration in committee in the House of Commons.
+Budget 2026
+The Government will table Budget 2026 in the fall; a specific date has not been announced.
+As part of its standard process, the CRA develops funding, revenue generation and legislative amendment proposals to enhance the administration of the tax system. Preparatory work is underway to support the formal response to the Minister of Finance and National Revenue in July 2026.
+Proposed savings
+Comprehensive Expenditure Review
+Budget 2025 confirmed the CRA’s Comprehensive Expenditure Review (CER) commitment, where it was announced that the CRA will achieve annual savings that will ramp up to $235.1 million by 2028-2029 and continue on an ongoing basis.
+Savings are being achieved through the modernization of administrative approaches to enhance productivity, as well as the winding down of certain business units that are no longer connected to government priorities.
+Examples include the Digital Services Tax, the Federal Fuel Charge, and the Canada Carbon Rebate for Individuals and Businesses. In addition, Budget 2025 eliminated the Underused Housing Tax and luxury tax on aircraft and vessels, as these have been identified as inefficient, resulting in administrative savings.
+It is important to note that a portion of these savings, $121.6 million ($187.1M on a gross cash basis) annually at full implementation, is being reinvested to strengthen compliance and reduce tax debt, with an estimated positive fiscal impact growing to $1.1 billion annually from 2028-2029 onwards. While a portion of the savings will be redirected to focus on higher-value compliance and collection activities, a significant amount will be redirected to support further investments in technology, including advancements in artificial intelligence.
+In implementing the CER, budget reductions and reinvestments have been processed internally, and are reflected in program budgets. The CRA’s final CER 2025 financial impacts were included in the 2026-2027 Main Estimates, which were tabled in Parliament on February 26, 2026. Per the Budget 2025 decision, reporting on revenue generation initiatives to the Treasury Board of Canada Secretariat and FIN will be required on an annual basis. The resulting Human Resource Impact Assessments continue as part of the CRA’s people management strategy.
+Optimizing productivity in government
+Budget 2025 announced additional government-wide savings of $7.75 billion over three years, starting in 2027-2028, and $3.25 billion ongoing.
+In the 2026 Spring Economic Update, the government reaffirmed its commitment to spending less and investing more in Canadians by advancing targeted, ongoing horizontal reviews, beginning with efforts to reduce expenditures on external management and other consulting services.
+Workforce Planning
+Description
+This note highlights progress to date, the current focus of implementation, and steps the Canada Revenue Agency (CRA) is taking to build and support a workforce that is adaptable, technologically proficient, and resilient in a continuously evolving environment.
+Key messages
+The CRA has begun recalibrating its workforce in response to the Government of Canada's (GC) Comprehensive Expenditure Review (CER) and prior to that, the Refocusing of Government Spending (RGS).
+Its approach moves beyond simple reductions to recalibration of the workforce, by analyzing its composition and ensuring skilled employees, at the right levels, are working on the CRA’s short, medium, and long-term priorities.
+This also means that the CRA has re-initiated hiring temporarily in critical areas where additional capacity is required.
+Context
+In response to the GC commitment to responsible government spending and the launch of the CER, the CRA has been actively recalibrating its workforce since 2024 to align with a more sustainable fiscal and operating environment. Initial actions focused on slowing workforce growth and managing fiscal pressures through hiring restrictions, active management of term contracts, and targeted workforce adjustments (WFA), to name a few.
+These actions had substantially slowed growth and positioned the CRA to move beyond containment toward a more deliberate, phased approach to workforce recalibration aligned with its strategic objectives.
+Key progress
+As of April 2024, the CRA’s workforce was approximately 62,000 employees.
+Through hiring restrictions, active term contracts management, targeted WFA and natural attrition, the CRA’s workforce was reduced to approximately 54,500 by the end of March 2025, and then to 52,800 by May 2026, representing an overall reduction of approximately 15%.
+Headcount has increased slightly in recent months to support targeted temporary investments aligned with the CRA's commitments. For example, temporary staffing is being used to meet short-term capacity needs, including hiring approximately 1,600 employees for call centres during the 2025 tax filing season, and a progressive increase of student hiring is expected over the next three years to strengthen the talent pipeline and support future workforce sustainability.
+The CRA announced additional WFA measures in March 2026 to meet CER requirements and maintain financial viability. These changes included the elimination of certain programs announced in Budget 2025 and organizational restructuring to improve efficiency. Approximately 480 employees, including executives and non-executives, were notified that their positions were affected, with up to 210 employees expected to leave the CRA over the coming months.
+The CRA continues to deliberately recalibrate its workforce by reducing the permanent workforce through measures such as the Early Retirement Incentive (ERI), executive delayering, and, where necessary, WFA.
+Workforce recalibration is being executed in a controlled and deliberate manner to actively manage and right-size the workforce while protecting service delivery.
+Next steps
+Continue the review of CRA programs and operations to identify efficiencies, enhance productivity, and support long-term sustainability, ensuring all branches operate within approved budget allocations and maintain financial viability.
+Continue the phased implementation of workforce recalibration measures, maintaining flexibility to manage risks while protecting priority service and compliance delivery.
+Attrition and ERI will help reduce permanent workforce while minimizing job losses through WFA.
+As proposed in Budget 2025, the ERI received royal assent on March 26, 2026. It is a temporary, voluntary, government-wide initiative led by the Treasury Board of Canada Secretariat (TBS).
+The CRA is participating in this initiative and aligning with TBS parameters, while ensuring its operational needs are addressed.
+As of June 18, of 9,067 eligible employees, 1,297 have submitted an application, and 39 employees have already departed under the program.
+Applications must be submitted by July 24, 2026, and approved retirements must occur by January 20, 2027. Additional updates will be provided as key milestones are reached. Further reductions in permanent employees (as in, WFA) may be necessary to recalibrate the workforce and adjust the permanent-to-temporary employee ratio.
+Through the CRA’s Operations Committee, the appropriate permanent-to-temporary employee ratio will be identified and workforce measures will be implemented to increase organizational agility and financial flexibility. Without workforce growth, the composition must evolve to support modernization.
+Looking ahead
+The CRA workforce recalibration is being advanced in parallel to the three key priority areas of the medium-term One Agency Perspective. To enable these priority areas, the CRA will build a modern, resilient, and diverse workforce equipped with future-ready skills to meet evolving organizational needs, and effectively and efficiently deliver services to Canadians.
+The CRA continues to leverage workforce data, such as size and composition, to assess the impacts of the actions it has already taken to determine next steps in advancing its strategic business workforce objectives.
+Union Relations
+Description
+This note provides an overview of the Canada Revenue Agency’s (CRA) current union landscape, including bargaining status with both unions, key labour relations issues, recent union actions, and anticipated next steps. It highlights factors influencing labour relations including on-site presence requirements, policy grievances, and evolving bargaining priorities.
+Key messages
+The CRA has historically maintained very strong and positive union-management relations with both unions and remains focused on working collaboratively to restore and strengthen these relationships.
+Both the CRA and its union partners share a common goal of fostering a supportive work environment that prioritizes employee well-being, job security, and service to Canadians. While challenges exist, we are committed to addressing them respectfully and constructively.
+The CRA respects the collective bargaining process and remains committed to meaningful negotiations to secure collective agreements that are fair and reasonable for employees and Canadians.
+As a separate employer, the CRA conducts its own collective bargaining negotiations, within the mandate provided by the Treasury Board of Canada Secretariat (TBS).
+The CRA’s Board of Management has a role in the collective bargaining processes, including approving mandates for the Agency during negotiations.
+Context
+The CRA’s unionized employees are represented by two unions:
+The Public Service Alliance of Canada (PSAC) - Union of Taxation Employees (UTE) representing approximately 32,000 CRA employees (63% of the CRA population)
+The Professional Institute of the Public Service of Canada (PIPSC), Audit, Financial and Scientific (AFS) Group representing approximately 15,600 CRA employees (31% of the population)
+The rest of the CRA population includes excluded employees (3%), unrepresented employees in Human Resources (HR) (2%) and executives (1%).
+Labour relations are governed by the Employment Equity Act, collective agreements, the Federal Public Sector Labour Relations Act, and parts of the Canada Labour Code.
+While collaboration remains a priority, there are also areas of disagreement between the CRA and the unions, particularly regarding recent workplace policy decisions:
+Both unions have expressed strong opposition to an increase in on-site presence and have communicated these concerns publicly in the media and with their members. They have also maintained that telework arrangements should be addressed through collective bargaining.
+The unions have filed policy grievances and unfair labour practice complaints in response to government decisions to implement new workplace policies. Examples include increased on-site presence, workforce adjustment measures, Early Retirement Incentive, and the ending of term employment.
+They have also encouraged their members to file individual grievances and to participate in coordinated (or at times) mass grievance campaigns as a pressure tactic.
+In addition, the unions have also raised their concerns with the media and the Minister, particularly when they believe decisions have been made without sufficient prior consultation. This has included public campaigns such as “Canada on Hold”.
+Union structure
+PSAC-UTE
+The bargaining unit includes two occupational groups: the Services and Programs Group (SP) and the Management Group (MG-SPS).
+The PSAC-UTE national executive is made up of a National President, Marc Brière, a First National Vice-President, Doug Gaetz, a Second National Vice-President, Adam Jackson, and ten regional vice-presidents.
+Marc Brière has been actively involved in the union in various capacities since 2004 and was elected as National President of the UTE for the first time on July 22, 2017.
+PSAC-UTE elections are scheduled for July 2026 and may result in changes to the union’s executive leadership and bargaining team composition.
+PIPSC-AFS Group
+The bargaining unit includes sixteen (16) different occupational groups with employees primarily classified under the following occupational groups: Audit (AU), Computer Systems (CS), Management (MG-AFS), Financial Management (FI), Commerce (CO), Actuarial Science (AC), Psychology (PS), Nursing (NU).
+The PIPSC-AFS Group national executive is made up of a President, Doug Mason, a Vice-President, Shawn Gillis, and nine regional vice-presidents. Two regional vice-presidents specifically represent employees of the CS group.
+Doug Mason was elected as the AFS Group President for the first time in 2015. Mr. Mason is a Chartered Professional Accountant (CPA) by trade who joined the CRA in 1992 and has been a union steward since 1999. He joined the executive committee of his local and general management at that time. He has been a member of the AFS Group Executive Committee since 2006.
+Collective bargaining
+In light of past experience and the current operating environment it is anticipated that the unions may respond in a manner consistent with previous responses. This could include withdrawing from all official union-management consultation meetings at the national, regional, and local levels. For example, in 2024 PSAC-UTE withdrew from consultation meetings following the increase in the return to the workplace mandate to three days per week, while the PIPSC-AFS Group withdrew from all Union Management Approach meetings and training sessions.
+Additional responses could include filing further policy and individual grievances, increased media engagement to draw public attention, and seeking to accelerate negotiations timelines in order to get closer to a legal strike position. The unions may also encourage members to participate in job actions (e.g. slowdowns).
+Both of the unions’ main priorities in bargaining revolve around:
+Job security (WFA, contract work, Early Retirement Incentive)
+Telework
+Artificial Intelligence
+Employee wellbeing (increased leave provisions)
+Wage increases
+PSAC-UTE
+The collective agreement between the CRA and the PSAC-UTE expired on October 31, 2025, and the union served notice to bargain on July 2, 2025. Bargaining sessions started in September 2025 and five (5) sessions were held on a monthly basis until the PSAC-UTE declared impasse on February 6, 2026, following the February 5 announcement related to the increase to on-site presence at the CRA.
+The PSAC-UTE has chosen conciliation strike as their method of dispute resolution. Should negotiations reach an impasse, the parties will participate in a conciliation process that generally includes mediation and a public interest commission (PIC) aimed at assisting them in reaching a negotiated settlement. The Chairperson of the Federal Public Sector Labour Relations and Employment Board (FPSLREB) appointed two mediators, and a mediation session took place from May 5-6, 2026, where limited progress was achieved. Due to the considerable number of outstanding issues remaining on the table, the Chairperson issued its decision on June 8, 2026, to not establish a PIC at this stage of the collective bargaining process as it would be unlikely to assist the parties in reaching a resolution.
+Discussions have been initiated between the CRA and PSAC-UTE negotiators to determine next steps in the bargaining process. Possible outcomes include a return to mediation, a return to negotiations and the union proceeding to seek a strike mandate. As such, the CRA is currently working on the completion of an essential services agreement, as well as continuing with its strike preparedness.
+PIPSC-AFS Group
+The collective agreement between the CRA and the PIPSC-AFS Group expires on December 21, 2026. In accordance with the Federal Public Sector Labour Relations Act, either party may serve notice to bargain on August 21, 2026. This means that the parties will be able to begin negotiations as early as September 2026.
+The CRA is currently preparing for the next round of bargaining with the PIPSC-AFS Group, with pre-negotiation discussions commencing in August with the union’s President, Vice-President and Negotiator
+Tax gap estimate and reduction strategy
+Description
+The tax gap is the difference between the taxes that would be paid if all obligations were fully met in all instances, and taxes that are reported and collected. Although it is sometimes seen as a measure of tax evasion or fraud, the tax gap is the result of both intentional and unintentional actions.
+The second overall tax gap report with updated estimates for tax years 2014–2022 was approved by the Minister in September 2025. This report includes two new components (the payroll payment gap and the cannabis excise gap) as well as the impact of the COVID-19 pandemic on the federal tax gap.
+The Minister requested to publish a separate webpage outlining how the Canada Revenue Agency (CRA) is addressing the tax gap alongside the second overall tax gap report.
+Key messages
+From 2014 to 2022, in spite of notable economic growth, the tax gap has remained stable at approximately 9% of the federal tax revenue.
+This latest report demonstrates how the CRA continues to put downward pressure on the tax gap, as part of its commitment to ensure that all taxpayers pay their fair share and follow the rules and laws. After accounting for the CRA’s compliance and collection activities, in tax year 2022, the total net tax gap was estimated at 9.3% of the federal revenue or $34.7 billion. This is relative to the gross tax gap, which stood at 16% of the federal tax revenue or $59.5 billion, prior to CRA interventions.
+This is a potential reduction of the overall gross tax gap by 42%, or:
+A 40% reduction of the Personal Income Tax gap
+A 40% reduction of the Corporate Income Tax gap
+A 57% reduction of the GST/HST gap
+A 14% reduction of the Excise gap
+Context
+In October 2016, the Government of Canada accepted Recommendation 7 from the Standing Committee on Finance. This recommendation called for Canada’s federal tax gap to be estimated on an ongoing basis and for the information about the size of the gap to be made public.
+Since 2016, the CRA has estimated and published different components of Canada’s federal tax gap. In 2022, the CRA published Canada’s first overall tax gap report, along with a methodological annex. This report consolidated all previously published tax gap components and focused on a longitudinal analysis covering the tax years 2014–2018. The CRA committed to releasing an updated overall tax gap report every three years, moving forward.
+Legislative pressure persists through Senate Public Bill S-217, which, among other requirements, seeks to mandate the CRA to report on the tax gap every three years.
+Canada has become one of the leading countries that estimate and publish the tax gap. In 2023, the Organisation for Economic Co-operation and Development (OECD) launched an official Tax Gap Community of Interest (COI). The COI holds regular virtual meetings with tax gap experts to share updates and hosts an in-person conference about once a year. As the Chair of the COI (2023–2025), the CRA helped conduct an international survey and published a chapter in the OECD Tax Administration Series in 2024 on tax gap best practices.
+The CRA also conducts internal research on non-compliance to better incorporate tax gap insights to support data-driven decision-making. For example, the tax gap is now one of the tactics under the Underground Economy Strategy.
+Charities
+Description
+The Canada Revenue Agency (CRA) is responsible for regulating registered charities and other qualified donees to ensure compliance with the Income Tax Act (ITA) and its regulations. Given that registered charities and other qualified donees have significant tax privileges, such as the ability to issue donation receipts and tax-exempt status, the CRA has a responsibility to maintain trust in the charitable sector and the confidence of Canadian donors by:
+Granting registration and providing information and guidance on maintaining registered status
+Ensuring compliance by monitoring the operations of registered charities and conducting audits
+Revoking charitable status when CRA requirements are not met
+Combatting terrorism financing in support of the Charities Registration (Security Information) Act
+Key messages
+High-profile revocations
+High-profile charity revocations often attract significant public and political interest, reinforcing the importance of the CRA's independent, evidence-based administration of the ITA.
+The CRA has a responsibility to ensure that registered charities comply with their requirements under the ITA. Audits are a key part of the compliance program.
+The CRA’s audit and revocation processes ensure registered charities operate within the law so that Canadians can be confident that their donations are supporting the causes that mean most to them.
+The CRA uses a risk-based approach to audit and promotes compliance through both education and enforcement.
+The CRA does not select registered charities for audit based on factors such as faith or denomination, nor would such factors influence the outcome of an audit.
+Charities modernization
+The 2026 Spring Economic Update announced that the government will undertake an exercise to modernize the framework for the charitable sector in 2026–2027.
+This consultation is intended to seek views on how the tax rules for registered charities and the CRA’s administration of these rules could be modernized, while continuing to protect the integrity of the charitable donation tax incentives provided through the tax system.
+The government will consult key stakeholders and relevant agencies in summer 2026 to inform this work, while considering best practices adopted by other G7 countries. The Department of Finance Canada is leading this initiative, and the CRA is expecting to be closely involved.
+In June 2026, the CRA announced that registered charities will be required to file their T3010, Registered Charity Information Return, electronically beginning in 2027. To support this transition, the CRA will provide charities with the tools and guidance they need to meet their filing obligations.
+Context
+The CRA’s role as charities regulator has attracted media/public interest, as it sits at the nexus of material tax advantages and the interests of a wide range of organizations. While the tax regime incentivizes donations, it also enables charities to undertake a wide range of activities that are sometimes controversial. The charities program attracts significant public attention, as evidenced by issues management volumes. In the 2024‑2025 fiscal year, the CRA responded to 218 media enquiries and 494 access to information requests related to charities.
+High-profile revocations
+The primary point of control over charitable expenditures is the CRA’s role as the de facto regulator of charities, given that the ITA governs both the registration and oversight of registered charities and other qualified donees in Canada. This function is essential to ensuring that charities meet their legal and financial obligations, while also maintaining public trust and sector integrity. Canadians, donors, and other government departments rely on the CRA to provide transparency, accountability, and confidence in the charitable sector.
+The CRA uses a risk-based approach to promote and address compliance in the charitable sector. Audits are part of the regular compliance program and may result in compliance measures ranging from education letters to revocation of charitable status (which accounts for a small proportion).
+The media and the public have shown interest in certain charity revocations, particularly those relating to faith-based organizations. Coupled with the current geopolitical public environment and ongoing discourse around fairness and transparency in the CRA’s auditing practices for charities, the CRA can expect that certain revocations will be the focus of media attention and public scrutiny.
+Modernization
+The charities program is undertaking an internal modernization initiative to improve operations and position itself as a 21st century regulator. Key factors shaping this work include budgetary constraints, a transition toward digital-by-default processes, and adapting to a compliance landscape marked by increasingly complex charity structures and a rise in abusive tax planning.
+Modernization priorities include faster registration, enhanced compliance, budgetary savings and efficiencies, and responsiveness to recent program reviews. Planned initiatives include electronic filing for charity returns in 2027, enhanced business intelligence capabilities to support data-driven decisions, and exploring AI to streamline operations.
+As part of modernization, the program underwent a major reorganization, including realignment of certain anti-terrorism financing functions while upholding Canada’s Financial Action Task Force commitments.
+The Spring Economic Update 2026 announced that the government will undertake an exercise to modernize the framework for the charitable sector in 2026–2027 which will build upon this preexisting internal modernization initiative.
+Non-compliance in the Trucking Industry
+Description
+Since 2018, the Canadian Trucking Alliance (CTA), a federation of provincial trucking associations, has been engaging the Canada Revenue Agency (CRA) to take action against tax non-compliance by drivers in the trucking sector who often incorporate as personal services businesses (PSB), a practice that the CTA refers to as “Driver Inc.”
+Budget 2025 provides $77 million over 4 years starting in 2026–2027, with ongoing funding of $19.2 million annually, for CRA to implement a program that addresses non-compliance related to PSB, as well as lift the moratorium on reporting fees for services in the trucking industry.
+Additionally, Budget 2025 amended the Income Tax Act and the Excise Tax Act to allow the CRA to share information with Employment and Social Development Canada (ESDC) for the purpose of addressing worker misclassification.
+On December 4, 2025, the CRA announced the lifting of the moratorium on penalties for failing to report fees for services (RFS) for the 2025 tax year and subsequent tax years for the trucking industry.
+Key messages
+Budget 2025 announced funding for the CRA to lift the moratorium on assessing penalties for failure to RFS transactions in the trucking industry and implement a focused program that addresses non-compliance issues related to PSB and RFS.
+These investments and measures will not only enhance the CRA’s ongoing compliance work in this sector, but also ensure that both PSB and the companies that hire them are meeting their specific tax obligations.
+The lifting of the moratorium allows the CRA to enforce penalties on payers who do not report payments in box 048, Fees for services, of the T4A, and provides the trucking industry with a more level playing field.
+Context
+The trucking industry has framed Driver Inc. as the most pressing issue facing the industry in decades. While the issue also encompasses labour misclassification and driver safety/regulation, stakeholders’ feedback has focused on the CRA’s perceived unwillingness to recognize the seriousness of non-compliance and undertake actions against non-compliant PSB.
+Generally speaking, a PSB exists where an individual would be considered to be an employee of the payer if not for the existence of the corporation. While operating as a PSB is not illegal, PSB are subject to specific rules in the Income Tax Act, such as an additional 5% tax for PSB and the inability to claim certain expenses and deductions such as the small business deduction.
+RFS is the legislated requirement for businesses and organizations to report fees paid to other businesses for services provided. In 2011, a moratorium on assessing penalties for failing to complete box 048 of the T4A slip was introduced as a temporary measure following concerns raised by stakeholder organizations. With this change, the CRA is improving its access to third-party information to verify income and expenses reported by businesses in the trucking industry.
+As outlined in Budget 2024, the CRA and ESDC signed an Information Sharing Arrangement (ISA) in March 2025 to support the CRA’s ongoing enforcement of tax compliance in the trucking industry. This arrangement enables the Labour Program to share relevant information with the CRA to support its existing compliance activities in this sector. In May 2026, the ISA was further enhanced to allow reciprocal information sharing, enabling the CRA to share relevant confidential information with the Labour Program regarding the classification of workers, such as PSB in the trucking sector.
+As of April 5, 2026, this arrangement has led to CRA reassessments totalling approximately $18.8 million.
+The CRA remains committed to helping payers and workers understand and meet their tax obligations, while simultaneously delivering on its mandate to address non-compliance.
+The CRA has developed and continues to update a number of resources available to assist businesses operating in the trucking industry with complying with PSB tax obligations and the RFS requirement, including web content (Canada.ca/trucking-taxes) with detailed examples, a tax tip, a stakeholder desk message, social media, a webinar, and PSB and RFS fact sheets translated in 10 additional languages.
+The CRA has been collaborating with federal and provincial partners as part of ongoing joint educational operations at trucking weigh stations across the country with ESDC and provincial ministries of transportation.
+From July 2025 to May 2026, CRA officials participated in 29 in-person educational events at trucking weigh stations in British Columbia, Alberta, Saskatchewan, Manitoba, Ontario, Quebec (including a port), and New Brunswick where they’ve spoken directly with drivers.
+The CRA participated in Truck World 2026, a trucking trade show, where CRA officers engaged directly with industry stakeholders (driver, carriers, tax professionals, and industry-adjacent individuals), answering questions, and distributing educational materials on PSB and RFS tax obligations.
+The CRA’s artificial intelligence journey: Modernizing compliance, service, and efficiency through responsible innovation
+Description
+Overview of the Canada Revenue Agency’s (CRA) journey of modernizing operations using responsible artificial intelligence (AI).
+Key messages
+With strong governance and oversight of its use of AI, the CRA has several projects in production that are demonstrating strong performance outcomes in service, compliance, and operational efficiency.
+AI continues to present significant opportunities to simplify the tax filing process for taxpayers, improve and streamline compliance activities, bolster fraud detection and support employee-level productivity and efficiency.
+Context
+Since 2019, the CRA has been building a responsible, enterprise-wide approach to AI, launching its first AI Enablement Plan to promote intelligent risk-taking and safe experimentation. The Agency proactively aligned with federal guidance through its 2021 Directive on AI, which defines roles, responsibilities, and risk mitigation requirements, and mandates all AI projects must register in the Algorithmic Impact and Alignment Assessment (AIAA) tool.
+The CRA’s AI governance framework is recognized across the Government of Canada and internationally, shaping Treasury Board policy, supporting the Privy Council Office AI Secretariat, and contributing to the Organisation for Economic Co-operation and Development’s Trustworthy AI Framework.
+This strong foundation of oversight and governance is of particular interest to CRA’s Board of Management where it pertains to risk and return on investment.
+CRA’s AI Strategy and Implementation Plan
+The CRA’s 2025 to 2028 AI Strategy sets a clear vision and direction for the responsible use of AI across the CRA, while the annual AI Implementation Plan operationalizes the vision by highlighting projects that solve high-impact business problems in five key areas: Service Enhancements, Fraud Prevention and Security, Tax Debt Management, Compliance and Risk Detection, and Operational Efficiency. This strategy will be published on Canada.ca once finalized [Redacted].
+AI-enabled innovation across the CRA
+With over 200 AI projects being explored or deployed, the CRA is actively improving efficiency and effectiveness of operations by using a wide range of AI capabilities, for example:
+GENNI, the CRA’s secure Generative AI tool, provides over 6,000 employees with a safe environment to generate summaries, content, and responses using Protected B data, helping reduce manual effort while building digital skills.
+Microsoft Copilot is available to all CRA employees for use with up to Protected B information.
+Quantum is CRA’s pathfinder to deploy a cloud-based platform that integrates rules-based logic with machine learning for anomaly detection, predictive modelling and text analytics. Quantum aims to enhance accuracy, reduce systemic bias, and support faster, more targeted compliance actions.
+TaxIntel is CRA’s pathfinder using Agentic AI and will deploy a network of AI agents leveraging large language models (LLMs), GraphRAG, predictive models and anomaly detection to support auditors throughout the compliance process. Through a human-in-the-loop design, TaxIntel will automate repetitive tasks, enhance risk detection and generate clear, consistent audit letters, while ensuring CRA-aligned decision-making.
+The Collections and Verification Intelligent Assistant (CAVIA) is specifically trained from operational procedures, operational data, and third-party data, to provide aid in program knowledge, account summary; and potentially, in the future, workload identification, account tactical planning, and workload orchestration. CAVIA is currently deployed in its first pilot phase.
+The CRA generative AI chatbot beta, launched in March 2025, utilizes natural language to respond to general questions from the public about information on CRA’s Canada.ca pages. From April through June 2025, the generative AI Chatbot Beta answered over one million questions across 680,000 chat sessions.
+Scientific Research and Experimental Development Risk Assessor (SARA) builds on strong rules-based algorithms and uses machine learning to take our ability to identify ineligible claims to the next level. Since its launch in December 2022, processing more than 37,000 claims, SARA has been shown to be 37% more accurate than the previous risk assessment methodology at classifying positive cases.
+Digital identity validation enables clients to verify their identity online, allowing them to gain access to their online services immediately without the need to wait for a mailed CRA security code. To date, there have been 2.34 million successful transactions, enabling a 55% decrease in Agency security codes issued by mail.
+As part of the momentum from the 100-Day Service Improvement Plan (from September to December 2025), the CRA is advancing the modernization of its contact centres through the 2026 deployment of the new cloud-based platform. This rollout will introduce AI-enabled capabilities such as automatic summarization of interactions and AI-driven scheduling, while laying the foundation for more advanced AI enhancements in the coming years. Collectively, these improvements will streamline operations and better support agents through automated workflows, enhanced information retrieval, and more responsive service delivery.
+Public interest
+On November 17, 2025, the CRA responded to a written question (Order Paper question) from Member of Parliament Kurt Holman (London—Fanshawe) with regard to the CRA’s use of artificial intelligence. This information is in the public domain on the Parliament of Canada website.
+CRA Digital Program
+Description
+The Canada Revenue Agency (CRA) is establishing a Digital Program to strengthen and sustain improvements in how tax and benefit services are delivered digitally while also meeting targets to realize operational efficiencies and augment revenue generation.
+Key messages
+The CRA Digital Program positions digital modernization as the next evolution of tax and benefit administration. It is not a stand-alone technology initiative; it is a sustained approach to making the system simpler to comply with, easier to trust, and more efficient to administer.
+The Digital Program is designed to enable the outcomes set out in the One Agency Perspective (OAP) by helping the CRA deliver against its three medium-term priorities: service excellence, by improving and simplifying the client experience; revenue generation, by supporting earlier, more automated compliance and reducing the tax gap; and operational efficiency, by adopting modern technology, data, and reusable capabilities to optimize results across the CRA.
+The CRA is already a highly digital organization. Most individual tax returns are filed electronically, and millions of Canadians use online self-service tools each year. However, some high-volume processes remain manual, creating avoidable workload, cost, compliance friction, and inconsistent service experiences.
+The Digital Program provides an Agency-wide structure to close that gap through three connected elements:
+a Digital Strategy to set the long-term direction;
+a Digital Delivery Plan to translate that direction into measurable priorities and initiatives; and
+Digital Investment Measurement and Insights to assess whether investments are improving service, operations, compliance outcomes, and value over time. This will be included in the Corporate Oversight, Results and Effectiveness measurement dashboard for the Agency Management Committee and Board of Management, beginning in September 2026.
+The program supports the long-term vision of Tax Administration 3.0, where taxes and benefits increasingly “just happen” through secure, seamless, data-enabled interactions embedded in the tools that individuals, businesses, representatives, and partners already use.
+[content redacted]
+A tax-system lens reinforces that digital success depends on more than technology. It requires trust, clarity, fairness, strong governance, reliable evidence, and disciplined execution.
+In short, the CRA Digital Program is a tax administration modernization program expressed through digital delivery. It connects policy intent, client needs, compliance integrity, operational efficiency, and investment discipline.
+Context
+From 2021 to 2025, the CRA advanced digital transformation through a dedicated Digital Transformation Program Branch. That branch has since been dissolved, and the Digital Program now builds on this work under Information Technology Branch leadership.
+In 2025, most business correspondence shifted from paper to secure online delivery for approximately two million business accounts. A group of benefit recipients using online accounts was also transitioned from paper to online correspondence to improve timeliness, reliability, and service efficiency.
+[content redacted]
+The Digital Program complements existing program roadmaps while addressing shared CRA dependencies such as data, identity, platforms, measurement, funding models, and delivery capacity.
+The program also aligns with broader federal expectations for simple, secure, user-centered services, improved efficiency, responsible use of advanced technologies, and measurable value from public investments.
+The immediate opportunity is to use the Digital Program to connect digital ambition with execution: setting clear priorities, measuring progress, removing enterprise barriers, and ensuring that investments deliver tangible improvements for Canadians, businesses, employees, and the broader tax system.
+The Digital Program will also support the Strategic Investment Planning process by helping branches and regions assess how proposals align with the CRA’s digital direction and the OAP. This will help reinforce investment governance and oversight through existing planning processes.
+Combatting tax evasion and money laundering
+Description
+Strengthening Canada’s Anti-Money Laundering and Anti-Terrorist Financing (AML/AFT) Regime is a key commitment in the Mission Action Plan of the Minister of Finance and National Revenue and Secretary of State for the Canada Revenue Agency (CRA) and Financial Institutions, in response to the Prime Minister’s mandate letter to create safer communities.
+The CRA is committed to ensuring the fairness of the tax system and addressing tax crimes. Specifically, it tackles tax evasion and money laundering (ML) through two complementary, but distinct programs within the Criminal Investigations Directorate (CID).
+First, the Criminal Investigations Program (CIP) investigates significant cases of tax evasion and other serious violations of tax laws, and where appropriate, refers cases to the Public Prosecution Service of Canada (PPSC) for possible criminal prosecution.
+Second, the Illicit Income Audit Program (IIAP) raises audit assessments and takes expedited debt collection enforcement actions on persons and organized crime groups who are suspected of and known to derive income from illicit activities, such as the illegal sale of fentanyl. Through these programs, the CRA contributes to the fight against ML and organized crime, as outlined below.
+Context
+CRA investigations of tax evasion and ML
+The CRA is authorized to investigate ML cases that arise from tax crimes and tax evasion. In other words, if there is evidence that a suspect has committed tax evasion and subsequently tried to hide the proceeds of the tax crime, the CRA might pursue a ML investigation. As of March 31, 2026, the CRA had 20 ongoing investigations that involve a ML component.
+Anti-Money Laundering and Anti-Terrorist Financing Regime
+The CRA is one of 13 federal departments and agencies, along with provincial, regional and municipal regulatory and law enforcement bodies, that make up Canada’s AML/AFT Regime.
+The Department of Finance Canada leads the Regime with its partners, working together to combat ML and terrorist financing. The CRA contributes through the Charities Directorate and the CID. Canada’s Mutual Evaluation Report was adopted in Paris by the Financial Action Task Force in June 2026 and will be officially released in the fall of 2026. The CRA is expected to contribute to implementing actions to address deficiencies.
+Joint forces operations and parallel investigations
+The CRA’s law enforcement partners, like the Royal Canadian Mounted Police (RCMP), may request that the CRA collaborate in joint forces operations or parallel investigations of tax or organized crime. In these instances, partner agencies are usually responsible for the broader investigation, including any ML component, while the CRA is responsible for investigating the tax-related offences.
+The CRA also contributes in other ways, including through contribution to the RCMP’s Integrated Money Laundering Investigation Team, which brings together expertise from a variety of agencies to advance ML and proceeds of crime investigations nationwide. In addition, the CRA plays a role in the RCMP’s Integrated National Security Enforcement Team, within their Terrorist Financing team, where the CRA collaborates with the RCMP and other partners to identify cases where financial flows are linked to terrorist financing.
+Joint Chiefs of Global Tax Enforcement
+The Joint Chiefs of Global Tax Enforcement (J5) was formed in 2018, in response to a call to action from the Organisation for Economic Co-operation and Development for countries to do more to tackle the enablers of tax crime. The J5 brings together leaders of tax enforcement authorities from Canada, the United States, the United Kingdom, the Netherlands, and Australia.
+The J5 is committed to combatting transnational tax crime through increased enforcement collaboration. The group works together to gather information, share intelligence, conduct operations and build the capacity of tax crime enforcement officials. Participation in the J5 also enhances the CRA’s capabilities to put global pressure on tax evaders in ways that it could not do on its own.
+Global Financial Institutions Partnership
+The Global Financial Institutions Partnership (GFIP) is an international public-private partnership, seeking to tackle tax crime by bringing together the J5 Chiefs and senior leaders in financial crime compliance from major international banks, and influential senior leaders from wider organizations. This partnership leverages capabilities and resources from both the public and private sectors to support the J5 mission. The GFIP meets annually at a Summit, where key stakeholders gather to strategize, collaborate, and share insight and expertise on combatting financial crime in partnership. The sixth iteration of the GFIP Summit will be held in London, United Kingdom, in November 2026.
+Canadian Financial Partnership
+In September 2023, the Canadian Financial Partnership was established with major banks, the Financial Transactions and Report Analysis Centre of Canada, and the Canadian Bankers Association to collaborate, share strategic-level information, and strengthen our combined capacity to combat tax crimes. Some of the key objectives of this national public-private partnership are to discuss issues, develop threat assessments and typology reports, and share information that will increase our joint efforts to combat global threats, create networks to enhance our operations, and contribute to the GFIP.
+Helping disrupt the drug trade and other illicit business
+As committed in the Minister’s and the Secretary of State’s Mission Action Plan in response to the Prime Minister’s mandate letter, the CRA collaborates with partners as an active member of the Canadian Integrated Response to Organized Crime and contributes to the fight against organized crime, including the fentanyl trade.
+Once the CRA receives a referral from law enforcement, the information is assessed to determine the best enforcement approach. This could involve the CIP for serious tax crimes or the IIAP to target individuals or entities earning income from illegal activities.
+Financial Crimes Agency
+Budget 2025 established a new Financial Crimes Agency to lead Canada’s efforts in combatting sophisticated financial crimes. The CRA will continue to work with partners on the government’s intention for the Minister of Justice to explore new criminal justice reforms to support the investigation and prosecution of complex financial crimes.
+Key results
+In the past five fiscal years (April 1, 2021, to March 31, 2026), investigations by the CIP resulted in:
+77 cases referred to PPSC
+80 sentenced convictions
+$32M in federal tax evaded
+$21.8M in court-imposed fines
+40 taxpayers sentenced to prison for a total of more than 83 years
+From April 1, 2025, to March 31, 2026, IIAP audits reported the following results:
+254 audits completed
+$173.9M in unreported income and illicit income identified
+$134.5M taxes, penalties and interest assessed
+75% of all leads received are from law enforcement agencies
+48% of all leads received are drug-related (with one third of these related to fentanyl)
+COVID-19 Individual Benefits – Collections and Compliance
+Description
+COVID Individual Benefits include the following programs: Canada Emergency Response Benefit (CERB), Canada Emergency Student Benefit (CESB), Canada Recovery Benefit (CRB), Canada Recovery Sickness Benefit (CRSB), Canada Recovery Caregiving Benefit (CRCB) and the Canada Worker Lockdown Benefit (CWLB).
+These programs are no longer open to the public to apply for and the CRA has transitioned to a focus on collection and compliance activities. Funding for these activities ends March 31, 2028.
+Collections
+As of March 27, 2026, the COVID-19 Individual Benefits collections workload has an inventory of over 1.2M overpayments (432K unique social insurance numbers) totalling $5.2B. The insolvency workload has an inventory of over 55K cases totalling $561M.
+Compliance
+The CRA achieved its target of 875,000 COVID benefit verification reviews in Spring 2025 and the program has now shifted focus to recourse reviews. Individuals found ineligible for a COVID-19 benefit payment are offered a second review (by a different officer) should they submit a request within 30 days of the decision. If that second review maintains the individual’s ineligibility, they can seek recourse from the Federal Court.
+While the CERB and CESB did not prescribe a second review (or recourse) mechanism in law, the others, such as the CRB, CRSB, CRCB and CWLB, did. In order to ensure consistency and to avoid benefit recipients having to apply to the Federal Court for a second review, the CRA implemented the same second review process for all individual benefits.
+As of June 2026, the verification program has completed 179,000 second reviews and approximately 11,000 remain in the inventory. Second review requests that are received after the 30-day threshold are examined on their merits and a review may be conducted.
+In addition to second reviews, the Agency has received 5,050 applications for judicial review, with 125 resulting in a negative decision for the CRA in Court.
+Key messages
+Both the compliance and collection programs generate high volumes of complaints and media inquiries.
+Collections
+Collection efforts are focused on accounts that have a higher potential for recovery.
+Vulnerable populations, such as low-income individuals and the deceased, have been removed from active collections.
+The CRA’s priority is to help individuals resolve their debt, and it will make every reasonable effort to work with them to establish a payment arrangement that reflects their financial ability to pay.
+Voluntary payment arrangements are determined based on an individual's current financial circumstances and their capacity to pay.
+If an individual has a balance owing, the CRA may automatically apply tax refunds and other government credit or benefit payments to the debt.
+If an individual is found to have the financial capacity to pay and the debt remains unpaid, the CRA may take legal action to collect the debt. This includes garnishing bank accounts, wages or other sources of income.
+Compliance
+The COVID-19 Individual Benefits compliance program will be sunsetting and aims to complete and/or close the remaining second review work by the fourth quarter of 2026-2027.
+Validating your applications: COVID-19 benefits from the CRA - Canada.ca has been updated to indicate that the program is now closed for new applications (including second review requests).
+The program will maintain a small number of resources in Headquarters until the end of fiscal year 2027-2028 in order to work with Justice Canada for Federal Court reviews of COVID benefit cases.
+Context
+From the onset of the pandemic, Employment and Social Development Canada (ESDC) was the policy lead for all COVID-19 benefits, while the CRA was given the responsibility of administering the majority of the COVID-19 pandemic benefits for individuals. Given the emergency the pandemic posed and the need to financially support Canadians, limited pre-payment validations were possible, and the Government communicated that verifications would be completed post-payment where there was evidence that an individual may not have been eligible.
+The CRA’s verification activities began in summer 2020 and focused on blocking payments to individuals that appeared ineligible. The verification work continued until 2025 with post-payment reviews based on risk. In 2022, the Auditor General tabled Report 10 – Specific COVID-19 Benefits, which examined the Government’s implementation of the pandemic benefits for individuals and businesses, as well as the verification efforts that were underway. The Auditor General highlighted that up to $12.1B in payments to individuals should be investigated further (in addition to $3.1B in advance payments and $1.5B where recipients received more than one payment per period).
+Overall, the CRA completed over 875,000 verification cases across all individual benefits representing $16.95B in payments. The CRA completed these verifications in Spring 2025 and identified approximately $12.38B in ineligible payments that were made to individuals. Approximately 740,000 individuals were found ineligible for at least one benefit payment.
+Collection activities commenced in May 2022, via the Debt Management Call Centre (DMCC) which started to receive inbound calls from individuals who wanted to repay their COVID-19 benefit overpayments for the CERB, CESB, CRB, CRSB, CRCB and the CWLB.
+In February 2023, the CRA began issuing collection letters to notify individuals they have a debt to be collected by the CRA. In addition, the collection of the COVID-19 individual benefit overpayments was launched at tax services office (TSO) level. Collection contact officers (CCO) at this time started contacting individuals who had not made an effort to resolve their overpayment. Contact attempts include phone calls and/or the issuance of letters.
+[content redacted]
+In July 2024, legal measures to recover the overpayments began to be undertaken for those individuals with the ability to pay but where no payments had been received or the individual was not cooperative, as a last resort after all other avenues have been exhausted.
+Fraud and Digital Identity
+Description
+As one of the largest federal service providers, the Canada Revenue Agency (CRA) faces ongoing attempts by threat actors to compromise taxpayer accounts, exploit systems and services, and leverage stolen information to fraudulently obtain benefits and credits.
+The threat environment is evolving. Fraud targeting taxpayer accounts continues to grow in frequency and sophistication, driven by widespread third-party data breaches outside the CRA, organized cybercrime, and increasingly complex identity theft methods. The growing use of artificial intelligence to automate attacks and generate realistic content, makes fraudulent activities faster, harder to detect, and targets a larger portion of the population.
+The increasing volume of credential theft and external breaches highlights the need for strong government-wide identity assurance.
+Protecting Canadians from fraud with enhanced measures to validate their identity and promoting awareness of scams that threaten their financial well-being is a commitment in the Mission Action Plan of the Minister of Finance and National Revenue and the Secretary of State (CRA and Financial Institutions), in response to the Prime Minister’s mandate letter to create safer communities.
+Key messages
+Through collaboration, vigilance, and shared accountability, the CRA is committed to protecting the integrity of Canada’s tax and benefit systems.
+The CRA is a key stakeholder in shaping government-wide digital identity verification and single sign-in (credentials) solutions to ensure they meet Agency security, privacy, and operational needs.
+The CRA’s active engagement ensures Government of Canada (GC) digital credentials initiatives strengthen fraud prevention, protect taxpayer accounts, and support secure, modern service delivery.
+Context
+Addressing external fraud: A shared Agency responsibility
+At the CRA, addressing external fraud is a shared responsibility integrated into all programs and operations. Fraud prevention is most effective when it is embedded in the CRA’s culture, where every branch contributes to safeguarding taxpayer information and services. When fraudulent schemes are identified, the Agency works collaboratively to close gaps, strengthen defences, and protect Canadians.
+The CRA supports enterprise fraud prevention and response by providing advanced threat intelligence, coordinated incident response, fraud risk assessments, and monitoring capabilities to mitigate risks, address vulnerabilities, and strengthen security measures. Governance bodies like the Fraud Prevention Action Committee review emerging threats and recommend enterprise-wide mitigation strategies.
+The CRA works with federal, provincial, and territorial partners, as well as financial institutions, to exchange intelligence and address shared risks. Using tools like the CRA’s Threat and External Breach Playbooks, the CRA ensures consistent, timely responses to complex fraud schemes, protecting taxpayer accounts, and enabling senior management visibility.
+Why digital credentials matter and GC’s direction
+Employment and Social Development Canada, through the Canadian Digital Service (CDS), is developing a secure, standardized GC digital credentials approach that will enable individuals and businesses to seamlessly sign in, verify their identities, and obtain federal services. Key initiatives include:
+CanadaLogin – A future single sign-in solution that will replace GCKey, Sign-In Partners, and current multifactor authentication services as contracts expire. The CRA is working with CDS to assess impacts and plan for an eventual transition.
+Canada Issue and Verify (Verifiable Credentials) – A platform that will issue and validate secure digital credentials (digital equivalents of documents like licenses or permits), strengthening identity verification and reducing the risk of fraud related to false claims about qualification or authorization. The CRA is exploring early proofs of concept.
+International Files
+Description
+The CRA actively engages in international work on taxation. This ensures that the CRA keeps pace with changing global tax priorities and can influence the development of international standards to increase tax certainty, transparency, fairness as well as to prevent tax avoidance and evasion.
+In the context of a shifting geopolitical landscape, the CRA’s international activities also contribute to the Government of Canada’s priorities to strengthen collaboration with reliable trading partners, help to bring costs down for Canadians, and attract talent and investment to build a strong economy.
+Key messages
+The CRA works extensively at the Organisation for Economic Co-operation and Development (OECD) to advance Government of Canada interests, including implementation of the Global Minimum Tax Act, to increase tax transparency through exchange of information, prevent fiscal evasion, and address tax challenges resulting from the digitalization of the economy.
+Former CRA Commissioner, Bob Hamilton, served as Chair of the OECD’s Forum on Tax Administration (FTA) from 2020 to 2025. The CRA continues to support strengthened international tax administration and cooperation through the Commissioner’s membership on the Bureau of the FTA. Bureau members are chosen through an annual selection process for renewable three-year terms. Canada is currently appointed to the Bureau from 2026 to 2028.
+In the context of broader efforts to expand Canada’s (non-United States) bilateral and regional trade, the CRA anticipates an increased demand to negotiate (alongside the Department of Finance Canada) new tax treaties and update existing agreements, which serve as cornerstones for the CRA’s international tax cooperation.
+The CRA also supports cooperation and the sharing of best practices for effective tax administration through membership in three regional tax organizations – the Inter-American Center for Tax Administration (comprising countries of the Americas), the Exchange and Reflection Forum for Tax Administrations (French-speaking African countries), and the Commonwealth Association of Tax Administrators – and targeted bilateral engagement to exchange best practices.
+In all its international engagements, the CRA acts in an administrative capacity, supporting implementation and compliance in alignment with the Government of Canada policy direction.
+Context
+The global tax environment is complex and evolving quickly. Digitalization makes tax evasion and tax avoidance easier, and technological developments are evolving beyond the scope of existing tax rules. New pressures on multilateral systems, including political fragmentation, threaten to undermine multilateral cooperation. Recent United States (U.S.) trade actions also impact tax administration by changing tariff rates and adding complexity to supply chains and transfer pricing matters.
+The CRA coordinates its multilateral cooperation at the OECD in close partnership with the Department of Finance Canada. The current focus includes:
+The Committee on Fiscal Affairs (CFA), which is the standard-setting body for international taxation. The CRA is an active member of the CFA and key bodies under its direction, including the Inclusive Framework on Base Erosion and Profit Shifting (IF). Following recent discussions regarding coordination of the IF’s Global Minimum Tax (GMT) with existing U.S. tax rules, the CFA and IF are focused on supporting global implementation of the GMT and potential renewed work on taxation of the digital economy. The CFA is also in the process of scoping new work in the areas of global mobility, and tax policy, inequality and growth.
+The Global Forum on Transparency and Exchange of Information for Tax Purposes, which oversees international standards for the exchange of information (financial account and crypto-assets).
+The FTA brings together tax commissioners from over 50 OECD and non-OECD countries to enhance global tax administration. A priority of the FTA is Tax Administration 3.0, which seeks to leverage technology to strengthen and simplify tax administration. The FTA is also focused on implementation of the GMT through the work of the Amsterdam Dialogue, a structured conversation led by tax administrations with the participation of business, academia and other stakeholders, to enhance GMT compliance and implementation. It also advances initiatives to increase tax certainty through the prevention and timely resolution of tax disputes. The FTA is a commissioner-led body and the CRA Commissioner is Canada’s lead delegate. This year’s annual FTA Plenary meeting will take place November 23-25 in Brazil.
+The CRA is also active in the Joint Chiefs of Global Tax Enforcement, an operational alliance formed to combat international tax crime (see important issue note Combatting tax evasion and money laundering for more information).
+Tax Treaties and tax information exchange agreements remain a key and growing part of the CRA’s international engagements. Tax treaties prevent double taxation and provide the frameworks to resolve international tax disputes. Tax treaties also allow for tax cooperation such as exchanges of tax information, joint audits, and assistance in tax collection. The Prime Minister announced Canada’s intent to begin negotiations for new tax treaties with Australia and Qatar this year, with others to follow as Canada expands its efforts to diversify its trade and investment relationships.
+Mortgage fraud income verification
+Description
+The Fall Economic Statement 2024 (FES 2024) announced that the government would make “available a tool through the Canada Revenue Agency (CRA) to complement the existing strategies of financial institutions to verify borrower income for mortgages.” These activities are currently outside the scope of the CRA’s statutory mandate, even if the information-sharing relies on taxpayer consent.
+[content redacted]
+[content redacted]
+Key messages
+Pursuant to a Budget 2024 commitment, the CRA consulted with mortgage industry stakeholders in the fall of 2024 to seek input on the mortgage fraud environment and gather input for a potential tool. The tool could allow financial institutions to independently verify borrower income, adding to their existing tools and processes to detect and deter mortgage fraud.
+The CRA published a “What we learned” report online in spring 2025.
+[content redacted]
+Work on the tool would proceed subject to securing the necessary authorities and funding.
+Context
+Budget 2024 announced the government’s intention to “consult with the mortgage industry on making a tool available through the CRA to complement the existing strategies of financial institutions to verify borrower income for mortgages.”
+FES 2024 announced that “the CRA has expanded its outreach to the broader financial sector, including mortgage lenders, on how to best design and implement a new tool to combat mortgage fraud. The CRA aims to begin implementation of this measure in early 2025.”
+In addition, the Minister of Finance and National Revenue and the Secretary of State (Canada Revenue Agency and Financial Institutions) have committed to leading work to advance the implementation of a mortgage income verification system in Canada, in support of the Prime Minister’s mandate letter priorities.
+The CRA has seen a substantial increase in stakeholder inquiries since the FES 2024 announcement, and the mortgage industry has expressed a clear desire to have a tool implemented as soon as possible.
+[content redacted]
+[content redacted]
+[content redacted]
+Page details
+2026-10-30

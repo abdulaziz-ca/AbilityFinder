@@ -43,6 +43,7 @@ function packsForIds(ids) {
 }
 function packsForView() {
   if (view === "applications") return packsForIds(Object.keys(progress));
+  if (view === "topic") return packsForIds(AbilityFinderTopics.topicById(topicId)?.related || []);
   if (["browse", "coverage", "updates", "impact"].includes(view)) return COVERED_PROVINCES;
   if (["results", "detail"].includes(view)) {
     return [answers.province, ...packsForIds([...Object.keys(progress), ...(view === "detail" ? [detailId, ...(BENEFIT_EXTRA[detailId]?.related || [])] : [])])];
@@ -179,6 +180,9 @@ let answers = BLANK();
 let view = "landing";   // landing, wizard, results, browse, detail, privacy, about, support, updates, help, accessibility, professionals, partner-overview, impact, dtc-prep, grants, organizations
 let stepIndex = 0;
 let detailId = null;
+let topicId = null; // open topic page (topics.js)
+let topicTicks = []; // ticked checklist items on topic pages; device only
+let topicFrom = null; // "applications" when a topic page was opened from there; memory only
 let detailFrom = "results"; // "results" | "browse" | "landing" — where the guide was opened from
 let confirmedFacts = {}; // program + gate + version + component choices; device only
 let progress = {};      // { benefitId: stageKey } — where the user is in each application
@@ -4439,6 +4443,8 @@ const PERSISTENCE_SELECTIONS = {
   browseLevels: BROWSE_LEVELS.map((level) => level.key),
   browseNeeds: BROWSE_NEEDS,
   benefitIds: CATALOGUE_INDEX.map(row => row[0]),
+  topicIds: AbilityFinderTopics.TOPICS.map(topic => topic.id),
+  topicTickIds: AbilityFinderTopics.TICK_IDS,
   progressStages: STAGES.map((stage) => stage.key),
   renewalKinds: Object.fromEntries(Object.entries(BENEFIT_RENEWALS)
     .filter(([, rule]) => rule.kind !== "none").map(([id, rule]) => [id, rule.kind])),
@@ -4451,7 +4457,8 @@ const stateChanges = new AbilityFinderState.StateChangeEmitter();
 
 function persistentState() {
   return AbilityFinderState.buildPersistedState({
-    answers, confirmedFacts, view, stepIndex, detailId, detailFrom, progress, progressDates, progressLog, renewals, appsOnlyNext, groupMode,
+    answers, confirmedFacts, view, stepIndex, detailId,
+    topicId, topicTicks, detailFrom, progress, progressDates, progressLog, renewals, appsOnlyNext, groupMode,
     browseQuery, browseTheme, browseLevel, browseDis, browseNeed, a11y, lang: LANG,
     helpTopic, helpReturnStep, programChanges,
     theme: document.documentElement.getAttribute("data-theme"), askConsent,
@@ -4493,6 +4500,8 @@ async function loadState() {
   view = restored.view;
   stepIndex = restored.stepIndex;
   detailId = restored.detailId;
+  topicId = restored.topicId;
+  topicTicks = restored.topicTicks || [];
   detailFrom = restored.detailFrom;
   helpTopic = restored.helpTopic;
   helpReturnStep = restored.helpReturnStep;
@@ -4778,7 +4787,8 @@ function setState(nextView, opts = {}, push = true) {
   view = nextView;
   if ("stepIndex" in opts) stepIndex = opts.stepIndex;
   if ("detailId" in opts) detailId = opts.detailId;
-  const snap = { view, stepIndex, detailId };
+  if ("topicId" in opts) topicId = opts.topicId;
+  const snap = { view, stepIndex, detailId, topicId };
   if (push) history.pushState(snap, "");
   else history.replaceState(snap, "");
   notifyStateChange("navigation");
@@ -4792,6 +4802,8 @@ window.addEventListener("popstate", (e) => {
     view = s.view;
     stepIndex = s.stepIndex ?? stepIndex;
     detailId = s.detailId ?? null;
+    topicId = s.topicId ?? null;
+    if (view === "topic" && !AbilityFinderTopics.topicById(topicId)) view = "landing";
   } else {
     view = "landing";
   }
@@ -4872,7 +4884,7 @@ function render() {
       document.getElementById("app").innerHTML = renderSafely(() => { throw error; }, "program data");
       document.getElementById("reRetry")?.addEventListener("click", () => render());
       document.getElementById("reReset")?.addEventListener("click", () => {
-        answers = BLANK(); confirmedFacts = {}; progress = {}; progressDates = {}; progressLog = {}; renewals = {}; stepIndex = 0; detailId = null;
+        answers = BLANK(); confirmedFacts = {}; progress = {}; progressDates = {}; progressLog = {}; renewals = {}; topicTicks = []; stepIndex = 0; detailId = null;
         setState("landing");
       });
     });
@@ -4887,7 +4899,7 @@ function render() {
   const bar = document.getElementById("progress-bar");
   // remember scroll so re-rendering the SAME page (e.g. ticking a checkbox)
   // doesn't yank the user to the top.
-  const renderKey = `${view}|${stepIndex}|${detailId}`;
+  const renderKey = `${view}|${stepIndex}|${detailId}|${topicId}`;
   const samePage = renderKey === lastRenderKey;
   const keepScroll = window.scrollY;
 
@@ -4958,6 +4970,10 @@ function render() {
     progress.style.display = "none";
     app.innerHTML = renderSafely(renderImpact, "impact and coverage");
     wireImpact();
+  } else if (view === "topic") {
+    progress.style.display = "none";
+    app.innerHTML = renderSafely(renderTopic, "topic page");
+    wireTopic();
   } else if (view === "dtc-prep") {
     progress.style.display = "none";
     app.innerHTML = renderSafely(renderDtcPrep, "DTC preparation sheet");
@@ -5002,7 +5018,7 @@ function render() {
   const reReset = document.getElementById("reReset");
   if (reReset)
     reReset.addEventListener("click", () => {
-      answers = BLANK(); confirmedFacts = {}; progress = {}; progressDates = {}; progressLog = {}; renewals = {}; stepIndex = 0; detailId = null;
+      answers = BLANK(); confirmedFacts = {}; progress = {}; progressDates = {}; progressLog = {}; renewals = {}; topicTicks = []; stepIndex = 0; detailId = null;
       setState("landing");
     });
   // Content CTAs can appear on results and information pages as well as the
@@ -5757,6 +5773,11 @@ function navigateDtcPrep(from = "professionals") {
   setState("dtc-prep");
 }
 
+function navigateTopic(id, from = null) {
+  topicFrom = from;
+  if (AbilityFinderTopics.topicById(id)) setState("topic", { topicId: id });
+}
+
 /* Shared by the landing-page footer and content CTAs. */
 function wireNavigation(root) {
   root.querySelectorAll(".js-start").forEach((el) => el.addEventListener("click", navigateStart));
@@ -5788,12 +5809,12 @@ function startFromLifeEvent(startingPoint) {
 
   // Every starting point begins a fresh questionnaire — so, like the logo, ask before
   // clearing answers or tracked applications the person would lose.
-  const hasWork = JSON.stringify(answers) !== JSON.stringify(BLANK()) || Object.keys(progress).length > 0;
+  const hasWork = JSON.stringify(answers) !== JSON.stringify(BLANK()) || Object.keys(progress).length > 0 || topicTicks.length > 0;
   if (hasWork && !window.confirm(t("brand.confirmStartOver"))) return;
   // Preseeds are applied by the same validated selection helper the wizard's own taps use.
   answers = BLANK();
   confirmedFacts = {};
-  progress = {}; progressDates = {}; progressLog = {}; renewals = {};
+  progress = {}; progressDates = {}; progressLog = {}; renewals = {}; topicTicks = [];
   editingReturn = false;
   selections.forEach(([key, value]) => {
     const step = STEPS.find((candidate) => candidate.key === key);
@@ -6139,7 +6160,7 @@ function renderPrivacy() {
     <h1 class="legal-title">Your information stays with you</h1>
     <p class="legal-lede">AbilityFinder is built to be private by default. Here's exactly how it works — in plain language.</p>
 
-    ${block("What stays on your device", `<p>AbilityFinder has no accounts, sign-up, or advertising. Your wizard answers, progress, bookmarks, browse search, and settings live only in <b>your own browser</b>, in this site's IndexedDB database. We can't see that local state, and it is not sent to our Worker. Renewal dates you type stay in your browser too.</p>`)}
+    ${block("What stays on your device", `<p>AbilityFinder has no accounts, sign-up, or advertising. Your wizard answers, progress, checklist ticks, bookmarks, browse search, and settings live only in <b>your own browser</b>, in this site's IndexedDB database. We can't see that local state, and it is not sent to our Worker. Renewal dates you type stay in your browser too.</p>`)}
     ${block("Two optional ways information leaves your browser", `<p><b>Assistant:</b> The Ask a question button opens an optional assistant. Before you type, you must agree to send data. Each time you send, the entire current in-memory conversation (up to 20 messages) is sent through our Worker to <b>Cloudflare's AI service</b>. It is not saved in IndexedDB or linked to an AbilityFinder account, but the words leave your browser, so <b>please don't type your name, address, or health details you would rather not send</b>.</p><p><b>Feedback:</b> Choosing “Send feedback” posts the type, message, and optional reply email to our Worker. The feedback is emailed to AbilityFinder's pinned inbox and the emailed copy may be retained by the mail provider. Choosing “Open my email app instead” does not submit the form through our Worker.</p><p>The assistant can be <b>wrong</b>. It can explain confusing wording, explain what a form asks for, and point to a guide. It cannot tell you whether you qualify or quote dollar amounts — the checked guides and official pages are the final word.</p>`)}
     ${block("Visit statistics", `<p>AbilityFinder uses <b>Cloudflare Web Analytics</b> to count visits and see which pages and guides are viewed, so we can tell whether the site is helping people. It does not use cookies, does not follow you to other websites, and never sees your answers to the questions, which stay on your device. It records things like the page address, the website that sent you here, your country, your type of device and browser, and how fast the page loaded.</p>`)}
     ${block("No tracking cookies, no ads", `<p>There is no advertising and no tracking across other websites. We don't set tracking cookies.</p>`)}
@@ -6419,6 +6440,57 @@ function wireProfessionals() {
   });
   wirePageFeedback();
 }
+/* Topic pages (topics.js): content is English; only the page chrome is translated. */
+function renderTopic() {
+  const topic = AbilityFinderTopics.topicById(topicId);
+  const en = LANG === "en" ? "" : ' lang="en"';
+  const [year, month] = topic.updated.split("-").map(Number);
+  const updated = new Intl.DateTimeFormat(LANG === "fr" ? "fr-CA" : "en-CA", { month: "long", year: "numeric" }).format(new Date(year, month - 1, 1));
+  const back = `<button class="back-link" type="button" data-topic-back>${icon("arrowLeft")} ${t("topic.back")}</button>`;
+  const related = topic.related.map((id) => BENEFITS.find((b) => b.id === id)).filter(Boolean);
+  return `<article class="detail topic-page">
+    ${back}
+    <header class="detail-hero">
+      <p class="eyebrow">${t(topic.kickerKey || "topic.kicker")}</p>
+      <h1 class="detail-title"${en}>${topic.title}</h1>
+      <p class="detail-lede"${en}>${topic.lead}</p>
+      <p class="topic-updated">${t("topic.updated").replace("{month}", updated)}</p>
+      ${LANG === "en" ? "" : `<p class="topic-updated">${t("det.enNote")}</p>`}
+      <button class="tool-btn topic-print" type="button" data-topic-print>${icon("print")}${t("topic.print")}</button>
+    </header>
+    <div class="detail-main">
+      ${AbilityFinderTopics.renderSections(topic, { sourcesLabel: t("topic.sources"), contentAttrs: en, linkAttrs: ' target="_blank" rel="noopener noreferrer" data-ext', ticks: topicTicks })}
+      <section class="guide-block topic-section"><h2 class="guide-h">${t("topic.related")}</h2><ul class="topic-links">${related.map((b) => `<li><button class="linklike" type="button" data-topic-related="${b.id}"${en}>${b.name}</button></li>`).join("")}</ul></section>
+    </div>
+    ${back}
+  </article>`;
+}
+
+function wireTopic() {
+  const topic = AbilityFinderTopics.topicById(topicId);
+  if (!topic) return;
+  document.querySelectorAll("[data-topic-back]").forEach((el) => el.addEventListener("click", () =>
+    setState(topicFrom || (detailId && topic.related.includes(detailId) ? "detail" : "landing"))));
+  document.querySelectorAll("[data-topic-tick]").forEach((box) => box.addEventListener("change", () => {
+    const id = box.dataset.topicTick;
+    topicTicks = box.checked ? [...new Set([...topicTicks, id])] : topicTicks.filter((other) => other !== id);
+    notifyStateChange("topic-tick");
+  }));
+  document.querySelectorAll("[data-topic-guide]").forEach((el) => el.addEventListener("click", (event) => {
+    event.preventDefault();
+    detailFrom = "results";
+    setState("detail", { detailId: el.dataset.topicGuide });
+  }));
+  document.querySelector("[data-topic-print]")?.addEventListener("click", () => {
+    document.querySelectorAll(".topic-page details").forEach((el) => { el.open = true; });
+    window.print();
+  });
+  document.querySelectorAll("[data-topic-related]").forEach((el) => el.addEventListener("click", () => {
+    detailFrom = "results";
+    setState("detail", { detailId: el.dataset.topicRelated });
+  }));
+}
+
 function renderDtcPrep() {
   const dtc = BENEFITS.find((benefit) => benefit.id === "dtc");
   if (!dtc) return `<div class="card">DTC catalog entry not found.</div>`;
@@ -6860,6 +6932,12 @@ const appsDay = (iso) => iso.length === 4 ? iso : localDateFromIso(iso).toLocale
 const appsRecordText = (b, text) => `<span lang="${recLang(b)}">${reqEscape(text)}</span>`;
 const appsOfficial = (b) => resolveUrl(b.applyUrl || b.source);
 
+// Seasonal topic pages (tax time) are offered only between their two dates.
+function appsSeasonLinks() {
+  return AbilityFinderTopics.TOPICS.filter((topic) => AbilityFinderTopics.inSeason(topic, isoToday()))
+    .map((topic) => `<p class="topic-cta apps-season"><button class="linklike" type="button" data-apps-topic="${topic.id}">${t("apps.taxTime")} ${icon("arrowRight")}</button></p>`).join("");
+}
+
 /* The next step as plain HTML: one translated sentence, record text marked with its language. */
 function appsStepText({ b, step }) {
   return reqEscape(t(`apps.step.${step.key}`))
@@ -7020,7 +7098,7 @@ function renderApplications() {
           <button class="btn btn-primary js-start" type="button">${t("apps.start")}</button>
           <button class="btn btn-ghost js-browse" type="button">${t("apps.browse")}</button>
         </div>
-      </section></div>`;
+      </section>${appsSeasonLinks()}</div>`;
   }
   const group = (item) => ["approved", "denied"].includes(progress[item.id]) ? "decided"
     : ["submitted", "waiting"].includes(progress[item.id]) && item.step.urgency === "none" ? "waiting" : "needs";
@@ -7037,6 +7115,7 @@ function renderApplications() {
       <button class="tool-btn" type="button" id="appsRemind">${icon("clock")}<span>${t("apps.calendar")}</span></button>`}
     </div>
     ${appsOnlyNext ? "" : sections}
+    ${appsOnlyNext ? "" : appsSeasonLinks()}
   </div>`;
 }
 
@@ -7055,6 +7134,8 @@ function appsAnnounceStep(id) {
 function wireApplications() {
   const root = document.getElementById("appsRoot");
   if (!root) return;
+  root.querySelector("[data-apps-topic]")?.addEventListener("click", (event) =>
+    navigateTopic(event.currentTarget.dataset.appsTopic, "applications"));
   root.addEventListener("change", (event) => {
     const select = event.target.closest("[data-track]");
     if (select) {
@@ -8875,7 +8956,7 @@ function wireResults() {
     r.addEventListener("click", () => {
       answers = BLANK();
       confirmedFacts = {};
-      progress = {}; progressDates = {}; progressLog = {}; renewals = {};
+      progress = {}; progressDates = {}; progressLog = {}; renewals = {}; topicTicks = [];
       stepIndex = 0;
       detailId = null;
       setState("landing", {}, true);
@@ -9673,6 +9754,7 @@ function renderGuideBody(b, r = evaluate(b), options = {}) {
               "More …" expanders below so the page isn't a wall of text (#201). */ ""}
         ${aboutVisible}
         ${b.note ? `<section class="guide-block"><h2 class="guide-h">${t("guide.goodToKnow")}</h2><div class="note"${A}>${b.note}</div></section>` : ""}
+        ${(typeof AbilityFinderTopics === "undefined" ? [] : AbilityFinderTopics.TOPICS).filter((topic) => topic.guideLinks.includes(b.id)).map((topic) => `<p class="topic-cta"><button class="linklike" type="button" data-open-topic="${topic.id}">${topic.linkText[LANG === "fr" ? "fr" : "en"]} ${icon("arrowRight")}</button></p>`).join("")}
         ${b.eligibility && b.eligibility.items && b.eligibility.items.length
           ? `<section class="guide-block"><h2 class="guide-h">${t("guide.mustMeet")}</h2><p class="eligibility-lead">${b.eligibility.mode === "any" ? t("guide.mustMeetAny") : t("guide.mustMeetAll")}</p><ul class="eligibility-list"${A}>${b.eligibility.items.map((it) => `<li>${it}</li>`).join("")}</ul>${b.eligibility.note ? (b.eligibility.note.items ? `<p class="eligibility-lead"${A}>${b.eligibility.note.lead}</p><ul class="eligibility-list"${A}>${b.eligibility.note.items.map((it) => `<li>${it}</li>`).join("")}</ul><p class="detail-about eligibility-note"${A}>${b.eligibility.note.after}</p>` : `<p class="detail-about eligibility-note"${A}>${b.eligibility.note}</p>`) : ""}${guideLimit}</section>`
           : b.requiresNote ? `<section class="guide-block"><h2 class="guide-h">${t("guide.mustMeet")}</h2><p class="detail-about"${A}>${b.requiresNote}</p>${guideLimit}</section>` : guideLimit}
@@ -9798,6 +9880,14 @@ function wireGuideInteractions(root) {
   );
 
   // The DTC guide links to the printable practitioner-visit preparation sheet.
+  root.querySelectorAll("[data-open-topic]").forEach((btn) =>
+    btn.addEventListener("click", () => {
+      // Back returns to this guide, also when it was open inside the results list.
+      if (btn.closest(".inline-guide")) detailFrom = "results";
+      const benefit = btn.closest(".inline-guide")?.id.replace("guide-panel-", "");
+      if (benefit) detailId = benefit;
+      navigateTopic(btn.dataset.openTopic);
+    }));
   root.querySelectorAll("[data-open-dtc-prep]").forEach((btn) =>
     btn.addEventListener("click", () => navigateDtcPrep("detail"))
   );
@@ -10216,12 +10306,12 @@ document.addEventListener("DOMContentLoaded", async () => {
       e.preventDefault();
       // People expect a logo to mean "home", not "erase". Ask before clearing
       // anything they would lose (site audit 2026-10, D-ENGINEERING P3).
-      const hasWork = JSON.stringify(answers) !== JSON.stringify(BLANK()) || Object.keys(progress).length > 0;
+      const hasWork = JSON.stringify(answers) !== JSON.stringify(BLANK()) || Object.keys(progress).length > 0 || topicTicks.length > 0;
       if (hasWork && !window.confirm(t("brand.confirmStartOver"))) return;
       stopReadAloud();
       answers = BLANK();
       confirmedFacts = {};
-      progress = {}; progressDates = {}; progressLog = {}; renewals = {};
+      progress = {}; progressDates = {}; progressLog = {}; renewals = {}; topicTicks = [];
       stepIndex = 0;
       detailId = null;
       setState("landing");

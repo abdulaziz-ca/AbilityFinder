@@ -1,0 +1,27 @@
+SOURCE: https://manuals.alberta.ca/dia-policy-manual/aish-adap-program-policy/appeals/administrative-review/
+FINAL URL: https://manuals.alberta.ca/dia-policy-manual/aish-adap-program-policy/appeals/administrative-review/
+READ: 2026-12-28
+VERSIONS LISTED: Jul 02, 2026, Apr 01, 2022, May 25, 2020, Feb 23, 2018, Apr 03, 2017, Jan 15, 2016
+
+===== LATEST VERSION (Last updated on Jul 02, 2026) =====
+
+Administrative Review
+INTENT
+To describe the Administrative Review process which is used to try to resolve issues outlined in the Notice of Appeal before the appeal is heard by the Appeal Panel.
+POLICY
+An Administrative Review is initiated when the program receives notification that an affected party has submitted a Notice of Appeal </dia-policy-manual/aish-adap-program-policy/appeals/notice-of-decision/#:~:text=AISH%20%E2%80%93%20How%20to%20appeal%201%20Steps%20to,...%204%20Maintaining%20Contact%20...%205%20Contact%20> to the Appeals Secretariat. The purpose of the Administrative Review is to examine the information and circumstances leading to the decision being appealed in an effort to resolve the issue before the appeal hearing. Contact with the affected party may be necessary to confirm facts of the decision or clarify concerns detailed in the Notice of Appeal.
+The Administrative Review is conducted by a worker who did not make the program decision that is being appealed and is normally completed within 14 to 21 calendar days of receipt of the Notice of Appeal. The time period to complete the Administrative Review does not commence until the issue(s) under appeal has been clarified. Clarification of the issue(s) may be done through contact between the worker and the Appellant or between the Appeals Secretariat and the Appellant. In situations where the decision under appeal is complex, the worker may require up to an additional seven calendar days to complete the Administrative Review.
+An Administrative Review consists of reviewing the program decision, and all the documentation used to make that decision, to determine if anything was missed during the decision-making process. Only information available to program staff at the time the program decision was made is used to complete the Administrative Review. If the review results in the decision being reversed or varied, the affected party will be advised of the new decision in writing.
+ 
+
+===== PREVIOUS VERSION (Last updated on Apr 01, 2022) =====
+
+ Last updated: 04/01/2022 (Not Latest)
+## Administrative Review
+INTENT
+To describe the Administrative Review process which is used to try to resolve issues outlined in the Notice of Appeal before the appeal is heard by the Appeal Panel.
+POLICY
+An Administrative Review is initiated when AISH receives notification that an affected party has submitted a Notice of Appeal <https://www.alberta.ca/aish-file-appeal#:~:text=AISH%20%E2%80%93%20How%20to%20appeal%201%20Steps%20to,...%204%20Maintaining%20Contact%20...%205%20Contact%20> to the Appeals Secretariat. The purpose of the Administrative Review is to examine the information and circumstances leading to the decision being appealed in an effort to resolve the issue before the appeal hearing. Contact with the affected party may be necessary to confirm facts of the decision or clarify concerns detailed in the Notice of Appeal.
+The Administrative Review is conducted by an AISH worker who did not make the program decision being appealed and is normally completed within 14 to 21 calendar days of receipt of the Notice of Appeal. The time period to complete the Administrative Review does not commence until the issue(s) under appeal has been clarified. Clarification of the issue(s) may be done through contact between the program and the Appellant or between the Appeals Secretariat and the Appellant. In situations where the decision under appeal is complex, the AISH worker may require up to an additional seven calendar days to complete the Administrative Review.
+An Administrative Review consists of reviewing the program decision, and all the documentation used to make that decision, to determine if anything was missed during the decision-making process. Only information available to AISH staff at the time the program decision was made is used to complete the Administrative Review. If the review results in the decision being reversed or varied, the affected party will be advised of the new decision in writing.
+ 

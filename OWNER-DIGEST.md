@@ -6,6 +6,27 @@ Each entry: **Shipped** (commit + live version) · **Verified how** · **Decisio
 
 > Dates corrected 2026-10-16: earlier headings counted work sessions as days and ran ahead of the calendar. They now follow the real commit dates.
 
+## 2026-12-28 — Tax-time checklist and "AISH or ADAP?" (`?v=255`)
+
+### Shipped
+- **AISH or ADAP?** One page comparing Alberta's two programs: money from January 1, job earnings, work duties, appeals,
+  and what people moved to ADAP can do. Linked from both guides.
+- **Tax-time checklist** for 2026 returns: why to file with no income, dates, papers to gather (ticks stay in the
+  browser), disability items with 2026 amounts, free help and scams. My applications links to it January 1 to April 30.
+- **Records corrected:** the DTC preparation sheet no longer says to submit through CRA My Account; an AISH medical
+  refusal cannot be appealed; ADAP work duties added; medical expense and caregiver amounts are for 2026; the GST/HST
+  credit has its new name.
+
+### Decisions we made for you (reversible)
+- Proposed tax changes that are not law yet are labelled that way or left out.
+- The AISH or ADAP page lists what Alberta has not made clear, instead of guessing.
+
+### Still open
+- **Codex review skipped** for v252 to v255, on your word. New French wording has had no native review.
+- Could not be read: Alberta's law site (down) and Revenu Québec (blocks automated reading).
+- To re-check in January to March: self-employed filing date, NETFILE opening, SimpleFile rules, the proposed 2027
+  grocery supplement, and Bill C-43 (simpler DTC forms).
+
 ## 2026-12-28 — Renewals pilot (`?v=254`)
 
 ### Shipped
@@ -22,9 +43,8 @@ Each entry: **Shipped** (commit + live version) · **Verified how** · **Decisio
 - The page says plainly that we cannot send reminders; they come from the person's own calendar.
 
 ### Still open
-- **Codex review owed** on v252, v253 and v254. New French wording has had no native review.
+- New French wording has had no native review.
 - Quebec's SAAQ permit page blocks automated reading; only its PDF was used.
-- Next up: the tax-time checklist (January to April), then the "AISH or ADAP?" guide.
 
 ## 2026-12-28 — My applications (`?v=253`)
 

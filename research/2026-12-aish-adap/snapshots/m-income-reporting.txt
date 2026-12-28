@@ -1,0 +1,65 @@
+SOURCE: https://manuals.alberta.ca/dia-policy-manual/aish-adap-program-policy/income/income-reporting/
+FINAL URL: https://manuals.alberta.ca/dia-policy-manual/aish-adap-program-policy/income/income-reporting/
+READ: 2026-12-28
+VERSIONS LISTED: Jul 02, 2026, Jan 02, 2020, Mar 01, 2014
+
+===== LATEST VERSION (Last updated on Jul 02, 2026) =====
+
+Income Reporting
+AUTHORITY
+Assured Income for the Severely Handicapped Act, sections 3.2 and 5(3)(b) <https://kings-printer.alberta.ca/1266.cfm?page=A45p1.cfm&leg_type=Acts&isbncln=9780779808595&display=html>
+Assured Income for the Severely Handicapped General Regulation, sections 2.01(1)(c), 11(a); Schedule 1.1, section 2 <https://kings-printer.alberta.ca/1266.cfm?page=2026_096.cfm&leg_type=Regs&isbncln=9780779862221&display=html>
+INTENT
+To define the criteria used to determine whether an AISH or ADAP client will report income annually, or monthly.
+POLICY
+AISH and ADAP clients must report their income </dia-policy-manual/aish-adap-program-policy/income/income/> and their cohabiting partner’s income to determine the level of benefits they are eligible to receive for the next reporting period. Income can be reported annually, or monthly.
+In consultation with the client, AISH or ADAP decides the most appropriate reporting period based on the criteria below. The reporting period chosen will take into consideration the best interest of the client and their unique circumstance.
+Regardless of the established reporting period assigned, clients must immediately report to their worker any changes in their or their cohabiting partner’s income or assets. The reporting period may change depending on the situation.
+Income reported annually is prorated over the number of months in the reporting period. Benefits for the next reporting period may be determined by using income from the previous reporting period. For new clients or existing clients with new income the average monthly income amount may be used to determine benefits for the next reporting period.
+All income must be updated at least annually regardless of the reporting period assigned.
+Annual Reporting Criteria
+Clients and their cohabiting partners can report annually if there is:
+- No income;
+- Stable income; or
+- Income that is less than the amount exempted by AISH or ADAP. 
+Monthly Reporting Criteria
+Clients and their cohabiting partners can report monthly if their income:
+- Is a client’s employment income;
+- Is a client’s replacement type income, like Workers Compensation Board Earnings Replacement or Employment Insurance;
+- Varies considerably from month to month; or
+- If the client is new or an existing client who begins to receive income and a history needs to be established in order to consider other reporting periods.
+Review and Reassessment of Reporting Period
+Income is reviewed and reporting periods are assessed at the end of the reporting period or when a change in circumstance occurs.
+ 
+
+===== PREVIOUS VERSION (Last updated on Jan 02, 2020) =====
+
+ Last updated: 01/02/2020 (Not Latest)
+## Income Reporting
+AUTHORITY
+Assured Income for the Severely Handicapped Act, sections 3.2 and 5(3)(b) <http://www.qp.alberta.ca/1266.cfm?page=A45p1.cfm&leg_type=Acts&isbncln=9780779808595&display=html>
+Assured Income for the Severely Handicapped General Regulation, sections 2.01(1)(c), 11(a); Schedule 1.1, section 2 <http://www.qp.alberta.ca/1266.cfm?page=2007_091.cfm&leg_type=Regs&isbncln=9780779807796&display=html>
+INTENT
+To define the criteria used to determine whether an AISH client will report income annually, quarterly, and monthly.
+POLICY
+AISH clients must report their income </aish-policy-manual/aish-program-policy/income/income-reporting/> and their cohabiting partner’s income to determine the level of benefits they are eligible to receive for the next reporting period. Income can be reported annually, quarterly or monthly.
+AISH, in consultation with the client, decides the most appropriate reporting period based on the criteria below. The reporting period chosen will take into consideration the best interest of the client and their unique circumstance.
+Clients must immediately report to their worker any changes in their or their cohabiting partner’s income or assets. The reporting period may change depending on the situation.
+Income reported annually or quarterly is prorated over the number of months in the reporting period. Benefits for the next reporting period may be determined by using income from the previous reporting period. For new clients or existing clients with new income the averaged monthly income amount may be used to determine benefits for the next reporting period.
+Annual Reporting Criteria
+Clients and their cohabiting partners can report annually if there is:
+- No income;
+- Stable income;
+- Income that is less than the amount exempted by AISH; or
+- Income that can be calculated to an annual amount and when averaged, the income amount is manageable on a monthly basis by the client.
+For the client to be considered for annual reporting, the amount of income in any of the above conditions must not be close to making the client ineligible for AISH.
+Quarterly Reporting Criteria
+Clients and their cohabiting partners can report quarterly if their income:
+Varies significantly from month to month; or is more than the exempt amount.
+Monthly Reporting Criteria
+Clients and their cohabiting partners can report monthly if their income:
+- Varies considerably from month to month; or
+- If the client is new or an existing client begins to receive income and a history needs to be established in order to consider other reporting periods.
+Review and Reassessment of Reporting Period
+Income is reviewed and reporting periods are assessed at the end of the reporting period or when a change in circumstance occurs.
+ 

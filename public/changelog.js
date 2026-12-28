@@ -1,5 +1,22 @@
 /* Public record of material catalog and guide changes. Keep newest entries first. */
 const DATA_CHANGELOG = [
+  { date: "2026-12-28", text: "New page: AISH or ADAP? It puts Alberta’s two disability income programs side by side, with work duties, appeals and official sources. It is linked from both guides. A second new page is a tax-time checklist, with dates, papers to gather, free help and scam warnings. Ticks stay in this browser." },
+  { date: "2026-12-28", text: "Alberta AISH, ADAP and Adult Health Benefit records were corrected on appeals, work duties, other income, reporting and health coverage after leaving. Tax amounts, the Canada Disability Benefit reporting rule and a federal benefit name were also updated.",
+    revision: 17,
+    changes: [
+      { recordId: "aish", kind: "rule", summary: "Added that there is no duty to look for work, and how other disability income is taken off." },
+      { recordId: "aish", kind: "application", summary: "Clarified that a medical refusal cannot be appealed. Updated income and benefit reporting." },
+      { recordId: "adap", kind: "amount", summary: "The work income limit shows each year. Health coverage after work has conditions." },
+      { recordId: "adap", kind: "rule", summary: "Added work duties and how other disability income is taken off." },
+      { recordId: "adap", kind: "application", summary: "Clarified what can be appealed, and updated income and benefit reporting." },
+      { recordId: "adult-health-benefit", kind: "coverage", summary: "Official pages differ on coverage after leaving for work. Ask which health coverage you keep." },
+      { recordId: "cdb-adult", kind: "application", summary: "Replaced an old dated note with the standing rule on reporting this benefit to Alberta." },
+      { recordId: "medical-expense-tax-credit", kind: "amount", summary: "The income threshold now shows the current tax year." },
+      { recordId: "canada-caregiver-credit", kind: "amount", summary: "The caregiver amounts now show the current tax year." },
+      { recordId: "sk-low-income-tax-credit", kind: "rule", summary: "Uses the new name of the federal credit that this payment comes with." },
+      { recordId: "nl-seniors-benefit", kind: "rule", summary: "Uses the new name of the federal credit that this payment comes with." }
+    ]
+  },
   { date: "2026-12-28", text: "My applications now has renewal information for some programs. For an approved program you can type the date on your own letter or permit, choose a reminder date, and add both to your own calendar. The site does not send reminders. Dates you type stay in this browser only. No date is estimated." },
   { date: "2026-12-28", text: "Renewal information was added to guides from official and program pages. The SPARC BC, Alberta placard and Nova Scotia parking records were corrected.",
     revision: 16,

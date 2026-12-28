@@ -1,0 +1,207 @@
+URL: https://www.canada.ca/en/services/taxes/income-tax/personal-income-tax/how-file/tax-software/find-software.html
+Final URL: https://www.canada.ca/en/services/taxes/income-tax/personal-income-tax/how-file/tax-software/find-software.html
+Read: 2026-12-28 (local clock)
+HTTP: 200
+
+Find certified tax software
+The NETFILE and ReFILE services are open for transmission from Monday, February 23, 2026 at 6:00 a.m. (Eastern time), until Friday, January 29, 2027. You can electronically file your 2018, 2019, 2020, 2021, 2022, 2023, 2024 and 2025 initial personal income tax and benefit return using NETFILE and you can file your amended T1 returns for 2022, 2023, 2024 and 2025 using ReFILE.
+Each year, the Canada Revenue Agency (CRA) certifies tax software developed by third party service providers. You can use certified tax software to electronically calculate and file a tax return.
+Before choosing the tax software, review the software details to ensure it meets your tax filing needs.
+Check the software developer's website to ensure you have the most recently updated version. If you need support using the software, contact the software developer directly.
+Benefits
+Fast
+Easy
+Secure
+Automated
+Costs vary
+If you have a modest income, most software will prepare a basic tax return for free, otherwise there is usually a service fee.
+Disclaimer for using certified tax software
+The Canada Revenue Agency (CRA) does not look at the privacy policies of software developers.
+It is your responsibility to research the policies before buying or using the tax software.
+The use of the software is the responsibility of the user and the software developer.
+The CRA cannot be held responsible if omissions or programming errors affect the calculation of amounts payable.
+Tax software companies whose products are certified for NETFILE are not representatives of the CRA. You are not obliged to send personal information directly to the tax software company when you ask for software assistance. Email is not a secure method of communication. Sending personal information by email is a big concern and increases the risk of identity theft.
+The CRA respects the Official Languages Act and the relevant Treasury Board policies, and it is committed to making sure all information and services on this site are available in English and French. However, users should be aware that some information from external sources that do not have to follow the Official Languages Act is offered only as a convenience and is available only in the language in which it was provided to the CRA.
+Certified tax software for 2025
+The list below loads
+in random order.
+Filter items
+results out of
+Certified tax software
+| Software provider
+| 2025 pricing
+| Software options
+| Details
+| AdvTax
+|
+Paid
+Free offerings based on tax situation
+|
+Online
+|
+AdvTax details
+| Better
+Tax
+|
+Free
+|
+Online
+|
+Better
+Tax details
+| CloudTax
+|
+Free
+Optional paid services
+|
+Online
+Mobile app
+|
+CloudTax
+details
+| EachTax
+|
+Free
+Paid
+Free offerings based on tax situation
+|
+Online
+|
+EachTax
+details
+| FastnEasyTax
+|
+Paid
+Free offerings based on tax situation
+|
+Online
+Mobile app
+|
+FastnEasyTax
+details
+| FutureTax
+|
+Paid
+Free offerings based on tax situation
+|
+Computer download
+|
+FutureTax
+details
+| GenuTax Standard
+|
+Free
+|
+Computer download
+|
+GenuTax Standard details
+| H&R Block Tax Software
+Free
+|
+Paid
+Free offerings based on tax situation
+|
+Online
+|
+H&R
+Block Tax Software Free details
+| myTaxExpress
+|
+Paid
+Free offerings based on tax situation
+|
+Computer download
+|
+myTaxExpress
+details
+| StudioTax
+|
+Free (mobile app)
+Paid (computer download)
+Free offerings based on tax situation
+|
+Computer download
+Mobile app
+|
+StudioTax
+details
+| Tax
+Chopper
+|
+Paid
+Free offerings based on tax situation
+|
+Online
+|
+Tax
+Chopper details
+| TaxFreeway
+|
+Paid
+Free offerings based on tax situation
+|
+Computer download
+Mobile app
+|
+TaxFreeway
+details
+| TaxTron
+|
+Paid
+Free offerings based on tax situation
+|
+Online
+Computer download
+|
+TaxTron
+details
+| TurboTax
+|
+Paid
+Free offerings based on tax situation
+|
+Online
+Computer download
+Mobile app
+|
+TurboTax
+details
+| UFile
+|
+Paid
+Free offerings based on tax situation
+|
+Online
+Computer download
+|
+UFile
+details
+| Wealthsimple Tax
+|
+Free
+Optional paid services
+|
+Online
+|
+Wealthsimple
+Tax details
+| WebTax4U.ca
+|
+Paid
+Free offerings based on tax situation
+|
+Online
+|
+WebTax4U.ca
+details
+Depending on the year, some tax software may offer free options if you:
+Have a modest income
+Have a simple tax situation
+Live in certain provinces or territories
+Meet other criteria specified by the software provider
+Check the software provider's website to find out which options may be free for the tax year you are filing.
+Filing for a previous tax year
+You must use software certified for the tax year you are filing. Most providers from the list above are also certified for previous years.
+You can currently file with tax software for tax years 2018 to 2025. Check the software details for each provider to find out which years they are certified for.
+Page details
+2026-04-07

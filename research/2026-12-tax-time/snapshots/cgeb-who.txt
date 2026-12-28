@@ -1,0 +1,120 @@
+URL: https://www.canada.ca/en/revenue-agency/services/child-family-benefits/canada-groceries-essentials-benefit/who-eligible.html
+Final URL: https://www.canada.ca/en/revenue-agency/services/child-family-benefits/canada-groceries-essentials-benefit/who-eligible.html
+Read: 2026-12-28 (local clock)
+HTTP: 200
+
+Who is eligible
+Previous name: GST/HST credit
+You may be eligible to receive the Canada Groceries and Essentials Benefit (CGEB) and any related provincial or territorial programs, even if you have no income in the year.
+If you are currently receiving the Canada child benefit (CCB) for a child, that child is automatically considered when the Canada Revenue Agency (CRA) calculates your CGEB amount.
+On this page
+Eligibility criteria
+You are eligible for the benefit if you meet all of the following conditions:
+You are a resident of Canada for tax purposes during both periods:
+In the month before the CRA makes a payment
+At the start of the month when a payment is made
+Who is considered a resident of Canada
+You are considered to be a resident if you normally live in Canada and have established significant residential ties, for example if you have:
+A home in Canada
+A spouse or common-law partner in Canada
+Dependants in Canada
+If you are unsure about your residency status, refer to: Determining your residency status.
+You are at least 19 years old
+If you are turning 19 during the year
+If you have filed your tax return and meet all other eligibility criteria, the CRA will issue your first payment on the next payment date that comes after your 19th birthday.
+You are under 19 years old and meet at least one of the following conditions:
+You have (or had) a spouse or common-law-partner
+You are (or were) a parent and live (or lived) with your child
+You need all of the above to be eligible
+To be eligible for the CGEB, you must meet all of the above criteria.
+Based on your selections above:
+You may not meet all of the criteria
+To be eligible for the CGEB, you must meet all of the above criteria.
+Based on your selections above:
+You may be eligible for the benefit
+You meet the criteria for the CGEB, however you must also check if you are entitled to receive the benefit based on your adjusted family net income level.
+You may need to provide additional details to the CRA to confirm your eligibility.
+Income thresholds entitled to receive the benefit
+You may be entitled to receive the CGEB if your adjusted family net income is less than the maximum income level thresholds listed below.
+Check maximum income thresholds for:
+Single individuals without children and single parent families
+Your adjusted family net income must be less than the maximum income thresholds to be entitled to receive the CGEB.
+Maximum income level thresholds for single individuals without children and single parent families
+| Base Years
+| With no children
+| With one child
+| With 2 children
+| With 3 children
+| With 4 children or more
+| 2025
+| $60,012
+| $68,912
+| $73,592
+| $78,272
+| $82,952
+| 2024
+| $56,181
+| $63,161
+| $66,841
+| $70,521
+| $74,201
+| 2023
+| $54,704
+| $61,504
+| $65,084
+| $68,664
+| $72,244
+| 2022
+| $52,255
+| $58,755
+| $62,175
+| $65,595
+| $69,015
+Married or common-law individuals with or without children
+Your adjusted family net income must be less than the maximum income thresholds to be entitled to receive the CGEB.
+Maximum income thresholds for married or common law individuals with or without children
+| Base Years
+| With no children
+| With one child
+| With 2 children
+| With 3 children
+| With 4 children or more
+| 2025
+| $64,232
+| $68,912
+| $73,592
+| $78,272
+| $82,952
+| 2024
+| $59,481
+| $63,161
+| $66,841
+| $70,521
+| $74,201
+| 2023
+| $57,924
+| $61,504
+| $65,084
+| $68,664
+| $72,244
+| 2022
+| $55,335
+| $58,755
+| $62,175
+| $65,595
+| $69,015
+If you have shared custody
+Parents in a shared custody situation may be eligible for half of the CGEB for that child. This also applies to any related provincial and territorial benefit programs.
+If you are receiving the CCB for a child, that child is automatically included in your CGEB calculation. If you become primarily responsible for the care and upbringing of a child, your amounts of CGEB and related provincial or territorial benefit programs will increase based on your updated CCB information.
+If a child is legally, physically, or financially under the responsibility of a child welfare agency, you are not generally eligible for the CGEB for that child.
+Determine if your situation qualifies as shared custody for the CCB
+If you have a spouse or common-law partner, your adjusted net incomes are combined to get your adjusted family net income (AFNI).
+Your AFNI is:
+Your family net income (line 23600 of your tax return, plus line 23600 of your spouse's or common-law partner's tax return, if applicable)
+−
+Any Universal Child Care Benefit (UCCB) and registered disability savings plan (RDSP) income received (line 11700 and line 12500 of your or your spouse's tax return, if applicable)
++
+Any UCCB and RDSP amounts repaid (line 21300 and line 23200 of your or your spouse's tax return, if applicable)
+Page details
+Date modified:
+2026-03-02

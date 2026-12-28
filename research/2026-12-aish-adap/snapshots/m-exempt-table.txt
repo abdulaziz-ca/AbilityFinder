@@ -1,0 +1,2677 @@
+SOURCE: https://manuals.alberta.ca/dia-policy-manual/aish-adap-program-policy/income/income-type-exemption-table/
+FINAL URL: https://manuals.alberta.ca/dia-policy-manual/aish-adap-program-policy/income/income-type-exemption-table/
+READ: 2026-12-28
+VERSIONS LISTED: Jan 01, 2027, Dec 04, 2026, Nov 19, 2026, Oct 14, 2026, Sep 03, 2026, Aug 18, 2026
+
+===== LATEST VERSION (Last updated on Jan 01, 2027) =====
+
+Income Type Exemption Table
+ | 
+Income Type
+ | 
+Notes
+ | 
+AISH and ADAP Exemption
+ | 
+Income Category
+ | 
+Adult Support Payments
+ | 
+Other terms used may be Spousal Support, Spousal Maintenance or Alimony.
+ | 
+Client: Non-Exempt
+Cohabiting Partner: Partially Exempt
+ | 
+Pension
+ | 
+Affordability payments
+ | 
+Payments from the Government of Alberta for the periods of assistance from January to June 2023.
+ | 
+Fully Exempt 
+ | 
+N/A
+ | 
+Agent Orange: Ex gratia payments related to the testing of unregistered U.S. military herbicides at Canadian Forces Base Gagetown in New Brunswick in 1966 and 1967.
+ | 
+Assets purchased with this money are considered exempt. 
+However, interest earned from this money is not exempt.
+ | 
+Fully Exempt 
+Payments are not reportable under the Income Tax Act (Canada)
+ | 
+N/A
+ | 
+AgriInvest
+ | 
+AgriInvest helps farmers manage small income declines and provides support for investments to mitigate risks or improve market income. AgriInvest are built up by the contributions from the client and those contributions are matched by the federal 
+government. 
+The income withdrawn from the AgriInvest is reported on line 13000 (130) to CRA, the rest of a withdrawal is a conversion of 
+assets.
+ | 
+Partially Exempt
+ | 
+Investment Income
+ | 
+AISH or ADAP received by a cohabiting partner
+ | 
+ | 
+Fully Exempt
+ | 
+N/A
+ | 
+AISH/ADAP/Widows’ Pension/Income Support Class Action Lawsuit compensation
+ | 
+Assets purchased with this money are considered exempt. 
+However, interest earned from this money is not exempt.
+ | 
+Fully Exempt
+ | 
+N/A
+ | 
+Alberta Child and Family Benefit (ACFB) from the Government of Alberta
+ | 
+The ACFB enhanced and replaced the (ACB) and the Alberta Family and Employment Tax Credit (AFETC). 
+The ACFB is a benefit provided to low- and middle-income families with dependent children. 
+The ACFB is not reportable to the Canada Revenue Agency (CRA).
+ | 
+Client: Fully Exempt 
+Cohabiting Partner: Fully Exempt
+ | 
+N/A
+ | 
+Alberta Child Welfare Class Action Settlement (2015)
+ | 
+Payable to persons who suffered injuries when they were subject to a permanent wardship / guardianship or a temporary 
+guardianship order by Alberta 
+Child Welfare.
+Assets purchased with this money are considered exempt. 
+However, interest earned from this money is not exempt.
+ | 
+Fully Exempt
+ | 
+N/A
+ | 
+Alberta Energy Rebate
+ | 
+Payable to adult Albertans.
+Issued to AISH or ADAP clients as a one-time $100 rebate with their regular AISH or ADAP benefit.
+Assets purchased with this money are considered exempt. However, interest earned from this money is not exempt.
+ | 
+Fully Exempt
+ | 
+N/A
+ | 
+Alberta Seniors Benefit (ASB)
+ | 
+Financial support provided in addition to federal benefits received under Old Age Security (OAS) and the Guaranteed 
+Income Supplement (GIS). 
+Eligibility for ASB is tied to eligibility for OAS.
+ | 
+Client: Client is not eligible for 
+AISH or ADAP – eligibility for ASB is tied 
+to eligibility for OAS. 
+Cohabiting Partner: Fully Exempt
+ | 
+Pension
+ | 
+Alberta Seniors Benefit (ASB): 
+Supplementary Accommodation
+Benefit (SAB)
+ | 
+SAB supports eligible seniors who reside in a continuing care home. Seniors must be left with a certain monthly disposable income amount (equal to the Modified Personal Living Allowance rate) to assist with personal costs.
+ | 
+Client: Non-exempt
+Cohabiting Partner: Fully Exempt
+ | 
+Pension
+ | 
+Annuity: Non-pension
+ | 
+ | 
+Partially Exempt
+ | 
+Passive Business
+ | 
+Annuity: Pension related
+ | 
+ | 
+Client: Non-exempt 
+Cohabiting Partner: Partially Exempt
+ | 
+Pension
+ | 
+Annuity: Structured Settlement
+ | 
+A structured settlement is used to satisfy personal injury claims. The person receiving payments from a structured settlement will receive their settlement money over a period of time rather than as a lump sum. 
+To establish a structured settlement, a casualty insurer 
+purchases an annuity from a federally registered Canadian life insurer. This life insurer guarantees to provide the person receiving the settlement with periodic payments for a specified period. Each payment is tax free and is a combination of capital and interest. 
+The key to recognizing an annuity as a structured settlement is that the annuity will be owned by the life insurer, NOT the client or their cohabiting partner.
+ | 
+Fully Exempt
+ | 
+N/A
+ | 
+Award or prize given in recognition of outstanding academic or community achievement Fully Exempt N/A
+ | 
+ | 
+Fully Exempt
+ | 
+N/A
+ | 
+Athabasca Chipewyan First Nation (ACFN) Treaty 8 Annuities Settlement Agreement payments
+ | 
+The ACFN paid each of its members a non-recurring, equal 
+per capita distribution payment. Any interest income that is earned on these payments that is reportable to the Canada Revenue Agency is considered partially exempt income. Assets 
+purchased with the money from the settlement agreement are exempt.
+ | 
+Fully Exempt
+ | 
+N/A
+ | 
+Award or prize for employment achievement
+ | 
+ | 
+Employment Exemption
+ | 
+Employment
+ | 
+Business Income
+ | 
+To calculate net self-employment income, AISH and ADAP use the allowable Canada Revenue Agency (CRA) deductions and expenses 
+Note: The income of an incorporated business is legally separate from its shareholders. The income of an incorporated 
+business is not a factor in determining eligibility for AISH or ADAP benefits.
+ | 
+Employment Exemption
+ | 
+Self-Employment
+ | 
+Canada Child Benefit
+ | 
+Benefit under the Income Tax Act (Canada)
+ | 
+Fully Exempt
+ | 
+N/A
+ | 
+Canada Dental Benefit
+ | 
+ | 
+Fully Exempt
+ | 
+N/A
+ | 
+Canada Disability Benefit (CDB)
+ | 
+ | 
+AISH or ADAP Client: Non-exempt
+Modified AISH or ADAP Client: Exempt
+Cohabiting Partner: Partially Exempt (treated similar to pension income)
+ | 
+ | 
+Canada Emergency Response Benefit (CERB)
+ | 
+The Government of Canada is providing the Canada Emergency Response Benefit (CERB) to eligible Canadians who have stopped working due to the COVID-19 pandemic. The CERB provides a payment of $500 per week for eligible individuals.
+ | 
+Client: Partially Exempt 
+• CERB payments are combined with the client’s Passive Business Income, if any, and receive the same exemption as Passive Business Income. 
+Cohabiting Partner: Partially exempt. 
+• CERB payments are combined with the 
+cohabiting partner’s Pension Income, if any, and receive the same exemption as spousal Pension Income. 
+Applicants: Non-exempt
+ | 
+Client: same exemption as Passive Business Income 
+Cohabiting Partner: same exemption as Pension 
+Income
+ | 
+Canada Emergency Student Benefit (CESB)
+ | 
+The Government of Canada provided the Canada Emergency 
+Student Benefit (CESB) to eligible students and recent graduates unable to find full-time employment or work due to COVID-19. The CESB provided $1,250 per month to eligible students from May to 
+August 2020.
+ | 
+Dependent Children:
+fully exempt. Not considered in the determination of income. 
+Cohabiting Partner: Partially exempt. 
+• CESB payments are treated as Pension Income. 
+Client: Non-exempt
+ | 
+N/A
+ | 
+Canada Housing Benefit
+ | 
+One-time top-up for renters
+ | 
+Fully Exempt
+ | 
+N/A
+ | 
+Canada Housing Benefit for Survivors of Gender-Based Violence (CHB GBV)
+ | 
+The CHB GBV is a housing supplement program that provides housing cost assistance (e.g., rent, mortgage, relocating, housing start-up costs) to eligible Albertans. The benefit is provided jointly by the governments of Canada and Alberta. Provincial housing management bodies administer the benefit.
+ | 
+Fully Exempt
+ | 
+N/A
+ | 
+Canada Recovery Benefits (CRBs) include the: 
+• Canada Recovery Benefit; 
+• Canada Recovery Sickness Benefit; 
+• Canada Recovery Caregiving Benefit.
+ | 
+The Government of Canada provides Canada Recovery Benefits (CRB’s) to eligible persons directly impacted by 
+COVID-19 who do not qualify for EI benefits. 
+CRB payments are available from September 27, 2020 to 
+September 25, 2021. 
+CRB payments equal $900 (after taxes withheld) for each two week eligibility period.
+ | 
+From September 27, 2020 to 
+June 30, 2021: 
+Client: Fully Exempt 
+Cohabiting Partner: Fully Exempt 
+Applicants: Non-exempt 
+Effective July 1, 2021 
+onwards: 
+Client/Cohabiting Partner: 
+CRB income is treated in the same manner as EI benefits
+ | 
+N/A 
+Pension
+ | 
+Canada Worker Lockdown Benefit (CWLB)
+ | 
+The Government of Canada provides temporary income 
+support to employed and self-employed people who cannot work due to a COVID-19 lockdown. 
+CWLB payments are considered income replacement and are 
+treated the same way as Employment Insurance.
+ | 
+Client: Non-Exempt 
+Cohabiting Partner: Partially Exempt
+ | 
+Pension Income
+ | 
+Canada Workers Benefit (CWB)
+ | 
+The CWB (formerly the Working Income Tax Benefit (WITB)) is a refundable federal tax credit intended to supplement the 
+earnings of low-income workers and improve work incentives for low-income Canadians. 
+Eligibility is based on age, earnings and family size.
+ | 
+Fully Exempt
+ | 
+N/A
+ | 
+Canada Workers Benefit (CWB) Disability Supplement
+ | 
+The CWB Disability Supplement (formerly the Working Income Tax Benefit (WITB) Disability Supplement) recognizes the additional barriers experienced by persons with disabilities who 
+participate in the labour market. 
+Individuals must qualify for the Disability Tax Credit to be eligible for the CWB Disability Supplement.
+ | 
+Fully Exempt
+ | 
+N/A
+ | 
+Canadian Armed Forces (CAF)
+- Department of National Defense (DND) Sexual Misconduct Class Action Settlement
+ | 
+Provides financial compensation to people who experienced sexual assault, sexual harassment, or discrimination based on gender, sex, gender identity, or sexual orientation while serving in the CAF, working for DND, or for the Staff of the Non-Public Funds, Canadian Forces
+ | 
+Fully Exempt
+ | 
+N/A
+ | 
+Canadian Armed Forces (CAF)
+- Settlement for members who experienced racial discrimination and/or racial harassment
+ | 
+Provides financial compensation to eligible class members who assert they have experienced racial discrimination and/or racial harassment while serving in the CAF.
+ | 
+Fully Exempt
+ | 
+N/A
+ | 
+Child support received by an AISH or ADAP client for the benefit of a dependent child
+ | 
+Also known as Child Maintenance
+ | 
+Fully Exempt
+ | 
+N/A
+ | 
+Child support for the benefit of an AISH or ADAP client over age 18
+ | 
+ | 
+Fully Exempt
+ | 
+N/A
+ | 
+Child Disability Benefit
+ | 
+Supplement to the Canada Child Tax Benefit under the Income Tax Act (Canada)
+ | 
+Fully Exempt
+ | 
+N/A
+ | 
+Children’s Services payments under the Child, Youth and Family Enhancement Act (excluding Transition to Adulthood Program (TAP) payments – see below)
+ | 
+Includes Foster Care rates, Child Financial Support payments, skill fees and special rates
+ | 
+Fully Exempt
+ | 
+N/A
+ | 
+Children’s Services Transition to Adulthood Program (TAP) payments under the Child, Youth and Family Enhancement Act
+ | 
+Payments to 18 to 21 year-old young adults formerly receiving child intervention services for basic needs and accommodation.
+ | 
+Client:
+- Non-Exempt prior to commencement
+- Fully Exempt after commencement
+Cohabiting Partner: Partially Exempt
+ | 
+Client: N/A
+Cohabiting Partner: Pension
+ | 
+Compassionate payments from the Government of Alberta to individuals impacted by the September 2023 E. coli 
+outbreak in Calgary childcare facilities.
+ | 
+Assets purchased with this money are considered exempt. 
+However, interest earned from this money is not exempt.
+ | 
+Fully Exempt
+ | 
+N/A
+ | 
+Cost-of-living (COLA) increase between January 1, 1989 and December 31, 1990: Spouse’s Allowance; CPP; War Veterans Allowance; Civilian War Pension
+ | 
+ | 
+Fully Exempt
+ | 
+N/A
+ | 
+Canada Pension Plan (CPP): 
+Children’s Benefits (orphan/disabled child) for AISH or ADAP clients 18 to 25
+ | 
+CPP income is considered at the gross amount because tax deductions from the monthly benefits are voluntary.
+ | 
+Client: Non-Exempt 
+Cohabiting Partner: Partially Exempt
+ | 
+Pension
+ | 
+CPP: Children’s Benefits 
+(orphan/disabled child) received by an AISH or ADAP client on behalf of their dependent child 
+ | 
+ | 
+Fully Exempt
+ | 
+N/A
+ | 
+CPP: Death Benefit
+ | 
+ | 
+Fully Exempt
+ | 
+N/A
+ | 
+CPP: Disability, Retirement and 
+Survivor’s Benefit
+ | 
+CPP income is considered at the gross amount because tax deductions from the monthly 
+benefits are voluntary.
+ | 
+Client: Non-Exempt 
+Cohabiting Partner: Partially Exempt
+ | 
+Pension
+ | 
+COVID Self-Isolation Payments from the Government of Alberta
+ | 
+Financial aid of $625 issued after the person completes their required isolation/quarantine period in hotel, as required by Alberta Health Services. 
+These payments are not reportable to the Canada Revenue Agency (CRA).
+ | 
+Fully Exempt
+ | 
+N/A
+ | 
+COVID-19 Vaccination Incentive Payment from the Government of Alberta
+ | 
+One-time incentive of $100 for all Albertans 18 years and older who received a first or second dose of the COVID-19 vaccine between September 3 and October 14, 2021. 
+These payments are not reportable to the Canada Revenue Agency (CRA).
+ | 
+Fully Exempt
+ | 
+N/A
+ | 
+Crime Compensation Board payments
+ | 
+Payments made to an AISH or ADAP client under the Victims of Crime and Public Safety Act (Alberta)
+ | 
+Fully Exempt
+ | 
+N/A
+ | 
+Critical Worker Benefit
+ | 
+The Critical Worker Benefit is a one-time lump-sum payment in 
+recognition of critical workers during the pandemic. This benefit is provided by the Governments of Canada and Alberta
+ | 
+Fully Exempt
+ | 
+N/A
+ | 
+Dependent Child Income
+ | 
+Income earned by an AISH or ADAP client’s dependent child (e.g. employment or investment)
+ | 
+Fully Exempt
+ | 
+N/A
+ | 
+Disaster Compensation: 
+Compensation made by the Government of Alberta for damage or loss caused by a disaster as determined by the Government of Alberta. Includes payments for the: 
+- May 2016 Fort McMurray Wildfire; 
+- June 2013 Southern Alberta Floods (Disaster Recovery Program funding); 
+- May 2011 Slave Lake Wildfire Relief or Emergency Accommodation program
+ | 
+Assets purchased with this money are considered exempt.
+ | 
+Fully Exempt
+ | 
+N/A
+ | 
+Employment Income - Includes: 
+o Vacation Pay 
+o Fishing Income 
+o Sheltered Workshop Income 
+o Deferred Profit Sharing
+ | 
+ | 
+Employment Exemption
+ | 
+Employment
+ | 
+Employment Income of a Treaty Indian earned on Reserve
+ | 
+This income is not reportable to the CRA but is included in the 
+definition of income in the AISH General Regulation.
+ | 
+Employment Exemption
+ | 
+Employment
+ | 
+Employment Insurance (EI) (Including EI Maternity benefits and Work Share benefits)
+ | 
+Employment Insurance is a Government of Canada program that provides temporary financial assistance for unemployed Canadians while they look for work or upgrade their skills. Canadians who are sick, pregnant or caring for a newborn or adopted child, as well as those who must care for a family member who is seriously ill with a significant risk of death, may also be assisted by Employment Insurance.
+ | 
+Client: Non-Exempt 
+Cohabiting Partner: Partially Exempt
+ | 
+Pension
+ | 
+Farming Income
+ | 
+Note: The income of an 
+incorporated business is legally separate from its shareholders, this may include a communal 
+farm. The income of an 
+incorporated business is not a factor in determining eligibility for AISH or ADAP benefits.
+ | 
+Employment Exemption
+ | 
+Employment
+ | 
+Federal Administrative Segregation Class Action Settlement Agreement
+ | 
+A settlement based on the violated rights of inmates placed in administrative segregation in a federal penitentiary from 2009 
+to 2022. 
+These payments are exempt as assets, including any assets to 
+the extent they are purchased with these payments. 
+Interest or investment income earned from these payments 
+may or may not be reportable to the CRA and will need to be assessed on a case by case basis. If this interest or investment income is reportable to the CRA, it is considered Passive Business Income and is partially exempt.
+ | 
+Client: 
+Fully Exempt Income 
+Cohabiting Partner: 
+Fully Exempt Income
+ | 
+N/A
+ | 
+Federal Extraordinary Assistance Plan (Federal HIV settlement)
+ | 
+The Federal Extraordinary Assistance Plan was a one-time, tax-free benefit of $120,000, which the federal government paid to people with hemophilia who became infected 
+with HIV as a result of receiving blood or blood products in Canada. 
+Assets purchased with this money are considered exempt. 
+However, interest earned from this money is not exempt.
+ | 
+Fully Exempt
+ | 
+N/A
+ | 
+Federal Indian Day Schools (McLean) Settlement Agreement 
+Compensation Payments
+ | 
+These payments are not reportable to the Canada Revenue Agency (CRA). 
+These payments are exempt as assets, including any assets purchased with these payments. 
+Interest or investment income earned from these payments may or may not be reportable to the CRA and will need to be assessed on a case by case basis. If this interest or investment income is reportable to the CRA, it is considered Passive Business Income and is partially exempt
+ | 
+Client: Not considered in the determination of income. 
+Cohabiting Partner: Not 
+considered in the determination of income.
+ | 
+N/A
+ | 
+Federal One-Time Payment to Persons with Disabilities in response to COVID 19.
+The Government of Canada provided a one-time payment to persons with disabilities of $600 to help with costs associated with COVID-19.
+ | 
+These payments are not reportable to the Canada Revenue Agency (CRA).
+ | 
+Client: Fully Exempt 
+Cohabiting Partner: Fully Exempt
+ | 
+N/A
+ | 
+Final Settlement Agreement between Ross, Roy, and Satalic and Her Majesty the Queen compensation payments due to discriminatory policies and actions against LGBT members of the federal public service.
+ | 
+These payments are not reportable to the Canada Revenue Agency (CRA). 
+These payments are exempt as assets, including any assets purchased with these payments. 
+Interest or investment income earned from these payments may or may not be reportable to the CRA and will need to be assessed on a case by case basis. If this interest or investment income is reportable to the CRA, it is considered Passive Business Income and is partially exempt.
+ | 
+Client: Fully Exempt 
+Cohabiting Partner: Fully Exempt
+ | 
+N/A
+ | 
+First Nations Child and Family Services, Jordan’s Principle, and Trout Class Settlement Agreement compensates those 
+who were harmed by discriminatory underfunding of the federal First Nations Child and Family Services Program and narrow interpretation/application of Jordan’s Principle.
+ | 
+These compensation payments from the Government of Canada include nine separate compensation classes. The claims process for the first two classes opened on March 10, 2025. These payments are not reportable to the Canada Revenue Agency (CRA). 
+Interest or investment income earned from these payments may or may not be reportable to the CRA and will need to be assessed on a case by case basis. If this interest or investment income is reportable to the CRA, it is considered Passive Business Income and is partially exempt. These payments are exempt as assets, including any assets purchased with these payments.
+ | 
+Client: Fully Exempt 
+Cohabiting Partner: 
+Fully Exempt
+ | 
+N/A
+ | 
+First Nation Drinking Water Advisory Class Actions Settlement Agreement compensation payments made to 
+Individual Class Members
+ | 
+These compensation payments from the Government of Canada 
+are to First Nation members whose communities were subject to a drinking water advisory that lasted for at least one year between November 20, 1995, and June 20, 2021. These payments are not reportable to the Canada Revenue Agency (CRA). Interest or investment income earned from these payments that is reportable to the CRA is considered Passive Business Income and is partially exempt. These payments are exempt as assets, including any assets purchased with these payments.
+ | 
+Client: Fully Exempt 
+Cohabiting Partner: Fully Exempt
+ | 
+N/A
+ | 
+Foundational Learning Assistance (FLA)
+ | 
+FLA includes benefits for standard education costs, educational costs and standard living costs. 
+AISH or ADAP clients should not qualify for living costs from FLA as FLA treats AISH or ADAP as non-exempt 
+income.
+ | 
+Fully Exempt:
+Education costs
+Non-exempt: Living costs
+ | 
+N/A
+ | 
+Gifts:
+- Cash or Goods in Kind
+- Payments made directly to a vendor or service provider on behalf of a client
+- Band Payments: Cash Gifts or gifts in kind
+ | 
+ | 
+Fully Exempt
+ | 
+N/A
+ | 
+Grants:
+- Education or training grant, an artist grant, or a grant to start a business
+- Home renovation or repair (from the Government of Canada, Government of Alberta or from a community service organization)
+ | 
+ | 
+Fully Exempt
+ | 
+N/A
+ | 
+Goods and Services Tax (GST) Credit or Canada Groceries and Essentials Benefit (CGEB)
+ | 
+The GST credit or CGEB is administered by the federal government. 
+GST or CGEB amounts are based on household income, number of dependents and marital status. 
+Clients must file a tax return to be considered for the GST credit or CGEB.
+ | 
+Fully Exempt
+ | 
+N/A
+ | 
+Guaranteed Income Supplement (GIS)
+ | 
+See OAS: Guaranteed Income Supplement
+ | 
+See OAS: Guaranteed Income Supplement
+ | 
+ | 
+Hepatitis C Settlement Agreement
+ | 
+Includes settlement payments by the Government of Canada from both the January 1, 1986 to July 1, 1990 class action (other than a payment under section 4.02 of that Agreement for loss of income or a payment under section 6.01 of that Agreement for loss of support resulting from the death of an infected person) 
+and the pre- 1986/ post-1990 class action. 
+Assets purchased with this money are considered exempt. 
+However, interest earned from this money is not exempt.
+ | 
+Fully Exempt
+ | 
+N/A
+ | 
+Heroes Fund
+ | 
+Payment of $100,000 to Alberta families of first responders, eligible for Workers’ Compensation Board (WCB) compensation, who died as a result of performing their duties. 
+Assets purchased with this money are considered exempt. 
+However, interest earned from this money is not exempt
+ | 
+Fully Exempt 
+As WCB Fatality Benefits are considered death benefits, a Heroes Fund payment is exempt income.
+ | 
+N/A
+ | 
+Homeless and Eviction Prevention Fund (HEP) payments
+ | 
+The Homeless and Eviction Prevention Fund is part of the Government of Alberta’s response to the recommendations of the Alberta Affordable Housing Task Force. 
+The HEP fund is designed to provide short-term assistance to prevent Albertans from becoming homeless and to help 
+individuals and families to 
+stabilize their shelter 
+arrangements.
+ | 
+Fully Exempt
+ | 
+N/A
+ | 
+Honouraria
+ | 
+Token of appreciation paid to an individual for a community service performed. Generally 
+received on a one time or an occasional basis.
+ | 
+Fully Exempt
+ | 
+N/A
+ | 
+Income Tax Refunds
+ | 
+ | 
+Fully Exempt
+ | 
+N/A
+ | 
+Indian Residential School 
+Compensation
+ | 
+Assets purchased with this money are considered exempt. 
+However, interest earned from this money is not exempt.
+ | 
+Fully Exempt
+ | 
+N/A
+ | 
+Inheritances
+ | 
+Interest earned from this money is not exempt.
+ | 
+Fully Exempt
+ | 
+N/A
+ | 
+Insurance: Life Insurance
+ | 
+Interest earned from this money is not exempt.
+ | 
+Fully Exempt
+ | 
+N/A
+ | 
+Insurance: Income Protection Plans
+ | 
+Benefits received from income protection plans or similar policies that are owned by the client or cohabiting partner (i.e. 
+where the premiums are paid entirely by the client or cohabiting partner). 
+Similar policies may also be referred to as Long Term Disability (employee-paid premiums), Wage-loss, or Disability Insurance plans. 
+Interest earned from this money is not exempt.
+ | 
+Fully Exempt
+ | 
+N/A
+ | 
+Insurance: Long Term Disability Insurance (LTDI)
+ | 
+Disability insurance where the employer has paid all or the employer and employee have 
+shared in the cost of the 
+premiums for the policy. 
+Interest earned from this money is not exempt.
+ | 
+Employment Exemption
+ | 
+Employment
+ | 
+Insurance: Global Settlement
+ | 
+An award or settlement for a personal injury claim. This may include compensation for pain and suffering, loss of income, reimbursement of expenses related to the injury, etc. 
+Interest earned from this money is not exempt.
+ | 
+Fully Exempt
+ | 
+N/A
+ | 
+Insurance: Replacement of damaged or stolen property
+ | 
+Interest earned from this money is not exempt.
+ | 
+Fully Exempt
+ | 
+N/A
+ | 
+Investment Income:
+- Bonds
+- Capital Gains
+- Dividends
+- Interest
+- Mutual Funds
+- Stocks
+ | 
+ | 
+Partially Exempt
+ | 
+Passive Business
+ | 
+Japanese Canadian Redress Agreement
+ | 
+Compensation payment from the federal government.
+Assets purchased with this money are considered exempt. 
+However, interest earned from this money is not exempt.
+ | 
+Fully Exempt
+ | 
+N/A
+ | 
+Land Claim settlements:
+- Siksika First Nation settlement agreement
+- Cold Lake (Primrose Lake) Specific Claim
+ | 
+These payments are not reportable to the Canada Revenue Agency (CRA). 
+Assets purchased with these payments are considered exempt. 
+Interest or investment income earned from these payments may or may not be reportable to the CRA and will need to be assessed on a case by case basis. If this interest or investment income is reportable to the CRA, it is considered Passive Business Income and is partially exempt
+ | 
+Fully Exempt
+ | 
+N/A
+ | 
+Land Lease for oil/mineral exploration
+ | 
+ | 
+Employment Exemption
+ | 
+Self-Employment
+ | 
+Life Income Fund (LIF)
+ | 
+An RRSP may be converted or rolled-over into a LIF. This allows the investment to continue to grow in the fund income tax free. 
+The federal government requires a specific amount Be withdrawn from the investment each year. 
+The client is required to report this income on CRA line 11500 (115) if they are 65 years old on December 31st of the given tax year OR if they received the LIF income because their spouse or common law partner died. In all other cases, income from a LIF is reported on line 13000 (130).
+ | 
+If reported on CRA line 11500 (115): 
+Client: Non-exempt 
+Cohabiting Partner: 
+Partially Exempt 
+If reported on any other CRA line: 
+Client/Cohabiting Partner: 
+Partially Exempt
+ | 
+Pension 
+Passive Business
+ | 
+Locked-In Retirement Income Fund (LRIF), Restricted Life Income Fund (RLIF) and 
+Prescribed Retirement Income Fund (PRIF)
+ | 
+These income funds are similar to a LIF (above) but are purchased with funds from a Locked-in Retirement Account 
+(LIRA) or Locked-in Retirement Savings Plan. They allow investment income in the fund to grow income tax free.
+Pension legislation requires that a minimum amount must be 
+withdrawn from the investment every year. 
+The client is required to report this income on CRA line 11500 (115) if they are over 65 years old on December 31st of the given tax year OR if they received this income because their spouse or common law partner died. In all other cases, 
+income from these sources is reported on line 13000 (130).
+ | 
+If reported on CRA line 11500 (115): 
+Client: Non-exempt 
+Cohabiting Partner: Partially Exempt 
+If reported on any other CRA line:
+Client/Cohabiting Partner: 
+Partially Exempt
+ | 
+Pension 
+Passive Business
+ | 
+Manitoba Children's Special Allowance Settlement
+ | 
+The Manitoba Children's Special Allowance (CSA) settlement is for individuals who were provincially funded children in the care of a Child and Family Services agency in Manitoba between January 1, 2005, and March 31, 2019.
+ | 
+Client: Not included in the determination of income.
+Cohabiting Partner: Not included in the determination of income.
+ | 
+N/A
+ | 
+Memorial Grant Program Payment
+ | 
+The Memorial Grant Program provides a one-time lump sum and tax-free payment of $300,000 to eligible families of First Responders who died as a result of their duties. 
+These payments are not reportable to the Canada Revenue Agency (CRA). 
+These payments are exempt as assets, including any assets 
+purchased with these payments. 
+Interest or investment income earned from these payments 
+may or may not be reportable to the CRA and will need to be assessed on a case by case basis. If this interest or investment income is reportable to the CRA, it is considered Passive Business Income and is partially exempt.
+ | 
+Client: Not included in the determination of income. 
+Cohabiting Partner: 
+Not included in the determination of income.
+ | 
+N/A
+ | 
+Mileage Rates
+ | 
+The mileage rate that Canada Revenue Agency considers 
+“reasonable” is not reported as income and is not taxable. Rates above the reasonable level must be reported as income and the entire amount is fully taxable. CRA sets the “reasonable” rate annually <https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/payroll/benefits-allowances/automobile/automobile-motor-vehicle-allowances.html#:~:text=Whatarethereasonableprescribedallowanceper-kilometrerates>.
+ | 
+Employment Exemption
+ | 
+Employment
+ | 
+Northern Living Allowance
+ | 
+ | 
+Employment Exemption
+ | 
+Employment
+ | 
+Nova Scotia Deaf Schools Class Action Settlement
+ | 
+A settlement based on the alleged negligence and breach of fiduciary duty by the Attorney General of Nova Scotia and the Atlantic Provinces Special Education Authority.
+These payments are exempt as assets, including any assets to
+the extent they are purchased with these payments.
+Interest or investment income earned from these payments
+may or may not be reportable to the CRA and will need to be assessed on a case by case
+basis. If this interest or
+investment income is reportable to the CRA, it is considered Passive Business Income and is partially exempt.
+ | 
+Client: Fully Exempt
+Cohabiting Partner: Fully Exempt
+ | 
+N/A
+ | 
+Oil and Mineral Royalties 
+ | 
+ | 
+Partially Exempt
+ | 
+Passive Business
+ | 
+Old Age Security (OAS)
+ | 
+Federal pension provided 
+monthly for persons 65 years 
+and older.
+ | 
+Client: Client is not eligible for AISH and ADAP if receiving OAS 
+Cohabiting Partner: Partially Exempt
+ | 
+N/A 
+Pension
+ | 
+OAS Allowance
+ | 
+Federal payment provided monthly to the spouse or common-law partner of an OAS pensioner between the ages of 
+60 and 64.
+ | 
+Client: Non-exempt 
+Cohabiting Partner: Partially Exempt
+ | 
+Pension
+ | 
+OAS: Allowance for the Survivor
+ | 
+Federal payment provided monthly to a survivor between 
+the ages of 60 and 64.
+ | 
+Client: Non-exempt 
+Cohabiting Partner: Partially Exempt
+ | 
+Pension
+ | 
+OAS: Guaranteed Income 
+Supplement
+ | 
+The Guaranteed Income Supplement provides additional 
+money, on top of the Old Age Security (OAS) pension, to low- 
+income seniors living in Canada.
+ | 
+Client: Not eligible for AISH and ADAP if receiving OAS and/or the GIS 
+Cohabiting Partner: Partially Exempt
+ | 
+Pension
+ | 
+Parent Payment Program
+ | 
+The Parent Payment Program is designed to help ease the extra costs families may face while children are home during labour action. 
+Assets purchased with this money are considered exempt. 
+However, interest earned from this money is not exempt.
+ | 
+Fully Exempt
+ | 
+N/A
+ | 
+Partnership Income
+ | 
+ | 
+Partially Exempt
+ | 
+Passive Business
+ | 
+Pension:
+- Pension Income
+- Treaty Indian Tax-exempt pension income
+- Quebec Pension Plan (QPP)
+- Saskatchewan Pension Plan
+ | 
+ | 
+Client: Non-Exempt 
+Cohabiting Partner: Partially Exempt
+ | 
+Pension
+ | 
+Per capita distribution (PCD) payments from:
+- First Nations under Agricultural Benefits Settlement Agreements (ABSAs)
+- Piikani Nation Grazing Leases Specific Claim Settlement Agreement
+- Treaty 8 Agricultural Benefits Settlement Agreements (ABSAs)
+- Tsuu T’ina First Nation under the Calgary Ring Road Agreement
+- Lubicon Lake Band under the Lubicon Lake Band No. 453
+- Treaty 8 Lands and Benefits Claim Settlement Agreement
+- the Blood Tribe (Kanai First Nation) under the Blood Tribe Mismanagement of Assets Specific Land Claim Settlement 
+Agreement
+- the Missanabie Cree First Nation under the Missanabie Cree First Nation Treaty Land Entitlement Settlement Agreement
+- the Enoch Cree Nation Yekau Lake Practice Bombing Range Specific Claim Settlement 
+Agreement
+- the Mosquito Grizzly Bear’s Head Lean Man Specific Claim Settlement Agreement
+- the Peepeekisis First Nation Specific Claim Settlement 
+Agreement 
+- the Siksika Global Settlement Agreement
+- Robinson Huron Treaty 
+Settlement Agreement 
+- Athabasca Treaty 8 Settlement Agreement
+- Dene Tha’ Treaty 8 Annuities Settlement Agreement
+ | 
+ | 
+Fully Exempt
+ | 
+ | 
+Personal Care Services
+ | 
+Money provided to a client from a source such as Home Care to purchase their own personal support services.
+ | 
+Fully Exempt
+ | 
+N/A
+ | 
+Raymond Michael Toth v. Her Majesty the Queen Class Action Settlement compensation payments to disabled Veterans who received reduced pension payments.
+ | 
+These payments are not reportable to the Canada Revenue Agency (CRA). 
+These payments are exempt as assets, including any assets 
+purchased with these payments. 
+Interest or investment income earned from these payments 
+may or may not be reportable to the CRA and will need to be 
+assessed on a case by case basis. If this interest or investment income is reportable to the CRA, it is considered Passive Business Income and is partially exempt.
+ | 
+Client: Fully Exempt 
+Cohabiting Partner: Fully Exempt
+ | 
+N/A
+ | 
+Refer-a-Foster Caregiver Referral Payment and Support Payments
+ | 
+The Refer-a-Foster Caregiver payment is provided to individuals who are current or former foster caregivers, kinship caregivers or Supports for Permanency caregivers upon a successful referral.
+The support payments are provided to prospective caregivers during training and once they are licensed as a foster caregiver.
+Payments are from the Government of Alberta.
+ | 
+Client: Fully Exempt
+Cohabiting Partner: Fully Exempt
+ | 
+N/A
+ | 
+Registered Disability Savings Plan (RDSP) withdrawals
+ | 
+ | 
+Fully Exempt
+ | 
+N/A
+ | 
+Registered Education Savings Plan (RESP) withdrawals
+ | 
+Payments made to a beneficiary for post-secondary education 
+under an RESP are called Educational Assistance Payments (EAPs). EAPS consist of government grants and 
+income earned on both contributions and government 
+grants. An EAP does not include a refund of contributions.
+ | 
+Fully Exempt
+ | 
+N/A
+ | 
+Registered Retirement Savings Plan (RRSP) withdrawals
+ | 
+ | 
+Fully Exempt
+ | 
+N/A
+ | 
+Registered Retirement Income Fund (RRIF)
+ | 
+A RRSP may be converted or rolled over into a RRIF. This 
+allows investment income to continue to grow in the fund 
+income tax free. The federal government requires a specified 
+amount to be withdrawn from the investment every year. 
+The client is required to report this income on CRA line 11500 
+(115) if they are 65 years old on December 31st of the given tax year OR if they received the RRIF income because their 
+spouse or common law partner died. 
+In all other cases, income from a RRIF is reported on line 13000 (130).
+ | 
+If reported on CRA line 11500 (115) 
+Client: Non-Exempt 
+Cohabiting Partner: Partially Exempt 
+If reported on any other CRA line: 
+Client/Cohabiting Partner: 
+Partially Exempt
+ | 
+Pension 
+Passive Business
+ | 
+Rent Assistance Benefit
+ | 
+A subsidy paid directly to an eligible tenant to assist with their rental costs. 
+Formerly the Direct to Tenant Rent Supplement.
+ | 
+Fully Exempt
+ | 
+N/A
+ | 
+Rental Income
+ | 
+Includes income generated from rental properties, a principal 
+residence and room and board.
+ | 
+Partially Exempt
+ | 
+Passive Business
+ | 
+Retirement Compensation 
+Arrangement
+ | 
+A plan or arrangement between an employer and employee 
+under which contributions are made by the employer to a 
+custodian and the custodian may be required to make payments to the employee or another person on, after, or in view of, the employee’s retirement, loss of office or employment or any substantial change in the services an employee provides.
+ | 
+Client: Non-Exempt 
+Cohabiting Partner: Partially Exempt
+ | 
+Pension
+ | 
+Scholarship or bursary used for educational purposes at a school or educational establishment
+ | 
+ | 
+Fully Exempt
+ | 
+N/A
+ | 
+Self-Employment Income
+- Includes Professional Income
+ | 
+ | 
+Employment Exemption
+ | 
+Self-Employment
+ | 
+Severance Pay
+ | 
+Also known as a Retiring Allowance 
+An amount paid to employees when or after they retire from 
+employment in recognition for long service or for the loss of 
+employment.
+ | 
+Employment Exemption
+ | 
+Employment
+ | 
+Sheltered Workshop income
+ | 
+ | 
+Employment Exemption
+ | 
+Employment
+ | 
+Sixties Scoop Settlement Agreement compensation payments
+ | 
+These payments are not reportable to the Canada 
+Revenue Agency (CRA). 
+These payments are exempt as assets, including any assets 
+purchased with these payments. 
+Interest or investment income earned from these payments 
+may or may not be reportable to the CRA and will need to be 
+assessed on a case by case basis. If this interest or investment income is reportable to the CRA, it is considered Passive Business Income and is partially exempt.
+ | 
+Client: Fully Exempt 
+Cohabiting Partner: Fully Exempt
+ | 
+N/A
+ | 
+Sponsorship Value
+ | 
+Not reportable to CRA but 
+considered income by AISH and ADAP.
+ | 
+Non-Exempt
+ | 
+Pension
+ | 
+Sterilization Settlement payments
+ | 
+ | 
+Fully Exempt
+ | 
+N/A
+ | 
+Structured Settlement
+ | 
+See Annuity: Structured Settlement
+ | 
+Fully Exempt
+ | 
+N/A
+ | 
+Student Loan
+ | 
+ | 
+Fully Exempt
+ | 
+N/A
+ | 
+Training Allowance
+ | 
+ | 
+Employment Exemption
+ | 
+Employment
+ | 
+Trust Income
+ | 
+A trust in a client or cohabiting partner’s name and the income 
+is reportable to the CRA.
+ | 
+Partially Exempt
+ | 
+Passive Business
+ | 
+Trust Income deemed payable to a beneficiary of a trust.
+ | 
+Not reportable to CRA but is considered income by AISH.
+ | 
+Partially Exempt
+ | 
+Passive Business
+ | 
+Utility credits, refunds and/or rebates
+- Remote area heating allowance
+- Resource Rebate for all Albertans
+ | 
+A grant or credit paid directly or indirectly from the Government of Canada or a provincial government that is designed to protect consumers from high energy costs.
+ | 
+Fully Exempt
+ | 
+N/A
+ | 
+Veteran’s Affairs: Compensation due to disability or death due to war service.
+ | 
+Includes the following: Civilian War Pension, Merchant Navy 
+Veteran’s Compensation, War Veteran’s Allowance. Pension 
+payments may be made to the veteran or their surviving spouse or surviving child. 
+The age limits to be considered a child is outlined in section 34 
+of the Canada Pension Act (Canada)
+Note: Since the implementation of the New Veteran’s Charter on April 1, 2006, Canadian Forces (CF) Veterans and CF members generally receive their disability benefits in the form of a lump-sum payment through the Disability Award Program.
+ | 
+Fully Exempt
+ | 
+N/A
+ | 
+Veteran’s Affairs: Financial Benefits
+ | 
+Includes the following: Earnings Loss Benefit, Permanent 
+Impairment Allowance and Supplementary Retirement 
+Benefit.
+ | 
+Client: Non-Exempt 
+Cohabiting Partner: Partially Exempt
+ | 
+Pension
+ | 
+Veterans Affairs Canada Pain and Suffering Compensation (PSC) from the Government of Canada. The PSC was formerly known as the Disability Award.
+ | 
+These payments are not reportable to the Canada 
+Revenue Agency (CRA) and are not considered income. 
+These payments are exempt as assets, including any assets 
+purchased with these payments. 
+Interest or investment income earned from these payments 
+may or may not be reportable to the CRA and will need to be 
+assessed on a case by case basis. If this interest or investment income is reportable to the CRA, it is considered Passive Business Income and it is partially exempt.
+ | 
+Client: Fully Exempt 
+Cohabiting Partner: Fully Exempt
+ | 
+N/A
+ | 
+Veterans Affairs Canada Additional Pain and Suffering Compensation (APSC) payments from the Government of Canada.
+ | 
+These payments are not reportable to the Canada 
+Revenue Agency (CRA). These payments are not considered 
+income. 
+There payments are not exempt as assets.
+ | 
+Client: Fully Exempt 
+Cohabiting Partner: Fully Exempt
+ | 
+N/A
+ | 
+Winnings (cash) from lotteries or other games of chance
+ | 
+ | 
+Fully exempt
+ | 
+N/A
+ | 
+Worker’s Compensation Board (WCB) - Alberta benefits: wage 
+replacement benefits
+ | 
+Depending on the client’s status with WCB (which may change 
+over time), these benefits may be provided under many different WCB codes for a wide range of circumstances 
+(e.g. wage replacement benefits for temporary total disability or a retraining allowance, wage top up benefits such as an earnings loss payment (ELP) or a temporary economic loss (TEL) payment, a survivor benefit such as a spousal pension). 
+The client may receive these benefits from WCB or ‘on 
+assignment’ from their employer. 
+This income is reported on CRA line 14400 (144).
+ | 
+Client: Non-Exempt 
+Cohabiting Partner: Partially Exempt
+ | 
+Pension
+ | 
+Worker’s Compensation Board (WCB) - Alberta: Supplemental payments (e.g. Home Maintenance Allowance, Personal Care Allowance, payments for travel costs, etc.)
+ | 
+ | 
+Fully Exempt
+ | 
+N/A
+ | 
+WCB - Alberta: Payments made under the Special Payment Act (Alberta)
+ | 
+Lump sum payments made to the Disenfranchised Widows 
+group. 
+Assets purchased with this money is considered exempt. 
+However, interest earned from this money is not exempt.
+ | 
+Fully Exempt
+ | 
+N/A
+ | 
+Worker’s Compensation Board (WCB) - Alberta: Non-Economic Loss Payment (NELP)
+ | 
+A payment made in recognition that a permanent clinical 
+impairment may also impact a worker’s life outside the 
+workplace.
+ | 
+Fully Exempt
+ | 
+N/A
+ | 
+Working Parents Benefit
+ | 
+A one-time, lump-sum payment 
+to eligible Albertans who paid for childcare services in 2020.
+ | 
+Fully Exempt
+ | 
+N/A
+ 
+
+===== PREVIOUS VERSION (Last updated on Dec 04, 2026) =====
+
+ Last updated: 12/04/2026 (Not Latest)
+Income Type Exemption Table
+ | 
+Income Type
+ | 
+Notes
+ | 
+AISH and ADAP Exemption
+ | 
+Income Category
+ | 
+Adult Support Payments
+ | 
+Other terms used may be Spousal Support, Spousal Maintenance or Alimony.
+ | 
+Client: Non-Exempt
+Cohabiting Partner: Partially Exempt
+ | 
+Pension
+ | 
+Affordability payments
+ | 
+Payments from the Government of Alberta for the periods of assistance from January to June 2023.
+ | 
+Fully Exempt 
+ | 
+N/A
+ | 
+Agent Orange: Ex gratia payments related to the testing of unregistered U.S. military herbicides at Canadian Forces Base Gagetown in New Brunswick in 1966 and 1967.
+ | 
+Assets purchased with this money are considered exempt. 
+However, interest earned from this money is not exempt.
+ | 
+Fully Exempt 
+Payments are not reportable under the Income Tax Act (Canada)
+ | 
+N/A
+ | 
+AgriInvest
+ | 
+AgriInvest helps farmers manage small income declines and provides support for investments to mitigate risks or improve market income. AgriInvest are built up by the contributions from the client and those contributions are matched by the federal 
+government. 
+The income withdrawn from the AgriInvest is reported on line 13000 (130) to CRA, the rest of a withdrawal is a conversion of 
+assets.
+ | 
+Partially Exempt
+ | 
+Investment Income
+ | 
+AISH or ADAP received by a cohabiting partner
+ | 
+ | 
+Fully Exempt
+ | 
+N/A
+ | 
+AISH/ADAP/Widows’ Pension/Income Support Class Action Lawsuit compensation
+ | 
+Assets purchased with this money are considered exempt. 
+However, interest earned from this money is not exempt.
+ | 
+Fully Exempt
+ | 
+N/A
+ | 
+Alberta Child and Family Benefit (ACFB) from the Government of Alberta
+ | 
+The ACFB enhanced and replaced the (ACB) and the Alberta Family and Employment Tax Credit (AFETC). 
+The ACFB is a benefit provided to low- and middle-income families with dependent children. 
+The ACFB is not reportable to the Canada Revenue Agency (CRA).
+ | 
+Client: Fully Exempt 
+Cohabiting Partner: Fully Exempt
+ | 
+N/A
+ | 
+Alberta Child Welfare Class Action Settlement (2015)
+ | 
+Payable to persons who suffered injuries when they were subject to a permanent wardship / guardianship or a temporary 
+guardianship order by Alberta 
+Child Welfare.
+Assets purchased with this money are considered exempt. 
+However, interest earned from this money is not exempt.
+ | 
+Fully Exempt
+ | 
+N/A
+ | 
+Alberta Energy Rebate
+ | 
+Payable to adult Albertans.
+Issued to AISH or ADAP clients as a one-time $100 rebate with their regular AISH or ADAP benefit.
+Assets purchased with this money are considered exempt. However, interest earned from this money is not exempt.
+ | 
+Fully Exempt
+ | 
+N/A
+ | 
+Alberta Seniors Benefit (ASB)
+ | 
+Financial support provided in addition to federal benefits received under Old Age Security (OAS) and the Guaranteed 
+Income Supplement (GIS). 
+Eligibility for ASB is tied to eligibility for OAS.
+ | 
+Client: Client is not eligible for 
+AISH or ADAP – eligibility for ASB is tied 
+to eligibility for OAS. 
+Cohabiting Partner: Fully Exempt
+ | 
+Pension
+ | 
+Alberta Seniors Benefit (ASB): 
+Supplementary Accommodation 
+Benefit (SAB)
+ | 
+Accommodation assistance provided to eligible seniors who 
+reside in an approved long-term care or designated supportive 
+living unit to ensure that they have $322 per month of discretionary income after paying their accommodation charge.
+ | 
+Client: Non-exempt 
+Cohabiting Partner: Fully Exempt
+ | 
+Pension
+ | 
+Annuity: Non-pension
+ | 
+ | 
+Partially Exempt
+ | 
+Passive Business
+ | 
+Annuity: Pension related
+ | 
+ | 
+Client: Non-exempt 
+Cohabiting Partner: Partially Exempt
+ | 
+Pension
+ | 
+Annuity: Structured Settlement
+ | 
+A structured settlement is used to satisfy personal injury claims. The person receiving payments from a structured settlement will receive their settlement money over a period of time rather than as a lump sum. 
+To establish a structured settlement, a casualty insurer 
+purchases an annuity from a federally registered Canadian life insurer. This life insurer guarantees to provide the person receiving the settlement with periodic payments for a specified period. Each payment is tax free and is a combination of capital and interest. 
+The key to recognizing an annuity as a structured settlement is that the annuity will be owned by the life insurer, NOT the client or their cohabiting partner.
+ | 
+Fully Exempt
+ | 
+N/A
+ | 
+Award or prize given in recognition of outstanding academic or community achievement Fully Exempt N/A
+ | 
+ | 
+Fully Exempt
+ | 
+N/A
+ | 
+Athabasca Chipewyan First Nation (ACFN) Treaty 8 Annuities Settlement Agreement payments
+ | 
+The ACFN paid each of its members a non-recurring, equal 
+per capita distribution payment. Any interest income that is earned on these payments that is reportable to the Canada Revenue Agency is considered partially exempt income. Assets 
+purchased with the money from the settlement agreement are exempt.
+ | 
+Fully Exempt
+ | 
+N/A
+ | 
+Award or prize for employment achievement
+ | 
+ | 
+Employment Exemption
+ | 
+Employment
+ | 
+Business Income
+ | 
+To calculate net self-employment income, AISH and ADAP use the allowable Canada Revenue Agency (CRA) deductions and expenses 
+Note: The income of an incorporated business is legally separate from its shareholders. The income of an incorporated 
+business is not a factor in determining eligibility for AISH or ADAP benefits.
+ | 
+Employment Exemption
+ | 
+Self-Employment
+ | 
+Canada Child Benefit
+ | 
+Benefit under the Income Tax Act (Canada)
+ | 
+Fully Exempt
+ | 
+N/A
+ | 
+Canada Dental Benefit
+ | 
+ | 
+Fully Exempt
+ | 
+N/A
+ | 
+Canada Disability Benefit (CDB)
+ | 
+ | 
+AISH or ADAP Client: Non-exempt
+Modified AISH or ADAP Client: Exempt
+Cohabiting Partner: Partially Exempt (treated similar to pension income)
+ | 
+ | 
+Canada Emergency Response Benefit (CERB)
+ | 
+The Government of Canada is providing the Canada Emergency Response Benefit (CERB) to eligible Canadians who have stopped working due to the COVID-19 pandemic. The CERB provides a payment of $500 per week for eligible individuals.
+ | 
+Client: Partially Exempt 
+• CERB payments are combined with the client’s Passive Business Income, if any, and receive the same exemption as Passive Business Income. 
+Cohabiting Partner: Partially exempt. 
+• CERB payments are combined with the 
+cohabiting partner’s Pension Income, if any, and receive the same exemption as spousal Pension Income. 
+Applicants: Non-exempt
+ | 
+Client: same exemption as Passive Business Income 
+Cohabiting Partner: same exemption as Pension 
+Income
+ | 
+Canada Emergency Student Benefit (CESB)
+ | 
+The Government of Canada provided the Canada Emergency 
+Student Benefit (CESB) to eligible students and recent graduates unable to find full-time employment or work due to COVID-19. The CESB provided $1,250 per month to eligible students from May to 
+August 2020.
+ | 
+Dependent Children:
+fully exempt. Not considered in the determination of income. 
+Cohabiting Partner: Partially exempt. 
+• CESB payments are treated as Pension Income. 
+Client: Non-exempt
+ | 
+N/A
+ | 
+Canada Housing Benefit
+ | 
+One-time top-up for renters
+ | 
+Fully Exempt
+ | 
+N/A
+ | 
+Canada Housing Benefit for Survivors of Gender-Based Violence (CHB GBV)
+ | 
+The CHB GBV is a housing supplement program that provides housing cost assistance (e.g., rent, mortgage, relocating, housing start-up costs) to eligible Albertans. The benefit is provided jointly by the governments of Canada and Alberta. Provincial housing management bodies administer the benefit.
+ | 
+Fully Exempt
+ | 
+N/A
+ | 
+Canada Recovery Benefits (CRBs) include the: 
+• Canada Recovery Benefit; 
+• Canada Recovery Sickness Benefit; 
+• Canada Recovery Caregiving Benefit.
+ | 
+The Government of Canada provides Canada Recovery Benefits (CRB’s) to eligible persons directly impacted by 
+COVID-19 who do not qualify for EI benefits. 
+CRB payments are available from September 27, 2020 to 
+September 25, 2021. 
+CRB payments equal $900 (after taxes withheld) for each two week eligibility period.
+ | 
+From September 27, 2020 to 
+June 30, 2021: 
+Client: Fully Exempt 
+Cohabiting Partner: Fully Exempt 
+Applicants: Non-exempt 
+Effective July 1, 2021 
+onwards: 
+Client/Cohabiting Partner: 
+CRB income is treated in the same manner as EI benefits
+ | 
+N/A 
+Pension
+ | 
+Canada Worker Lockdown Benefit (CWLB)
+ | 
+The Government of Canada provides temporary income 
+support to employed and self-employed people who cannot work due to a COVID-19 lockdown. 
+CWLB payments are considered income replacement and are 
+treated the same way as Employment Insurance.
+ | 
+Client: Non-Exempt 
+Cohabiting Partner: Partially Exempt
+ | 
+Pension Income
+ | 
+Canada Workers Benefit (CWB)
+ | 
+The CWB (formerly the Working Income Tax Benefit (WITB)) is a refundable federal tax credit intended to supplement the 
+earnings of low-income workers and improve work incentives for low-income Canadians. 
+Eligibility is based on age, earnings and family size.
+ | 
+Fully Exempt
+ | 
+N/A
+ | 
+Canada Workers Benefit (CWB) Disability Supplement
+ | 
+The CWB Disability Supplement (formerly the Working Income Tax Benefit (WITB) Disability Supplement) recognizes the additional barriers experienced by persons with disabilities who 
+participate in the labour market. 
+Individuals must qualify for the Disability Tax Credit to be eligible for the CWB Disability Supplement.
+ | 
+Fully Exempt
+ | 
+N/A
+ | 
+Canadian Armed Forces (CAF)
+- Department of National Defense (DND) Sexual Misconduct Class Action Settlement
+ | 
+Provides financial compensation to people who experienced sexual assault, sexual harassment, or discrimination based on gender, sex, gender identity, or sexual orientation while serving in the CAF, working for DND, or for the Staff of the Non-Public Funds, Canadian Forces
+ | 
+Fully Exempt
+ | 
+N/A
+ | 
+Canadian Armed Forces (CAF)
+- Settlement for members who experienced racial discrimination and/or racial harassment
+ | 
+Provides financial compensation to eligible class members who assert they have experienced racial discrimination and/or racial harassment while serving in the CAF.
+ | 
+Fully Exempt
+ | 
+N/A
+ | 
+Child support received by an AISH or ADAP client for the benefit of a dependent child
+ | 
+Also known as Child Maintenance
+ | 
+Fully Exempt
+ | 
+N/A
+ | 
+Child support for the benefit of an AISH or ADAP client over age 18
+ | 
+ | 
+Fully Exempt
+ | 
+N/A
+ | 
+Child Disability Benefit
+ | 
+Supplement to the Canada Child Tax Benefit under the Income Tax Act (Canada)
+ | 
+Fully Exempt
+ | 
+N/A
+ | 
+Children’s Services payments under the Child, Youth and Family Enhancement Act (excluding Transition to Adulthood Program (TAP) payments – see below)
+ | 
+Includes Foster Care rates, Child Financial Support payments, skill fees and special rates
+ | 
+Fully Exempt
+ | 
+N/A
+ | 
+Children’s Services Transition to Adulthood Program (TAP) payments under the Child, Youth and Family Enhancement Act
+ | 
+Payments to 18 to 21 year-old young adults formerly receiving child intervention services for basic needs and accommodation.
+ | 
+Client:
+- Non-Exempt prior to commencement
+- Fully Exempt after commencement
+Cohabiting Partner: Partially Exempt
+ | 
+Client: N/A
+Cohabiting Partner: Pension
+ | 
+Compassionate payments from the Government of Alberta to individuals impacted by the September 2023 E. coli 
+outbreak in Calgary childcare facilities.
+ | 
+Assets purchased with this money are considered exempt. 
+However, interest earned from this money is not exempt.
+ | 
+Fully Exempt
+ | 
+N/A
+ | 
+Cost-of-living (COLA) increase between January 1, 1989 and December 31, 1990: Spouse’s Allowance; CPP; War Veterans Allowance; Civilian War Pension
+ | 
+ | 
+Fully Exempt
+ | 
+N/A
+ | 
+Canada Pension Plan (CPP): 
+Children’s Benefits (orphan/disabled child) for AISH or ADAP clients 18 to 25
+ | 
+CPP income is considered at the gross amount because tax deductions from the monthly benefits are voluntary.
+ | 
+Client: Non-Exempt 
+Cohabiting Partner: Partially Exempt
+ | 
+Pension
+ | 
+CPP: Children’s Benefits 
+(orphan/disabled child) received by an AISH or ADAP client on behalf of their dependent child 
+ | 
+ | 
+Fully Exempt
+ | 
+N/A
+ | 
+CPP: Death Benefit
+ | 
+ | 
+Fully Exempt
+ | 
+N/A
+ | 
+CPP: Disability, Retirement and 
+Survivor’s Benefit
+ | 
+CPP income is considered at the gross amount because tax deductions from the monthly 
+benefits are voluntary.
+ | 
+Client: Non-Exempt 
+Cohabiting Partner: Partially Exempt
+ | 
+Pension
+ | 
+COVID Self-Isolation Payments from the Government of Alberta
+ | 
+Financial aid of $625 issued after the person completes their required isolation/quarantine period in hotel, as required by Alberta Health Services. 
+These payments are not reportable to the Canada Revenue Agency (CRA).
+ | 
+Fully Exempt
+ | 
+N/A
+ | 
+COVID-19 Vaccination Incentive Payment from the Government of Alberta
+ | 
+One-time incentive of $100 for all Albertans 18 years and older who received a first or second dose of the COVID-19 vaccine between September 3 and October 14, 2021. 
+These payments are not reportable to the Canada Revenue Agency (CRA).
+ | 
+Fully Exempt
+ | 
+N/A
+ | 
+Crime Compensation Board payments
+ | 
+Payments made to an AISH or ADAP client under the Victims of Crime and Public Safety Act (Alberta)
+ | 
+Fully Exempt
+ | 
+N/A
+ | 
+Critical Worker Benefit
+ | 
+The Critical Worker Benefit is a one-time lump-sum payment in 
+recognition of critical workers during the pandemic. This benefit is provided by the Governments of Canada and Alberta
+ | 
+Fully Exempt
+ | 
+N/A
+ | 
+Dependent Child Income
+ | 
+Income earned by an AISH or ADAP client’s dependent child (e.g. employment or investment)
+ | 
+Fully Exempt
+ | 
+N/A
+ | 
+Disaster Compensation: 
+Compensation made by the Government of Alberta for damage or loss caused by a disaster as determined by the Government of Alberta. Includes payments for the: 
+- May 2016 Fort McMurray Wildfire; 
+- June 2013 Southern Alberta Floods (Disaster Recovery Program funding); 
+- May 2011 Slave Lake Wildfire Relief or Emergency Accommodation program
+ | 
+Assets purchased with this money are considered exempt.
+ | 
+Fully Exempt
+ | 
+N/A
+ | 
+Employment Income - Includes: 
+o Vacation Pay 
+o Fishing Income 
+o Sheltered Workshop Income 
+o Deferred Profit Sharing
+ | 
+ | 
+Employment Exemption
+ | 
+Employment
+ | 
+Employment Income of a Treaty Indian earned on Reserve
+ | 
+This income is not reportable to the CRA but is included in the 
+definition of income in the AISH General Regulation.
+ | 
+Employment Exemption
+ | 
+Employment
+ | 
+Employment Insurance (EI) (Including EI Maternity benefits and Work Share benefits)
+ | 
+Employment Insurance is a Government of Canada program that provides temporary financial assistance for unemployed Canadians while they look for work or upgrade their skills. Canadians who are sick, pregnant or caring for a newborn or adopted child, as well as those who must care for a family member who is seriously ill with a significant risk of death, may also be assisted by Employment Insurance.
+ | 
+Client: Non-Exempt 
+Cohabiting Partner: Partially Exempt
+ | 
+Pension
+ | 
+Farming Income
+ | 
+Note: The income of an 
+incorporated business is legally separate from its shareholders, this may include a communal 
+farm. The income of an 
+incorporated business is not a factor in determining eligibility for AISH or ADAP benefits.
+ | 
+Employment Exemption
+ | 
+Employment
+ | 
+Federal Administrative Segregation Class Action Settlement Agreement
+ | 
+A settlement based on the violated rights of inmates placed in administrative segregation in a federal penitentiary from 2009 
+to 2022. 
+These payments are exempt as assets, including any assets to 
+the extent they are purchased with these payments. 
+Interest or investment income earned from these payments 
+may or may not be reportable to the CRA and will need to be assessed on a case by case basis. If this interest or investment income is reportable to the CRA, it is considered Passive Business Income and is partially exempt.
+ | 
+Client: 
+Fully Exempt Income 
+Cohabiting Partner: 
+Fully Exempt Income
+ | 
+N/A
+ | 
+Federal Extraordinary Assistance Plan (Federal HIV settlement)
+ | 
+The Federal Extraordinary Assistance Plan was a one-time, tax-free benefit of $120,000, which the federal government paid to people with hemophilia who became infected 
+with HIV as a result of receiving blood or blood products in Canada. 
+Assets purchased with this money are considered exempt. 
+However, interest earned from this money is not exempt.
+ | 
+Fully Exempt
+ | 
+N/A
+ | 
+Federal Indian Day Schools (McLean) Settlement Agreement 
+Compensation Payments
+ | 
+These payments are not reportable to the Canada Revenue Agency (CRA). 
+These payments are exempt as assets, including any assets purchased with these payments. 
+Interest or investment income earned from these payments may or may not be reportable to the CRA and will need to be assessed on a case by case basis. If this interest or investment income is reportable to the CRA, it is considered Passive Business Income and is partially exempt
+ | 
+Client: Not considered in the determination of income. 
+Cohabiting Partner: Not 
+considered in the determination of income.
+ | 
+N/A
+ | 
+Federal One-Time Payment to Persons with Disabilities in response to COVID 19.
+The Government of Canada provided a one-time payment to persons with disabilities of $600 to help with costs associated with COVID-19.
+ | 
+These payments are not reportable to the Canada Revenue Agency (CRA).
+ | 
+Client: Fully Exempt 
+Cohabiting Partner: Fully Exempt
+ | 
+N/A
+ | 
+Final Settlement Agreement between Ross, Roy, and Satalic and Her Majesty the Queen compensation payments due to discriminatory policies and actions against LGBT members of the federal public service.
+ | 
+These payments are not reportable to the Canada Revenue Agency (CRA). 
+These payments are exempt as assets, including any assets purchased with these payments. 
+Interest or investment income earned from these payments may or may not be reportable to the CRA and will need to be assessed on a case by case basis. If this interest or investment income is reportable to the CRA, it is considered Passive Business Income and is partially exempt.
+ | 
+Client: Fully Exempt 
+Cohabiting Partner: Fully Exempt
+ | 
+N/A
+ | 
+First Nations Child and Family Services, Jordan’s Principle, and Trout Class Settlement Agreement compensates those 
+who were harmed by discriminatory underfunding of the federal First Nations Child and Family Services Program and narrow interpretation/application of Jordan’s Principle.
+ | 
+These compensation payments from the Government of Canada include nine separate compensation classes. The claims process for the first two classes opened on March 10, 2025. These payments are not reportable to the Canada Revenue Agency (CRA). 
+Interest or investment income earned from these payments may or may not be reportable to the CRA and will need to be assessed on a case by case basis. If this interest or investment income is reportable to the CRA, it is considered Passive Business Income and is partially exempt. These payments are exempt as assets, including any assets purchased with these payments.
+ | 
+Client: Fully Exempt 
+Cohabiting Partner: 
+Fully Exempt
+ | 
+N/A
+ | 
+First Nation Drinking Water Advisory Class Actions Settlement Agreement compensation payments made to 
+Individual Class Members
+ | 
+These compensation payments from the Government of Canada 
+are to First Nation members whose communities were subject to a drinking water advisory that lasted for at least one year between November 20, 1995, and June 20, 2021. These payments are not reportable to the Canada Revenue Agency (CRA). Interest or investment income earned from these payments that is reportable to the CRA is considered Passive Business Income and is partially exempt. These payments are exempt as assets, including any assets purchased with these payments.
+ | 
+Client: Fully Exempt 
+Cohabiting Partner: Fully Exempt
+ | 
+N/A
+ | 
+Foundational Learning Assistance (FLA)
+ | 
+FLA includes benefits for standard education costs, educational costs and standard living costs. 
+AISH or ADAP clients should not qualify for living costs from FLA as FLA treats AISH or ADAP as non-exempt 
+income.
+ | 
+Fully Exempt:
+Education costs
+Non-exempt: Living costs
+ | 
+N/A
+ | 
+Gifts:
+- Cash or Goods in Kind
+- Payments made directly to a vendor or service provider on behalf of a client
+- Band Payments: Cash Gifts or gifts in kind
+ | 
+ | 
+Fully Exempt
+ | 
+N/A
+ | 
+Grants:
+- Education or training grant, an artist grant, or a grant to start a business
+- Home renovation or repair (from the Government of Canada, Government of Alberta or from a community service organization)
+ | 
+ | 
+Fully Exempt
+ | 
+N/A
+ | 
+Goods and Services Tax (GST) Credit or Canada Groceries and Essentials Benefit (CGEB)
+ | 
+The GST credit or CGEB is administered by the federal government. 
+GST or CGEB amounts are based on household income, number of dependents and marital status. 
+Clients must file a tax return to be considered for the GST credit or CGEB.
+ | 
+Fully Exempt
+ | 
+N/A
+ | 
+Guaranteed Income Supplement (GIS)
+ | 
+See OAS: Guaranteed Income Supplement
+ | 
+See OAS: Guaranteed Income Supplement
+ | 
+ | 
+Hepatitis C Settlement Agreement
+ | 
+Includes settlement payments by the Government of Canada from both the January 1, 1986 to July 1, 1990 class action (other than a payment under section 4.02 of that Agreement for loss of income or a payment under section 6.01 of that Agreement for loss of support resulting from the death of an infected person) 
+and the pre- 1986/ post-1990 class action. 
+Assets purchased with this money are considered exempt. 
+However, interest earned from this money is not exempt.
+ | 
+Fully Exempt
+ | 
+N/A
+ | 
+Heroes Fund
+ | 
+Payment of $100,000 to Alberta families of first responders, eligible for Workers’ Compensation Board (WCB) compensation, who died as a result of performing their duties. 
+Assets purchased with this money are considered exempt. 
+However, interest earned from this money is not exempt
+ | 
+Fully Exempt 
+As WCB Fatality Benefits are considered death benefits, a Heroes Fund payment is exempt income.
+ | 
+N/A
+ | 
+Homeless and Eviction Prevention Fund (HEP) payments
+ | 
+The Homeless and Eviction Prevention Fund is part of the Government of Alberta’s response to the recommendations of the Alberta Affordable Housing Task Force. 
+The HEP fund is designed to provide short-term assistance to prevent Albertans from becoming homeless and to help 
+individuals and families to 
+stabilize their shelter 
+arrangements.
+ | 
+Fully Exempt
+ | 
+N/A
+ | 
+Honouraria
+ | 
+Token of appreciation paid to an individual for a community service performed. Generally 
+received on a one time or an occasional basis.
+ | 
+Fully Exempt
+ | 
+N/A
+ | 
+Income Tax Refunds
+ | 
+ | 
+Fully Exempt
+ | 
+N/A
+ | 
+Indian Residential School 
+Compensation
+ | 
+Assets purchased with this money are considered exempt. 
+However, interest earned from this money is not exempt.
+ | 
+Fully Exempt
+ | 
+N/A
+ | 
+Inheritances
+ | 
+Interest earned from this money is not exempt.
+ | 
+Fully Exempt
+ | 
+N/A
+ | 
+Insurance: Life Insurance
+ | 
+Interest earned from this money is not exempt.
+ | 
+Fully Exempt
+ | 
+N/A
+ | 
+Insurance: Income Protection Plans
+ | 
+Benefits received from income protection plans or similar policies that are owned by the client or cohabiting partner (i.e. 
+where the premiums are paid entirely by the client or cohabiting partner). 
+Similar policies may also be referred to as Long Term Disability (employee-paid premiums), Wage-loss, or Disability Insurance plans. 
+Interest earned from this money is not exempt.
+ | 
+Fully Exempt
+ | 
+N/A
+ | 
+Insurance: Long Term Disability Insurance (LTDI)
+ | 
+Disability insurance where the employer has paid all or the employer and employee have 
+shared in the cost of the 
+premiums for the policy. 
+Interest earned from this money is not exempt.
+ | 
+Employment Exemption
+ | 
+Employment
+ | 
+Insurance: Global Settlement
+ | 
+An award or settlement for a personal injury claim. This may include compensation for pain and suffering, loss of income, reimbursement of expenses related to the injury, etc. 
+Interest earned from this money is not exempt.
+ | 
+Fully Exempt
+ | 
+N/A
+ | 
+Insurance: Replacement of damaged or stolen property
+ | 
+Interest earned from this money is not exempt.
+ | 
+Fully Exempt
+ | 
+N/A
+ | 
+Investment Income:
+- Bonds
+- Capital Gains
+- Dividends
+- Interest
+- Mutual Funds
+- Stocks
+ | 
+ | 
+Partially Exempt
+ | 
+Passive Business
+ | 
+Japanese Canadian Redress Agreement
+ | 
+Compensation payment from the federal government.
+Assets purchased with this money are considered exempt. 
+However, interest earned from this money is not exempt.
+ | 
+Fully Exempt
+ | 
+N/A
+ | 
+Land Claim settlements:
+- Siksika First Nation settlement agreement
+- Cold Lake (Primrose Lake) Specific Claim
+ | 
+These payments are not reportable to the Canada Revenue Agency (CRA). 
+Assets purchased with these payments are considered exempt. 
+Interest or investment income earned from these payments may or may not be reportable to the CRA and will need to be assessed on a case by case basis. If this interest or investment income is reportable to the CRA, it is considered Passive Business Income and is partially exempt
+ | 
+Fully Exempt
+ | 
+N/A
+ | 
+Land Lease for oil/mineral exploration
+ | 
+ | 
+Employment Exemption
+ | 
+Self-Employment
+ | 
+Life Income Fund (LIF)
+ | 
+An RRSP may be converted or rolled-over into a LIF. This allows the investment to continue to grow in the fund income tax free. 
+The federal government requires a specific amount Be withdrawn from the investment each year. 
+The client is required to report this income on CRA line 11500 (115) if they are 65 years old on December 31st of the given tax year OR if they received the LIF income because their spouse or common law partner died. In all other cases, income from a LIF is reported on line 13000 (130).
+ | 
+If reported on CRA line 11500 (115): 
+Client: Non-exempt 
+Cohabiting Partner: 
+Partially Exempt 
+If reported on any other CRA line: 
+Client/Cohabiting Partner: 
+Partially Exempt
+ | 
+Pension 
+Passive Business
+ | 
+Locked-In Retirement Income Fund (LRIF), Restricted Life Income Fund (RLIF) and 
+Prescribed Retirement Income Fund (PRIF)
+ | 
+These income funds are similar to a LIF (above) but are purchased with funds from a Locked-in Retirement Account 
+(LIRA) or Locked-in Retirement Savings Plan. They allow investment income in the fund to grow income tax free.
+Pension legislation requires that a minimum amount must be 
+withdrawn from the investment every year. 
+The client is required to report this income on CRA line 11500 (115) if they are over 65 years old on December 31st of the given tax year OR if they received this income because their spouse or common law partner died. In all other cases, 
+income from these sources is reported on line 13000 (130).
+ | 
+If reported on CRA line 11500 (115): 
+Client: Non-exempt 
+Cohabiting Partner: Partially Exempt 
+If reported on any other CRA line:
+Client/Cohabiting Partner: 
+Partially Exempt
+ | 
+Pension 
+Passive Business
+ | 
+Manitoba Children's Special Allowance Settlement
+ | 
+The Manitoba Children's Special Allowance (CSA) settlement is for individuals who were provincially funded children in the care of a Child and Family Services agency in Manitoba between January 1, 2005, and March 31, 2019.
+ | 
+Client: Not included in the determination of income.
+Cohabiting Partner: Not included in the determination of income.
+ | 
+N/A
+ | 
+Memorial Grant Program Payment
+ | 
+The Memorial Grant Program provides a one-time lump sum and tax-free payment of $300,000 to eligible families of First Responders who died as a result of their duties. 
+These payments are not reportable to the Canada Revenue Agency (CRA). 
+These payments are exempt as assets, including any assets 
+purchased with these payments. 
+Interest or investment income earned from these payments 
+may or may not be reportable to the CRA and will need to be assessed on a case by case basis. If this interest or investment income is reportable to the CRA, it is considered Passive Business Income and is partially exempt.
+ | 
+Client: Not included in the determination of income. 
+Cohabiting Partner: 
+Not included in the determination of income.
+ | 
+N/A
+ | 
+Mileage Rates
+ | 
+The mileage rate that Canada Revenue Agency considers 
+“reasonable” is not reported as income and is not taxable. Rates above the reasonable level must be reported as income and the entire amount is fully taxable. CRA sets the “reasonable” rate annually <https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/payroll/benefits-allowances/automobile/automobile-motor-vehicle-allowances.html#:~:text=Whatarethereasonableprescribedallowanceper-kilometrerates>.
+ | 
+Employment Exemption
+ | 
+Employment
+ | 
+Northern Living Allowance
+ | 
+ | 
+Employment Exemption
+ | 
+Employment
+ | 
+Nova Scotia Deaf Schools Class Action Settlement
+ | 
+A settlement based on the alleged negligence and breach of fiduciary duty by the Attorney General of Nova Scotia and the Atlantic Provinces Special Education Authority.
+These payments are exempt as assets, including any assets to
+the extent they are purchased with these payments.
+Interest or investment income earned from these payments
+may or may not be reportable to the CRA and will need to be assessed on a case by case
+basis. If this interest or
+investment income is reportable to the CRA, it is considered Passive Business Income and is partially exempt.
+ | 
+Client: Fully Exempt
+Cohabiting Partner: Fully Exempt
+ | 
+N/A
+ | 
+Oil and Mineral Royalties 
+ | 
+ | 
+Partially Exempt
+ | 
+Passive Business
+ | 
+Old Age Security (OAS)
+ | 
+Federal pension provided 
+monthly for persons 65 years 
+and older.
+ | 
+Client: Client is not eligible for AISH and ADAP if receiving OAS 
+Cohabiting Partner: Partially Exempt
+ | 
+N/A 
+Pension
+ | 
+OAS Allowance
+ | 
+Federal payment provided monthly to the spouse or common-law partner of an OAS pensioner between the ages of 
+60 and 64.
+ | 
+Client: Non-exempt 
+Cohabiting Partner: Partially Exempt
+ | 
+Pension
+ | 
+OAS: Allowance for the Survivor
+ | 
+Federal payment provided monthly to a survivor between 
+the ages of 60 and 64.
+ | 
+Client: Non-exempt 
+Cohabiting Partner: Partially Exempt
+ | 
+Pension
+ | 
+OAS: Guaranteed Income 
+Supplement
+ | 
+The Guaranteed Income Supplement provides additional 
+money, on top of the Old Age Security (OAS) pension, to low- 
+income seniors living in Canada.
+ | 
+Client: Not eligible for AISH and ADAP if receiving OAS and/or the GIS 
+Cohabiting Partner: Partially Exempt
+ | 
+Pension
+ | 
+Parent Payment Program
+ | 
+The Parent Payment Program is designed to help ease the extra costs families may face while children are home during labour action. 
+Assets purchased with this money are considered exempt. 
+However, interest earned from this money is not exempt.
+ | 
+Fully Exempt
+ | 
+N/A
+ | 
+Partnership Income
+ | 
+ | 
+Partially Exempt
+ | 
+Passive Business
+ | 
+Pension:
+- Pension Income
+- Treaty Indian Tax-exempt pension income
+- Quebec Pension Plan (QPP)
+- Saskatchewan Pension Plan
+ | 
+ | 
+Client: Non-Exempt 
+Cohabiting Partner: Partially Exempt
+ | 
+Pension
+ | 
+Per capita distribution (PCD) payments from:
+- First Nations under Agricultural Benefits Settlement Agreements (ABSAs)
+- Piikani Nation Grazing Leases Specific Claim Settlement Agreement
+- Treaty 8 Agricultural Benefits Settlement Agreements (ABSAs)
+- Tsuu T’ina First Nation under the Calgary Ring Road Agreement
+- Lubicon Lake Band under the Lubicon Lake Band No. 453
+- Treaty 8 Lands and Benefits Claim Settlement Agreement
+- the Blood Tribe (Kanai First Nation) under the Blood Tribe Mismanagement of Assets Specific Land Claim Settlement 
+Agreement
+- the Missanabie Cree First Nation under the Missanabie Cree First Nation Treaty Land Entitlement Settlement Agreement
+- the Enoch Cree Nation Yekau Lake Practice Bombing Range Specific Claim Settlement 
+Agreement
+- the Mosquito Grizzly Bear’s Head Lean Man Specific Claim Settlement Agreement
+- the Peepeekisis First Nation Specific Claim Settlement 
+Agreement 
+- the Siksika Global Settlement Agreement
+- Robinson Huron Treaty 
+Settlement Agreement 
+- Athabasca Treaty 8 Settlement Agreement
+- Dene Tha’ Treaty 8 Annuities Settlement Agreement
+ | 
+ | 
+Fully Exempt
+ | 
+ | 
+Personal Care Services
+ | 
+Money provided to a client from a source such as Home Care to purchase their own personal support services.
+ | 
+Fully Exempt
+ | 
+N/A
+ | 
+Raymond Michael Toth v. Her Majesty the Queen Class Action Settlement compensation payments to disabled Veterans who received reduced pension payments.
+ | 
+These payments are not reportable to the Canada Revenue Agency (CRA). 
+These payments are exempt as assets, including any assets 
+purchased with these payments. 
+Interest or investment income earned from these payments 
+may or may not be reportable to the CRA and will need to be 
+assessed on a case by case basis. If this interest or investment income is reportable to the CRA, it is considered Passive Business Income and is partially exempt.
+ | 
+Client: Fully Exempt 
+Cohabiting Partner: Fully Exempt
+ | 
+N/A
+ | 
+Refer-a-Foster Caregiver Referral Payment and Support Payments
+ | 
+The Refer-a-Foster Caregiver payment is provided to individuals who are current or former foster caregivers, kinship caregivers or Supports for Permanency caregivers upon a successful referral.
+The support payments are provided to prospective caregivers during training and once they are licensed as a foster caregiver.
+Payments are from the Government of Alberta.
+ | 
+Client: Fully Exempt
+Cohabiting Partner: Fully Exempt
+ | 
+N/A
+ | 
+Registered Disability Savings Plan (RDSP) withdrawals
+ | 
+ | 
+Fully Exempt
+ | 
+N/A
+ | 
+Registered Education Savings Plan (RESP) withdrawals
+ | 
+Payments made to a beneficiary for post-secondary education 
+under an RESP are called Educational Assistance Payments (EAPs). EAPS consist of government grants and 
+income earned on both contributions and government 
+grants. An EAP does not include a refund of contributions.
+ | 
+Fully Exempt
+ | 
+N/A
+ | 
+Registered Retirement Savings Plan (RRSP) withdrawals
+ | 
+ | 
+Fully Exempt
+ | 
+N/A
+ | 
+Registered Retirement Income Fund (RRIF)
+ | 
+A RRSP may be converted or rolled over into a RRIF. This 
+allows investment income to continue to grow in the fund 
+income tax free. The federal government requires a specified 
+amount to be withdrawn from the investment every year. 
+The client is required to report this income on CRA line 11500 
+(115) if they are 65 years old on December 31st of the given tax year OR if they received the RRIF income because their 
+spouse or common law partner died. 
+In all other cases, income from a RRIF is reported on line 13000 (130).
+ | 
+If reported on CRA line 11500 (115) 
+Client: Non-Exempt 
+Cohabiting Partner: Partially Exempt 
+If reported on any other CRA line: 
+Client/Cohabiting Partner: 
+Partially Exempt
+ | 
+Pension 
+Passive Business
+ | 
+Rent Assistance Benefit
+ | 
+A subsidy paid directly to an eligible tenant to assist with their rental costs. 
+Formerly the Direct to Tenant Rent Supplement.
+ | 
+Fully Exempt
+ | 
+N/A
+ | 
+Rental Income
+ | 
+Includes income generated from rental properties, a principal 
+residence and room and board.
+ | 
+Partially Exempt
+ | 
+Passive Business
+ | 
+Retirement Compensation 
+Arrangement
+ | 
+A plan or arrangement between an employer and employee 
+under which contributions are made by the employer to a 
+custodian and the custodian may be required to make payments to the employee or another person on, after, or in view of, the employee’s retirement, loss of office or employment or any substantial change in the services an employee provides.
+ | 
+Client: Non-Exempt 
+Cohabiting Partner: Partially Exempt
+ | 
+Pension
+ | 
+Scholarship or bursary used for educational purposes at a school or educational establishment
+ | 
+ | 
+Fully Exempt
+ | 
+N/A
+ | 
+Self-Employment Income
+- Includes Professional Income
+ | 
+ | 
+Employment Exemption
+ | 
+Self-Employment
+ | 
+Severance Pay
+ | 
+Also known as a Retiring Allowance 
+An amount paid to employees when or after they retire from 
+employment in recognition for long service or for the loss of 
+employment.
+ | 
+Employment Exemption
+ | 
+Employment
+ | 
+Sheltered Workshop income
+ | 
+ | 
+Employment Exemption
+ | 
+Employment
+ | 
+Sixties Scoop Settlement Agreement compensation payments
+ | 
+These payments are not reportable to the Canada 
+Revenue Agency (CRA). 
+These payments are exempt as assets, including any assets 
+purchased with these payments. 
+Interest or investment income earned from these payments 
+may or may not be reportable to the CRA and will need to be 
+assessed on a case by case basis. If this interest or investment income is reportable to the CRA, it is considered Passive Business Income and is partially exempt.
+ | 
+Client: Fully Exempt 
+Cohabiting Partner: Fully Exempt
+ | 
+N/A
+ | 
+Sponsorship Value
+ | 
+Not reportable to CRA but 
+considered income by AISH and ADAP.
+ | 
+Non-Exempt
+ | 
+Pension
+ | 
+Sterilization Settlement payments
+ | 
+ | 
+Fully Exempt
+ | 
+N/A
+ | 
+Structured Settlement
+ | 
+See Annuity: Structured Settlement
+ | 
+Fully Exempt
+ | 
+N/A
+ | 
+Student Loan
+ | 
+ | 
+Fully Exempt
+ | 
+N/A
+ | 
+Training Allowance
+ | 
+ | 
+Employment Exemption
+ | 
+Employment
+ | 
+Trust Income
+ | 
+A trust in a client or cohabiting partner’s name and the income 
+is reportable to the CRA.
+ | 
+Partially Exempt
+ | 
+Passive Business
+ | 
+Trust Income deemed payable to a beneficiary of a trust.
+ | 
+Not reportable to CRA but is considered income by AISH.
+ | 
+Partially Exempt
+ | 
+Passive Business
+ | 
+Utility credits, refunds and/or rebates
+- Remote area heating allowance
+- Resource Rebate for all Albertans
+ | 
+A grant or credit paid directly or indirectly from the Government of Canada or a provincial government that is designed to protect consumers from high energy costs.
+ | 
+Fully Exempt
+ | 
+N/A
+ | 
+Veteran’s Affairs: Compensation due to disability or death due to war service.
+ | 
+Includes the following: Civilian War Pension, Merchant Navy 
+Veteran’s Compensation, War Veteran’s Allowance. Pension 
+payments may be made to the veteran or their surviving spouse or surviving child. 
+The age limits to be considered a child is outlined in section 34 
+of the Canada Pension Act (Canada)
+Note: Since the implementation of the New Veteran’s Charter on April 1, 2006, Canadian Forces (CF) Veterans and CF members generally receive their disability benefits in the form of a lump-sum payment through the Disability Award Program.
+ | 
+Fully Exempt
+ | 
+N/A
+ | 
+Veteran’s Affairs: Financial Benefits
+ | 
+Includes the following: Earnings Loss Benefit, Permanent 
+Impairment Allowance and Supplementary Retirement 
+Benefit.
+ | 
+Client: Non-Exempt 
+Cohabiting Partner: Partially Exempt
+ | 
+Pension
+ | 
+Veterans Affairs Canada Pain and Suffering Compensation (PSC) from the Government of Canada. The PSC was formerly known as the Disability Award.
+ | 
+These payments are not reportable to the Canada 
+Revenue Agency (CRA) and are not considered income. 
+These payments are exempt as assets, including any assets 
+purchased with these payments. 
+Interest or investment income earned from these payments 
+may or may not be reportable to the CRA and will need to be 
+assessed on a case by case basis. If this interest or investment income is reportable to the CRA, it is considered Passive Business Income and it is partially exempt.
+ | 
+Client: Fully Exempt 
+Cohabiting Partner: Fully Exempt
+ | 
+N/A
+ | 
+Veterans Affairs Canada Additional Pain and Suffering Compensation (APSC) payments from the Government of Canada.
+ | 
+These payments are not reportable to the Canada 
+Revenue Agency (CRA). These payments are not considered 
+income. 
+There payments are not exempt as assets.
+ | 
+Client: Fully Exempt 
+Cohabiting Partner: Fully Exempt
+ | 
+N/A
+ | 
+Winnings (cash) from lotteries or other games of chance
+ | 
+ | 
+Fully exempt
+ | 
+N/A
+ | 
+Worker’s Compensation Board (WCB) - Alberta benefits: wage 
+replacement benefits
+ | 
+Depending on the client’s status with WCB (which may change 
+over time), these benefits may be provided under many different WCB codes for a wide range of circumstances 
+(e.g. wage replacement benefits for temporary total disability or a retraining allowance, wage top up benefits such as an earnings loss payment (ELP) or a temporary economic loss (TEL) payment, a survivor benefit such as a spousal pension). 
+The client may receive these benefits from WCB or ‘on 
+assignment’ from their employer. 
+This income is reported on CRA line 14400 (144).
+ | 
+Client: Non-Exempt 
+Cohabiting Partner: Partially Exempt
+ | 
+Pension
+ | 
+Worker’s Compensation Board (WCB) - Alberta: Supplemental payments (e.g. Home Maintenance Allowance, Personal Care Allowance, payments for travel costs, etc.)
+ | 
+ | 
+Fully Exempt
+ | 
+N/A
+ | 
+WCB - Alberta: Payments made under the Special Payment Act (Alberta)
+ | 
+Lump sum payments made to the Disenfranchised Widows 
+group. 
+Assets purchased with this money is considered exempt. 
+However, interest earned from this money is not exempt.
+ | 
+Fully Exempt
+ | 
+N/A
+ | 
+Worker’s Compensation Board (WCB) - Alberta: Non-Economic Loss Payment (NELP)
+ | 
+A payment made in recognition that a permanent clinical 
+impairment may also impact a worker’s life outside the 
+workplace.
+ | 
+Fully Exempt
+ | 
+N/A
+ | 
+Working Parents Benefit
+ | 
+A one-time, lump-sum payment 
+to eligible Albertans who paid for childcare services in 2020.
+ | 
+Fully Exempt
+ | 
+N/A
+ 

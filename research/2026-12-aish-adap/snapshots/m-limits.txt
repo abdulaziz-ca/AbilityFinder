@@ -1,0 +1,139 @@
+SOURCE: https://manuals.alberta.ca/dia-policy-manual/aish-adap-program-policy/appeals/limits-to-the-appeal-panel-s-authority/
+FINAL URL: https://manuals.alberta.ca/dia-policy-manual/aish-adap-program-policy/appeals/limits-to-the-appeal-panel-s-authority/
+READ: 2026-12-28
+VERSIONS LISTED: Jul 02, 2026, Apr 01, 2022
+
+===== LATEST VERSION (Last updated on Jul 02, 2026) =====
+
+Limits to the Appeal Panel’s Authority
+AUTHORITY
+Assured Income for the Severely Handicapped Act, sections 10 and 10.1 <https://kings-printer.alberta.ca/1266.cfm?page=A45p1.cfm&leg_type=Acts&isbncln=9780779752089&display=html>
+Applications and Appeals (Ministerial) Regulation, sections 2, 4, 5 and 6 <https://kings-printer.alberta.ca/1266.cfm?page=2007_089.cfm&leg_type=Regs&isbncln=9780779862344&display=html>
+INTENT
+To outline the limits to the Appeal Panel’s Authority.
+POLICY
+The following are limitations on the Appeal Panel’s authority:
+- The Appeal Panel cannot make a decision in an appeal of an AISH or ADAP decision that the Director would not have the authority to make under AISH legislation.
+- The Appeal Panel cannot consider information other than the information considered by AISH or ADAP when the decision being appealed was made.
+- If the Appeal Panel determines an appeal has been abandoned by the affected party, the Panel must confirm the decision made by AISH or ADAP.
+- While the Appeal Panel can rule on most AISH or ADAP decisions, some decisions are outside the Appeal Panel’s jurisdiction. 
+Authority of the Appeal Panel
+The Appeal Panel has the same authority as the Director when making a decision. As a result, in an appeal of a Director’s decision, the Appeal Panel cannot make a decision that the Director would not have the authority to make under the AISH Act and regulations.
+Information Considered by the Appeal Panel
+When making a ruling, the Appeal Panel does not have the authority to consider any information other than the information AISH or ADAP considered when the decision under appeal was made. This means that the Appeal Panel can only consider the same information AISH or ADAP used to make the decision under appeal.
+Once a Notice of Appeal has been submitted:
+- AISH or ADAP does not consider any new information regarding the decision being appealed; and
+- the Appeal Panel must not consider any new information submitted by the Appellant or the program. (See section 5(1.1) of the Applications and Appeals (Ministerial) Regulation <https://www.qp.alberta.ca/1266.cfm?page=2007_089.cfm&leg_type=Regs&isbncln=9780779775415&display=html> for the limits on the Appeal Panel’s authority to consider new information).
+An Appellant may choose to withdraw </dia-policy-manual/aish-adap-program-policy/appeals/appealing-a-decision/> their appeal if they want the program to consider new information regarding the decision under appeal. In these cases, the program will review the new information and provide a new decision.
+Note
+- Applicants who are denied have 12 months from the date they were notified of the initial program decision to provide additional information that supports their application or shows a change in their situation. After this time, a new Disability Income Assistance (DIA) application must be submitted. This 12-month requirement applies to Appellants who have withdrawn their appeal for the program to review new information.
+- See the Eligibility Criteria Not Met section in the Applying for AISH and ADAP </dia-policy-manual/aish-adap-program-policy/eligibility/applying-for-aish-and-adap/> policy for further details regarding this 12-month requirement.
+Appeal is Abandoned
+In some cases, the Appeal Panel may determine that an affected party has abandoned their appeal of an AISH or ADAP decision. In these cases, the Appeal Panel must confirm the decision made by the program.
+Decisions Outside the Jurisdiction of the Appeal Panel
+The Appeal Panel does not have jurisdiction to rule on Ministerial decisions. Only decisions made by the Director are appealable. In addition, Director’s decisions outlined in section 6 of the Applications and Appeals (Ministerial) Regulation <https://www.qp.alberta.ca/1266.cfm?page=2007_089.cfm&leg_type=Regs&isbncln=9780779775415&display=html> are exempt from appeal.
+Examples of decisions of the Minister and Director that the Appeal Panel does not have the jurisdiction to rule on include, but are not limited to:
+- Decisions to require a client to repay a personal benefit when the benefit issued is over and above what is normally provided.
+- Decisions to deny or amend benefits when an applicant or client qualifies but refuses to apply for basic living needs assistance through another program (such as OAS or CPP).
+- Determinations of financial hardship; determinations to exempt a person from repayment of a benefit; and determinations to extend the time limit for an appeal.
+- Decisions to determine the method used to collect a debt.
+- Decisions to apply a client’s underpayment to an amount they owe to the Government of Alberta.
+- Health benefits (AISH and ADAP) clients, their cohabiting partners and dependent children may request additional health benefits through the Health Benefits Review Exception Process.
+- Decisions to deny a personal benefit for medical supplies or equipment, including maintenance of equipment, special diets and supplements.
+- Decision to prorate income over a different or longer period.
+- Decision that a person has a severe disability that permanently prevents employment.
+- Decision to restrict eligibility for AISH and ADAP clients convicted of fraud against the programs, for a period of 12 months.
+- The constitutionality of a decision. The Appeal Panel does not have jurisdiction where the Appellant is raising a constitutional argument.
+- A decision from another program. These decisions must be appealed through the other program.
+See the Appealing a Decision </dia-policy-manual/aish-adap-program-policy/appeals/appealing-a-decision/> policy for more information on appealing an AISH or ADAP decision.
+ 
+
+===== PREVIOUS VERSION (Last updated on Apr 01, 2022) =====
+
+ Last updated: 04/01/2022 (Not Latest)
+## Limits to the Appeal Panel’s Authority
+AUTHORITY
+Assured Income for the Severely Handicapped Act, section 10 <https://www.qp.alberta.ca/1266.cfm?page=A45p1.cfm&leg_type=Acts&isbncln=9780779752089&display=html>
+Applications and Appeals (Ministerial) Regulation, section 5 and 6 <https://www.qp.alberta.ca/1266.cfm?page=2007_089.cfm&leg_type=Regs&isbncln=9780779775415&display=html>
+INTENT
+To outline the limits to the Appeal Panel’s Authority
+POLICY
+The following are limitations on the Appeal Panel’s authority:
+- The Appeal Panel cannot make a decision in an appeal of an AISH program decision that the Director would not have the authority to make under AISH legislation.
+- The Appeal Panel cannot consider information other than the information considered by the AISH program when the decision being appealed was made.
+- If the Appeal Panel determines an appeal has been abandoned by the affected party, the Panel must confirm the AISH program’s decision.
+- While the Appeal Panel can rule on most AISH decisions, some decisions are outside the Appeal Panel’s jurisdiction. 
+Authority of the Appeal Panel
+The Appeal Panel has the same authority as the Director when making a decision. As a result, in an appeal of a Director’s decision, the Appeal Panel cannot make a decision that the Director would not have the authority to make under the AISH Act and regulations.
+Information Considered by the Appeal Panel
+When making a ruling, the Appeal Panel does not have the authority to consider any information other than the information the AISH program considered when the decision under appealed was made. This means that the Appeal Panel can only consider the same information the AISH program used to make the decision under appeal.
+Once a Notice of Appeal has been submitted:
+- the AISH program does not consider any new information regarding the decision being appealed; and
+- the Appeal Panel must not consider any new information submitted by the Appellant or the AISH program. (See section 5(1.1) of the Applications and Appeals (Ministerial) Regulation <https://www.qp.alberta.ca/1266.cfm?page=2007_089.cfm&leg_type=Regs&isbncln=9780779775415&display=html> for the limits on the Appeal Panel’s authority to consider new information).
+An appellant may choose to withdraw </aish-policy-manual/aish-program-policy/appeals/appealing-a-decision/> their appeal in order for AISH to consider new information regarding the decision under appeal. In these cases, the AISH program will review the new information and provide a new decision.
+NOTE
+- 
+- Applicants who are denied have 12 months from the date they were notified of the initial program decision to provide additional information that supports their application or shows a change in their situation. After this time, a new AISH application must be submitted. This 12 month requirement applies to appellants who have withdrawn their appeal for the program to review new information.
+- See the Eligibility Criteria Not Met section in the Applying for AISH </aish-policy-manual/aish-program-policy/eligibility/applying-for-aish/> policy for further details regarding this 12-month requirement.
+Appeal is Abandoned
+In some cases the Appeal Panel may determine that an affected party has abandoned their appeal of an AISH program decision. In these cases, the Appeal Panel must confirm the decision made by the AISH program.
+Decisions Outside the Jurisdiction of the Appeal Panel
+The Appeal Panel does not have jurisdiction to rule on Ministerial decisions. Only decisions made by the Director are appealable. In addition, Director’s decisions outlined in section 6 of the Applications and Appeals (Ministerial) Regulation <https://www.qp.alberta.ca/1266.cfm?page=2007_089.cfm&leg_type=Regs&isbncln=9780779775415&display=html> are exempt from appeal.
+Examples of decisions of the Minister and Director that the Appeal Panel does not have the jurisdiction to rule on include:
+- Decisions to require a client to repay a personal benefit when the benefit issued is over and above what is normally provided.
+- Decisions to deny or amend benefits when an applicant or client qualifies but refuses to apply for basic living needs assistance through another program (such as OAS or CPP).
+- Determinations of financial hardship; determinations to exempt a person from repayment of a benefit; and determinations to extend the time limit for an appeal.
+- Decisions to determine the method used to collect a debt.
+- Decisions to apply a client’s underpayment to an amount they owe to the Government of Alberta.
+- Health benefits (AISH clients, their cohabiting partners and dependent children may request additional health benefits through the Health Benefits Review Exception Process).
+- Decisions to deny a personal benefit for medical supplies or equipment, including maintenance of equipment, special diets and supplements.
+- Decisions to apply a client’s underpayment to an amount they owe to the Government of Alberta.
+- The constitutionality of a decision. The Appeal Panel does not have jurisdiction where the Appellant is raising a constitutional argument.
+- A decision from another program. These decisions must be appealed through the other program.
+See the Appealing a Decision </aish-policy-manual/aish-program-policy/appeals/appealing-a-decision/> policy for more information on appealing an AISH decision.
+ Previous
+ After the Appeal Hearing </dia-policy-manual/aish-adap-program-policy/appeals/after-the-appeal-hearing/>
+ Next
+ Underpayments </dia-policy-manual/aish-adap-program-policy/underpayments/>
+On this page
+Add to My Handbook
+Add Limits to the Appeal Panel’s Authority to My Handbook
+Add
+to
+Remove From My Handbook
+Remove Limits to the Appeal Panel’s Authority from My Handbook
+Remove
+from
+Was this page helpful?
+ Yes
+ No
+ All fields are required unless otherwise indicated.
+ You will NOT receive a reply on your feedback. Do NOT include personal information. To get answers to questions, use Alberta Connects <https://www.alberta.ca/contact.cfm#forms>.
+ What were you trying to do? (500 character limit)
+ What went wrong? (500 character limit)
+ Send your feedback
+Your submissions are monitored by our web team and are used to help improve the experience on Alberta.ca.
+## Quick links
+- Ministries <https://www.alberta.ca/ministries.aspx>
+- Jobs <https://www.alberta.ca/jobs-alberta.aspx>
+- Contact government <https://www.alberta.ca/contact.cfm>
+- Staff directory <https://www.alberta.ca/staff-directory.cfm>
+## About Links
+- Using Alberta.ca <https://www.alberta.ca/usingthissite.aspx>
+- Disclaimer <https://www.alberta.ca/disclaimer.aspx>
+- Privacy <https://www.alberta.ca/privacystatement.aspx>
+- Accessibility <https://www.alberta.ca/accessibility.aspx>
+ © 2026 Government of Alberta
+Please be patient while we prepare your materials.
+This manual download is large and may take awhile to generate.
+Do not refresh the page.
+Back to top
+14043,1122,1123,3839,1076,1078,10939,5486,1720,2169,7573,5549
+10939
+en-US
+/account/
+Tell us more about your experience
+Thank you for your feedback!
+Cancel
+An error has occurred.Please try again later.
+

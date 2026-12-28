@@ -1,0 +1,85 @@
+SOURCE: https://manuals.alberta.ca/dia-policy-manual/aish-adap-program-policy/appeals/appealing-a-decision/
+FINAL URL: https://manuals.alberta.ca/dia-policy-manual/aish-adap-program-policy/appeals/appealing-a-decision/
+READ: 2026-12-28
+VERSIONS LISTED: Jul 02, 2026, Apr 01, 2022, May 25, 2020, Dec 09, 2019, Feb 23, 2018, May 23, 2017
+
+===== LATEST VERSION (Last updated on Jul 02, 2026) =====
+
+Appealing a Decision
+AUTHORITY
+Assured Income for the Severely Handicapped Act, section 10 and 10.1 <https://kings-printer.alberta.ca/1266.cfm?page=A45p1.cfm&leg_type=Acts&isbncln=9780779850990&display=html>
+Applications and Appeals (Ministerial) Regulation, section 4 <https://kings-printer.alberta.ca/1266.cfm?page=2026_096.cfm&leg_type=Regs&isbncln=9780779862221&display=html>
+INTENT
+To outline key steps in the appeal process.
+POLICY
+An affected party may appeal a decision made by AISH or ADAP. An Appeal Panel has the authority to review most decisions made by AISH or ADAP. See the Limits to the Appeal Panel’s Authority </dia-policy-manual/aish-adap-program-policy/appeals/limits-to-the-appeal-panel-s-authority/> policy for decisions the Appeal Panel does not have the authority to consider.
+The following outlines key steps in the appeal process:
+Notice of Appeal
+The AAS13358 Notice of Appeal Form <https://cfr.forms.gov.ab.ca/Form/AAS13358.pdf> or a written document can be used to initiate an appeal and must include the following:
+- The name of the Appellant or the person appealing on behalf of the Appellant;
+- The date of the decision made by AISH or ADAP;
+- The date notification was received by the affected party;
+- A description of the decision made by AISH or ADAP that is being appealed; 
+- A copy of the decision letter if the decision was provided in writing;
+- The reason(s) for appealing; and
+- The signature of the Appellant.
+An affected party must notify the Appeals Secretariat about their intent to appeal in writing within 30 days from the date they were notified of the decision and of their right to appeal. Upon request, the 30-day time limit can be extended. Decisions to extend the time limit are made by staff members of the Appeals Secretariat delegated by the Minister. 
+The Notice of Appeal form or a written document will only be processed by the Appeals Secretariat. Documents may be submitted by:
+- scanning the documents and emailing them to ALSS.Appeals@gov.ab.ca <mailto:ALSS.Appeals@gov.ab.ca>, or
+- mailing, faxing or dropping them off to the nearest Appeals Secretariat office <https://www.alberta.ca/appeals-secretariat-forms-and-contacts> or Alberta Supports office <https://www.alberta.ca/contact-aish>.
+Note
+Prior to submitting the AAS13358 form:
+- Applicants and clients should provide AISH or ADAP with new information they want the program to consider before appealing a decision. Once the Notice of Appeal form has been submitted, the program does not consider any new information. Further, the Appeal Panel can only consider the information that the program considered when it made the decision under appeal. See the Limits on the Appeal Panel’s Authority </dia-policy-manual/aish-adap-program-policy/appeals/limits-to-the-appeal-panel-s-authority/> policy for further details.
+Note
+Applicants who are denied for general eligibility will not be assessed for financial eligibility or medical eligibility prior to appeal.
+Administrative Review
+Following the submission of a Notice of Appeal, the Appeals Secretariat notifies AISH or ADAP and the program commences an Administrative Review. The purpose of the Administrative Review is to examine the information and circumstances leading to the decision being appealed in an effort to resolve the issue before the appeal hearing. The Administrative Review is conducted by a worker who did not make the initial decision. See the Administrative Review </dia-policy-manual/aish-adap-program-policy/appeals/administrative-review/> policy for further details.
+In situations where the Administrative Review does not result in the decision being reversed or varied, the worker will provide a submission to the Appeals Secretariat which explains the reason(s) for the decision, and a copy of all information used to make the decision.
+Appeal Hearing
+If the complaint is not resolved during the Administrative Review, the Appeals Secretariat will schedule an appeal hearing. Prior to the hearing, the Appeals Secretariat will send the applicant or client a letter with the details of the hearing information as well as an appeal package with information that will be considered by the Appeal Panel. Appeal hearings are generally held by teleconference, however hearings may also be held by video conference or by document review only. For more information about the appeal hearing process, see the Appeal Hearing <https://www.alberta.ca/aish-appeal-hearing> webpage.
+Medical Appeal Panel Hearings are typically held by document review and written submissions only.
+For more information about the appeal hearing process, see the Appeal Hearing <https://www.alberta.ca/aish-appeal-hearing> webpage.
+Withdrawing an Appeal
+An affected party can withdraw their appeal at any time by notifying the Appeals Secretariat <https://www.alberta.ca/appeals-secretariat-forms-and-contacts> in writing.
+For more information about appealing an AISH or ADAP decision or to contact the Appeals Secretariat, see the Appealing a Decision <https://www.alberta.ca/community-and-social-support-appeals> webpage.
+ 
+
+===== PREVIOUS VERSION (Last updated on Apr 01, 2022) =====
+
+ Last updated: 04/01/2022 (Not Latest)
+## Appealing a Decision
+AUTHORITY
+Assured Income for the Severely Handicapped Act, section 10 <https://www.qp.alberta.ca/1266.cfm?page=A45p1.cfm&leg_type=Acts&isbncln=9780779752089&display=html>
+Applications and Appeals (Ministerial) Regulation, section 4 <http://www.qp.alberta.ca/1266.cfm?page=2007_089.cfm&leg_type=Regs&isbncln=9780779775415&display=html>
+INTENT
+To outline key steps in the appeal process.
+POLICY
+An affected party may appeal a decision made by the AISH program. The Appeal Panel has the authority to review most decisions made by the AISH program. See the Limits to the Appeal Panel’s Authority </aish-policy-manual/aish-program-policy/appeals/limits-to-the-appeal-panel-s-authority/> policy for decisions the Appeal panel does not have the authority to consider.
+The following outlines key steps in the appeal process:
+Notice of Appeal
+A Notice of Appeal <https://www.alberta.ca/aish-file-appeal.aspx> form or a written document can be used to initiate an appeal and must include the following:
+- The name of the Appellant or the person appealing on behalf of the Appellant;
+- The date of the decision made by AISH;
+- The date notification was received by the affected party;
+- The decision made by AISH that is being appealed; 
+- A copy of the decision letter if the decision was provided in writing;
+- The reasons for appealing; and
+- The signature of the Appellant.
+An affected party must notify the Appeals Secretariat about their intent to appeal in writing within 30 days from the date they were notified of the decision and of their right to appeal. Upon request, the 30-day time limit can be extended. Decisions to extend the time limit are made by staff members of the Appeals Secretariat delegated by the Minister. 
+Notice of Appeal <https://www.alberta.ca/aish-file-appeal.aspx> forms or a written document will only be processed by the Appeals Secretariat. Documents may be submitted by:
+- scanning the documents and emailing them to CSS.Appeals@gov.ab.ca <mailto:CSS.Appeals@gov.ab.ca>, or
+- mailing, faxing or dropping them off to the nearest Appeals Secretariat office <https://www.alberta.ca/aish-contact-appeals-secretariat.aspx> or AISH office <https://www.alberta.ca/contact-aish.aspx>.
+Note
+Prior to submitting a Notice of Appeal:
+- 
+Applicants and clients should provide the AISH program with new information they want the program to consider before appealing a decision. Once a Notice of Appeal has been submitted, the program does not consider any new information. Further, the Appeal Panel can only consider the information that the program considered when it made the decision under appeal. See the Limits on the Appeal Panel’s Authority </aish-policy-manual/aish-program-policy/appeals/limits-to-the-appeal-panel-s-authority/> policy for further details.
+Note: Applicants who are denied for general eligibility will not be assessed for medical or financial eligibility prior to appeal. Similarly, applicants who are denied for medical eligibility are not assessed for financial eligibility prior to appeal.
+Administrative Review
+Following the submission of a Notice of Appeal, the Appeals Secretariat notifies the AISH program and the program commences an Administrative Review. The purpose of the Administrative Review is to examine the information and circumstances leading to the decision being appealed in an effort to resolve the issue before the appeal hearing. The Administrative Review is conducted by an AISH worker who did not make the initial decision. See the Administrative Review </aish-policy-manual/aish-program-policy/appeals/administrative-review/> policy for further details.
+In situations where the Administrative Review does not result in the decision being reversed or varied, the AISH program will provide a submission to the Appeals Secretariat which explains the reason(s) for the decision, and every document used to make the decision.
+Appeal Hearing
+If the complaint is not resolved during the Administrative Review, the Appeals Secretariat will schedule an appeal hearing. Prior to the hearing, the Appeals Secretariat will send the applicant or client a letter with the details of the hearing information as well as an appeal package with information that will be considered by the Appeal Panel. For more information about the appeal hearing process, see the AISH - Appeal Hearing <https://www.alberta.ca/aish-appeal-hearing.aspx> webpage.
+Withdrawing an Appeal
+An affected party can withdraw their appeal at any time by notifying the Appeals Secretariat <https://www.alberta.ca/aish-contact-appeals-secretariat.aspx> in writing.
+For more information about appealing an AISH decision or to contact the Appeals Secretariat, see the AISH – Appeal a decision <https://www.alberta.ca/appeal-aish-decision.aspx> webpage.
+ 

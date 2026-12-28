@@ -83,7 +83,7 @@
   ];
   const A11Y_KEYS = ["spacing", "contrast", "links", "guide", "motion"];
   const HELP_TOPICS = ["disabilities", "documentation", "autismAssessment", "functionalNeeds", "msp", "bcAssistance", "circumstances", "dtc"];
-  const VIEWS = new Set(["landing", "wizard", "results", "browse", "detail", "privacy", "about", "coverage", "support", "updates", "help", "accessibility", "professionals", "partner-overview", "impact", "dtc-prep", "grants", "organizations", "applications"]);
+  const VIEWS = new Set(["landing", "wizard", "results", "browse", "detail", "privacy", "about", "coverage", "support", "updates", "help", "accessibility", "professionals", "partner-overview", "impact", "dtc-prep", "grants", "organizations", "applications", "topic"]);
   const BROWSE_LEVELS = new Set(["all", "Federal", "Alberta", "British Columbia", "local"]);
   const BROWSE_THEMES = new Set(["all", "money", "health", "getting-around", "employment", "education", "family"]);
 
@@ -256,6 +256,13 @@
     return clean;
   }
 
+  // Checklist ticks: known item ids only, once each.
+  function cleanTopicTicks(candidate, validSelections = {}) {
+    const ids = allowedValues(validSelections, "topicTickIds");
+    if (!ids || !Array.isArray(candidate)) return [];
+    return [...new Set(candidate.filter((id) => typeof id === "string" && ids.has(id)))];
+  }
+
   // Feature markers are all-or-nothing: corruption must never invent history.
   function cleanProgramChanges(candidate, validSelections = {}) {
     const plain = (value) => value && typeof value === "object" && !Array.isArray(value) &&
@@ -288,6 +295,8 @@
       stepIndex: Number.isInteger(live.stepIndex) && live.stepIndex >= 0 ? live.stepIndex : 0,
       detailId: typeof live.detailId === "string" && (!benefitIds || benefitIds.has(live.detailId)) ? live.detailId : null,
       detailFrom: ["browse", "landing", "applications"].includes(live.detailFrom) ? live.detailFrom : "results",
+      topicId: typeof live.topicId === "string" && allowedValues(validSelections, "topicIds")?.has(live.topicId) ? live.topicId : null,
+      ...(cleanTopicTicks(live.topicTicks, validSelections).length ? { topicTicks: cleanTopicTicks(live.topicTicks, validSelections) } : {}),
       helpTopic: HELP_TOPICS.includes(live.helpTopic) ? live.helpTopic : null,
       helpReturnStep: Number.isInteger(live.helpReturnStep) && live.helpReturnStep >= 0 ? live.helpReturnStep : 0,
       progress: cleanProgress(live.progress, validSelections),
@@ -320,7 +329,10 @@
     const ui = source.ui && typeof source.ui === "object" && !Array.isArray(source.ui) ? source.ui : {};
     const validSelections = defaults.validSelections || {};
     const helpTopic = HELP_TOPICS.includes(source.helpTopic) ? source.helpTopic : null;
-    const restoredView = VIEWS.has(source.view) ? source.view : "landing";
+    const topicIds = allowedValues(validSelections, "topicIds");
+    const topicId = typeof source.topicId === "string" && topicIds && topicIds.has(source.topicId) ? source.topicId : null;
+    const savedView = VIEWS.has(source.view) ? source.view : "landing";
+    const restoredView = savedView === "topic" && !topicId ? "landing" : savedView;
     const disabilities = allowedValues(validSelections, "disabilities");
     const browseLevels = allowedValues(validSelections, "browseLevels") || BROWSE_LEVELS;
     const browseNeeds = allowedValues(validSelections, "browseNeeds");
@@ -332,6 +344,8 @@
       stepIndex: Number.isInteger(source.stepIndex) && source.stepIndex >= 0 ? source.stepIndex : 0,
       detailId: typeof source.detailId === "string" && (!benefitIds || benefitIds.has(source.detailId)) ? source.detailId : null,
       detailFrom: ["browse", "landing", "applications"].includes(source.detailFrom) ? source.detailFrom : "results",
+      topicId,
+      topicTicks: cleanTopicTicks(source.topicTicks, validSelections),
       helpTopic,
       helpReturnStep: Number.isInteger(source.helpReturnStep) && source.helpReturnStep >= 0 ? source.helpReturnStep : 0,
       progress: cleanProgress(source.progress, validSelections),
@@ -364,6 +378,8 @@
       stepIndex: source.stepIndex,
       detailId: source.detailId,
       detailFrom: source.detailFrom,
+      topicId: source.topicId,
+      topicTicks: source.topicTicks,
       helpTopic: source.helpTopic,
       helpReturnStep: source.helpReturnStep,
       progress: source.progress,

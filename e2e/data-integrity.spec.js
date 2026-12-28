@@ -40,8 +40,8 @@ test("AISH and ADAP explain the mandatory CDB or DTC outcome update", async ({ p
     const entry = await catalogEntry(page, id);
     expect(entry.extra.taxNote).toMatch(/requires you to report the outcome/i);
     expect(entry.benefit.detail.tips.join(" ")).toMatch(/report the outcome of your CDB and\/or DTC application/i);
-    expect(entry.benefit.detail.tips.join(" ")).toMatch(/February 28, 2026/i);
-    expect(entry.benefit.detail.tips.join(" ")).toMatch(/\$200 was reduced from April 2026 benefits/i);
+    expect(entry.benefit.detail.tips.join(" ")).toMatch(/not applying or not reporting costs \$200 a month/i);
+    expect(entry.benefit.detail.tips.join(" ")).not.toMatch(/February 28, 2026/i);
 
     const guide = await (await page.request.get(`/guides/${id}.html`)).text();
     expect(guide).toMatch(/report the outcome of your CDB and\/or DTC application/i);

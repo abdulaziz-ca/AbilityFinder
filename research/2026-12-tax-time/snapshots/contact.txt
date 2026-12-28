@@ -1,0 +1,2015 @@
+URL: https://www.canada.ca/en/revenue-agency/corporate/contact-information.html
+Final URL: https://www.canada.ca/en/revenue-agency/corporate/contact-information.html
+Read: 2026-12-28 (local clock)
+HTTP: 200
+
+Contact the Canada Revenue Agency (CRA)
+Help with common topics
+Answers to top questions
+Access a CRA account
+What problem are you having?
+I have a problem with my CRA security code
+If you lost your CRA security code or it has not arrived after 10 business days, you can instead use the document verification service to verify your identity.
+To use the document verification service:
+Go to the Sign in to your CRA account page and start signing in
+Complete the security steps and multifactor authentication
+When you are asked to enter your security code, select the document verification service
+For more details, go to Verify your identity.
+If your CRA security code is expired
+If your CRA security code is expired, using the document verification service is the quickest way to verify your identity. Another method is to request that a new CRA security code be sent to you by mail.
+Go to the Sign in to your CRA account page and start signing in
+Complete the security steps and multifactor authentication
+When you get the error message that your security code has expired, select CRA security code online or the document verification service
+For more details, go to Verify your identity.
+If you lost your code and can't use the document verification service
+You will need to call the CRA to receive another CRA security code by mail.
+Before you call:
+Have your tax documents ready to validate your identity
+Call 1-800-959-8281
+Select option 5 for online services
+I did not get my one-time passcode for multi-factor authentication (MFA)
+If you did not receive your one-time passcode, you can:
+Use the third-party authenticator app if it is already set up
+Ask for it to be resent or sent to a different phone number that you have already enrolled
+Try the Call me option instead of Text me if you are using a VoIP service
+Use the passcode grid if you are already enrolled with that option
+For more information: Multi-factor Authentication (MFA)
+If your phone number has recently changed
+If your phone number has changed and you can no longer receive your one-time passcode at that number, you can use another MFA option if you are already enrolled with that option.
+If you still cannot receive your one-time passcode, you will have to contact us.
+Before you call:
+Have your tax documents ready to validate your identity
+Call 1-800-959-8281
+Select option 5 for online services
+I can’t remember my CRA user ID or password
+You can recover your CRA user ID or password online.
+Recovering your user ID
+To recover your CRA user ID:
+Go to the Sign in to your CRA account page
+Select CRA user ID and password from the sign-in options
+Select Forgot your user ID?
+Provide the following information:
+Your social insurance number (SIN)
+Your date of birth
+Amounts from your filed and assessed income tax and benefit return from the current or previous tax year
+Answer the security questions you set up during registration
+Recovering your password
+If you have forgotten your CRA password:
+Go to the Sign in to your CRA account page
+Select CRA user ID and password from the sign-in options
+Select Forgot your password?
+Enter your CRA user ID
+Answer the security questions you set up during registration
+If you still can't recover your CRA user ID or password
+If you lost access to your CRA account, going through the registration process again may help you get your access back.
+Regain access to your CRA account
+You may be able to regain access to your CRA account with new sign-in information (a new credential) if:
+You forgot your CRA user ID or password
+You forgot the answers to your security questions
+Your credential was revoked
+You will need to be able to:
+Use any existing MFA option you previously chose
+Complete the registration process, including identity verification
+Any previous CRA user IDs and passwords or Sign-In Partners linked to your CRA account will be removed. Provincial partner credentials will not be removed by this process.
+You cannot go through the registration process to get back into your account if your account has been locked by the CRA for security or other reasons.
+For more details, go to Register for a CRA account.
+If you have tried to register again and still cannot access your account, contact us
+Have your tax documents ready to validate your identity
+Call 1-800-959-8281
+Select option 5 for online services
+I’m having trouble with my Sign-In Partner
+Contact your financial institution if you have issues with your sign-in information.
+To change your Sign-In Partner
+You can switch to another Sign-In Partner as long as you still have access to the one you previously used.
+Go to the Sign in to your CRA account page
+Select Sign-In Partner
+Select Switch My Sign-In Partner at the top of the page
+Follow the instructions
+If you can't access your previous Sign-In Partner
+If you lost access to your CRA account, going through the registration process again may help you get your access back.
+Regain access to your CRA account
+If you have tried to register again and still cannot access your account, contact us
+Have your tax documents ready to validate your identity
+Call 1-800-959-8281
+Select option 5 for online services
+I’m having trouble accessing my provincial partner
+For help accessing your provincial partner, refer to:
+BC Services Card Login
+Alberta.ca Account – Contact
+I am locked out
+If you got an error message saying you are locked out, follow the instructions in the message.
+If you lost access to your CRA account, going through the registration process again may help you get your access back.
+Regain access to your CRA account
+If you have tried to register again and still cannot access your account, contact us
+Have the error code available
+Have your tax documents ready to validate your identity
+Call 1-800-959-8281
+Select option 5 for online services
+I need to register for a CRA account
+If you don't have a CRA account, you may register for one. This will give you access to My Account and give you the option to add My Business Account or Represent a Client.
+Register for a CRA account and access your Individual account
+Add a Business account (optional)
+Add a Representative account (optional)
+If you have limited access, you will need to validate your security code. This will give you full access and you will be able to add another account.
+If you can’t get through to us by phone
+We are directing some calls to the automated phone line
+Due to the volume of calls, we may direct your call to the automated service line. We’re trying to keep our average wait times to about 30 minutes.
+What you can do using the automated line
+The automated service line can help you:
+Check the status of your tax return
+Get an estimate on your refund amount
+Find out your CRA account balance
+The automated service line is available all day except from 3 am to 6 am eastern (ET).
+Try calling at another time
+If you’re not able to address your concerns using the automated line, try calling again:
+At a different time of day
+On a different day of the week
+Check if a representative is available
+If a wait time is provided, service representatives are available
+If a wait time is “Not available”, your call will be directed to the automated line
+Find a phone number and call again
+CRA service hours are listed in ET.
+Try other CRA online resources
+You may also find the information you need online.
+Check the other “Common topics” on this page
+Sign in to your CRA account to check your Individual, Business or Representative account
+Find forms you need at Ordering forms and publications
+Chat with a live representative using the online chat in your CRA account (Individual)
+Review the topics on the CRA web pages
+Find out why your benefit payment is missing
+Why benefit payments stop
+Your payments may stop if you did not:
+File your tax return
+Respond to a letter from the CRA about your situation
+Inform the CRA of a change in:
+Your address
+Your banking information
+Marital status
+Child custody
+Your payments may stop if your spouse or common-law partner did not:
+File their tax return
+Inform the CRA of a change in:
+Marital status
+Child custody
+Check your benefit information
+Check your CRA account to ensure that all your information is up to date.
+Sign in to your CRA account
+Select your Individual account
+Open your Mail to see if you have any pending communications
+Review your Profile to make sure it is up to date
+Check Benefit and credits to review the status of your benefits
+Review dates for CRA benefits: Benefit payment dates
+For details about what can affect specific payments:
+Canada Groceries and Essentials Benefit (CGEB)
+Canada child benefit: Keep getting your payments
+Canada Carbon Rebate: When to expect your payments
+Change your contact or banking details
+You can change your information online using your CRA account.
+Change your personal information
+Edit your personal information in your CRA account.
+Sign in to your CRA account
+Select your Individual account
+Go to Profile to change the following items:
+Address
+Direct deposit and banking
+Marital status
+Phone number
+To change your number for MFA: Multi-factor authentication settings
+Email and correspondence options
+If you cannot access your CRA account, check above if you can resolve your issue in Access a CRA account.
+Change your business information
+Edit your business information in your CRA account.
+Sign in to your CRA account
+Select your Business account
+Go to Profile to change the following items:
+Business address
+Direct deposit and banking
+Operating name
+For more information, refer to Changes to your business and CRA program accounts.
+If you cannot access your CRA account, check above if you can resolve your issue in Access a CRA account.
+Check the status of your tax refund
+How you file your personal income tax return can affect when you get your refund.
+Standard processing times
+The CRA aims to send you a notice of assessment, as well as any refund, within the following timelines:
+Online filing: 2 weeks
+Mailed paper return: 12 weeks
+Non-resident return: 16 weeks
+These timelines apply only to returns we receive on or before the due date.
+Check the status of your return
+You may check the status of your return online using your CRA My Account.
+Sign in to your CRA account
+Select your Individual account
+For other options: Check the status of your return
+Why you may not have received your refund
+If you have another government debt, the CRA may have kept all or part of your refund.
+How benefits and credits can be applied to your debt
+Quick links
+Canada Groceries and Essentials Benefit
+Registered pension and
+savings plans
+Forms and
+publications
+Register
+a business
+Report a scam
+or identity theft
+Disability
+tax credit (DTC)
+Canada
+child benefit
+Get
+a notice of assessment
+Get
+a proof of income statement
+Address and location finder
+Find a mailing address or office location
+Find
+an address
+Check standard processing times
+Check how long it will take to process tax-related requests
+Check
+CRA processing times
+Verify if the CRA called
+Confirm if a callback number is from the CRA.
+Verify
+a CRA callback number
+Assistance by phone
+Step 1. If you’re calling about your account, have the following information ready
+Social
+Insurance Number (or business number)
+Full name and
+date of birth (or business name)
+Your complete
+address (or complete business address)
+Your personal
+(or business) account open or an assessed return, notice of assessment, reassessment, or other tax
+document
+You need all of the above to call about an account
+Step 2. Find the phone number you need to call
+Routine system maintenance
+Due to system maintenance, some services will be temporarily unavailable starting 3:00 am on Wednesday December 23, 2026 until 6:00 am on Monday January 11, 2027 ET.
+View service maintenance details
+Christmas Day and Boxing Day contact centre hours
+Enquiries contact centres will be closed on Friday, December 25 for Christmas and Monday December 28 for Boxing Day, and will reopen on December 29.
+Wait times are provided for certain call
+topics. If average wait times are over 30 minutes, calls will be redirected to our automated services.
+Select the topic of your call to find a phone number:
+Personal taxes, benefits and trusts
+Telephone numbers for personal taxes, benefits and trusts
+| Reason for your call
+| Phone number
+| Hours of service
+(in local time unless
+noted)
+|
+Get help with your CRA account:
+Unlock your CRA account
+Disable online access to your CRA account
+Enable online access to your CRA account after it has been disabled
+Report a security incident or privacy breach
+|
+All of Canada except Yukon, Northwest Territories and
+Nunavut 1-800-959-8281
+(opens up phone application)1-800-959-8281
+Wait time: Wait times are Not
+available
+Updated: Wait times are
+not available --
+ET
+Yukon, Northwest Territories and NunavutFootnote
+1:
+1-866-426-1527
+(opens up phone application)1-866-426-1527
+Outside Canada/U.S. call collectFootnote
+3
+1-613-940-8495
+(opens up phone application)1-613-940-8495
+|
+Mon to Fri
+8 am to 8 pm ET
+Sat and Sun
+Closed
+Public
+holidays
+Closed
+|
+Update personal information:
+Change your address
+Change your name
+Change your marital status
+Notify the CRA of a death
+|
+All of Canada except Yukon, Northwest Territories and
+Nunavut 1-800-959-8281
+(opens up phone application)1-800-959-8281
+Wait time: Wait times are Not
+available
+Updated: Wait times are
+not available --
+ET
+Yukon, Northwest Territories and NunavutFootnote
+1:
+1-866-426-1527
+(opens up phone application)1-866-426-1527
+Outside Canada/U.S. call collectFootnote
+3
+1-613-940-8495
+(opens up phone application)1-613-940-8495
+Online
+chat service
+|
+Mon to Fri
+8 am to 8 pm ET
+Sat and Sun
+Closed
+Public
+holidays
+Closed
+|
+Discuss your tax situation:
+Details about your personal income tax file
+Filing your taxes for the first time
+Reporting your income on your tax return
+Help with tax installments
+|
+All of Canada except Yukon, Northwest Territories and Nunavut 1-800-959-8281
+(opens up phone application)1-800-959-8281
+Wait time: Wait times are Not
+available
+Updated: Wait times are
+not available --
+ET
+Yukon, Northwest Territories and NunavutFootnote
+1:
+1-866-426-1527
+(opens up phone application)1-866-426-1527
+Outside Canada/U.S. call collectFootnote
+3
+1-613-940-8495
+(opens up phone application)1-613-940-8495
+Online
+chat service
+|
+Mon to Fri
+8 am to 8 pm ET
+Sat and Sun
+Closed
+Public
+holidays
+Closed
+|
+For questions about payments to the CRA:
+How to make a payment
+Payment arrangements
+Payments made to incorrect accounts
+Transfer a payment to your business account
+|
+All of Canada except Yukon, Northwest Territories and Nunavut 1-800-959-8281
+(opens up phone application)1-800-959-8281
+Wait time: Wait times are Not
+available
+Updated: Wait times are
+not available --
+ET
+Yukon, Northwest Territories and NunavutFootnote
+1:
+1-866-426-1527
+(opens up phone application)1-866-426-1527
+Outside Canada/U.S. call collectFootnote
+3
+1-613-940-8495
+(opens up phone application)1-613-940-8495
+|
+Mon to Fri
+8 am to 8 pm ET
+Sat and Sun
+Closed
+Public
+holidays
+Closed
+|
+Ask about the Disability Tax Credit (DTC)
+|
+All of Canada except Yukon, Northwest Territories and
+Nunavut 1-800-959-8281
+(opens up phone application)1-800-959-8281
+Wait time: Wait times are Not
+available
+Updated: Wait times are
+not available --
+ET
+Yukon, Northwest Territories and NunavutFootnote
+1:
+1-866-426-1527
+(opens up phone application)1-866-426-1527
+Outside Canada/U.S. call collectFootnote
+3
+1-613-940-8495
+(opens up phone application)1-613-940-8495
+|
+Mon to Fri
+8 am to 8 pm ET
+Sat and Sun
+Closed
+Public
+holidays
+Closed
+|
+Use an automated service to apply for the Disability Tax Credit (DTC)
+|
+Automated service:
+1-800-463-4421
+(opens up phone application)1-800-463-4421
+|
+Mon to Sun
+6 am to 3 am
+ET
+|
+Use an automated service to report suspected fraud, identity theft or suspicious
+account activity on your CRA online account
+Note: Some interactions with the CRA may be limited to protect your account until
+the concern is reviewed by a specialized CRA agent.
+|
+Automated service:
+1-800-265-2577
+(opens up phone application)1-800-265-2577
+Outside Canada/U.S. call collectFootnote
+3
+1-613-221-3176
+(opens up phone application)1-613-221-3176
+|
+Mon to Sun
+6 am to 3 am ET
+|
+Report suspected fraud, identity theft or suspicious account activity
+if:
+you think your CRA account has been compromised
+you find changes to your personal information you did not request
+you find a benefit application made for you without your knowledge
+Note: This phone line is for use if any of the above three criteria are met or if
+you have received a letter from the CRA requesting that you reach out to us.
+Some interactions with the CRA may be limited to protect your account until the
+concern is reviewed by a specialized CRA agent.
+|
+Individual accounts:
+1-833-995-2336 (opens up phone
+application)1-833-995-2336
+Outside Canada/U.S. call collectFootnote 3
+1-613-221-3117 (opens up phone application)1-613-221-3117
+Teletypewriter (TTY):
+1-800-267-7622 (opens up phone
+application)1-800-267-7622
+Trust accounts:
+All of Canada 1-800-959-8281
+(opens up phone application)1-800-959-8281
+|
+Individual accounts – Hours of service
+Mon to Fri
+8 am to 4 pm
+Sat and Sun
+Closed
+Public
+holidays
+Closed
+Trust accounts – Hours of service
+Mon to Fri
+8 am to 8 pm ET
+Sat and Sun
+Closed
+Public
+holidays
+Closed
+|
+Use an automated service to order forms:
+T1 Income tax package (does not include the Federal and Provincial and/or Territorial Schedules listed below)
+Disability Tax Credit certificate (T2201)
+Remittance voucher for current source deductions (RC107)
+Authorize a representative for offline access form (AUT-01)
+Canada Child Benefits application (RC66)
+Joint Election to Split Pension Income (T1032)
+T1 Adjustment Request (T1-ADJ)
+Federal Schedules 2, 3, 5, 6, 7, 9, 11, 13, and 15
+Provincial/Territorial Schedules 2 and 11
+Note: Service is offered in English and French. The service
+language chosen will be the language of the product you order and receive.
+|
+Automated service:
+1-855-330-3305
+(opens up phone application)1-855-330-3305
+|
+Mon to Sun
+6 am to 3 am
+ET
+|
+Use an automated service to check your tax account balance
+|
+Automated service:
+1-800-959-8281
+(opens up phone application)1-800-959-8281
+Select option 4
+|
+Mon to Sun
+6 am to 3 am
+ET
+|
+Use an automated service to check contribution amounts:
+Tax-Free Savings Account (TFSA) contribution room
+Unused RRSP contributions to claim
+RRSP contribution room for this year
+|
+Automated service:
+1-800-959-8281
+(opens up phone application)1-800-959-8281
+Select option 2
+|
+Mon to Sun
+6 am to 3 am
+ET
+|
+Use an automated service to check benefit and credit
+eligibility, payment dates and amounts:
+Canada Child Benefit (CCB):
+eligibility and payment dates
+estimated payment amounts (call 2 weeks before next payment)
+Canada Groceries and Essentials Benefit (formerly the GST/HST credit):
+eligibility and payment dates
+estimated payment amounts (call 3 weeks before next payment)
+|
+Automated service:
+1-800-387-1193
+(opens up phone application)1-800-387-1193
+Select option 1 for Canada Child Benefit
+Select option 2 for the CGEB (formerly the GST/HST credit)
+|
+Mon to Sun
+6 am to 3 am
+ET
+|
+Use an automated service to get remittance vouchers or proof of
+income:
+Get a proof of income statement
+Request a remittance voucher
+|
+Automated service:
+1-800-959-8281
+(opens up phone application)1-800-959-8281
+Select option 1
+|
+Mon to Sun
+6 am to 3 am
+ET
+|
+Use an automated service to check status of your tax return or
+refund:
+Status of your tax return
+Your estimated refund amount
+When to expect your refund
+|
+Automated service:
+1-800-959-8281
+(opens up phone application)1-800-959-8281
+Select option 3
+|
+Mon to Sun
+6 am to 3 am
+ET
+|
+Use an automated service to set up a payment arrangement for personal income
+taxes
+|
+Automated service:
+1-866-256-1147
+(opens up phone application)1-866-256-1147
+|
+Mon to Fri
+7 am to 10 pm
+ET
+Sat and Sun
+Closed
+|
+Get help with your CRA benefits and credits:
+Canada Child Benefit (CCB) and related benefits
+GST/HST credit or Canada Groceries and Essentials Benefit
+Canada Carbon Rebate (CCR) for individuals (formerly known as Climate action
+incentive payment)
+Child disability benefit
+Change your marital status
+Notify the CRA about the death of a benefit recipient
+|
+All of Canada except Yukon, Northwest Territories and
+Nunavut 1-800-387-1193
+(opens up phone application)1-800-387-1193
+Wait time: Wait
+times are Not available
+Updated: Wait times are
+not available --
+ET
+Yukon, Northwest Territories and NunavutFootnote
+1:
+1-866-426-1527
+(opens up phone application)1-866-426-1527
+Online
+chat service
+|
+Mon to Fri
+8 am to 8 pm ET
+Sat and Sun
+Closed
+Public
+holidays
+Closed
+|
+Ask about the Canada workers benefit (CWB)
+|
+All of Canada except Yukon, Northwest Territories and
+Nunavut 1-800-959-8281
+(opens up phone application)1-800-959-8281
+Wait time: Wait times are Not
+available
+Updated: Wait times are
+not available --
+ET
+Yukon, Northwest Territories and NunavutFootnote
+1:
+1-866-426-1527
+(opens up phone application)1-866-426-1527
+Outside Canada/U.S. call collectFootnote
+3
+1-613-940-8495
+(opens up phone application)1-613-940-8495
+|
+Mon to Fri
+8 am to 8 pm ET
+Sat and Sun
+Closed
+Public
+holidays
+Closed
+|
+Get a security code, help with your CRA accounts
+and NETFILE:
+Get a security code for My Account
+My Account
+NETFILE
+Represent a Client
+|
+All of Canada except Yukon, Northwest Territories and
+Nunavut 1-800-959-8281
+(opens up phone application)1-800-959-8281
+Wait time: Wait
+times are Not available
+Updated: Wait times are
+not available --
+ET
+Yukon, Northwest Territories and NunavutFootnote
+1:
+1-866-426-1527
+(opens up phone application)1-866-426-1527
+Outside Canada/U.S. call collectFootnote
+3
+1-613-940-8495
+(opens up phone application)1-613-940-8495
+Online
+chat service
+|
+Mon to Fri
+8 am to 8 pm ET
+Sat and Sun
+Closed
+Public
+holidays
+Closed
+|
+Get a tax form, publication, or Notice of Assessment:
+Get a copy of your Notice of Assessment (NOA)
+Get a tax form or publication
+|
+All of Canada except Yukon, Northwest Territories and
+Nunavut 1-800-959-8281
+(opens up phone application)1-800-959-8281
+Wait time: Wait times are Not
+available
+Updated: Wait times are
+not available --
+ET
+Yukon, Northwest Territories and NunavutFootnote
+1:
+1-866-426-1527
+(opens up phone application)1-866-426-1527
+Outside Canada/U.S. call collectFootnote
+3
+1-613-940-8495
+(opens up phone application)1-613-940-8495
+Online
+chat service
+|
+Mon to Fri
+8 am to 8 pm ET
+Sat and Sun
+Closed
+Public
+holidays
+Closed
+|
+Get help with your registered savings plans:
+Registered Retirement Savings Plan (RRSP)
+Home Buyers Plan (HBP)
+Tax-Free Savings Account (TFSA)
+|
+All of Canada except Yukon, Northwest Territories and
+Nunavut 1-800-959-8281
+(opens up phone application)1-800-959-8281
+Wait time: Wait times are Not
+available
+Updated: Wait times are
+not available --
+ET
+Yukon, Northwest Territories and NunavutFootnote
+1:
+1-866-426-1527
+(opens up phone application)1-866-426-1527
+Outside Canada/U.S. call collectFootnote
+3
+1-613-940-8495
+(opens up phone application)1-613-940-8495
+|
+Mon to Fri
+8 am to 8 pm ET
+Sat and Sun
+Closed
+Public
+holidays
+Closed
+|
+Get help with a trust account, or the account of someone who has
+died:
+Notify the CRA of a death
+Prepare and file tax return
+Help with applying for a clearance certificate
+|
+All of Canada except Yukon, Northwest Territories and
+Nunavut 1-800-959-8281
+(opens up phone application)1-800-959-8281
+Wait time: Wait times are Not
+available
+Updated: Wait times are
+not available --
+ET
+Yukon, Northwest Territories and NunavutFootnote
+1:
+1-866-426-1527
+(opens up phone application)1-866-426-1527
+Outside Canada/U.S. call collectFootnote
+3
+1-613-940-8495
+(opens up phone application)1-613-940-8495
+|
+Mon to Fri
+8 am to 8 pm ET
+Sat and Sun
+Closed
+Public
+holidays
+Closed
+|
+Get help with Ontario benefits and credit payments:
+Ontario Trillium Benefit (OTB)
+Ontario sales tax credit (OSTC)
+Ontario energy and property tax credit (OEPTC)
+Northern Ontario energy credit (NOEC)
+Ontario senior homeowners' property tax grant (OSHPTG)
+|
+1-877-627-6645
+(opens up phone application)1-877-627-6645
+Wait time: Wait
+times are Not available
+Updated: Wait times are
+not available --
+ET
+|
+Mon to Fri
+8:15 am to 5 pm
+ET
+Sat and Sun
+Closed
+Public
+holidays
+Closed
+|
+Get help with Alberta benefits and credits:
+Alberta child and family benefit (ACFB)
+|
+1-800-959-2809
+(opens up phone application)1-800-959-2809
+Wait time: Wait times are Not
+available
+Updated: Wait times are
+not available --
+ET
+|
+Mon to Fri
+9 am to 5 pm
+MT
+Sat and Sun
+Closed
+Public
+holidays
+Closed
+|
+Arrange to pay your personal tax debt over time
+|
+1-888-863-8657
+(opens up phone application)1-888-863-8657
+Outside Canada/U.S. call collectFootnote
+3
+1-613-221-3002
+(opens up phone application)1-613-221-3002
+|
+Mon to Fri
+8 am to 8 pm
+ET
+Sat and Sun
+Closed
+Public
+holidays
+Closed
+|
+Arrange to pay child and family benefit overpayments
+|
+1-888-863-8662
+(opens up phone application)1-888-863-8662
+Outside Canada/U.S. call collectFootnote
+3
+1-613-221-3002
+(opens up phone application)1-613-221-3002
+|
+Mon to Fri
+8 am to 8 pm
+ET
+Sat and Sun
+Closed
+Public
+holidays
+Closed
+|
+Arrange to pay your government programs overpayments, including:
+Canada Pension Plan (CPP)
+Employment Insurance (EI)
+Canada Student Loans (CSL)
+|
+1-866-864-5823
+(opens up phone application)1-866-864-5823
+|
+Mon to Fri
+8 am to 8 pm
+ET
+Sat and Sun
+Closed
+Public
+holidays
+Closed
+|
+Respond to contact or a letter received from the
+CRA’s Government
+programs collection.
+|
+1-800-661-5991
+(opens up phone application)1-800-661-5991
+Outside Canada/U.S. call collectFootnote
+3
+1-613-221-3209
+(opens up phone application)1-613-221-3209
+|
+Mon to Fri
+6:30 am to 7:30 pm
+ET
+Sat and Sun
+Closed
+Public
+holidays
+Closed
+|
+Get help with a Phoenix tax issue
+|
+1-888-556-5083
+(opens up phone application)1-888-556-5083
+Wait time: Wait times are Not
+available
+Updated: Wait times are
+not available --
+ET
+|
+Mon to Fri
+9 am to 5 pm ET
+Sat and Sun
+Closed
+Public
+holidays
+Closed
+|
+Follow up on a Requirements to pay (RTP) document
+|
+1-800-675-6184
+(opens up phone application)1-800-675-6184
+|
+Mon to Sun
+Hours vary
+Public
+holidays
+Closed
+|
+Check the status of your income tax objection
+|
+Numbers
+by specific objection/appeal
+|
+Mon to Sun
+Hours vary
+Public
+holidays
+Closed
+|
+Discuss a letter received:
+Request to file
+Demand to file
+|
+1-800-448-0444
+(opens up phone application)1-800-448-0444
+Outside Canada/U.S. call collectFootnote
+3
+1-613-221-3087
+(opens up phone application)1-613-221-3087
+|
+Mon to Fri
+6:45 am to 7:30 pm
+ET
+Sat to Sun
+Closed
+Public
+holidays
+Closed
+|
+Arrange to pay your Service Canada Issued CERB debt over time
+|
+Within Canada and the U.S.
+1-866-864-5823
+(opens up phone application)1-866-864-5823
+Outside Canada/U.S. call collectFootnote
+3
+1-613-221-3004
+(opens up phone application)1-613-221-3004
+|
+Mon to Fri
+8 am to 8 pm ET
+Sat and Sun
+Closed
+Public
+holidays
+Closed
+|
+Arrange to pay your CRA issued CERB debt over time
+|
+Within Canada and the U.S.
+1-833-253-7615
+(opens up phone application)1-833-253-7615
+Outside Canada/U.S. call collectFootnote
+3
+1-613-221-3002
+(opens up phone application)1-613-221-3002
+|
+Mon to Fri
+8 am to 4:00 pm
+(local time)
+Sat and Sun
+Closed
+Public
+holidays
+Closed
+|
+Return a phone call from the Pre-Matching Program
+Discuss the information requested in a letter that you got from the Pre-Matching Program
+Request an extension to send us supporting documents
+Request another change to your return related to a previous pre-matching reassessment
+|
+1-800-263-4747
+Outside Canada/U.S. call collectFootnote
+3
+1-613-221-3165
+(opens up phone application)1-613-221-3165
+|
+Mon to Fri
+8:30 am to 5:00 pm ET
+Sat and Sun
+Closed
+Public
+holidays
+Closed
+|
+Get help electronically filing your special election or return:
+Resolve a special elections and returns error code
+Get a digital access code
+|
+1-800-959-9236
+Outside Canada/U.S. call collectFootnote
+3
+1-613-221-3232
+(opens up phone application)1-613-221-3232
+|
+Mon to Fri
+7:30 am to 6 pm ET
+Sat and Sun
+Closed
+Public
+holidays
+Closed
+|
+Get help electronically filing your underused housing tax return:
+Resolve an underused housing tax error code
+Get a digital access code
+|
+1-800-387-0720
+Outside Canada/U.S. call collectFootnote
+3
+1-613-221-3224
+(opens up phone application)1-613-221-3224
+|
+Mon to Fri
+7:30 am to 6 pm ET
+Sat and Sun
+Closed
+Public
+holidays
+Closed
+|
+Return a phone call from the T1 Matching Program
+Discuss the information requested in a letter that you got from the T1 Matching Program
+Request an extension to send us supporting documents
+Request another change to your return related to a previous T1 matching reassessment
+|
+1-866-772-2237
+Outside Canada/U.S. call collectFootnote
+3
+1-613-221-3098
+(opens up phone application)1-613-221-3098
+|
+Mon to Fri
+8:30 am to 4:30 pm
+Sat and Sun
+Closed
+Public
+holidays
+Closed
+Businesses
+Telephone numbers for businesses
+| Reason for your call
+| Phone number
+| Hours of service
+(in local time unless noted)
+|
+Get help with payroll deductions:
+Payroll deductions and accounts
+Payroll deductions calculator
+|
+1-800-959-5525
+(opens up phone application)1-800-959-5525
+Wait time: Wait
+times are Not available
+Updated: Wait times are
+not available --
+ET
+|
+Mon to Fri
+8 am to 8 pm ET
+Sat and Sun
+Closed
+Public
+holidays
+Closed
+|
+Get help with your CRA accounts:
+My Business Account
+Represent a Client
+|
+All of Canada except Yukon, Northwest Territories and
+Nunavut 1-800-959-5525
+(opens up phone application)1-800-959-5525
+Wait time: Wait
+times are Not available
+Updated: Wait times are
+not available --
+ET
+Yukon, Northwest Territories and NunavutFootnote
+2:
+1-866-841-1876
+(opens up phone application)1-866-841-1876
+Outside Canada/U.S. call collectFootnote
+3
+1-613-940-8497
+(opens up phone application)1-613-940-8497
+|
+Mon to Fri
+8 am to 8 pm ET
+Sat and Sun
+Closed
+Public
+holidays
+Closed
+|
+Get help to file information returns or make payments for your
+business:
+Make a payment
+Transfer your payment from your business account to another account
+Pay your required tax instalments
+File your electronic information returns (T3, T4, or T5 slips)
+|
+All of Canada except Yukon, Northwest Territories and
+Nunavut 1-800-959-5525
+(opens up phone application)1-800-959-5525
+Wait time: Wait
+times are Not available
+Updated: Wait times are
+not available --
+ET
+Yukon, Northwest Territories and NunavutFootnote
+2:
+1-866-841-1876
+(opens up phone application)1-866-841-1876
+Outside Canada/U.S. call collectFootnote
+3
+1-613-940-8497
+(opens up phone application)1-613-940-8497
+|
+Mon to Fri
+8 am to 8 pm ET
+Sat and Sun
+Closed
+Public
+holidays
+Closed
+|
+Get help electronically filing your special election or return:
+Resolve a special elections and returns error code
+Get a digital access code
+|
+1-800-959-9236
+Outside Canada/U.S. call collectFootnote
+3
+1-613-221-3232
+(opens up phone application)1-613-221-3232
+|
+Mon to Fri
+7:30 am to 6 pm
+ET
+Sat and Sun
+Closed
+Public
+holidays
+Closed
+|
+Get help electronically filing your underused housing tax return:
+Resolve an underused housing tax error code
+Get a digital access code
+|
+1-800-387-0720
+Outside Canada/U.S. call collectFootnote
+3
+1-613-221-3224
+(opens up phone application)1-613-221-3224
+|
+Mon to Fri
+7:30 am to 6 pm
+ET
+Sat and Sun
+Closed
+Public
+holidays
+Closed
+|
+Notify the CRA about changes to your business:
+Change your business information
+Change your business address
+Update your business name
+|
+All of Canada except Yukon, Northwest Territories and
+Nunavut 1-800-959-5525
+(opens up phone application)1-800-959-5525
+Wait time: Wait
+times are Not available
+Updated: Wait times are
+not available --
+ET
+Yukon, Northwest Territories and NunavutFootnote
+2:
+1-866-841-1876
+(opens up phone application)1-866-841-1876
+Outside Canada/U.S. call collectFootnote
+3
+1-613-940-8497
+(opens up phone application)1-613-940-8497
+|
+Mon to Fri
+8 am to 8 pm ET
+Sat and Sun
+Closed
+Public
+holidays
+Closed
+|
+Get corporate income tax forms or publications
+|
+All of Canada except Yukon, Northwest Territories and
+Nunavut 1-800-959-5525
+(opens up phone application)1-800-959-5525
+Wait time: Wait
+times are Not available
+Updated: Wait times are
+not available --
+ET
+Yukon, Northwest Territories and NunavutFootnote
+2:
+1-866-841-1876
+(opens up phone application)1-866-841-1876
+Outside Canada/U.S. call collectFootnote
+3
+1-613-940-8497
+(opens up phone application)1-613-940-8497
+|
+Mon to Fri
+8 am to 8 pm ET
+Sat and Sun
+Closed
+Public
+holidays
+Closed
+|
+Get help with your Canada Carbon Rebate (CCR) for Small Businesses
+|
+All of Canada except Yukon, Northwest Territories and
+Nunavut 1-800-959-5525
+(opens up phone application)1-800-959-5525
+Wait time: Wait
+times are Not available
+Updated: Wait times are
+not available --
+ET
+Yukon, Northwest Territories and NunavutFootnote
+2:
+1-866-841-1876
+(opens up phone application)1-866-841-1876
+Outside Canada/U.S. call collectFootnote
+3
+1-613-940-8497
+(opens up phone application)1-613-940-8497
+|
+Mon to Fri
+8 am to 8 pm ET
+Sat and Sun
+Closed
+Public
+holidays
+Closed
+|
+Get GST/HST help for your business:
+Charging GST/HST for your business (including new housing
+rebates)
+Get help with GST/HST NETFILE and TELEFILE
+|
+All of Canada except Yukon, Northwest Territories and
+Nunavut 1-800-959-5525
+(opens up phone application)1-800-959-5525
+Wait time: Wait
+times are Not available
+Updated: Wait times are
+not available --
+ET
+Yukon, Northwest Territories and NunavutFootnote
+2:
+1-866-841-1876
+(opens up phone application)1-866-841-1876
+Outside Canada/U.S. call collectFootnote
+3
+1-613-940-8497
+(opens up phone application)1-613-940-8497
+Non-resident
+GST/HST Enquiries
+|
+Mon to Fri
+8 am to 8 pm ET
+Sat and Sun
+Closed
+Public
+holidays
+Closed
+|
+Get help with your business taxes:
+Corporations
+Sole proprietorships
+Partnerships
+Non-resident corporations
+Corporation accounts
+|
+All of Canada except Yukon, Northwest Territories and
+Nunavut 1-800-959-5525
+(opens up phone application)1-800-959-5525
+Wait time: Wait
+times are Not available
+Updated: Wait times are
+not available --
+ET
+Yukon, Northwest Territories and NunavutFootnote
+2:
+1-866-841-1876
+(opens up phone application)1-866-841-1876
+Outside Canada/U.S. call collectFootnote
+3
+1-613-940-8497
+(opens up phone application)1-613-940-8497
+Non-resident
+GST/HST Enquiries
+|
+Mon to Fri
+8 am to 8 pm ET
+Sat and Sun
+Closed
+Public
+holidays
+Closed
+|
+Get help with your locked business account
+|
+All of Canada except Yukon, Northwest Territories and
+Nunavut 1-800-959-5525
+(opens up phone application)1-800-959-5525
+Wait time: Wait
+times are Not available
+Updated: Wait times are
+not available --
+ET
+Yukon, Northwest Territories and NunavutFootnote
+2:
+1-866-841-1876
+(opens up phone application)1-866-841-1876
+Outside Canada/U.S. call collectFootnote
+3
+1-613-940-8497
+(opens up phone application)1-613-940-8497
+Non-resident
+GST/HST Enquiries
+|
+Mon to Fri
+8 am to 8 pm ET
+Sat and Sun
+Closed
+Public
+holidays
+Closed
+|
+Get help electronically filing your corporation tax return:
+Resolve a corporation income tax return error code
+Get a corporation income tax return web access code
+|
+1-800-959-2803
+(opens up phone application)1-800-959-2803
+Outside Canada/U.S. call collect
+1-613-221-3223
+(opens up phone application)1-613-221-3223
+|
+Mon to Fri
+7:30 am to 6 pm ET
+Sat and Sun
+Closed
+Public
+holidays
+Closed
+|
+Arrange to pay your GST/HST debt over time
+|
+1-877-477-5068
+(opens up phone application)1-877-477-5068
+Outside Canada/U.S. call collectFootnote
+3
+1-613-221-3003
+(opens up phone application)1-613-221-3003
+|
+Mon to Fri
+8 am to 8 pm
+ET
+Sat and Sun
+Closed
+Public
+holidays
+Closed
+|
+Arrange to pay your payroll tax debt over time
+|
+1-877-548-6016
+(opens up phone application)1-877-548-6016
+Outside Canada/U.S. call collectFootnote
+3
+1-613-221-3003
+(opens up phone application)1-613-221-3003
+|
+Mon to Fri
+8 am to 8 pm
+ET
+Sat and Sun
+Closed
+Public
+holidays
+Closed
+|
+Arrange to pay your corporate income tax debt over time
+|
+1-866-291-6346
+(opens up phone application)1-866-291-6346
+Outside Canada/U.S. call collectFootnote
+3
+1-613-221-3003
+(opens up phone application)1-613-221-3003
+|
+Mon to Fri
+8 am to 8 pm
+ET
+Sat and Sun
+Closed
+Public
+holidays
+Closed
+|
+Ask about excise duties, excise taxes, fuel charge, other levies and
+charges:
+Excise duties on wine, spirits, beer, tobacco or cannabis
+Fuel charge
+Air Travellers Security Charge (ATSC)
+Tax on insurance premiums
+Excise tax on:
+fuel inefficient automobiles
+automobile air conditioners
+certain petroleum products
+|
+Contact
+– Excise duties, excise taxes, fuel charge and air travellers security
+charge
+|
+Mon to Sun
+Hours vary
+Public
+holidays
+Closed
+|
+Discuss details of a GST/HST registration letter or phone call
+Provide the 4-digit extension number from the message
+|
+1-833-566-5419
+(opens up phone application)1-833-566-5419
+|
+Mon to Sun
+Hours vary
+Public
+holidays
+Closed
+|
+Discuss details of a GST/HST and other levies filing letter or phone
+call
+Provide the 4-digit extension number from the message
+|
+1-833-305-2033
+(opens up phone application)1-833-305-2033
+|
+Mon to Sun
+Hours vary
+Public
+holidays
+Closed
+|
+Discuss details of a T2 corporation post-assessing limit review
+letter
+Provide the 4-digit extension number from the letter
+|
+1-833-566-5421
+(opens up phone application)1-833-566-5421
+|
+Mon to Sun
+Hours vary
+Public
+holidays
+Closed
+|
+Discuss details of a phone call for your GST/HST or corporate program
+account registration
+Provide the 4-digit extension number from the message
+|
+1-866-221-4063
+(opens up phone application)1-866-221-4063
+|
+Mon to Sun
+Hours vary
+Public
+holidays
+Closed
+|
+Discuss details of a GST/HST post-assessing
+review letter
+Provide the 4-digit extension number from the letter
+|
+1-855-587-2133
+(opens up phone application)1-855-587-2133
+|
+Mon to Sun
+Hours vary
+Public
+holidays
+Closed
+|
+Ask about the Canadian film or video production tax credit
+|
+Tax
+credit guide and contacts
+|
+Mon to Sun
+Hours vary
+Public
+holidays
+Closed
+|
+Ask about Scientific Research and Experimental Development expenditure claims
+|
+SR&ED
+contacts
+|
+Mon to Sun
+Hours vary
+Public
+holidays
+Closed
+|
+Get help with EFILE:
+EFILE registration, renewal, account maintenance, or view
+transmission history processes
+EFILE suitability screening or monitoring programs
+EFILE error messages for initial or amended T1 returns
+Authentication problems for EFILE numbers or passwords (T1 and T2 returns)
+|
+Contact
+the EFILE Helpdesk
+|
+Mon to Sun
+Hours vary
+Public
+holidays
+Closed
+|
+Report a nil remittance for payroll
+|
+1-800-959-2256
+(opens up phone application)1-800-959-2256
+|
+Mon to Sun
+Hours vary
+Public
+holidays
+Closed
+|
+Report a nil remittance for non-resident withholding tax
+|
+1-866-971-4644
+(opens up phone application)1-866-971-4644
+|
+Mon to Sun
+Hours vary
+Public
+holidays
+Closed
+|
+Check the status of a Flow-through Shares (FTS) form
+|
+Contact
+FTSs
+|
+Mon to Sun
+Hours vary
+Public
+holidays
+Closed
+|
+Use an automated service to file a GST/HST return
+GST/HST TELEFILE
+|
+Automated service:
+1-800-959-2038
+(opens up phone application)1-800-959-2038
+|
+Mon to Sun
+6 am to 2:30 am
+ET
+|
+Check the status of an objection:
+Income tax objection
+GST/HST objection
+|
+Numbers
+by specific objection/appeal
+|
+Mon to Sun
+Hours vary
+Public
+holidays
+Closed
+|
+Discuss a letter you received:
+Request to file
+Demand to file
+|
+1-800-448-0444
+(opens up phone application)1-800-448-0444
+Outside Canada/U.S. call collectFootnote
+3
+1-613-221-3087
+(opens up phone application)1-613-221-3087
+|
+Mon to Fri
+6:45 am to 7:30 pm
+ET
+Sat and Sun
+Closed
+Public
+holidays
+Closed
+|
+Report suspected fraud, identity theft or
+suspicious account activity if:
+you think your CRA account has been compromised
+you find changes to your personal information you did not request
+you find a benefit application made for you without your knowledge
+|
+All of Canada except Yukon, Northwest Territories and
+Nunavut 1-800-959-5525
+(opens up phone application)1-800-959-5525
+Yukon, Northwest Territories and NunavutFootnote
+2:
+1-866-841-1876
+(opens up phone application)1-866-841-1876
+Outside Canada/U.S. call collectFootnote
+3
+1-613-940-8497
+(opens up phone application)1-613-940-8497
+Teletypewriter (TTY):
+1-800-267-7622
+(opens up phone application)1-800-267-7622
+|
+Mon to Fri
+8 am to 8 pm ET
+Sat and Sun
+Closed
+Public
+holidays
+Closed
+|
+Use an automated service to report suspected fraud,
+identity theft or suspicious account activity on your CRA online account
+|
+Automated service:
+1-800-265-2577
+(opens up phone application)1-800-265-2577
+Outside Canada/U.S. call collectFootnote
+3
+1-613-221-3176
+(opens up phone application)1-613-221-3176
+|
+Mon to Sun
+6 am to 3 am ET
+|
+Get help with or arrange to pay your Covid-19 business subsidy overpayments
+Canada Emergency Wage Subsidy (CEWS)
+Canada Emergency Rent Subsidy (CERS)
+Canada Recovery Hiring Program (CRHP)
+Tourism and Hospitality Recovery Program (THRP)
+Hardest-Hit Business Recovery Program (HHBRP)
+|
+1-833-615-2087(opens up phone
+application)1-833-615-2087
+Outside Canada/U.S. call collectFootnote 3
+1-613-221-3152
+Teletypewriter (TTY):
+1-833-615-2088
+|
+Mon to Fri
+8 am to 6 pm
+ET
+Sat and Sun
+Closed
+Public
+holidays
+Closed
+|
+Arrange to pay your Canada Emergency Business Account (CEBA)
+|
+Within Canada or the U.S.
+1-800-361-2808
+(opens up phone application)1-800-361-2808
+Outside Canada/U.S. call collectFootnote
+3
+1-613-221-3226
+(opens up phone application)1-613-221-3226
+Teletypewriter (TTY):
+1-800-361-8761
+|
+Mon to Fri
+8 am to 6 pm
+ET
+Sat and Sun
+Closed
+Public
+holidays
+Closed
+|
+For information about or help filling an information return electronically:
+Get information about the electronic filing process
+Get information about a web access code
+Ask about an electronically filed submission
+Get help with the web forms
+|
+1-800-665-5164
+Outside Canada/U.S. call collectFootnote
+3
+1-613-940-8599
+(opens up phone application)1-613-940-8599
+|
+Mon to Fri
+7 am to 5 pm
+ET
+Sat and Sun
+Closed
+Public
+holidays
+Closed
+|
+Register for a business number
+Register for a program account
+Ask questions about your account
+Ask questions about security requirements
+|
+1-866-453-0452
+Outside Canada/U.S. call collectFootnote
+3
+1-613-221-3039
+(opens up phone application)1-613-221-3039
+|
+Mon to Fri
+8:30 am to 4:30 pm
+ET
+Sat and Sun
+Closed
+Public
+holidays
+Closed
+International tax and non-resident
+Telephone numbers for International tax and non-resident
+| Reason for your call
+| Phone number
+| Hours of service
+(in local time unless noted)
+|
+Get help with individual and non-resident trusts
+|
+1-800-959-8281
+(opens up phone application)1-800-959-8281
+Wait time: Wait times are Not
+available
+Updated: Wait times are
+not available --
+ET
+Outside Canada/U.S. call collectFootnote
+3
+1-613-940-8495
+(opens up phone application)1-613-940-8495
+Fax number
+1-705-671-0794
+(opens up phone application)1-705-671-0794
+|
+Mon to Fri
+8 am to 8 pm ET
+Sat and Sun
+Closed
+Public
+holidays
+Closed
+|
+Get help electronically filing your underused housing tax return:
+Resolve an underused housing tax error code
+Get a digital access code
+|
+1-800-387-0720
+Outside Canada/U.S. call collectFootnote 3
+1-613-221-3224 (opens up phone application)1-613-221-3224
+|
+Mon to Fri
+7:30 am to 6 pm
+ET
+Sat to Sun
+Closed
+Public holidays
+Closed
+|
+Get help with non-resident corporation and corporation accounts:
+Sole proprietors
+Partnerships
+Self-employed individuals
+Payroll accounts
+GST/HST enquiries
+|
+1-800-959-5525 (opens up phone
+application)1-800-959-5525
+Wait time: Wait times are
+Not available
+Updated:
+Wait times
+are not available
+--
+ET
+Outside Canada/U.S. call collectFootnote 3
+1-613-940-8497 (opens up phone application)1-613-940-8497
+Fax number
+1-418-556-1873 (opens up phone
+application)1-418-556-1873
+|
+Mon to Fri
+8 am to 8 pm ET
+Sat and Sun
+Closed
+Public holidays
+Closed
+|
+Get help with your Part XIII and non-resident withholding accounts
+|
+1-855-284-5946 (opens up phone
+application)1-855-284-5946
+Wait time: Wait
+times are Not available
+Updated:
+Wait times
+are not available
+--
+ET
+Outside Canada/U.S. call collect Footnote 3
+1-613-940-8499 (opens up
+phone application)1-613-940-8499
+Fax numbers
+1-705-677-7712 (opens up phone
+application)1-705-677-7712 or
+1-866-765-8460 (opens up phone
+application)1-866-765-8460
+|
+Mon to Fri
+8 am to 8 pm ET
+Sat and Sun
+Closed
+Public holidays
+Closed
+|
+Discuss a letter you received:
+Reminder to file
+Request to file
+Demand to file
+|
+1-855-452-8944
+(opens up phone application)1-855-452-8944
+Outside Canada/U.S. call collect Footnote 3
+1-613-221-3137 (opens up phone application)1-613-221-3137
+|
+Mon to Fri
+8 am to 4 pm
+ET
+Sat and Sun
+Closed
+Public holidays
+Closed
+|
+Get help with your departure tax or election to defer capital gains upon emigration (T1244):
+Arranging security
+Reporting dispositions
+Unwinding deferred departure tax
+|
+1-800-265-4841 (opens up phone
+application)1-800-265-4841
+Outside Canada/U.S. call collectFootnote 3
+1-613-221-3217 (opens up phone application)1-613-221-3217
+Teletypewriter (TTY):
+1-800-265-4849
+|
+Mon to Fri
+8 am to 3:30 pm
+(PST)
+Sat to Sun
+Closed
+Public holidays
+Closed
+Charities
+What do you want to call about?
+get general information about registered charities
+get help with applying to become a registered charity
+get help with donation receipts
+get help on filling out the annual information return
+change your charity’s name, purpose(s), activities or other details
+Telephone number
+1-800-267-2384
+Hours
+table 2
+| Day
+| Hours
+| Mon to Fri
+| 8 am to 5 pm (Eastern time)
+| Sat and Sun
+| Closed
+Closed on public
+holidays
+Telephone number for TTY (Teletypewriter) and Canada VRS (Video Relay Service)
+Call this number if you use TTY services.
+Telephone number
+1-800-665-0354
+Hours
+Teletypewriter hours of service
+| Day
+| Hours
+| Mon to Fri
+| 8 am to 8 pm ET
+| Saturday and Sunday
+| Closed
+Closed on public
+holidays
+Register with Canada VRS to download the app and call the VRS line.
+Hours
+Canada VRS (Video Relay Service) hours of services
+| Day
+| Hours
+| Mon to Fri
+| 8 am to 8 pm ET
+| Saturday and Sunday
+| Closed
+Closed on public
+holidays
+If you use any other operator-assisted relay service, call our regular telephone numbers on this page instead of
+the TTY or Canada VRS numbers.
+Special circumstances
+Contacting us on
+someone else's behalf
+Send service feedback
+Media enquiries
+Make
+a voluntary disclosure
+Report
+leads on suspected tax cheating
+Objections,
+appeals, disputes, and relief measures
+Check
+CRA processing times
+CRA Online
+chat
+Privacy notice
+Privacy notice
+The Canada Revenue Agency’s (CRA) call centres record some calls. These call recordings are used to evaluate the quality and accuracy of agents’ responses, identify call trends, and provide insight into potential areas in which training would be beneficial. Recording begins from the moment an agent answers the call and continues until the line is disconnected, including any time spent on hold.
+AI is used during select calls to test the development of various AI technologies intended to create bilingual transcripts of call interactions and to create a summary of your interaction with a CRA contact centre agent using information contained in the transcripts.
+CRA data is processed and remains within secure Canadian cloud environments and is not used for AI model training. The AI tools used operate within controlled Government of Canada systems, ensuring that taxpayer information always remains protected and within the CRA’s secure infrastructure.
+If you do not wish for your call to be recorded, or if you would prefer to speak with an agent who does not use AI, please inform the agent at the beginning of the call.
+During your conversation with an agent and when using the automated self-serve options, you may be asked to provide personal information to validate your identity. The questions asked are in place to ensure the safety and security of your account. Without this verification step, the CRA is unable to access your account information or make changes.
+Personal information is collected pursuant to the Income Tax Act and Excise Tax Act. Personal information is described in program-specific Personal Information Banks, which can be found on the CRA’s Information about Programs and Information Holdings (formerly Info Source) page.
+Under the Privacy Act, individuals have a right of protection, access to, and correction or notation of their personal information. Individuals also have a right to file a complaint with the Privacy Commissioner of Canada regarding our handling of their information.
+Contact by email
+To protect the security of your information, we only communicate by email in specific situations. You cannot contact us by email for general tax questions.
+You should never send confidential information in an email, such as your Social Insurance Number (SIN) or tax return details.
+Footnotes
+Footnote 1
+This is a dedicated phone line available only to residents of Yukon, Northwest Territories and Nunavut
+(calling from 867 area code) for individual tax and benefit related enquiries. If you are calling
+from a different area code, please call the general enquiries line.
+Return to footnote 1
+referrer
+Footnote 2
+This is a dedicated phone line available only to residents of Yukon, Northwest Territories and Nunavut
+(calling from 867 area code) for business-related tax enquiries. If you are calling from a
+different area code, please call the general enquiries line.
+Return to footnote 2
+referrer
+Footnote 3
+The CRA only accepts collect calls made through a telephone operator. After your call is accepted by an
+automated response, you may hear a beep and notice a normal connection delay. This service operates in
+Eastern Time.
+Return to footnote 3
+referrer
+Wait times are not currently available. Your call may be directed to the automated service line.
+The automated service line is closed for daily maintenance from 3 am to 6 am ET.
+To see the wait times, JavaScript must be enabled on your
+computer. If you see this message during regular operating hours, the phone lines may be open.
+Calls are being directed to the automated service
+Due to the current volume of calls, your call will be directed to the automated service line.
+If you're not able to address your concerns using the automated service line, try calling at a different
+time.
+Outside service hours
+It is currently outside our regular hours of service. Your call will be directed to the automated service
+line.
+If you're not able to address your concerns using the automated service line, try calling again during
+our regular hours of service.
+The automated service line is closed for daily maintenance from 3 am to 6 am ET.
+Page details
+Date modified:
+2026-12-21

@@ -94,3 +94,8 @@ document.addEventListener("DOMContentLoaded", function () {
   const link = badge.querySelector("a");
   if (link) link.hidden = !status?.replacedBy;
 });
+
+// Topic pages keep sources and long wording closed on screen; print them open.
+window.addEventListener("beforeprint", function () {
+  Array.prototype.forEach.call(document.querySelectorAll("details.topic-more"), function (d) { d.open = true; });
+});

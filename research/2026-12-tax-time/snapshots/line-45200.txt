@@ -1,0 +1,34 @@
+URL: https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-45200-refundable-medical-expense-supplement.html
+Final URL: https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-45200-refundable-medical-expense-supplement.html
+Read: 2026-12-28 (local clock)
+HTTP: 200
+
+Line 45200 – Refundable medical expense supplement
+You may be able to claim this supplement if all of the following apply:
+You entered an amount on line 21500 or line 33200 of your return
+You were a resident in Canada throughout 2025
+You were 18 years of age or older at the end of 2025
+Your adjusted family net income is less than $63,374
+In addition, the total of the following amounts is $4,390 or more:
+your employment income from lines 10100 and 10400 of your return (other than amounts received from a wage-loss replacement plan) minus the amounts from lines 20700, 21200, 22900 and 23100 of your return (if the result is negative, consider it as "0")
+your net self-employment income (not including losses) from lines 13500, 13700, 13900, 14100 and 14300 of your return
+If you reported income from more than one business on one specific self-employment line (13500, 13700, 13900, 14100 and 14300) and you are reporting a profit from one business and a loss from another, use only the profit amounts to determine if you meet the income requirement (noted above) to be eligible for this credit. If you are reporting a loss from only one business on one of these lines, do not include that loss.
+Complete the chart for line 45200 using the Federal Worksheet to calculate your claim.
+You can claim this supplement for the same medical expenses that you claimed on line 21500 and line 33200 of your return.
+If you were separated because of a breakdown in your relationship for a period of 90 days or more that included December 31, 2025, you do not include your spouse's or common-law partner's income when you calculate this supplement.
+If your spouse or common-law partner died on or before December 31, 2025, do not include their income when you calculate this supplement.
+Completing your tax return
+Enter the amount calculated using the Federal Worksheet on line 45200 of your return to claim your refundable medical expense supplement.
+Forms and publications
+Income Tax Package
+Guide RC4065, Medical Expenses
+Income Tax Folio S1-F1-C1, Medical Expense Tax Credit
+Related topics
+Tax credits and deductions for persons with disabilities
+Line 21500 – Disability supports deduction
+Line 31600 – Disability amount for self
+Line 31800 – Disability amount transferred from a dependant
+Line 33099 – Medical expenses for self, spouse or common-law partner, and your dependent children under 18 years of age
+Line 33199 – Allowable amount of medical expenses for other dependants
+Page details
+2026-01-20

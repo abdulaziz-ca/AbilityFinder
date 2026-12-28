@@ -1,0 +1,70 @@
+SOURCE: https://manuals.alberta.ca/dia-policy-manual/aish-adap-program-policy/assets/assets/
+FINAL URL: https://manuals.alberta.ca/dia-policy-manual/aish-adap-program-policy/assets/assets/
+READ: 2026-12-28
+VERSIONS LISTED: Jul 02, 2026, Jan 02, 2020, Jan 01, 2019, Apr 01, 2018, Jun 26, 2015, Apr 08, 2015
+
+===== LATEST VERSION (Last updated on Jul 02, 2026) =====
+
+## Assets
+AUTHORITY
+Assured Income for the Severely Handicapped Act, section 3.2 <https://kings-printer.alberta.ca/1266.cfm?page=A45p1.cfm&leg_type=Acts&isbncln=9780779850990&display=html>
+Assured Income for the Severely Handicapped General Regulation, sections 3(1)(c), 4(1)(c), 5(b) and Schedule 2 <https://kings-printer.alberta.ca/1266.cfm?page=2026_096.cfm&leg_type=Regs&isbncln=9780779862221&display=html>
+INTENT
+To define assets and how AISH or ADAP classifies them.
+POLICY
+Assets are valuable items such as cash, securities and investments, stocks, shares, bonds, inventory, equipment, real estate, vehicles, and other property. When determining eligibility for AISH or ADAP, the value of assets of an applicant, client and cohabiting partner are taken into consideration. As AISH or ADAP uses assets to determine eligibility, applicants, clients, and their cohabiting partner are required to declare their assets and provide appropriate documentation to substantiate the value of those assets.
+AISH or ADAP classifies assets as either exempt (not counted) or non-exempt (counted). As a program eligibility requirement, the total value of all non-exempt assets owned by an applicant, client, and their cohabiting partner must not exceed $100,000. The non-exempt asset limit for Personal Benefits must not exceed $5,000, except in situations of financial hardship.
+Exempt assets are not counted in the $100,000 limit. These include:
+- One principal residence, or one home quarter section of a farm (including buildings on the quarter section) in or on which an applicant or client resides. If the applicant or client is residing in a facility or institution, one principal residence where his or her cohabiting partner or dependent child principally reside.
+- One vehicle that is not primarily used as a recreational vehicle.
+- One vehicle adapted for the disability of the applicant, client, cohabiting partner, or dependent child if required for the disability.
+- A Locked-In Retirement Account (LIRA), Life Income Fund (LIF), Locked-In Retirement Income Fund (LRIF).
+- A Registered Disability Savings Plan (RDSP).
+- The value of any assets that are held in trust in which an applicant, client or cohabiting partner is named as a beneficiary.
+- Clothing and reasonable household items.
+- A pre-paid funeral.
+- Assets held by a trustee in a bankruptcy proceeding.
+- A non-commutable annuity purchased on or before February 1, 2002.
+- Money received, or assets purchased with that money, from specific Government payments. </dia-policy-manual/aish-adap-program-policy/assets/government-payments/> However, interest earned from this money is not exempt. 
+- Money that is not considered income by AISH or ADAP.
+- The money is exempt for 12 months from the date an applicant, client or cohabiting partner receives the money. 
+- The exemption is intended to give applicants, clients and cohabiting partners time to invest the money into an exempt asset.
+- Assets exempted by a Director if it is disposed of within the time specified by the Director.
+Note:
+Per capita distribution (PCD) payments issued to members of the Tsuu T'ina First Nation under the Calgary Ring Road Agreement must be forwarded to the Director for consideration of an exemption.
+Non-exempt assets are all other assets the applicant, client, and their cohabiting partner have.
+The assets of an incorporated business are legally separate from its shareholders. The assets of an incorporated business are not a factor in determining eligibility for AISH or ADAP benefits. However, all shares of an incorporated business owned by a client or cohabiting partner are considered an asset and may affect eligibility for AISH or ADAP benefits.
+ 
+
+===== PREVIOUS VERSION (Last updated on Jan 02, 2020) =====
+
+ Last updated: 01/02/2020 (Not Latest)
+AUTHORITY
+Assured Income for the Severely Handicapped Act, section 3.2 <http://www.qp.alberta.ca/1266.cfm?page=A45p1.cfm&leg_type=Acts&isbncln=9780779808595&display=html>
+Assured Income for the Severely Handicapped General Regulation, sections 2.01(1)(d), 2.01(2), Schedule 2 <http://www.qp.alberta.ca/1266.cfm?page=2007_091.cfm&leg_type=Regs&isbncln=9780779807796&display=html>
+INTENT
+To define assets and how the AISH program classifies them.
+POLICY
+Assets are valuable items such as cash, securities and investments, stocks, shares, bonds, inventory, equipment, real estate, vehicles, and other property. When determining eligibility for AISH, the value of assets of an applicant, client and cohabiting partner are taken into consideration. As AISH uses assets to determine eligibility, applicants, clients, and their cohabiting partner are required to declare their assets and provide appropriate documentation to substantiate the value of those assets.
+AISH classifies assets as either exempt (not counted) or non-exempt (counted). As a program eligibility requirement, the total value of all non-exempt assets owned by an applicant, client, and their cohabiting partner must not exceed $100,000. The non-exempt asset limit for Personal Benefits must not exceed $5,000, except in situations of financial hardship.
+Exempt assets are not counted in the $100,000 limit. These include:
+- One principal residence, or one home quarter section of a farm (including buildings on the quarter section) in or on which an applicant or client resides. If the applicant or client is residing in a facility or institution, one principal residence where his or her cohabiting partner or dependent child principally reside.
+- One vehicle that is not primarily used as a recreational vehicle.
+- One vehicle adapted for the disability of the applicant, client, cohabiting partner, or dependent child if required for the disability.
+- A Locked-In Retirement Account (LIRA), Life Income Fund (LIF), Locked-In Retirement Income Fund (LRIF).
+- A Registered Disability Savings Plan (RDSP).
+- The value of any assets that are held in trust in which an applicant, client or cohabiting partner is named as a beneficiary.
+- Clothing and reasonable household items.
+- A pre-paid funeral.
+- Assets held by a trustee in a bankruptcy proceeding.
+- A non-commutable annuity purchased on or before February 1, 2002.
+- Money received, or assets purchased with that money, from specific Government payments. </aish-policy-manual/aish-program-policy/assets/government-payments/> However, interest earned from this money is not exempt. 
+- Money that is not considered income by AISH.
+- The money is exempt for 12 months from the date an applicant, client or cohabiting partner receives the money. 
+- The exemption is intended to give applicants, clients and cohabiting partners time to invest the money into an exempt asset.
+- Assets exempted by a director if it is disposed of within the time specified by the director.
+Note
+Per capita distribution (PCD) payments issued to members of the Tsuu T'ina First Nation under the Calgary Ring Road Agreement must be forwarded to the Director for consideration of an exemption.
+Non-exempt assets are all other assets the applicant, client, and their cohabiting partner have.
+The assets of an incorporated business are legally separate from its shareholders. The assets of an incorporated business are not a factor in determining eligibility for AISH benefits. However, all shares of an incorporated business owned by a client or cohabitating partner are considered an asset and may affect eligibility for AISH benefits.
+ 

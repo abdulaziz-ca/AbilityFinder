@@ -1,0 +1,65 @@
+SOURCE: https://manuals.alberta.ca/dia-policy-manual/aish-adap-program-policy/benefits/health-benefits/alberta-adult-health-benefit/
+FINAL URL: https://manuals.alberta.ca/dia-policy-manual/aish-adap-program-policy/benefits/health-benefits/alberta-adult-health-benefit/
+READ: 2026-12-28
+VERSIONS LISTED: Jul 02, 2026, Jul 01, 2015, Mar 01, 2014
+
+===== LATEST VERSION (Last updated on Jul 02, 2026) =====
+
+## Alberta Adult Health Benefit
+AUTHORITY
+Income and Employment Supports Act, Part 2, Division 2 <https://kings-printer.alberta.ca/1266.cfm?page=I00P5.cfm&leg_type=Acts&isbncln=9780779844036&display=html>
+Income Supports, Training and Health Benefits Regulation, sections 73 to 90 <https://kings-printer.alberta.ca/1266.cfm?page=2011_122.cfm&leg_type=Regs&isbncln=9780779846627&display=html>
+INTENT
+To assist eligible former AISH and ADAP clients to maintain health benefits when they no longer qualify for AISH or ADAP.
+POLICY
+The Alberta Adult Health Benefit (AAHB) program provides health benefits to clients who no longer qualify for AISH or ADAP due to income from:
+- Employment or self-employment income of a cohabiting partner;
+- The Canada Pension Plan Disability (CPP-D) program; or
+- A combination of these and other types of income that are not exempt through AISH or ADAP.
+Note
+AISH clients who no longer qualify for AISH due to a client’s income from employment or self-employment are transferred to the ADAP program.
+ADAP clients who no longer qualify for ADAP due to a client’s income from employment or self-employment, or a combination of the client’s employment or self-employment income along with other types of income that are not exempt, are eligible for Enduring Health Benefits.
+The AAHB program is administered by Primary and Preventative Health Services; however, enrollment in the program is through Assisted Living and Social Services. Further information about the program, including other eligible client groups, can be found at https://www.alberta.ca/alberta-adult-health-benefit.aspx <https://www.alberta.ca/alberta-adult-health-benefit.aspx> <http://humanservices.alberta.ca/financial-support/2085.html>.
+Personal benefits are not provided through the AAHB program.
+Enrolling in the AAHB Program
+When an AISH or ADAP client enrols in the AAHB program, health coverage transitions from AISH or ADAP to the AAHB program without interruption. The AAHB benefit period commences on October 1 and ends on September 30 of the following year. Each year the program conducts an automated annual renewal process. Clients who begin receiving the AAHB on or after August 1 will be provided with the benefits until September 30 of the next year, and then will be subject to the AAHB renewal process.
+Returning to AISH or ADAP from AAHB 
+AAHB clients who were previously receiving AISH or ADAP may return to AISH or ADAP. In most circumstances, when a former client transfers from the AAHB to AISH or ADAP, no new application or medical information is required.
+Clients who are eligible to return to AISH after AAHB:
+- Those who were approved for AISH after July 2, 2026; or
+- Those who remained on AISH as of July 2, 2026.
+Client who are eligible to return to ADAP after AAHB:
+- Those who transitioned to ADAP after July 2, 2026;
+- Those who were approved for ADAP after July 2, 2026;
+- Rapid reinstatement clients who were on AAHB on or before July 2, 2026.
+A new application or medical information may be required if:
+- The client has been on the AAHB for 24 months or longer; or
+- The client’s financial or medical situation has changed significantly.
+ 
+
+===== PREVIOUS VERSION (Last updated on Jul 01, 2015) =====
+
+ Last updated: 07/01/2015 (Not Latest)
+## Alberta Adult Health Benefit
+AUTHORITY
+Income and Employment Supports Act <https://kings-printer.alberta.ca/1266.cfm?page=I00P5.cfm&leg_type=Acts&isbncln=9780779844036&display=html>, Part 2, Division 2 <https://kings-printer.alberta.ca/1266.cfm?page=I00P5.cfm&leg_type=Acts&isbncln=9780779844036&display=html>
+Income Supports, Training and Health Benefits Regulation, sections 73 to 90 <https://kings-printer.alberta.ca/1266.cfm?page=2011_122.cfm&leg_type=Regs&isbncln=9780779846627&display=html>
+INTENT
+To assist eligible former AISH clients to maintain health benefits when they no longer qualify for AISH.
+POLICY
+The Alberta Adult Health Benefit (AAHB) program provides health benefits to clients who no longer qualify for AISH due to income from:
+- Employment;
+- Self-employment;
+- The Canada Pension Plan Disability (CPP-D) program; or
+- A combination of these and other types of income that are not exempt through AISH.
+As of April 1, 2014 the program is administered by Alberta Health; however, enrollment in the program continues to be through Community and Social Services. Further information about the program, including other eligible client groups, can be found at https://www.alberta.ca/alberta-adult-health-benefit.aspx <https://www.alberta.ca/alberta-adult-health-benefit.aspx> <http://humanservices.alberta.ca/financial-support/2085.html>.
+Note
+Personal benefits are not provided through the AAHB program.
+Enrolling in the AAHB Program
+When an AISH client enrols in the AAHB program, health coverage transitions from AISH to the AAHB program without interruption. The AAHB benefit period commences on July 1st and ends on June 30th of the following year. Each year the program conducts an automated annual renewal process. Clients who begin receiving the AAHB on or after May 1st will be provided with the benefits until June 30th of the next year, and then will be subject to the AAHB renewal process.
+Returning to AISH from the AAHB Program
+In most circumstances, when a former AISH client transfers from the AAHB to AISH, no new application or medical information is required.
+A new application or medical information may be required if:
+- The client has been on the AAHB for 24 months or longer; or
+- The client’s financial or medical situation has changed significantly.
+ 

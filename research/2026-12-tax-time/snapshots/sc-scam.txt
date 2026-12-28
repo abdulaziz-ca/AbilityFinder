@@ -1,0 +1,392 @@
+URL: https://www.canada.ca/en/revenue-agency/corporate/scams-fraud/recognize-scam.html
+Final URL: https://www.canada.ca/en/revenue-agency/corporate/scams-fraud/recognize-scam.html
+Read: 2026-12-28 (local clock)
+HTTP: 200
+
+Scams and fraud – CRA
+Scams and fraud – CRA - Recognize a scam
+You may be looking for:
+Report a scam or identity theft
+Beware of tax schemes that promise to reduce your taxes
+Know how to recognize a scam and the reasons why the Canada Revenue Agency (CRA) may need to contact you.
+On this page
+Warning signs of a scam
+Why the CRA may contact you
+Fake websites that seem real
+Signs of a fake website
+Official government websites
+How to avoid fake websites
+Latest scam trend: generative artificial intelligence
+What is generative artificial intelligence (GenAI)?
+Scammers' increased access to GenAI
+How do I recognize a GenAI tax scam?
+When in doubt, verify what you read
+Latest scams alerts
+Benefit and tax-related scams
+Charity-related fraud and donation scams
+Warning signs of a scam
+Scammers often contact you pretending to be from the CRA. Know when to be suspicious.
+The CRA will not:
+Send refunds or payments by e-transfer or text message
+Provide or accept payments by cryptocurrencies
+Demand or pressure immediate payment by:
+Interac® e-transfer
+Cryptocurrencies
+Prepaid credit cards
+Gift cards from any type of retailer
+Threaten to deport or arrest you, or put you in prison
+Use aggressive or threatening language
+Set up an in-person meeting in a public location to collect a payment
+Charge a fee to speak with a call centre agent
+Ask for personal or financial information in a voicemail or email
+Why the CRA may contact you
+The CRA may contact you by phone, automated message, letter, or email.
+If you receive a phone call or an automated message
+The CRA may ask you for:
+Personal information to verify your identity, including your name, date of birth, or Social Insurance Number (SIN)
+Details or additional information needed for your tax account, such as, receipts or supporting documents
+Tax returns you have not filed
+Financial information, such as, your bank's name and location
+If you have a debt with the CRA, we may:
+Ask you to pay any amount owing, using the CRA's payment options
+Notify you about possible legal actions to recover unpaid debts
+The CRA notifies you when your:
+Tax return is being reviewed
+Recent GST/HST registration is being reviewed
+GST/HST registration requirement is being reviewed
+CRA user ID and password have been revoked
+Notice of assessment or reassessment is sent
+Audit process is being initiated
+The CRA may contact you to offer a service:
+Free tax help for your small business through the Liaison Officer service
+Support to help people access benefits and credits
+If you receive an automated telephone message
+The CRA may call using an automated telephone message system as a courtesy reminder for:
+Income tax and benefit return filing
+Paying taxes by required quarterly instalments
+Filing and payment deadlines if you are a business with a new GST/HST account
+The automated system only gives a message and does not include or ask for personal taxpayer information.
+If you receive a letter
+The CRA may ask you for:
+Personal information to verify your identity, including your name, date of birth, or Social Insurance Number (SIN)
+Details or additional information needed for your tax account, such as, receipts or supporting documents
+Tax returns you have not filed
+Financial information, such as, your bank's name and location
+If you have a debt with the CRA, we may:
+Ask you to pay any amount owing, using the CRA's payment options
+Notify you about possible legal actions to recover unpaid debts
+The CRA notifies you when your:
+Tax return is being reviewed
+Recent GST/HST registration is being reviewed
+GST/HST registration requirement is being reviewed
+CRA user ID and password have been revoked
+Notice of assessment or reassessment is sent
+Audit process is being initiated
+The CRA may contact you to offer a service:
+Free tax help for your small business through the Liaison Officer service
+Support to help people access benefits and credits
+If you receive an email
+The CRA will only send you emails in these situations:
+You've registered for email notifications and have a new message to view in your CRA account
+You've asked that a CRA link, form, or publication be sent during a meeting or call with an agent
+You’ve subscribed to an electronic mailing list to be notified whenever we add important new information on a subject of interest to you on our website
+Emails you receive from the CRA will not:
+Be from a specific user
+Ask you to reply to the email
+Include a link asking you to enter personal or financial information
+If you receive a text or instant message
+The CRA only sends text messages for multi-factor authentication for all of its sign-in services and if you enrolled with the telephone option.
+The CRA will not use text messages or instant messaging such as Facebook Messenger or WhatsApp.
+Fake websites that seem real
+Fake websites can be very convincing, but checking the web address will help you spot them.
+Signs of a fake website
+Fake websites often use look-alike web addresses that have:
+extra words (cra-login-canada.com, cra-account-notice.info, crareturnreview.cfd)
+unusual endings for government web pages (.info, .su, .sfd, .com)
+extra characters or unusual abbreviations (crra, c-ra, carev, revagency)
+Sometimes, scammers set up a fake website or web page with the characters in the web address slightly rearranged, hoping that you might not notice.
+Official government websites
+The official website for the CRA uses web addresses that either:
+start in canada.ca
+or
+end in cra-arc.gc.ca
+If it doesn’t, it could be a fake website pretending to be a CRA website.
+Official Government of Canada websites usually begin with canada.ca as the web address or end with .gc.ca, such as:
+canada.ca
+canada.ca/en/revenue-agency.html
+canada.ca/en/services/taxes.html
+cyber.gc.ca
+publicsafety.gc.ca
+The “dot” before .ca or .gc.ca is important. Scammers have tried setting up fake websites using hyphens instead, such as “-gc-ca”.
+Many official Government of Canada websites have shortened web addresses that are easy to remember and direct you to specific web pages, such as:
+canada.ca/taxes
+canada.ca/myaccount
+canada.ca/be-scam-smart
+canada.ca/cra-scam-alert
+All of these short website addresses begin with canada.ca.
+Some notable exceptions are Canada’s national police service websites, crime reporting websites, and cyber security resource websites which have their own web addresses:
+rcmp.ca
+antifraudcentre.ca
+getcybersafe.ca
+reportcyberandfraud.canada.ca
+cybertip.ca
+How to avoid fake websites
+When in doubt, don’t click!
+Since scammers want you to click on links, forms, or attachments, they usually send a message to try and trick you into clicking on a link. If you are ever unsure about a message you received, contact the department, organization, or business directly.
+Avoid clicking links in texts or emails, even if they look legitimate. Links can easily lead you to a fake website, and some of them are very convincing.
+You can avoid links leading to fake websites by typing an official website address directly into your website browser. When you enter a web address into your web browser, it’s a direct route to official web pages. From there, it’s safer to navigate the contents and links that belong to those pages. Entering a web address yourself is a more secure way to make sure you get real information, sign-in portals, or applications.
+The most accurate and current online information about federal government programs, benefits, and advisories come from official Government of Canada web pages. Bookmark or favourite official websites or web pages for an easier way to revisit them securely.
+Carefully check web address spellings before going to a website. Phone number and website spoofing are common ways scammers try to mislead people. The best ways to avoid spoofing are to:
+end a phone call that is suspicious, then find an official phone number and call it yourself
+type an official web address directly into your browser, instead of clicking on a link
+Beware of website advertisements and pop-ups that could lead you to a different website. Government websites do not contain non-government advertisements.
+Latest scam trend: generative artificial intelligence
+What is generative artificial intelligence (GenAI)?
+For several years, artificial intelligence (AI) has become increasingly relevant to the lives of everyday Canadians. AI is a broad term, including different computation fields like pattern recognition, data classification and analysis, and machine learning. The most prevalent type of AI in relation to tax scams and fraud is Generative AI (GenAI) because it creates human-like content in several forms including text, image, audio, video, software code, simulations, and synthetic data.
+Scammers’ increased access to GenAI:
+GenAI technologies are becoming increasingly accessible to the public, including scammers. Using GenAI makes it easier for unskilled, inexperienced scammers to create more sophisticated malicious content that would have previously required significant knowledge, time, and resources to design. Access to GenAI provides scammers with new ways to facilitate their criminal activities, increasing the risk of fraud.
+How do I recognize a GenAI tax scam?
+Scams may contain errors like typos, fuzzy logos, poor translation, and formatting differences. However, GenAI enables scammers to produce more realistic and convincing deceptions of official CRA forms and communications.
+The same warning signs for any tax scam can also apply to GenAI scams. Learning the warning signs will help you spot any scams, whether they are generated by AI or not.
+When in doubt, verify what you read
+Always verify information you read online about government benefits with official websites of the Government of Canada (Canada.ca) or your province or territory.
+You can verify what you hear with the CRA by registering for a CRA account, getting information through our secure channels, or contacting us directly.
+Latest scams alerts
+Find details and examples of some of the latest benefit and tax-related scams. You can view all scams or use the filter to find a specific scam type.
+Benefit and tax-related scams
+Filter by scam type options (such as different ways to be scammed by or other situations)
+Scam types
+All
+Identity theft
+Phone call
+Email
+Text message
+Instant message
+Website
+Letter
+Scam type options: out of
+Scam type: Email
+Description
+Scammers are sending messages that say your Multi-factor authentication (MFA) or “two-factor authentication (2FA)” needs to be updated. You are instructed to sign in to your CRA account by clicking a button or link that leads you to a fake sign in page.
+This tactic involves spoofing, where cyber criminals try to trick you by disguising a message in a similar style as one coming from a trusted source. However, messages from the CRA do not encourage you to click on any button or link, nor to do something immediately.
+What to do
+Do not click any links or buttons or reply to the message
+Check for messages from the CRA in your CRA account
+Report the scam to help protect more people from harm
+Refer to
+CRA’s information: Multi-factor authentication (MFA)
+Get Cyber Safe’s information: Spoofing: What it is and how to protect yourself
+Canadian Anti-Fraud Centre’s information: Keeping fraudsters out of your accounts
+Scam type: Email
+Description
+Scammers are sending messages that say your tax return has errors. You are instructed to download a revised notice of assessment to verify amounts which appear to be incorrect, incomplete, or inconsistent with your records. You are told the revised notice is not available through My Account or the CRA website, and you only have a short time limit to download and save it using the link in the email.
+This phishing scam uses tactics to pressure you into clicking on a link or button to provide information that scammers could then misuse. You may also be downloading malicious software, increasing the risk of unauthorized access to your device.
+What to do
+Do not click any links or buttons, download or open attachments, or reply to the message
+View your personal income tax and benefit information online, including mail, notices and statements in your CRA account
+Report the scam to help protect more people from harm
+Refer to
+CRA’s information: Notices of assessment and Email notifications from the CRA
+Get Cyber Safe’s information: Phishing: An introduction
+Scam type: Email
+Description
+Cybercriminals often obtain login information, such as user IDs and passwords, by using the same information from another website or previously breached accounts. They use this information to make changes on your account and then send many unwanted emails to flood your inbox.
+This is called email bombing, where scammers try to bury important and legitimate emails you receive, such as notifications about important changes made to your account.
+What to do
+Do not click on any links in any of the unwanted emails or reply
+Check if you have mail by signing in to your CRA account
+Monitor your account and change passwords regularly to keep your CRA account secure
+If you notice suspicious activity on your account, report it to the CRA
+Refer to the CRA’s information: Email notifications from the CRA about changes to your account
+Scam type: Email | Text message | Instant message | Website
+Description
+There is disinformation online and messages circulating that claim individuals can apply for a Grocery Rebate.
+The Grocery Rebate was a one-time payment issued in July 2023, calculated based on a family’s situation in January 2023 and their 2021 adjusted family net income.
+The new Canada Groceries and Essentials Benefit proposes building on the existing Goods and Services Tax (GST) Credit with increased payments for five years. Eligible recipients would not need to apply for the Canada Groceries and Essentials Benefit, but should file their 2024 tax return if they have not done so already, and must file their 2025 tax return to receive payments.
+What to do
+Do not click on any links, provide information, or reply to messages asking you to apply for any Grocery Rebate
+Get accurate and current information about federal government programs, benefits, and advisories from official Government of Canada web pages at Canada.ca
+Scam type: Email | Text message | Instant message
+Description
+Scammers are sending messages about benefits and tax credits, such as the:
+Home accessibility tax credit (HATC)
+Disability tax credit (DTC)
+Multigenerational home renovation tax credit (MHRTC)
+Old age security pension (OAS)
+The messages may contain a link and a code. The CRA does not send text messages or emails about benefits or tax credits with links asking you to click them.
+What to do
+Do not click on any links
+Do not reply to the message
+Only refer to official Government of Canada web pages and your provincial or territorial government’s official web pages for information about government benefits.
+Refer to the Government of Canada information: Benefits
+Scam type: Website
+Description
+There is disinformation on websites claiming the Government of Canada has introduced several new benefits or payments.
+There is no new financial relief payment of $2,000 by direct deposit
+There is no new $680 one-time payment for rent support
+There is no payment of $533 for inflation relief
+There is no $3900 one-time payment to help with the rising costs of essentials
+What to do
+Avoid disinformation about government benefits by referring to official Government of Canada web pages and your provincial or territorial government’s official web pages
+Learn more about online disinformation
+Refer to the Government of Canada information: Benefits or the Benefits Finder
+Scam type: Email | Text message
+Description
+A text message or email claiming to be the Canada Revenue Agency (CRA) has a link to the Canada Carbon Rebate. It may include images copied from Government of Canada social media accounts.
+What to do
+Do not click on the link or reply to the message
+Refer to the CRA's information: Canada Carbon Rebate
+Scam type: Text message
+Description
+A text message of an image with the Government of Canada logo claiming to be from the Canada Revenue Agency (CRA) offering a fraudulent Interac® e-transfer deposit. Following the image, a separate text message containing a link to a realistic impersonation of a sign-in portal for financial institutions is sent.
+What to do
+Do not reply to the text message, or click on any link provided
+Do not provide any personal or account information
+Scam type: Email | Text message | Instant message | Letter
+Description
+Messages target individuals who have already lost funds to a scam, promising to help them recover it. However, these messages are actually attempting to steal more money or your personal information.
+They often request that you first make a deposit or provide information before you can receive recovered funds. Scammers may include documents impersonating law enforcement, government agencies or regulators to build trust.
+What to do
+Do not pay any fees or provide information
+Report fraud to your local police and the Canadian Anti-Fraud Centre
+Refer to the Canadian Securities Administrators’ information: Avoiding Fraud
+Scam type: Email | Text message | Instant message
+Description
+Messages targeting tax preparation service providers and discounters are asking recipients to sign conditions for maintaining their EFILE accounts. There is a button or link that leads to a fake EFILE Sign in page, which looks very similar to the actual EFILE Sign in page.
+What to do
+Do not click any buttons, links, or reply to the message
+Only access the EFILE Sign in page from official Canada.ca pages
+Refer to the CRA's information: EFILE for electronic filers
+Scam type: Phone call
+Description
+Scammers claiming to be the Canada Revenue Agency (CRA) will call to demand payment or request information. They may spoof a local number, or an official number for law enforcement or even the CRA, to make it appear legitimate as though the call is coming from that number.
+What to do
+Do not provide any personal or financial information
+Hang up and contact the CRA directly for any tax-related matters
+Scam type: Identity theft
+Description
+Scammers acquire personal information (such as user ID and passwords), and file fake tax returns in your name. This is referred to as identity theft and targets all Canadians.
+You may notice:
+A change on your account
+An email notification saying your account has been modified
+A delay in receiving credits or refunds
+Difficulty filing your tax return online
+What to do
+Check your account for any unauthorized changes
+If any are found, contact the Canada Revenue Agency (CRA) as soon as possible
+Refer to the CRA's information: Report a scam or identity theft
+Scam type: Email
+Description
+An email stating you have received a tax return document to review that has a button or link to review the document. These are phishing scams attempting to collect your personal, financial, or login information after you click the link. Remember:
+The CRA will notify you by email when something is available to view in your CRA My Account.
+Those notification emails will not contain a button or link asking you to fill in an online form with personal or financial details.
+What to do
+Do not click any buttons, links, or reply to the message.
+Do not share any personal or financial information.
+Refer to the CRA's information: Email notifications from the CRA
+Scam types: Instant message | Website
+Description
+A scam aimed at seniors is claiming the Canada Revenue Agency (CRA) is sending extra payments to low income seniors. Websites with false information describe benefits and some contain links to join Telegram or WhatsApp instant messaging groups.
+What to do
+Do not click on any links
+Do not join any instant messaging group
+Only refer to official Government of Canada web pages and your provincial or territorial government’s official web pages for information about government benefits.
+Refer to the Government of Canada's information: Benefits or the Benefits Finder
+Scam type: Text message
+Description
+Fraudulent text messages claiming to be from the Canada Revenue Agency (CRA) regarding a line from the taxpayer’s most recent tax assessment, asking the taxpayer to respond “Y” for yes to resolve the issue. The text message scam then sends the recipient a fake CPP-related hyperlink, which takes them to a realistic impersonation of the CRA and banking websites, asking for personal information to sign in to the fraudulent website.
+What to do
+Do not provide any personal or financial information
+Do not click the link or reply to the message
+Scam type: Text message
+Description
+Message claiming to be the Canada Revenue Agency (CRA), requests a payment or contains a link. It contains personal information such as, your name, date of birth, or Social Insurance Number.
+What to do
+Do not provide any personal or financial information
+Do not click the link or reply to the message
+Scam types: Text message | Email | Instant message
+Description
+Message claiming to be the Canada Revenue Agency (CRA) with a link to emergency benefits. Targeting people who are impacted by emergencies or disasters.
+What to do
+Do not click on the link or reply to the message
+Refer to Employment and Social Development Canada’s (ESDC's) information: Help for individuals affected by hazardous weather and natural disasters
+Scam type: Phone call
+Description
+Claiming to work for the Canada Revenue Agency (CRA), the scammer calls requesting money be transferred by cryptocurrency to cancel a Royal Canadian Mounted Police (RCMP) warrant for your arrest. Pretending to be the RCMP, the scammer calls back to instruct you to transfer money from your bank account to cancel the arrest warrant. They promise to return your money once your name is cleared. The scammer provides phone numbers and passwords to deposit money into a local coin machine or cryptocurrency terminal.
+What to do
+Do not provide any personal or financial information
+Hang up if the caller requests money
+Verify the caller is from the CRA
+Refer to the CRA's information: Verify it's the CRA calling
+Scam types: Text message | Email
+Description
+Claiming to be the Canada Revenue Agency (CRA), the scammer sends you a text message or an email about giving you a GST/HST tax refund or credit. You are asked to provide personal information to proceed. Scammer asks you to reply or click on a link to complete an application form with an urgent deadline to receive your refund or credit.
+What to do
+Do not click on the link or reply to the message
+Do not send any personal or financial information
+Refer to the CRA's information: GST/HST credit
+Scam type: Text message
+Description
+Scammer sends a text message claiming to be the Canada Revenue Agency (CRA) to gain access to your CRA accounts. Message will say there is an error with your account which will need to be updated. You are asked to text back "HELP" and then may be asked to provide personal information.
+What to do
+Do not click on the link or reply to the message
+Do not send any personal or financial information
+Scam types: Text message | Email | Phone
+Description
+Phishing scam impersonating the Canada Revenue Agency (CRA) to offer fake refunds to Canadians. Scammers will use a fake CRA email address or phone number to offer a refund. The message says the CRA owes you a refund and will ask you to click on a link to provide:
+Personal information such as your social insurance number, date of birth or your name
+Online banking information to accept the refund by e-transfer
+What to do
+Do not click any links or reply to the message
+Do not send any personal or financial information
+Charity-related and donation scams
+Find details and examples of some of the latest charity-related fraud and donation scams. You can view all scams or use the filter to find a specific scam type.
+Filter by scam type options (such as different ways to be scammed by or other situations)
+Scam types
+All
+Identity theft
+Phone call
+Email
+Text message
+Instant message
+Website
+Letter
+Scam type options: out of
+Scam type: Phone | Email | Text message | Instant message | Letter
+Description
+Scammers are pretending to be from a real registered charity or asking you to donate to a fake charity to collect money or your personal and financial information.
+You may also be offered a donation receipt for more money than you actually gave, which is called a donation tax shelter scheme.
+What to do
+Do not share any personal or financial information
+Confirm that the organization is a registered charity or another type of qualified donee by checking our lists:
+Find a registered charity
+Find another type of qualified donee
+Report fraud to your local police and the Canadian Anti-Fraud Centre
+Report suspected donation-related scams or other non-compliance to the CRA by submitting a lead to the Leads Program
+Refer to the CRA’s information: Avoid donation-related scams
+Scam type: Phone | Email | Text message | Instant message | Letter
+Description
+Scammers make a donation to a charity by cheque, then contact the charity afterwards pretending they made a mistake by donating too much, typically saying they accidentally added an extra digit. For example, they donated $2000 instead of $200. Then, the scammer asks for the initial $2000 donation amount to be refunded.
+The scammer could instead proceed to ask for only the difference back ($1800 in this example), and donate the smaller $200 donation amount to make the scam more convincing. If the initial $2000 donation transaction is then stopped by the scammer, they will have scammed the difference between the donation amounts.
+Warning signs for charities include someone:
+pretending an amount donated was a mistake, often with elaborate stories of financial impacts and worry to evoke and exploit empathy
+panicking about a donation and requesting a prompt refund
+What to do
+Allow enough time (for example, 1 week) for transactions to complete to avoid scammers attempting to request a refund prematurely
+Avoid refunding the donation, since a registered charity cannot usually return a donor's donation
+Report fraud to your local police and the Canadian Anti-Fraud Centre
+Report suspected donation-related scams or other non-compliance to the CRA by submitting a lead to the Leads Program
+Scam type: Phone | Email | Text message | Instant message | Letter
+Description
+Following an emergency or disaster, scammers are pretending to fundraise money as part of relief or aid efforts. They may even set up an illegitimate business or organization with a website to be more convincing.
+What to do
+Confirm that the organization is a registered charity or another type of qualified donee by checking our lists:
+Find a registered charity
+Find another type of qualified donee
+Refine your search by using the CRA’s search tips for the List of Charities
+Follow the CRA’s tips for how to avoid donation-related scams
+Report fraud to your local police and the Canadian Anti-Fraud Centre
+Report suspected donation-related scams or other non-compliance to the CRA by submitting a lead to the Leads Program
+Refer to the CRA’s information: Donate to disaster or emergency relief
+Page details
+2026-11-13

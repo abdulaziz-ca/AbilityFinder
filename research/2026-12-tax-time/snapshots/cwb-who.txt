@@ -1,0 +1,111 @@
+URL: https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-45300-canada-workers-benefit-cwb/who-is-eligible.html
+Final URL: https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-45300-canada-workers-benefit-cwb/who-is-eligible.html
+Read: 2026-12-28 (local clock)
+HTTP: 200
+
+Who is eligible
+Federal: Line 45300
+Tax year: 2025| Prior tax years: 2024 and earlier
+Depending on your income and other circumstances, you may be eligible for the Canada Workers Benefit (CWB).
+On this page
+Basic amount eligibility
+Disability supplement eligibility
+Basic amount eligibility
+You are eligible for the basic amount of the CWB if you meet all the following conditions:
+Earn working income and your net income is below the net income level set for your province or territory of residence
+Net income level set for your province or territory of residence
+Net income level where the recipient is not eligible to receive the Canada workers benefit – 2025 tax year – Canada workers benefit
+|
+| Canada (excluding Alberta, Quebec, and Nunavut)
+| Quebec
+| Nunavut
+| Alberta
+| Family with children
+| $49,393
+| $41,048.90
+| $67,365
+| $50,232
+| Family without children
+| $49,393
+| $51,504.09
+| $67,365
+| $50,232
+| Single with children
+| $49,393
+| $24,561.56
+| $67,365
+| $50,232
+| Single without children
+| $37,742
+| $33,230.35
+| $67,367
+| $37,826
+For residents of Canada, including residents of Alberta and Nunavut, but excluding residents of Quebec:
+Family refers to single parents (including separated, divorced and widowed parents), and married or common-law couples with or without eligible dependants
+Single refers to single individuals (including separated, divorced and widowed individuals) with no eligible dependents
+For residents of Quebec:
+Family with children refers to married or common-law couples with eligible dependents
+Family without children refers to married or common-law without eligible dependents
+Single with children refers to single individuals (including separated, divorced and widowed individuals) with eligible dependents
+Single without children refers to single individuals (including separated, divorced and widowed individuals) without eligible dependents
+Are a resident of Canada throughout the year
+Are 19 years of age or older on December 31, or you live with your spouse or common-law partner or your child
+You are not eligible for the CWB if any of the following applies:
+Are enrolled as a full-time student at a designated educational institution for more than 13 weeks in the year unless, on December 31, you have an eligible dependant
+Are confined to a prison or similar institution for a period of at least 90 days during the year
+Do not have to pay tax in Canada because you are an officer or servant of another country, such as a diplomat, or you are a family member or employee of that person
+Who an eligible spouse or common-law partner is
+For CWB purposes, an eligible spouse is someone who meets all the following conditions:
+Lives with you as your spouse or common-law partner on December 31 (or, if they died after June 30, 2025, they were your cohabiting spouse or common-law partner on the date of death and you were not the cohabiting spouse or common-law partner of another individual on December 31, 2025)
+Is a resident of Canada throughout the year
+Your spouse or common-law partner is not an eligible spouse for the CWB purposes if any of the following applies:
+Are enrolled as a full-time student at a designated educational institution for more than 13 weeks in the year unless, on December 31, they have an eligible dependant
+Are confined to a prison or similar institution for a period of at least 90 days during the year
+Do not have to pay tax in Canada because they are an officer or servant of another country, such as a diplomat, or are a family member or employee of such a person
+Who an eligible dependant is
+For CWB purposes, an eligible dependant has to meet all of the following conditions:
+Is your or your spouse's or common-law partner's child
+Note: For the purposes of this claim, a child includes a person under your custody and control who was wholly dependent on you for support. A child you lived with and cared for under kinship or close relationship program (of the federal government, a provincial or territorial government or an Indigenous governing body), can still be an eligible dependant, even if you received payments under that program, as long as the payments were not a children's special allowance for that child.
+Is under 19 years of age and lives with you on December 31
+Is not eligible for the CWB
+Disability supplement eligibility
+You may be eligible for the disability supplement of the CWB if you meet all of the following conditions:
+You are eligible for the disability tax credit and have an approved Form T2201, Disability Tax Credit Certificate, on file with the Canada Revenue Agency
+Your net income is below the net income level set for your province or territory of residence
+Net income level set for your province or territory of residence
+Net income level where the recipient is not eligible to receive the disability supplement – 2025 tax year – Disability supplement
+|
+| Canada (excluding Alberta, Quebec, and Nunavut)
+| Quebec
+| Nunavut
+| Alberta
+| Family with children
+| $55,009
+| $45,305.45
+| $75,165
+| $55,852
+| Family without children
+| $55,009
+| $55,760.64
+| $75,165
+| $55,852
+| Single with children
+| $55,009
+| $28,818.11
+| $75,165
+| $55,852
+| Single without children
+| $43,360
+| $37,486.90
+| $75,157
+| $43,446
+For residents of Canada, including residents of Alberta and Nunavut, but excluding residents of Quebec:
+Family refers to single parents (including separated, divorced and widowed parents), and married or common-law couples with or without eligible dependants
+Single refers to single individuals (including separated, divorced and widowed individuals) with no eligible dependents
+For residents of Quebec:
+Family with children refers to married or common-law couples with eligible dependents
+Family without children refers to married or common-law without eligible dependents
+Single with children refers to single individuals (including separated, divorced and widowed individuals) with eligible dependents
+Single without children refers to single individuals (including separated, divorced and widowed individuals) without eligible dependents
+Page details
+2026-04-08

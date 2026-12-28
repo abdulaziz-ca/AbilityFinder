@@ -1,0 +1,284 @@
+SOURCE: https://manuals.alberta.ca/dia-policy-manual/
+FINAL URL: https://manuals.alberta.ca/dia-policy-manual/
+READ: 2026-12-28
+
+
+## Table of contents
+- 
+ DIA Program Policy
+- 
+ General Program Information
+- 
+ Overview
+ </dia-policy-manual/aish-adap-program-policy/general-program-information/overview/>
+- 
+ Definitions
+ </dia-policy-manual/aish-adap-program-policy/general-program-information/definitions/>
+- 
+ POPA and Confidentiality
+ </dia-policy-manual/aish-adap-program-policy/general-program-information/popa-and-confidentiality/>
+- 
+ Alternative Communications
+ </dia-policy-manual/aish-adap-program-policy/general-program-information/alternative-communications/>
+- 
+ Eligibility
+- 
+ Applying for AISH and ADAP
+ </dia-policy-manual/aish-adap-program-policy/eligibility/applying-for-aish-and-adap/>
+- 
+ Eligibility Criteria for AISH and ADAP
+ </dia-policy-manual/aish-adap-program-policy/eligibility/eligibility-criteria-for-aish-and-adap/>
+- 
+ Ordinarily Resident in Alberta
+ </dia-policy-manual/aish-adap-program-policy/eligibility/ordinarily-resident-in-alberta/>
+- 
+ Commencement Date
+ </dia-policy-manual/aish-adap-program-policy/eligibility/commencement-date/>
+- 
+ Maintaining Eligibility
+ </dia-policy-manual/aish-adap-program-policy/eligibility/maintaining-eligibility/>
+- 
+ Rapid Reinstatement
+ </dia-policy-manual/aish-adap-program-policy/eligibility/rapid-reinstatement/>
+- 
+ Temporary Admissions to Institutions and Residential Addiction Treatment Facilities
+ </dia-policy-manual/aish-adap-program-policy/eligibility/temporary-admissions-to-institutions-and-residential-addiction-treatment-facilities/>
+- 
+ Cohabiting Partners
+ </dia-policy-manual/aish-adap-program-policy/eligibility/cohabiting-partners/>
+- 
+ Sponsored Immigrants
+ </dia-policy-manual/aish-adap-program-policy/eligibility/sponsored-immigrants/>
+- 
+ ADAP Clients Accessing Training
+ </dia-policy-manual/aish-adap-program-policy/eligibility/adap-clients-accessing-training/>
+- 
+ Medical Review Panel
+ </dia-policy-manual/aish-adap-program-policy/eligibility/medical-review-panel/>
+- 
+ Income
+- 
+ Income
+ </dia-policy-manual/aish-adap-program-policy/income/income/>
+- 
+ Income Type Exemption Table
+ </dia-policy-manual/aish-adap-program-policy/income/income-type-exemption-table/>
+- 
+ AISH and ADAP Income Category Table
+ </dia-policy-manual/aish-adap-program-policy/income/aish-and-adap-income-category-table/>
+- 
+ Income Reporting
+ </dia-policy-manual/aish-adap-program-policy/income/income-reporting/>
+- 
+ Fully Exempted Income
+ </dia-policy-manual/aish-adap-program-policy/income/fully-exempted-income/>
+- 
+ Employment and Self-Employment Income
+ </dia-policy-manual/aish-adap-program-policy/income/employment-and-self-employment-income/>
+- 
+ Passive Business Income
+ </dia-policy-manual/aish-adap-program-policy/income/passive-business-income/>
+- 
+ Pension Income
+ </dia-policy-manual/aish-adap-program-policy/income/pension-income/>
+- 
+ Income Hardship Exemption
+ </dia-policy-manual/aish-adap-program-policy/income/income-hardship-exemption/>
+- 
+ Assets
+- 
+ Assets
+ </dia-policy-manual/aish-adap-program-policy/assets/assets/>
+- 
+ Determining the Value of Assets
+ </dia-policy-manual/aish-adap-program-policy/assets/determining-the-value-of-assets/>
+- 
+ Temporary Exemption of Assets
+ </dia-policy-manual/aish-adap-program-policy/assets/temporary-exemption-of-assets/>
+- 
+ Trusts
+ </dia-policy-manual/aish-adap-program-policy/assets/trusts/>
+- 
+ Government Payments
+ </dia-policy-manual/aish-adap-program-policy/assets/government-payments/>
+- 
+ Benefits
+- 
+ Core Benefits
+- 
+ Modified Living Allowance
+ </dia-policy-manual/aish-adap-program-policy/benefits/core-benefits/modified-living-allowance/>
+- 
+ Living Allowance
+ </dia-policy-manual/aish-adap-program-policy/benefits/core-benefits/living-allowance/>
+- 
+ Child Benefit
+ </dia-policy-manual/aish-adap-program-policy/benefits/core-benefits/child-benefit/>
+- 
+ Health Benefits
+- 
+ Alberta Adult Health Benefit
+ </dia-policy-manual/aish-adap-program-policy/benefits/health-benefits/alberta-adult-health-benefit/>
+- 
+ Enduring Health Benefits
+ </dia-policy-manual/aish-adap-program-policy/benefits/health-benefits/enduring-health-benefits/>
+- 
+ Ambulance
+ </dia-policy-manual/aish-adap-program-policy/benefits/health-benefits/ambulance/>
+- 
+ Dental Services
+ </dia-policy-manual/aish-adap-program-policy/benefits/health-benefits/dental-services/>
+- 
+ Essential Diabetic Supplies
+ </dia-policy-manual/aish-adap-program-policy/benefits/health-benefits/essential-diabetic-supplies/>
+- 
+ Optical Services
+ </dia-policy-manual/aish-adap-program-policy/benefits/health-benefits/optical-services/>
+- 
+ Prescription Drugs
+ </dia-policy-manual/aish-adap-program-policy/benefits/health-benefits/prescription-drugs/>
+- 
+ Requesting Additional Health Benefits and Health Benefits Exception Committee (HBEC)
+ </dia-policy-manual/aish-adap-program-policy/benefits/health-benefits/requesting-additional-health-benefits-and-health-benefits-exception-committee-hbec/>
+- 
+ Personal Benefits
+- 
+ Personal Benefits
+ </dia-policy-manual/aish-adap-program-policy/benefits/personal-benefits/personal-benefits/>
+- 
+ Child Care
+ </dia-policy-manual/aish-adap-program-policy/benefits/personal-benefits/child-care/>
+- 
+ Children’s School Expenses
+ </dia-policy-manual/aish-adap-program-policy/benefits/personal-benefits/children-s-school-expenses/>
+- 
+ Emergency
+ </dia-policy-manual/aish-adap-program-policy/benefits/personal-benefits/emergency/>
+- 
+ Employment and Training Supports
+ </dia-policy-manual/aish-adap-program-policy/benefits/personal-benefits/employment-and-training-supports/>
+- 
+ Escaping Abuse
+ </dia-policy-manual/aish-adap-program-policy/benefits/personal-benefits/escaping-abuse/>
+- 
+ Establishing a New Residence
+ </dia-policy-manual/aish-adap-program-policy/benefits/personal-benefits/establishing-a-new-residence/>
+- 
+ Funeral Benefits
+ </dia-policy-manual/aish-adap-program-policy/benefits/personal-benefits/funeral-benefits/>
+- 
+ Infant Care
+ </dia-policy-manual/aish-adap-program-policy/benefits/personal-benefits/infant-care/>
+- 
+ Moving
+ </dia-policy-manual/aish-adap-program-policy/benefits/personal-benefits/moving/>
+- 
+ Requesting Additional Personal Benefits
+ </dia-policy-manual/aish-adap-program-policy/benefits/personal-benefits/requesting-additional-personal-benefits/>
+- 
+ Remote Community
+ </dia-policy-manual/aish-adap-program-policy/benefits/personal-benefits/remote-community/>
+- 
+ Special Goods and Services
+- 
+ Special Goods and Services
+ </dia-policy-manual/aish-adap-program-policy/benefits/personal-benefits/special-goods-and-services/special-goods-and-services/>
+- 
+ Medical Supplies
+ </dia-policy-manual/aish-adap-program-policy/benefits/personal-benefits/special-goods-and-services/medical-supplies/>
+- 
+ Medical Equipment
+ </dia-policy-manual/aish-adap-program-policy/benefits/personal-benefits/special-goods-and-services/medical-equipment/>
+- 
+ Maintenance of Equipment
+ </dia-policy-manual/aish-adap-program-policy/benefits/personal-benefits/special-goods-and-services/maintenance-of-equipment/>
+- 
+ Special Diets
+ </dia-policy-manual/aish-adap-program-policy/benefits/personal-benefits/special-goods-and-services/special-diets/>
+- 
+ Specialized Clothing
+ </dia-policy-manual/aish-adap-program-policy/benefits/personal-benefits/special-goods-and-services/specialized-clothing/>
+- 
+ Service Animal
+ </dia-policy-manual/aish-adap-program-policy/benefits/personal-benefits/special-goods-and-services/service-animal/>
+- 
+ Medical Alert Service
+ </dia-policy-manual/aish-adap-program-policy/benefits/personal-benefits/special-goods-and-services/medical-alert-service/>
+- 
+ Travel
+ </dia-policy-manual/aish-adap-program-policy/benefits/personal-benefits/travel/>
+- 
+ Prenatal Needs Benefit
+ </dia-policy-manual/aish-adap-program-policy/benefits/personal-benefits/prenatal-needs-benefit/>
+- 
+ Transition Benefit
+ </dia-policy-manual/aish-adap-program-policy/benefits/personal-benefits/transition-benefit/>
+- 
+ Benefit Rate Adjustments
+ </dia-policy-manual/aish-adap-program-policy/benefits/benefit-rate-adjustments/>
+- 
+ Rounding Benefits
+ </dia-policy-manual/aish-adap-program-policy/benefits/rounding-benefits/>
+- 
+ Appeals
+- 
+ Notice of Decision
+ </dia-policy-manual/aish-adap-program-policy/appeals/notice-of-decision/>
+- 
+ Appealing a Decision
+ </dia-policy-manual/aish-adap-program-policy/appeals/appealing-a-decision/>
+- 
+ Administrative Review
+ </dia-policy-manual/aish-adap-program-policy/appeals/administrative-review/>
+- 
+ Citizen Appeal Panel and Medical Appeal Panel
+ </dia-policy-manual/aish-adap-program-policy/appeals/citizen-appeal-panel-and-medical-appeal-panel/>
+- 
+ After the Appeal Hearing
+ </dia-policy-manual/aish-adap-program-policy/appeals/after-the-appeal-hearing/>
+- 
+ Limits to the Appeal Panel’s Authority
+ </dia-policy-manual/aish-adap-program-policy/appeals/limits-to-the-appeal-panel-s-authority/>
+- 
+ Underpayments
+ </dia-policy-manual/aish-adap-program-policy/underpayments/>
+- 
+ Overpayments
+- 
+ Assessing an Overpayment
+ </dia-policy-manual/aish-adap-program-policy/overpayments/assessing-an-overpayment/>
+- 
+ Exempting the Requirement to Repay an Assessed Overpayment
+ </dia-policy-manual/aish-adap-program-policy/overpayments/exempting-the-requirement-to-repay-an-assessed-overpayment/>
+- 
+ Overpayments as a Result of Retroactive Payments
+ </dia-policy-manual/aish-adap-program-policy/overpayments/overpayments-as-a-result-of-retroactive-payments/>
+- 
+ Notice of Overpayment
+ </dia-policy-manual/aish-adap-program-policy/overpayments/notice-of-overpayment/>
+- 
+ Voluntary Repayment of an Overpayment
+ </dia-policy-manual/aish-adap-program-policy/overpayments/voluntary-repayment-of-an-overpayment/>
+- 
+ Debts & Recovery
+- 
+ Determination of Debt
+ </dia-policy-manual/aish-adap-program-policy/debts-recovery/determination-of-debt/>
+- 
+ Recovery of a Debt
+ </dia-policy-manual/aish-adap-program-policy/debts-recovery/recovery-of-a-debt/>
+- 
+ Personal Representatives
+- 
+ Personal Representatives
+ </dia-policy-manual/aish-adap-program-policy/personal-representatives/personal-representatives/>
+- 
+ Resources for Financial Administrators
+ </dia-policy-manual/aish-adap-program-policy/personal-representatives/resources-for-financial-administrators/>
+- 
+ News and Updates (Program Policy)
+ </dia-policy-manual/news-and-updates-program-policy/>
+- 
+ Tools and Resources
+ </dia-policy-manual/tools-and-resources/>
+ 

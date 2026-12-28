@@ -1,0 +1,390 @@
+SOURCE: https://manuals.alberta.ca/dia-policy-manual/aish-adap-program-policy/benefits/core-benefits/modified-living-allowance/
+FINAL URL: https://manuals.alberta.ca/dia-policy-manual/aish-adap-program-policy/benefits/core-benefits/modified-living-allowance/
+READ: 2026-12-28
+VERSIONS LISTED: Jan 01, 2027, Jul 24, 2026, Jul 02, 2026, Mar 26, 2026, Jan 01, 2025, Jul 26, 2024
+
+===== LATEST VERSION (Last updated on Jan 01, 2027) =====
+
+## Modified Living Allowance
+AUTHORITY
+Assured Income for the Severely Handicapped Act, sections 3.01(2) and 3.03(2) <https://kings-printer.alberta.ca/1266.cfm?page=A45p1.cfm&leg_type=Acts&isbncln=9780779850990&display=html>
+Assured Income for the Severely Handicapped General Regulation, sections 1(2)(c), 7(1)(b) and 9 <https://kings-printer.alberta.ca/1266.cfm?page=2026_096.cfm&leg_type=Regs&isbncln=9780779862221&display=html>
+INTENT
+To provide a modified living allowance to clients who live in a facility.
+POLICY
+AISH and ADAP provide a monthly modified living allowance consisting of a personal allowance and an accommodation rate to assist clients living in a facility. The modified living allowance may be reduced if a client and their cohabiting partner have non-exempt income </dia-policy-manual/aish-adap-program-policy/income/income/>.
+AISH and ADAP clients receiving a modified living allowance are eligible for health benefits and personal benefits, providing that the eligibility criteria for these benefits are met. The eligibility criteria for personal benefits for clients who reside in a facility also includes that:
+- the benefit is not provided by the facility, or
+- an additional fee is charged by the facility for the benefit.
+The personal allowance portion of the modified living allowance is provided directly to the client. The accommodation portion of the modified living allowance is provided directly to the facility. The director may determine that it is appropriate for the accommodation portion to be provided directly to the client if:
+- the client receives non-exempt income from other sources that result in the AISH or ADAP monthly benefit amount being less than the client’s actual accommodation charge; and
+- it has been confirmed that the client does not have rental arrears owing to the facility.
+Facilities
+Applicants or clients residing in the following facilities may be eligible to receive a modified living allowance:
+- Type A or Type B Continuing Care Homes as defined in the Continuing Care Act <https://kings-printer.alberta.ca/1266.cfm?page=C26P7.cfm&leg_type=Acts&isbncln=9780779843930&display=html>; 
+- Spaces in approved hospitals as defined in the Provincial Health Agencies Act <https://kings-printer.alberta.ca/1266.cfm?page=P32p5.cfm&leg_type=Acts&isbncln=9780779860111&display=html> in which a person receives similar care as received in a continuing care home that is not designated as a facility under the Mental Health Act Forms and Designation Regulation <https://kings-printer.alberta.ca/1266.cfm?page=2004_136.cfm&leg_type=Regs&isbncln=9780779859672&display=html>; or
+Note
+This includes situations where an applicant or client is admitted to an approved hospital from a facility and the operator is holding the bed or where the client is waiting for an approved facility bed and a per diem rate is charged.
+- Spaces in a residential facility approved by AISH or ADAP in exceptional circumstances when an applicant or client has unique care needs.
+The following residential facilities have been approved by AISH and ADAP:
+- Everglades Special Care Lodge (Parkland County);
+- Kentwood Place (Red Deer); and
+- Ridgestone Lodge (Black Diamond).
+Approved Hospitals, Type A Continuing Care Homes and Type B Continuing Care Homes in Alberta are identified on the Assisted Living Navigation Portal <https://alnavigator.alberta.ca/find-your-care>
+Clients Requiring Alternate Level of Care 
+AISH and ADAP clients who are living in an approved hospital but deemed to no longer require hospital services are considered to require an alternate level of care and are usually awaiting a move into a Type A or Type B Continuing Care Home and are charged an Alternate Level of Care Accommodation Charge authorized under the Insured Hospital Services Regulation. The Alternate Level of Care Accommodation Charge is the shared room rate set under the Continuing Care Act <https://kings-printer.alberta.ca/1266.cfm?page=C26P7.cfm&leg_type=Acts&isbncln=9780779843930&display=html>.
+Clients requiring an alternate level of care are eligible to receive a personal allowance and an accommodation rate. The actual amount of the accommodation rate is provided directly to the approved hospital. See B. Accommodation Rate below for more information.
+Note
+Clients residing in an approved hospital who are not being charged to stay there, and who refuse to transfer to a continuing care home or to be discharged to the community, will receive the modified personal allowance instead of the AISH or ADAP living allowance </dia-policy-manual/aish-adap-program-policy/benefits/core-benefits/living-allowance/> and will not be issued an accommodation rate. A decision made by the Director determining that the client is refusing to transfer or be discharged is not appealable. 
+Rates
+The modified living allowance consists of the following rates: A personal allowance rate set under the AISH General Regulation and an accommodation room rate set under the Continuing Care Act <https://kings-printer.alberta.ca/1266.cfm?page=C26P7.cfm&leg_type=Acts&isbncln=9780779843930&display=html>.
+A. Personal Allowance Rate
+Monthly rate of $381.
+ | 
+Rate History – Personal Allowance
+ | 
+$381
+January 1, 2027
+ | 
+$373
+January 1, 2026
+ | 
+$365
+January 1, 2025
+ | 
+$357
+January 1, 2024
+ | 
+$342
+January 1, 2023
+ | 
+$322
+January 1, 2019 
+ | 
+$315
+April 1, 2007
+ | 
+$265
+January 1, 2006
+ | 
+$175
+May 1, 1988
+ | 
+$52
+October 1, 1981 
+ | 
+$44
+April 1, 1981
+ | 
+$40
+October 1, 1980
+ | 
+$36
+April 1, 1980 
+ | 
+ $35
+November 1, 1979 
+ | 
+ | 
+B. Accommodation Rate
+ The accommodation rate that may be provided for a private or shared room is the actual amount payable up to the maximum accommodation rate charge.
+1. Private Rate
+Monthly rate of $2,527 or daily per diem rate of $83.05.
+ | 
+Rate History – Private Room Rate
+ | 
+$2,527 ($83.05 daily) 
+August 1, 2026
+ | 
+$2,482 ($81.60 daily) 
+April 1, 2026
+ | 
+$2,433 ($80.00 daily) 
+August 1, 2025
+ | 
+$2,366 ($77.80 daily) 
+August 1, 2024
+ | 
+$2,286 ($74.95 daily) 
+October 1, 2023
+ | 
+$2,201 ($72.35 daily) 
+November 1, 2022
+ | 
+$2,132 ($70.10 daily)
+July 1, 2021
+ | 
+$2,120 ($69.70 daily)
+October 1, 2020
+ | 
+$2,074 ($68.00 daily)
+July 1, 2019
+ | 
+$2,036 ($66.95 daily)
+July 1, 2018
+ | 
+$1,992 ($65.50 daily)
+July 1, 2017
+ | 
+$1,950 ($64.10 daily)
+July 1, 2016
+ | 
+$1,893 ($62.24 daily)
+July 1, 2015
+ | 
+$1,839 ($60.24 daily)
+July 1, 2014
+ | 
+$1,785 ($58.70 daily)
+January 1, 2013
+ | 
+$1,700 ($55.90 daily)
+February 1, 2011
+ | 
+$1,650 ($54.25 daily)
+November 1, 2008
+ | 
+$1,544 ($50.75 daily)
+October 1, 2007
+ | 
+$1,469 ($48.30 daily)
+August 1, 2003
+ | $992 ($32.60 daily)
+January 1, 2002
+ | 
+No other increases since 1994 
+ | 
+ | 
+ | 
+The private room rate is issued to clients who are residents of:
+- Type A Continuing Care Home;
+- Type B continuing Care Home;
+- Approved hospitals (when a daily rate is charged); or
+- One of the three residences approved by AISH or ADAP listed above.
+2. Shared Rate
+Monthly rate of $2,186 or daily per diem rate of $71.85.
+ | 
+Rate History – Shared Room Rate
+ | 
+$2,186 ($71.85 daily) 
+August 1, 2026
+ | 
+$2,148 ($70.60 daily) 
+April 1, 2026
+ | 
+2,105 ($69.20 daily) 
+August 1, 2025
+ | 
+$2,047 ($67.30 daily) 
+August 1, 2024
+ | 
+$1,974 ($64.85 daily) 
+October 1, 2023
+ | 
+ | 
+ | 
+The shared room rate is issued to clients who are in an approved hospital and are being charged an Alternate Level of Care accommodation charge.
+Modified Living Allowance Amounts Provided for the Month a Client Enters a Facility
+Commencement
+When an applicant being commenced lives in a facility, the personal allowance and appropriate accommodation rates (actual amount payable up to the maximum accommodation charge for a private or shared room) are issued for the entire month regardless of the date of the commencement.
+Client Transfers to Facility on the First Day of the Month
+When a client transfers into a facility on the first day of the month and the living allowance has not already been provided for the month, the personal allowance and appropriate accommodation rates (actual amount payable up to the maximum accommodation charge for a private or shared room) are issued for the entire month.
+Client Transfers to Facility After the First Day of the Month
+When a client transfers into a facility after the first day of the month and the living allowance has already been provided for the month, the per diem accommodation rate (actual amount payable up to the maximum accommodation charge for a private or shared room) is issued for the remainder of days in the month. The personal allowance is not issued because the client has already received the living allowance.
+Allowing clients to receive both the living allowance and the per diem accommodation rate recognizes that the client may have expenses from before they moved into the facility e.g., a rent payment.
+Note
+When issuing a prorated accommodation amount based on the appropriate per diem accommodation rate multiplied by the number of days left in the month, the accommodation amount is paid out in dollars and cents (not rounded up to the nearest dollar).
+In the following months, the personal allowance and appropriate accommodation rates are issued for the entire month.
+Income Hardship Exemption
+A financial hardship income exemption </dia-policy-manual/aish-adap-program-policy/income/income-hardship-exemption/> may be available when an applicant or client and their cohabiting partner are separated due to one partner residing in a facility.
+ 
+
+===== PREVIOUS VERSION (Last updated on Jul 24, 2026) =====
+
+ Last updated: 07/24/2026 (Not Latest)
+## Modified Living Allowance
+AUTHORITY
+Assured Income for the Severely Handicapped Act, sections 3.01(2) and 3.03(2) <https://kings-printer.alberta.ca/1266.cfm?page=A45p1.cfm&leg_type=Acts&isbncln=9780779850990&display=html>
+Assured Income for the Severely Handicapped General Regulation, sections 1(2)(c), 7(1)(b) and 9 <https://kings-printer.alberta.ca/1266.cfm?page=2026_096.cfm&leg_type=Regs&isbncln=9780779862221&display=html>
+INTENT
+To provide a modified living allowance to clients who live in a facility.
+POLICY
+AISH and ADAP provide a monthly modified living allowance consisting of a personal allowance and an accommodation rate to assist clients living in a facility. The modified living allowance may be reduced if a client and their cohabiting partner have non-exempt income </dia-policy-manual/aish-adap-program-policy/income/income/>.
+AISH and ADAP clients receiving a modified living allowance are eligible for health benefits and personal benefits, providing that the eligibility criteria for these benefits are met. The eligibility criteria for personal benefits for clients who reside in a facility also includes that:
+- the benefit is not provided by the facility, or
+- an additional fee is charged by the facility for the benefit.
+The personal allowance portion of the modified living allowance is provided directly to the client. The accommodation portion of the modified living allowance is provided directly to the facility. The director may determine that it is appropriate for the accommodation portion to be provided directly to the client if:
+- the client receives non-exempt income from other sources that result in the AISH or ADAP monthly benefit amount being less than the client’s actual accommodation charge; and
+- it has been confirmed that the client does not have rental arrears owing to the facility.
+Facilities
+Applicants or clients residing in the following facilities may be eligible to receive a modified living allowance:
+- Type A or Type B Continuing Care Homes as defined in the Continuing Care Act <https://kings-printer.alberta.ca/1266.cfm?page=C26P7.cfm&leg_type=Acts&isbncln=9780779843930&display=html>; 
+- Spaces in approved hospitals as defined in the Provincial Health Agencies Act <https://kings-printer.alberta.ca/1266.cfm?page=P32p5.cfm&leg_type=Acts&isbncln=9780779860111&display=html> in which a person receives similar care as received in a continuing care home that is not designated as a facility under the Mental Health Act Forms and Designation Regulation <https://kings-printer.alberta.ca/1266.cfm?page=2004_136.cfm&leg_type=Regs&isbncln=9780779859672&display=html>; or
+Note
+This includes situations where an applicant or client is admitted to an approved hospital from a facility and the operator is holding the bed or where the client is waiting for an approved facility bed and a per diem rate is charged.
+- Spaces in a residential facility approved by AISH or ADAP in exceptional circumstances when an applicant or client has unique care needs.
+The following residential facilities have been approved by AISH and ADAP:
+- Everglades Special Care Lodge (Parkland County);
+- Kentwood Place (Red Deer); and
+- Ridgestone Lodge (Black Diamond).
+Approved Hospitals, Type A Continuing Care Homes and Type B Continuing Care Homes in Alberta are identified on the Assisted Living Navigation Portal <https://alnavigator.alberta.ca/find-your-care>
+Clients Requiring Alternate Level of Care 
+AISH and ADAP clients who are living in an approved hospital but deemed to no longer require hospital services are considered to require an alternate level of care and are usually awaiting a move into a Type A or Type B Continuing Care Home and are charged an Alternate Level of Care Accommodation Charge authorized under the Insured Hospital Services Regulation. The Alternate Level of Care Accommodation Charge is the shared room rate set under the Continuing Care Act <https://kings-printer.alberta.ca/1266.cfm?page=C26P7.cfm&leg_type=Acts&isbncln=9780779843930&display=html>.
+Clients requiring an alternate level of care are eligible to receive a personal allowance and an accommodation rate. The actual amount of the accommodation rate is provided directly to the approved hospital. See B. Accommodation Rate below for more information.
+Note
+Clients residing in an approved hospital who are not being charged to stay there, and who refuse to transfer to a continuing care home or to be discharged to the community, will receive the modified personal allowance instead of the AISH or ADAP living allowance </dia-policy-manual/aish-adap-program-policy/benefits/core-benefits/living-allowance/> and will not be issued an accommodation rate. A decision made by the Director determining that the client is refusing to transfer or be discharged is not appealable. 
+Rates
+The modified living allowance consists of the following rates: A personal allowance rate set under the AISH General Regulation and an accommodation room rate set under the Continuing Care Act <https://kings-printer.alberta.ca/1266.cfm?page=C26P7.cfm&leg_type=Acts&isbncln=9780779843930&display=html>.
+A. Personal Allowance Rate
+Monthly rate of $373.
+ | 
+Rate History – Personal Allowance
+ | 
+$373
+January 1, 2026
+ | 
+$365
+January 1, 2025
+ | 
+$357
+January 1, 2024
+ | 
+$342
+January 1, 2023
+ | 
+$322
+January 1, 2019 
+ | $315
+April 1, 2007
+ | $265
+January 1, 2006
+ | $175
+May 1, 1988
+ | 
+$52
+October 1, 1981 
+ | $44
+April 1, 1981
+ | $40
+October 1, 1980
+ | 
+$36
+April 1, 1980 
+ | 
+$35
+November 1, 1979 
+ | 
+ | 
+ | 
+B. Accommodation Rate
+ The accommodation rate that may be provided for a private or shared room is the actual amount payable up to the maximum accommodation rate charge.
+1. Private Rate
+Monthly rate of $2,527 or daily per diem rate of $83.05.
+ | 
+Rate History – Private Room Rate
+ | 
+$2,527 ($83.05 daily) 
+August 1, 2026
+ | 
+$2,482 ($81.60 daily) 
+April 1, 2026
+ | 
+$2,433 ($80.00 daily) 
+August 1, 2025
+ | 
+$2,366 ($77.80 daily) 
+August 1, 2024
+ | 
+$2,286 ($74.95 daily) 
+October 1, 2023
+ | 
+$2,201 ($72.35 daily) 
+November 1, 2022
+ | 
+$2,132 ($70.10 daily)
+July 1, 2021
+ | 
+$2,120 ($69.70 daily)
+October 1, 2020
+ | 
+$2,074 ($68.00 daily)
+July 1, 2019
+ | 
+$2,036 ($66.95 daily)
+July 1, 2018
+ | 
+$1,992 ($65.50 daily)
+July 1, 2017
+ | 
+$1,950 ($64.10 daily)
+July 1, 2016
+ | 
+$1,893 ($62.24 daily)
+July 1, 2015
+ | 
+$1,839 ($60.24 daily)
+July 1, 2014
+ | 
+$1,785 ($58.70 daily)
+January 1, 2013
+ | 
+$1,700 ($55.90 daily)
+February 1, 2011
+ | 
+$1,650 ($54.25 daily)
+November 1, 2008
+ | 
+$1,544 ($50.75 daily)
+October 1, 2007
+ | 
+$1,469 ($48.30 daily)
+August 1, 2003
+ | $992 ($32.60 daily)
+January 1, 2002
+ | 
+No other increases since 1994 
+ | 
+ | 
+ | 
+The private room rate is issued to clients who are residents of:
+- Type A Continuing Care Home;
+- Type B continuing Care Home;
+- Approved hospitals (when a daily rate is charged); or
+- One of the three residences approved by AISH or ADAP listed above.
+2. Shared Rate
+Monthly rate of $2,186 or daily per diem rate of $71.85.
+ | 
+Rate History – Shared Room Rate
+ | 
+$2,186 ($71.85 daily) 
+August 1, 2026
+ | 
+$2,148 ($70.60 daily) 
+April 1, 2026
+ | 
+2,105 ($69.20 daily) 
+August 1, 2025
+ | 
+$2,047 ($67.30 daily) 
+August 1, 2024
+ | 
+$1,974 ($64.85 daily) 
+October 1, 2023
+ | 
+ | 
+ | 
+The shared room rate is issued to clients who are in an approved hospital and are being charged an Alternate Level of Care accommodation charge.
+Modified Living Allowance Amounts Provided for the Month a Client Enters a Facility
+Commencement
+When an applicant being commenced lives in a facility, the personal allowance and appropriate accommodation rates (actual amount payable up to the maximum accommodation charge for a private or shared room) are issued for the entire month regardless of the date of the commencement.
+Client Transfers to Facility on the First Day of the Month
+When a client transfers into a facility on the first day of the month and the living allowance has not already been provided for the month, the personal allowance and appropriate accommodation rates (actual amount payable up to the maximum accommodation charge for a private or shared room) are issued for the entire month.
+Client Transfers to Facility After the First Day of the Month
+When a client transfers into a facility after the first day of the month and the living allowance has already been provided for the month, the per diem accommodation rate (actual amount payable up to the maximum accommodation charge for a private or shared room) is issued for the remainder of days in the month. The personal allowance is not issued because the client has already received the living allowance.
+Allowing clients to receive both the living allowance and the per diem accommodation rate recognizes that the client may have expenses from before they moved into the facility e.g., a rent payment.
+Note
+When issuing a prorated accommodation amount based on the appropriate per diem accommodation rate multiplied by the number of days left in the month, the accommodation amount is paid out in dollars and cents (not rounded up to the nearest dollar).
+In the following months, the personal allowance and appropriate accommodation rates are issued for the entire month.
+Income Hardship Exemption
+A financial hardship income exemption </dia-policy-manual/aish-adap-program-policy/income/income-hardship-exemption/> may be available when an applicant or client and their cohabiting partner are separated due to one partner residing in a facility.
+ 

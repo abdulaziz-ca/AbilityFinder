@@ -3133,4 +3133,44 @@ html.v2 .ts-open .ic { width: 14px; height: 14px; }
   html.v2 .apps-list { border: 0; }
   html.v2 .apps-card, html.v2 .apps-card:first-child, html.v2 .apps-next { border: 1px solid #777; border-radius: 0; margin-bottom: 10pt; break-inside: avoid; }
 }
+
+/* Topic pages (topics.js): comparison table, expanders and source lists. */
+html.v2 main.topic-page { max-width: 780px; margin-inline: auto; }
+html.v2 .topic-page { max-width: 780px; margin-inline: auto; overflow-wrap: break-word; }
+html.v2 .topic-updated { color: var(--text-dim); margin: 8px 0; }
+html.v2 .topic-print { min-height: 44px; }
+html.v2 .topic-page .back-link { min-height: 44px; }
+html.v2 .topic-vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+html.v2 .topic-table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+html.v2 .topic-table th, html.v2 .topic-table td { text-align: left; vertical-align: top; padding: 12px; border-top: 1px solid var(--hair-2); line-height: 1.55; }
+html.v2 .topic-table thead th { border-top: 0; color: var(--text); font-size: 1.05rem; }
+html.v2 .topic-table tbody th { color: var(--text); font-weight: 600; }
+html.v2 .topic-table td { color: var(--text-dim); }
+html.v2 .topic-links { list-style: none; margin: 8px 0 0; padding: 0; }
+html.v2 .topic-page a { color: var(--accent-hi); }
+html.v2 .topic-links a, html.v2 .topic-links .linklike { display: inline-flex; align-items: center; min-height: 44px; text-align: left; overflow-wrap: anywhere; }
+html.v2 .topic-ticks { list-style: none; margin: 8px 0 0; padding: 0; }
+html.v2 .topic-ticks label { display: flex; align-items: flex-start; gap: 12px; min-height: 44px; padding: 10px 0; cursor: pointer; line-height: 1.55; }
+html.v2 .topic-ticks input { width: 22px; height: 22px; flex: none; margin: 1px 0 0; accent-color: var(--accent); }
+html.v2 .topic-cta { margin: 16px 0 0; }
+html.v2 .topic-cta a, html.v2 .topic-cta .linklike { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; text-align: left; }
+html.v2 .topic-more { margin-top: 8px; }
+html.v2 .topic-more > summary { min-height: 44px; padding: 10px 0; cursor: pointer; color: var(--accent-hi); }
+html.v2 .topic-sources > summary { color: var(--text-dim); font-size: 0.92rem; }
+@media (max-width: 640px) {
+  html.v2 .topic-table, html.v2 .topic-table tbody, html.v2 .topic-table tr, html.v2 .topic-table th, html.v2 .topic-table td { display: block; width: auto; }
+  html.v2 .topic-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  html.v2 .topic-table tr { border: 1px solid var(--hair-2); border-radius: 14px; margin-bottom: 12px; padding: 4px 14px; background: var(--panel); }
+  html.v2 .topic-table th, html.v2 .topic-table td { padding: 10px 0; }
+  html.v2 .topic-table tbody th { border-top: 0; }
+  html.v2 .topic-table td::before { content: attr(data-col); display: block; font-weight: 600; color: var(--text); }
+}
+@media print {
+  html.v2:has(.topic-page), html.v2[data-theme="light"]:has(.topic-page) { --bg: #fff; --bg-2: #fff; --panel: #fff; --panel-2: #fff; --text: #000; --text-dim: #111; --text-dimmer: #333; --accent: #000; --accent-hi: #000; --hair: #bbb; --hair-2: #999; --accent-line: #000; background: #fff; }
+  html.v2:has(.topic-page) body { background: #fff; color: #000; }
+  html.v2 .topic-page ul, html.v2 .topic-page .topic-table tr { background: #fff !important; }
+  html.v2 .topic-print, html.v2 .topic-page .back-link { display: none !important; }
+  html.v2 .topic-more::details-content { content-visibility: visible; display: block; }
+  html.v2 .topic-table tr, html.v2 .topic-page li { break-inside: avoid; }
+}
 /* === DESIGN V2 END === */

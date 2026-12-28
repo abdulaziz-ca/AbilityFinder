@@ -77,9 +77,13 @@ test('changelog is newest-first, has no future dates, and October review count m
   assert.equal(ctx.entries[2].date, '2026-12-28');
   assert.equal(ctx.entries[3].date, '2026-12-28');
   assert.equal(ctx.entries[4].date, '2026-12-28');
-  assert.equal(ctx.entries[5].date, '2026-10-22');
+  assert.equal(ctx.entries[5].date, '2026-12-28');
+  assert.equal(ctx.entries[6].date, '2026-12-28');
+  assert.equal(ctx.entries[7].date, '2026-10-22');
   assert.equal(ctx.entries[0].revision, undefined);
-  assert.equal(ctx.entries[1].revision, 16);
+  assert.equal(ctx.entries[1].revision, 17);
+  assert.equal(ctx.entries[2].revision, undefined);
+  assert.equal(ctx.entries[3].revision, 16);
   for (let i = 0; i < ctx.entries.length; i++) {
     assert.ok(ctx.entries[i].date <= '2026-12-28');
     if (i) assert.ok(ctx.entries[i-1].date >= ctx.entries[i].date, ctx.entries[i].text);
