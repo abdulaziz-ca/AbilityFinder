@@ -564,7 +564,7 @@ const BENEFIT_VALUES = {
   "abbotsford-prc-subsidy": { kind: "discount", note: "Pass plus 25% off listed programs; the pass price itself is not stated on the page." },
   "halton-split": { kind: "discount", note: "Part of the cost of bus tickets or monthly passes; the page does not give the amount" },
   "kingston-affordable-transit-pass": { kind: "discount", note: "Discounted monthly pass. The price is not published on the MFAP page." },
-  "niagara-transit-benefit-pass": { kind: "discount", note: "$50 a month for a monthly bus pass. The page does not give the regular price." },
+  "niagara-transit-benefit-pass": { kind: "discount", note: "$50 a month for a monthly bus pass. The Region says that is half the adult price of a 31-day pass." },
   "waterloo-ontario-renovates": { kind: "grant", excludeFromEstimate: true, note: "maximum $25,000 per dwelling for homeowner repairs as a fully forgivable loan and/or up to $25,000 for eligible accessibility modifications; accessibility funding includes a grant portion up to $5,000; maximum funding limits may be subject to change" },
   "waterloo-homemaking-support": { kind: "services", excludeFromEstimate: true, note: "light housekeeping, meal planning and preparation, and laundry; waitlist currently approximately 2–3 years except under special circumstances" },
   "waterloo-curbside-waste-support": { kind: "services", excludeFromEstimate: true, note: "assisted black and green cart set-out, or 30 garbage bag tags per year at no charge for approved medical-waste applicants" },
@@ -611,7 +611,7 @@ const BENEFIT_VALUES = {
   rdsp: { kind: "grant", annualMax: 4500, lifetimeMax: 90000,
     note: "in government grants & bonds; repayment rules apply" },
   "cwb-disability": { kind: "cash", annualMax: 843, note: "refundable top-up on your tax return" },
-  "cpp-disability": { kind: "cash", monthlyMin: 611, monthlyMax: 1741, annualMax: 20894 },
+  "cpp-disability": { kind: "cash", monthlyMax: 1741.2, annualMax: 20894.4 },
   "csg-disability": { kind: "grant", annualMax: 2800 },
   "csg-dse": { kind: "grant", annualMax: 20000 },
   "canadian-dental-care-plan": { kind: "coverage", excludeFromEstimate: true,
@@ -645,7 +645,7 @@ const BENEFIT_VALUES = {
     note: "A community access coordinator and an individual service plan to reduce social isolation" },
   "ab-special-needs-housing": { kind: "services", excludeFromEstimate: true,
     note: "Subsidized housing applied for through a local housing provider" },
-  "calgary-fair-entry": { kind: "discount", note: "transit $6.30–$63/mo by income band + lower-cost recreation" },
+  "calgary-fair-entry": { kind: "discount", note: "from January 1, 2027, transit $6.55–$65.50/mo by income band + lower-cost recreation" },
   "edmonton-fare-assistance": { kind: "discount", note: "Reduced-cost monthly Arc card ($35 or $50 depending on household income) + Leisure Access Pass" },
   // Municipal programs researched 2026-07-15 — figures from each city's own page.
   "reddeer-fee-assistance": { kind: "discount", note: "$34/mo transit pass + up to $200/yr recreation" },
@@ -776,11 +776,11 @@ const BENEFIT_DATES = {
     { kind: "opens", date: "2027-04-01", expected: true, label: "Expected to reopen", text: "The program is expected to reopen April 1, 2027." },
   ],
   "waterloo-ontario-renovates": [
-    { kind: "deadline", date: "2026-11-15", intake: true, conflict: ["2026-12-01"], label: "Apply by (the official dates differ)", text: "The fact sheet says to apply before November 15, 2026. It also says the deadline to submit an application is December 1, 2026. Check the current deadline with the Region." },
+    { kind: "deadline", date: "2026-11-15", conflict: ["2026-12-01"], label: "Apply by (the official dates differ)", text: "The fact sheet says to apply before November 15, 2026. It also says the deadline to submit an application is December 1, 2026. Check the current deadline with the Region." },
     { kind: "deadline", date: "2026-12-15", label: "Signed agreement needed", text: "You also need a signed agreement by December 15, 2026." },
   ],
   "ns-seniors-care-grant": [
-    { kind: "deadline", date: "2026-12-01", intake: true, label: "Apply by", text: "Listed application deadline: 1 December 2026." },
+    { kind: "deadline", date: "2026-12-31", intake: true, label: "Apply by", text: "Online: received by 4 pm on 31 December 2026. By mail: postmarked by 31 December 2026." },
   ],
   "ns-seniors-property-tax-rebate": [
     { kind: "deadline", date: "2026-12-31", intake: true, label: "Apply by", text: "Listed application deadline: 31 December 2026." },
@@ -803,9 +803,6 @@ const BENEFIT_DATES = {
   ],
   "bc-at-home-saet": [
     { kind: "ends", date: "2027-03-31", label: "SAET available until", text: "SAET stays available until March 31, 2027, or until your child transitions, whichever comes first." },
-  ],
-  "bc-dental-supplement": [
-    { kind: "ends", date: "2026-12", label: "Current adult $1,000 window ends", text: "The current $1,000 window runs January 2025 through December 2026. Unused room disappears in January 2027." },
   ],
   "leduc-subsidies": [
     { kind: "opens", date: "2027-01", label: "Recreation program reopens", text: "Leduc listed January 2027 for new Recreation Assistance Program applications." },
@@ -964,7 +961,7 @@ const BENEFIT_META = {
   "ns-rent-supplement": { difficulty: 3, effort: "Online application with income proof", wait: "2 to 3 months" },
   "ns-housing-repair-accessibility": { difficulty: 4, effort: "Detailed application, inspection and contractor quotes", wait: "1 to 3 days for emergency repairs; 3 to 12 months otherwise" },
   "ns-seniors-property-tax-rebate": { difficulty: 2, effort: "Paper form by mail or drop-off", wait: "8 to 10 weeks" },
-  "ns-seniors-care-grant": { difficulty: 2, effort: "Short online form; keep receipts", wait: "About 8 weeks" },
+  "ns-seniors-care-grant": { difficulty: 2, effort: "Online form; keep receipts", wait: "About 8 weeks" },
   "ns-harp": { difficulty: 2, effort: "Short online form", wait: "About 8 weeks" },
   "ns-family-pharmacare": { difficulty: 2, effort: "Online or paper form with supporting documents", wait: "1 to 2 weeks" },
   "ns-seniors-pharmacare": { difficulty: 2, effort: "Online or paper form with supporting documents", wait: "1 to 2 weeks" },
@@ -1343,14 +1340,14 @@ const BENEFIT_EXTRA = {
         "The CRA's eight functional categories are walking, dressing, feeding, speaking, hearing, vision, eliminating (bladder or bowel), and mental functions. Life-sustaining therapy is a separate route. Your practitioner documents the impairment and its effects; the CRA decides eligibility.",
     },
     confirm: "CRA approval after an authorized practitioner certifies that the impairment is prolonged and its effects meet an official DTC route",
-    taxNote: "The DTC is non-refundable — it only reduces income tax you owe. If your income is low, you can transfer it to a supporting spouse or parent instead, and the DTC approval still counts for the RDSP and the Canada Disability Benefit.",
+    taxNote: "The DTC is non-refundable — it only reduces income tax you owe. You may be able to transfer the unused amount to an eligible supporting family member (name them in Part A, question 2). DTC approval also counts for the RDSP and the Canada Disability Benefit.",
     denials: [
       "The practitioner described the diagnosis instead of your day-to-day limitations.",
       "A section of Form T2201 was left incomplete.",
       "Limitations weren't shown to be present all or almost all of the time (generally at least 90%).",
       "Not enough detail on how much longer everyday tasks take you than others.",
     ],
-    appeal: "Read the CRA decision letter and ask what information was missing. You may send additional medical information, request a review, or file a Notice of Objection within 90 days.",
+    appeal: "Read the CRA decision letter and ask what information was missing. You may send additional medical information, request a review, or file a Notice of Objection within 90 days of the date on the CRA’s notice of determination.",
     faqs: [
       { q: "Do I need a family doctor?", a: "Not always. A medical doctor or nurse practitioner can certify any impairment. Other practitioners can certify only the functional categories listed by the CRA, so check the official matrix before booking." },
       { q: "Does a diagnosis alone qualify me?", a: "No. Approval is about how much your condition limits daily functions, not the diagnosis name." },
@@ -1359,14 +1356,14 @@ const BENEFIT_EXTRA = {
     related: ["rdsp", "cdb-adult", "child-disability-benefit", "cwb-disability"],
   },
   "cpp-disability": {
-    confirm: "enough recent CPP contributions (usually 4 of the last 6 years) AND medical proof your disability is 'severe and prolonged' — it regularly stops you from any substantially gainful work",
-    taxNote: "CPP-D is taxable income and can reduce income-tested benefits (AISH, GIS, provincial assistance). Private long-term disability (LTD) insurers usually subtract it from what they pay you.",
+    confirm: "enough CPP contributions (usually 4 of the last 6 years, sometimes 3) AND medical proof your disability is 'severe and prolonged' — it regularly stops you from any substantially gainful work",
+    taxNote: "CPP-D is taxable income and can reduce income-tested benefits (AISH, GIS, provincial assistance). Your insurer may change your disability payments. Ask how CPP disability benefits affect your plan.",
     denials: [
       "The disability wasn't shown to stop you from working at any job on a regular basis, not just your former job.",
       "Not enough CPP contributions in the qualifying period.",
       "The medical report was thin — describe your worst days, not your best.",
     ],
-    appeal: "Request a reconsideration in writing within 90 days. If still denied, appeal to the Social Security Tribunal. Strong new medical evidence matters.",
+    appeal: "Request reconsideration within 90 days of receiving your decision letter. You can use My Service Canada Account. If you disagree with the new decision, you have 90 days to appeal to the Social Security Tribunal.",
     faqs: [
       { q: "Can I get CPP-D and the DTC?", a: "Yes — they're separate, and CPP-D can even support a DTC application." },
       { q: "What happens at 65?", a: "It automatically converts to your CPP retirement pension." },
@@ -1383,10 +1380,10 @@ const BENEFIT_EXTRA = {
       "Income or assets over the limit.",
       "The financial assessment did not meet the program rules.",
     ],
-    appeal: "Read Alberta's current decision and appeal information before acting; rules and routes can change during the AISH/ADAP transition.",
+    appeal: "Check whether you can appeal the decision. The deadline is 30 days. If you cannot meet it or missed it, you can ask for more time.",
     faqs: [
       { q: "Do I apply separately for ADAP?", a: "No. Alberta's current application assesses both AISH and ADAP and places eligible applicants in the program that fits." },
-      { q: "Do I need the DTC first?", a: "No, AISH is separate — but the DTC, CPP-D and RDSP are all worth applying for too." },
+      { q: "Do I need the DTC first?", a: "No, AISH is separate. But you and your partner must apply for other government benefits and income you may be eligible for." },
       { q: "How much will I receive?", a: "It depends on Alberta's current rules and your household. Use the official AISH/ADAP benefit estimator rather than relying on a general figure." },
     ],
     related: ["adap", "dtc", "cdb-adult", "cpp-disability", "aadl", "adult-health-benefit"],
@@ -1394,6 +1391,7 @@ const BENEFIT_EXTRA = {
   adap: {
     confirm: "a severe disability that significantly impedes employment continuously or episodically, plus Alberta's age, residency, status and financial rules",
     taxNote: "Alberta's combined assessment decides the current benefit and how household income or assets affect it. If you receive ADAP or AISH, Alberta requires you to report the outcome of your Canada Disability Benefit and/or Disability Tax Credit application, including the approved CDB amount or a denial.",
+    appeal: "Check whether you can appeal the decision. The deadline is 30 days. If you cannot meet it or missed it, you can ask for more time.",
     faqs: [
       { q: "Do I have to choose AISH or ADAP?", a: "No. Alberta's one application assesses both programs and places eligible applicants in the program that fits." },
       { q: "Can a fluctuating condition count?", a: "ADAP's official eligibility describes barriers that significantly impede employment continuously or episodically. Alberta makes the decision from the full application and medical report." },
@@ -1411,7 +1409,7 @@ const BENEFIT_EXTRA = {
     related: ["dtc"],
   },
   "cdb-adult": {
-    confirm: "DTC approval, age 18–64, a filed tax return, and income under the threshold",
+    confirm: "DTC approval, the age, residence and status rules, and filed 2025 returns. Payments decrease above the income threshold and may reach $0.",
     taxNote: "The Canada Disability Benefit is not taxable. If you receive AISH or ADAP, Alberta requires you to report the outcome of your CDB and/or DTC application, including the approved CDB amount or a denial.",
     faqs: [
       { q: "Do I need the DTC?", a: "Yes — get the DTC first; it's required." },
@@ -2467,7 +2465,7 @@ const BENEFITS = [
     },
     summary:
       "Limited funding for low- to moderate-income homeowners in Waterloo Region. It pays for eligible home repairs or accessibility changes for people with disabilities. It is a loan that is fully forgiven over 10 years. If accessibility changes are needed, up to $5,000 of the loan is a grant you do not repay.",
-    note: "The fact sheet gives different dates. Households must apply before November 15, 2026 and have a signed agreement by December 15, 2026. It also says the deadline to submit an application is December 1, 2026. Check the current deadline with the Region. Eligible households are added to the Ontario Renovates List. It works on a first come, first served basis.",
+    note: "Listed 2026 dates have passed. The fact sheet says apply before November 15, 2026, with a signed agreement by December 15, 2026. It also says the deadline to submit an application is December 1, 2026. Check the current deadline with the Region.",
     requires: ["waterlooRegion", "homeowner", "waterlooRenovatesEligibility"],
     eligibility: {
       mode: "all",
@@ -2502,19 +2500,23 @@ const BENEFITS = [
         "Gather every required document — the application will not be processed unless all required documents are received",
         "Submit the application by email, fax, mail or in person",
         "If eligible, wait for the Region to contact you by phone to arrange a home inspection",
-        "The fact sheet says apply before November 15, 2026 and have a signed agreement by December 15, 2026. It also says: Deadline to submit application is December 1, 2026. Check the current deadline with the Region",
+        "All listed 2026 dates have passed: apply before November 15, 2026, a deadline to submit of December 1, 2026, and a signed agreement by December 15, 2026. Check the current deadline with the Region",
       ],
       documents: [
         "Photo identification",
-        "Income verification",
+        "Proof of status in Canada for each household member",
+        "Proof of age for each household member, if another document does not show it",
+        "Bank verification of income and assets, and Notices of Assessment, for members 16 or older (not dependent full-time students living at home)",
         "A recent property assessment notice or property tax bill",
         "Proof of home insurance",
         "Proof that property taxes and mortgage payments are up to date",
       ],
       tips: [
         "The Region must receive all required documents, or it will not process your application.",
-        "The fact sheet says applications are accepted all year. 2026 funding is available after April 1, 2026, once the province confirms it.",
-        "The fact sheet gives different application dates. It says to apply before November 15, 2026. It also says the deadline to submit an application is December 1, 2026. You also need a signed agreement by December 15, 2026. Check the current deadline with the Region.",
+        "The Region accepts applications on an ongoing basis. 2026 funding is available after April 1, 2026, once the province confirms it.",
+        "The official dates differ. The application form says before December 1, 2026. The fact sheet says before November 15, 2026, and also lists December 1, 2026. Agreements were due December 15, 2026. Check the current deadline with the Region and ask which funding year applies.",
+        "Eligible households are added to the Ontario Renovates List. It works on a first come, first served basis.",
+        "Repair work must start within 120 days of approval.",
         "For emergencies such as heating problems or an urgent plumbing leak, call 519-575-4400.",
         "Apply by email at OntarioRenovates@regionofwaterloo.ca or by fax at 519-575-4026. You can also apply by mail or in person at 20 Weber St. E., Kitchener; 150 Main St., Cambridge; or 99 Regina St. S., Waterloo.",
       ],
@@ -4216,10 +4218,11 @@ const BENEFITS = [
         "A non-refundable federal tax credit that may reduce income tax payable. A medical practitioner must certify that you have a severe and prolonged impairment and meet one of three routes. For the marked-restriction route, you must be unable to do an activity, or take three times longer than someone of similar age without the impairment, even with appropriate therapy, medication and devices. The restriction must affect walking, mental functions, dressing, feeding, eliminating (bowel or bladder functions), hearing, speaking or vision; be present all or almost all of the time (generally at least 90%); and have lasted or be expected to last for a continuous period of at least 12 months. For the cumulative-effect route, significant limitations in two or more of those categories must exist together all or almost all of the time (generally at least 90%). Their combined effect must be equivalent to being unable, or taking three times longer than someone of similar age without the impairment, to do an activity in one category, and must be present all or substantially all of the time (generally interpreted as 90% or more), even with appropriate therapy, devices and medication. Life-sustaining therapy is excluded from the cumulative-effect route; receiving therapy to support a vital function is a separate third route. For this route, the therapy must be needed at least 2 times per week for an average of at least 14 hours per week, taking time away from everyday activities, and the impairment must have lasted or be expected to last for a continuous period of at least 12 months. DTC approval is a prerequisite for several related federal programs, but not for every disability benefit.",
       aboutList: { lead: "A non-refundable federal tax credit that may reduce income tax payable. A medical practitioner must certify that you have a severe and prolonged impairment and meet one of three routes.", items: ["For the marked-restriction route, you must be unable to do an activity, or take three times longer than someone of similar age without the impairment, even with appropriate therapy, medication and devices. The restriction must affect walking, mental functions, dressing, feeding, eliminating (bowel or bladder functions), hearing, speaking or vision; be present all or almost all of the time (generally at least 90%); and have lasted or be expected to last for a continuous period of at least 12 months.", "For the cumulative-effect route, significant limitations in two or more of those categories must exist together all or almost all of the time (generally at least 90%). Their combined effect must be equivalent to being unable, or taking three times longer than someone of similar age without the impairment, to do an activity in one category, and must be present all or substantially all of the time (generally interpreted as 90% or more), even with appropriate therapy, devices and medication. Life-sustaining therapy is excluded from the cumulative-effect route; receiving therapy to support a vital function is a separate third route.", "For the life-sustaining therapy route, the therapy must be needed at least 2 times per week for an average of at least 14 hours per week, taking time away from everyday activities, and the impairment must have lasted or be expected to last for a continuous period of at least 12 months.", "DTC approval is a prerequisite for several related federal programs, but not for every disability benefit."] },
       steps: [
-        "Use the digital DTC application form, or print Form T2201 to fill out by hand and send by mail.",
+        "Use the digital DTC application form, or print the latest Form T2201 (version 23e or 23f) and fill it out by hand.",
         "Fill Part A (your personal information).",
         "Ask a medical practitioner who knows you to complete Part B, describing how your condition limits your daily life.",
-        "Send it to the CRA using the digital DTC application form or by mail. The CRA says you may not send DTC forms through the “submit documents” section of your CRA account.",
+        "Digital form: give your practitioner your reference number. It works once, for up to 12 months. When they complete Part B with it, the form goes to the CRA.",
+        "Paper form: you or your practitioner must mail both completed parts together to the CRA. Do not use “Submit documents” in your CRA account.",
         "If the CRA approves years you already filed, request the applicable tax-return adjustments. Past claims may go back up to 10 years, but any refund depends on the tax situation for each year.",
       ],
       documents: [
@@ -4227,8 +4230,8 @@ const BENEFITS = [
         "Real examples of how it limits you (focus, memory, walking, self-care, etc.)",
       ],
       tips: [
-        "The medical practitioner's section decides most approvals. Ask them to be specific and give concrete examples of your limitations.",
-        "You do not need to pay a private company a percentage of your refund. Applying directly is free.",
+        "Ask your practitioner to describe the effects on your daily life, with examples. The CRA uses that information to decide eligibility.",
+        "Your practitioner may charge you to complete the form. You pay that fee, but you may be able to claim it as a medical expense.",
         "Denied? Read the decision letter, ask what information was missing, and use the CRA review or objection process that applies to your case.",
         "List the everyday activities affected, and whether they fall under walking, mental functions, dressing, feeding, eliminating, hearing, speaking or vision.",
         "Discuss whether the difficulty continues even with appropriate therapy, medication and devices.",
@@ -4238,7 +4241,7 @@ const BENEFITS = [
         "Ask how many times per week you need the therapy and how many hours it takes. Include setup, monitoring and dosage work.",
         "Ask which activities count toward the 14 hours. Travel does not count, and recovery counts only when medically required.",
         "The CRA says people with Type 1 diabetes meet the life-sustaining-therapy criteria. Practitioners no longer need to give therapy details for 2021 and later years. But a practitioner must still certify the application.",
-        "These questions do not decide eligibility. Only the certifying practitioner and the CRA do.",
+        "These questions do not decide eligibility. The CRA decides, using your practitioner’s information.",
         "A medical practitioner familiar with your condition",
       ],
       time: "Processing time varies; check the CRA processing-times tool for a current estimate.",
@@ -4268,28 +4271,35 @@ const BENEFITS = [
         lead: "A federal income top-up (started July 2025) for low-income adults aged 18–64 who are approved for the Disability Tax Credit.",
         items: [
           "Benefit amounts are based on your adjusted family net income.",
-          "The benefit amount will start to decrease after your adjusted family net income reaches a certain threshold. <a href=\"https://www.canada.ca/en/services/benefits/disability/canada-disability-benefit/amount.html\">Estimate your benefit amount</a>.",
+          "The benefit amount will start to decrease after your adjusted family net income reaches a certain threshold. <a href=\"https://www.canada.ca/en/services/benefits/disability/canada-disability-benefit/amount.html\">Estimate your benefit amount</a>. The estimator uses July 2025 to June 2026 figures, so it may not show your current payment.",
           "If your adjusted family net income is considerably above that threshold, your benefit amount will be $0.",
         ],
       },
       steps: [
-        "Make sure your DTC is approved and your taxes are filed.",
+        "Make sure your DTC is approved. You, and your spouse or common-law partner if you have one, must have filed your 2025 federal tax returns.",
         "Apply online, by phone, by mail, or in person at a Service Canada office.",
-        "Provide direct-deposit details so payments arrive automatically.",
+        "Use the code in your invitation letter if you have one. Without a letter, give your mailing address.",
+        "Choose direct deposit or cheque.",
       ],
       documents: [
         "DTC approval on file with the CRA",
         "Your most recent tax return filed",
-        "Banking info for direct deposit",
+        "Your Social Insurance Number and status in Canada",
+        "Banking details, if you choose direct deposit",
       ],
       tips: [
-        "File your taxes every year, even with no income. Payments are calculated from your return.",
+        "File by April 30 every year, even with no income. Payments are calculated from your return.",
         "For July 2026 to June 2027, up to $10,210 of working income is exempt for a single person. For a couple, up to $14,294 of combined working income is exempt.",
-        "Starting in September 2026, eligible recipients may get a separate fixed $150 lump sum toward the cost of getting the DTC. You do not apply for it separately. It is not included in the monthly maximum shown here.",
+        "From fall 2026, you may get a separate fixed $150 lump sum for each approved DTC certificate that makes you eligible for monthly payments. You do not need to apply. It is not included in the monthly maximum.",
+        "You may still get the $150 if you were paid before September 2026 and payments stopped. It is not paid for someone who died before September 2026.",
+        "You can apply up to six months early. Processing starts no earlier than your 18th birthday.",
+        "Back payments may cover up to 24 months from when your application is received, never before June 2025. At 65 or older, you may still get them through the month you turned 65.",
+        "Expect a decision in about 28 calendar days, or 49 if a legal representative applies for you.",
+        "You can ask for reconsideration within 180 days of the date on your decision letter.",
         "In Alberta: if you get AISH or ADAP, report the CDB and/or DTC application outcome to Alberta, including the approved CDB amount or a denial. Alberta says that if no CDB decision had been made by February 28, 2026, $200 was reduced from April 2026 AISH or ADAP benefits.",
       ],
-      time: "Paid monthly once approved.",
-      phone: "Service Canada: 1-800-O-Canada",
+      time: "Payments normally arrive on the third Thursday of each month after approval. If your July-to-June total is $240 or less, you get one lump sum instead.",
+      phone: "Canada Disability Benefit: 1-833-486-3007",
     },
   },
   {
@@ -4417,7 +4427,7 @@ const BENEFITS = [
     name: "CPP Disability Benefit",
     level: "Federal",
     category: "Money",
-    amount: "Monthly payment based on your CPP contributions",
+    amount: "For 2026, up to $1,741.20 a month, based on your CPP contributions",
     summary:
       "A monthly payment if a severe, long-term disability stops you from working and you've paid into CPP.",
     requires: ["workingAge", "cppContrib", "unableToWork"],
@@ -4433,19 +4443,24 @@ const BENEFITS = [
         "A monthly payment from the Canada Pension Plan for people under 65 who have worked and contributed to CPP but can no longer work regularly because of a severe, prolonged disability.",
       steps: [
         "Gather your medical information and work history.",
-        "Complete the CPP Disability application (online through My Service Canada Account, or on paper).",
-        "Have your doctor complete the medical report section.",
-        "Submit and keep a copy of everything.",
+        "Submit your application first, online through My Service Canada Account or on paper.",
+        "Then fill in sections 1 and 2 of the medical report (ISP-2519), or of ISP-2530B for a terminal illness, and give it to your health professional.",
+        "If an insurer or a provincial or territorial agency pays you disability benefits, ask if they can send your latest medical report instead.",
+        "Keep a copy of everything.",
       ],
       documents: [
-        "A detailed medical report from your doctor",
+        "Medical report (ISP-2519), or Terminal Illness Medical Attestation (ISP-2530B)",
         "Details of your work history and why you can't continue",
       ],
       tips: [
         "'Severe and prolonged' is a high bar. Describe your worst days honestly, not your best.",
         "If denied, you can request reconsideration. Don't give up after a first no.",
         "Apply as soon as you stop being able to work. There can be back-pay.",
-        "Enough CPP contributions (generally 4 of the last 6 years)",
+        "Usually you need contributions in four of the six years before disability stopped you working. Three of those six may be enough if you contributed for at least 25 years.",
+        "For 2026, the basic amount is $610.46 a month. Your contributions affect the total.",
+        "Service Canada pays your health professional up to $175 for the medical form. You pay any extra.",
+        "If you recently turned 65, you may still get a back payment.",
+        "If your disability began on or after your CPP pension started, you may be eligible for a post-retirement disability benefit before 65. Service Canada checks this when you apply.",
       ],
       time: "Around 120 days for a decision.",
       phone: "Service Canada: 1-800-277-9914",
@@ -4463,16 +4478,16 @@ const BENEFITS = [
     eligibility: {
       mode: "all",
       items: [
-        "A parent or guardian is receiving a CPP disability benefit or a post-retirement disability benefit.",
-        "The child is under 18, or age 18 to 25 and in full-time or part-time attendance at a recognized school or university.",
+        "A parent or guardian receives a CPP disability or post-retirement disability benefit, or their CPP disability benefit changed to a retirement pension at 65.",
+        "The child is under 18, or age 18 to 25 and studying full-time or part-time at a recognized school, college or university.",
         "The child is the natural child of the contributor, a child adopted legally or in fact by the contributor while under the age of 21, or a child legally or in fact living with and under the contributor's decision-making responsibility while under the age of 21.",
       ],
-      note: "If the disabled contributor is over the age of 65 and the child stops attending school, the child's eligibility for the disabled contributor's child's benefit ends.",
+      note: "If the contributor is 65 or older and the child stops attending school, this child’s benefit ends.",
     },
     note:
       "Apply as soon as you can. The Canada Pension Plan can only make back payments for up to 12 months: 11 months plus the month you apply. You do not have to wait for the parent's CPP disability benefit to be approved before you apply for the child's benefit.",
     requiresNote:
-      "A parent or guardian must be receiving a CPP disability benefit or a post-retirement disability benefit. The child must be under 18, or age 18 to 25 and in full-time or part-time attendance at a recognized school or university. The child must also be the natural child of the contributor, a child adopted legally or in fact by the contributor while under the age of 21, or a child legally or in fact living with and under the contributor's decision-making responsibility while under the age of 21. If the disabled contributor is over the age of 65 and the child stops attending school, the child's eligibility for the disabled contributor's child's benefit ends.",
+      "A parent or guardian must be receiving a CPP disability or post-retirement disability benefit, or have had a CPP disability benefit change to a retirement pension at 65. The child must be under 18, or age 18 to 25 and studying full-time or part-time at a recognized school, college or university. The child must also be the natural child of the contributor, a child adopted legally or in fact by the contributor while under the age of 21, or a child legally or in fact living with and under the contributor's decision-making responsibility while under the age of 21. If the contributor is 65 or older and the child stops attending school, this child’s benefit ends.",
     applyUrl:
       "https://www.canada.ca/en/services/benefits/publicpensions/cpp/cpp-childrens-benefit.html",
     source:
@@ -4498,6 +4513,7 @@ const BENEFITS = [
         "A student aged 18 to 25, full-time or part-time, can apply and renew online through My Service Canada Account (upload proof of enrolment or the signed ISP1402). They can also apply by mail with the paper ISP1402.",
         "The benefit is paid during normal school vacation periods. It stops if the school attendance form is not sent in when the student returns to school.",
         "A part-time student gets half the flat rate: $153.91 a month in 2026 rather than $307.81.",
+        "A child under 18 may apply directly if they live independently and can manage their benefits and affairs without help."
       ],
       time:
         "The program page does not publish a processing time. Back payments reach up to 12 months, 11 months plus the month you apply.",
@@ -4903,7 +4919,7 @@ const BENEFITS = [
     name: "Assured Income for the Severely Handicapped (AISH)",
     level: "Alberta",
     category: "Money",
-    amount: "Monthly living allowance + health and personal benefits",
+    amount: "Living allowance up to $1,940 a month in 2026, and up to $1,979 from January 1, 2027, plus health and personal benefits",
     summary:
       "Alberta disability income assistance for people whose permanent disability prevents employment.",
     requires: ["aishAge", "ab", "citizenPR", "aishMedical", "aishFinancial"],
@@ -4912,18 +4928,29 @@ const BENEFITS = [
     applyText: "Apply for Alberta disability income assistance",
     applyUrl: "https://www.alberta.ca/how-to-apply-for-aish-and-adap",
     source: "https://www.alberta.ca/aish-eligibility",
+    amountTiers: {
+      caption: "How much you can earn before your benefit changes",
+      headers: ["Your situation", "Monthly earnings"],
+      rows: [
+        ["AISH, single or parent", "$350"],
+        ["ADAP, single", "$700"],
+        ["ADAP, with dependent children", "$1,100"],
+        ["Live-in partner not on AISH or ADAP", "$1,500"],
+      ],
+    },
     detail: {
       about:
         "AISH is Alberta disability income assistance for adults whose severe, permanent disability prevents employment. It includes a monthly living allowance and may include health and personal benefits.",
       steps: [
         "Use Alberta's combined AISH/ADAP application — it assesses which program fits; you do not make two separate applications.",
-        "Complete your part and arrange the required medical report with a medical professional registered in Alberta.",
+        "Complete your part. Ask your doctor or nurse practitioner to fill in the Disability Income Assistance (DIA) Medical Report. You do not need it if you send medical records confirming a terminal illness or palliative care.",
         "Submit online, or use the application options Alberta Supports provides if online is not workable for you.",
       ],
       documents: [
         "Medical report showing how a severe, permanent impairment prevents employment",
         "Proof of Alberta residency + Canadian citizenship / PR",
-        "Financial details (income and assets)",
+        "Financial details: your combined non-exempt assets cannot be over $100,000",
+        "Tax notices of assessment for you and your live-in partner, if you have one",
         "Disability Income Assistance (DIA) application form, if you cannot apply online",
         "Disability Assistance Medical Report, completed by your health professional",
       ],
@@ -4933,10 +4960,16 @@ const BENEFITS = [
         "Use Alberta's AISH/ADAP benefit estimator for a household-specific estimate before relying on any amount.",
         "If you receive AISH or ADAP, report the outcome of your CDB and/or DTC application to Alberta, including the approved CDB amount or a denial. Alberta says that when no CDB decision had been made by February 28, 2026, $200 was reduced from April 2026 benefits.",
         "Getting help with the online application: phone the Alberta Supports Contact Centre at 1-877-644-9992, or 780-644-9992 in Edmonton.",
-        "Your health professional may charge you a fee to complete the Disability Assistance Medical Report, and you are responsible for paying it. If you are on Income Support that cost may be covered — ask your Income Support worker. For AISH clients who transitioned to ADAP and later choose to be assessed for AISH, Alberta says it will cover the cost of one Disability Income Assistance Medical Report; this support is not time-limited.",
+        "Your health professional may charge you to fill in the medical report, and you pay that fee. Income Support may cover it, so ask your worker. Alberta Supports may also help if you face financial hardship.",
+        "Moved from AISH to ADAP? You can use a shorter application to return to AISH, and Alberta reuses your non-medical details. You still need a full medical report. Alberta says it will cover one report, with no time limit. Ask your worker for approval first.",
+        "Alberta looks for an impairment that is permanent or likely to last at least two years, after relevant treatment, with no improvement expected.",
+        "If both partners are eligible, each gets their program’s maximum living allowance, minus non-exempt income. Alberta said it would repay affected couples back to August 2026. You do not need to do anything.",
+        "You cannot share earnings exemptions. If both partners get AISH or ADAP, Alberta looks at each person’s earnings separately.",
+        "You can apply up to six months before you turn 18. If Alberta still lacks needed information more than six months after you apply, it closes the application. You would have to apply again.",
+        "Alberta says to apply again for the Disability Tax Credit if you were denied before 2025. Send Alberta’s update form and supporting documents to your local Alberta Supports office.",
         "Benefits are backdated to the month AISH or ADAP received all of the information needed to approve your application, so sending every document sooner can mean an earlier start date for your benefits.",
         "To check where your application is, phone 587-759-6810 in the Edmonton area, or 1-877-759-6810 toll free within Alberta.",
-        "If you leave AISH or ADAP, your file may be reopened quickly if it has been less than 2 years since you got your last AISH benefits and you did not leave AISH or ADAP due to a change in your medical condition. Contact AISH or ADAP if this applies to you; if not, you will need to reapply.",
+        "If you left AISH or ADAP less than 24 months ago, and not because your medical condition changed, contact Alberta. Your file may reopen without a full application. Otherwise, you may need to apply again.",
       ],
       time: "Ask Alberta Supports for the current processing time.",
       phone: "DIA Application Processing Centre (applications and status): 1-877-759-6810",
@@ -4948,7 +4981,7 @@ const BENEFITS = [
     "name": "Alberta Disability Assistance Program (ADAP)",
     "level": "Alberta",
     "category": "Money",
-    "amount": "Up to $1,740/month + health, personal and employment benefits",
+    "amount": "Up to $1,740 a month through December 2026 and up to $1,775 from January 1, 2027, plus health, personal and employment benefits",
     "summary": "Alberta disability income assistance when a severe disability significantly impedes employment, continuously or episodically, but does not prevent it.",
     "requires": [
       "adapAge",
@@ -4961,30 +4994,50 @@ const BENEFITS = [
     "applyText": "Apply for Alberta disability income assistance",
     "applyUrl": "https://www.alberta.ca/how-to-apply-for-aish-and-adap",
     "source": "https://www.alberta.ca/alberta-disability-assistance-program",
+    "amountTiers": {
+      caption: "How much you can earn before your benefit changes",
+      headers: ["Your situation", "Monthly earnings"],
+      rows: [
+        ["AISH, single or parent", "$350"],
+        ["ADAP, single", "$700"],
+        ["ADAP, with dependent children", "$1,100"],
+        ["Live-in partner not on AISH or ADAP", "$1,500"],
+      ],
+    },
     "detail": {
       "about": "ADAP is Alberta disability income assistance for adults whose severe disability significantly impedes employment continuously or episodically. To be medically eligible, the severe disability must be determined to significantly restrict but not prevent a person from being employed. It can include a core monthly financial benefit, health benefits, personal benefits and employment supports.",
       "steps": [
         "Use Alberta's combined AISH/ADAP application — it assesses which program fits; you do not make two separate applications.",
-        "Complete your part and arrange the required medical report with a medical professional registered in Alberta.",
+        "Complete your part. Ask your doctor or nurse practitioner to fill in the Disability Income Assistance (DIA) Medical Report. You do not need it if you send medical records confirming a terminal illness or palliative care.",
         "Provide the residency, status and financial information requested by Alberta Supports."
       ],
       "documents": [
         "Medical report describing how the disability significantly impedes employment",
         "Proof of Alberta residency + Canadian citizenship / PR",
-        "Financial details (income and assets)",
+        "Financial details: your combined non-exempt assets cannot be over $100,000",
+        "Tax notices of assessment for you and your live-in partner, if you have one",
         "Disability Income Assistance (DIA) application form, if you cannot apply online",
         "Disability Assistance Medical Report, completed by your health professional"
       ],
       "tips": [
         "Describe functional limits and fluctuating or episodic barriers — not only your diagnosis name.",
         "One application is enough: Alberta decides whether AISH or ADAP is the appropriate program.",
+        "Moved from AISH to ADAP? If eligible, you get $200 a month to keep your benefit at the AISH level. This rises to $204 on January 1, 2027, and runs to December 31, 2027.",
+        "No transition payment goes to people on the modified living allowance, or who lost ADAP eligibility after July 2, 2026 and later got it back.",
+        "If you are single, benefits go down gradually once monthly earnings pass the amount in the earnings table. You may still get some while earning up to $45,600 a year from work. Work income does not end your health benefits.",
         "Use Alberta's AISH/ADAP benefit estimator for a household-specific estimate before relying on any amount.",
         "If you receive ADAP or AISH, report the outcome of your CDB and/or DTC application to Alberta, including the approved CDB amount or a denial. Alberta says that when no CDB decision had been made by February 28, 2026, $200 was reduced from April 2026 benefits.",
         "Getting help with the online application: phone the Alberta Supports Contact Centre at 1-877-644-9992, or 780-644-9992 in Edmonton.",
-        "Your health professional may charge you a fee to complete the Disability Assistance Medical Report, and you are responsible for paying it. If you are on Income Support that cost may be covered — ask your Income Support worker. For AISH clients who transitioned to ADAP and later choose to be assessed for AISH, Alberta says it will cover the cost of one Disability Income Assistance Medical Report; this support is not time-limited.",
+        "Your health professional may charge you to fill in the medical report, and you pay that fee. Income Support may cover it, so ask your worker. Alberta Supports may also help if you face financial hardship.",
+        "Moved from AISH to ADAP? You can use a shorter application to return to AISH, and Alberta reuses your non-medical details. You still need a full medical report. Alberta says it will cover one report, with no time limit. Ask your worker for approval first.",
+        "Alberta looks for an impairment that is permanent or likely to last at least two years, after relevant treatment, with no improvement expected.",
+        "If both partners are eligible, each gets their program’s maximum living allowance, minus non-exempt income. Alberta said it would repay affected couples back to August 2026. You do not need to do anything.",
+        "You cannot share earnings exemptions. If both partners get AISH or ADAP, Alberta looks at each person’s earnings separately.",
+        "You can apply up to six months before you turn 18. If Alberta still lacks needed information more than six months after you apply, it closes the application. You would have to apply again.",
+        "Alberta says to apply again for the Disability Tax Credit if you were denied before 2025. Send Alberta’s update form and supporting documents to your local Alberta Supports office.",
         "Benefits are backdated to the month AISH or ADAP received all of the information needed to approve your application, so sending every document sooner can mean an earlier start date for your benefits.",
         "To check where your application is, phone 587-759-6810 in the Edmonton area, or 1-877-759-6810 toll free within Alberta.",
-        "If you leave AISH or ADAP, your file may be reopened quickly if it has been less than 2 years since you got your last AISH benefits and you did not leave AISH or ADAP due to a change in your medical condition. Contact AISH or ADAP if this applies to you; if not, you will need to reapply."
+        "If you left AISH or ADAP less than 24 months ago, and not because your medical condition changed, contact Alberta. Your file may reopen without a full application. Otherwise, you may need to apply again."
       ],
       "time": "Ask Alberta Supports for the current processing time.",
       "phone": "DIA Application Processing Centre (applications and status): 1-877-759-6810"
@@ -5484,12 +5537,12 @@ const BENEFITS = [
     name: "Calgary Fair Entry — Transit & Recreation",
     level: "Calgary",
     category: "Getting around & recreation",
-    amount: "Transit pass $6.30–$63/month by income band + lower-cost recreation",
+    amount: "From January 1, 2027: transit pass $6.55–$65.50 a month by income band, plus lower-cost recreation",
     summary:
       "One application gets you a low-income monthly transit pass and lower-cost City of Calgary pools, fitness and recreation programs.",
     requires: ["calgary", "lowIncome"],
     note:
-      "Apply once through Fair Entry. The transit pass has three 2026 income bands: $6.30, $44.10 or $63.00 per month.",
+      "Apply once through Fair Entry. From January 1, 2027, the monthly pass costs $6.55 (Band A), $45.85 (Band B) or $65.50 (Band C).",
     applyText: "Apply through Calgary Fair Entry",
     applyUrl: "https://www.calgary.ca/social-services/low-income/fair-entry-subsidy.html",
     source: "https://www.calgary.ca/social-services/low-income/fair-entry-subsidy.html",
@@ -5507,7 +5560,7 @@ const BENEFITS = [
       ],
       tips: [
         "One approval covers transit and recreation. You do not apply separately.",
-        "The transit pass price changes with income. There are three 2026 bands: $6.30, $44.10 or $63.00 per month.",
+        "Until December 31, 2026, the three income bands are $6.30, $44.10 and $63.00 per month.",
       ],
       time: "Usually processed within a couple of weeks.",
       phone: "City of Calgary 311",
@@ -7156,20 +7209,20 @@ const BENEFITS = [
     "name": "Dental Supplements (Income & Disability Assistance)",
     "level": "British Columbia",
     "category": "Health",
-    "amount": "Up to $1,000 per 2 calendar years for adults (current period Jan 2025–Dec 2026); up to $2,000 per 2 years for children under 19, plus $1,000/year for hospital dental under general anesthesia",
+    "amount": "Up to $1,000 per 2 calendar years for adults; up to $2,000 per 2 years for children under 19, plus $1,000/year for hospital dental under general anesthesia",
     "summary": "Basic dental care for people on disability assistance, such as check-ups, fillings, extractions and dentures. The ministry pays the dentist directly. Emergency treatment to relieve pain is covered for everyone on assistance.",
     "requires": ["bc", "bcAssistanceStatus"],
     "requiresNote": "Adults may be able to get basic dental coverage if they receive disability assistance, qualify as a person with persistent multiple barriers (PPMB), or are eligible for general health supplements; children under 19 in families on any assistance are covered. Everyone on assistance can get emergency dental treatment to relieve pain. Adults on income assistance may also be eligible for dentures if their complete upper and/or lower teeth were removed in the previous six months to relieve pain.",
-    "note": "The adult limit resets on January 1 of every odd-numbered year. The current $1,000 window runs January 2025 through December 2026. Unused room disappears in January 2027. Amounts and covered services are in BC's health supplements rate table. Check the current limits there.",
+    "note": "Each two-year period starts January 1 of an odd-numbered year, so a new one starts January 1, 2027. Current limits are in B.C.’s health supplements rate table.",
     "applyText": "See what's covered",
     "applyUrl": "https://www2.gov.bc.ca/gov/content/family-social-supports/income-assistance/on-assistance/supplements/dental",
     "source": "https://www2.gov.bc.ca/gov/content/family-social-supports/income-assistance/on-assistance/supplements/dental",
     "detail": {
-      "about": "Coverage includes restorations, extractions, preventative care, partial and replacement dentures, and crowns or bridges in certain cases, billed under ministry fee schedules. Adults with eligibility get up to $1,000 over each two-calendar-year period. Children get up to $2,000 plus an extra $1,000 per year for hospital dental treatment under general anesthesia. Emergency dental to relieve pain is available to everyone on assistance regardless of the limit.",
-      "aboutList": { "lead": "Coverage includes restorations, extractions, preventative care, partial and replacement dentures, and crowns or bridges in certain cases, billed under ministry fee schedules.", "items": ["Adults with eligibility get up to $1,000 over each two-calendar-year period.", "Children get up to $2,000 plus an extra $1,000 per year for hospital dental treatment under general anesthesia.", "Emergency dental to relieve pain is available to everyone on assistance regardless of the limit."] },
-      "steps": ["Confirm you receive disability assistance or otherwise qualify for general health supplements", "Book any dentist, denturist or dental hygienist and show your BC Services Card", "The office confirms your coverage with the ministry's insurer (Pacific Blue Cross) before treatment", "The ministry pays the provider directly — ask in advance about any costs above the fee schedule"],
-      "documents": ["BC Services Card or Personal Health Number"],
-      "tips": ["Ministry fee-schedule rates are below many dentists' usual fees. Ask the office to bill within the schedule, or to tell you the difference before work starts.", "Plan larger treatment around the 2-year cycle, so a January reset gives you a fresh $1,000", "Dentures have their own rules and limits. Ask the ministry before you order."],
+      "about": "Coverage includes restorations, extractions, preventative care, partial and replacement dentures, and crowns or bridges in certain cases, billed under ministry fee schedules. Adults with eligibility get up to $1,000 over each two-calendar-year period. Children get up to $2,000 plus an extra $1,000 per year for hospital dental treatment under general anesthesia. If you have reached the basic dental limit, you may still get emergency dental care to relieve pain.",
+      "aboutList": { "lead": "Coverage includes restorations, extractions, preventative care, partial and replacement dentures, and crowns or bridges in certain cases, billed under ministry fee schedules.", "items": ["Adults with eligibility get up to $1,000 over each two-calendar-year period.", "Children get up to $2,000 plus an extra $1,000 per year for hospital dental treatment under general anesthesia.", "If you have reached the basic dental limit, you may still get emergency dental care to relieve pain."] },
+      "steps": ["Confirm you receive disability assistance or otherwise qualify for general health supplements", "Book any dentist, denturist or dental hygienist and show B.C. government ID with your Personal Health Number", "The office confirms your coverage with the ministry's insurer (Pacific Blue Cross) before treatment", "The ministry pays the provider directly — ask in advance about any costs above the fee schedule"],
+      "documents": ["B.C. government ID that shows your Personal Health Number"],
+      "tips": ["Ministry fee-schedule rates are below many dentists' usual fees. Ask the office to bill within the schedule, or to tell you the difference before work starts.", "Plan larger treatment around the two-year cycle.", "Dentures have their own rules and limits. Ask the ministry before you order."],
       "time": "No application is described on the page — if you receive assistance you may be able to have basic dental costs covered; the provider verifies it at booking",
       "phone": "1-866-866-0800"
     }
@@ -7187,20 +7240,20 @@ const BENEFITS = [
       "items": [
         "You are the registered owner, a Canadian citizen or permanent resident, live in B.C., and occupy the property as your principal residence.",
         "You pay at least $100 in property taxes.",
-        "You qualify on one of two routes: you receive provincial disability assistance, hardship assistance or a supplement under the Employment and Assistance for Persons with Disabilities Act; or you pay at least $150 a month for assistance with daily living activities, or have spent at least $2,000 on structural modifications to the home."
+        "One of two routes applies. A: the ministry designates you a person with disabilities and you get disability assistance, hardship assistance or a supplement under the Employment and Assistance for Persons with Disabilities Act. B: you, your spouse or a relative living with you has a disability, with qualifying care costs or home changes."
       ]
     },
-    "requiresNote": "You must be the registered owner, a Canadian citizen or permanent resident, live in B.C., and occupy the property as your principal residence. You must also pay at least $100 in property taxes. You qualify on one of two routes: you receive provincial disability assistance, hardship assistance or a supplement under the Employment and Assistance for Persons with Disabilities Act; or you pay at least $150 a month for assistance with daily living activities, or have spent at least $2,000 on structural modifications to the home.",
-    "note": "The higher northern and rural amount ends on January 1, 2027. From that date, every B.C. property gets $570 regular or $845 with the additional amount. There is no separate northern or rural top-up.",
+    "requiresNote": "You must be the registered owner, a Canadian citizen or permanent resident, live in B.C., and occupy the property as your principal residence. You must also pay at least $100 in property taxes. One of two routes applies. A: the ministry designates you a person with disabilities and you get disability assistance, hardship assistance or a supplement under the Employment and Assistance for Persons with Disabilities Act. B: you, your spouse or a relative living with you has a disability, with qualifying care costs or home changes.",
+    "note": "From January 1, 2027, the regular grant is up to $570 across B.C., with no northern or rural top-up. Check the official page for the 2027 amount for people with disabilities.",
     "applyText": "Apply for the home owner grant",
     "applyUrl": "https://www2.gov.bc.ca/gov/content/taxes/property-taxes/annual-property-tax/home-owner-grant/person-with-disabilities",
     "source": "https://www2.gov.bc.ca/gov/content/taxes/property-taxes/annual-property-tax/home-owner-grant/person-with-disabilities",
     "detail": {
-      "about": "The home owner grant lowers the property tax on your principal residence. For 2026 the regular grant is up to $570, plus an extra $200 for northern and rural properties; from January 1, 2027 it is $570 everywhere. If you are a person with a disability, or you live with a relative who has one, the additional grant raises that to up to $845, or up to $1,045 in a northern and rural area. The 2026 grant threshold is an assessed value of $2,075,000, and the grant is reduced by $5 for each $1,000 of assessed value above it. For Option B (the daily-living or structural-modification route), a health professional must certify on Form B (FIN 74) that the person has a severe mental or physical impairment likely to continue for at least two years. If your assessed value is above the threshold, a separate low income grant supplement may apply when adjusted net income is $32,000 or less.",
-      "aboutList": { "lead": "The home owner grant lowers the property tax on your principal residence.", "items": ["For 2026 the regular grant is up to $570, plus an extra $200 for northern and rural properties; from January 1, 2027 it is $570 everywhere.", "If you are a person with a disability, or you live with a relative who has one, the additional grant raises that to up to $845, or up to $1,045 in a northern and rural area.", "The 2026 grant threshold is an assessed value of $2,075,000, and the grant is reduced by $5 for each $1,000 of assessed value above it.", "Option B is the daily-living or structural-modification route.", "For Option B, Form B (FIN 74) requires health-professional certification of a severe mental or physical impairment likely to continue for at least two years.", "If your assessed value is above the threshold, a separate low income grant supplement may apply when adjusted net income is $32,000 or less."] },
-      "steps": ["Read the eligibility page for people with disabilities", "If you qualify through disability assistance, no health professional form is needed and you may optionally file Form FIN 81, Home Owner Grant Consent for Release of Information", "If you qualify on the daily-living or structural-modification route, have a health professional complete Form B (FIN 74), Certificate of Health Professional and Property Owner, with your first application", "Apply for the grant each year, through the province rather than your municipality"],
-      "documents": ["Form B (FIN 74), Certificate of Health Professional and Property Owner, for the daily-living or structural-modification route on a first application", "Optionally Form FIN 81, Home Owner Grant Consent for Release of Information", "Your property tax notice"],
-      "tips": ["You must apply every year, the grant is not automatic", "You must still pay at least $100 in property taxes", "The higher northern and rural amount ends January 1, 2027"],
+      "about": "The home owner grant lowers the property tax on your principal residence. For 2026 the regular grant is up to $570, plus an extra $200 for northern and rural properties; from January 1, 2027 it is up to $570 everywhere. If you are a person with a disability, or you live with a relative who has one, for 2026 the additional grant raises that to up to $845, or up to $1,045 in a northern and rural area. The 2026 grant threshold is an assessed value of $2,075,000, and the grant is reduced by $5 for each $1,000 of assessed value above it. For Option B (the daily-living or structural-modification route), a health professional must certify on Form B (FIN 74) that the person has a severe mental or physical impairment likely to continue for at least two years. If your assessed value is above the threshold, a separate low income grant supplement may apply when adjusted net income is $32,000 or less.",
+      "aboutList": { "lead": "The home owner grant lowers the property tax on your principal residence.", "items": ["For 2026 the regular grant is up to $570, plus an extra $200 for northern and rural properties; from January 1, 2027 it is up to $570 everywhere.", "If you are a person with a disability, or you live with a relative who has one, for 2026 the additional grant raises that to up to $845, or up to $1,045 in a northern and rural area.", "The 2026 grant threshold is an assessed value of $2,075,000, and the grant is reduced by $5 for each $1,000 of assessed value above it.", "Option B is the daily-living or structural-modification route.", "For Option B, Form B (FIN 74) requires health-professional certification of a severe mental or physical impairment likely to continue for at least two years.", "If your assessed value is above the threshold, a separate low income grant supplement may apply when adjusted net income is $32,000 or less."] },
+      "steps": ["Read the eligibility page for people with disabilities", "If you qualify through disability assistance, no health professional form is needed and you may optionally file Form FIN 81, Home Owner Grant Consent for Release of Information", "If you qualify on the daily-living or structural-modification route, complete Form B (FIN 74) with a health professional before your first application. Keep it with your records and send them only if asked", "Apply for the grant each year, through the province rather than your municipality"],
+      "documents": ["Form B (FIN 74), Certificate of Health Professional and Property Owner, for route B, completed once per principal residence", "Optionally Form FIN 81, Home Owner Grant Consent for Release of Information", "Your property tax notice"],
+      "tips": ["You must apply every year, the grant is not automatic", "You must still pay at least $100 in property taxes", "Route B care costs: at least $150 a month, or $1,800 a calendar year, paid by you or the person with a disability for daily living help.", "Route B home changes: at least $2,000 spent on qualifying changes, or a home bought with qualifying changes that cost that much.", "Apply by December 31 of the current tax year, even if you have not paid your property taxes.", "If you were eligible last year but missed the grant, you may still apply for it by December 31."],
       "phone": "Toll free 1-888-355-2700, or 250-387-0555"
     }
   },
@@ -7972,8 +8025,8 @@ const BENEFITS = [
       "note": "OW and ODSP recipients have qualified automatically since July 1, 2025; others apply for an income check."
     },
     "applyText": "Apply for the Transit Benefit Pass",
-    "applyUrl": "https://nrtransit.ca/fares/transit-benefit-pass/",
-    "source": "https://nrtransit.ca/fares/transit-benefit-pass/",
+    "applyUrl": "https://niagaratransit.ca/transit-benefit-pass/",
+    "source": "https://niagaratransit.ca/transit-benefit-pass/",
     "detail": {
       "aboutList": {
         "lead": "This program gives eligible Niagara residents a discounted monthly bus pass.",
@@ -7989,7 +8042,7 @@ const BENEFITS = [
         "If you do not get OW or ODSP, apply online at owbenefits.niagararegion.ca. You can also call 905-641-9960 ext. 6072, fax 905-984-6759, or mail the Ontario Works Discretionary Benefit Team at 234 Bunting Rd., St. Catharines, L2R 6Z4",
         "A staff member will contact you to review your application",
         "If you applied on low income, wait for Niagara Region to approve you before you buy a pass. You then get a Transit Benefit Pass Approval Form for each eligible family member",
-        "Get verified in person with your ID and your benefit statement or approval form. For the Transit app, go to the St. Catharines Bus Terminal or the Welland Bus Terminal and give a unique email address. For a physical pass, go to a Transit Benefit Pass outlet",
+        "Get verified in person with your ID and your benefit statement or approval form. For the Transit app, go to the St. Catharines Bus Terminal or the Welland Bus Terminal and give an email address. For a physical pass, go to a Transit Benefit Pass outlet",
         "Pay $50 for the monthly pass"
       ],
       "documents": [
@@ -8410,8 +8463,8 @@ const BENEFITS = [
       "note": "Either route also needs proof of New Westminster residency."
     },
     "applyText": "Apply for Financial Assistance",
-    "applyUrl": "https://www.newwestcity.ca/parks-and-recreation/access-and-inclusion/sb_expander_articles/973.php",
-    "source": "https://www.newwestcity.ca/parks-and-recreation/access-and-inclusion/sb_expander_articles/973.php",
+    "applyUrl": "https://www.newwestcity.ca/parks-recreation/strategies-plans-policies/policies-faqs/access-inclusion/financial-assistance",
+    "source": "https://www.newwestcity.ca/parks-recreation/strategies-plans-policies/policies-faqs/access-inclusion/financial-assistance",
     "detail": {
       "aboutList": {
         "lead": "The program reduces fees for New Westminster residents who show a referral or lower household income.",
@@ -10334,7 +10387,7 @@ const BENEFITS = [
       "tips": [
         "A Notice of Assessment, T1 or T4 cannot replace the Proof of Income Statement.",
         "January is busy. Staff reply within 10 to 14 business days.",
-        "The income limit is $31,264 or less for 1 person."
+        "For 2027 applications, the gross household income limit for 1 person is $31,906 or less."
       ],
       "time": "10 to 14 business days",
       "phone": "604-927-5371"
@@ -15734,8 +15787,8 @@ const BENEFITS = [
       "note": "Income is checked against last year's NB income tax return or Notice of Assessment."
     },
     "applyText": "Get the application form",
-    "applyUrl": "https://www2.gnb.ca/content/gnb/en/departments/social_development/promos/healthy_smiles_clear_vision.html",
-    "source": "https://www2.gnb.ca/content/gnb/en/departments/social_development/promos/healthy_smiles_clear_vision.html",
+    "applyUrl": "https://www.gnb.ca/en/topic/health-wellness/manage-health-disease/smiles-vision.html",
+    "source": "https://www.gnb.ca/en/topic/health-wellness/manage-health-disease/smiles-vision.html",
     "detail": {
       "aboutList": {
         "lead": "Family net income limits, based on Market Basket Measure calculations from June 2025:",
@@ -15760,8 +15813,8 @@ const BENEFITS = [
         "Last year's NB income tax return or Notice of Assessment (income is checked against it)"
       ],
       "tips": [
-        "Children with dental and vision coverage through Social Development are moved over automatically.",
-        "Social Development clients do not need to apply.",
+        "Children who already get dental and vision coverage through Social Development are moved over automatically, with no application.",
+        "Renew your coverage every year between April and May.",
         "For the CDCP, visit the Government of Canada page or a Service Canada Centre.",
         "Questions about this plan go to Medavie Blue Cross."
       ],
@@ -16091,13 +16144,13 @@ const BENEFITS = [
         "You are a single person or couple who can live independently with little or no support.",
         "Your household income is under the ceiling for your area and bedrooms needed (see the tips).",
         "Your housing situation meets one of the listed conditions (see the tips).",
-        "You have a verified disability, a disability pension, Extended Benefits or long-term mental health client status."
+        "You have a verified disability, a disability pension, Extended Benefits, long-term mental health client status, or long-term support from a mental health team."
       ],
       "note": "Some exceptions to income limits may apply."
     },
     "applyText": "Call Housing NB to apply",
-    "applyUrl": "https://www.gnb.ca/en/topic/family-home-community/housing-property/portable-rent.html",
-    "source": "https://www.gnb.ca/en/topic/family-home-community/housing-property/portable-rent.html",
+    "applyUrl": "https://www.gnb.ca/en/topic/family-home-community/renting/portable-rent.html",
+    "source": "https://www.gnb.ca/en/topic/family-home-community/renting/portable-rent.html",
     "detail": {
       "aboutList": {
         "lead": "Unlike the Rent Supplement Program, this subsidy is tied to you, not to one building or unit.",
@@ -16147,8 +16200,8 @@ const BENEFITS = [
       "note": "Some exceptions to income limits may apply."
     },
     "applyText": "Call Housing NB to apply",
-    "applyUrl": "https://www.gnb.ca/en/topic/family-home-community/housing-property/rent-suppplement.html",
-    "source": "https://www.gnb.ca/en/topic/family-home-community/housing-property/rent-suppplement.html",
+    "applyUrl": "https://www.gnb.ca/en/topic/family-home-community/renting/rent-suppplement.html",
+    "source": "https://www.gnb.ca/en/topic/family-home-community/renting/rent-suppplement.html",
     "detail": {
       "aboutList": {
         "lead": "Housing NB has agreements with private landlords for several subsidized units.",
@@ -16641,8 +16694,8 @@ const BENEFITS = [
       "note": "You must be in at least one of the three housing situations."
     },
     "applyText": "Call Housing NB to get more information or to apply.",
-    "applyUrl": "https://www.gnb.ca/en/topic/family-home-community/housing-property/public-housing.html",
-    "source": "https://www.gnb.ca/en/topic/family-home-community/housing-property/public-housing.html",
+    "applyUrl": "https://www.gnb.ca/en/topic/family-home-community/renting/public-housing.html",
+    "source": "https://www.gnb.ca/en/topic/family-home-community/renting/public-housing.html",
     "detail": {
       "aboutList": {
         "lead": "Income ceilings by household",
@@ -17249,7 +17302,7 @@ const BENEFITS = [
     "level": "Nova Scotia",
     "category": "Money",
     "amount": "$750 per household",
-    "summary": "Helps low-income seniors pay for household services, healthcare services and home heating. The grant is $750 for each household. Listed application deadline: 1 December 2026.",
+    "summary": "Helps low-income seniors pay for household services, healthcare services and home heating. The grant is $750 for each household. Listed application deadline: 31 December 2026.",
     "note": "Costs must be paid in the period 1 April 2026 to 31 March 2027. Only 1 person per household can apply.",
     "requires": [
       "ns",
@@ -17262,12 +17315,12 @@ const BENEFITS = [
         "You are 65 or older by 31 March 2027.",
         "Your household net income is $45,100 or less.",
         "You live in your own home or apartment.",
-        "Your name is on the title, lease or a Band administrative letter.",
+        "Your name is on the title, Land Titles Initiative Certificate of Claim, lease or a Band administrative letter from a First Nation community.",
         "You paid or will pay for eligible services between 1 April 2026 and 31 March 2027."
       ],
-      "note": "Apply by 1 December 2026."
+      "note": "Online: it must arrive by 4 pm on 31 December 2026. By mail: it must be postmarked by 31 December 2026."
     },
-    "applyText": "Apply online by 1 December 2026",
+    "applyText": "Apply online by 4 pm on 31 December 2026",
     "applyUrl": "https://www.novascotia.ca/apply-help-household-healthcare-and-home-heating-costs-seniors-care-grant",
     "source": "https://www.novascotia.ca/apply-help-household-healthcare-and-home-heating-costs-seniors-care-grant",
     "detail": {
@@ -17281,8 +17334,9 @@ const BENEFITS = [
         ]
       },
       "steps": [
-        "Apply online, or use the paper form if you cannot.",
-        "Submit your completed application.",
+        "Have all adults on the application ready to sign.",
+        "Apply online. You need an email address.",
+        "If you cannot apply online, mail both sides of the paper form.",
         "Keep your receipts in case the program asks for them."
       ],
       "documents": [
@@ -17305,7 +17359,7 @@ const BENEFITS = [
     "category": "Money & taxes",
     "amount": "50% of 2025 property taxes, up to $800",
     "summary": "Helps low-income seniors with municipal residential property taxes. The rebate is 50% of what you paid in 2025, up to $800. Listed application deadline: 31 December 2026.",
-    "note": "Your tax bill is the base. Some commercial, resource and exempt amounts are left out.",
+    "note": "Your tax bill is the base. Some amounts on it do not count.",
     "requires": [
       "ns",
       "age18plus",
@@ -17328,7 +17382,7 @@ const BENEFITS = [
       "aboutList": {
         "lead": "How the rebate works",
         "items": [
-          "Take your total taxes paid and remove commercial, resource and exempt amounts.",
+          "Take your total taxes paid and subtract commercial and resource property amounts, and municipal exemptions or rebates.",
           "Divide what is left by 2 to get your rebate.",
           "If the result is over $800, you receive $800.",
           "Fire service taxes on your bill count toward the rebate."
@@ -17343,7 +17397,7 @@ const BENEFITS = [
         "Your Social Insurance Number, and your spouse's if applicable",
         "2025 tax bills and receipts, or a Municipal Property Tax Sheet",
         "Proof of Guaranteed Income Supplement or Allowance, if needed",
-        "Power of attorney or death certificate, if applying for someone else"
+        "Proof of power of attorney if applying for someone else, or a death certificate for their estate"
       ],
       "tips": [
         "Many municipalities send tax details directly, so you may skip the bills.",
@@ -21747,7 +21801,7 @@ const BENEFITS = [
     "level": "Quebec",
     "lang": "fr",
     "category": "Income support",
-    "amount": "Prestation de base de 1 336 $ par mois en 2026, plus 371 $ par mois si vous n'avez pas de conjoint",
+    "amount": "En 2027, la prestation de base est de 1 378 $ par mois. Sans conjoint, vous pourriez recevoir 383 $ de plus par mois.",
     "summary": "Pour les personnes qui ont des contraintes sévères de santé depuis longtemps : vous gagnez plus en travaillant et gardez plus de biens sans que votre prestation baisse.",
     "note": "Si vous êtes admissible, vous êtes admis automatiquement et recevez un avis avant le premier versement.",
     "requires": [
@@ -21912,7 +21966,7 @@ const BENEFITS = [
     "level": "Quebec",
     "lang": "fr",
     "category": "Money (for parents)",
-    "amount": "De 1 221 $ à 3 068 $ par enfant par année en 2026 (famille biparentale); jusqu'à 4 145 $ en famille monoparentale",
+    "amount": "En 2027, de 1 259 $ à 3 165 $ par enfant par année. Une famille monoparentale peut recevoir de 444 $ à 1 111 $ de plus par année.",
     "summary": "Aide financière versée aux familles qui ont à leur charge un enfant de moins de 18 ans qui habite avec elles. Le montant dépend du revenu familial.",
     "note": "Ce n'est pas un programme réservé aux enfants handicapés, mais il faut la recevoir pour demander les suppléments pour enfant handicapé.",
     "requires": [
@@ -21954,7 +22008,7 @@ const BENEFITS = [
         "Famille biparentale en 2026 : 3 068 $ à 60 000 $ de revenu ou moins, 1 221 $ à 107 000 $ ou plus.",
         "Famille monoparentale en 2026 : 4 145 $ à 44 000 $ ou moins, 1 651 $ à 107 000 $ ou plus.",
         "Vous ne pouvez pas la recevoir si vous n'avez pas à payer d'impôt selon Revenu Québec.",
-        "Supplément pour fournitures scolaires : 127 $ par enfant, versé en juillet.",
+        "En 2027, le supplément pour fournitures scolaires est de 131 $ par enfant. Il est versé en juillet.",
         "Versements en janvier, avril, juillet et octobre, ou chaque mois sur demande.",
         "Sans déclaration de revenus à temps, les versements sont suspendus.",
         "Rétroactivité possible jusqu'à 11 mois à partir de la réception de votre demande, si tous les critères sont respectés.",
@@ -21969,7 +22023,7 @@ const BENEFITS = [
     "level": "Quebec",
     "lang": "fr",
     "category": "Money (for parents)",
-    "amount": "2 892 $ par enfant par année en 2026 (montant fixe)",
+    "amount": "En 2027, 2 988 $ par enfant par année (montant fixe)",
     "summary": "Aide financière mensuelle versée aux parents pour les aider à répondre aux besoins d'un enfant handicapé.",
     "note": "Le montant est le même pour chaque enfant admissible, peu importe la condition de l'enfant et le revenu familial.",
     "requires": [
@@ -22022,7 +22076,7 @@ const BENEFITS = [
     "level": "Quebec",
     "lang": "fr",
     "category": "Money (for parents)",
-    "amount": "14 580 $ (palier 1) ou 9 696 $ (palier 2) par enfant par année en 2026",
+    "amount": "En 2027, 15 036 $ (palier 1) ou 9 996 $ (palier 2) par enfant par année",
     "summary": "Aide financière en plus pour les parents d'un enfant de moins de 18 ans gravement malade ou qui a des incapacités très importantes.",
     "note": "Ce montant s'ajoute au SEH. Vérifiez les critères officiels de chaque situation sur la page de Retraite Québec.",
     "requires": [
@@ -22073,7 +22127,7 @@ const BENEFITS = [
     "level": "Quebec",
     "lang": "fr",
     "category": "Income support",
-    "amount": "Montant fixe de 610,43 $ par mois plus un montant variable, jusqu'à 1 737,67 $ par mois au total en 2026 (moins de 60 ans)",
+    "amount": "En 2027, jusqu'à 1 807,11 $ par mois de 18 à 59 ans (montant fixe plus montant variable)",
     "summary": "Rente mensuelle si vous arrêtez de travailler, ou si votre revenu de travail diminue de façon importante, à cause de votre état de santé.",
     "note": "L'invalidité temporaire n'est pas couverte. La reconnaissance d'une invalidité par un autre organisme ne donne pas droit automatiquement à la rente.",
     "requires": [
@@ -22115,7 +22169,7 @@ const BENEFITS = [
       ],
       "tips": [
         "Premier versement : normalement le quatrième mois après la reconnaissance, sans rente pendant la période d'attente.",
-        "Entre 60 et 65 ans : 610,43 $ de rente d'invalidité plus votre rente de retraite du RRQ.",
+        "De 60 à 65 ans, la rente d’invalidité maximale est de 626,91 $ par mois en 2027. Votre rente de retraite du RRQ s’y ajoute.",
         "Un revenu de travail de 22 593 $ ou plus en 2026 a des conséquences sur votre rente.",
         "La rente est imposable, mais Retraite Québec ne retient pas d'impôt automatiquement.",
         "Accident de la route : communiquez avec la SAAQ. Accident de travail : communiquez avec la CNESST.",
@@ -25185,7 +25239,7 @@ const BENEFIT_STATUS = {
     source: "https://www2.gov.bc.ca/assets/gov/family-and-social-supports/children-teens-with-support-needs/at_home_program_guide.pdf", verified: "2026-10",
   },
   "waterloo-ontario-renovates": {
-    kind: "deadline", text: "Deadline: the Region lists December 1, 2026 in one place; check the current date with the Region", until: "2026-12-01",
+    kind: "info", text: "Listed 2026 dates have passed; the Region takes applications year-round. Ask about 2027 funding.", until: "2027-12-31",
     source: "https://www.regionofwaterloo.ca/programs-and-services/employment-and-financial-supports/financial-support-for-renters-and-homeowners/funding-for-home-repairs/", verified: "2026-10",
   },
   "leduc-subsidies": {
@@ -25343,7 +25397,7 @@ const BENEFIT_VERIFIED = {
   "ns-rent-supplement": "2026-10", // new 2026-10-17 from the official page (research/2026-10-prov-sweep/snapshots)
   "ns-housing-repair-accessibility": "2026-10", // new 2026-10-17 from the official page (research/2026-10-prov-sweep/snapshots)
   "ns-seniors-property-tax-rebate": "2026-10", // new 2026-10-17 from the official page (research/2026-10-prov-sweep/snapshots)
-  "ns-seniors-care-grant": "2026-10", // new 2026-10-17 from the official page (research/2026-10-prov-sweep/snapshots)
+  "ns-seniors-care-grant": "2026-12", // re-verified 2026-12-28 (research/2026-12-refresh/federal-ab.md)
   "ns-harp": "2026-10", // new 2026-10-17 from the official page (research/2026-10-prov-sweep/snapshots)
   "ns-family-pharmacare": "2026-10", // new 2026-10-17 from the official page (research/2026-10-prov-sweep/snapshots)
   "ns-seniors-pharmacare": "2026-10", // new 2026-10-17 from the official page (research/2026-10-prov-sweep/snapshots)

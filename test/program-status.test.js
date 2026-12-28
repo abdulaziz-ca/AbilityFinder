@@ -24,7 +24,7 @@ test('editorial statuses have provenance, a real expiry and bounded, valid trans
     assert.equal(s.verified, verified[id] || '2026-07', id);
     assert.ok(validDate(s.until), id);
     for (const item of s.after ? [s, s.after] : [s]) {
-      assert.ok(['closing', 'deadline', 'paused', 'ended', 'replaced'].includes(item.kind), id);
+      assert.ok(['closing', 'deadline', 'paused', 'ended', 'replaced', 'info'].includes(item.kind), id);
       assert.ok(item.text.trim() && item.text.length <= 120, id);
       if (item.kind === 'replaced' || item.replacedBy) {
         const target = item.replacedBy || s.replacedBy;
@@ -43,7 +43,7 @@ test('editorial statuses have provenance, a real expiry and bounded, valid trans
       }
     }
   }
-  assert.deepEqual(intake.sort(), ['london-ontario-renovates', 'ns-seniors-care-grant', 'ns-seniors-property-tax-rebate', 'waterloo-ontario-renovates']);
+  assert.deepEqual(intake.sort(), ['london-ontario-renovates', 'ns-seniors-care-grant', 'ns-seniors-property-tax-rebate']);
 });
 
 test('deadline day stays open in local time; reopening supersedes an expired intake', () => {
@@ -57,13 +57,22 @@ test('deadline day stays open in local time; reopening supersedes an expired int
 });
 
 test('latest conflicting application date counts, not the agreement, invoice or claim date', () => {
-  const id = 'waterloo-ontario-renovates';
-  assert.equal(status(id, '2026-12-01').state, 'deadline');
-  assert.equal(programStatus(id, '2026-11-30', null, dates[id]), null);
-  assert.deepEqual(status(id, '2026-12-02'), { state: 'paused', text: 'The listed application deadline, December 1, 2026, has passed. Check the official page for the next one.' });
-  for (const key of ['passport-program', 'ssah', 'bc-autism-funding-under-6', 'bc-dental-supplement']) {
+  const windows = [
+    { kind: 'deadline', date: '2026-11-15', intake: true, conflict: ['2026-12-01'] },
+    { kind: 'deadline', date: '2026-12-15' },
+  ];
+  assert.equal(programStatus('x', '2026-12-01', null, windows), null);
+  assert.deepEqual(programStatus('x', '2026-12-02', null, windows), { state: 'paused', text: 'The listed application deadline, December 1, 2026, has passed. Check the official page for the next one.' });
+  for (const key of ['passport-program', 'ssah', 'bc-autism-funding-under-6', 'bc-at-home-saet']) {
     assert.equal(programStatus(key, '2028-01-01', null, dates[key]), null);
   }
+});
+
+test('a program that takes applications year-round is never shown as paused', () => {
+  for (const day of ['2026-12-02', '2026-12-28', '2027-06-01', '2028-06-01']) {
+    assert.notEqual(status('waterloo-ontario-renovates', day)?.state, 'paused', day);
+  }
+  assert.equal(status('waterloo-ontario-renovates', '2026-12-28').state, 'info');
 });
 
 test('month boundaries, multiple deadlines, leap day and year rollover', () => {
@@ -99,6 +108,6 @@ test('maintenance window includes expired dates and the 30th day, not the 31st',
   const queue = buildQueue({ today: '2026-11-01' });
   assert.deepEqual(queue.find(b => b.id === 'waterloo-ontario-renovates').reviewDates, ['2026-11-15', '2026-12-01']);
   assert.deepEqual(queue.find(b => b.id === 'london-ontario-renovates').reviewDates, ['2026-10-30']);
-  assert.deepEqual(buildQueue({ today: '2026-12-01' }).find(b => b.id === 'bc-dental-supplement').reviewDates, ['2026-12']);
-  assert.deepEqual(buildQueue({ today: '2026-11-30' }).find(b => b.id === 'bc-dental-supplement').reviewDates, []);
+  assert.deepEqual(buildQueue({ today: '2026-12-01' }).find(b => b.id === 'leduc-subsidies').reviewDates, ['2026-12']);
+  assert.deepEqual(buildQueue({ today: '2026-11-30' }).find(b => b.id === 'leduc-subsidies').reviewDates, []);
 });

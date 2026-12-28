@@ -6,6 +6,29 @@ Each entry: **Shipped** (commit + live version) · **Verified how** · **Decisio
 
 > Dates corrected 2026-10-16: earlier headings counted work sessions as days and ran ahead of the calendar. They now follow the real commit dates.
 
+## 2026-12-28 — December refresh and program status (`?v=252`)
+
+### Shipped
+- **Urgent fix:** Nova Scotia's Seniors Care Grant deadline is **December 31, 2026**. We had said December 1.
+- **Programs that stopped taking applications** now have their own results section, "Not taking applications right now".
+  The site works it out from the listed dates in the visitor's browser, so passed deadlines update on their own, on
+  guide pages too. A program someone already tracks stays where it was.
+- **Facts corrected from official pages:** AISH and ADAP (2026 and 2027 amounts, the ADAP transition payment, couples,
+  earnings, the shorter way back to AISH, 30-day appeals), Canada Disability Benefit, Disability Tax Credit, CPP
+  disability and children's benefit, B.C. dental and home owner grant, Waterloo repairs.
+- **January 2027 amounts:** Calgary transit, Port Coquitlam and five Quebec programs. Six moved official links fixed.
+- The maintenance queue now lists programs whose dates have passed or pass within 30 days.
+
+### Decisions we made for you (reversible)
+- Only the Seniors Care Grant got a new "checked December 2026" date. The other records were checked in part.
+- Waterloo's repair program is not shown as closed, because the Region says it takes applications year-round.
+
+### Still open
+- **Codex review owed:** Codex ran out of usage part way through. Claude finished and reviewed the work.
+- London's repair program page blocks automated reading, so its April 2027 reopening is not re-confirmed.
+- The Squamish form and the PEI dental brochure are gone (404), and we found no replacement page.
+- 2027 amounts for CPP disability and about 20 other records are not published yet. Check again in January.
+
 ## 2026-10-22 — Phase 0 fixes, part 2 (`?v=251`)
 
 - **Suggest a fix** on every program guide (in the app and on the 462 static guide pages), every grant and every

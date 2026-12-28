@@ -12,7 +12,7 @@ test("time-limited status badges point at real programs, use a known kind and st
   const ids = new Set(ctx.ids);
   for (const [id, s] of Object.entries(ctx.S)) {
     assert.ok(ids.has(id), `${id} is a program`);
-    assert.ok(["closing", "paused", "deadline", "ended", "replaced"].includes(s.kind), `${id} kind`);
+    assert.ok(["closing", "paused", "deadline", "ended", "replaced", "info"].includes(s.kind), `${id} kind`);
     assert.ok(s.text && s.text.length <= 120, `${id} text length ${s.text.length}`);
   }
 });

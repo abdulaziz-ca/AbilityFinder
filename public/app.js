@@ -3168,7 +3168,7 @@ const REQS = {
     who: ["you", "professional", "program"],
     met: () => false,
     fixed: false,
-    unmet: "You must qualify on one of two routes: you receive provincial disability assistance, hardship assistance or a supplement under the Employment and Assistance for Persons with Disabilities Act; or you pay at least $150 a month for assistance with daily living activities, or have spent at least $2,000 on structural modifications to the home. The second route needs Form B (FIN 74) signed by a health professional.",
+    unmet: "One of two routes applies. A: the ministry designates you a person with disabilities and you get disability or hardship assistance, or a supplement. B: you, your spouse or a relative living with you has a disability, with qualifying care costs or home changes. Route B needs Form B (FIN 74).",
     action: { text: "Check the grant criteria", url: "https://www2.gov.bc.ca/gov/content/taxes/property-taxes/annual-property-tax/home-owner-grant/person-with-disabilities" },
   },
   rahaEligibility: {
