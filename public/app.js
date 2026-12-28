@@ -42,6 +42,7 @@ function packsForIds(ids) {
   return CATALOGUE_INDEX.filter(row => selected.has(row[0])).map(row => row[2]).filter(Boolean);
 }
 function packsForView() {
+  if (view === "applications") return packsForIds(Object.keys(progress));
   if (["browse", "coverage", "updates", "impact"].includes(view)) return COVERED_PROVINCES;
   if (["results", "detail"].includes(view)) {
     return [answers.province, ...packsForIds([...Object.keys(progress), ...(view === "detail" ? [detailId, ...(BENEFIT_EXTRA[detailId]?.related || [])] : [])])];
@@ -182,6 +183,8 @@ let detailFrom = "results"; // "results" | "browse" | "landing" — where the gu
 let confirmedFacts = {}; // program + gate + version + component choices; device only
 let progress = {};      // { benefitId: stageKey } — where the user is in each application
 let progressDates = {}; // { benefitId: "YYYY-MM-DD" } — the day the person says they submitted (never guessed)
+let progressLog = {};   // { benefitId: [{ stage, date }] } — when the person changed each stage
+let appsOnlyNext = false; // "My applications": show only the next step
 let lifeEventNote = null; // note for a home-page starting point (e.g. "Just moved"); session only
 let editingReturn = false; // when true, editing one answer returns to results
 let groupMode = "priority"; // "priority" | "category" — how results are grouped
@@ -4445,7 +4448,7 @@ const stateChanges = new AbilityFinderState.StateChangeEmitter();
 
 function persistentState() {
   return AbilityFinderState.buildPersistedState({
-    answers, confirmedFacts, view, stepIndex, detailId, detailFrom, progress, progressDates, groupMode,
+    answers, confirmedFacts, view, stepIndex, detailId, detailFrom, progress, progressDates, progressLog, appsOnlyNext, groupMode,
     browseQuery, browseTheme, browseLevel, browseDis, browseNeed, a11y, lang: LANG,
     helpTopic, helpReturnStep, programChanges,
     theme: document.documentElement.getAttribute("data-theme"), askConsent,
@@ -4493,6 +4496,8 @@ async function loadState() {
   confirmedFacts = restored.confirmedFacts;
   progress = restored.progress;
   progressDates = restored.progressDates || {};
+  progressLog = restored.progressLog || {};
+  appsOnlyNext = restored.appsOnlyNext;
   groupMode = restored.groupMode;
   browseQuery = restored.browseQuery;
   browseTheme = restored.browseTheme;
@@ -4724,6 +4729,7 @@ function wireHeaderMenu() {
 
   const menuNavigation = {
     start: navigateStart,
+    applications: () => setState("applications"),
     browse: navigateBrowse,
     coverage: () => setState("coverage"),
     grants: navigateGrants,
@@ -4862,7 +4868,7 @@ function render() {
       document.getElementById("app").innerHTML = renderSafely(() => { throw error; }, "program data");
       document.getElementById("reRetry")?.addEventListener("click", () => render());
       document.getElementById("reReset")?.addEventListener("click", () => {
-        answers = BLANK(); confirmedFacts = {}; progress = {}; progressDates = {}; stepIndex = 0; detailId = null;
+        answers = BLANK(); confirmedFacts = {}; progress = {}; progressDates = {}; progressLog = {}; stepIndex = 0; detailId = null;
         setState("landing");
       });
     });
@@ -4960,6 +4966,10 @@ function render() {
     progress.style.display = "none";
     app.innerHTML = renderSafely(renderOrganizations, "organizations that can help");
     wireOrganizations();
+  } else if (view === "applications") {
+    progress.style.display = "none";
+    app.innerHTML = renderSafely(renderApplications, "my applications");
+    wireApplications();
   }
   if (samePage) {
     window.scrollTo(0, keepScroll);
@@ -4988,7 +4998,7 @@ function render() {
   const reReset = document.getElementById("reReset");
   if (reReset)
     reReset.addEventListener("click", () => {
-      answers = BLANK(); confirmedFacts = {}; progress = {}; progressDates = {}; stepIndex = 0; detailId = null;
+      answers = BLANK(); confirmedFacts = {}; progress = {}; progressDates = {}; progressLog = {}; stepIndex = 0; detailId = null;
       setState("landing");
     });
   // Content CTAs can appear on results and information pages as well as the
@@ -5779,7 +5789,7 @@ function startFromLifeEvent(startingPoint) {
   // Preseeds are applied by the same validated selection helper the wizard's own taps use.
   answers = BLANK();
   confirmedFacts = {};
-  progress = {}; progressDates = {};
+  progress = {}; progressDates = {}; progressLog = {};
   editingReturn = false;
   selections.forEach(([key, value]) => {
     const step = STEPS.find((candidate) => candidate.key === key);
@@ -6809,6 +6819,219 @@ function wireUpdates() {
     const el = document.getElementById(id);
     if (el) el.addEventListener("click", () => setState("landing"));
   });
+}
+
+/* =============================================================================
+   MY APPLICATIONS — what is on the go, and the one thing to do next.
+   The rules live in applications.js; this only gathers record facts and draws.
+   ========================================================================== */
+// The first number in a record's phone text that can be dialled, if there is one.
+const PHONE_RE = /(?:\+?1[-. ]?)?\(?\b\d{3}\)?[-. ]?\d{3}[-. ]\d{4}\b|\b[2-9]11\b/;
+
+function applicationCases(now = new Date()) {
+  const catalog = browseCatalog();
+  const cases = [];
+  for (const id of Object.keys(progress)) {
+    const b = catalog.find((item) => item.id === id);
+    if (!b || !STAGE[progress[id]]) continue;
+    const phoneText = (b.detail && b.detail.phone) || "";
+    const phone = PHONE_RE.exec(phoneText)?.[0] || null;
+    const waitText = (BENEFIT_META[id] && BENEFIT_META[id].wait) || "";
+    const appeal = (BENEFIT_EXTRA[id] && BENEFIT_EXTRA[id].appeal) || "";
+    const step = AbilityFinderApplications.nextStep({
+      stage: progress[id], sentOn: progressDates[id], waitDays: waitToDays(waitText), waitText,
+      dates: BENEFIT_DATES[id] || [], status: statusFor(id, now), phone, hasAppeal: !!appeal,
+    }, now);
+    cases.push({ id, b, step, phone, phoneText, appeal });
+  }
+  return AbilityFinderApplications.sortCases(cases);
+}
+
+const appsDay = (iso) => localDateFromIso(iso).toLocaleDateString(LANG === "fr" ? "fr-CA" : "en-CA",
+  { year: "numeric", month: "long", day: iso.length === 7 ? undefined : "numeric" });
+const appsRecordText = (b, text) => `<span lang="${recLang(b)}">${reqEscape(text)}</span>`;
+const appsOfficial = (b) => resolveUrl(b.applyUrl || b.source);
+
+/* The next step as plain HTML: one translated sentence, record text marked with its language. */
+function appsStepText({ b, step }) {
+  return reqEscape(t(`apps.step.${step.key}`))
+    .replace("{date}", () => reqEscape(step.params.date ? appsDay(step.params.date) : ""))
+    .replace("{wait}", () => appsRecordText(b, step.params.wait || ""));
+}
+function appsStepDetail({ b, step, appeal }) {
+  if (step.key === "deniedAppeal") return `<p class="apps-quote" lang="${recLang(b)}">${reqEscape(appeal)}</p>`;
+  if (step.key === "approved" && step.params.dates.length) {
+    return `<ul class="apps-dates">${step.params.dates.map((e) =>
+      `<li><b>${reqEscape(appsDay(e.date))}</b> <span lang="${recLang(b)}">${reqEscape(e.text)}</span></li>`).join("")}</ul>`;
+  }
+  return "";
+}
+
+function appsGuideLink(b, key) {
+  const checklist = key === "collect" && b.detail && b.detail.documents && b.detail.documents.length;
+  return `<a class="apps-link" href="/guides/${guideSlug(b)}" data-apps-guide="${b.id}"${checklist ? " data-checklist" : ""}>${t(checklist ? "apps.checklist" : "apps.guide")}<span class="sr-only">: ${reqEscape(b.name)}</span></a>`;
+}
+function appsPhone({ b, phone, phoneText }) {
+  if (!phoneText) return "";
+  if (!phone) return `<span class="apps-phone">${t("apps.phone")} ${appsRecordText(b, phoneText)}</span>`;
+  const at = phoneText.indexOf(phone);
+  const digits = phone.replace(/[^\d+]/g, "");
+  return `<span class="apps-phone" lang="${recLang(b)}">${reqEscape(phoneText.slice(0, at))}<a class="apps-link" href="tel:${digits}">${reqEscape(phone)}</a>${reqEscape(phoneText.slice(at + phone.length))}</span>`;
+}
+function appsLinks(item) {
+  // The official page is offered wherever the step is to check or contact someone.
+  const official = ["closed", "passed", "applyExpected", "applyConflict", "callPhone", "callPage", "unpublished", "timing"].includes(item.step.key);
+  return `<p class="apps-links">${appsGuideLink(item.b, item.step.key)}
+    ${official ? `<a class="apps-link" href="${reqEscape(appsOfficial(item.b))}" target="_blank" rel="noopener noreferrer" data-ext>${t("apps.official")} ${icon("external")}<span class="sr-only">: ${reqEscape(item.b.name)}</span></a>` : ""}
+    ${appsPhone(item)}</p>`;
+}
+
+function appsNextCard(cases) {
+  const item = cases.find((c) => c.step.urgency !== "none");
+  return `<section class="apps-next" aria-labelledby="apps-next-h">
+    <h2 id="apps-next-h">${t("apps.nextTitle")}</h2>
+    ${item ? `<p class="apps-next-name" lang="${recLang(item.b)}">${reqEscape(item.b.name)}</p>
+    <p class="apps-next-step">${appsStepText(item)}</p>${appsStepDetail(item)}
+    ${item.step.key === "addDate" ? `<button class="btn btn-primary" type="button" data-apps-date="${item.id}">${t("apps.addDate")}</button>` : ""}
+    ${appsLinks(item)}` : `<p class="apps-next-step">${t("apps.nothing")}</p>`}
+  </section>`;
+}
+
+function appsHistory(id) {
+  const log = progressLog[id] || [];
+  const rows = log.map((e) => `<li><span>${stageLabel(e.stage)}</span> <span>${reqEscape(appsDay(e.date))}</span></li>`);
+  // Older saves know the stage but not when it was chosen. Never guess.
+  if (!log.some((e) => e.stage === progress[id])) rows.push(`<li><span>${stageLabel(progress[id])}</span> <span>${t("apps.noDate")}</span></li>`);
+  return `<details class="apps-history"><summary>${t("apps.history")}</summary><ol>${rows.join("")}</ol></details>`;
+}
+
+function appsCardBody(item) {
+  return `<p class="apps-label">${t("apps.nextStep")}</p><p class="apps-step-text">${appsStepText(item)}</p>${appsStepDetail(item)}${appsLinks(item)}`;
+}
+function appsCard(item) {
+  const { b, id } = item;
+  const sent = progressDates[id] ? ` · ${t("track.submittedOn")} ${reqEscape(appsDay(progressDates[id]))}` : "";
+  return `<article class="apps-card" data-app="${id}">
+    <h3 lang="${recLang(b)}">${reqEscape(b.name)}</h3>
+    <p class="apps-print-stage">${stageLabel(progress[id])}${sent}</p>
+    <div class="apps-control">${statusControl(b)}</div>
+    ${statusBadge(b)}
+    <div class="apps-step">${appsCardBody(item)}</div>
+    ${appsHistory(id)}
+  </article>`;
+}
+
+function renderApplications() {
+  const cases = applicationCases();
+  const head = `<div class="apps-head"><h1>${t("apps.title")}</h1><p>${t("apps.privacy")}</p></div>`;
+  if (!cases.length) {
+    return `<div class="apps" id="appsRoot">${head}
+      <section class="apps-empty"><p>${t("apps.empty")}</p>
+        <div class="apps-actions">
+          <button class="btn btn-primary js-start" type="button">${t("apps.start")}</button>
+          <button class="btn btn-ghost js-browse" type="button">${t("apps.browse")}</button>
+        </div>
+      </section></div>`;
+  }
+  const group = (item) => ["approved", "denied"].includes(progress[item.id]) ? "decided"
+    : ["submitted", "waiting"].includes(progress[item.id]) && item.step.urgency === "none" ? "waiting" : "needs";
+  const sections = ["needs", "waiting", "decided"].map((key) => {
+    const items = cases.filter((item) => group(item) === key);
+    return items.length ? `<section class="apps-section" aria-labelledby="apps-${key}"><h2 id="apps-${key}">${t(`apps.group.${key}`)}</h2><div class="apps-list">${items.map(appsCard).join("")}</div></section>` : "";
+  }).join("");
+  return `<div class="apps${appsOnlyNext ? " only-next" : ""}" id="appsRoot">${head}
+    ${appsNextCard(cases)}
+    <div class="apps-actions">
+      <button class="tool-btn apps-only" type="button" aria-pressed="${appsOnlyNext}">${t("apps.onlyNext")}</button>
+      ${appsOnlyNext ? "" : `<button class="tool-btn" type="button" id="appsPrint">${icon("print")}${t("apps.print")}</button>
+      <button class="tool-btn" type="button" id="appsRemind">${icon("clock")}<span>${t("apps.calendar")}</span></button>`}
+    </div>
+    ${appsOnlyNext ? "" : sections}
+  </div>`;
+}
+
+const appsAnnounce = (text) => {
+  const live = document.getElementById("routeLive");
+  if (live) live.textContent = text;
+};
+function appsAnnounceStep(id) {
+  const item = applicationCases().find((c) => c.id === id);
+  if (!item) return;
+  const holder = document.createElement("span");
+  holder.innerHTML = appsStepText(item);
+  appsAnnounce(`${item.b.name}. ${t("apps.nextStep")}: ${holder.textContent}`);
+}
+
+function wireApplications() {
+  const root = document.getElementById("appsRoot");
+  if (!root) return;
+  root.addEventListener("change", (event) => {
+    const select = event.target.closest("[data-track]");
+    if (select) {
+      const id = select.dataset.track;
+      const name = browseCatalog().find((b) => b.id === id)?.name || "";
+      setStage(id, select.value);
+      render();
+      const again = document.querySelector(`#appsRoot [data-track="${id}"]`);
+      if (again) { again.focus(); appsAnnounceStep(id); }
+      else {
+        const heading = document.querySelector("#appsRoot h1");
+        if (heading) { heading.tabIndex = -1; heading.focus(); }
+        appsAnnounce(t("apps.removed").replace("{name}", name));
+      }
+      return;
+    }
+    const date = event.target.closest("[data-track-date]");
+    if (!date || !saveSentDate(date)) return;
+    // Update the words in place: moving the card now would pull the field away mid-typing.
+    const id = date.dataset.trackDate;
+    const cases = applicationCases();
+    const item = cases.find((c) => c.id === id);
+    root.querySelector(".apps-next").outerHTML = appsNextCard(cases);
+    if (item) date.closest(".apps-card").querySelector(".apps-step").innerHTML = appsCardBody(item);
+    appsAnnounceStep(id);
+  });
+  root.addEventListener("click", (event) => {
+    const guide = event.target.closest("[data-apps-guide]");
+    if (guide) {
+      if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      detailFrom = "applications";
+      setState("detail", { detailId: guide.dataset.appsGuide });
+      if (guide.hasAttribute("data-checklist")) {
+        const heading = document.querySelector(".detail .doc-list")?.closest("section")?.querySelector("h2");
+        if (heading) { heading.tabIndex = -1; heading.focus({ preventScroll: true }); heading.scrollIntoView({ block: "start" }); }
+      }
+      return;
+    }
+    if (event.target.closest(".apps-only")) {
+      appsOnlyNext = !appsOnlyNext;
+      notifyStateChange("applications-view-change");
+      render();
+      document.querySelector(".apps-only")?.focus();
+      return;
+    }
+    const add = event.target.closest("[data-apps-date]");
+    if (add) {
+      if (appsOnlyNext) { appsOnlyNext = false; notifyStateChange("applications-view-change"); render(); }
+      document.querySelector(`#appsRoot [data-track-date="${add.dataset.appsDate}"]`)?.focus();
+      return;
+    }
+    if (event.target.closest("#appsPrint")) window.print();
+    const remind = event.target.closest("#appsRemind");
+    if (remind) {
+      const n = downloadReminders();
+      const done = t(n === 1 ? "apps.added.one" : "apps.added.other").replace("{n}", n);
+      remind.querySelector("span").textContent = done;
+      appsAnnounce(done);
+    }
+  });
+}
+
+// Paper shows the history too, then the page goes back to how it was.
+if (typeof window !== "undefined" && window.addEventListener) {
+  window.addEventListener("beforeprint", () => document.querySelectorAll(".apps-history:not([open])").forEach((d) => { d.open = true; d.dataset.printOpened = ""; }));
+  window.addEventListener("afterprint", () => document.querySelectorAll(".apps-history[data-print-opened]").forEach((d) => { d.open = false; delete d.dataset.printOpened; }));
 }
 
 /* =============================================================================
@@ -8016,23 +8239,39 @@ function trackerSummary(matched) {
     : "Add a yearly re-check to my calendar";
   return `<div class="tracker-summary" aria-label="Your application progress">
     <span class="ts-lbl">${icon("compass")} Your progress</span>${pills}
+    <button class="ts-open" id="tsApps" type="button">${icon("list")} ${t("apps.open")}</button>
     <button class="ts-remind" id="tsRemind" type="button">${icon("clock")} ${remindLbl}</button>
   </div>`;
 }
+
+function setStage(id, value) {
+  if (value && STAGE[value]) {
+    progress[id] = value;
+    progressLog[id] = AbilityFinderState.appendProgressLog(progressLog[id], value, isoToday());
+  } else {
+    delete progress[id];
+    delete progressLog[id];
+  }
+  // First time it is marked as sent: assume today, editable right below the select.
+  if (SUBMITTED_STAGES.has(progress[id])) { if (!progressDates[id]) progressDates[id] = isoToday(); }
+  else delete progressDates[id];
+  notifyStateChange("progress-change");
+}
+const stageLabel = (key) => t(`stage.${key || "none"}`);
 
 /* per-card progress control: pick a stage from Not started → Approved/Denied */
 function statusControl(b) {
   const cur = progress[b.id] || "";
   const st = STAGE[cur];
-  const opts = `<option value="">Not started</option>` +
-    STAGES.map((s) => `<option value="${s.key}"${cur === s.key ? " selected" : ""}>${s.label}</option>`).join("");
+  const opts = `<option value="">${stageLabel("")}</option>` +
+    STAGES.map((s) => `<option value="${s.key}"${cur === s.key ? " selected" : ""}>${stageLabel(s.key)}</option>`).join("");
   // Once submitted, the person can record (or correct) the day it went in; reminders count from it.
   const dated = SUBMITTED_STAGES.has(cur)
     ? `<label class="track-date"><span>${t("track.submittedOn")}</span><input type="date" data-track-date="${b.id}" value="${progressDates[b.id] || ""}" max="${isoToday()}" aria-label="${reqEscape(t("track.submittedAria").replace("{name}", b.name))}"></label>`
     : "";
   return `<span class="track ${st ? st.cls : "none"}">
     <span class="track-ic" aria-hidden="true">${icon(st ? st.ic : "bookmark")}</span>
-    <select class="track-sel" data-track="${b.id}" aria-label="Track your progress for ${b.name}">${opts}</select>
+    <select class="track-sel" data-track="${b.id}" aria-label="${reqEscape(t("track.aria").replace("{name}", b.name))}">${opts}</select>
   </span>${dated}`;
 }
 
@@ -8453,12 +8692,7 @@ function wireResults() {
   document.querySelectorAll("[data-track]").forEach((sel) =>
     sel.addEventListener("change", () => {
       const id = sel.dataset.track;
-      if (sel.value && STAGE[sel.value]) progress[id] = sel.value;
-      else delete progress[id];
-      // First time it is marked as sent: assume today, editable right below the select.
-      if (SUBMITTED_STAGES.has(progress[id])) { if (!progressDates[id]) progressDates[id] = isoToday(); }
-      else delete progressDates[id];
-      notifyStateChange("progress-change");
+      setStage(id, sel.value);
       render(); // same page → scroll position preserved
       const again = document.querySelector(`[data-track="${id}"]`);
       if (again) again.focus();
@@ -8481,6 +8715,8 @@ function wireResults() {
       remind.classList.add("done");
       remind.innerHTML = `${icon("check")} Added ${n} reminder${n === 1 ? "" : "s"} — check your downloads`;
     });
+
+  document.getElementById("tsApps")?.addEventListener("click", () => setState("applications"));
 
   // group-by toggle (priority ↔ category dashboard)
   document.querySelectorAll("[data-group]").forEach((btn) =>
@@ -8518,7 +8754,7 @@ function wireResults() {
     r.addEventListener("click", () => {
       answers = BLANK();
       confirmedFacts = {};
-      progress = {}; progressDates = {};
+      progress = {}; progressDates = {}; progressLog = {};
       stepIndex = 0;
       detailId = null;
       setState("landing", {}, true);
@@ -9185,7 +9421,7 @@ function p2Sections(b) {
 
 function renderGuideBody(b, r = evaluate(b), options = {}) {
   const inline = !!options.inline;
-  const backBtn = (idn) => `<button class="back-link${idn === "d-back2" ? " bottom" : ""}" id="${idn}">${icon("arrowLeft")} ${t(typeof detailFrom !== "undefined" && detailFrom === "landing" ? "det.backHome" : "det.back")}</button>`;
+  const backBtn = (idn) => `<button class="back-link${idn === "d-back2" ? " bottom" : ""}" id="${idn}">${icon("arrowLeft")} ${t(typeof detailFrom !== "undefined" && detailFrom === "landing" ? "det.backHome" : typeof detailFrom !== "undefined" && detailFrom === "applications" ? "apps.back" : "det.back")}</button>`;
   const d = b.detail || {};
   const guideSteps = d.steps && d.steps.length ? d.steps : [
     "Open the official program page and review the current eligibility rules, dates and application method.",
@@ -9345,6 +9581,7 @@ function renderGuideBody(b, r = evaluate(b), options = {}) {
           ${sidePrompt}
           ${nextAction ? `<a class="apply side-next-action" href="${nextAction.action.url}" target="_blank" rel="noopener noreferrer" data-ext>${nextAction.action.text} ${icon("external")}</a>` : ""}
           <dl class="side-facts">${factsHtml}</dl>
+          ${inline || typeof statusControl !== "function" ? "" : `<div class="side-track">${statusControl(b)}${progress[b.id] ? `<button class="source-link" type="button" data-open-applications>${t("apps.open")}</button>` : ""}</div>`}
           <div class="side-actions">
             ${b.applyUrl ? `<a class="apply" href="${resolveUrl(b.applyUrl)}" target="_blank" rel="noopener noreferrer" data-ext><span${A}>${applyLabel(b)}</span> ${icon("external")}</a>` : ""}
             ${b.declarationUrl ? `<a class="source-link" href="${resolveUrl(b.declarationUrl)}" target="_blank" rel="noopener noreferrer" data-ext>${b.declarationText || "Required dependent declaration"} ${icon("external")}</a>` : ""}
@@ -9373,10 +9610,41 @@ function wireDetail() {
   // separately by the popstate listener.
   ["d-back", "d-back2"].forEach((id) => {
     const el = document.getElementById(id);
-    if (el) el.addEventListener("click", () => setState(detailFrom === "browse" ? "browse" : detailFrom === "landing" ? "landing" : "results"));
+    if (el) el.addEventListener("click", () => setState(["browse", "landing", "applications"].includes(detailFrom) ? detailFrom : "results"));
   });
 
   wireGuideInteractions(document.querySelector(".detail") || document);
+  wireSideTrack();
+}
+
+/* The guide page's own progress control (cards on the results list have theirs). */
+function wireSideTrack() {
+  const box = document.querySelector(".side-track");
+  if (!box) return;
+  box.addEventListener("change", (event) => {
+    const select = event.target.closest("[data-track]");
+    if (select) {
+      setStage(select.dataset.track, select.value);
+      render();
+      document.querySelector(".side-track [data-track]")?.focus();
+      return;
+    }
+    const date = event.target.closest("[data-track-date]");
+    if (date) saveSentDate(date);
+  });
+  box.querySelector("[data-open-applications]")?.addEventListener("click", () => setState("applications"));
+}
+
+/* A date field fires while its parts are still being typed, so it is never re-rendered
+   here, and a half-typed year is ignored rather than stored. */
+function saveSentDate(input) {
+  const id = input.dataset.trackDate;
+  if (!input.value) delete progressDates[id];
+  else if (input.value > isoToday()) { input.value = progressDates[id] || ""; return false; }
+  else if (input.value >= "2000-01-01") progressDates[id] = input.value;
+  else return false;
+  notifyStateChange("progress-change");
+  return true;
 }
 
 function wireGuideInteractions(root) {
@@ -9831,7 +10099,7 @@ document.addEventListener("DOMContentLoaded", async () => {
       stopReadAloud();
       answers = BLANK();
       confirmedFacts = {};
-      progress = {}; progressDates = {};
+      progress = {}; progressDates = {}; progressLog = {};
       stepIndex = 0;
       detailId = null;
       setState("landing");

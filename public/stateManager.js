@@ -83,7 +83,7 @@
   ];
   const A11Y_KEYS = ["spacing", "contrast", "links", "guide", "motion"];
   const HELP_TOPICS = ["disabilities", "documentation", "autismAssessment", "functionalNeeds", "msp", "bcAssistance", "circumstances", "dtc"];
-  const VIEWS = new Set(["landing", "wizard", "results", "browse", "detail", "privacy", "about", "coverage", "support", "updates", "help", "accessibility", "professionals", "partner-overview", "impact", "dtc-prep", "grants", "organizations"]);
+  const VIEWS = new Set(["landing", "wizard", "results", "browse", "detail", "privacy", "about", "coverage", "support", "updates", "help", "accessibility", "professionals", "partner-overview", "impact", "dtc-prep", "grants", "organizations", "applications"]);
   const BROWSE_LEVELS = new Set(["all", "Federal", "Alberta", "British Columbia", "local"]);
   const BROWSE_THEMES = new Set(["all", "money", "health", "getting-around", "employment", "education", "family"]);
 
@@ -197,6 +197,32 @@
     return kept;
   }
 
+  // The dated history of stage changes: known programs that are still tracked, known
+  // stages, real past dates, one entry per day and stage, the latest twelve.
+  const LOG_LIMIT = 12;
+  function appendProgressLog(entries, stage, date) {
+    return [...(entries || []).filter((e) => !(e.stage === stage && e.date === date)), { stage, date }].slice(-LOG_LIMIT);
+  }
+  function cleanProgressLog(candidate, progress, validSelections = {}) {
+    if (!candidate || typeof candidate !== "object" || Array.isArray(candidate)) return {};
+    const clean = {};
+    const stages = allowedValues(validSelections, "progressStages");
+    Object.keys(progress).forEach((id) => {
+      if (!Object.prototype.hasOwnProperty.call(candidate, id) || !Array.isArray(candidate[id])) return;
+      let entries = [];
+      candidate[id].forEach((entry) => {
+        if (!entry || typeof entry !== "object" || Array.isArray(entry) || Object.keys(entry).length !== 2) return;
+        const { stage, date } = entry;
+        if (typeof stage !== "string" || (stages && !stages.has(stage))) return;
+        // Same date rules as the "submitted on" dates.
+        if (!cleanProgressDates({ [id]: date }, validSelections)[id]) return;
+        entries = appendProgressLog(entries, stage, date);
+      });
+      if (entries.length) clean[id] = entries;
+    });
+    return clean;
+  }
+
   // Feature markers are all-or-nothing: corruption must never invent history.
   function cleanProgramChanges(candidate, validSelections = {}) {
     const plain = (value) => value && typeof value === "object" && !Array.isArray(value) &&
@@ -228,12 +254,14 @@
       view: VIEWS.has(live.view) ? live.view : "landing",
       stepIndex: Number.isInteger(live.stepIndex) && live.stepIndex >= 0 ? live.stepIndex : 0,
       detailId: typeof live.detailId === "string" && (!benefitIds || benefitIds.has(live.detailId)) ? live.detailId : null,
-      detailFrom: ["browse", "landing"].includes(live.detailFrom) ? live.detailFrom : "results",
+      detailFrom: ["browse", "landing", "applications"].includes(live.detailFrom) ? live.detailFrom : "results",
       helpTopic: HELP_TOPICS.includes(live.helpTopic) ? live.helpTopic : null,
       helpReturnStep: Number.isInteger(live.helpReturnStep) && live.helpReturnStep >= 0 ? live.helpReturnStep : 0,
       progress: cleanProgress(live.progress, validSelections),
       progressDates: datesForSent(cleanProgressDates(live.progressDates, validSelections), cleanProgress(live.progress, validSelections)),
+      progressLog: cleanProgressLog(live.progressLog, cleanProgress(live.progress, validSelections), validSelections),
       ui: {
+        ...(live.appsOnlyNext === true ? { appsOnlyNext: true } : {}),
         programChanges: cleanProgramChanges(live.programChanges, validSelections),
         groupMode: live.groupMode === "category" ? "category" : "priority",
         browseQuery: typeof live.browseQuery === "string" ? live.browseQuery.slice(0, 200) : "",
@@ -269,11 +297,13 @@
       view: restoredView === "help" && !helpTopic ? "wizard" : restoredView,
       stepIndex: Number.isInteger(source.stepIndex) && source.stepIndex >= 0 ? source.stepIndex : 0,
       detailId: typeof source.detailId === "string" && (!benefitIds || benefitIds.has(source.detailId)) ? source.detailId : null,
-      detailFrom: ["browse", "landing"].includes(source.detailFrom) ? source.detailFrom : "results",
+      detailFrom: ["browse", "landing", "applications"].includes(source.detailFrom) ? source.detailFrom : "results",
       helpTopic,
       helpReturnStep: Number.isInteger(source.helpReturnStep) && source.helpReturnStep >= 0 ? source.helpReturnStep : 0,
       progress: cleanProgress(source.progress, validSelections),
       progressDates: datesForSent(cleanProgressDates(source.progressDates, validSelections), cleanProgress(source.progress, validSelections)),
+      progressLog: cleanProgressLog(source.progressLog, cleanProgress(source.progress, validSelections), validSelections),
+      appsOnlyNext: ui.appsOnlyNext === true,
       programChanges: cleanProgramChanges(ui.programChanges, validSelections),
       groupMode: ui.groupMode === "category" ? "category" : "priority",
       browseQuery: typeof ui.browseQuery === "string" ? ui.browseQuery.slice(0, 200) : "",
@@ -303,6 +333,8 @@
       helpReturnStep: source.helpReturnStep,
       progress: source.progress,
       progressDates: source.progressDates,
+      progressLog: source.progressLog,
+      appsOnlyNext: ui.appsOnlyNext,
       groupMode: source.groupMode === "category" ? "category" : ui.groupMode,
       browseQuery: ui.browseQuery,
       browseTheme: ui.browseTheme,
@@ -341,5 +373,5 @@
     }
   }
 
-  return { FACT_REGISTRY, cleanConfirmedFacts, confirmedGatePasses, cleanProgramChanges, StateChangeEmitter, buildPersistedState, restorePersistedState, sanitizeLegacyState };
+  return { appendProgressLog, FACT_REGISTRY, cleanConfirmedFacts, confirmedGatePasses, cleanProgramChanges, StateChangeEmitter, buildPersistedState, restorePersistedState, sanitizeLegacyState };
 });
