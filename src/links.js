@@ -3,7 +3,7 @@
 // Sources of truth: public/data.js (BENEFITS.applyUrl/.source, HELP_ORGS),
 // public/grants-data.js (GRANTS_DIRECTORY), public/orgs-data.js (ORGS_DIRECTORY)
 //
-// 611 links. The monitor checks a bounded rotating batch every
+// 633 links. The monitor checks a bounded rotating batch every
 // three hours, so this catalog can grow past the Workers FREE plan's 50
 // external-subrequest per-invocation limit without dropping coverage.
 // 4 dynamic (function) URLs are skipped — they depend on the
@@ -2401,37 +2401,87 @@ export const LINKS = [
     "kind": "apply"
   },
   {
-    "url": "https://vadsociety.ca",
+    "url": "https://disabilityalliancecanada.ca/services/",
+    "label": "Help — Disability Alliance Canada",
+    "kind": "help"
+  },
+  {
+    "url": "https://www.inclusioncanada.ca/page/barrier-free-benefits",
+    "label": "Help — Inclusion Canada: Barrier-Free Benefits",
+    "kind": "help"
+  },
+  {
+    "url": "https://planinstitute.ca/helpline/",
+    "label": "Help — Disability Planning Helpline (Plan Institute)",
+    "kind": "help"
+  },
+  {
+    "url": "https://visionlossrehab.ca/en/disability-benefits-navigation",
+    "label": "Help — Vision Loss Rehabilitation Canada: benefit navigators",
+    "kind": "help"
+  },
+  {
+    "url": "https://www.bcands.bc.ca/idc-bcands-national-disability-tax-credit-dtc-navigation-program/",
+    "label": "Help — Indigenous Disability Canada: navigation service",
+    "kind": "help"
+  },
+  {
+    "url": "https://benefitspathway.ca/",
+    "label": "Help — Mood Disorders Society of Canada: Pathway to Benefits",
+    "kind": "help"
+  },
+  {
+    "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/community-volunteer-income-tax-program/need-a-hand-complete-your-tax-return.html",
+    "label": "Help — Free tax clinics (Canada Revenue Agency volunteer program)",
+    "kind": "help"
+  },
+  {
+    "url": "https://vadsociety.ca/contact-forms/",
     "label": "Help — Voice of Albertans with Disabilities (VAD)",
     "kind": "help"
   },
   {
-    "url": "https://inclusionalberta.org/dtc-rdsp-info/",
+    "url": "https://www.eclc.ca/social-benefit-advocacy",
+    "label": "Help — Edmonton Community Legal Centre",
+    "kind": "help"
+  },
+  {
+    "url": "https://slacalgary.com/contact/",
+    "label": "Help — Student Legal Assistance (Calgary)",
+    "kind": "help"
+  },
+  {
+    "url": "https://www.lethbridgelegalguidance.ca/about",
+    "label": "Help — Lethbridge Legal Guidance",
+    "kind": "help"
+  },
+  {
+    "url": "https://communitylegalclinic.net/what-we-do/",
+    "label": "Help — Central Alberta Community Legal Clinic",
+    "kind": "help"
+  },
+  {
+    "url": "https://inclusionalberta.org/what-we-do/individual-family-advocacy/",
     "label": "Help — Inclusion Alberta",
     "kind": "help"
   },
   {
-    "url": "https://www.rdsp.com",
-    "label": "Help — Access RDSP Helpline (Plan Institute)",
-    "kind": "help"
-  },
-  {
-    "url": "https://www.legalaid.ab.ca",
+    "url": "https://www.legalaid.ab.ca/contact/",
     "label": "Help — Legal Aid Alberta",
     "kind": "help"
   },
   {
-    "url": "https://www.lawcentralalberta.ca",
+    "url": "https://www.lawcentralalberta.ca/resource-topic/help/legal-clinics-and-services/",
     "label": "Help — LawCentral Alberta",
     "kind": "help"
   },
   {
-    "url": "https://ab.211.ca",
+    "url": "https://ab.211.ca/contact/",
     "label": "Help — Alberta 211",
     "kind": "help"
   },
   {
-    "url": "https://disabilityalliancebc.org/publications/publications-bc-disability-benefits-help-sheets/",
+    "url": "https://disabilityalliancebc.org/direct-service/apply-for-disability-benefits/",
     "label": "Help — Disability Alliance BC — Advocacy Access",
     "kind": "help"
   },
@@ -2451,7 +2501,7 @@ export const LINKS = [
     "kind": "help"
   },
   {
-    "url": "https://bc.211.ca/",
+    "url": "https://bc.211.ca/contact-us/",
     "label": "Help — 211 British Columbia",
     "kind": "help"
   },
@@ -2466,7 +2516,7 @@ export const LINKS = [
     "kind": "help"
   },
   {
-    "url": "https://archdisabilitylaw.ca",
+    "url": "https://archdisabilitylaw.ca/services/",
     "label": "Help — ARCH Disability Law Centre",
     "kind": "help"
   },
@@ -2476,18 +2526,23 @@ export const LINKS = [
     "kind": "help"
   },
   {
-    "url": "https://disabilityalliancecanada.ca",
-    "label": "Help — Disability Alliance Canada",
+    "url": "https://www.dcac.ca/about",
+    "label": "Help — Disability Claims Advocacy Clinic",
     "kind": "help"
   },
   {
-    "url": "https://pblsask.ca",
-    "label": "Help — Pro Bono Law Saskatchewan",
+    "url": "https://www.inclusionsk.com/support",
+    "label": "Help — Inclusion Saskatchewan",
     "kind": "help"
   },
   {
-    "url": "https://www.classiclaw.ca",
+    "url": "https://classiclaw.ca/what-we-do/classic-programs/",
     "label": "Help — CLASSIC (Saskatoon)",
+    "kind": "help"
+  },
+  {
+    "url": "https://pblsask.ca/free-legal-clinics/",
+    "label": "Help — Pro Bono Law Saskatchewan",
     "kind": "help"
   },
   {
@@ -2501,8 +2556,8 @@ export const LINKS = [
     "kind": "help"
   },
   {
-    "url": "https://www.legalaid.mb.ca",
-    "label": "Help — Legal Aid Manitoba",
+    "url": "https://www.legalaid.mb.ca/services/services-we-provide/government-benefits/",
+    "label": "Help — Legal Aid Manitoba — Advocacy Unit",
     "kind": "help"
   },
   {
@@ -2511,17 +2566,27 @@ export const LINKS = [
     "kind": "help"
   },
   {
+    "url": "https://ilrc.mb.ca/information-referral-info/",
+    "label": "Help — Independent Living Resource Centre (Winnipeg)",
+    "kind": "help"
+  },
+  {
     "url": "https://mb.211.ca",
     "label": "Help — 211 Manitoba",
     "kind": "help"
   },
   {
-    "url": "https://legalinfonb.ca",
+    "url": "https://www.unb.ca/fredericton/law/services/legalclinic.html",
+    "label": "Help — UNB Legal Clinic",
+    "kind": "help"
+  },
+  {
+    "url": "https://legalinfonb.ca/about-us/contact/",
     "label": "Help — Public Legal Education and Information Service of NB (PLEIS-NB)",
     "kind": "help"
   },
   {
-    "url": "https://legalinfonb.ca/?p=1023",
+    "url": "https://legalinfonb.ca/legal-info/getting-legal-help/legal-aid-in-new-brunswick/",
     "label": "Help — Legal Aid New Brunswick (NB Legal Aid Services Commission)",
     "kind": "help"
   },
@@ -2531,7 +2596,7 @@ export const LINKS = [
     "kind": "help"
   },
   {
-    "url": "https://inclusionnb.ca",
+    "url": "https://www.inclusionnb.ca/accessing-disability-benefits/",
     "label": "Help — Inclusion NB",
     "kind": "help"
   },
@@ -2541,12 +2606,22 @@ export const LINKS = [
     "kind": "help"
   },
   {
-    "url": "https://www.nslegalaid.ca",
+    "url": "https://www.tenantsrightsguide.ca/social-justice-clinic",
+    "label": "Help — Dalhousie Legal Aid Service",
+    "kind": "help"
+  },
+  {
+    "url": "https://www.sci-ns.ca/core-services/community-advocacy/",
+    "label": "Help — Spinal Cord Injury Nova Scotia",
+    "kind": "help"
+  },
+  {
+    "url": "https://www.nslegalaid.ca/who-qualifies/",
     "label": "Help — Nova Scotia Legal Aid",
     "kind": "help"
   },
   {
-    "url": "https://www.legalinfo.org",
+    "url": "https://legalinfo.org/",
     "label": "Help — Legal Information Society of Nova Scotia",
     "kind": "help"
   },
@@ -2561,13 +2636,13 @@ export const LINKS = [
     "kind": "help"
   },
   {
-    "url": "https://www.disabilityalliancecanada.ca",
-    "label": "Help — Disability Alliance Canada",
+    "url": "https://resourceabilities.ca/federal/",
+    "label": "Help — ResourceAbilities",
     "kind": "help"
   },
   {
-    "url": "https://www.dal.ca/faculty/law/dlas.html",
-    "label": "Help — Dalhousie Legal Aid Service",
+    "url": "https://legalinfopei.ca/get-our-help",
+    "label": "Help — Community Legal Information (PEI)",
     "kind": "help"
   },
   {
@@ -2581,13 +2656,13 @@ export const LINKS = [
     "kind": "help"
   },
   {
-    "url": "https://www.resourceabilities.ca",
-    "label": "Help — ResourceAbilities",
+    "url": "https://www.legalaid.nl.ca/eligible/",
+    "label": "Help — Legal Aid NL",
     "kind": "help"
   },
   {
-    "url": "https://www.legalaid.nl.ca/",
-    "label": "Help — Legal Aid NL",
+    "url": "https://publiclegalinfo.com/",
+    "label": "Help — Public Legal Information Association of NL (PLIAN)",
     "kind": "help"
   },
   {
@@ -2596,7 +2671,7 @@ export const LINKS = [
     "kind": "help"
   },
   {
-    "url": "https://www.empowernl.ca/",
+    "url": "https://www.empowernl.ca/services/",
     "label": "Help — Empower – The Disability Resource Centre",
     "kind": "help"
   },
@@ -2606,8 +2681,13 @@ export const LINKS = [
     "kind": "help"
   },
   {
-    "url": "https://www.csj.qc.ca",
-    "label": "Help — Aide juridique du Québec (Commission des services juridiques)",
+    "url": "https://aidejuridique.quebec/services/",
+    "label": "Help — Aide juridique du Québec",
+    "kind": "help"
+  },
+  {
+    "url": "https://www.finautonome.org/programmes-et-mesures",
+    "label": "Help — Finautonome",
     "kind": "help"
   },
   {
@@ -2716,6 +2796,11 @@ export const LINKS = [
     "kind": "grant"
   },
   {
+    "url": "https://vadsociety.ca",
+    "label": "org:vad — Voice of Albertans with Disabilities",
+    "kind": "org"
+  },
+  {
     "url": "https://inclusionalberta.org",
     "label": "org:inclusion-alberta — Inclusion Alberta",
     "kind": "org"
@@ -2811,6 +2896,11 @@ export const LINKS = [
     "kind": "org"
   },
   {
+    "url": "https://archdisabilitylaw.ca",
+    "label": "org:arch-disability-law — ARCH Disability Law Centre",
+    "kind": "org"
+  },
+  {
     "url": "https://www.autismontario.com",
     "label": "org:autism-ontario — Autism Ontario",
     "kind": "org"
@@ -2881,6 +2971,11 @@ export const LINKS = [
     "kind": "org"
   },
   {
+    "url": "https://inclusionnb.ca",
+    "label": "org:nb-inclusion-nb — Inclusion NB",
+    "kind": "org"
+  },
+  {
     "url": "https://www2.gnb.ca/content/gnb/en/departments/pcsdp/about-us.html",
     "label": "org:nb-premiers-council — Premier's Council on Disabilities",
     "kind": "org"
@@ -2898,6 +2993,11 @@ export const LINKS = [
   {
     "url": "https://www2.gnb.ca/content/gnb/en/departments/education/autism/other.html",
     "label": "org:nb-autism-resource-centres — Autism Resource Centres of New Brunswick (regional network)",
+    "kind": "org"
+  },
+  {
+    "url": "https://legalinfonb.ca",
+    "label": "org:nb-pleis-dir — Public Legal Education and Information Service of NB (PLEIS-NB)",
     "kind": "org"
   },
   {
@@ -2948,6 +3048,11 @@ export const LINKS = [
   {
     "url": "https://sci-pei.ca",
     "label": "org:pe-sci — Spinal Cord Injury PEI",
+    "kind": "org"
+  },
+  {
+    "url": "https://www.empowernl.ca/",
+    "label": "org:nl-empower — Empower – The Disability Resource Centre",
     "kind": "org"
   },
   {
@@ -3038,6 +3143,11 @@ export const LINKS = [
   {
     "url": "https://ab.211.ca/",
     "label": "Province fallback — 2-1-1 (AB)",
+    "kind": "help"
+  },
+  {
+    "url": "https://bc.211.ca/",
+    "label": "Province fallback — 2-1-1 (BC)",
     "kind": "help"
   },
   {

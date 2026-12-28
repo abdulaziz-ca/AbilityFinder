@@ -1,0 +1,345 @@
+[
+ {
+  "id": "student-legal-assistance-calgary",
+  "existingIds": [],
+  "name": "Student Legal Assistance (Calgary)",
+  "provinces": [
+   "AB"
+  ],
+  "topics": {
+   "forms": null,
+   "appeal": [
+    "AISH",
+    "Income Support"
+   ],
+   "legal-info": true,
+   "legal-advice": true,
+   "navigation": false,
+   "tax": false,
+   "local": false
+  },
+  "programs": [
+   "aish",
+   "ab-income-support"
+  ],
+  "free": "no",
+  "serves": "Low-income residents of Calgary and the surrounding area",
+  "cannot": "No legal information by phone (intake appointment first); no court appearances during exam periods",
+  "channels": {
+   "phone": "403-220-6637",
+   "online_form": "https://slacalgary.com/contact/#appointment"
+  },
+  "languages": null,
+  "hours": "Monday to Friday 9 a.m. to 4:30 p.m.",
+  "notice": "One-time $50 application fee",
+  "url": "https://slacalgary.com/contact/",
+  "quotes": [
+   {
+    "field": "appeal",
+    "text": "appealing decisions related to AISH or Income Support, if your application has been denied or your benefits affected",
+    "snapshot": "snapshots/sla.txt"
+   },
+   {
+    "field": "serves",
+    "text": "low-income residents of Calgary and the surrounding area.",
+    "snapshot": "snapshots/sla.txt"
+   },
+   {
+    "field": "free",
+    "text": "There is a one-time application fee of $50",
+    "snapshot": "snapshots/sla-contact.txt"
+   },
+   {
+    "field": "cannot",
+    "text": "Caseworkers do not provide legal information over the phone.",
+    "snapshot": "snapshots/sla-contact.txt"
+   }
+  ],
+  "readOn": "2026-12-28"
+ },
+ {
+  "id": "lethbridge-legal-guidance",
+  "existingIds": [],
+  "name": "Lethbridge Legal Guidance",
+  "provinces": [
+   "AB"
+  ],
+  "topics": {
+   "forms": null,
+   "appeal": [
+    "income support issues: Alberta Works, AISH, Canada Pension Plan (page does not say \"appeal\")"
+   ],
+   "legal-info": true,
+   "legal-advice": true,
+   "navigation": false,
+   "tax": false,
+   "local": false
+  },
+  "programs": [
+   "aish",
+   "ab-income-support",
+   "cpp-disability"
+  ],
+  "free": "yes",
+  "serves": "People across southern Alberta in financial difficulty who do not qualify for Legal Aid Alberta",
+  "cannot": "Representation in court not guaranteed",
+  "channels": {
+   "phone": "403-380-6338",
+   "in_person": "423 5 St S, Lethbridge",
+   "online_form": "https://www.lethbridgelegalguidance.ca/intake-form"
+  },
+  "languages": null,
+  "hours": "Mon to Fri 8:00am - 4:00pm, closed 12-1",
+  "notice": "Closed for the holiday break; reopens Monday, January 4 at 8:00am",
+  "url": "https://www.lethbridgelegalguidance.ca/about",
+  "quotes": [
+   {
+    "field": "appeal",
+    "text": "Income support issues related to Alberta Works, AISH and Canada Pension Plan;",
+    "snapshot": "snapshots/llg-about.txt"
+   },
+   {
+    "field": "serves",
+    "text": "across southern Alberta who are experiencing financial difficulties",
+    "snapshot": "snapshots/llg-about.txt"
+   },
+   {
+    "field": "free",
+    "text": "provides free legal advice, information and advocacy",
+    "snapshot": "snapshots/llg-about.txt"
+   },
+   {
+    "field": "cannot",
+    "text": "does not guarantee representation in court.",
+    "snapshot": "snapshots/llg-about.txt"
+   },
+   {
+    "field": "notice",
+    "text": "We will re-open on Monday, January 4 at 8:00am.",
+    "snapshot": "snapshots/llg.txt"
+   }
+  ],
+  "readOn": "2026-12-28"
+ },
+ {
+  "id": "central-alberta-community-legal-clinic",
+  "existingIds": [],
+  "name": "Central Alberta Community Legal Clinic",
+  "provinces": [
+   "AB"
+  ],
+  "topics": {
+   "forms": null,
+   "appeal": [
+    "AISH and CPP-Disability issues (page does not say \"forms\" or \"appeal\")"
+   ],
+   "legal-info": true,
+   "legal-advice": true,
+   "navigation": false,
+   "tax": false,
+   "local": false
+  },
+  "programs": [
+   "aish",
+   "cpp-disability"
+  ],
+  "free": "income-tested",
+  "serves": "Central Alberta, Lloydminster, Medicine Hat and Fort McMurray; low income",
+  "cannot": "Representation not guaranteed; not a crisis line",
+  "channels": {
+   "phone": "403-314-9129",
+   "toll_free": "1-877-314-9129",
+   "email": "info@communitylegalclinic.net",
+   "online_form": "https://communitylegalclinic.net/online-intake-form/",
+   "in_person": "Red Deer; Medicine Hat 403-712-1021; Lloydminster 587-789-0727"
+  },
+  "languages": null,
+  "hours": "Monday to Friday 8:30am to 4:30pm",
+  "notice": "Closed December 24 to January 3; reopens January 4",
+  "url": "https://communitylegalclinic.net/what-we-do/",
+  "quotes": [
+   {
+    "field": "appeal",
+    "text": "a caseworker assists with issues such as EI, Lost Wages, Workplace Injury, Human Rights, CPP-Disability, short and long-term Disability and AISH.",
+    "snapshot": "snapshots/cac-what.txt"
+   },
+   {
+    "field": "serves",
+    "text": "serves Central Alberta, Lloydminster, Medicine Hat, and Fort McMurray.",
+    "snapshot": "snapshots/cac-about.txt"
+   },
+   {
+    "field": "free",
+    "text": "Our legal services are free of charge for people with low income.",
+    "snapshot": "snapshots/cac-what.txt"
+   },
+   {
+    "field": "notice",
+    "text": "We will reopen on January 4th at 8:30am.",
+    "snapshot": "snapshots/cac-contact.txt"
+   },
+   {
+    "field": "cannot",
+    "text": "we cannot guarantee representation and we are not a crisis line.",
+    "snapshot": "snapshots/cac-contact.txt"
+   }
+  ],
+  "readOn": "2026-12-28"
+ },
+ {
+  "id": "fort-mcmurray-community-legal-clinic",
+  "existingIds": [],
+  "name": "Fort McMurray Community Legal Clinic",
+  "provinces": [
+   "AB"
+  ],
+  "topics": {
+   "forms": null,
+   "appeal": null,
+   "legal-info": false,
+   "legal-advice": false,
+   "navigation": false,
+   "tax": false,
+   "local": false
+  },
+  "programs": [],
+  "free": null,
+  "serves": "Fort McMurray (service of Central Alberta Community Legal Clinic); its own page names no benefit matters",
+  "cannot": null,
+  "channels": {
+   "phone": "587-674-2282",
+   "toll_free": "1-877-314-9129"
+  },
+  "languages": null,
+  "hours": "Phone line Monday to Friday 8:30am to 4:30pm",
+  "notice": null,
+  "url": "https://communitylegalclinic.net/fort-mcmurray/",
+  "quotes": [
+   {
+    "field": "serves",
+    "text": "Find contact information for our Fort McMurray service below.",
+    "snapshot": "snapshots/cac-fm.txt"
+   }
+  ],
+  "readOn": "2026-12-28"
+ },
+ {
+  "id": "grande-prairie-legal-guidance",
+  "existingIds": [],
+  "name": "Grande Prairie Legal Guidance",
+  "provinces": [
+   "AB"
+  ],
+  "topics": {
+   "forms": null,
+   "appeal": null,
+   "legal-info": true,
+   "legal-advice": false,
+   "navigation": false,
+   "tax": false,
+   "local": false
+  },
+  "programs": [],
+  "free": null,
+  "serves": "Grande Prairie; run with Edmonton Community Legal Centre. No page read says its office handles benefit matters",
+  "cannot": null,
+  "channels": {
+   "phone": "780-882-0036",
+   "in_person": "Grande Prairie"
+  },
+  "languages": null,
+  "hours": null,
+  "notice": null,
+  "url": "https://www.eclc.ca/legal-help",
+  "quotes": [
+   {
+    "field": "channels",
+    "text": "780 882 0036",
+    "snapshot": "snapshots/eclc.txt"
+   },
+   {
+    "field": "serves",
+    "text": "Grande Prairie Office",
+    "snapshot": "snapshots/eclc.txt"
+   }
+  ],
+  "readOn": "2026-12-28"
+ },
+ {
+  "id": "student-legal-services-edmonton",
+  "existingIds": [],
+  "name": "Student Legal Services of Edmonton",
+  "provinces": [
+   "AB"
+  ],
+  "topics": {
+   "forms": null,
+   "appeal": null,
+   "legal-info": true,
+   "legal-advice": false,
+   "navigation": false,
+   "tax": false,
+   "local": false
+  },
+  "programs": [],
+  "free": "yes",
+  "serves": "Low-income adults and undergraduate students in the Edmonton area; no benefit matters named",
+  "cannot": "No legal advice; not the Court of King’s Bench, including judicial review",
+  "channels": {
+   "phone": "780-492-8244 (civil)",
+   "email": "slsoed@ualberta.ca"
+  },
+  "languages": null,
+  "hours": "Administrator: Monday - Friday 8:30am - 4:30pm",
+  "notice": null,
+  "url": "https://www.slsedmonton.com/civil",
+  "quotes": [
+   {
+    "field": "serves",
+    "text": "free legal assistance to low-income adults and undergraduate students in the Edmonton area.",
+    "snapshot": "snapshots/sls.txt"
+   },
+   {
+    "field": "cannot",
+    "text": "We do not provide legal advice.",
+    "snapshot": "snapshots/sls.txt"
+   },
+   {
+    "field": "cannot",
+    "text": "We cannot assist with matters at the Alberta Court of King’s Bench, including applications for judicial review.",
+    "snapshot": "snapshots/sls.txt"
+   }
+  ],
+  "readOn": "2026-12-28"
+ },
+ {
+  "id": "calgary-legal-guidance",
+  "existingIds": [
+   "calgary-legal-guidance"
+  ],
+  "name": "Calgary Legal Guidance",
+  "provinces": [
+   "AB"
+  ],
+  "topics": {
+   "forms": null,
+   "appeal": null,
+   "legal-info": false,
+   "legal-advice": false,
+   "navigation": false,
+   "tax": false,
+   "local": false
+  },
+  "programs": [],
+  "free": null,
+  "serves": null,
+  "cannot": null,
+  "channels": {},
+  "languages": null,
+  "hours": null,
+  "notice": "BLOCKED: HTTP/2 protocol error again on 2026-12-28; nothing verified",
+  "url": "https://clg.ab.ca/",
+  "quotes": [],
+  "readOn": "2026-12-28"
+ }
+]

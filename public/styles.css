@@ -2001,6 +2001,34 @@ body.a11y-nomotion .side-note:hover .sn-go .ic { transform: none; }
 .glossary-list dd { margin: 0; color: var(--text-dim); }
 .glossary-list abbr { text-decoration: none; }
 
+/* Help with this (guides) and the help list filters */
+.free-help { margin: 0 0 24px; border: 1px solid var(--hair); border-radius: 14px; padding: 0 16px; overflow-wrap: anywhere; }
+.free-help > summary { min-height: 48px; display: list-item; align-content: center; cursor: pointer; font-weight: 600; }
+.free-help h3 { font-size: 1rem; margin: 14px 0 8px; }
+.fh-list { list-style: none; margin: 0; padding: 0; }
+.fh-row { padding: 10px 0; border-top: 1px solid var(--hair); }
+.fh-row p, .help-card .fh-cost, .help-card .fh-fact-line, .help-card .fh-issue, .help-card .fh-notice { margin: 0 0 4px; }
+.fh-name { font-weight: 600; }
+.fh-serves, .fh-fact-line { color: var(--text-dim); font-size: 0.9rem; }
+.fh-cost { font-size: 0.9rem; font-weight: 550; }
+.fh-gap, .fh-issue, .fh-notice { font-size: 0.92rem; }
+.fh-links, .help-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.fh-link, .fh-fact { display: inline-flex; align-items: center; min-height: 44px; max-width: 100%; padding: 4px 12px; border: 1px solid var(--hair); border-radius: 10px; font-size: 0.88rem; overflow-wrap: anywhere; }
+.fh-fact { border-style: dashed; color: var(--text-dim); }
+a.fh-link { color: var(--accent-hi); }
+.fh-more { margin: 12px 0; }
+.fh-filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 10px; }
+.fh-filter { min-height: 44px; padding: 6px 14px; border: 1px solid var(--hair); border-radius: 999px; background: transparent; color: var(--text); font: inherit; font-size: 0.9rem; cursor: pointer; }
+.fh-filter[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent-line); color: var(--accent-hi); font-weight: 600; }
+.fh-count { font-variant-numeric: tabular-nums; opacity: 0.85; }
+.help-area [hidden] { display: none; }
+.help-card { min-width: 0; overflow-wrap: anywhere; }
+.help-area .help-card .summary { flex: 0 0 auto; }
+.help-card .help-actions { margin-top: auto; padding-top: 8px; }
+.fh-province { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 12px 0; }
+.fh-province select { min-height: 44px; max-width: 100%; }
+.freehelp-page .help-area { margin-top: 0; padding-top: 0; border-top: 0; }
+
 /* === DESIGN V2 START === (generated from research/2026-10-redesign/impl/v2.css by scripts/build-v2-css.js) */
 /* ─────────────────────────────────────────────────────────────────────────────
    AbilityFinder design v2 (2026 redesign, owner-approved 2026-10-21).

@@ -1,5 +1,6 @@
 /* Public record of material catalog and guide changes. Keep newest entries first. */
 const DATA_CHANGELOG = [
+  { date: "2026-12-28", text: "Guides now have a Help with this section, showing who can help with the form or a refusal, what it costs and how to reach them. The help list has new filters. Some help contacts were wrong and have been corrected: Legal Aid Alberta was said to handle benefit appeals that it does not list, the Newfoundland and Labrador 211 text number was shown as its phone number, and some services were described as free or as handling appeals without support on their own pages." },
   { date: "2026-12-28", text: "New page: Working while on disability assistance. For each province it shows what you can earn, what to report, health coverage after work and how to come back, with official sources. It is linked from the matching guides. Another new page, Papers programs ask for, explains common documents, how to get them and what to ask if you do not have one. Guides and My applications link to it." },
   { date: "2026-12-28", text: "Short tips about working were added to assistance and disability pension records from official pages.",
     revision: 18,

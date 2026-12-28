@@ -7,6 +7,7 @@ const { programStatus } = require("../public/programStatus.js");
 const { t } = require("../public/i18n.js");
 const { TOPICS, renderSections } = require("../public/topics.js");
 const { docHelpHtml } = require("../public/topicIndex.js");
+const freeHelp = require("../public/freeHelp.js");
 // The build day comes from the changelog, not the clock, so the same sources give
 // the same files on any day. The visitor's browser refreshes each status badge.
 const buildDay = vm.runInNewContext(
@@ -43,7 +44,9 @@ vm.runInContext(
     '\n;globalThis.__QC_CITIES = typeof QC_CITIES !== "undefined" ? QC_CITIES : [];' +
     '\n;globalThis.__NOTICES = typeof PROVINCE_NOTICES !== "undefined" ? PROVINCE_NOTICES : {};' +
     '\n;globalThis.__SHARED_CITIES = typeof SHARED_CITIES !== "undefined" ? SHARED_CITIES : {};' +
-    '\n;globalThis.__ON_REGIONS = typeof ON_REGIONS !== "undefined" ? ON_REGIONS : [];',
+    '\n;globalThis.__ON_REGIONS = typeof ON_REGIONS !== "undefined" ? ON_REGIONS : [];' +
+    '\n;globalThis.__HELP = HELP_ORGS;' +
+    '\n;globalThis.__CITIES = CITIES_BY_PROVINCE;',
   ctx
 );
 const allBenefits = ctx.__B;
@@ -372,6 +375,12 @@ function guideStatus(b, lang) {
   return `<p class="status-badge${status ? ` status-${status.state}` : ""}" data-program-status="${esc(JSON.stringify(data))}" data-as-of="${buildDay}"${status ? "" : " hidden"}><span aria-hidden="true">◷ </span><noscript>${asOf} ${buildDay}: </noscript><span data-status-text>${esc(status?.text)}</span>${link}</p>`;
 }
 
+// The province whose helpers a guide shows; federal guides show Canada-wide ones only.
+const helpProvinceOf = (b) => freeHelp.PROVINCES[b.level]
+  || (b.level === "Federal" ? null
+    : Object.keys(ctx.__CITIES).find((p) => ctx.__CITIES[p].includes(b.level))
+      || (onRegions.includes(b.level) ? "ON" : b.level === "Spruce Grove area" ? "AB" : null));
+
 function benefitPage(b) {
   const slug = slugify(b.id);
   const canonical = `https://abilityfinder.ca/guides/${slug}`;
@@ -416,6 +425,7 @@ ${TOPICS.filter((topic) => topic.guideLinks.includes(b.id)).map((topic) => `    
             ${list(L.need, detail.documents, false, "doc-list")}
             ${detail.documents && detail.documents.length ? docHelpHtml(b.id, { lang: b.lang, linkClass: "guide-link" }) : ""}
             ${list(L.tips, detail.tips, false, "tip-list")}
+            ${freeHelp.sectionHtml(b, { province: helpProvinceOf(b), orgs: ctx.__HELP, t, lang: L.html.slice(0, 2), today: buildDay, linkClass: "guide-link" })}
             ${detail.time ? `<section class="guide-block"><h2 class="guide-h">${L.timing}</h2><p class="detail-about">${esc(detail.time)}</p></section>` : ""}
             ${(() => { const terms = glossaryTermsFor(b); return terms.length ? `<section class="guide-block"><h2 class="guide-h">${L.abbr}</h2><dl class="guide-list">${terms.map(([a, e]) => `<div><dt><abbr title="${esc(e)}">${esc(a)}</abbr></dt><dd>${esc(e)}</dd></div>`).join("")}</dl></section>` : ""; })()}
             ${detail.phone ? `<section class="guide-block"><h2 class="guide-h">${L.phone}</h2><p class="detail-about">${esc(detail.phone)}</p></section>` : ""}

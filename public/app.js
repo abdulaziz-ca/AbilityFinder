@@ -4964,7 +4964,7 @@ function render() {
     wireUpdates();
   } else if (view === "help") {
     progress.style.display = "none";
-    app.innerHTML = renderSafely(() => renderHelpPage(helpTopic), "help");
+    app.innerHTML = renderSafely(() => (helpTopic === "free-help" ? renderFreeHelpPage() : renderHelpPage(helpTopic)), "help");
     wireHelpPage();
   } else if (view === "accessibility") {
     progress.style.display = "none";
@@ -7012,8 +7012,11 @@ function appsLinks(item) {
   // The official page is offered wherever the step is to check or contact someone.
   const official = ["closed", "passed", "applyExpected", "applyConflict", "callPhone", "callPage", "unpublished", "timing", "renewPassed"].includes(item.step.key);
   const help = progress[item.id] === "gathering" && AbilityFinderTopicIndex.docTypesFor(item.id).length;
+  const want = progress[item.id] === "gathering" ? "forms" : progress[item.id] === "denied" ? "appeals" : "";
+  const person = want && AbilityFinderFreeHelp.forGuide(item.b, benefitProvince(item.b) || answers.province || null, HELP_ORGS).groups.some((g) => g.key === want);
   return `<p class="apps-links">${appsGuideLink(item.b, item.step.key)}
     ${help ? `<a class="apps-link" href="/guides/${guideSlug(item.b)}" data-apps-help="${item.id}">${AbilityFinderTopicIndex.DOC_HELP_TITLE[LANG === "fr" ? "fr" : "en"]}<span class="sr-only">: ${reqEscape(item.b.name)}</span></a>` : ""}
+    ${person ? `<a class="apps-link" href="/guides/${guideSlug(item.b)}" data-apps-free="${want}" data-apps-id="${item.id}">${t(`fh.apps.${want}`)}<span class="sr-only">: ${reqEscape(item.b.name)}</span></a>` : ""}
     ${official ? `<a class="apps-link" href="${reqEscape(appsOfficial(item.b))}" target="_blank" rel="noopener noreferrer" data-ext>${t("apps.official")} ${icon("external")}<span class="sr-only">: ${reqEscape(item.b.name)}</span></a>` : ""}
     ${appsPhone(item)}</p>`;
 }
@@ -7222,12 +7225,12 @@ function wireApplications() {
     appsAnnounceStep(id);
   });
   root.addEventListener("click", (event) => {
-    const guide = event.target.closest("[data-apps-guide], [data-apps-help]");
+    const guide = event.target.closest("[data-apps-guide], [data-apps-help], [data-apps-free]");
     if (guide) {
       if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
       detailFrom = "applications";
-      setState("detail", { detailId: guide.dataset.appsGuide || guide.dataset.appsHelp });
+      setState("detail", { detailId: guide.dataset.appsGuide || guide.dataset.appsHelp || guide.dataset.appsId });
       if (guide.hasAttribute("data-apps-help")) {
         const box = document.querySelector(".detail .doc-help");
         if (box) {
@@ -7235,6 +7238,15 @@ function wireApplications() {
           const summary = box.querySelector("summary");
           summary.focus({ preventScroll: true });
           summary.scrollIntoView({ block: "center" });
+        }
+      }
+      if (guide.hasAttribute("data-apps-free")) {
+        const box = document.querySelector(".detail .free-help");
+        const heading = box?.querySelector(`[data-fh="${guide.dataset.appsFree}"] h3`);
+        if (heading) {
+          box.open = true;
+          heading.focus({ preventScroll: true });
+          heading.scrollIntoView({ block: "start" });
         }
       }
       if (guide.hasAttribute("data-checklist")) {
@@ -8116,40 +8128,122 @@ function renderSupportsArea() {
 }
 
 /* human-help directory — real orgs that help people GET the benefits */
-function renderHelpOrg(o) {
-  const tel = o.phone
-    ? `<a class="help-phone" href="tel:${o.phone.replace(/[^0-9+]/g, "")}">${icon("phone")}${o.phone}</a>`
-    : "";
-  const web = o.url
-    ? `<a class="help-web" href="${o.url}" target="_blank" rel="noopener noreferrer" data-ext>${icon("external")}${o.urlText}</a>`
-    : "";
-  return `
-  <div class="help-card">
-    <h3>${o.name}</h3>
-    <p class="summary"${recAttr(o)}>${o.summary}</p>
-    <div class="help-actions">${tel}${web}</div>
-  </div>`;
-}
-function renderHelpDirectory() {
+let helpKind = "";      // full-help-list filters, in memory only
+let helpWay = "";
+let helpProvince = "";  // province picked on the full list; never saved
+let helpCanGoBack = false;
+
+function renderHelpDirectory(province = answers.province, standalone = false) {
   if (typeof HELP_ORGS === "undefined" || !HELP_ORGS.length) return "";
+  const F = AbilityFinderFreeHelp;
+  const shown = HELP_ORGS.filter((o) => coverageApplies(o, province));
+  const match = (o, kind, way) => (!kind || F.kindsOf(o).includes(kind)) && (!way || F.waysOf(o).includes(way));
+  const ctx = { t, lang: LANG, today: isoToday() };
+  const button = (group, value, label) => {
+    const n = shown.filter((o) => (group === "kind" ? match(o, value, helpWay) : match(o, helpKind, value))).length;
+    const on = (group === "kind" ? helpKind : helpWay) === value;
+    return `<button type="button" class="fh-filter" data-fh-filter="${group}" data-value="${value}" aria-pressed="${on}">${label} <span class="fh-count">${n}</span></button>`;
+  };
+  // Province first, then Canada-wide.
+  const nationwide = (o) => Number(o.coverage.includes("CA"));
   const sections = HELP_CATEGORIES.map((c) => {
-    const orgs = HELP_ORGS.filter((o) => o.cat === c.cat && coverageApplies(o));
+    const orgs = shown.filter((o) => o.cat === c.cat).sort((a, z) => nationwide(a) - nationwide(z));
     if (!orgs.length) return "";
     return `
-    <div class="help-group">
+    <div class="help-group"${orgs.some((o) => match(o, helpKind, helpWay)) ? "" : " hidden"}>
       <div class="help-group-h">
         <span class="hg-ic">${icon(c.icon)}</span>
-        <span class="hg-text"><b>${c.cat}</b><span class="hg-blurb">${c.blurb}</span></span>
+        <span class="hg-text"><b>${t(`fh.cat.${c.key}`)}</b><span class="hg-blurb">${t(`fh.blurb.${c.key}`)}</span></span>
       </div>
-      <div class="help-list">${orgs.map(renderHelpOrg).join("")}</div>
+      <div class="help-list">${orgs.map((o) => (match(o, helpKind, helpWay) ? F.cardHtml(o, ctx) : F.cardHtml(o, ctx).replace('<div class="help-card"', '<div class="help-card" hidden'))).join("")}</div>
     </div>`;
   }).join("");
+  const H = standalone ? "h1" : "h2";
   return `
-  <div class="help-area">
-    <h2 class="supports-heading">${icon("help")} Real people who can help</h2>
-    <p class="supports-sub">You don't have to do this alone. These ${PROVINCE_NAME[answers.province] ? `${PROVINCE_NAME[answers.province]} and national` : SCOPE_ORGANIZATIONS} organizations can help with forms, appeals and local services. Each card says what it offers; confirm any fees when you contact them.</p>
+  <div class="help-area" data-province="${province || ""}">
+    <${H} class="supports-heading">${icon("help")} ${t("fh.page.title")}</${H}>
+    <p class="supports-sub">${t("fh.page.lede")}</p>
+    <p class="supports-sub">${t("fh.page.unpublished")}</p>
+    ${standalone ? `<label class="fh-province">${t("fh.page.province")} <select data-fh-province><option value="">${t("fh.page.all")}</option>${COVERED_PROVINCES.map((code) => `<option value="${code}"${code === province ? " selected" : ""}>${PROVINCE_NAME[code]}</option>`).join("")}</select></label>` : ""}
+    <div class="fh-filters" role="group" aria-label="${t("fh.filter.kind")}">${F.KINDS.map((k) => button("kind", k, t(`fh.kind.${k}`))).join("")}</div>
+    <div class="fh-filters" role="group" aria-label="${t("fh.filter.way")}">${F.WAYS.map((w) => button("way", w, t(`fh.f.${w}`))).join("")}</div>
+    <p class="fh-none" role="status"${shown.some((o) => match(o, helpKind, helpWay)) ? "" : " hidden"}></p>
     ${sections}
   </div>`;
+}
+
+/* Filters hide cards in place, so keyboard focus stays on the button. */
+function applyHelpFilters(area) {
+  const has = (card, name, value) => !value || card.dataset[name].split(" ").includes(value);
+  const cards = [...area.querySelectorAll(".help-card")];
+  cards.forEach((card) => { card.hidden = !(has(card, "kinds", helpKind) && has(card, "ways", helpWay)); });
+  area.querySelectorAll(".help-group").forEach((group) => { group.hidden = !group.querySelector(".help-card:not([hidden])"); });
+  area.querySelectorAll("[data-fh-filter]").forEach((button) => {
+    const kind = button.dataset.fhFilter === "kind";
+    button.setAttribute("aria-pressed", String((kind ? helpKind : helpWay) === button.dataset.value));
+    button.querySelector(".fh-count").textContent = cards.filter((card) => has(card, "kinds", kind ? button.dataset.value : helpKind) && has(card, "ways", kind ? helpWay : button.dataset.value)).length;
+  });
+  const none = area.querySelector(".fh-none");
+  const empty = !cards.some((card) => !card.hidden);
+  none.hidden = !empty;
+  none.textContent = empty ? t("fh.page.none") : "";
+}
+
+function renderFreeHelpPage() {
+  const province = helpProvince || answers.province || "";
+  const back = (cls = "") => `<button class="back-link${cls}" type="button" data-fh-back>${icon("arrowLeft")} ${t("fh.page.back")}</button>`;
+  return `<section class="legal freehelp-page">${back()}
+    ${renderHelpDirectory(province || null, true)}
+    ${back(" bottom")}</section>`;
+}
+
+function openFreeHelpPage(province) {
+  helpProvince = province || "";
+  helpKind = "";
+  helpWay = "";
+  helpCanGoBack = true;
+  helpTopic = "free-help";
+  setState("help");
+}
+
+if (typeof document !== "undefined" && document.addEventListener) {
+  document.addEventListener("click", (event) => {
+    const filter = event.target.closest?.("[data-fh-filter]");
+    if (filter) {
+      const value = filter.getAttribute("aria-pressed") === "true" ? "" : filter.dataset.value;
+      if (filter.dataset.fhFilter === "kind") helpKind = value; else helpWay = value;
+      // Safari does not focus a clicked button by itself.
+      filter.focus({ preventScroll: true });
+      applyHelpFilters(filter.closest(".help-area"));
+      return;
+    }
+    const more = event.target.closest?.("[data-more-help]");
+    if (more) {
+      if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      openFreeHelpPage(more.dataset.moreHelp);
+      return;
+    }
+    if (event.target.closest?.("[data-fh-back]")) {
+      if (helpCanGoBack) window.history.back(); else setState("landing");
+    }
+  });
+  document.addEventListener("change", (event) => {
+    if (!event.target.matches?.("[data-fh-province]")) return;
+    helpProvince = event.target.value;
+    // "All provinces" must not fall back to the answered province.
+    document.querySelector(".freehelp-page .help-area").outerHTML = renderHelpDirectory(helpProvince || null, true);
+    document.querySelector("[data-fh-province]").focus();
+  });
+}
+
+/* The compact "Help with this" expander under a guide. */
+function freeHelpSection(b) {
+  if (typeof AbilityFinderFreeHelp === "undefined" || typeof HELP_ORGS === "undefined") return "";
+  return AbilityFinderFreeHelp.sectionHtml(b, {
+    province: benefitProvince(b) || answers.province || null, orgs: HELP_ORGS, t, lang: LANG, today: isoToday(),
+    open: ["gathering", "denied"].includes(progress[b.id]), app: true,
+  });
 }
 
 /* Charitable funding is not a government entitlement. These matches use only
@@ -9822,6 +9916,7 @@ function renderGuideBody(b, r = evaluate(b), options = {}) {
         ${typeof renewalFacts === "function" && BENEFIT_RENEWALS[b.id] ? `<section class="guide-block renew-guide"><h2 class="guide-h">${t("renew.guideTitle")}</h2>${renewalFacts(b, BENEFIT_RENEWALS[b.id])}</section>` : ""}
         ${listBlock(t("guide.how"), "compass", guideSteps, true, d.steps && d.steps.length ? A : "")}
         ${b.needsPractitioner && !inline ? practitionerFinder(b) : ""}
+        ${typeof freeHelpSection === "function" ? freeHelpSection(b) : ""}
         ${p2.related}
         ${aboutMore}
         ${documentsMore}
@@ -10313,6 +10408,12 @@ document.addEventListener("DOMContentLoaded", async () => {
   try {
     const params = new URLSearchParams(window.location.search);
     if (params.get("view") === "privacy") view = "privacy";
+    // "More help" on a static guide: the full list, for that guide's province only.
+    if (params.get("view") === "help") {
+      view = "help";
+      helpTopic = "free-help";
+      helpProvince = COVERED_PROVINCES.includes(params.get("in")) ? params.get("in") : "";
+    }
     // "Suggest a fix" from a static guide page: only a known listing id is honoured.
     const fix = params.get("fix");
     if (fix && /^[a-z0-9-]{1,80}$/.test(fix)) pendingFix = fix;

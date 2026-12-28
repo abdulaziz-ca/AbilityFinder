@@ -6,6 +6,28 @@ Each entry: **Shipped** (commit + live version) · **Verified how** · **Decisio
 
 > Dates corrected 2026-10-16: earlier headings counted work sessions as days and ran ahead of the calendar. They now follow the real commit dates.
 
+## 2026-12-28 — Help with this program, and corrected contacts (`?v=257`)
+
+### Shipped
+- **Help with this.** Each guide shows who can help with the form or a refusal, who they serve, the cost, and how to
+  reach them (phone, text, chat, TTY or relay, sign language, in person where published). My applications links to it.
+- **Help list** has filters for the kind of help and the way to reach it, by province.
+- **Wrong contacts fixed.** Legal Aid Alberta was said to handle AISH and income support appeals; its pages do not list
+  that. The Newfoundland and Labrador 211 text number was shown as its phone number. Voice of Albertans with
+  Disabilities was called free and said to help with appeals; its pages say neither. Smaller fixes in the help list.
+- Alberta now shows named AISH help for Edmonton and north, Calgary ($50 fee), the south, and central Alberta.
+
+### Decisions we made for you (reversible)
+- "Free" appears only where the helper or a government page says it. Otherwise: "Ask if there is a cost".
+- Where no published help was found (SAID and ODSP forms, Newfoundland Income Support appeals, and others), the guide
+  says so and gives 211.
+- Saved copies of helper web pages stay off the public repository because some include staff biographies.
+
+### Still open
+- Could not be read: Calgary Legal Guidance, 211 Ontario, 211 New Brunswick, Independent Living Nova Scotia.
+- Not confirmed: the phone number for the Legal Information Society of Nova Scotia.
+- **Codex review skipped**, on your word. No native French review.
+
 ## 2026-12-28 — Working on assistance and help with papers (`?v=256`)
 
 ### Shipped

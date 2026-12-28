@@ -1,0 +1,3168 @@
+[
+ {
+  "id": "vad",
+  "existingIds": [
+   "vad"
+  ],
+  "name": "Voice of Albertans with Disabilities",
+  "provinces": [
+   "AB"
+  ],
+  "topics": {
+   "forms": [
+    "AISH",
+    "ADAP",
+    "Disability Tax Credit",
+    "Canada Disability Benefit",
+    "CPP Disability"
+   ],
+   "appeal": null,
+   "legal-info": false,
+   "legal-advice": false,
+   "navigation": true,
+   "tax": false,
+   "local": false
+  },
+  "programs": [
+   "aish",
+   "adap",
+   "dtc",
+   "cdb-adult",
+   "cpp-disability"
+  ],
+  "free": null,
+  "serves": null,
+  "cannot": null,
+  "channels": {
+   "phone": "780-488-9088",
+   "email": "vad@vadsociety.ca",
+   "online_form": "https://vadsociety.ca/contact-forms/"
+  },
+  "languages": null,
+  "hours": null,
+  "notice": null,
+  "url": "https://vadsociety.ca/contact-forms/",
+  "quotes": [
+   {
+    "field": "forms",
+    "text": "Book an appointment for form assistance here.",
+    "snapshot": "snapshots/vad-equity.txt"
+   },
+   {
+    "field": "forms",
+    "text": "Voice of Albertans with Disabilities",
+    "snapshot": "snapshots/canada-navigators.txt"
+   }
+  ],
+  "readOn": "2026-12-28"
+ },
+ {
+  "id": "inclusion-ab",
+  "existingIds": [
+   "inclusion-ab",
+   "inclusion-alberta"
+  ],
+  "name": "Inclusion Alberta",
+  "provinces": [
+   "AB"
+  ],
+  "topics": {
+   "forms": null,
+   "appeal": null,
+   "legal-info": false,
+   "legal-advice": false,
+   "navigation": true,
+   "tax": false,
+   "local": false
+  },
+  "programs": [],
+  "free": null,
+  "serves": "Families and individuals with intellectual disabilities",
+  "cannot": null,
+  "channels": {
+   "toll_free": "1-800-252-7556",
+   "email": "mail@inclusionalberta.org"
+  },
+  "languages": null,
+  "hours": null,
+  "notice": null,
+  "url": "https://inclusionalberta.org/what-we-do/individual-family-advocacy/",
+  "quotes": [
+   {
+    "field": "serves",
+    "text": "Assisting families and individuals with intellectual disabilities to be fully included in community life.",
+    "snapshot": "snapshots/inclusion-ab-adv.txt"
+   },
+   {
+    "field": "navigation",
+    "text": "Advocates are available province-wide to assist families to overcome challenges",
+    "snapshot": "snapshots/inclusion-ab-adv.txt"
+   }
+  ],
+  "readOn": "2026-12-28"
+ },
+ {
+  "id": "legal-aid-ab",
+  "existingIds": [
+   "legal-aid-ab"
+  ],
+  "name": "Legal Aid Alberta",
+  "provinces": [
+   "AB"
+  ],
+  "topics": {
+   "forms": null,
+   "appeal": null,
+   "legal-info": false,
+   "legal-advice": true,
+   "navigation": false,
+   "tax": false,
+   "local": false
+  },
+  "programs": [],
+  "free": "income-tested",
+  "serves": "Lower-income Albertans; services listed are criminal, family, family violence, mental health, immigration and refugee, adult guardianship/trusteeship",
+  "cannot": "No AISH or income-support appeal service is listed on the services or civil law pages read",
+  "channels": {
+   "toll_free": "1-866-845-3425"
+  },
+  "languages": null,
+  "hours": "Monday - Friday 8:15 a.m. to 4:15 p.m.",
+  "notice": "Offices and phone lines closed Dec. 24, 2026 to Jan. 3, 2027",
+  "url": "https://www.legalaid.ab.ca/contact/",
+  "quotes": [
+   {
+    "field": "free",
+    "text": "The majority of Legal Aid Alberta’s services are not free.",
+    "snapshot": "snapshots/laa-contact.txt"
+   },
+   {
+    "field": "notice",
+    "text": "Legal Aid Alberta offices and phone lines will be closed from Dec. 24, 2026, to Jan. 3, 2027.",
+    "snapshot": "snapshots/laa-contact.txt"
+   },
+   {
+    "field": "serves",
+    "text": "If you’re dealing with a civil law matter, we may be able to help you with:",
+    "snapshot": "snapshots/laa-services.txt"
+   }
+  ],
+  "readOn": "2026-12-28"
+ },
+ {
+  "id": "lawcentral-ab",
+  "existingIds": [
+   "lawcentral-ab"
+  ],
+  "name": "LawCentral Alberta",
+  "provinces": [
+   "AB"
+  ],
+  "topics": {
+   "forms": null,
+   "appeal": null,
+   "legal-info": true,
+   "legal-advice": false,
+   "navigation": false,
+   "tax": false,
+   "local": false
+  },
+  "programs": [],
+  "free": "yes",
+  "serves": "Albertans (information portal)",
+  "cannot": "Does not provide legal advice",
+  "channels": {},
+  "languages": null,
+  "hours": null,
+  "notice": null,
+  "url": "https://www.lawcentralalberta.ca/resource-topic/help/legal-clinics-and-services/",
+  "quotes": [
+   {
+    "field": "cannot",
+    "text": "It does not provide legal advice.",
+    "snapshot": "snapshots/lawcentral-ab.txt"
+   },
+   {
+    "field": "free",
+    "text": "free legal information and learning resources in plain language",
+    "snapshot": "snapshots/lawcentral-ab.txt"
+   }
+  ],
+  "readOn": "2026-12-28"
+ },
+ {
+  "id": "eclc",
+  "existingIds": [
+   "eclc"
+  ],
+  "name": "Edmonton Community Legal Centre",
+  "provinces": [
+   "AB"
+  ],
+  "topics": {
+   "forms": null,
+   "appeal": [
+    "AISH",
+    "CPP Disability",
+    "Income Support"
+   ],
+   "legal-info": true,
+   "legal-advice": true,
+   "navigation": true,
+   "tax": false,
+   "local": false
+  },
+  "programs": [
+   "aish",
+   "cpp-disability",
+   "ab-income-support"
+  ],
+  "free": "income-tested",
+  "serves": "Edmonton and Northern Alberta, where income is a barrier",
+  "cannot": null,
+  "channels": {
+   "phone": "780-702-1725",
+   "toll_free": "1-844-738-1725",
+   "online_form": "https://www.eclc.ca/social-benefit-advocacy"
+  },
+  "languages": null,
+  "hours": null,
+  "notice": "Closed December 24, 2026 - January 1, 2027",
+  "url": "https://www.eclc.ca/social-benefit-advocacy",
+  "quotes": [
+   {
+    "field": "appeal",
+    "text": "Assured Income for the Severely Handicapped (AISH), Canada Pension Plan Disability Benefit (CPP-D), or Income Support",
+    "snapshot": "snapshots/eclc-social.txt"
+   },
+   {
+    "field": "free",
+    "text": "provides free legal services to those in Edmonton and Northern Alberta.",
+    "snapshot": "snapshots/eclc.txt"
+   },
+   {
+    "field": "notice",
+    "text": "ECLC will be closed from December 24, 2026 - January 1, 2027.",
+    "snapshot": "snapshots/eclc-social.txt"
+   }
+  ],
+  "readOn": "2026-12-28"
+ },
+ {
+  "id": "calgary-legal-guidance",
+  "existingIds": [
+   "calgary-legal-guidance"
+  ],
+  "name": "Calgary Legal Guidance",
+  "provinces": [
+   "AB"
+  ],
+  "topics": {
+   "forms": null,
+   "appeal": null,
+   "legal-info": false,
+   "legal-advice": false,
+   "navigation": false,
+   "tax": false,
+   "local": false
+  },
+  "programs": [],
+  "free": null,
+  "serves": null,
+  "cannot": null,
+  "channels": {},
+  "languages": null,
+  "hours": null,
+  "notice": "BLOCKED: site returned an empty reply / protocol error on 2026-12-28; nothing verified",
+  "url": "https://clg.ab.ca/",
+  "quotes": [],
+  "readOn": "2026-12-28"
+ },
+ {
+  "id": "ab-211",
+  "existingIds": [
+   "ab-211"
+  ],
+  "name": "Alberta 211",
+  "provinces": [
+   "AB"
+  ],
+  "topics": {
+   "forms": null,
+   "appeal": null,
+   "legal-info": false,
+   "legal-advice": false,
+   "navigation": true,
+   "tax": false,
+   "local": true
+  },
+  "programs": [],
+  "free": "yes",
+  "serves": null,
+  "cannot": null,
+  "channels": {
+   "phone": "2-1-1",
+   "text": "Text INFO to 211",
+   "live_chat": true,
+   "interpreter": "over 170 languages"
+  },
+  "languages": null,
+  "hours": "24/7",
+  "notice": null,
+  "url": "https://ab.211.ca/contact/",
+  "quotes": [
+   {
+    "field": "free",
+    "text": "Free. Confidential. Live Answer 24/7.",
+    "snapshot": "snapshots/ab-211.txt"
+   },
+   {
+    "field": "channels",
+    "text": "Phone service available in over 170 languages.",
+    "snapshot": "snapshots/ab-211-contact.txt"
+   }
+  ],
+  "readOn": "2026-12-28"
+ },
+ {
+  "id": "sci-alberta",
+  "existingIds": [
+   "sci-alberta"
+  ],
+  "name": "Spinal Cord Injury Alberta",
+  "provinces": [
+   "AB"
+  ],
+  "topics": {
+   "forms": null,
+   "appeal": null,
+   "legal-info": false,
+   "legal-advice": false,
+   "navigation": true,
+   "tax": false,
+   "local": false
+  },
+  "programs": [],
+  "free": "yes",
+  "serves": "Adults living with disabilities (Cross Disability Support Services, Edmonton)",
+  "cannot": null,
+  "channels": {
+   "phone": "403-228-3001 / 780-424-6312"
+  },
+  "languages": null,
+  "hours": "M-F 8:30am - 4:30pm",
+  "notice": null,
+  "url": "https://sci-ab.ca/community-access-coordinators/",
+  "quotes": [
+   {
+    "field": "navigation",
+    "text": "supports individuals in accessing income supports, disability benefits, and other relevant community services",
+    "snapshot": "snapshots/sci-ab-cac.txt"
+   },
+   {
+    "field": "free",
+    "text": "There is no cost to individuals accessing CDSS services.",
+    "snapshot": "snapshots/sci-ab-cac.txt"
+   }
+  ],
+  "readOn": "2026-12-28"
+ },
+ {
+  "id": "autism-edmonton",
+  "existingIds": [
+   "autism-edmonton"
+  ],
+  "name": "Autism Edmonton",
+  "provinces": [
+   "AB"
+  ],
+  "topics": {
+   "forms": null,
+   "appeal": null,
+   "legal-info": false,
+   "legal-advice": false,
+   "navigation": true,
+   "tax": false,
+   "local": false
+  },
+  "programs": [],
+  "free": null,
+  "serves": "Autistic people and families, Edmonton area",
+  "cannot": null,
+  "channels": {
+   "phone": "780-453-3971"
+  },
+  "languages": null,
+  "hours": null,
+  "notice": null,
+  "url": "https://www.autismedmonton.org/our-programs/",
+  "quotes": [
+   {
+    "field": "navigation",
+    "text": "Support & Resource Navigation",
+    "snapshot": "snapshots/autism-edm-programs.txt"
+   }
+  ],
+  "readOn": "2026-12-28"
+ },
+ {
+  "id": "dabc-advocacy-access",
+  "existingIds": [
+   "dabc-advocacy-access",
+   "dabc"
+  ],
+  "name": "Disability Alliance BC - Advocacy Access",
+  "provinces": [
+   "BC"
+  ],
+  "topics": {
+   "forms": [
+    "PWD designation",
+    "CPP Disability"
+   ],
+   "appeal": [
+    "PWD denial",
+    "CPP Disability denial"
+   ],
+   "legal-info": false,
+   "legal-advice": false,
+   "navigation": true,
+   "tax": false,
+   "local": false
+  },
+  "programs": [
+   "bc-pwd-designation",
+   "cpp-disability"
+  ],
+  "free": null,
+  "serves": "People with all disabilities in BC; waitlist criteria apply for one-to-one application help",
+  "cannot": null,
+  "channels": {
+   "toll_free": "1-800-663-1278",
+   "in_person": "Vancouver",
+   "email": "advocacy@dabc.ca"
+  },
+  "languages": null,
+  "hours": "Monday to Friday 8:30 a.m. - 4:30 p.m.",
+  "notice": "Closed Dec 21, 2026 - Jan 1, 2027; high demand, waitlist",
+  "url": "https://disabilityalliancebc.org/direct-service/apply-for-disability-benefits/",
+  "quotes": [
+   {
+    "field": "appeal",
+    "text": "apply for and appeal the denial of provincial (known as PWD) and federal (Canada Pension Plan – Disability) disability benefits.",
+    "snapshot": "snapshots/dabc-apply.txt"
+   },
+   {
+    "field": "serves",
+    "text": "to be placed on our waitlist",
+    "snapshot": "snapshots/dabc-apply.txt"
+   },
+   {
+    "field": "notice",
+    "text": "DABC will be closed for the holidays from Monday, December 21st, 2026 - Friday, January 1st, 2027.",
+    "snapshot": "snapshots/dabc-contact.txt"
+   }
+  ],
+  "readOn": "2026-12-28"
+ },
+ {
+  "id": "dabc-access-dtc",
+  "existingIds": [
+   "dabc-access-dtc"
+  ],
+  "name": "Disability Alliance BC - Access DTC and Tax AID",
+  "provinces": [
+   "BC"
+  ],
+  "topics": {
+   "forms": [
+    "Disability Tax Credit",
+    "RDSP"
+   ],
+   "appeal": [
+    "Disability Tax Credit denial"
+   ],
+   "legal-info": false,
+   "legal-advice": false,
+   "navigation": true,
+   "tax": true,
+   "local": false
+  },
+  "programs": [
+   "dtc",
+   "rdsp"
+  ],
+  "free": "yes",
+  "serves": "DTC help for BC; free tax help for people with disabilities with yearly income under $35,000",
+  "cannot": null,
+  "channels": {
+   "toll_free": "1-800-663-1278 (tax: 1-877-940-7797)",
+   "email": "dtc@dabc.ca"
+  },
+  "languages": null,
+  "hours": null,
+  "notice": "Closed Dec 21, 2026 - Jan 1, 2027",
+  "url": "https://disabilityalliancebc.org/direct-service/help-with-the-rdsp-and-dtc/",
+  "quotes": [
+   {
+    "field": "forms",
+    "text": "step-by-step support through applications, renewals, denials, and appeals.",
+    "snapshot": "snapshots/dabc-dtc.txt"
+   },
+   {
+    "field": "tax",
+    "text": "for people with disabilities whose yearly income is UNDER $35,000.",
+    "snapshot": "snapshots/dabc-tax.txt"
+   },
+   {
+    "field": "free",
+    "text": "Our services are FREE and year-round.",
+    "snapshot": "snapshots/dabc-tax.txt"
+   },
+   {
+    "field": "notice",
+    "text": "DABC will be closed for the holidays from Monday, December 21st, 2026 - Friday, January 1st, 2027.",
+    "snapshot": "snapshots/dabc-contact.txt"
+   }
+  ],
+  "readOn": "2026-12-28"
+ },
+ {
+  "id": "dabc-law-clinic",
+  "existingIds": [
+   "dabc-law-clinic"
+  ],
+  "name": "Disability Alliance BC - Disability Law Clinic",
+  "provinces": [
+   "BC"
+  ],
+  "topics": {
+   "forms": null,
+   "appeal": null,
+   "legal-info": true,
+   "legal-advice": true,
+   "navigation": false,
+   "tax": false,
+   "local": false
+  },
+  "programs": [],
+  "free": "yes",
+  "serves": "Persons with disabilities across BC, certain disability-related areas of law",
+  "cannot": "Does not advise union members; no long-term disability insurance advice since May 1, 2026",
+  "channels": {
+   "toll_free": "1-800-663-1278"
+  },
+  "languages": null,
+  "hours": null,
+  "notice": "Summary advice intake closed since August 1, 2026; expects to reopen early in 2027",
+  "url": "https://disabilityalliancebc.org/program/disability-law-clinic/",
+  "quotes": [
+   {
+    "field": "free",
+    "text": "free, confidential legal service",
+    "snapshot": "snapshots/dabc-law.txt"
+   },
+   {
+    "field": "cannot",
+    "text": "The DLC does not advise employees who are members of a union.",
+    "snapshot": "snapshots/dabc-law.txt"
+   },
+   {
+    "field": "notice",
+    "text": "We expect to reopen early in 2027.",
+    "snapshot": "snapshots/dabc-law.txt"
+   }
+  ],
+  "readOn": "2026-12-28"
+ },
+ {
+  "id": "inclusion-bc-advocacy",
+  "existingIds": [
+   "inclusion-bc-advocacy",
+   "inclusion-bc"
+  ],
+  "name": "Inclusion BC - Advocacy",
+  "provinces": [
+   "BC"
+  ],
+  "topics": {
+   "forms": null,
+   "appeal": null,
+   "legal-info": false,
+   "legal-advice": false,
+   "navigation": true,
+   "tax": false,
+   "local": false
+  },
+  "programs": [],
+  "free": "yes",
+  "serves": "People and families in BC facing barriers to inclusion",
+  "cannot": "Advocates are not lawyers; no legal advice or legal referrals",
+  "channels": {
+   "toll_free": "1-844-488-4321",
+   "email": "advocacy@inclusionbc.org"
+  },
+  "languages": null,
+  "hours": "Regular business hours; response within 4 business days",
+  "notice": null,
+  "url": "https://inclusionbc.org/what-we-do/individual-family-advocacy/",
+  "quotes": [
+   {
+    "field": "free",
+    "text": "Our advocacy services are free for people and families living in British Columbia",
+    "snapshot": "snapshots/inclusion-bc.txt"
+   },
+   {
+    "field": "cannot",
+    "text": "Our team of advocates are not lawyers or legal experts. Providing legal advice or referrals is not something we can do.",
+    "snapshot": "snapshots/inclusion-bc.txt"
+   }
+  ],
+  "readOn": "2026-12-28"
+ },
+ {
+  "id": "bc-211",
+  "existingIds": [
+   "bc-211"
+  ],
+  "name": "211 British Columbia",
+  "provinces": [
+   "BC"
+  ],
+  "topics": {
+   "forms": null,
+   "appeal": null,
+   "legal-info": false,
+   "legal-advice": false,
+   "navigation": true,
+   "tax": false,
+   "local": true
+  },
+  "programs": [],
+  "free": "yes",
+  "serves": null,
+  "cannot": null,
+  "channels": {
+   "phone": "2-1-1",
+   "text": "2-1-1",
+   "live_chat": true,
+   "toll_free": "1-888-484-3211",
+   "interpreter": "240+ languages"
+  },
+  "languages": null,
+  "hours": "9am-9pm, 7 days a week (incl. holidays)",
+  "notice": null,
+  "url": "https://bc.211.ca/contact-us/",
+  "quotes": [
+   {
+    "field": "hours",
+    "text": "9am-9pm, 7 days a week (incl. holidays)",
+    "snapshot": "snapshots/bc211-contact.txt"
+   },
+   {
+    "field": "free",
+    "text": "It’s free and confidential.",
+    "snapshot": "snapshots/bc211-contact.txt"
+   }
+  ],
+  "readOn": "2026-12-28"
+ },
+ {
+  "id": "fsi-bc",
+  "existingIds": [
+   "fsi-bc"
+  ],
+  "name": "Family Support Institute of BC",
+  "provinces": [
+   "BC"
+  ],
+  "topics": {
+   "forms": null,
+   "appeal": null,
+   "legal-info": false,
+   "legal-advice": false,
+   "navigation": true,
+   "tax": false,
+   "local": false
+  },
+  "programs": [],
+  "free": "yes",
+  "serves": "BC families of a person with a disability; no diagnosis needed",
+  "cannot": "Peer support; does not act as service provider or case manager",
+  "channels": {
+   "toll_free": "1-800-441-5403",
+   "phone": "604-540-8374",
+   "interpreter": "free interpretation for disability-related appointments"
+  },
+  "languages": null,
+  "hours": null,
+  "notice": null,
+  "url": "https://familysupportbc.com/",
+  "quotes": [
+   {
+    "field": "free",
+    "text": "Free language interpretation for disability-related appointments and meetings.",
+    "snapshot": "snapshots/fsi-bc.txt"
+   },
+   {
+    "field": "cannot",
+    "text": "FSI does not act as a service provider, case manager, clinician, or decision-maker",
+    "snapshot": "snapshots/fsi-support.txt"
+   },
+   {
+    "field": "serves",
+    "text": "NO DIAGNOSIS NEEDED",
+    "snapshot": "snapshots/fsi-bc.txt"
+   }
+  ],
+  "readOn": "2026-12-28"
+ },
+ {
+  "id": "autism-bc",
+  "existingIds": [
+   "autism-bc"
+  ],
+  "name": "AutismBC - Ask AutismBC",
+  "provinces": [
+   "BC"
+  ],
+  "topics": {
+   "forms": null,
+   "appeal": null,
+   "legal-info": false,
+   "legal-advice": false,
+   "navigation": true,
+   "tax": false,
+   "local": false
+  },
+  "programs": [],
+  "free": null,
+  "serves": null,
+  "cannot": "Does not complete paperwork, navigate applications, or offer individual advocacy",
+  "channels": {},
+  "languages": null,
+  "hours": null,
+  "notice": null,
+  "url": "https://www.autismbc.ca/programs/support/ask-autismbc/",
+  "quotes": [
+   {
+    "field": "cannot",
+    "text": "we do not offer direct referrals to service providers, complete paperwork, or navigate applications on your behalf",
+    "snapshot": "snapshots/autism-bc.txt"
+   },
+   {
+    "field": "cannot",
+    "text": "we do not manage or assist with filling out funding forms.",
+    "snapshot": "snapshots/autism-bc.txt"
+   }
+  ],
+  "readOn": "2026-12-28"
+ },
+ {
+  "id": "legal-aid-ontario-clinics-on",
+  "existingIds": [
+   "legal-aid-ontario-clinics-on"
+  ],
+  "name": "Community Legal Clinics (Legal Aid Ontario)",
+  "provinces": [
+   "ON"
+  ],
+  "topics": {
+   "forms": null,
+   "appeal": [
+    "ODSP",
+    "Ontario Works",
+    "Employment Insurance"
+   ],
+   "legal-info": true,
+   "legal-advice": true,
+   "navigation": false,
+   "tax": false,
+   "local": false
+  },
+  "programs": [
+   "odsp"
+  ],
+  "free": "income-tested",
+  "serves": "Ontarians with low income; each clinic sets eligibility",
+  "cannot": null,
+  "channels": {
+   "toll_free": "1-800-668-8258",
+   "phone": "416-979-1446",
+   "live_chat": true
+  },
+  "languages": [
+   "over 300 languages by phone"
+  ],
+  "hours": "Monday to Friday 8 a.m. to 5 p.m.",
+  "notice": "LAO offices closed 12 p.m. Dec. 24 to 8:30 a.m. Dec. 29",
+  "url": "https://www.legalaid.on.ca/legal-clinics/",
+  "quotes": [
+   {
+    "field": "appeal",
+    "text": "Income support, such as Ontario Works, the Ontario Disability Support Program (ODSP), and Employment Insurance (EI)",
+    "snapshot": "snapshots/lao-faq.txt"
+   },
+   {
+    "field": "free",
+    "text": "you may qualify for free legal services at a community legal clinic.",
+    "snapshot": "snapshots/lao-faq.txt"
+   },
+   {
+    "field": "languages",
+    "text": "for help in over 300 languages.",
+    "snapshot": "snapshots/lao-clinics.txt"
+   }
+  ],
+  "readOn": "2026-12-28"
+ },
+ {
+  "id": "arch-disability-law-centre-on",
+  "existingIds": [
+   "arch-disability-law-centre-on",
+   "arch-disability-law"
+  ],
+  "name": "ARCH Disability Law Centre",
+  "provinces": [
+   "ON"
+  ],
+  "topics": {
+   "forms": null,
+   "appeal": null,
+   "legal-info": true,
+   "legal-advice": true,
+   "navigation": false,
+   "tax": false,
+   "local": false
+  },
+  "programs": [],
+  "free": null,
+  "serves": "Persons with disabilities with low income in Ontario; disability rights law",
+  "cannot": null,
+  "channels": {},
+  "languages": null,
+  "hours": null,
+  "notice": null,
+  "url": "https://archdisabilitylaw.ca/services/",
+  "quotes": [
+   {
+    "field": "serves",
+    "text": "persons with disabilities with low income in Ontario",
+    "snapshot": "snapshots/arch.txt"
+   },
+   {
+    "field": "legal-advice",
+    "text": "Legal advice and information for persons with disabilities in Ontario",
+    "snapshot": "snapshots/arch-services.txt"
+   }
+  ],
+  "readOn": "2026-12-28"
+ },
+ {
+  "id": "211-ontario",
+  "existingIds": [
+   "211-ontario"
+  ],
+  "name": "211 Ontario",
+  "provinces": [
+   "ON"
+  ],
+  "topics": {
+   "forms": null,
+   "appeal": null,
+   "legal-info": false,
+   "legal-advice": false,
+   "navigation": true,
+   "tax": false,
+   "local": true
+  },
+  "programs": [],
+  "free": null,
+  "serves": null,
+  "cannot": null,
+  "channels": {},
+  "languages": null,
+  "hours": null,
+  "notice": "BLOCKED: JavaScript bot check; not read today. nav/local carried from our own list, unverified",
+  "url": "https://211ontario.ca",
+  "quotes": [],
+  "readOn": "2026-12-28"
+ },
+ {
+  "id": "steps-to-justice",
+  "existingIds": [
+   "steps-to-justice"
+  ],
+  "name": "Steps to Justice (CLEO)",
+  "provinces": [
+   "ON"
+  ],
+  "topics": {
+   "forms": null,
+   "appeal": null,
+   "legal-info": true,
+   "legal-advice": false,
+   "navigation": false,
+   "tax": false,
+   "local": false
+  },
+  "programs": [],
+  "free": null,
+  "serves": "Ontario",
+  "cannot": "General legal information, not legal advice",
+  "channels": {
+   "live_chat": true
+  },
+  "languages": null,
+  "hours": null,
+  "notice": null,
+  "url": "https://stepstojustice.ca/",
+  "quotes": [
+   {
+    "field": "cannot",
+    "text": "It is not intended to be used as legal advice for a specific legal problem.",
+    "snapshot": "snapshots/steps.txt"
+   }
+  ],
+  "readOn": "2026-12-28"
+ },
+ {
+  "id": "sci-ontario",
+  "existingIds": [
+   "sci-ontario"
+  ],
+  "name": "Spinal Cord Injury Ontario",
+  "provinces": [
+   "ON"
+  ],
+  "topics": {
+   "forms": null,
+   "appeal": null,
+   "legal-info": false,
+   "legal-advice": false,
+   "navigation": true,
+   "tax": false,
+   "local": false
+  },
+  "programs": [],
+  "free": "yes",
+  "serves": "People with spinal cord injuries and other disabilities, all of Ontario",
+  "cannot": null,
+  "channels": {
+   "toll_free": "1-877-422-1112",
+   "phone": "416-422-5644",
+   "email": "info@sciontario.org"
+  },
+  "languages": [
+   "English",
+   "French"
+  ],
+  "hours": null,
+  "notice": null,
+  "url": "https://www.sciontario.org/contact-us/",
+  "quotes": [
+   {
+    "field": "free",
+    "text": "Begin with a consultation to learn how SCIO can provide tailored services to your unique situation, for free.",
+    "snapshot": "snapshots/sci-on.txt"
+   },
+   {
+    "field": "navigation",
+    "text": "Service Navigation",
+    "snapshot": "snapshots/sci-on-contact.txt"
+   }
+  ],
+  "readOn": "2026-12-28"
+ },
+ {
+  "id": "pro-bono-law-saskatchewan-sk",
+  "existingIds": [
+   "pro-bono-law-saskatchewan-sk"
+  ],
+  "name": "Pro Bono Law Saskatchewan",
+  "provinces": [
+   "SK"
+  ],
+  "topics": {
+   "forms": null,
+   "appeal": null,
+   "legal-info": false,
+   "legal-advice": true,
+   "navigation": false,
+   "tax": false,
+   "local": false
+  },
+  "programs": [],
+  "free": "income-tested",
+  "serves": "Low-income Saskatchewan residents",
+  "cannot": "No full representation",
+  "channels": {
+   "toll_free": "1-855-833-7257",
+   "phone": "306-569-3098",
+   "email": "info@pblsask.ca"
+  },
+  "languages": null,
+  "hours": null,
+  "notice": null,
+  "url": "https://pblsask.ca/free-legal-clinics/",
+  "quotes": [
+   {
+    "field": "serves",
+    "text": "provides free legal services to Saskatchewan residents with low incomes.",
+    "snapshot": "snapshots/pblsask-clinics.txt"
+   },
+   {
+    "field": "cannot",
+    "text": "PBLS does not provide full representation services.",
+    "snapshot": "snapshots/pblsask-clinics.txt"
+   }
+  ],
+  "readOn": "2026-12-28"
+ },
+ {
+  "id": "classic-saskatoon-sk",
+  "existingIds": [
+   "classic-saskatoon-sk"
+  ],
+  "name": "CLASSIC (Saskatoon)",
+  "provinces": [
+   "SK"
+  ],
+  "topics": {
+   "forms": null,
+   "appeal": [
+    "social assistance issues"
+   ],
+   "legal-info": false,
+   "legal-advice": true,
+   "navigation": false,
+   "tax": false,
+   "local": false
+  },
+  "programs": [],
+  "free": "income-tested",
+  "serves": "Low-income community members in Saskatoon who cannot afford a lawyer",
+  "cannot": "Walk-in clinic does not handle family law, serious criminal or fee-generating civil matters",
+  "channels": {
+   "phone": "306-657-6100",
+   "email": "info@classiclaw.ca"
+  },
+  "languages": null,
+  "hours": "Monday to Friday 9-12 and 1-5; intake Monday or Wednesday 1pm-4:30pm",
+  "notice": "Decision on an application takes about two weeks",
+  "url": "https://classiclaw.ca/what-we-do/classic-programs/",
+  "quotes": [
+   {
+    "field": "appeal",
+    "text": "Social Assistance Issues",
+    "snapshot": "snapshots/classic-programs.txt"
+   },
+   {
+    "field": "free",
+    "text": "CLASSIC provides free legal services to low-income members of the community who cannot afford a lawyer.",
+    "snapshot": "snapshots/classic-faq.txt"
+   },
+   {
+    "field": "notice",
+    "text": "it takes us about two weeks to determine whether we will accept you",
+    "snapshot": "snapshots/classic-faq.txt"
+   },
+   {
+    "field": "cannot",
+    "text": "is unable to handle family law, serious criminal law matters, and fee-generating civil matters.",
+    "snapshot": "snapshots/classic-faq.txt"
+   }
+  ],
+  "readOn": "2026-12-28"
+ },
+ {
+  "id": "dcac",
+  "existingIds": [],
+  "name": "Disability Claims Advocacy Clinic",
+  "provinces": [
+   "SK"
+  ],
+  "topics": {
+   "forms": [
+    "CPP Disability"
+   ],
+   "appeal": [
+    "CPP Disability denial"
+   ],
+   "legal-info": false,
+   "legal-advice": false,
+   "navigation": false,
+   "tax": false,
+   "local": false
+  },
+  "programs": [
+   "cpp-disability"
+  ],
+  "free": null,
+  "serves": "People appealing a CPP disability denial (helps across Canada)",
+  "cannot": null,
+  "channels": {
+   "toll_free": "1-877-793-3222",
+   "phone": "306-352-6221 (French/Quebec: 514-587-6122)"
+  },
+  "languages": null,
+  "hours": "Monday-Friday 8am - 5pm",
+  "notice": null,
+  "url": "https://www.dcac.ca/about",
+  "quotes": [
+   {
+    "field": "appeal",
+    "text": "appealing the denial of a Canada Pension Plan disability benefit.",
+    "snapshot": "snapshots/dcac-about.txt"
+   },
+   {
+    "field": "forms",
+    "text": "assist you in filling out the forms you may need to complete.",
+    "snapshot": "snapshots/dcac-about.txt"
+   },
+   {
+    "field": "listing",
+    "text": "Disability Claims Advocacy Clinic",
+    "snapshot": "snapshots/sst-sk.txt"
+   }
+  ],
+  "readOn": "2026-12-28"
+ },
+ {
+  "id": "211-saskatchewan",
+  "existingIds": [
+   "211-saskatchewan"
+  ],
+  "name": "211 Saskatchewan",
+  "provinces": [
+   "SK"
+  ],
+  "topics": {
+   "forms": null,
+   "appeal": null,
+   "legal-info": false,
+   "legal-advice": false,
+   "navigation": true,
+   "tax": false,
+   "local": true
+  },
+  "programs": [],
+  "free": "yes",
+  "serves": null,
+  "cannot": null,
+  "channels": {
+   "phone": "2-1-1",
+   "toll_free": "1-855-275-1197",
+   "text": "211",
+   "live_chat": true
+  },
+  "languages": null,
+  "hours": "24/7",
+  "notice": null,
+  "url": "https://sk.211.ca/",
+  "quotes": [
+   {
+    "field": "free",
+    "text": "Free. Confidential.",
+    "snapshot": "snapshots/sk-211.txt"
+   },
+   {
+    "field": "hours",
+    "text": "Live Answer 24/7.",
+    "snapshot": "snapshots/sk-211.txt"
+   }
+  ],
+  "readOn": "2026-12-28"
+ },
+ {
+  "id": "inclusion-saskatchewan",
+  "existingIds": [
+   "inclusion-saskatchewan"
+  ],
+  "name": "Inclusion Saskatchewan",
+  "provinces": [
+   "SK"
+  ],
+  "topics": {
+   "forms": null,
+   "appeal": [
+    "appeals (Social Services programs, incl. SAID)"
+   ],
+   "legal-info": false,
+   "legal-advice": false,
+   "navigation": true,
+   "tax": false,
+   "local": false
+  },
+  "programs": [
+   "sk-said"
+  ],
+  "free": null,
+  "serves": "People with intellectual disabilities (incl. autism, FASD, ADHD) and families; no diagnosis needed",
+  "cannot": null,
+  "channels": {
+   "phone": "306-955-3344",
+   "online_form": "https://www.inclusionsk.com/support"
+  },
+  "languages": null,
+  "hours": null,
+  "notice": "May take up to 12 weeks; intake away Dec 24 to Jan 4, 2027",
+  "url": "https://www.inclusionsk.com/support",
+  "quotes": [
+   {
+    "field": "appeal",
+    "text": "Navigate appeals.",
+    "snapshot": "snapshots/inclusion-sk-support.txt"
+   },
+   {
+    "field": "programs",
+    "text": "Saskatchewan Assured Income for Disability",
+    "snapshot": "snapshots/inclusion-sk-support.txt"
+   },
+   {
+    "field": "notice",
+    "text": "It may take up to12 weeks to receive support",
+    "snapshot": "snapshots/inclusion-sk-support.txt"
+   },
+   {
+    "field": "serves",
+    "text": "We do not require a diagnosis",
+    "snapshot": "snapshots/inclusion-sk-support.txt"
+   }
+  ],
+  "readOn": "2026-12-28"
+ },
+ {
+  "id": "sci-saskatchewan",
+  "existingIds": [
+   "sci-saskatchewan"
+  ],
+  "name": "Spinal Cord Injury Saskatchewan",
+  "provinces": [
+   "SK"
+  ],
+  "topics": {
+   "forms": null,
+   "appeal": null,
+   "legal-info": false,
+   "legal-advice": false,
+   "navigation": true,
+   "tax": false,
+   "local": false
+  },
+  "programs": [],
+  "free": null,
+  "serves": "Clients, families, employers, agencies and the public",
+  "cannot": null,
+  "channels": {
+   "toll_free": "1-888-282-0186 / 1-877-582-4483",
+   "phone": "306-652-9644 / 306-584-0101"
+  },
+  "languages": null,
+  "hours": null,
+  "notice": null,
+  "url": "https://scisask.ca/information-and-systems-navigation/",
+  "quotes": [
+   {
+    "field": "navigation",
+    "text": "provides comprehensive and relevant information and systems navigation",
+    "snapshot": "snapshots/sci-sk-nav.txt"
+   }
+  ],
+  "readOn": "2026-12-28"
+ },
+ {
+  "id": "legal-aid-manitoba-mb",
+  "existingIds": [
+   "legal-aid-manitoba-mb"
+  ],
+  "name": "Legal Aid Manitoba - Advocacy Unit",
+  "provinces": [
+   "MB"
+  ],
+  "topics": {
+   "forms": null,
+   "appeal": [
+    "Employment and Income Assistance",
+    "government benefit decisions incl. CPP disability"
+   ],
+   "legal-info": true,
+   "legal-advice": true,
+   "navigation": false,
+   "tax": false,
+   "local": false
+  },
+  "programs": [
+   "mb-eia",
+   "cpp-disability"
+  ],
+  "free": "income-tested",
+  "serves": "Low-income adults and youth; case by case",
+  "cannot": "No real estate, wills, commercial or civil suits",
+  "channels": {
+   "phone": "204-985-8540",
+   "toll_free": "1-800-261-2960"
+  },
+  "languages": null,
+  "hours": null,
+  "notice": null,
+  "url": "https://www.legalaid.mb.ca/services/services-we-provide/government-benefits/",
+  "quotes": [
+   {
+    "field": "appeal",
+    "text": "Represent you at a tribunal hearing",
+    "snapshot": "snapshots/mb-legal-gov.txt"
+   },
+   {
+    "field": "appeal",
+    "text": "social assistance, Canada Pension Plan disability or Workers Compensation",
+    "snapshot": "snapshots/legal-aid-mb.txt"
+   },
+   {
+    "field": "free",
+    "text": "provides free or affordable legal services",
+    "snapshot": "snapshots/legal-aid-mb.txt"
+   },
+   {
+    "field": "navigation",
+    "text": "the Advocacy Unit can provide you with information and guidance",
+    "snapshot": "snapshots/mb-legal-gov.txt"
+   }
+  ],
+  "readOn": "2026-12-28"
+ },
+ {
+  "id": "ilrc-mb",
+  "existingIds": [],
+  "name": "Independent Living Resource Centre (Winnipeg)",
+  "provinces": [
+   "MB"
+  ],
+  "topics": {
+   "forms": null,
+   "appeal": null,
+   "legal-info": false,
+   "legal-advice": false,
+   "navigation": true,
+   "tax": false,
+   "local": false
+  },
+  "programs": [],
+  "free": null,
+  "serves": null,
+  "cannot": null,
+  "channels": {
+   "phone": "204-947-0194",
+   "toll_free": "1-800-663-3043",
+   "tty": "204-947-0194 / 1-800-663-3043",
+   "email": "thecentre@ilrc.mb.ca"
+  },
+  "languages": null,
+  "hours": "Monday to Friday 8:30 a.m. to 4:30 p.m.",
+  "notice": "Closed Dec 23, 2026 to Jan 4, 2027",
+  "url": "https://ilrc.mb.ca/information-referral-info/",
+  "quotes": [
+   {
+    "field": "navigation",
+    "text": "a vast array of current and accurate information or make a referral",
+    "snapshot": "snapshots/ilrc-ir.txt"
+   },
+   {
+    "field": "channels",
+    "text": "Toll-Free & TTY: 1-800-663-3043",
+    "snapshot": "snapshots/ilrc-contact.txt"
+   },
+   {
+    "field": "notice",
+    "text": "closed for the holiday season starting Wednesday, December 23rd.",
+    "snapshot": "snapshots/ilrc-wpg.txt"
+   }
+  ],
+  "readOn": "2026-12-28"
+ },
+ {
+  "id": "inclusion-winnipeg",
+  "existingIds": [
+   "inclusion-winnipeg"
+  ],
+  "name": "Inclusion Winnipeg",
+  "provinces": [
+   "MB"
+  ],
+  "topics": {
+   "forms": null,
+   "appeal": null,
+   "legal-info": false,
+   "legal-advice": false,
+   "navigation": true,
+   "tax": false,
+   "local": false
+  },
+  "programs": [],
+  "free": null,
+  "serves": "City of Winnipeg and surrounding area",
+  "cannot": null,
+  "channels": {
+   "phone": "204-786-1414"
+  },
+  "languages": null,
+  "hours": "Monday to Friday 8:30 am - 4:30 pm",
+  "notice": "Page carries old event and hiring notices; advocacy capacity uncertain",
+  "url": "https://inclusionwinnipeg.org/",
+  "quotes": [
+   {
+    "field": "navigation",
+    "text": "If you are hitting systemic hurdles that prevent you from accessing needed services",
+    "snapshot": "snapshots/inclusion-wpg.txt"
+   }
+  ],
+  "readOn": "2026-12-28"
+ },
+ {
+  "id": "211-manitoba",
+  "existingIds": [
+   "211-manitoba"
+  ],
+  "name": "211 Manitoba",
+  "provinces": [
+   "MB"
+  ],
+  "topics": {
+   "forms": null,
+   "appeal": null,
+   "legal-info": false,
+   "legal-advice": false,
+   "navigation": true,
+   "tax": false,
+   "local": true
+  },
+  "programs": [],
+  "free": null,
+  "serves": null,
+  "cannot": null,
+  "channels": {
+   "phone": "2-1-1",
+   "toll_free": "1-855-275-1197",
+   "live_chat": true
+  },
+  "languages": null,
+  "hours": "24/7",
+  "notice": null,
+  "url": "https://mb.211.ca/",
+  "quotes": [
+   {
+    "field": "hours",
+    "text": "Live Answer 24/7.",
+    "snapshot": "snapshots/mb-211.txt"
+   }
+  ],
+  "readOn": "2026-12-28"
+ },
+ {
+  "id": "nb-pleis",
+  "existingIds": [
+   "nb-pleis",
+   "nb-pleis-dir"
+  ],
+  "name": "PLEIS-NB",
+  "provinces": [
+   "NB"
+  ],
+  "topics": {
+   "forms": null,
+   "appeal": null,
+   "legal-info": true,
+   "legal-advice": false,
+   "navigation": false,
+   "tax": false,
+   "local": false
+  },
+  "programs": [],
+  "free": null,
+  "serves": "New Brunswick public",
+  "cannot": null,
+  "channels": {
+   "phone": "506-453-5369",
+   "toll_free": "1-888-236-2444",
+   "email": "info@legalinfonb.ca"
+  },
+  "languages": [
+   "English",
+   "French"
+  ],
+  "hours": null,
+  "notice": null,
+  "url": "https://legalinfonb.ca/about-us/contact/",
+  "quotes": [
+   {
+    "field": "legal-info",
+    "text": "call or email the Legal Information Line to ask for legal information about any topic.",
+    "snapshot": "snapshots/nb-pleis.txt"
+   },
+   {
+    "field": "channels",
+    "text": "toll-free at 1-888-236-2444",
+    "snapshot": "snapshots/pleis-contact.txt"
+   }
+  ],
+  "readOn": "2026-12-28"
+ },
+ {
+  "id": "nb-legal-aid",
+  "existingIds": [
+   "nb-legal-aid"
+  ],
+  "name": "Legal Aid New Brunswick",
+  "provinces": [
+   "NB"
+  ],
+  "topics": {
+   "forms": null,
+   "appeal": null,
+   "legal-info": false,
+   "legal-advice": true,
+   "navigation": false,
+   "tax": false,
+   "local": false
+  },
+  "programs": [],
+  "free": "income-tested",
+  "serves": "Low-income people with some criminal, family and public trustee issues",
+  "cannot": "Benefit appeals are not among the matters described",
+  "channels": {},
+  "languages": null,
+  "hours": null,
+  "notice": null,
+  "url": "https://legalinfonb.ca/legal-info/getting-legal-help/legal-aid-in-new-brunswick/",
+  "quotes": [
+   {
+    "field": "serves",
+    "text": "some criminal, family law, and public trustee issues.",
+    "snapshot": "snapshots/nb-legal-aid.txt"
+   }
+  ],
+  "readOn": "2026-12-28"
+ },
+ {
+  "id": "unb-legal-clinic",
+  "existingIds": [],
+  "name": "UNB Legal Clinic",
+  "provinces": [
+   "NB"
+  ],
+  "topics": {
+   "forms": null,
+   "appeal": [
+    "CPP (incl. disability), per Social Security Tribunal listing"
+   ],
+   "legal-info": true,
+   "legal-advice": true,
+   "navigation": true,
+   "tax": false,
+   "local": false
+  },
+  "programs": [
+   "cpp-disability",
+   "nb-social-assistance"
+  ],
+  "free": "income-tested",
+  "serves": "People who cannot afford representation and do not qualify for legal aid",
+  "cannot": null,
+  "channels": {
+   "phone": "506-452-6313",
+   "email": "lawclinic@unb.ca",
+   "in_person": "Fredericton; monthly outreach elsewhere"
+  },
+  "languages": null,
+  "hours": "Monday to Friday, 8:30 a.m. to 4:30 p.m.",
+  "notice": null,
+  "url": "https://www.unb.ca/fredericton/law/services/legalclinic.html",
+  "quotes": [
+   {
+    "field": "navigation",
+    "text": "Guidance on navigating social assistance programs, including Canada Pension Plan (CPP)",
+    "snapshot": "snapshots/unb-clinic.txt"
+   },
+   {
+    "field": "free",
+    "text": "free legal services to individuals who cannot afford representation and do not qualify for legal aid.",
+    "snapshot": "snapshots/unb-clinic.txt"
+   },
+   {
+    "field": "appeal-listing",
+    "text": "CPP, OAS, GIS and EI appeals",
+    "snapshot": "snapshots/sst-nb.txt"
+   }
+  ],
+  "readOn": "2026-12-28"
+ },
+ {
+  "id": "nb-inclusion",
+  "existingIds": [
+   "nb-inclusion",
+   "nb-inclusion-nb"
+  ],
+  "name": "Inclusion NB",
+  "provinces": [
+   "NB"
+  ],
+  "topics": {
+   "forms": [
+    "Disability Support Program"
+   ],
+   "appeal": null,
+   "legal-info": false,
+   "legal-advice": false,
+   "navigation": true,
+   "tax": false,
+   "local": false
+  },
+  "programs": [
+   "nb-disability-support-program"
+  ],
+  "free": null,
+  "serves": "Adults with disabilities 19-64 (Independent Facilitation); families",
+  "cannot": null,
+  "channels": {
+   "toll_free": "1-866-622-2548",
+   "phone": "506-453-4400",
+   "email": "info@inclusionnb.ca"
+  },
+  "languages": null,
+  "hours": "Monday to Friday, 8:30 AM to 4:30 PM",
+  "notice": null,
+  "url": "https://www.inclusionnb.ca/accessing-disability-benefits/",
+  "quotes": [
+   {
+    "field": "forms",
+    "text": "one-on-one guidance to navigate the province’s DSP application process.",
+    "snapshot": "snapshots/inclusion-nb-benefits.txt"
+   }
+  ],
+  "readOn": "2026-12-28"
+ },
+ {
+  "id": "nb-ability-nb",
+  "existingIds": [
+   "nb-ability-nb"
+  ],
+  "name": "Ability New Brunswick",
+  "provinces": [
+   "NB"
+  ],
+  "topics": {
+   "forms": null,
+   "appeal": null,
+   "legal-info": false,
+   "legal-advice": false,
+   "navigation": true,
+   "tax": false,
+   "local": false
+  },
+  "programs": [],
+  "free": null,
+  "serves": "People with a mobility disability",
+  "cannot": null,
+  "channels": {
+   "toll_free": "1-866-462-9555",
+   "email": "info@abilitynb.ca"
+  },
+  "languages": null,
+  "hours": null,
+  "notice": null,
+  "url": "https://www.abilitynb.ca/our-programs-services/",
+  "quotes": [
+   {
+    "field": "navigation",
+    "text": "apply to financial programs",
+    "snapshot": "snapshots/ability-nb-services.txt"
+   }
+  ],
+  "readOn": "2026-12-28"
+ },
+ {
+  "id": "nb-autism-resource-centres",
+  "existingIds": [
+   "nb-autism-resource-centres"
+  ],
+  "name": "Autism Resource Centres of New Brunswick",
+  "provinces": [
+   "NB"
+  ],
+  "topics": {
+   "forms": null,
+   "appeal": null,
+   "legal-info": false,
+   "legal-advice": false,
+   "navigation": true,
+   "tax": false,
+   "local": false
+  },
+  "programs": [],
+  "free": "yes",
+  "serves": "Individuals with ASD, family, friends, professionals",
+  "cannot": null,
+  "channels": {},
+  "languages": null,
+  "hours": null,
+  "notice": null,
+  "url": "https://www2.gnb.ca/content/gnb/en/departments/education/autism/other.html",
+  "quotes": [
+   {
+    "field": "free",
+    "text": "provide free access to referrals, resources, support, education, and outreach services",
+    "snapshot": "snapshots/nb-autism.txt"
+   }
+  ],
+  "readOn": "2026-12-28"
+ },
+ {
+  "id": "nb-211",
+  "existingIds": [
+   "nb-211"
+  ],
+  "name": "211 New Brunswick",
+  "provinces": [
+   "NB"
+  ],
+  "topics": {
+   "forms": null,
+   "appeal": null,
+   "legal-info": false,
+   "legal-advice": false,
+   "navigation": true,
+   "tax": false,
+   "local": true
+  },
+  "programs": [],
+  "free": null,
+  "serves": null,
+  "cannot": null,
+  "channels": {},
+  "languages": null,
+  "hours": null,
+  "notice": "Home page shows only a welcome splash; no channels read",
+  "url": "https://nb.211.ca/",
+  "quotes": [],
+  "readOn": "2026-12-28"
+ },
+ {
+  "id": "ns-legal-aid",
+  "existingIds": [
+   "ns-legal-aid"
+  ],
+  "name": "Nova Scotia Legal Aid",
+  "provinces": [
+   "NS"
+  ],
+  "topics": {
+   "forms": null,
+   "appeal": [
+    "Income Assistance",
+    "CPP",
+    "Employment Insurance"
+   ],
+   "legal-info": true,
+   "legal-advice": true,
+   "navigation": false,
+   "tax": false,
+   "local": false
+  },
+  "programs": [
+   "ns-income-assistance",
+   "cpp-disability"
+  ],
+  "free": "income-tested",
+  "serves": "Information and advice for anyone; a lawyer if financially eligible and the case has merit",
+  "cannot": "No legal advice by email",
+  "channels": {},
+  "languages": null,
+  "hours": null,
+  "notice": "General inquiry form offline (staffing)",
+  "url": "https://www.nslegalaid.ca/who-qualifies/",
+  "quotes": [
+   {
+    "field": "appeal",
+    "text": "many areas of social justice and civil law such as CPP, Employment Insurance or Income Assistance.",
+    "snapshot": "snapshots/nslegal-what.txt"
+   },
+   {
+    "field": "free",
+    "text": "NS Legal Aid gives legal information or advice to anyone.",
+    "snapshot": "snapshots/nslegal-who.txt"
+   },
+   {
+    "field": "cannot",
+    "text": "unable to provide legal advice via email.",
+    "snapshot": "snapshots/nslegal-contact.txt"
+   },
+   {
+    "field": "notice",
+    "text": "the General Inquiry Form is currently offline.",
+    "snapshot": "snapshots/nslegal-contact.txt"
+   }
+  ],
+  "readOn": "2026-12-28"
+ },
+ {
+  "id": "ns-dals",
+  "existingIds": [
+   "ns-dals"
+  ],
+  "name": "Dalhousie Legal Aid Service",
+  "provinces": [
+   "NS"
+  ],
+  "topics": {
+   "forms": [
+    "form filing support (income security)"
+   ],
+   "appeal": [
+    "income security issues (IA, DSP, CPP Disability, EI)"
+   ],
+   "legal-info": true,
+   "legal-advice": true,
+   "navigation": true,
+   "tax": false,
+   "local": false
+  },
+  "programs": [
+   "ns-income-assistance",
+   "ns-disability-support-program",
+   "cpp-disability"
+  ],
+  "free": "yes",
+  "serves": "People dealing with housing and income security issues",
+  "cannot": "Limited representation capacity; no legal advice by email",
+  "channels": {
+   "phone": "902-423-8105 (intake 902-423-2627)",
+   "email": "legalaid@dal.ca",
+   "in_person": "Halifax; by appointment"
+  },
+  "languages": null,
+  "hours": "9-4:30pm Monday-Friday",
+  "notice": null,
+  "url": "https://www.tenantsrightsguide.ca/social-justice-clinic",
+  "quotes": [
+   {
+    "field": "free",
+    "text": "The Social Justice Clinic is a free information service",
+    "snapshot": "snapshots/dlas-clinic.txt"
+   },
+   {
+    "field": "appeal",
+    "text": "Income Assistance (IA/ESIA), Disability Support Program (DSP/Disability), Canada Pension Plan Disability",
+    "snapshot": "snapshots/dlas-clinic.txt"
+   },
+   {
+    "field": "forms",
+    "text": "Form Filing and Letter Writing Support",
+    "snapshot": "snapshots/dlas-clinic.txt"
+   },
+   {
+    "field": "cannot",
+    "text": "we cannot represent the majority of people who come to the clinic",
+    "snapshot": "snapshots/dlas-clinic.txt"
+   }
+  ],
+  "readOn": "2026-12-28"
+ },
+ {
+  "id": "ns-sci",
+  "existingIds": [
+   "ns-sci"
+  ],
+  "name": "Spinal Cord Injury Nova Scotia",
+  "provinces": [
+   "NS"
+  ],
+  "topics": {
+   "forms": [
+    "appeal applications (income assistance, CPP Disability)"
+   ],
+   "appeal": [
+    "income assistance denial",
+    "CPP Disability denial"
+   ],
+   "legal-info": false,
+   "legal-advice": false,
+   "navigation": true,
+   "tax": false,
+   "local": false
+  },
+  "programs": [
+   "ns-income-assistance",
+   "cpp-disability"
+  ],
+  "free": "yes",
+  "serves": "Nova Scotians with a spinal cord injury or physical disability, families, caregivers",
+  "cannot": null,
+  "channels": {
+   "phone": "902-832-6915",
+   "email": "info@sci-ns.ca"
+  },
+  "languages": null,
+  "hours": null,
+  "notice": null,
+  "url": "https://www.sci-ns.ca/core-services/community-advocacy/",
+  "quotes": [
+   {
+    "field": "appeal",
+    "text": "If you’ve been denied income assistance or Canada Pension Plan Disability benefits, we can help with appeal applications",
+    "snapshot": "snapshots/sci-ns-advocacy.txt"
+   },
+   {
+    "field": "free",
+    "text": "All of our services are free of charge.",
+    "snapshot": "snapshots/sci-ns.txt"
+   },
+   {
+    "field": "serves",
+    "text": "open to anyone living in Nova Scotia with a spinal cord injury or physical disability",
+    "snapshot": "snapshots/sci-ns.txt"
+   }
+  ],
+  "readOn": "2026-12-28"
+ },
+ {
+  "id": "ns-inclusion",
+  "existingIds": [
+   "ns-inclusion"
+  ],
+  "name": "Inclusion Nova Scotia",
+  "provinces": [
+   "NS"
+  ],
+  "topics": {
+   "forms": null,
+   "appeal": null,
+   "legal-info": false,
+   "legal-advice": false,
+   "navigation": true,
+   "tax": false,
+   "local": false
+  },
+  "programs": [],
+  "free": "yes",
+  "serves": "People with intellectual disabilities and families, province-wide",
+  "cannot": "Not lawyers; no legal advice",
+  "channels": {},
+  "languages": null,
+  "hours": "9am-5pm Monday through Friday; response in 2-3 business days",
+  "notice": null,
+  "url": "https://www.inclusionns.ca/individual-family-support",
+  "quotes": [
+   {
+    "field": "free",
+    "text": "A conversation with a Placemaker is free, confidential",
+    "snapshot": "snapshots/inclusion-ns-ifs.txt"
+   },
+   {
+    "field": "cannot",
+    "text": "We cannot provide legal advice.",
+    "snapshot": "snapshots/inclusion-ns-ifs.txt"
+   }
+  ],
+  "readOn": "2026-12-28"
+ },
+ {
+  "id": "ns-lisns",
+  "existingIds": [
+   "ns-lisns"
+  ],
+  "name": "Legal Information Society of Nova Scotia",
+  "provinces": [
+   "NS"
+  ],
+  "topics": {
+   "forms": null,
+   "appeal": null,
+   "legal-info": true,
+   "legal-advice": false,
+   "navigation": false,
+   "tax": false,
+   "local": false
+  },
+  "programs": [],
+  "free": null,
+  "serves": "All Nova Scotians",
+  "cannot": "General legal information, not legal advice",
+  "channels": {
+   "live_chat": true,
+   "email": "via contact form"
+  },
+  "languages": null,
+  "hours": null,
+  "notice": "Email service closed until Monday, January 4, 2027",
+  "url": "https://legalinfo.org/",
+  "quotes": [
+   {
+    "field": "cannot",
+    "text": "It does not give legal advice.",
+    "snapshot": "snapshots/ns-lisns.txt"
+   },
+   {
+    "field": "notice",
+    "text": "It will reopen on Monday, January 4, 2027.",
+    "snapshot": "snapshots/lisns-contact.txt"
+   }
+  ],
+  "readOn": "2026-12-28"
+ },
+ {
+  "id": "ns-211",
+  "existingIds": [
+   "ns-211"
+  ],
+  "name": "211 Nova Scotia",
+  "provinces": [
+   "NS"
+  ],
+  "topics": {
+   "forms": null,
+   "appeal": null,
+   "legal-info": false,
+   "legal-advice": false,
+   "navigation": true,
+   "tax": false,
+   "local": true
+  },
+  "programs": [],
+  "free": "yes",
+  "serves": null,
+  "cannot": null,
+  "channels": {
+   "phone": "2-1-1",
+   "toll_free": "1-855-466-4994 (outside NS)",
+   "text": "2-1-1",
+   "vrs": true,
+   "email": "help@ns.211.ca"
+  },
+  "languages": null,
+  "hours": "24/7",
+  "notice": null,
+  "url": "https://ns.211.ca/",
+  "quotes": [
+   {
+    "field": "free",
+    "text": "Free. Confidential. 24/7.",
+    "snapshot": "snapshots/ns-211.txt"
+   },
+   {
+    "field": "channels",
+    "text": "Reach out to VRS (srvcanadavrs.ca) and connect with 211",
+    "snapshot": "snapshots/ns-211.txt"
+   }
+  ],
+  "readOn": "2026-12-28"
+ },
+ {
+  "id": "pe-resourceabilities",
+  "existingIds": [
+   "pe-resourceabilities"
+  ],
+  "name": "ResourceAbilities",
+  "provinces": [
+   "PE"
+  ],
+  "topics": {
+   "forms": [
+    "Disability Tax Credit",
+    "CPP Disability",
+    "RDSP",
+    "provincial programs incl. Income Support and AccessAbility Supports"
+   ],
+   "appeal": [
+    "CPP Disability appeal and tribunal"
+   ],
+   "legal-info": false,
+   "legal-advice": false,
+   "navigation": true,
+   "tax": false,
+   "local": false
+  },
+  "programs": [
+   "dtc",
+   "cpp-disability",
+   "rdsp",
+   "pe-social-assistance",
+   "pe-accessability-supports"
+  ],
+  "free": null,
+  "serves": "Islanders living with disabilities, all three counties",
+  "cannot": null,
+  "channels": {
+   "phone": "902-436-1296 / 902-892-9149 / 902-838-5878",
+   "in_person": "all three counties"
+  },
+  "languages": null,
+  "hours": null,
+  "notice": null,
+  "url": "https://resourceabilities.ca/federal/",
+  "quotes": [
+   {
+    "field": "appeal",
+    "text": "CPP-Disability application, appeal, and tribunal process",
+    "snapshot": "snapshots/ra-federal.txt"
+   },
+   {
+    "field": "forms",
+    "text": "assist with completing applications, providing advice and support, and advocating",
+    "snapshot": "snapshots/ra-provincial.txt"
+   }
+  ],
+  "readOn": "2026-12-28"
+ },
+ {
+  "id": "cli-pei",
+  "existingIds": [],
+  "name": "Community Legal Information (PEI)",
+  "provinces": [
+   "PE"
+  ],
+  "topics": {
+   "forms": null,
+   "appeal": [
+    "CPP (incl. disability), per Social Security Tribunal listing"
+   ],
+   "legal-info": true,
+   "legal-advice": false,
+   "navigation": true,
+   "tax": false,
+   "local": false
+  },
+  "programs": [],
+  "free": null,
+  "serves": "PEI public",
+  "cannot": null,
+  "channels": {
+   "phone": "902-892-0853",
+   "email": "info@legalinfopei.ca",
+   "in_person": "walk-in hours"
+  },
+  "languages": null,
+  "hours": null,
+  "notice": null,
+  "url": "https://legalinfopei.ca/get-our-help",
+  "quotes": [
+   {
+    "field": "navigation",
+    "text": "Our legal navigators are here to help you understand",
+    "snapshot": "snapshots/cli-pei.txt"
+   },
+   {
+    "field": "listing",
+    "text": "Community Legal Information Association of PEI Inc.",
+    "snapshot": "snapshots/sst-pe.txt"
+   }
+  ],
+  "readOn": "2026-12-28"
+ },
+ {
+  "id": "pe-legal-aid",
+  "existingIds": [
+   "pe-legal-aid"
+  ],
+  "name": "PEI Legal Aid",
+  "provinces": [
+   "PE"
+  ],
+  "topics": {
+   "forms": null,
+   "appeal": null,
+   "legal-info": false,
+   "legal-advice": true,
+   "navigation": false,
+   "tax": false,
+   "local": false
+  },
+  "programs": [],
+  "free": "income-tested",
+  "serves": "Low-income people with serious criminal, youth, or family and civil needs",
+  "cannot": "Civil coverage is closely related to family law; benefit appeals not listed",
+  "channels": {},
+  "languages": null,
+  "hours": null,
+  "notice": null,
+  "url": "https://www.princeedwardisland.ca/en/information/justice-and-public-safety/legal-aid",
+  "quotes": [
+   {
+    "field": "serves",
+    "text": "low income individuals who have serious legal needs",
+    "snapshot": "snapshots/pe-legal-aid.txt"
+   },
+   {
+    "field": "cannot",
+    "text": "Other civil legal aid services covered by PEI Legal Aid are closely related to family law.",
+    "snapshot": "snapshots/pe-legal-aid.txt"
+   }
+  ],
+  "readOn": "2026-12-28"
+ },
+ {
+  "id": "pe-211",
+  "existingIds": [
+   "pe-211"
+  ],
+  "name": "211 PEI",
+  "provinces": [
+   "PE"
+  ],
+  "topics": {
+   "forms": null,
+   "appeal": null,
+   "legal-info": false,
+   "legal-advice": false,
+   "navigation": true,
+   "tax": false,
+   "local": true
+  },
+  "programs": [],
+  "free": "yes",
+  "serves": null,
+  "cannot": null,
+  "channels": {
+   "phone": "2-1-1",
+   "toll_free": "1-844-925-1257",
+   "text": "2-1-1",
+   "email": "help@pe.211.ca",
+   "interpreter": "240+ languages"
+  },
+  "languages": null,
+  "hours": "24/7",
+  "notice": null,
+  "url": "https://pe.211.ca/about-us",
+  "quotes": [
+   {
+    "field": "free",
+    "text": "Free, confidential, with phone interpretation in 240+ languages",
+    "snapshot": "snapshots/pe-211.txt"
+   }
+  ],
+  "readOn": "2026-12-28"
+ },
+ {
+  "id": "nl-empower",
+  "existingIds": [
+   "nl-empower"
+  ],
+  "name": "Empower - The Disability Resource Centre",
+  "provinces": [
+   "NL"
+  ],
+  "topics": {
+   "forms": null,
+   "appeal": null,
+   "legal-info": false,
+   "legal-advice": false,
+   "navigation": true,
+   "tax": false,
+   "local": false
+  },
+  "programs": [],
+  "free": null,
+  "serves": "Anyone with a disability; advocacy on income support and other systems",
+  "cannot": null,
+  "channels": {
+   "phone": "709-722-4031",
+   "email": "info@empowernl.ca",
+   "in_person": "St. John's"
+  },
+  "languages": null,
+  "hours": "Monday 9:00am - 4:00pm (weekdays listed on page)",
+  "notice": null,
+  "url": "https://www.empowernl.ca/services/",
+  "quotes": [
+   {
+    "field": "navigation",
+    "text": "navigate complex processes involved in various systems",
+    "snapshot": "snapshots/empower-services.txt"
+   },
+   {
+    "field": "navigation",
+    "text": "income support/financial",
+    "snapshot": "snapshots/empower-services.txt"
+   },
+   {
+    "field": "serves",
+    "text": "Anyone with a disability can use our services.",
+    "snapshot": "snapshots/empower.txt"
+   }
+  ],
+  "readOn": "2026-12-28"
+ },
+ {
+  "id": "plian",
+  "existingIds": [],
+  "name": "Public Legal Information Association of NL (PLIAN)",
+  "provinces": [
+   "NL"
+  ],
+  "topics": {
+   "forms": null,
+   "appeal": null,
+   "legal-info": true,
+   "legal-advice": false,
+   "navigation": false,
+   "tax": false,
+   "local": false
+  },
+  "programs": [],
+  "free": null,
+  "serves": "NL public",
+  "cannot": null,
+  "channels": {
+   "toll_free": "1-888-660-7788",
+   "phone": "709-722-2643 (Labrador 709-896-5235)",
+   "email": "info@publiclegalinfo.com"
+  },
+  "languages": null,
+  "hours": null,
+  "notice": null,
+  "url": "https://publiclegalinfo.com/",
+  "quotes": [
+   {
+    "field": "legal-info",
+    "text": "operating a Lawyer Referral Service and Legal Information Line",
+    "snapshot": "snapshots/plian.txt"
+   },
+   {
+    "field": "cost",
+    "text": "initial 30-minute consultation at a cost of $40",
+    "snapshot": "snapshots/plian.txt"
+   }
+  ],
+  "readOn": "2026-12-28"
+ },
+ {
+  "id": "nl-legal-aid",
+  "existingIds": [
+   "nl-legal-aid"
+  ],
+  "name": "Legal Aid NL",
+  "provinces": [
+   "NL"
+  ],
+  "topics": {
+   "forms": null,
+   "appeal": null,
+   "legal-info": false,
+   "legal-advice": true,
+   "navigation": false,
+   "tax": false,
+   "local": false
+  },
+  "programs": [],
+  "free": "income-tested",
+  "serves": "Low-income residents; family and criminal law",
+  "cannot": null,
+  "channels": {
+   "toll_free": "1-800-563-9911",
+   "email": "nlac@legalaid.nl.ca"
+  },
+  "languages": null,
+  "hours": "Monday - Friday 8:30 a.m. - 4:30 p.m. (4:00 p.m. summer)",
+  "notice": null,
+  "url": "https://www.legalaid.nl.ca/eligible/",
+  "quotes": [
+   {
+    "field": "serves",
+    "text": "low income individuals in Newfoundland and Labrador in the areas of family and criminal law.",
+    "snapshot": "snapshots/nl-legal-aid.txt"
+   },
+   {
+    "field": "listing",
+    "text": "Legal Aid NL",
+    "snapshot": "snapshots/sst-nl.txt"
+   }
+  ],
+  "readOn": "2026-12-28"
+ },
+ {
+  "id": "nl-211",
+  "existingIds": [
+   "nl-211"
+  ],
+  "name": "211 NL",
+  "provinces": [
+   "NL"
+  ],
+  "topics": {
+   "forms": null,
+   "appeal": null,
+   "legal-info": false,
+   "legal-advice": false,
+   "navigation": true,
+   "tax": false,
+   "local": true
+  },
+  "programs": [],
+  "free": null,
+  "serves": null,
+  "cannot": null,
+  "channels": {
+   "phone": "2-1-1",
+   "toll_free": "1-855-276-9072 (labelled VRS)",
+   "text": "1-855-405-7446 (labelled text-based line)"
+  },
+  "languages": null,
+  "hours": "24/7",
+  "notice": null,
+  "url": "https://nl.211.ca/",
+  "quotes": [
+   {
+    "field": "channels",
+    "text": "Toll-free line: 1-855-276-9072 (VRS)",
+    "snapshot": "snapshots/nl-211.txt"
+   },
+   {
+    "field": "channels",
+    "text": "Toll-free Text-based line: 1-855-405-7446",
+    "snapshot": "snapshots/nl-211.txt"
+   }
+  ],
+  "readOn": "2026-12-28"
+ },
+ {
+  "id": "qc-ophq",
+  "existingIds": [
+   "qc-ophq"
+  ],
+  "name": "Office des personnes handicapées du Québec",
+  "provinces": [
+   "QC"
+  ],
+  "topics": {
+   "forms": null,
+   "appeal": null,
+   "legal-info": false,
+   "legal-advice": false,
+   "navigation": true,
+   "tax": false,
+   "local": false
+  },
+  "programs": [],
+  "free": "yes",
+  "serves": "Personnes handicapées de tout âge, partout au Québec",
+  "cannot": null,
+  "channels": {
+   "toll_free": "1 800 567-1465",
+   "email": "aide@ophq.gouv.qc.ca",
+   "online_form": true
+  },
+  "languages": [
+   "français",
+   "LSQ video"
+  ],
+  "hours": "Lundi au vendredi 8 h 30 à 12 h et 13 h à 16 h 30",
+  "notice": null,
+  "url": "https://www.quebec.ca/famille-et-soutien-aux-personnes/participation-sociale-personnes-handicapees/services-information-accompagnement-personnes-handicapees",
+  "quotes": [
+   {
+    "field": "free",
+    "text": "Cette aide est offerte gratuitement dans toutes les régions du Québec",
+    "snapshot": "snapshots/ophq.txt"
+   },
+   {
+    "field": "navigation",
+    "text": "accompagnées dans certaines de leurs démarches.",
+    "snapshot": "snapshots/ophq.txt"
+   }
+  ],
+  "readOn": "2026-12-28"
+ },
+ {
+  "id": "qc-aide-juridique",
+  "existingIds": [
+   "qc-aide-juridique"
+  ],
+  "name": "Aide juridique du Québec",
+  "provinces": [
+   "QC"
+  ],
+  "topics": {
+   "forms": null,
+   "appeal": [
+    "aide sociale",
+    "CNESST/TAT",
+    "SAAQ",
+    "assurance-emploi",
+    "Retraite Québec (incl. invalidité)",
+    "RAMQ"
+   ],
+   "legal-info": false,
+   "legal-advice": true,
+   "navigation": false,
+   "tax": false,
+   "local": false
+  },
+  "programs": [
+   "qc-aide-sociale",
+   "qc-solidarite-sociale"
+  ],
+  "free": "income-tested",
+  "serves": "Selon la situation financière et le service; gratuit ou contribution de 100 $ à 800 $",
+  "cannot": null,
+  "channels": {
+   "in_person": "bureaux régionaux"
+  },
+  "languages": null,
+  "hours": null,
+  "notice": null,
+  "url": "https://aidejuridique.quebec/services/",
+  "quotes": [
+   {
+    "field": "appeal",
+    "text": "Aide sociale (MTESS)",
+    "snapshot": "snapshots/aj-services.txt"
+   },
+   {
+    "field": "appeal",
+    "text": "Prestation pour invalidité",
+    "snapshot": "snapshots/aj-services.txt"
+   },
+   {
+    "field": "free",
+    "text": "Elle peut être gratuite ou avec contribution (100 $ à 800 $).",
+    "snapshot": "snapshots/aj.txt"
+   }
+  ],
+  "readOn": "2026-12-28"
+ },
+ {
+  "id": "qc-educaloi",
+  "existingIds": [
+   "qc-educaloi"
+  ],
+  "name": "Éducaloi",
+  "provinces": [
+   "QC"
+  ],
+  "topics": {
+   "forms": null,
+   "appeal": null,
+   "legal-info": true,
+   "legal-advice": false,
+   "navigation": false,
+   "tax": false,
+   "local": false
+  },
+  "programs": [],
+  "free": null,
+  "serves": "Grand public au Québec",
+  "cannot": null,
+  "channels": {},
+  "languages": [
+   "français",
+   "English"
+  ],
+  "hours": null,
+  "notice": null,
+  "url": "https://educaloi.qc.ca/",
+  "quotes": [
+   {
+    "field": "legal-info",
+    "text": "textes d’information juridique",
+    "snapshot": "snapshots/educaloi.txt"
+   }
+  ],
+  "readOn": "2026-12-28"
+ },
+ {
+  "id": "finautonome",
+  "existingIds": [],
+  "name": "Finautonome",
+  "provinces": [
+   "QC"
+  ],
+  "topics": {
+   "forms": null,
+   "appeal": null,
+   "legal-info": false,
+   "legal-advice": false,
+   "navigation": true,
+   "tax": true,
+   "local": false
+  },
+  "programs": [
+   "dtc"
+  ],
+  "free": null,
+  "serves": "Personnes en situation d'incapacité et proches aidants",
+  "cannot": null,
+  "channels": {
+   "toll_free": "1-833-866-7334"
+  },
+  "languages": [
+   "français"
+  ],
+  "hours": null,
+  "notice": null,
+  "url": "https://www.finautonome.org/programmes-et-mesures",
+  "quotes": [
+   {
+    "field": "navigation",
+    "text": "programmes et mesures fiscales pour les personnes en situation d'incapacité",
+    "snapshot": "snapshots/finautonome.txt"
+   },
+   {
+    "field": "channels",
+    "text": "1-833-866-7334",
+    "snapshot": "snapshots/finautonome.txt"
+   },
+   {
+    "field": "listing",
+    "text": "Finautonome",
+    "snapshot": "snapshots/canada-navigators.txt"
+   }
+  ],
+  "readOn": "2026-12-28"
+ },
+ {
+  "id": "qc-aqriph",
+  "existingIds": [
+   "qc-aqriph"
+  ],
+  "name": "AQRIPH",
+  "provinces": [
+   "QC"
+  ],
+  "topics": {
+   "forms": null,
+   "appeal": null,
+   "legal-info": false,
+   "legal-advice": false,
+   "navigation": true,
+   "tax": false,
+   "local": false
+  },
+  "programs": [],
+  "free": null,
+  "serves": "Personnes handicapées et proches; référence vers le groupe régional",
+  "cannot": null,
+  "channels": {
+   "phone": "581 308-6770",
+   "email": "aqriph@aqriph.com"
+  },
+  "languages": null,
+  "hours": "Lundi au vendredi, 9 h à 16 h 30",
+  "notice": null,
+  "url": "https://aqriph.com/",
+  "quotes": [
+   {
+    "field": "navigation",
+    "text": "18 regroupements régionaux qui accompagnent, écoutent et défendent les droits",
+    "snapshot": "snapshots/aqriph.txt"
+   },
+   {
+    "field": "hours",
+    "text": "9 h à 16 h 30",
+    "snapshot": "snapshots/aqriph-contact.txt"
+   }
+  ],
+  "readOn": "2026-12-28"
+ },
+ {
+  "id": "qc-memo",
+  "existingIds": [
+   "qc-memo"
+  ],
+  "name": "MÉMO-Qc",
+  "provinces": [
+   "QC"
+  ],
+  "topics": {
+   "forms": null,
+   "appeal": null,
+   "legal-info": false,
+   "legal-advice": false,
+   "navigation": true,
+   "tax": false,
+   "local": false
+  },
+  "programs": [],
+  "free": null,
+  "serves": "Personnes avec lésion médullaire ou autre limitation",
+  "cannot": null,
+  "channels": {
+   "toll_free": "1 877 341-7272",
+   "phone": "514 341-7272"
+  },
+  "languages": [
+   "français"
+  ],
+  "hours": null,
+  "notice": null,
+  "url": "https://www.moelleepiniere.com/accompagnement/vous-avez-besoin-daide/",
+  "quotes": [
+   {
+    "field": "navigation",
+    "text": "vous accompagner dans vos démarches pour défendre vos droits.",
+    "snapshot": "snapshots/memo-aide.txt"
+   }
+  ],
+  "readOn": "2026-12-28"
+ },
+ {
+  "id": "qc-211",
+  "existingIds": [
+   "qc-211"
+  ],
+  "name": "211 Québec",
+  "provinces": [
+   "QC"
+  ],
+  "topics": {
+   "forms": null,
+   "appeal": null,
+   "legal-info": false,
+   "legal-advice": false,
+   "navigation": true,
+   "tax": false,
+   "local": true
+  },
+  "programs": [],
+  "free": null,
+  "serves": null,
+  "cannot": null,
+  "channels": {
+   "phone": "211",
+   "live_chat": true
+  },
+  "languages": null,
+  "hours": "24 h/24, 7 jours sur 7",
+  "notice": null,
+  "url": "https://www.211qc.ca/",
+  "quotes": [
+   {
+    "field": "channels",
+    "text": "Réponses assurées en 35 minutes ou moins",
+    "snapshot": "snapshots/qc-211.txt"
+   }
+  ],
+  "readOn": "2026-12-28"
+ },
+ {
+  "id": "rdsp-helpline",
+  "existingIds": [
+   "rdsp-helpline",
+   "plan-institute-helpline-on",
+   "plan-institute-helpline-mb",
+   "plan-institute-helpline-nb",
+   "ns-plan-helpline",
+   "pe-plan-institute",
+   "nl-plan-institute"
+  ],
+  "name": "Plan Institute Disability Planning Helpline / Access RDSP",
+  "provinces": [
+   "AB",
+   "BC",
+   "SK",
+   "MB",
+   "ON",
+   "QC",
+   "NB",
+   "NS",
+   "PE",
+   "NL"
+  ],
+  "topics": {
+   "forms": [
+    "RDSP",
+    "Disability Tax Credit",
+    "disability benefits generally"
+   ],
+   "appeal": null,
+   "legal-info": false,
+   "legal-advice": false,
+   "navigation": true,
+   "tax": false,
+   "local": false
+  },
+  "programs": [
+   "rdsp",
+   "dtc"
+  ],
+  "free": "yes",
+  "serves": "Anyone with a disability-related question",
+  "cannot": "Not a crisis line",
+  "channels": {
+   "toll_free": "1-844-311-7526",
+   "email": "helpline@planinstitute.ca",
+   "online_form": true,
+   "interpreter": "say if interpretation is needed"
+  },
+  "languages": null,
+  "hours": null,
+  "notice": "Up to ten business days to respond",
+  "url": "https://planinstitute.ca/helpline/",
+  "quotes": [
+   {
+    "field": "free",
+    "text": "Using our Disability Planning Helpline is completely free of charge.",
+    "snapshot": "snapshots/plan-helpline.txt"
+   },
+   {
+    "field": "notice",
+    "text": "it may take up to ten business days to respond",
+    "snapshot": "snapshots/plan-helpline.txt"
+   },
+   {
+    "field": "cannot",
+    "text": "The disability planning helpline is not a crisis line.",
+    "snapshot": "snapshots/plan-helpline.txt"
+   }
+  ],
+  "readOn": "2026-12-28"
+ },
+ {
+  "id": "disability-alliance-canada",
+  "existingIds": [
+   "disability-alliance-canada-on",
+   "disability-alliance-canada-sk",
+   "disability-alliance-canada-mb",
+   "disability-alliance-canada-nb",
+   "ns-dac",
+   "pe-disability-alliance-canada",
+   "nl-disability-alliance-canada"
+  ],
+  "name": "Disability Alliance Canada",
+  "provinces": [
+   "AB",
+   "BC",
+   "SK",
+   "MB",
+   "ON",
+   "QC",
+   "NB",
+   "NS",
+   "PE",
+   "NL"
+  ],
+  "topics": {
+   "forms": [
+    "CPP Disability",
+    "Disability Tax Credit",
+    "Canada Disability Benefit"
+   ],
+   "appeal": [
+    "CPP Disability",
+    "Disability Tax Credit (denials and appeals)"
+   ],
+   "legal-info": false,
+   "legal-advice": false,
+   "navigation": true,
+   "tax": true,
+   "local": false
+  },
+  "programs": [
+   "cpp-disability",
+   "dtc",
+   "cdb-adult"
+  ],
+  "free": "yes",
+  "serves": "People with disabilities across Canada",
+  "cannot": null,
+  "channels": {
+   "phone": "604-606-4160",
+   "email": "info@disabilityalliancecanada.ca"
+  },
+  "languages": null,
+  "hours": "8:30 am-4:30 pm Pacific, Monday-Friday",
+  "notice": "Closed Dec 21, 2026 - Jan 1, 2027",
+  "url": "https://disabilityalliancecanada.ca/services/",
+  "quotes": [
+   {
+    "field": "forms",
+    "text": "all stages of the application process, including renewals, denials, and appeals.",
+    "snapshot": "snapshots/dac-oneonone.txt"
+   },
+   {
+    "field": "tax",
+    "text": "file their income tax returns",
+    "snapshot": "snapshots/dac-oneonone.txt"
+   },
+   {
+    "field": "free",
+    "text": "Free advocate support",
+    "snapshot": "snapshots/dac.txt"
+   },
+   {
+    "field": "notice",
+    "text": "closed for the holidays from Monday, December 21st, 2026",
+    "snapshot": "snapshots/dac-holiday.txt"
+   }
+  ],
+  "readOn": "2026-12-28"
+ },
+ {
+  "id": "cvitp",
+  "existingIds": [],
+  "name": "CRA Community Volunteer Income Tax Program (free tax clinics)",
+  "provinces": [
+   "AB",
+   "BC",
+   "SK",
+   "MB",
+   "ON",
+   "QC",
+   "NB",
+   "NS",
+   "PE",
+   "NL"
+  ],
+  "topics": {
+   "forms": null,
+   "appeal": null,
+   "legal-info": false,
+   "legal-advice": false,
+   "navigation": false,
+   "tax": true,
+   "local": false
+  },
+  "programs": [],
+  "free": "income-tested",
+  "serves": "Modest income and a simple tax situation; Quebec uses the parallel ITAVP program",
+  "cannot": "Simple returns only",
+  "channels": {},
+  "languages": null,
+  "hours": null,
+  "notice": null,
+  "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/community-volunteer-income-tax-program/need-a-hand-complete-your-tax-return.html",
+  "quotes": [
+   {
+    "field": "serves",
+    "text": "available to individuals who have a modest income and a simple tax situation.",
+    "snapshot": "snapshots/cvitp.txt"
+   },
+   {
+    "field": "cannot",
+    "text": "The CVITP supports simple tax returns only",
+    "snapshot": "snapshots/cvitp.txt"
+   }
+  ],
+  "readOn": "2026-12-28"
+ },
+ {
+  "id": "barrier-free-benefits",
+  "existingIds": [],
+  "name": "Inclusion Canada Barrier-Free Benefits",
+  "provinces": [
+   "AB",
+   "BC",
+   "SK",
+   "MB",
+   "ON",
+   "QC",
+   "NB",
+   "NS",
+   "PE",
+   "NL"
+  ],
+  "topics": {
+   "forms": [
+    "Disability Tax Credit",
+    "RDSP",
+    "Canada Disability Benefit"
+   ],
+   "appeal": [
+    "federal disability benefit decisions"
+   ],
+   "legal-info": false,
+   "legal-advice": false,
+   "navigation": true,
+   "tax": true,
+   "local": false
+  },
+  "programs": [
+   "dtc",
+   "rdsp",
+   "cdb-adult"
+  ],
+  "free": "yes",
+  "serves": "Page does not state a disability limit; five regional navigators",
+  "cannot": null,
+  "channels": {
+   "email": "navigator.west/.central/.atlantic/.north@inclusioncanada.ca; accompagnateur.quebec@inclusioncanada.ca"
+  },
+  "languages": null,
+  "hours": null,
+  "notice": null,
+  "url": "https://www.inclusioncanada.ca/page/barrier-free-benefits",
+  "quotes": [
+   {
+    "field": "free",
+    "text": "offers FREE, one-on-one help with disability benefits.",
+    "snapshot": "snapshots/bfb.txt"
+   },
+   {
+    "field": "appeal",
+    "text": "apply for benefits, gather documents, appeal decisions",
+    "snapshot": "snapshots/bfb.txt"
+   }
+  ],
+  "readOn": "2026-12-28"
+ },
+ {
+  "id": "vlrc-gain",
+  "existingIds": [],
+  "name": "Vision Loss Rehabilitation Canada - GAIN",
+  "provinces": [
+   "AB",
+   "BC",
+   "SK",
+   "MB",
+   "ON",
+   "QC",
+   "NB",
+   "NS",
+   "PE",
+   "NL"
+  ],
+  "topics": {
+   "forms": [
+    "Disability Tax Credit",
+    "Canada Disability Benefit",
+    "other federal and provincial benefits"
+   ],
+   "appeal": [
+    "denied benefit applications"
+   ],
+   "legal-info": false,
+   "legal-advice": false,
+   "navigation": true,
+   "tax": false,
+   "local": false
+  },
+  "programs": [
+   "dtc",
+   "cdb-adult"
+  ],
+  "free": "yes",
+  "serves": "Vision-loss organization; page does not spell out eligibility",
+  "cannot": null,
+  "channels": {
+   "online_form": "referral form",
+   "toll_free": "1-844-887-8572"
+  },
+  "languages": null,
+  "hours": null,
+  "notice": null,
+  "url": "https://visionlossrehab.ca/en/disability-benefits-navigation",
+  "quotes": [
+   {
+    "field": "free",
+    "text": "assist you, free of charge.",
+    "snapshot": "snapshots/vlrc.txt"
+   },
+   {
+    "field": "appeal",
+    "text": "assist with filing appeals.",
+    "snapshot": "snapshots/vlrc.txt"
+   }
+  ],
+  "readOn": "2026-12-28"
+ },
+ {
+  "id": "idc-nins",
+  "existingIds": [],
+  "name": "Indigenous Disability Canada / BCANDS navigation",
+  "provinces": [
+   "AB",
+   "BC",
+   "SK",
+   "MB",
+   "ON",
+   "QC",
+   "NB",
+   "NS",
+   "PE",
+   "NL"
+  ],
+  "topics": {
+   "forms": [
+    "disability benefits"
+   ],
+   "appeal": null,
+   "legal-info": false,
+   "legal-advice": false,
+   "navigation": true,
+   "tax": false,
+   "local": false
+  },
+  "programs": [],
+  "free": "yes",
+  "serves": "Indigenous persons and families with disabilities, anywhere in Canada",
+  "cannot": null,
+  "channels": {
+   "toll_free": "1-888-815-5511",
+   "email": "ninsadmin@bcands.bc.ca"
+  },
+  "languages": null,
+  "hours": null,
+  "notice": null,
+  "url": "https://www.bcands.bc.ca/idc-bcands-national-disability-tax-credit-dtc-navigation-program/",
+  "quotes": [
+   {
+    "field": "free",
+    "text": "is a free service dedicated to assisting eligible Indigenous persons",
+    "snapshot": "snapshots/idc.txt"
+   },
+   {
+    "field": "serves",
+    "text": "available across Canada (all provinces and territories)",
+    "snapshot": "snapshots/idc.txt"
+   }
+  ],
+  "readOn": "2026-12-28"
+ },
+ {
+  "id": "mdsc-pathway",
+  "existingIds": [],
+  "name": "Mood Disorders Society of Canada - Pathway to Benefits",
+  "provinces": [
+   "AB",
+   "BC",
+   "SK",
+   "MB",
+   "ON",
+   "QC",
+   "NB",
+   "NS",
+   "PE",
+   "NL"
+  ],
+  "topics": {
+   "forms": null,
+   "appeal": null,
+   "legal-info": false,
+   "legal-advice": false,
+   "navigation": true,
+   "tax": false,
+   "local": false
+  },
+  "programs": [
+   "dtc",
+   "cdb-adult"
+  ],
+  "free": null,
+  "serves": "Not stated on page read",
+  "cannot": null,
+  "channels": {
+   "toll_free": "1-888-975-9990",
+   "text": "1-888-975-9990"
+  },
+  "languages": null,
+  "hours": null,
+  "notice": null,
+  "url": "https://benefitspathway.ca/",
+  "quotes": [
+   {
+    "field": "navigation",
+    "text": "personalized assistance with the Canada Disability Benefit (CDB), Disability Tax Credit (DTC), or other provincial supports?",
+    "snapshot": "snapshots/mdsc.txt"
+   }
+  ],
+  "readOn": "2026-12-28"
+ }
+]
