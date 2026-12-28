@@ -6,6 +6,23 @@ Each entry: **Shipped** (commit + live version) · **Verified how** · **Decisio
 
 > Dates corrected 2026-10-16: earlier headings counted work sessions as days and ran ahead of the calendar. They now follow the real commit dates.
 
+## 2026-12-28 — My applications (`?v=253`)
+
+### Shipped
+- **New page, "My applications"** (in the Menu and on results): every program you track, with **one next step** each,
+  a "Do just this next" card, a dated history, print, and calendar follow-ups. "Show only the next step" hides the rest
+  for low-energy days. English and French.
+- You can now track a program straight from its guide, without answering the questions first.
+
+### Decisions we made for you (reversible)
+- Next steps use only published waits and deadlines. If a program publishes none, the page says so.
+- Older saved programs show "Date not recorded" instead of a guessed date.
+
+### Still open
+- **Codex review owed.** French wording has had no native review, and no screen-reader test was done.
+- Next up: the renewals pilot (DTC, AISH/ODSP reviews, RDSP, parking permits), then a tax-time checklist and an
+  "AISH or ADAP?" guide.
+
 ## 2026-12-28 — December refresh and program status (`?v=252`)
 
 ### Shipped

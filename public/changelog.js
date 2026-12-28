@@ -1,5 +1,6 @@
 /* Public record of material catalog and guide changes. Keep newest entries first. */
 const DATA_CHANGELOG = [
+  { date: "2026-12-28", text: "New page: My applications. It lists the programs you are tracking, shows one next step for each, and keeps a dated history in this browser only. You can now also track a program from its guide. Benefit amounts and program rules are unchanged." },
   { date: "2026-12-28", text: "Programs whose listed application period has ended are now shown separately under \u201cNot taking applications right now\u201d in results. Programs you track stay in their usual place." },
   { date: "2026-12-28", text: "December 28 corrections from official pages. Nova Scotia’s Seniors Care Grant deadline is December 31, 2026, not December 1. Alberta’s AISH and ADAP, federal benefit and several B.C., Ontario, Nova Scotia and New Brunswick guides were corrected, January 2027 amounts were added for Calgary transit, Port Coquitlam and Quebec programs, and moved official links were replaced.",
     revision: 15,
