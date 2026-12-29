@@ -10,7 +10,10 @@
      "steps" | "checklist" | "list" items: [line]
      "table"                        columns: [name], rows: [{label, cells: [line]}]
      "links"                        links only
-     "doc"                          what, get, cost?, without, provinces? */
+     "doc"                          what, get, cost?, without, provinces?
+     "map"                          start, needLabel, cards: [{guide, name, what, needs: [line]}]
+   Optional on any section: status, after (lines under the content), own (our
+   advice, shown apart from the sourced lines) and more.items (a list). */
 (function (root, factory) {
   if (typeof module === "object" && module.exports) module.exports = factory();
   else root.AbilityFinderTopics = factory();
@@ -45,6 +48,59 @@
   const RC4064 = cra("CRA guide RC4064: disability information", "revenue-agency/services/forms-publications/publications/rc4064/disability-related-information.html");
   const SETTLE = src("Quebec government: taxes", "https://www.quebec.ca/en/immigration/settle-and-integrate-in-quebec");
   const PROPOSED = "Proposed. Not law yet.";
+
+  // Proposed DTC changes: facts from Bill C-43 (first reading), Finance notes and CRA pages.
+  const C43 = "https://www.parl.ca";
+  const C43_STATUS = src("Parliament: Bill C-43 status", `${C43}/legisinfo/en/bill/45-1/c-43`);
+  const C43_TEXT = src("Parliament: Bill C-43 text", `${C43}/DocumentViewer/en/45-1/bill/C-43/first-reading`);
+  const C43_NOTES = src("Finance: explanatory notes, July 2026 (before the bill)", "https://www.canada.ca/en/department-finance/corporate/laws-regulations/draft-legislation/2026/07-ita-lir-2/note.html");
+  // The bill's list, as worded there.
+  const DTC_CONDITIONS = [
+    "Alzheimer’s disease",
+    "Amyotrophic lateral sclerosis/Lou Gehrig’s disease",
+    "Angelman syndrome",
+    "Autism spectrum disorder level 3",
+    "Bilateral blindness (legally blind)",
+    "Bilateral hearing loss (severe or profound)",
+    "Cardiac functional class of 4/IV or an ejection fraction of 20% or less",
+    "Cerebral palsy (severe)",
+    "Chronic obstructive pulmonary disease (stage III or higher)",
+    "Colostomy (permanent)",
+    "Cystic fibrosis",
+    "Dementia",
+    "Down syndrome/trisomy 21",
+    "Duchenne muscular dystrophy (advanced or severe)",
+    "Edwards syndrome/trisomy 18",
+    "Hemipelvectomy",
+    "Hemophilia A (severe)",
+    "Hip disarticulation",
+    "Huntington disease",
+    "Ileostomy (permanent)",
+    "Intellectual disability (severe, profound or IQ of 70 or below)",
+    "Lower limb amputation (leg or foot)",
+    "Microcephaly",
+    "Paraplegia",
+    "Parkinson disease (advanced or severe)",
+    "Patau syndrome/trisomy 13",
+    "Phenylketonuria",
+    "Prader-Willi syndrome",
+    "Profound hearing loss in one ear and severe hearing loss in the other ear",
+    "Progeria",
+    "Quadriplegia or tetraplegia",
+    "Relies only on lip-reading and/or use sign language to understand conversations or communicate",
+    "Renal (kidney) failure requiring lifelong hemodialysis or peritoneal dialysis",
+    "Requires lifelong continuous supplemental oxygen (O₂)",
+    "Rett syndrome",
+    "Schizophrenia",
+    "Sickle cell disease (severe) requiring transfusions",
+    "Sign language is primary means of communicating due to profound hearing loss or expressive aphasia",
+    "Spinal muscular atrophy of type 1 and 2",
+    "Stroke (severe) no functional recovery",
+    "Tay-Sachs disease (infantile/juvenile)",
+    "Total mutism",
+    "Traumatic brain injury (severe)",
+    "Upper limb amputations (transcarpal or higher)",
+  ];
 
   // Working while on assistance: facts from research/2026-12-working/WORKING.md only.
   const bc = (label, page) => src(label, `https://www2.gov.bc.ca/gov/content/${page}`);
@@ -1076,6 +1132,125 @@
         sources: [CGEB],
       },
     ],
+  }, {
+    id: "dtc-changes",
+    title: "Proposed changes to the disability tax credit",
+    place: "Canada-wide",
+    lead: "Not law yet. A bill in Parliament would change how some people apply. Today’s rules still apply.",
+    updated: "2026-12",
+    kickerKey: "topic.kickerGuide",
+    related: ["dtc"],
+    sections: [
+      {
+        id: "short", heading: "The short answer", kind: "list",
+        body: ["This is not law yet."],
+        items: [
+          "A bill in Parliament would make it simpler to apply with 44 listed conditions.",
+          "It would also let more practitioners sign the form.",
+          "Today’s rules still apply.",
+          "You can apply now: the CRA takes applications at any time of the year.",
+        ],
+        status: "As of December 29, 2026, Bill C-43 passed second reading in the House on December 7 and is being studied by a committee. It still needs to pass the House and the Senate and get royal assent.",
+        sources: [C43_STATUS, C43_TEXT, ind("CRA: how the CRA reviews your application", `${DTC_PAGES}/cra-review-dtc.html`)],
+      },
+      {
+        id: "opens", heading: "What approval can open up", kind: "map",
+        body: ["This part is about today’s rules."],
+        start: "Approved for the Disability Tax Credit",
+        needLabel: "You also need:",
+        cards: [
+          { guide: "cdb-adult", name: "Canada Disability Benefit", what: "A monthly payment for adults with a disability and lower income.", needs: ["To be 18 to 64", "To file your tax return", "To apply for it"] },
+          { guide: "rdsp", name: "Registered Disability Savings Plan", what: "A savings account where the government may add grants and bonds.", needs: ["To be under 60 and live in Canada", "A Social Insurance Number", "To open a plan at a bank or credit union"] },
+          { guide: "child-disability-benefit", name: "Child Disability Benefit", what: "A monthly amount for a family raising a child approved for the credit.", needs: ["A child under 18", "To get the Canada Child Benefit"] },
+          { guide: "cwb-disability", name: "Canada Workers Benefit disability supplement", what: "A tax credit top-up for people who work and earn a lower income.", needs: ["Income from work", "A lower income", "To claim it on your tax return"] },
+        ],
+        after: "Approval does not sign you up for all of these. Each has its own rules, and some need a separate application.",
+        sources: [
+          ind("CRA: what the DTC is", `${DTC_PAGES}/about-dtc.html`),
+          cra("Canada: Canada Disability Benefit", "services/benefits/disability/canada-disability-benefit.html"),
+          src("Canada: Registered Disability Savings Plan", "https://www.canada.ca/en/employment-social-development/programs/disability/savings.html"),
+          cra("CRA: Child Disability Benefit", "revenue-agency/services/child-family-benefits/child-disability-benefit.html"),
+          ret("CRA: Canada Workers Benefit", "deductions-credits-expenses/line-45300-canada-workers-benefit-cwb"),
+        ],
+      },
+      {
+        id: "conditions", heading: "Proposed: a list of conditions", kind: "list",
+        body: ["Not law yet."],
+        items: [
+          "For a listed condition, a practitioner would confirm the condition. They would not have to describe its effects on daily life.",
+          "The eligibility rules themselves would not change.",
+          "The CRA could still ask for more information.",
+          "A condition that is not listed can still be approved, the usual way.",
+          "This would apply to the 2026 and later tax years.",
+        ],
+        more: { summary: "The 44 listed conditions", items: DTC_CONDITIONS, lines: [] },
+        sources: [C43_TEXT, C43_NOTES],
+      },
+      {
+        id: "signers", heading: "Proposed: who could sign", kind: "table",
+        rowHead: "Practitioner",
+        body: ["Not law yet. The table shows only the practitioners whose role would change."],
+        columns: ["Can sign for now", "Would be added"],
+        rows: [
+          { label: "Occupational therapist", cells: ["Walking, feeding, dressing", "Bowel or bladder functions"] },
+          { label: "Physiotherapist", cells: ["Walking", "Feeding, dressing"] },
+          { label: "Speech-language pathologist", cells: ["Speaking", "Feeding, hearing"] },
+          { label: "Podiatrist", cells: ["Cannot sign now", "Walking"] },
+        ],
+        after: "Doctors and nurse practitioners can sign for all impairments, now and under the bill.",
+        more: { summary: "When the additions would count", lines: [
+          "These additions would count only for forms signed after the bill becomes law (royal assent).",
+          "They would apply to the 2026 and later tax years.",
+        ] },
+        sources: [C43_TEXT, C43_NOTES, HOW_DTC],
+      },
+      {
+        id: "guardian", heading: "Proposed: adults under a public guardian or trustee", kind: "list",
+        body: ["Not law yet. This is for an impairment in mental functions."],
+        items: [
+          "The guardian could certify that the person has a valid certificate of incapacity. A medical practitioner would not have to certify the impairment.",
+          "The CRA could still ask for more information.",
+        ],
+        more: { summary: "Property managed under the Indian Act, and timing", lines: [
+          "The bill also covers people whose property is administered under the Indian Act by Indigenous Services Canada or Crown-Indigenous Relations. The minister could certify in the same way.",
+          "This would apply to the 2026 and later tax years.",
+        ] },
+        sources: [C43_TEXT, C43_NOTES],
+      },
+      {
+        id: "in-effect", heading: "Already changed in 2026", kind: "list",
+        body: ["These changes are in effect now. They are not part of the proposal above."],
+        items: [
+          "Since July 14, 2026, you cannot send an application through “Submit documents” in your CRA account. Use the digital form or mail.",
+          "Since September 8, 2026, T2201 forms from before 2023 are not accepted.",
+          "There is also a separate $150 payment for some people who get the Canada Disability Benefit, from fall 2026.",
+        ],
+        links: [{ text: "Canada Disability Benefit guide: who may get the $150", guide: "cdb-adult" }],
+        sources: [
+          HOW_DTC,
+          cra("CRA tax tip: speed up your DTC application", "revenue-agency/news/newsroom/tax-tips/tax-tips-2026/help-speed-up-your-disability-tax-credit-application.html"),
+          cra("Canada Disability Benefit: amount", "services/benefits/disability/canada-disability-benefit/amount.html"),
+        ],
+      },
+      {
+        id: "now", heading: "What you can do now", kind: "steps",
+        items: [
+          "Check today’s rules in our Disability Tax Credit guide.",
+          "Apply with the digital form, online or by phone (1-800-959-8281), or mail the paper form.",
+          "Ask your practitioner about any fee first. You pay it. You may be able to claim it as a medical expense.",
+          "Keep copies of what you send.",
+        ],
+        own: "Our advice: do not pay a company because of this bill. Nothing about it needs a paid helper.",
+        more: { summary: "If you were refused before", lines: [
+          "The bill is not law, so past decisions have not changed. Our Disability Tax Credit guide explains the current review options.",
+        ] },
+        links: [
+          { text: "Disability Tax Credit guide", guide: "dtc" },
+          { text: "CRA: 1-800-959-8281", url: "tel:18009598281" },
+        ],
+        sources: [HOW_DTC, ind("CRA: how the CRA reviews your application", `${DTC_PAGES}/cra-review-dtc.html`)],
+      },
+    ],
   }, WORKING, DOCUMENTS];
   // What the app needs before this file is loaded lives in topicIndex.js.
   TOPICS.forEach((topic) => Object.assign(topic, INDEX.META[topic.id]));
@@ -1120,6 +1295,8 @@
       const bullets = list => `<ul class="eligibility-list">${list.map(line => `<li>${e(line)}</li>`).join("")}</ul>`;
       return `${lines([s.what])}${sub("How to get it", `<ol class="guide-list">${s.get.map(line => `<li>${e(line)}</li>`).join("")}</ol>`)}${s.cost ? sub("Cost and time", bullets(s.cost)) : ""}${provinceBlock(s)}${sub("If you do not have it", bullets(s.without))}`;
     };
+    /* kind "map": a start box, then a real list of branches. The connectors are CSS borders. */
+    const mapList = s => `<div class="topic-map"><p class="topic-map-start">${e(s.start)}</p><ul class="topic-map-list">${s.cards.map(c => `<li><div class="topic-map-card"><h3 class="topic-sub">${anyLink({ guide: c.guide, text: c.name })}</h3><p>${e(c.what)}</p><p class="topic-map-need">${e(s.needLabel)}</p><ul>${c.needs.map(line => `<li>${e(line)}</li>`).join("")}</ul></div></li>`).join("")}</ul></div>`;
     const factList = s => `<dl class="topic-facts">${s.rows.map(row => `<div><dt>${e(row.label)}</dt><dd>${lines(row.lines)}</dd></div>`).join("")}</dl>`;
     const known = topic.sections.find(s => s.region && s.region === opts.province);
     const regions = topic.sections.filter(s => s.region);
@@ -1140,7 +1317,7 @@
       const items = !s.items ? "" : s.tick && opts.ticks
         ? `<ul class="topic-ticks">${s.items.map(item => `<li><label><input type="checkbox" data-topic-tick="${e(item.id)}"${opts.ticks.includes(item.id) ? " checked" : ""}> <span>${e(item.text)}</span></label></li>`).join("")}</ul>`
         : `<${tag} class="${listClass}">${s.items.map(item => `<li>${e(itemText(item))}</li>`).join("")}</${tag}>`;
-      const inner = `<div${attrs}>${lines(s.body || [])}${items}${s.kind === "table" ? table(s) : s.kind === "facts" ? factList(s) : s.kind === "doc" ? docBody(s) : ""}${linkList(s.links)}${s.more ? `<details class="topic-more"><summary>${e(s.more.summary)}</summary>${lines(s.more.lines)}${linkList(s.more.links)}</details>` : ""}</div>${s.sources ? `<details class="topic-more topic-sources"><summary>${e(opts.sourcesLabel || "Official sources")}</summary><ul class="topic-links"${attrs}>${s.sources.map(x => `<li>${link(x.label, x.url)}</li>`).join("")}</ul></details>` : ""}`;
+      const inner = `<div${attrs}>${lines(s.body || [])}${items}${s.kind === "table" ? table(s) : s.kind === "facts" ? factList(s) : s.kind === "doc" ? docBody(s) : s.kind === "map" ? mapList(s) : ""}${s.after ? lines([s.after]) : ""}${s.own ? lines([s.own]) : ""}${s.status ? `<p class="detail-about topic-status">${e(s.status)}</p>` : ""}${linkList(s.links)}${s.more ? `<details class="topic-more"><summary>${e(s.more.summary)}</summary>${s.more.items ? `<ul class="eligibility-list">${s.more.items.map(line => `<li>${e(line)}</li>`).join("")}</ul>` : ""}${lines(s.more.lines)}${linkList(s.more.links)}</details>` : ""}</div>${s.sources ? `<details class="topic-more topic-sources"><summary>${e(opts.sourcesLabel || "Official sources")}</summary><ul class="topic-links"${attrs}>${s.sources.map(x => `<li>${link(x.label, x.url)}</li>`).join("")}</ul></details>` : ""}`;
       const heading = `<h2 class="guide-h" id="topic-h-${e(s.id)}"${attrs}>${e(s.heading)}</h2>`;
       if (!s.region) return `<section class="guide-block topic-section" id="topic-${e(s.id)}">${heading}${inner}</section>`;
       return `<section class="guide-block topic-section topic-region" id="topic-${e(s.id)}">${heading}${s.note ? `<p class="detail-about" lang="en">${e(s.note)}</p>` : ""}<details class="topic-region-body"${s === known ? " open" : ""}><summary>${e(labels.showRegion.replace("{name}", regionName(s)))}</summary>${inner}</details></section>`;

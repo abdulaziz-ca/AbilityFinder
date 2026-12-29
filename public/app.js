@@ -5422,12 +5422,8 @@ function renderLandingV2() {
       <div class="sr-only"><h3>${t("prob.badH")}</h3><ul>${[1, 2, 3, 4].map((i) => `<li>${t("prob.bad" + i)}</li>`).join("")}</ul><h3>${t("prob.goodH")}</h3><ul>${[1, 2, 3, 4].map((i) => `<li>${t("prob.good" + i)}</li>`).join("")}</ul></div>
       <div class="v2-demo v2-cmp" data-step="0" aria-hidden="true">
         <div class="v2-cmp-pane bad">
-          <div class="v2-cmp-h"><span>${t("l2.cmpSelfH")}</span><span class="v2-tabcount"><b class="js-tabs">1</b> ${t("l2.cmpTabs")}</span></div>
-          <div class="v2-browser">
-            <div class="v2-tabstrip">${Array.from({ length: 9 }, (_, i) => `<i style="--i:${i}"></i>`).join("")}</div>
-            <div class="v2-search">${icon("search")}<span class="js-type" data-text="${esc(t("l2.cmpQuery"))}"></span><i class="v2-caret"></i></div>
-            <div class="v2-results">${[1, 2, 3, 4].map((i) => `<div class="v2-res" style="--i:${i}"><b>${t("l2.cmpR" + i)}</b><span class="ln"></span><span class="ln s"></span></div>`).join("")}</div>
-          </div>
+          <div class="v2-cmp-h"><span>${t("l2.cmpSelfH")}</span><span class="v2-tabcount"><b class="js-tabs">1</b> <span class="js-tabword">${t("l2.cmpTab1")}</span></span></div>
+          ${v2DemoBrowser(esc)}
           <p class="v2-cmp-end">${t("l2.cmpSelfEnd")}</p>
         </div>
         <div class="v2-cmp-pane good">
@@ -5590,41 +5586,283 @@ function v2ExploreWire(app) {
   v2ExploreUpdate(root);
 }
 
-/* Scripted demo: steps advance on a timer and loop; a pause button stops it.
-   Without motion it shows the finished state and the pause button is hidden. */
+/* The "searching on your own" browser in the home comparison: a small fictional
+   browser session. Every site, page and post here is made up, and all of it sits
+   inside the aria-hidden demo, so nothing in it can be focused or read out. */
+const V2_DEMO_TAB_ICONS = ["s", "m", "s", "f", "r", "m", "p", "s", "h", "f", "r", "s"];
+const V2_DEMO_TAB_NAMES = ["cmpNewTab", "cmpSiteManual", "cmpNewTab", "cmpSiteForum", "cmpSiteReg", "cmpSiteManual", "cmpSiteForm", "cmpQuery", "cmpSiteHelp", "cmpSiteForum", "cmpSiteReg", "cmpQuery2"];
+function v2DemoBrowser(esc) {
+  const tx = (key) => t(`l2.${key}`);
+  const icoOf = { s: "search", m: "list", r: "scale", f: "help", h: "globe", p: "money" };
+  const ico = (kind) => `<span class="bx-ico k-${kind}">${icon(icoOf[kind])}</span>`;
+  const glyph = (d) => `<svg viewBox="0 0 16 16" aria-hidden="true"><path d="${d}"/></svg>`;
+  const tabs = V2_DEMO_TAB_NAMES.map((name, i) => `<span class="bx-tab" data-i="${i}">${ico(V2_DEMO_TAB_ICONS[i])}<span class="bx-tt">${tx(name)}</span><span class="bx-x">×</span></span>`).join("");
+  const home = (id, key) => `<div class="bx-page bx-home" data-page="${id}"><div class="bx-body"><p class="bx-logo">${tx("cmpSearchName")}</p>
+    <div class="bx-box">${icon("search")}<span class="bx-typed"><span class="js-type" data-key="${key}"></span><i class="v2-caret"></i></span></div>
+    <ul class="bx-sugs">${[0, 1, 2, 3, 4].map((i) => `<li class="bx-sug bx-sug${i}">${icon("search")}<span>${tx("cmpSug" + i)}</span></li>`).join("")}</ul>
+    <span class="bx-go">${tx("cmpSearchName")}</span></div></div>`;
+  const result = (kind, site, crumb, title, snip, extra) => `<div class="bx-r ${extra || ""}"><p class="bx-site">${ico(kind)}<span><span>${tx(site)}</span><small>${tx(crumb)}</small></span></p>
+    ${extra === "ad" ? `<p class="bx-ad">${tx("cmpSponsored")}</p>` : ""}<p class="bx-title">${tx(title)}</p><p class="bx-snip">${tx(snip)}</p></div>`;
+  const ad = result("p", "cmpSiteAd", "cmpCrumbAd", "cmpAdTitle", "cmpAdSnip", "ad");
+  const manual = result("m", "cmpSiteManual", "cmpCrumbManual", "cmpManTitle", "cmpManSnip", "r-manual");
+  const reg = result("r", "cmpSiteReg", "cmpCrumbReg", "cmpRegTitle", "cmpRegSnip");
+  const forum = result("f", "cmpSiteForum", "cmpCrumbForum", "cmpForTitle", "cmpForSnip", "r-forum");
+  const results = (id, list) => `<div class="bx-page bx-results" data-page="${id}"><div class="bx-body">${list}</div></div>`;
+  const para = (key) => `<p>${tx(key)}</p>`;
+  const doc = `<div class="bx-page bx-doc" data-page="doc"><div class="bx-body"><p class="bx-docpath">${tx("cmpCrumbManual")} · PDF</p><p class="bx-h">${tx("cmpDocH1")}</p>${["cmpDoc1", "cmpDoc2", "cmpDoc3"].map(para).join("")}<p class="bx-h">${tx("cmpDocH2")}</p>${["cmpDoc4", "cmpDoc5", "cmpDoc6"].map(para).join("")}<p class="bx-h">${tx("cmpDocH3")}</p>${["cmpDoc7", "cmpDoc8", "cmpDoc1", "cmpDoc5"].map(para).join("")}</div></div>`;
+  const post = (who, when, body, cls) => `<div class="bx-post ${cls || ""}"><p class="bx-who"><b>${tx(who)}</b><small>${tx(when)}</small></p><p>${tx(body)}</p></div>`;
+  const thread = `<div class="bx-page bx-forum" data-page="forum"><div class="bx-body"><p class="bx-h">${tx("cmpForTitle")}</p>${post("cmpWho1", "cmpWhen1", "cmpPost1")}${post("cmpWho2", "cmpWhen2", "cmpPost2", "reply")}${post("cmpWho3", "cmpWhen3", "cmpPost3", "reply")}</div></div>`;
+  return `<div class="bx-win">
+    <div class="bx-tabs">${tabs}<span class="bx-new">+</span></div>
+    <div class="bx-bar"><span class="bx-nav">${glyph("M10 3 5 8l5 5")}${glyph("M6 3l5 5-5 5")}${glyph("M13 8a5 5 0 1 1-1.6-3.7M12 2v3H9")}</span><span class="bx-addr">${icon("search")}<span class="bx-url" data-new="${esc(tx("cmpAddr"))}" data-manual="${esc(tx("cmpUrlManual"))}" data-forum="${esc(tx("cmpUrlForum"))}"></span></span></div>
+    <div class="bx-load"><i></i></div>
+    <div class="bx-view">${home("home1", "cmpQuery")}${results("res1", ad + manual + reg + forum)}${doc}${home("home2", "cmpQuery2")}${results("res2", forum + reg + ad + manual)}${thread}<span class="bx-cover top"></span><span class="bx-cover bottom"></span></div>
+    <span class="bx-click"></span><svg class="bx-ptr" viewBox="0 0 16 22" aria-hidden="true"><path d="M1 1v16.500l4-3.800 2.700 6.300 3-1.300-2.700-6.200h5.600z"/></svg>
+  </div>`;
+}
+
+/* The timeline. One row per scene, played in order and then looped; every time is in
+   milliseconds from the start of its scene.
+   page: which page shows · tabs: tabs drawn (the newest is in front) · url: address bar
+   type: the query being typed · move: pointer stops [ms, target] (a selector in the page,
+   "+" or [x, y] as fractions of the window) · scroll: [ms, pixels] · click/hover: target times */
+const V2_DEMO_SCENES = [
+  { id: "home", ms: 3100, page: "home1", tabs: 1, url: "new", type: { key: "cmpQuery", from: 300, to: 2250 }, move: [[0, [0.86, 0.9]], [2200, [0.86, 0.9]], [2900, ".bx-sug0 span"]], click: 2950 },
+  { id: "results", ms: 2900, page: "res1", tabs: 1, url: "cmpQuery", load: 600, scroll: [[0, 0], [1100, 0], [1900, 56]], move: [[0, [0.5, 0.5]], [1900, [0.5, 0.5]], [2500, ".r-manual .bx-title"]], hover: 2450, click: 2750 },
+  { id: "manual", ms: 3000, page: "doc", tabs: 2, url: "manual", slide: true, load: 400, scroll: [[0, 0], [700, 0], [1500, 120], [2000, 120], [2800, 270]], move: [[0, [0.82, 0.62]], [2400, [0.82, 0.62]], [2900, "+"]], click: 2950 },
+  { id: "search-again", ms: 1700, page: "home2", tabs: 3, url: "new", slide: true, type: { key: "cmpQuery2", from: 150, to: 1150 }, move: [[0, "+"], [800, "+"], [1450, ".bx-go"]], click: 1550 },
+  { id: "results-again", ms: 1500, page: "res2", tabs: 3, url: "cmpQuery2", load: 350, move: [[0, "home2|.bx-go"], [950, ".r-forum .bx-title"]], hover: 900, click: 1250 },
+  { id: "forum", ms: 1900, page: "forum", tabs: 4, url: "forum", slide: true, load: 300, scroll: [[0, 0], [800, 0], [1600, 90]], move: [[0, [0.7, 0.55]], [1900, [0.9, 0.12]]] },
+  { id: "pile-manual", ms: 600, page: "doc", tabs: 6, url: "manual", slide: true, move: [[0, [0.9, 0.12]]] },
+  { id: "pile-results", ms: 600, page: "res1", tabs: 8, url: "cmpQuery", slide: true, move: [[0, [0.9, 0.12]]] },
+  { id: "pile-forum", ms: 600, page: "forum", tabs: 10, url: "forum", slide: true, move: [[0, [0.9, 0.12]]] },
+  { id: "stuck", ms: 1500, page: "res2", tabs: 12, url: "cmpQuery2", move: [[0, [0.9, 0.12]], [900, [0.9, 0.82]]] },
+];
+// When the right-hand pane and the closing lines change (data-step 1 to 4).
+const V2_DEMO_STEPS = [2500, 5600, 14100, 16000];
+const V2_DEMO_END = V2_DEMO_SCENES.reduce((sum, s) => sum + s.ms, 0);
+
+/* Plays the timeline from one clock, so Pause holds everything exactly where it is.
+   Without motion it shows the last frame and the pause button is hidden. */
 function v2Demo(section) {
   const demo = section.querySelector(".v2-demo"), btn = section.querySelector(".v2-pause");
-  const typer = demo.querySelector(".js-type"), tabs = demo.querySelector(".js-tabs");
-  const steps = [{ ms: 2200, tabs: 1 }, { ms: 1700, tabs: 6 }, { ms: 1700, tabs: 17 }, { ms: 2600, tabs: 40 }, { ms: 5200, tabs: 40 }];
-  const text = typer ? typer.dataset.text : "";
-  const set = (n) => {
-    demo.dataset.step = n;
-    for (let k = 1; k < steps.length; k++) demo.classList.toggle("s" + k, n >= k); // cumulative, so CSS can say "from step k on"
-    if (tabs) tabs.textContent = steps[Math.min(n, steps.length - 1)].tabs;
-    if (typer) typer.textContent = n === 0 ? "" : text;
+  const win = demo.querySelector(".bx-win"), view = win.querySelector(".bx-view");
+  const $ = (sel, root = win) => root.querySelector(sel);
+  const pages = Object.fromEntries([...win.querySelectorAll(".bx-page")].map((el) => [el.dataset.page, el]));
+  const tabEls = [...win.querySelectorAll(".bx-tab")];
+  const tabCount = demo.querySelector(".js-tabs"), tabWord = demo.querySelector(".js-tabword"), url = $(".bx-url"), ptr = $(".bx-ptr"), ring = $(".bx-click"), bar = $(".bx-load i");
+  const covers = [$(".bx-cover.top"), $(".bx-cover.bottom")];
+  const query = (key) => t(`l2.${key}`);
+  const ease = (k) => k <= 0 ? 0 : k >= 1 ? 1 : k < 0.5 ? 2 * k * k : 1 - 2 * (1 - k) * (1 - k);
+  // Uneven, like a person typing: the share of the time each character takes.
+  const PACE = [1, 0.7, 1.5, 0.8, 0.9, 1.9, 0.6, 1.1, 0.8, 1.3, 0.7];
+  const typed = (text, k) => {
+    const weights = [...text].map((c, i) => PACE[i % PACE.length] + (c === " " ? 0.7 : 0));
+    let left = k * weights.reduce((a, b) => a + b, 0), n = 0;
+    while (n < text.length && left >= weights[n]) left -= weights[n++];
+    return k >= 1 ? text : text.slice(0, n);
   };
-  if (!v2MotionAllowed()) { set(steps.length - 1); if (btn) btn.hidden = true; return; }
-  let n = 0, timer = null, typing = null, paused = false;
-  const type = () => {
-    let k = 0; clearInterval(typing);
-    typing = setInterval(() => { if (paused) return; typer.textContent = text.slice(0, ++k); if (k >= text.length) clearInterval(typing); }, 55);
+
+  /* Text is never left half showing: a scroll comes to rest on a line, and a line that
+     does not fit above the bottom edge is covered. */
+  let lineCache = new Map();
+  const lines = (name) => {
+    if (lineCache.has(name)) return lineCache.get(name);
+    const body = pages[name].firstElementChild, top = body.getBoundingClientRect().top, found = [];
+    const walker = document.createTreeWalker(body, NodeFilter.SHOW_TEXT), range = document.createRange();
+    for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+      if (!node.textContent.trim()) continue;
+      range.selectNodeContents(node);
+      for (const r of range.getClientRects()) found.push([r.top - top - 1, r.bottom - top + 1]);
+    }
+    body.querySelectorAll(".bx-ico, .bx-go, .bx-box").forEach((el) => { const r = el.getBoundingClientRect(); found.push([r.top - top, r.bottom - top]); });
+    lineCache.set(name, found);
+    return found;
   };
-  const run = () => {
-    clearTimeout(timer);
-    if (!section.isConnected) { clearInterval(typing); return; }
-    set(n); if (n === 0 && typer) type();
-    timer = setTimeout(() => { if (!paused && !document.hidden) n = (n + 1) % steps.length; run(); }, steps[n].ms);
+  const rest = (name, wanted) => {
+    if (!wanted) return 0;
+    const body = pages[name].firstElementChild, all = lines(name);
+    let y = Math.min(wanted, Math.max(0, body.offsetHeight - view.clientHeight));
+    for (let i = 0; i < 6; i++) { const cut = all.filter(([a, b]) => a < y && b > y); if (!cut.length) break; y = Math.min(...cut.map(([a]) => a)); }
+    return Math.max(0, Math.round(y));
   };
+  const scrollAt = (scene, ms) => {
+    const keys = scene.scroll;
+    if (!keys) return { y: 0, moving: false };
+    let i = 0;
+    while (i + 1 < keys.length && keys[i + 1][0] <= ms) i++;
+    const [t0, y0] = keys[i], next = keys[i + 1], a = rest(scene.page, y0);
+    if (!next || next[1] === y0) return { y: a, moving: false };
+    const b = rest(scene.page, next[1]), k = (ms - t0) / (next[0] - t0);
+    return { y: a + (b - a) * ease(k), moving: k > 0 && a !== b };
+  };
+
+  // Where a pointer stop is, in window pixels.
+  const point = (scene, target) => {
+    const box = win.getBoundingClientRect();
+    if (Array.isArray(target)) return [box.width * target[0], box.height * target[1]];
+    const [page, selector] = target.includes("|") ? target.split("|") : [scene.page, target];
+    const el = target === "+" ? $(".bx-new") : $(selector, pages[page]);
+    const r = el.getBoundingClientRect();
+    const x = r.left - box.left + Math.min(r.width * 0.55, 120), y = r.top - box.top + r.height * 0.6;
+    return [Math.max(4, Math.min(x, box.width - 18)), Math.max(4, Math.min(y, box.height - 24))];
+  };
+
+  let shown = "", previous = null;
+  const render = (time) => {
+    let i = 0, ms = Math.min(time, V2_DEMO_END);
+    while (i < V2_DEMO_SCENES.length - 1 && ms >= V2_DEMO_SCENES[i].ms) ms -= V2_DEMO_SCENES[i++].ms;
+    const scene = V2_DEMO_SCENES[i], finished = time >= V2_DEMO_END;
+    const step = V2_DEMO_STEPS.filter((at) => time >= at).length;
+    demo.dataset.step = step; demo.dataset.scene = scene.id;
+    for (let k = 1; k <= V2_DEMO_STEPS.length; k++) demo.classList.toggle("s" + k, step >= k);
+
+    // Tabs: a pile-up opens one at a time.
+    const before = i ? V2_DEMO_SCENES[i - 1].tabs : 1;
+    const count = scene.id.startsWith("pile") || scene.id === "stuck" ? Math.min(scene.tabs, before + 1 + Math.floor(ms / 250)) : scene.tabs;
+    tabEls.forEach((tab, n) => {
+      tab.hidden = n >= count;
+      tab.classList.toggle("on", n === count - 1);
+      const key = n === 0 && i > 0 ? "cmpQuery" : n === 2 && i > 3 ? "cmpQuery2" : V2_DEMO_TAB_NAMES[n];
+      const label = query(key);
+      const span = tab.children[1];
+      if (span.textContent !== label) span.textContent = label;
+    });
+    const room = win.clientWidth < 420 ? 2 : 4;
+    win.classList.toggle("crowded", count > room);
+    if (tabCount) tabCount.textContent = count;
+    const noun = query(count === 1 ? "cmpTab1" : "cmpTabs");
+    if (tabWord && tabWord.textContent !== noun) tabWord.textContent = noun;
+
+    // Address bar, loading line, pages.
+    const address = scene.url === "new" ? url.dataset.new : scene.url === "manual" ? url.dataset.manual : scene.url === "forum" ? url.dataset.forum : query(scene.url);
+    if (url.textContent !== address) url.textContent = address;
+    url.classList.toggle("empty", scene.url === "new");
+    const loading = scene.load && ms < scene.load;
+    bar.style.opacity = loading ? "1" : "0";
+    bar.style.transform = `scaleX(${loading ? 0.15 + 0.85 * ease(ms / scene.load) : 0})`;
+    // As in a browser, a page stays up until the next one arrives: two pages never show at once.
+    const waiting = i && !finished && scene.load && !scene.slide && ms < scene.load * 0.5;
+    const up = waiting ? V2_DEMO_SCENES[i - 1].page : scene.page;
+    const arrived = finished || !i ? 1 : Math.min(1, Math.max(0, (ms - (scene.load ? scene.load * 0.5 : 0)) / 200));
+    const scroll = scrollAt(scene, ms);
+    for (const [name, el] of Object.entries(pages)) {
+      el.style.visibility = name === up ? "visible" : "hidden";
+      el.style.transform = name === up && scene.slide && ms < 260 ? `translateX(${Math.round(28 * (1 - ease(ms / 260)))}px)` : "none";
+      el.firstElementChild.style.opacity = name === up && !waiting ? String(arrived) : "1";
+    }
+    pages[scene.page].firstElementChild.style.transform = `translateY(${-scroll.y}px)`;
+
+    // Typing and suggestions.
+    for (const name of ["home1", "home2"]) {
+      const page = pages[name], out = $(".js-type", page), full = query(out.dataset.key);
+      const own = V2_DEMO_SCENES.findIndex((s) => s.page === name);
+      const spec = V2_DEMO_SCENES[own].type;
+      const value = i > own ? full : i < own ? "" : typed(full, (ms - spec.from) / (spec.to - spec.from));
+      if (out.textContent !== value) out.textContent = value;
+      let listed = 0;
+      page.querySelectorAll(".bx-sug").forEach((li) => {
+        const match = value.length > 2 && listed < 4 && li.textContent.trim().toLowerCase().startsWith(value.toLowerCase());
+        li.hidden = !match; if (match) listed++;
+      });
+      page.classList.toggle("suggesting", listed > 0);
+    }
+
+    // Pointer, hover and click.
+    const move = scene.move, last = i ? V2_DEMO_SCENES[i - 1].move : null;
+    let k = 0;
+    while (k + 1 < move.length && move[k + 1][0] <= ms) k++;
+    let at = point(scene, move[k][1]);
+    if (move[k + 1]) {
+      const to = point(scene, move[k + 1][1]), p = ease((ms - move[k][0]) / (move[k + 1][0] - move[k][0]));
+      at = [at[0] + (to[0] - at[0]) * p, at[1] + (to[1] - at[1]) * p];
+    }
+    // Ease out of wherever the last scene left it.
+    if (last && previous && ms < 250 && !finished) at = [previous[0] + (at[0] - previous[0]) * ease(ms / 250), previous[1] + (at[1] - previous[1]) * ease(ms / 250)];
+    else previous = at;
+    ptr.style.transform = `translate(${at[0]}px, ${at[1]}px)`;
+    const since = scene.click ? ms - scene.click : -1, clicking = since >= 0 && since < 250;
+    ring.style.opacity = clicking ? String(1 - since / 250) : "0";
+    ring.style.transform = `translate(${at[0]}px, ${at[1]}px) scale(${clicking ? 0.3 + since / 220 : 0.3})`;
+    win.querySelectorAll(".hover, .press").forEach((el) => el.classList.remove("hover", "press"));
+    const goal = move[move.length - 1][1];
+    if (typeof goal === "string") {
+      const el = goal === "+" ? $(".bx-new") : $(goal, pages[scene.page]);
+      const hovered = goal.endsWith("span") ? el.parentElement : el;
+      if (ms >= (scene.hover || scene.click - 120)) hovered.classList.add("hover");
+      if (clicking) hovered.classList.add("press");
+    }
+
+    const settled = !scroll.moving && !waiting && (finished || (arrived >= 1 && (!i || ms >= 260)));
+    const key = `${up}|${scroll.y}|${settled}`;
+    if (key !== shown) {
+      shown = key;
+      let top = 0, bottom = 0;
+      if (settled) {
+        const edge = scroll.y + view.clientHeight;
+        for (const [a, b] of lines(scene.page)) {
+          if (a < scroll.y && b > scroll.y) top = Math.max(top, b - scroll.y);
+          if (a < edge && b > edge) bottom = Math.max(bottom, edge - a);
+        }
+      }
+      covers[0].style.height = `${Math.ceil(top)}px`; covers[1].style.height = `${bottom ? Math.ceil(bottom) + 2 : 0}px`;
+    }
+  };
+
+  let time = 0, frame = 0, last = 0, paused = false, seen = false, held = null; // held: the time put aside while printing
+  const motion = v2MotionAllowed();
+  const redraw = () => { lineCache = new Map(); shown = ""; previous = null; if (demo.isConnected) render(time); };
+  const tick = (now) => {
+    frame = 0;
+    if (!section.isConnected) { teardown(); return; }
+    // A long gap (a busy tab) does not skip part of the story.
+    const passed = Math.min(100, Math.max(0, now - last)); last = now;
+    if (held === null) {
+      time += passed;
+      if (time >= V2_DEMO_END + 300) time = 0;
+      render(time);
+    }
+    frame = requestAnimationFrame(tick);
+  };
+  const sync = () => {
+    const play = motion && seen && !paused && !document.hidden;
+    if (play && !frame) { last = performance.now(); frame = requestAnimationFrame(tick); }
+    if (!play && frame) { cancelAnimationFrame(frame); frame = 0; }
+    // The right-hand pane fades with CSS; hold those fades too.
+    if (demo.getAnimations) demo.getAnimations({ subtree: true }).forEach((a) => play ? a.play() : a.pause());
+  };
+  // Print shows the finished frame, then the story carries on from where it was.
+  const printing = () => { if (held === null) { held = time; time = V2_DEMO_END; redraw(); } };
+  const printed = () => { if (held !== null) { time = held; held = null; redraw(); } };
+  let io = null, resize = null;
+  const teardown = () => {
+    if (frame) cancelAnimationFrame(frame);
+    frame = 0; io?.disconnect(); resize?.disconnect();
+    document.removeEventListener("visibilitychange", sync);
+    window.removeEventListener("beforeprint", printing);
+    window.removeEventListener("afterprint", printed);
+  };
+  v2Observers.add({ disconnect: teardown });
+  if (!motion) { time = V2_DEMO_END; if (btn) btn.hidden = true; }
+  render(time);
+  // Line positions change with the width of the window and when the fonts arrive.
+  if ("ResizeObserver" in window) { resize = new ResizeObserver(redraw); resize.observe(win); }
+  document.fonts?.ready.then(redraw);
+  if (!motion) return;
+  window.addEventListener("beforeprint", printing);
+  window.addEventListener("afterprint", printed);
+  document.addEventListener("visibilitychange", sync);
   btn.addEventListener("click", () => {
     paused = !paused;
     btn.setAttribute("aria-pressed", String(paused)); btn.setAttribute("aria-label", t(paused ? "l2.play" : "l2.pause")); btn.title = t(paused ? "l2.play" : "l2.pause");
     demo.classList.toggle("paused", paused);
+    sync();
   });
-  // Start when it scrolls into view, so people see it from the beginning.
+  // Starts when it scrolls into view and rests while it is out of view.
   if ("IntersectionObserver" in window) {
-    const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { io.disconnect(); v2Observers.delete(io); run(); } }, { threshold: 0.3 });
-    v2Observers.add(io); io.observe(demo);
-  } else run();
+    io = new IntersectionObserver((es) => { seen = es[es.length - 1].isIntersecting; sync(); }, { threshold: 0.3 });
+    io.observe(demo);
+  } else { seen = true; sync(); }
 }
 function v2CatsWire(app) {
   app.querySelectorAll("[data-cat-theme]").forEach((card) => {

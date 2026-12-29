@@ -1,5 +1,6 @@
 /* Public record of material catalog and guide changes. Keep newest entries first. */
 const DATA_CHANGELOG = [
+  { date: "2026-12-29", text: "New page: Proposed changes to the disability tax credit. It explains what a bill in Parliament would change and what approval can open up today. The bill is not law yet. It is linked from four guides." },
   { date: "2026-12-28", text: "We corrected several Prince Edward Island program rules, documents and contacts.",
     revision: 22,
     changes: [

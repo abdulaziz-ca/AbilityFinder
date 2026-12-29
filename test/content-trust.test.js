@@ -72,15 +72,17 @@ test('French scope follows both province flags and French results match the Engl
 test('changelog is newest-first, has no future dates, and October review count matches the data', () => {
   const ctx = context();
   vm.runInContext(fs.readFileSync('public/changelog.js', 'utf8') + '\nglobalThis.entries = DATA_CHANGELOG;', ctx);
-  assert.equal(ctx.entries[0].date, '2026-12-28');
-  assert.equal(ctx.entries[0].revision, 22);
+  // Entry 0 is the new-page note: no record changed, so it has no revision.
+  assert.equal(ctx.entries[0].date, '2026-12-29');
+  assert.equal(ctx.entries[0].revision, undefined);
   assert.equal(ctx.entries[1].date, '2026-12-28');
-  assert.equal(ctx.entries[1].revision, 21);
+  assert.equal(ctx.entries[1].revision, 22);
   assert.equal(ctx.entries[2].date, '2026-12-28');
-  assert.equal(ctx.entries[2].revision, 20);
+  assert.equal(ctx.entries[2].revision, 21);
   assert.equal(ctx.entries[3].date, '2026-12-28');
-  assert.equal(ctx.entries[3].revision, 19);
+  assert.equal(ctx.entries[3].revision, 20);
   assert.equal(ctx.entries[4].date, '2026-12-28');
+  assert.equal(ctx.entries[4].revision, 19);
   assert.equal(ctx.entries[5].date, '2026-12-28');
   assert.equal(ctx.entries[6].date, '2026-12-28');
   assert.equal(ctx.entries[7].date, '2026-12-28');
@@ -91,17 +93,18 @@ test('changelog is newest-first, has no future dates, and October review count m
   assert.equal(ctx.entries[12].date, '2026-12-28');
   assert.equal(ctx.entries[13].date, '2026-12-28');
   assert.equal(ctx.entries[14].date, '2026-12-28');
-  assert.equal(ctx.entries[15].date, '2026-10-22');
-  assert.equal(ctx.entries[4].revision, undefined);
+  assert.equal(ctx.entries[15].date, '2026-12-28');
+  assert.equal(ctx.entries[16].date, '2026-10-22');
   assert.equal(ctx.entries[5].revision, undefined);
   assert.equal(ctx.entries[6].revision, undefined);
-  assert.equal(ctx.entries[7].revision, 18);
-  assert.equal(ctx.entries[8].revision, undefined);
-  assert.equal(ctx.entries[9].revision, 17);
-  assert.equal(ctx.entries[10].revision, undefined);
-  assert.equal(ctx.entries[11].revision, 16);
+  assert.equal(ctx.entries[7].revision, undefined);
+  assert.equal(ctx.entries[8].revision, 18);
+  assert.equal(ctx.entries[9].revision, undefined);
+  assert.equal(ctx.entries[10].revision, 17);
+  assert.equal(ctx.entries[11].revision, undefined);
+  assert.equal(ctx.entries[12].revision, 16);
   for (let i = 0; i < ctx.entries.length; i++) {
-    assert.ok(ctx.entries[i].date <= '2026-12-28');
+    assert.ok(ctx.entries[i].date <= '2026-12-29');
     if (i) assert.ok(ctx.entries[i-1].date >= ctx.entries[i].date, ctx.entries[i].text);
   }
   // Records first published after the October review carry 2026-10 from their own

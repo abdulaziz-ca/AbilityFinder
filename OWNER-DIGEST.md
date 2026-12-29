@@ -6,6 +6,24 @@ Each entry: **Shipped** (commit + live version) · **Verified how** · **Decisio
 
 > Dates corrected 2026-10-16: earlier headings counted work sessions as days and ran ahead of the calendar. They now follow the real commit dates.
 
+## 2026-12-29 — Tax credit changes guide and a real search demo (`?v=262`)
+
+### Shipped
+- **New guide: "Proposed changes to the disability tax credit".** Bill C-43 is not law, and every section on it says so. It lists
+  the 44 conditions, who could sign the form, and what already changed in 2026.
+- **A map of what approval can open up**, linked to our four program guides.
+- **Home page comparison rebuilt (owner request).** The left side is now a believable search: typing, results, a policy
+  manual, a forum, and tabs piling up to 12. No blur or filler, no real brands. Pause freezes it; without motion it shows the last frame.
+
+### Verified how
+- The conditions, practitioners and dates come from the bill text, which differs from the spring proposal. The bill adds Rett
+  syndrome, and the new practitioners would start at royal assent.
+- 394 unit tests and 448 Chromium and worker tests passed. Every demo scene was checked in screenshots.
+
+### Still open
+- Update the guide when the bill moves. The status line is as of December 29, 2026.
+- Codex review of v258 to v262. A native French read of the new demo text.
+
 ## 2026-12-28 — PEI pages compared (`?v=261`)
 
 ### Shipped

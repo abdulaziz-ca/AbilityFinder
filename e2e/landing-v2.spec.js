@@ -208,3 +208,59 @@ test("help topic and partner overview render with the v2 layout", async ({ page 
   await expect(page.locator(".partner-metrics > div")).toHaveCount(2);
   await expect(page.locator("#partnerOverview")).not.toContainText("does not track visitors");
 });
+
+// The browser session in the comparison: a fictional search played on one clock.
+const demoState = (page) => page.locator(".v2-cmp").evaluate((demo) => ({
+  scene: demo.dataset.scene,
+  step: demo.dataset.step,
+  typed: [...demo.querySelectorAll(".js-type")].map((el) => el.textContent),
+  badge: Number(demo.querySelector(".js-tabs").textContent),
+  drawn: [...demo.querySelectorAll(".bx-tab")].filter((el) => el.getClientRects().length).length,
+  height: Math.round(demo.querySelector(".v2-cmp-pane.bad").getBoundingClientRect().height),
+  pointer: demo.querySelector(".bx-ptr").style.transform,
+}));
+const showDemo = (page) => page.locator(".v2-cmp").evaluate((el) => el.scrollIntoView({ block: "center", behavior: "instant" }));
+
+test("the search demo keeps its height and its tab count through every scene", async ({ page }) => {
+  test.slow();
+  await page.clock.install();
+  await gotoReady(page);
+  await showDemo(page);
+  const seen = [];
+  await expect.poll(async () => {
+    await page.clock.runFor(450);
+    const now = await demoState(page);
+    seen.push(now);
+    return now.scene;
+  }, { timeout: 90_000, intervals: [20] }).toBe("stuck");
+  await page.clock.runFor(1000);
+  seen.push(await demoState(page));
+  for (const s of seen) expect(s.drawn, s.scene).toBe(s.badge);
+  expect(new Set(seen.map((s) => s.height)).size).toBe(1);
+  expect(new Set(seen.map((s) => s.scene)).size).toBeGreaterThanOrEqual(8);
+  expect(seen.at(-1)).toMatchObject({ step: "4", badge: 12, drawn: 12 });
+});
+
+test("pausing the search demo holds the typing, the scene and the pointer", async ({ page }) => {
+  await gotoReady(page);
+  await showDemo(page);
+  await expect.poll(async () => (await demoState(page)).typed[0].length).toBeGreaterThan(3);
+  await page.locator(".v2-compare .v2-pause").click();
+  const held = await demoState(page);
+  await page.waitForTimeout(1200);
+  expect(await demoState(page)).toEqual(held);
+  await page.locator(".v2-compare .v2-pause").click();
+  await showDemo(page);
+  await expect.poll(async () => JSON.stringify(await demoState(page))).not.toBe(JSON.stringify(held));
+});
+
+test("without motion the search demo shows its finished frame at 320px with no overflow", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.setViewportSize({ width: 320, height: 700 });
+  await gotoReady(page);
+  await expect(page.locator(".v2-compare .v2-pause")).toBeHidden();
+  expect(await demoState(page)).toMatchObject({ scene: "stuck", step: "4", badge: 12, drawn: 12,
+    typed: ["disability benefits ontario", "do i qualify for disability benefits"] });
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+  await expect(page.locator(".v2-cmp [href], .v2-cmp button, .v2-cmp input, .v2-cmp [tabindex]")).toHaveCount(0);
+});

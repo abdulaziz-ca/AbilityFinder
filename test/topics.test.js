@@ -12,9 +12,10 @@ const ROOT = path.join(__dirname, "..");
 const ctx = vm.createContext({ window: {}, document: {}, console });
 vm.runInContext(fs.readFileSync(path.join(ROOT, "public/data.js"), "utf8") + "\nglobalThis.ids = BENEFITS.map(b => b.id);", ctx);
 const known = new Set(ctx.ids);
-const KINDS = new Set(["text", "table", "steps", "checklist", "list", "links", "facts", "doc"]);
+const KINDS = new Set(["text", "table", "steps", "checklist", "list", "links", "facts", "doc", "map"]);
 // Each topic names the official hosts it may cite.
 const OFFICIAL = {
+  "dtc-changes": /^(?:www\.)?(?:parl|canada)\.ca$/,
   "aish-or-adap": /^(?:www\.|manuals\.|open\.)?alberta\.ca$/,
   documents: /^(?:(?:www2?|sgi|manuals|open|partners|ircc|catalogue|vitalstats|etatcivil)\.){0,2}(?:canada|gc|servicecanada\.gc|sac-isc\.gc|alberta|albertafindaprovider|gov\.bc|bclaws\.gov\.bc|healthlinkbc|sk|ehealthsask|saskatchewan|gov\.mb|mpi\.mb|ontario|quebec|gouv\.qc|gnb|novascotia|nshealth|gov\.nl)\.ca$|^(?:www\.|www\.partners\.)icbc\.com$|^albertafindaprovider\.ca$/,
   "tax-time": /^(?:(?:www|budget)\.)?(?:canada|quebec|revenuquebec)\.ca$/,
@@ -181,4 +182,46 @@ test("every guide link and anchor on the working topic points somewhere real", (
     if (link.guide) assert.ok(known.has(link.guide), link.guide);
     if (link.topic) assert.ok(topicById(link.topic), link.topic);
   }
+});
+
+const dtc = topicById("dtc-changes");
+const dtcSection = (id) => dtc.sections.find((s) => s.id === id);
+const PROPOSAL = ["short", "conditions", "signers", "guardian"];
+
+test("the proposed changes page lists exactly the bill's 44 conditions", () => {
+  const items = dtcSection("conditions").more.items;
+  assert.equal(items.length, 44);
+  assert.equal(new Set(items).size, 44);
+  assert.ok(items.includes("Traumatic brain injury (severe)"));
+  assert.ok(items.includes("Upper limb amputations (transcarpal or higher)"));
+  for (const item of items) assert.ok(/^\p{Lu}/u.test(item) && !/[,.]$|inserted/i.test(item), item);
+});
+
+test("every proposal section says it is not law and promises nothing", () => {
+  assert.match(dtc.lead, /^Not law yet\./);
+  for (const id of PROPOSAL) assert.match((dtcSection(id).body || []).join(" "), /not law yet/i, id);
+  for (const s of dtc.sections) {
+    assert.doesNotMatch(renderSections({ sections: [s] }).replace(/ href="[^"]*"/g, ""), /\bwill\b/i, s.id);
+  }
+  assert.match(dtcSection("short").status, /^As of December 29, 2026, Bill C-43 passed second reading/);
+});
+
+test("new signers count only after royal assent, with no older start date", () => {
+  const s = dtcSection("signers");
+  assert.equal(s.rows.length, 4);
+  assert.match(s.more.lines.join(" "), /royal assent/);
+  assert.doesNotMatch(renderSections({ sections: [s] }).replace(/ href="[^"]*"/g, ""), /2027|after 2026/);
+});
+
+test("the map is a list of four known guides", () => {
+  const map = dtcSection("opens");
+  assert.deepEqual(map.cards.map((c) => c.guide), ["cdb-adult", "rdsp", "child-disability-benefit", "cwb-disability"]);
+  for (const c of map.cards) {
+    assert.ok(known.has(c.guide));
+    assert.ok(c.needs.length >= 1 && c.needs.length <= 3, c.guide);
+  }
+  const html = renderSections({ sections: [map] });
+  assert.match(html, /<ul class="topic-map-list"><li>/);
+  assert.equal((html.match(/data-topic-guide=/g) || []).length, 4);
+  assert.doesNotMatch(html, /<img|<svg|<script/);
 });
