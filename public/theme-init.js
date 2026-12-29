@@ -35,6 +35,9 @@
 var DESIGN_V2 = true;
 (function () {
   if (DESIGN_V2) document.documentElement.classList.add("v2");
+  // Test browsers only: a scripted click aimed during a smooth scroll lands in
+  // the wrong place on slow machines. Visitors keep smooth scrolling.
+  if (navigator.webdriver === true) document.documentElement.style.scrollBehavior = "auto";
   var fallback = DESIGN_V2 ? "dark" : (window.matchMedia && matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
   document.documentElement.setAttribute("data-theme", fallback);
   // IndexedDB is asynchronous, unlike the legacy localStorage theme read. Set

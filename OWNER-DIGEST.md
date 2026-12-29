@@ -28,6 +28,8 @@ Each entry: **Shipped** (commit + live version) · **Verified how** · **Decisio
 - Quebec's RAMQ review page and PEI's appeal form could not be opened. Some programs publish no steps at all.
 - No native French review and no screen reader test.
 - v264 did not go live by itself: a slow Safari test held it back. It ships with v265.
+- The first v265 run was also held back in Safari. The recording showed the test clicking while the page was still scrolling
+  smoothly. Smooth scrolling is now off for automated browsers only; visitors see no change.
 
 ## 2026-12-29 — Fixes from the Codex review of v263 (`?v=264`)
 
