@@ -20,11 +20,12 @@ test('editorial statuses have provenance, a real expiry and bounded, valid trans
   // Extended by the province with no end date (official pages updated December 23, 2026).
   // The status was checked after the rest of the record.
   const openEnded = new Map([['bc-autism-funding-under-6', '2026-12'], ['bc-autism-funding-6-18', '2026-12']]);
+  // Only the status line was re-read in December; the rest of the record was not.
   for (const [id, s] of Object.entries(statuses)) {
     assert.ok(ids.has(id), id);
     assert.equal(new URL(s.source).protocol, 'https:', id);
     assert.match(s.verified, month, id);
-    assert.equal(s.verified, openEnded.get(id) || verified[id] || '2026-07', id);
+    assert.equal(s.verified, openEnded.get(id) || (id === 'bc-at-home-saet' && '2026-12') || verified[id] || '2026-07', id);
     if (openEnded.has(id)) assert.deepEqual([s.kind, s.until, s.after], ['info', undefined, undefined], id);
     else assert.ok(validDate(s.until), id);
     for (const item of s.after ? [s, s.after] : [s]) {

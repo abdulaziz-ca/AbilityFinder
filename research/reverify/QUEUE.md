@@ -1,9 +1,9 @@
 # Benefit re-verification queue
 
 Generated: 2026-12-29  
-Records: 463  
+Records: 464  
 Inherited: 4  
-Own-date: 459  
+Own-date: 460  
 Oldest: 2026-07 (181 days)
 
 Month-only ages use the first day of the month, not an asserted verification day. Priority = age + 60 inherited + 30 dollar figures + 90 page text changed (see research/page-watch/REPORT.md). This queue never changes facts.
@@ -455,35 +455,36 @@ None
 | 429 | york-region-recreation-subsidies | Recreation subsidies (York Region) | 2026-10 | false | 89 | https://www.york.ca/support/financial-assistance/recreation-subsidies |
 | 430 | yorkton-access-transit | Yorkton Access Transit | 2026-10 | false | 89 | https://www.yorkton.ca/living-in-yorkton/transit/ |
 | 431 | bc-csil | Choice in Supports for Independent Living (CSIL) | 2026-12 | false | 28 | https://www2.gov.bc.ca/gov/content/health/accessing-health-care/home-community-care/care-options-and-cost/choice-in-supports-for-independent-living |
-| 432 | kelowna-recreation-assistance | Financial Assistance Program | 2026-12 | false | 28 | https://www.kelowna.ca/city-services/financial-assistance/financial-assistance-program<br>https://financialassistance.kelowna.ca/ |
-| 433 | london-ontario-renovates | Ontario Renovates home repair and accessibility funding (London) | 2026-12 | false | 28 | https://london.ca/living-london/building-renovating/home-repair-accessibility-funding |
-| 434 | ns-seniors-care-grant | Seniors Care Grant | 2026-12 | false | 28 | https://www.novascotia.ca/apply-help-household-healthcare-and-home-heating-costs-seniors-care-grant |
-| 435 | pe-generic-drug | Generic Drug Program | 2026-12 | false | 28 | https://www.princeedwardisland.ca/en/service/apply-for-the-generic-drug-program |
-| 436 | pe-seniors-drug | Seniors' Drug Program | 2026-12 | false | 28 | https://www.princeedwardisland.ca/en/information/health-and-wellness/seniors-drug-program |
-| 437 | pe-seniors-hearing-aid | Seniors Hearing Aid Rebate Program | 2026-12 | false | 28 | https://www.princeedwardisland.ca/en/information/social-development-and-seniors/seniors-hearing-aid-rebate-program |
-| 438 | pe-seniors-independence-initiative | Seniors Independence Initiative | 2026-12 | false | 28 | https://www.princeedwardisland.ca/en/service/seniors-independence-initiative |
-| 439 | reddeer-fee-assistance | Red Deer Transit & Recreation Fee Assistance | 2026-12 | false | 28 | https://www.reddeer.ca/recreation-and-culture/recreation/facility-admission-fees--pass-prices/fee-assistance-program/<br>https://www.reddeer.ca/city-services/transit/fares-and-passes/transit-fare-assistance-pass/ |
-| 440 | vancouver-leisure-access | Leisure Access Program (LAP) | 2026-12 | false | 28 | https://vancouver.ca/parks-recreation-culture/leisure-access-card.aspx |
-| 441 | ab-service-dog-id-card | Alberta Service Dog Identification Card | 2026-12 | false | 28 | https://www.alberta.ca/service-dog-identification-card |
-| 442 | pe-adult-day-programs | Adult Day Programs | 2026-12 | false | 28 | https://www.princeedwardisland.ca/en/information/health-pei/adult-day-programs |
-| 443 | pe-autism-funding | Autism Funding | 2026-12 | false | 28 | https://www.princeedwardisland.ca/en/information/education-and-early-years/autism-funding |
-| 444 | pe-catastrophic-drug | Catastrophic Drug Program | 2026-12 | false | 28 | https://www.princeedwardisland.ca/en/information/health-and-wellness/catastrophic-drug-program |
-| 445 | pe-child-care-subsidy | Child Care Subsidy Program | 2026-12 | false | 28 | https://www.princeedwardisland.ca/en/information/social-development-and-seniors/help-for-child-care-expenses |
-| 446 | pe-children-complex-needs | Children with Complex Needs Program | 2026-12 | false | 28 | https://www.princeedwardisland.ca/en/service/children-with-complex-needs-program<br>https://services.princeedwardisland.ca/en/service/children-complex-needs-program-referral/ |
-| 447 | pe-coach | COACH Program (Caring for Older Adults in the Community and at Home) | 2026-12 | false | 28 | https://www.princeedwardisland.ca/en/information/health-pei/caring-for-older-adults-in-the-community-and-at-home-coach-program |
-| 448 | pe-dental-care | Provincial Dental Care Program | 2026-12 | false | 28 | https://www.princeedwardisland.ca/en/information/health-pei/provincial-dental-care-program |
-| 449 | pe-family-health-benefit | Family Health Benefit Drug Program | 2026-12 | false | 28 | https://www.princeedwardisland.ca/en/information/health-and-wellness/family-health-benefit-drug-program |
-| 450 | pe-family-housing | Family Housing Program | 2026-12 | false | 28 | https://www.princeedwardisland.ca/en/service/family-housing |
-| 451 | pe-financial-assistance-drug | Financial Assistance Drug Program | 2026-12 | false | 28 | https://www.princeedwardisland.ca/en/information/health-and-wellness/financial-assistance-drug-program |
-| 452 | pe-home-care | Home Care Program | 2026-12 | false | 28 | https://www.princeedwardisland.ca/en/information/health-pei/home-care-program |
-| 453 | pe-seniors-housing | Seniors Housing Program | 2026-12 | false | 28 | https://www.princeedwardisland.ca/en/service/seniors-housing |
-| 454 | pe-seniors-property-tax-deferral | Seniors Property Tax Deferral Program | 2026-12 | false | 28 | https://www.princeedwardisland.ca/en/information/finance-and-affordability/seniors-property-tax-deferral-program |
-| 455 | pe-severe-permanent-disability-benefit | Severe Permanent Disability Benefit | 2026-12 | false | 28 | https://www.princeedwardisland.ca/en/information/workforce-advanced-learning-and-population/severe-permanent-disability-benefit |
-| 456 | pe-social-assistance | Social Assistance Program | 2026-12 | false | 28 | https://www.princeedwardisland.ca/en/information/social-development-and-seniors/social-assistance-program |
-| 457 | qc-aides-auditives | Programme d'aides auditives | 2026-12 | false | 28 | https://www.ramq.gouv.qc.ca/fr/citoyens/programmes-aide/aides-auditives |
-| 458 | qc-aides-visuelles | Programme d'aides visuelles | 2026-12 | false | 28 | https://www.ramq.gouv.qc.ca/fr/citoyens/programmes-aide/aides-visuelles |
-| 459 | qc-pefsad | Programme d'exonération financière pour les services d'aide à domicile | 2026-12 | false | 28 | https://www.ramq.gouv.qc.ca/fr/citoyens/programmes-aide/aide-a-domicile |
-| 460 | qc-protheses-oculaires | Programme de prothèses oculaires | 2026-12 | false | 28 | https://www.ramq.gouv.qc.ca/fr/citoyens/programmes-aide/protheses-oculaires-oeil-artificiel |
-| 461 | qc-services-dentaires | Services dentaires couverts par la RAMQ | 2026-12 | false | 28 | https://www.ramq.gouv.qc.ca/fr/citoyens/assurance-maladie/services-dentaires |
-| 462 | qc-services-optometriques | Services optométriques couverts par la RAMQ | 2026-12 | false | 28 | https://www.ramq.gouv.qc.ca/fr/citoyens/assurance-maladie/services-optometriques |
-| 463 | squamish-recreation-access | Recreation Access Program (Squamish) | 2026-12 | false | 28 | https://squamish.ca/rec/<br>https://squamish.ca/assets/000-Recreation-Services/000_Forms/RAP-form_-2026-v2.pdf |
+| 432 | bc-cy-disability-supplement | B.C. Children and Youth Disability Supplement | 2026-12 | false | 28 | https://www2.gov.bc.ca/gov/content/health/managing-your-health/child-behaviour-development/support-needs/financial-supports/disability-supplement |
+| 433 | kelowna-recreation-assistance | Financial Assistance Program | 2026-12 | false | 28 | https://www.kelowna.ca/city-services/financial-assistance/financial-assistance-program<br>https://financialassistance.kelowna.ca/ |
+| 434 | london-ontario-renovates | Ontario Renovates home repair and accessibility funding (London) | 2026-12 | false | 28 | https://london.ca/living-london/building-renovating/home-repair-accessibility-funding |
+| 435 | ns-seniors-care-grant | Seniors Care Grant | 2026-12 | false | 28 | https://www.novascotia.ca/apply-help-household-healthcare-and-home-heating-costs-seniors-care-grant |
+| 436 | pe-generic-drug | Generic Drug Program | 2026-12 | false | 28 | https://www.princeedwardisland.ca/en/service/apply-for-the-generic-drug-program |
+| 437 | pe-seniors-drug | Seniors' Drug Program | 2026-12 | false | 28 | https://www.princeedwardisland.ca/en/information/health-and-wellness/seniors-drug-program |
+| 438 | pe-seniors-hearing-aid | Seniors Hearing Aid Rebate Program | 2026-12 | false | 28 | https://www.princeedwardisland.ca/en/information/social-development-and-seniors/seniors-hearing-aid-rebate-program |
+| 439 | pe-seniors-independence-initiative | Seniors Independence Initiative | 2026-12 | false | 28 | https://www.princeedwardisland.ca/en/service/seniors-independence-initiative |
+| 440 | reddeer-fee-assistance | Red Deer Transit & Recreation Fee Assistance | 2026-12 | false | 28 | https://www.reddeer.ca/recreation-and-culture/recreation/facility-admission-fees--pass-prices/fee-assistance-program/<br>https://www.reddeer.ca/city-services/transit/fares-and-passes/transit-fare-assistance-pass/ |
+| 441 | vancouver-leisure-access | Leisure Access Program (LAP) | 2026-12 | false | 28 | https://vancouver.ca/parks-recreation-culture/leisure-access-card.aspx |
+| 442 | ab-service-dog-id-card | Alberta Service Dog Identification Card | 2026-12 | false | 28 | https://www.alberta.ca/service-dog-identification-card |
+| 443 | pe-adult-day-programs | Adult Day Programs | 2026-12 | false | 28 | https://www.princeedwardisland.ca/en/information/health-pei/adult-day-programs |
+| 444 | pe-autism-funding | Autism Funding | 2026-12 | false | 28 | https://www.princeedwardisland.ca/en/information/education-and-early-years/autism-funding |
+| 445 | pe-catastrophic-drug | Catastrophic Drug Program | 2026-12 | false | 28 | https://www.princeedwardisland.ca/en/information/health-and-wellness/catastrophic-drug-program |
+| 446 | pe-child-care-subsidy | Child Care Subsidy Program | 2026-12 | false | 28 | https://www.princeedwardisland.ca/en/information/social-development-and-seniors/help-for-child-care-expenses |
+| 447 | pe-children-complex-needs | Children with Complex Needs Program | 2026-12 | false | 28 | https://www.princeedwardisland.ca/en/service/children-with-complex-needs-program<br>https://services.princeedwardisland.ca/en/service/children-complex-needs-program-referral/ |
+| 448 | pe-coach | COACH Program (Caring for Older Adults in the Community and at Home) | 2026-12 | false | 28 | https://www.princeedwardisland.ca/en/information/health-pei/caring-for-older-adults-in-the-community-and-at-home-coach-program |
+| 449 | pe-dental-care | Provincial Dental Care Program | 2026-12 | false | 28 | https://www.princeedwardisland.ca/en/information/health-pei/provincial-dental-care-program |
+| 450 | pe-family-health-benefit | Family Health Benefit Drug Program | 2026-12 | false | 28 | https://www.princeedwardisland.ca/en/information/health-and-wellness/family-health-benefit-drug-program |
+| 451 | pe-family-housing | Family Housing Program | 2026-12 | false | 28 | https://www.princeedwardisland.ca/en/service/family-housing |
+| 452 | pe-financial-assistance-drug | Financial Assistance Drug Program | 2026-12 | false | 28 | https://www.princeedwardisland.ca/en/information/health-and-wellness/financial-assistance-drug-program |
+| 453 | pe-home-care | Home Care Program | 2026-12 | false | 28 | https://www.princeedwardisland.ca/en/information/health-pei/home-care-program |
+| 454 | pe-seniors-housing | Seniors Housing Program | 2026-12 | false | 28 | https://www.princeedwardisland.ca/en/service/seniors-housing |
+| 455 | pe-seniors-property-tax-deferral | Seniors Property Tax Deferral Program | 2026-12 | false | 28 | https://www.princeedwardisland.ca/en/information/finance-and-affordability/seniors-property-tax-deferral-program |
+| 456 | pe-severe-permanent-disability-benefit | Severe Permanent Disability Benefit | 2026-12 | false | 28 | https://www.princeedwardisland.ca/en/information/workforce-advanced-learning-and-population/severe-permanent-disability-benefit |
+| 457 | pe-social-assistance | Social Assistance Program | 2026-12 | false | 28 | https://www.princeedwardisland.ca/en/information/social-development-and-seniors/social-assistance-program |
+| 458 | qc-aides-auditives | Programme d'aides auditives | 2026-12 | false | 28 | https://www.ramq.gouv.qc.ca/fr/citoyens/programmes-aide/aides-auditives |
+| 459 | qc-aides-visuelles | Programme d'aides visuelles | 2026-12 | false | 28 | https://www.ramq.gouv.qc.ca/fr/citoyens/programmes-aide/aides-visuelles |
+| 460 | qc-pefsad | Programme d'exonération financière pour les services d'aide à domicile | 2026-12 | false | 28 | https://www.ramq.gouv.qc.ca/fr/citoyens/programmes-aide/aide-a-domicile |
+| 461 | qc-protheses-oculaires | Programme de prothèses oculaires | 2026-12 | false | 28 | https://www.ramq.gouv.qc.ca/fr/citoyens/programmes-aide/protheses-oculaires-oeil-artificiel |
+| 462 | qc-services-dentaires | Services dentaires couverts par la RAMQ | 2026-12 | false | 28 | https://www.ramq.gouv.qc.ca/fr/citoyens/assurance-maladie/services-dentaires |
+| 463 | qc-services-optometriques | Services optométriques couverts par la RAMQ | 2026-12 | false | 28 | https://www.ramq.gouv.qc.ca/fr/citoyens/assurance-maladie/services-optometriques |
+| 464 | squamish-recreation-access | Recreation Access Program (Squamish) | 2026-12 | false | 28 | https://squamish.ca/rec/<br>https://squamish.ca/assets/000-Recreation-Services/000_Forms/RAP-form_-2026-v2.pdf |

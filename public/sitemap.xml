@@ -556,6 +556,11 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://abilityfinder.ca/guides/bc-cy-disability-supplement</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://abilityfinder.ca/guides/bc-at-home-medical</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>

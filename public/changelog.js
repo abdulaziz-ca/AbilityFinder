@@ -1,5 +1,13 @@
 /* Public record of material catalog and guide changes. Keep newest entries first. */
 const DATA_CHANGELOG = [
+  { date: "2026-12-29", text: "New guide: B.C. Children and Youth Disability Supplement. Families can get ready now for payments that start in July 2027." },
+  { date: "2026-12-29", text: "British Columbia's pages disagree about when extended therapy funding ends, so our guide now shows both.",
+    revision: 27,
+    changes: [
+      { recordId: "bc-at-home-saet", kind: "deadline", summary: "Shows that official pages disagree about whether the therapy funding is ending." },
+      { recordId: "bc-at-home-medical", kind: "coverage", summary: "Added that access to medical equipment and supplies will not change." },
+    ],
+  },
   { date: "2026-12-29", text: "British Columbia extended Autism Funding. It is open to new applications until further notice, so we removed the old end date.",
     revision: 26,
     changes: [

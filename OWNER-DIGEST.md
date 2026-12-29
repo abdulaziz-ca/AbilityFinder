@@ -6,6 +6,22 @@ Each entry: **Shipped** (commit + live version) · **Verified how** · **Decisio
 
 > Dates corrected 2026-10-16: earlier headings counted work sessions as days and ran ahead of the calendar. They now follow the real commit dates.
 
+## 2026-12-29 — New guide: BC Children and Youth Disability Supplement (`?v=268`)
+
+### Added
+- A guide for BC's new monthly payment: up to $6,000 a year per child, starting July 2027. There is no application, but the child needs
+  the Disability Tax Credit and the family needs to file a 2026 tax return.
+- It shows as "almost" for BC families, because payments have not started. It is not counted in any money total.
+
+### Fixed
+- Therapy funding (SAET): BC's March 2026 guide says it ends March 31, 2027, and its December 23 page says it will continue. We now show
+  both, and no longer mark it as ended on that date.
+- At Home medical: added that access to equipment and supplies will not change.
+
+### Still open
+- BC says its new disability programs are under review. Re-read these pages often until it is done.
+- July 2027: check that supplement payments started.
+
 ## 2026-12-29 — BC Autism Funding is still open (`?v=267`)
 
 ### Fixed
@@ -17,8 +33,7 @@ Each entry: **Shipped** (commit + live version) · **Verified how** · **Decisio
 - Read from BC's own pages, updated December 23, 2026. One BC page (autism travel, April 2026) still has the old date.
 
 ### Still open
-- The new BC Children and Youth Disability Supplement (up to $6,000 a year per child, first payments July 2027) is not on the site.
-- SAET and At Home still show March 2027, because BC's At Home page still does. Re-check soon.
+- The new BC Children and Youth Disability Supplement was not on the site yet. Added in v268.
 
 ## 2026-12-29 — Help with late or wrong payments (`?v=266`)
 

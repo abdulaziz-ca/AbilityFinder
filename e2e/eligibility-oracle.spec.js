@@ -196,8 +196,9 @@ test.describe("eligibility oracle", () => {
     // Tax Credit), PEI Dental Care (active Health Card plus income or assistance) and
     // PEI Autism Funding (enrolment, and adult support for school-age children).
     // PEI hearing aid rebate also requires a 50 dB audiogram and financial review.
+    // 189 since 2026-12-29: the B.C. Children and Youth Disability Supplement was added.
     expect(results.filter(r => r.status === "ready")).toHaveLength(275);
-    expect(results.filter(r => r.status === "almost")).toHaveLength(188);
+    expect(results.filter(r => r.status === "almost")).toHaveLength(189);
   });
 
   test("every program's best-case persona lands on its specified outcome", async ({ page }) => {

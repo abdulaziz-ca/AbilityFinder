@@ -3128,6 +3128,14 @@ const REQS = {
     unmet: "Disability assistance depends on the ministry's own family-unit income and asset test. Exempt asset limits are \$100,000 for a single person, couple or family where one person has the PWD designation, and \$200,000 for a couple where both adults have the designation.",
     action: { text: "Review disability assistance eligibility", url: "https://www2.gov.bc.ca/gov/content/family-social-supports/services-for-people-with-disabilities/disability-assistance" },
   },
+  bcDisabilitySupplement: {
+    short: "Check family income limits and yearly tax filing",
+    who: ["you"],
+    met: () => false,
+    fixed: false,
+    unmet: "Payments begin in July 2027. The CRA will use your 2026 tax return to check your family income, so file on time. For one eligible child, the supplement stops at a family income of about $200,000.",
+    action: { text: "Read how the supplement works", url: "https://www2.gov.bc.ca/gov/content/health/managing-your-health/child-behaviour-development/support-needs/financial-supports/disability-supplement" },
+  },
   bcCydbIntake: {
     met: () => false,
     fixed: false,

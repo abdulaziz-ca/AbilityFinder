@@ -700,6 +700,7 @@ const BENEFIT_VALUES = {
   "bc-medical-equipment-devices": { kind: "coverage", excludeFromEstimate: true, note: "pre-approved medical equipment at ministry rates" },
   "bc-medical-transportation": { kind: "coverage", excludeFromEstimate: true, note: "essential medical travel costs" },
   "bc-at-home-medical": { kind: "coverage", excludeFromEstimate: true, note: "per-item equipment, therapy, dental/optical, PharmaCare Plan F" },
+  "bc-cy-disability-supplement": { kind: "cash", excludeFromEstimate: true, annualMax: 6000, monthlyMax: 500, note: "per eligible child, income-tested; first payments July 2027" },
   "bc-at-home-saet": { kind: "coverage", excludeFromEstimate: true, note: "OT/PT/speech therapy (<=$5,760/yr each)" },
   "bc-bus-pass": { kind: "discount", excludeFromEstimate: true, note: "no annual fee for PWD; $45/yr low-income seniors" },
   "handydart-translink": { kind: "discount", excludeFromEstimate: true, note: "1-zone fare door-to-door transit" },
@@ -791,9 +792,6 @@ const BENEFIT_DATES = {
   ],
   "ssah": [
     { kind: "deadline", date: "2027-03-31", label: "Claim 2025–26 funding by", text: "Funding received between April 1, 2025 and March 31, 2026 must be claimed by March 31, 2027." },
-  ],
-  "bc-at-home-saet": [
-    { kind: "ends", date: "2027-03-31", label: "SAET available until", text: "SAET stays available until March 31, 2027, or until your child transitions, whichever comes first." },
   ],
   "leduc-subsidies": [
     { kind: "opens", date: "2027-01", label: "Recreation program reopens", text: "Leduc listed January 2027 for new Recreation Assistance Program applications." },
@@ -1366,6 +1364,7 @@ const BENEFIT_META = {
   "bc-medical-equipment-devices": { difficulty: 4, effort: "Prescription, assessment and supplier quote before purchase", wait: "Varies with assessments and pre-approval" },
   "bc-at-home-medical": { difficulty: 4, effort: "Application + functional assessment and medical records", wait: "Not published — ask the program" },
   "bc-supported-child-development": { difficulty: 2, effort: "Contact the local program for intake", wait: "Varies by community and available services" },
+  "bc-cy-disability-supplement": { difficulty: 1, effort: "Automatic after DTC + tax return", wait: "First payments July 2027" },
   "bc-at-home-saet": { difficulty: 3, effort: "AHP enrolment + therapy request", wait: "Varies with assessment and local capacity" },
   "bc-clbc": { difficulty: 4, effort: "Eligibility request + diagnostic and adaptive-function records", wait: "Not published — ask your local CLBC office" },
   "bc-csg-students-disabilities": { difficulty: 2, effort: "StudentAid BC application + disability verification", wait: "With your student-aid assessment" },
@@ -1529,6 +1528,10 @@ const BENEFIT_EXTRA = {
       { q: "What is the $150 supplement?", a: "Starting in fall 2026, eligible recipients may receive a separate fixed $150 lump sum toward the cost of obtaining the DTC. You do not apply for it separately." },
     ],
     related: ["dtc", "aish", "adap"],
+  },
+  "bc-cy-disability-supplement": {
+    faqs: [{ q: "Do I need to apply?", a: "Not for the supplement. Your child needs the Disability Tax Credit, and you need to file your taxes. The CRA does the rest." }],
+    related: ["dtc", "bc-cy-disability-benefit", "child-disability-benefit", "bc-family-benefit"],
   },
   "child-disability-benefit": {
     faqs: [{ q: "Do I apply separately?", a: "No — once your child has the DTC and you receive the Canada Child Benefit, it's added automatically." }],
@@ -6870,6 +6873,58 @@ const BENEFITS = [
     }
   },
   {
+    "id": "bc-cy-disability-supplement",
+    "name": "B.C. Children and Youth Disability Supplement",
+    "level": "British Columbia",
+    "category": "Money (for parents)",
+    "amount": "Up to $6,000 a year per child ($500 a month), based on family income. First payments begin July 2027",
+    "summary": "A new monthly payment for middle- and low-income families raising a child approved for the Disability Tax Credit. It starts in July 2027.",
+    "requires": ["bc", "child", "dtc", "bcDisabilitySupplement"],
+    "eligibility": {
+      "mode": "all",
+      "items": [
+        "Your child is approved for the federal Disability Tax Credit (DTC).",
+        "Your family income is within the limits.",
+        "You file your tax return every year.",
+      ],
+    },
+    "requiresNote": "Your child is approved for the federal Disability Tax Credit, your family income is within the limits, and you file your tax return every year.",
+    "note": "There is no separate application. If your child does not have the Disability Tax Credit yet, apply for it now. Payments will not be backdated for a child approved after July 2027. BC said in December 2026 that its new disability programs are under review, so check the official page.",
+    "applyText": "Read how the supplement works",
+    "applyUrl": "https://www2.gov.bc.ca/gov/content/health/managing-your-health/child-behaviour-development/support-needs/financial-supports/disability-supplement",
+    "source": "https://www2.gov.bc.ca/gov/content/health/managing-your-health/child-behaviour-development/support-needs/financial-supports/disability-supplement",
+    "detail": {
+      "about": "The CRA will pay it with your Canada Child Benefit. The amount goes down as family income goes up. You can use it for any cost of raising your child, with no receipts.",
+      "coversList": {
+        "lead": "BC gives these yearly examples for one eligible child:",
+        "items": [
+          "Family income of $50,000: $6,000 a year ($500 a month).",
+          "Family income of $100,000: $4,000 a year ($333.33 a month).",
+          "Family income of $180,000: $800 a year ($66.67 a month).",
+          "Families with more than one eligible child can get more, and can earn more before it stops.",
+        ],
+      },
+      "steps": [
+        "Check that your child is approved for the Disability Tax Credit. If not, apply to the CRA with form T2201. You can apply at any time of year.",
+        "File your 2026 tax return on time. It sets the payments for July 2027 to June 2028.",
+        "Make sure the CRA has your B.C. address and direct deposit details.",
+        "If you qualify, the CRA pays you automatically from July 2027.",
+      ],
+      "documents": [
+        "Your child's Disability Tax Credit approval",
+        "Your 2026 tax return, and your spouse or partner's if you have one",
+      ],
+      "tips": [
+        "BC says the tax credit takes 10 to 15 weeks to process, so apply early.",
+        "For one eligible child, the supplement stops at a family income of about $200,000. For two, it is about $350,000.",
+        "Income here means adjusted family net income from your tax return.",
+        "You can get this and the B.C. Children and Youth Disability Benefit. One does not block the other.",
+      ],
+      "time": "First payments begin July 2027",
+      "phone": "CRA benefits: 1-800-387-1193",
+    },
+  },
+  {
     "id": "bc-at-home-medical",
     "needsPractitioner": true,
     "name": "At Home Program: Medical Benefits",
@@ -6888,7 +6943,7 @@ const BENEFITS = [
       ],
     },
     "requiresNote": "Your child is 17 or younger, is a BC resident enrolled in the Medical Services Plan, and lives at home with a parent or guardian or with an Extended Family Program caregiver. Medical-benefit routes are alternatives: assessed dependence in at least three of eating, dressing, toileting and washing; eligibility for Nursing Support Services direct nursing care, without an eligibility assessment; or a palliative condition with life expectancy of up to six months as indicated by a physician or nurse practitioner, without an eligibility assessment.",
-    "note": "Benefits last until the last day of the month your child turns 18. PharmaCare Plan F coverage ends the same day. Start the adult disability assistance application about six months before that birthday. Young people in the program get a streamlined route into it. New families can still apply until March 2027.",
+    "note": "Benefits last until the last day of the month your child turns 18. PharmaCare Plan F coverage ends the same day. Start the adult disability assistance application about six months before that birthday. Young people in the program get a streamlined route into it. BC lists March 2027 as the last month for new families to apply. It also says access to equipment and supplies will not change.",
     "applyText": "See eligibility and apply",
     "applyUrl": "https://www2.gov.bc.ca/gov/content/health/managing-your-health/child-behaviour-development/support-needs/complex-health-needs/at-home-program/at-home-program-eligibility",
     "source": "https://www2.gov.bc.ca/gov/content/health/managing-your-health/child-behaviour-development/support-needs/complex-health-needs/at-home-program",
@@ -6938,7 +6993,7 @@ const BENEFITS = [
       "atHomeProgram"
     ],
     "requiresNote": "School-aged children and youth enrolled in the At Home Program",
-    "note": "Children enrolled in and still eligible for the At Home Program transition first to the new B.C. Children and Youth Disability Benefit during the April 2026–March 2027 phase. Therapies remain an approved use of the new benefit. SAET stays available until March 31, 2027, or until your child transitions, whichever comes first. All SAET authorizations are being updated to match that end date. New families are told to keep using the current pathways for now. The new benefit is fully operational provincewide from April 1, 2027. Ask AHP Medical Benefits which stream applies to your child.",
+    "note": "Children enrolled in and still eligible for the At Home Program transition first to the new B.C. Children and Youth Disability Benefit during the April 2026–March 2027 phase. Therapies remain an approved use of the new benefit. BC's guide says SAET ends March 31, 2027, or earlier if your child moves to the new benefit. BC's December 2026 update says SAET will continue to be available. New families can keep using the current pathways for now. Ask AHP Medical Benefits which stream applies to your child.",
     "applyText": "Request through AHP Medical Benefits",
     "applyUrl": "https://www2.gov.bc.ca/gov/content/health/managing-your-health/child-behaviour-development/support-needs/complex-health-needs/at-home-program/medical-benefits",
     "source": "https://www2.gov.bc.ca/assets/gov/family-and-social-supports/children-teens-with-support-needs/at_home_program_guide.pdf",
@@ -25353,10 +25408,14 @@ const BENEFIT_STATUS = {
     source: "https://www2.gov.bc.ca/gov/content/health/managing-your-health/child-behaviour-development/support-needs/complex-health-needs/at-home-program", verified: "2026-07", // Inherited DATA_VERIFIED_MONTH; no individual review recorded.
   },
   "bc-at-home-saet": {
-    kind: "closing", text: "Available until March 31, 2027, or until your child moves to the new benefit", until: "2027-03-31",
-    after: { kind: "replaced", text: "SAET ended by March 31, 2027. Check eligibility for therapy under the new benefit:" },
-    replacedBy: "bc-cy-disability-benefit",
-    source: "https://www2.gov.bc.ca/assets/gov/family-and-social-supports/children-teens-with-support-needs/at_home_program_guide.pdf", verified: "2026-10",
+    kind: "info", text: "One BC guide says SAET ends March 31, 2027. A December 2026 update says it will continue.", until: "2027-03-31",
+    after: { kind: "info", text: "BC pages gave different answers about when SAET ends. Ask Medical Benefits if it is still open." },
+    source: "https://www2.gov.bc.ca/gov/content/health/managing-your-health/child-behaviour-development/support-needs/faq-families-eligible-for-autism-funding", verified: "2026-12",
+  },
+  "bc-cy-disability-supplement": {
+    kind: "info", text: "First payments begin July 2027", until: "2027-07",
+    after: { kind: "info", text: "First payments were due to begin July 2027. Check the official page." },
+    source: "https://www2.gov.bc.ca/gov/content/health/managing-your-health/child-behaviour-development/support-needs/financial-supports/disability-supplement", verified: "2026-12",
   },
   "waterloo-ontario-renovates": {
     kind: "info", text: "Listed 2026 dates have passed; the Region takes applications year-round. Ask about 2027 funding.", until: "2027-12-31",
@@ -25789,6 +25848,7 @@ const BENEFIT_VERIFIED = {
   "bc-fnha-health-benefits": "2026-10", // re-verified 2026-10-19 (full audit; fresh official snapshot, research/2026-10-full-audit/rv)
   "victoria-life": "2026-10", // re-verified 2026-10-19 (full audit; fresh official snapshot, research/2026-10-full-audit/rv)
   "bc-sales-tax-credit": "2026-10", // re-verified 2026-10-19 (full audit; fresh official snapshot, research/2026-10-full-audit/rv)
+  "bc-cy-disability-supplement": "2026-12", // new 2026-12-29 from the official page and BC's guide for current recipients
   "bc-at-home-saet": "2026-10", // re-verified 2026-10-19 (full audit round 2; official secondary pages, research/2026-10-full-audit/rv)
   "pdd": "2026-10", // re-verified 2026-10-19 (full audit round 2; official secondary pages, research/2026-10-full-audit/rv)
   "parking-placard": "2026-10", // re-verified 2026-10-19 (full audit round 2; official secondary pages, research/2026-10-full-audit/rv)

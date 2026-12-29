@@ -27,6 +27,7 @@ function loadDataForTest() {
 const BC_VALUE_IDS = [
   "bc-disability-assistance-pwd",
   "bc-cy-disability-benefit",
+  "bc-cy-disability-supplement",
   "bc-monthly-nutritional-supplement",
   "bc-autism-funding-under-6",
   "bc-autism-funding-6-18",
@@ -87,8 +88,8 @@ const ALLOWED_KINDS = new Set([
 
 const { BENEFITS, BENEFIT_VALUES } = loadDataForTest();
 
-test("all 48 BC benefits have typed structured values", () => {
-  assert.equal(BC_VALUE_IDS.length, 48);
+test("all 49 BC benefits have typed structured values", () => {
+  assert.equal(BC_VALUE_IDS.length, 49);
   const benefitIds = new Set(BENEFITS.map((benefit) => benefit.id));
 
   for (const id of BC_VALUE_IDS) {
@@ -132,6 +133,7 @@ test("BC StudentAid entries match their federal equivalents", () => {
 test("specific verified BC figures are preserved exactly", () => {
   assert.equal(BENEFIT_VALUES["bc-disability-assistance-pwd"].monthlyMax, 1535.5);
   assert.equal(BENEFIT_VALUES["bc-cy-disability-benefit"].annualMax, 17000);
+  assert.equal(BENEFIT_VALUES["bc-cy-disability-supplement"].annualMax, 6000);
   assert.equal(BENEFIT_VALUES["bc-autism-funding-under-6"].annualMax, 22000);
   assert.equal(BENEFIT_VALUES["bc-autism-funding-6-18"].annualMax, 6000);
   assert.equal(BENEFIT_VALUES["bc-access-grant-students-disabilities"].annualMax, 1560);

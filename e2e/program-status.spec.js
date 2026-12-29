@@ -72,14 +72,14 @@ test('a static guide refreshes its build-time badge on the visitor clock', async
   await expect(page.locator('.status-info')).toContainText('Applications were due to open April 1, 2027');
 });
 
-test('SAET links to the successor only after the transition', async ({ page }) => {
+// Until December 2026 this checked a firm end and a successor link. BC's pages now
+// disagree about the end, so no date may turn SAET into "ended" or "replaced".
+test('SAET shows both official answers and is never shown as ended', async ({ page }) => {
   await page.clock.setFixedTime(january);
   await page.goto('/guides/bc-at-home-saet.html');
-  await expect(page.locator('.status-closing')).toBeVisible();
-  await expect(page.locator('.status-badge a')).toBeHidden();
+  await expect(page.locator('.status-info')).toContainText('will continue');
   await page.clock.setFixedTime(new Date('2027-04-01T12:00:00-04:00'));
   await page.reload();
-  const link = page.locator('.status-replaced a');
-  await expect(link).toBeVisible();
-  await expect(link).toHaveAttribute('href', '/guides/bc-cy-disability-benefit');
+  await expect(page.locator('.status-info')).toContainText('Ask Medical Benefits');
+  await expect(page.locator('.status-closing, .status-ended, .status-replaced')).toHaveCount(0);
 });

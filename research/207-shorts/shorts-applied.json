@@ -538,6 +538,11 @@
     "who": ["you"],
     "reason": "Batch five isolates the age boundary; full wording preserves the last day of the nineteenth birthday month"
   },
+  "bcDisabilitySupplement": {
+    "short": "Check family income limits and yearly tax filing",
+    "who": ["you"],
+    "reason": "New program 2026-12-29; income figure and July 2027 start stay in the full wording"
+  },
   "bcCydbIntake": {
     "short": null,
     "who": null,
