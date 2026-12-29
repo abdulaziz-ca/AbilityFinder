@@ -5,6 +5,8 @@ const { gotoReady } = require("./app-ready");
 // Landing v2.1: the catalog explorer reads the real index, demos can be paused,
 // and topic cards open the catalog on that topic.
 test("catalog explorer filters by province and topic and opens a guide that returns home", async ({ page }) => {
+  // Hold the page still: on a busy runner a click can land mid smooth-scroll and do nothing.
+  await page.emulateMedia({ reducedMotion: "reduce" });
   await gotoReady(page);
   const explorer = page.locator(".v2-explore");
   await expect(page.locator(".eyebrow").first()).toHaveText(/Canada-wide/);

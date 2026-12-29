@@ -583,6 +583,9 @@ test("the app fails visible with clean defaults when IndexedDB is unavailable", 
 test("a stale second tab cannot overwrite newer wizard state", async ({ page, context }) => {
   await deleteAppStorage(page);
   const stale = await context.newPage();
+  // Hold the page still: on a busy runner a click can land mid smooth-scroll and do nothing.
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await stale.emulateMedia({ reducedMotion: "reduce" });
   const errors = [];
   collectPageErrors(stale, errors);
   await stale.goto("/");

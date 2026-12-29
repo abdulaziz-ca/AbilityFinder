@@ -72,6 +72,8 @@ test("saved submitted-on dates are cleaned: no future, malformed, unknown-progra
 });
 
 test("starting points ask before clearing work, resume at the first open question, and explain a move", async ({ page }) => {
+  // Hold the page still: on a busy runner a click can land mid smooth-scroll and do nothing.
+  await page.emulateMedia({ reducedMotion: "reduce" });
   await gotoReady(page);
   // With saved work, dismissing the prompt keeps everything.
   await page.evaluate(() => { answers = { ...BLANK(), forWho: "self", province: "AB" }; progress = { dtc: "saved" }; setState("landing"); });
