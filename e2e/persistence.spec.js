@@ -532,6 +532,9 @@ for (const persona of personas) {
       { view: "dtc-prep" },
       { view: "grants" },
       { view: "organizations" },
+      { view: "applications" },
+      { view: "backup" },
+      { view: "summary" },
       { view: "help", helpTopic: "dtc", helpReturnStep: 4 },
     ]) {
       await page.evaluate(async ({ answers, viewState }) => {

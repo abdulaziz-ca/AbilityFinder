@@ -165,8 +165,10 @@
         "Self-employment income is averaged over the year.",
         "Work-Related Benefit: up to $100 a month for each eligible family member.",
         "Start-up costs: up to $500 in a 12-month period for each eligible family member.",
-        "Disability work costs: up to $1,000 a month can be deducted.",
-        "Child care: licensed care in full. Unlicensed care up to $600 per child in a 12-month period.",
+        "Disability work costs: deduct up to $1,000 each month you report earnings. Get approval first. You cannot claim costs if you can get other funding.",
+        "Each month you report earnings, deduct licensed child care in full or up to $600 per child for unlicensed care.",
+        "You cannot claim care if you can get other funding or the caregiver is a family member on your income support.",
+        "Up-front child care: you may get the full cost of licensed care or up to $600 per child in 12 months for unlicensed care.",
         "Leaving for work: a $500 Employment Transition Benefit may be paid once in 12 months.",
       ], [tel("ServiceOntario: 1-888-789-4199", "18887894199")], [guide("ODSP guide", "odsp"), guide("ODSP employment supports guide", "on-odsp-employment-supports")], [
         onSrc("Ontario: working and earning on ODSP", "page/working-and-earning-ontario-disability-support-program"),
@@ -184,7 +186,7 @@
         rows: facts([
           ["Solidarité sociale : 200 $ par mois (un adulte) ou 300 $ par mois (deux adultes), en revenus de travail nets (règlement à jour au 1er septembre 2026).", "Revenu de base : 16 536 $ par année, par adulte (2027)."],
           ["Solidarité sociale : l’excédent est retiré de la prestation. Un supplément de 25 % de l’excédent est ajouté si au moins 1 $ par mois de prestation reste à verser.", "Revenu de base : chaque dollar au-dessus de 16 536 $ par année réduit la prestation de l’année suivante de 55 cents."],
-          ["Solidarité sociale : avisez le ministère avec diligence de tout changement. Aucune date fixe n’est publiée.", "Revenu de base : transmettez votre déclaration de revenus au plus tard le 31 octobre de chaque année."],
+          ["Solidarité sociale : avisez le ministère avec diligence de tout changement. Aucune date fixe n’est publiée.", "Revenu de base : au plus tard le 31 octobre de chaque année, envoyez au ministre votre déclaration de revenus de l’année précédente. Joignez celle de votre conjoint, si vous en avez un.", "Pour chaque personne qui n’a pas produit de déclaration, envoyez plutôt un état assermenté de ses revenus de cette année-là, selon les consignes du ministre.", "Si la violence de votre conjoint envers vous ou un enfant à charge vous empêche de joindre ses documents, vous pouvez déclarer vous-même ses revenus sous serment.", "Le ministre peut réduire votre revenu de base si les documents manquent."],
           ["Solidarité sociale : les services dentaires et pharmaceutiques peuvent continuer jusqu’à 48 mois consécutifs, à certaines conditions.", "Revenu de base : pendant que vous le recevez, vous pouvez garder votre carnet de réclamation. La règle après une sortie due au travail n’est pas publiée."],
           ["Solidarité sociale : aucun retour accéléré n’est nommé sur les pages lues.", "Revenu de base : vous pouvez demander une réadmission. La condition des 66 mois n’est plus requise. Aucune limite de temps n’est indiquée."],
         ], WORK_ROWS_FR),
@@ -399,7 +401,7 @@
         ],
         provinces: by({
           AB: ["Alberta ID card, at a registry agent. Government fee $10 a year, up to $50 for 5 years, plus a service charge of $6.30 to $9.45.", "Replacement: $20 plus $13.65. It arrives by mail within 3 weeks."],
-          BC: ["B.C. Identification card, at an ICBC office. $35 new. $15 to renew, replace, or if you are 65 or older.", "Renewal is free on income or disability assistance. On assistance? Ask your worker about the identification supplement."],
+          BC: ["B.C. Identification card, at an ICBC office. $35 new. No charge if you give up your driver’s licence by choice. This does not apply if you surrender it for not meeting licence cancellation or driving prohibition requirements. $15 to renew, replace, or if you are 65 or older.", "Renewal is free on income or disability assistance. On assistance? Ask your worker about the identification supplement."],
           SK: ["SGI photo ID, at a motor licence issuer. The first card is free if you never had one or a licence. Renewal $15.", "A replacement is free. Free at 65 or older. It can take up to 2 weeks."],
           MB: ["Manitoba Identification Card, at an Autopac agent. $20, or $10 to replace. The fee may be waived: ask.", "It is mailed within 10 business days."],
           ON: ["Ontario Photo Card, at ServiceOntario. Age 16 or older with no driver’s licence. $35, or $10 to replace.", "It is mailed within 4 to 6 weeks."],
@@ -784,15 +786,15 @@
       },
       {
         id: "disagree", heading: "If you disagree", kind: "list",
-        body: ["You have 30 days from when you are told. You can ask for more time."],
+        body: ["Notify the Appeals Secretariat in writing within 30 days of notice of the decision and your right to appeal. You can ask for more time."],
         items: [
           "A medical refusal for AISH cannot be appealed.",
           "Moving your file from AISH to ADAP cannot be appealed.",
           "An ADAP medical refusal can be appealed to the Medical Appeal Panel.",
           "Not being sent to the AISH panel can be appealed there too.",
           "Many money and general eligibility decisions, for both programs, go to the Citizen’s Appeal Panel.",
-          "Send new evidence before you file the appeal. After you file, the program does not consider it.",
-          "You also have 12 months from the first decision to give more information without an appeal.",
+          "Send new evidence before you file the appeal. The program cannot consider it while you appeal.",
+          "If your application was denied, you have 12 months from notice of the first decision to send more information. You cannot do this while an appeal is underway. The same deadline applies if you withdraw your appeal. After that, you must apply again.",
         ],
         more: { summary: "Other limits and free help", lines: [
           "Decisions about work duties and other client responsibilities cannot be appealed.",
@@ -904,7 +906,7 @@
           { id: "t4a-p", text: "T4A(P): CPP or QPP payments, including disability (box 16)." },
           { id: "t4a-oas", text: "T4A(OAS): Old Age Security. The GIS supplement is in box 21." },
           { id: "t4a", text: "T4A: pensions and other income. RDSP income is in box 131." },
-          { id: "t5007", text: "T5007: social assistance or workers’ compensation. Enter any T5007 you received." },
+          { id: "t5007", text: "T5007: social assistance or workers’ compensation. For social assistance, if you lived with your spouse or common-law partner, the one with the higher net income reports all the payments. If your net incomes are the same, the person named on the slip reports them. This rule does not apply to workers’ compensation." },
           { id: "t4e", text: "T4E: Employment Insurance." },
           { id: "medical-receipts", text: "Medical receipts and prescriptions." },
           { id: "support-receipts", text: "Receipts for disability supports and home accessibility work." },
@@ -913,7 +915,7 @@
         ],
         more: { summary: "No slip for the Canada Disability Benefit", lines: [
           "No tax slip is issued for Canada Disability Benefit payments. They are not taxable.",
-          "Social assistance and workers’ compensation are usually not taxed, but you still report them.",
+          "Social assistance and workers’ compensation are usually not taxed, but generally must be reported.",
         ] },
         sources: [
           ret("CRA: CPP and QPP benefits", "personal-income/line-114-cpp-qpp-benefits"),

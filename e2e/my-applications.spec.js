@@ -141,3 +141,32 @@ test("fits 320px with 44px targets, and follow-ups download", async ({ page }) =
   await page.locator("#appsRemind").click();
   expect((await download).suggestedFilename()).toBe("abilityfinder-reminders.ics");
 });
+
+test("a form-help link lands on its section after a province's records download", async ({ page }) => {
+  await gotoReady(page);
+  await page.evaluate(async () => {
+    await ensurePacks(["AB"]);
+    setStage("cpp-disability", "gathering");
+    answers.province = null;
+    await saveState();
+  });
+  await page.route("**/data-pack-AB.js*", async (route) => {
+    await new Promise((done) => setTimeout(done, 500));
+    await route.continue();
+  });
+  await gotoReady(page, "/?view=applications");
+  await page.locator('.apps-card [data-apps-free="forms"]').click();
+  await expect(page.locator('.detail .free-help [data-fh="forms"] h3')).toBeFocused();
+});
+
+test("a date past the storage limit shows a message", async ({ page }) => {
+  await page.clock.setFixedTime(new Date("2026-12-28T12:00:00"));
+  await gotoReady(page);
+  await page.evaluate(async () => { await ensurePacks(["AB"]); setStage("parking-placard", "approved"); setState("applications"); });
+  const card = page.locator('[data-app="parking-placard"]');
+  const date = card.locator("[data-renew-date]");
+  await expect(date).toHaveAttribute("max", "2056-12-28");
+  await date.fill("2056-12-31");
+  await expect(card.locator(".renew-status")).toHaveText("Enter a value between 2000-01-01 and 2056-12-28.");
+  await expect(date).toHaveAttribute("aria-invalid", "true");
+});

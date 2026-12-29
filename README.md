@@ -35,7 +35,8 @@ Two opt-in actions contact the Worker:
 - `/api/ask` receives the entire current in-memory conversation, up to 20 messages.
 - `/api/feedback` receives the submitted feedback form.
 
-Clearing site data or the browser profile removes local progress.
+Clearing site data or the browser profile removes local progress, not downloaded backups.
+You can save a backup in your browser and open it on another device. We never receive it.
 
 ## Run locally
 

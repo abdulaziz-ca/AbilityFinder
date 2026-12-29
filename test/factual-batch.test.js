@@ -152,7 +152,9 @@ test("batch four: document exceptions, hedges and processing periods stay explic
   assert.match(handy.detail.time, /4 to 6 weeks/);
   assert.match(BENEFIT_META[handy.id].wait, /4 to 6 weeks/);
   const local = benefitById("local-supports");
-  assert.match(local.detail.about, /In most of Canada.*excluding statutory holidays/);
+  // BC 211 pages read 2026-12-28: "9am-9pm, 7 days a week (incl. holidays)"
+  // (research/2026-12-free-help/helpers.json, snapshots/bc211-contact.txt).
+  assert.match(local.detail.about, /In most of Canada.*9 a\.m\. to 9 p\.m\., every day, including holidays/);
   assert.equal(typeof local.applyUrl, "function");
   assert.equal(typeof local.source, "function");
   assert.equal(local.applyUrl({ province: "other" }), "https://211.ca/");

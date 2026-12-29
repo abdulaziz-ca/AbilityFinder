@@ -83,7 +83,7 @@
   ];
   const A11Y_KEYS = ["spacing", "contrast", "links", "guide", "motion"];
   const HELP_TOPICS = ["disabilities", "documentation", "autismAssessment", "functionalNeeds", "msp", "bcAssistance", "circumstances", "dtc", "free-help"];
-  const VIEWS = new Set(["landing", "wizard", "results", "browse", "detail", "privacy", "about", "coverage", "support", "updates", "help", "accessibility", "professionals", "partner-overview", "impact", "dtc-prep", "grants", "organizations", "applications", "topic"]);
+  const VIEWS = new Set(["landing", "wizard", "results", "browse", "detail", "privacy", "about", "coverage", "support", "updates", "help", "accessibility", "professionals", "partner-overview", "impact", "dtc-prep", "grants", "organizations", "applications", "backup", "summary", "topic"]);
   const BROWSE_LEVELS = new Set(["all", "Federal", "Alberta", "British Columbia", "local"]);
   const BROWSE_THEMES = new Set(["all", "money", "health", "getting-around", "employment", "education", "family"]);
 
@@ -199,14 +199,20 @@
 
   // Renewal dates the person typed. One date field, matching the program's rule; a
   // tracked program only; anything else is dropped rather than guessed.
+  function renewalLimit(now = new Date()) {
+    const year = now.getFullYear() + 30;
+    const month = now.getMonth() + 1;
+    const day = Math.min(now.getDate(), new Date(year, month, 0).getDate());
+    return `${year}-${String(month).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
+  }
+
   function cleanRenewals(candidate, progress, validSelections = {}) {
     const plain = (value) => value && typeof value === "object" && !Array.isArray(value);
     const kinds = validSelections.renewalKinds;
     if (!plain(candidate) || !plain(kinds)) return {};
     const clean = {};
-    const now = new Date();
-    const maxYear = now.getFullYear() + 30;
-    const maxDate = `${maxYear}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
+    const maxDate = renewalLimit();
+    const maxYear = Number(maxDate.slice(0, 4));
     const own = (object, key) => Object.prototype.hasOwnProperty.call(object, key);
     Object.keys(progress).forEach((id) => {
       if (!own(candidate, id) || !own(kinds, id) || !plain(candidate[id])) return;
@@ -425,5 +431,5 @@
     }
   }
 
-  return { appendProgressLog, FACT_REGISTRY, cleanConfirmedFacts, confirmedGatePasses, cleanProgramChanges, StateChangeEmitter, buildPersistedState, restorePersistedState, sanitizeLegacyState };
+  return { renewalLimit, appendProgressLog, FACT_REGISTRY, cleanConfirmedFacts, confirmedGatePasses, cleanProgramChanges, StateChangeEmitter, buildPersistedState, restorePersistedState, sanitizeLegacyState };
 });

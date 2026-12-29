@@ -140,3 +140,13 @@ test("the static guide has the same section and links to the list", async ({ pag
   await noOverflow(page);
   expect(await smallTargets(page, ".free-help")).toEqual([]);
 });
+
+test("changing province says when no helper matches the filters", async ({ page }) => {
+  await gotoReady(page, "/?view=help&in=BC");
+  const area = page.locator(".freehelp-page .help-area");
+  await area.getByRole("button", { name: /^If you are refused \d+$/ }).click();
+  await area.getByRole("button", { name: /^Sign language \d+$/ }).click();
+  await expect(area.locator(".fh-none")).toBeHidden();
+  await area.locator("[data-fh-province]").selectOption("ON");
+  await expect(area.locator(".fh-none")).toHaveText(/No helper matches these filters/);
+});

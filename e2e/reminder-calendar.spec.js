@@ -266,9 +266,9 @@ test.describe("all-day reminder calendar dates", () => {
     for (const sample of cases) {
       const ics = await downloadIcs(page, sample.now);
       const recheck = eventWithUid(ics, "recheck-");
-      const followup = eventWithUid(ics, "followup-edmonton-fare-assistance-");
+      const followup = eventWithUid(ics, "followup-edmonton-fare-assistance@");
 
-      expect(recheck).toContain("UID:recheck-20270727@abilityfinder.ca");
+      expect(recheck).toContain("UID:recheck-benefits@abilityfinder.ca");
       expectAllDayDates(recheck, "20270727", "20270728");
       expect(recheck).toContain(`DTSTAMP:${sample.stamp}`);
       expect(followup).toContain(`DTSTAMP:${sample.stamp}`);
@@ -299,9 +299,9 @@ test.describe("all-day reminder calendar dates", () => {
 
     for (const sample of cases) {
       const ics = await downloadIcs(page, sample.now);
-      const followup = eventWithUid(ics, "followup-edmonton-fare-assistance-");
+      const followup = eventWithUid(ics, "followup-edmonton-fare-assistance@");
       expect(followup).toContain(
-        `UID:followup-edmonton-fare-assistance-${sample.start}@abilityfinder.ca`,
+        `UID:followup-edmonton-fare-assistance@abilityfinder.ca`,
       );
       expectAllDayDates(followup, sample.start, sample.end);
       expect(followup).toContain(`DTSTAMP:${sample.stamp}`);
@@ -313,9 +313,9 @@ test.describe("all-day reminder calendar dates", () => {
     await openEdmontonResults(page);
     const ics = await downloadIcs(page, new Date("2023-03-01T12:05:09-07:00"));
     const recheck = eventWithUid(ics, "recheck-");
-    const followup = eventWithUid(ics, "followup-edmonton-fare-assistance-");
+    const followup = eventWithUid(ics, "followup-edmonton-fare-assistance@");
 
-    expect(recheck).toContain("UID:recheck-20240229@abilityfinder.ca");
+    expect(recheck).toContain("UID:recheck-benefits@abilityfinder.ca");
     expectAllDayDates(recheck, "20240229", "20240301");
     expect(recheck).toContain("DTSTAMP:20230301T190509Z");
 

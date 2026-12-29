@@ -17,6 +17,20 @@
     return isoOf(new Date(y, m - 1, d + days));
   }
 
+  // Check on the day after the stated wait. For business days count only
+  // weekdays, plus three extra weekdays for holidays (not a holiday calendar).
+  function checkIn(sentOn, rule, fallbackDays) {
+    if (!sentOn || rule?.none) return null;
+    if (!rule) return fallbackDays > 0 ? addDays(sentOn, fallbackDays) : null;
+    if (rule.days) return addDays(sentOn, rule.days + 1);
+    const date = new Date(sentOn + "T12:00:00");
+    for (let left = rule.businessDays + 3; left > 0;) {
+      date.setDate(date.getDate() + 1);
+      if (date.getDay() % 6) left--;
+    }
+    return addDays(isoOf(date), 1);
+  }
+
   // Month-length safe: 31 May less three months is the last day of February.
   function inMonth(year, monthIndex, day) {
     const first = new Date(year, monthIndex, 1);
@@ -67,12 +81,16 @@
     for (const entry of intake) {
       const all = [entry.date, ...(entry.conflict || [])].sort((a, b) => endKey(a).localeCompare(endKey(b)));
       const next = all.find(date => endKey(date) >= today);
-      if (next) ahead.push({ date: next, expected: !!entry.expected, conflict: !!(entry.conflict && entry.conflict.length) });
+      if (next) ahead.push({ date: next, cutoff: (entry.time || entry.methodCutoff) && entry.text, expected: !!entry.expected, conflict: !!(entry.conflict && entry.conflict.length) });
       else if (!passed || endKey(all[all.length - 1]) > endKey(passed)) passed = all[all.length - 1];
     }
     ahead.sort((a, b) => endKey(a.date).localeCompare(endKey(b.date)));
     if (ahead.length) {
       const first = ahead[0];
+      // No program time zone is stated. On closing day show the terms,
+      // not an instruction that implies the route is still open.
+      if (first.cutoff) return step(first.date === today ? "cutoff" : "apply", "deadline", first.date,
+        { date: first.date, cutoff: first.cutoff });
       const key = first.expected ? "applyExpected" : first.conflict ? "applyConflict" : "apply";
       return step(key, "deadline", first.date, { date: first.date });
     }
@@ -88,9 +106,16 @@
         || step(stage === "saved" ? "read" : "collect", stage);
     }
     if (stage === "submitted" || stage === "waiting") {
+      const rule = item.followUp;
+      if (rule?.none) return step(rule.text ? "urgent" : "timing", rule.urgent ? "check" : "none", null, { wait: rule.text || waitText });
       if (!/^\d{4}-\d{2}-\d{2}$/.test(sentOn || "") || sentOn > today) return step("addDate", "date");
-      if (waitDays > 0) {
-        const due = addDays(sentOn, waitDays);
+      const due = checkIn(sentOn, rule, waitDays);
+      if (rule && due) {
+        const params = { wait: waitText, date: due, rule };
+        if (today < due) return step("checkDate", "none", due, params);
+        return step(rule.action ? "contact" : phone ? "callPhone" : "callPage", "check", due, params);
+      }
+      if (due) {
         return today > due
           ? step(phone ? "callPhone" : "callPage", "check", due, { phone })
           : step("wait", "none", due, { wait: waitText, date: due });
@@ -119,5 +144,5 @@
       (a.step.due ? endKey(a.step.due) : "9999").localeCompare(b.step.due ? endKey(b.step.due) : "9999"));
   }
 
-  return Object.freeze({ nextStep, sortCases, renewalFor, REMIND_MONTHS });
+  return Object.freeze({ checkIn, nextStep, sortCases, renewalFor, REMIND_MONTHS });
 });

@@ -53,7 +53,7 @@ function packsForIds(ids) {
   return CATALOGUE_INDEX.filter(row => selected.has(row[0])).map(row => row[2]).filter(Boolean);
 }
 function packsForView() {
-  if (view === "applications") return packsForIds(Object.keys(progress));
+  if (view === "applications" || view === "summary") return packsForIds(Object.keys(progress));
   if (view === "topic") return typeof AbilityFinderTopics === "undefined" ? [] : packsForIds(AbilityFinderTopics.topicById(topicId)?.related || []);
   if (["browse", "coverage", "updates", "impact"].includes(view)) return COVERED_PROVINCES;
   if (["results", "detail"].includes(view)) {
@@ -4039,7 +4039,7 @@ const STEPS = [
   {
     id: "disabilities", type: "multi", kicker: "Your disability",
     q: () => (answers.forWho === "self" ? "Which of these apply to you?" : `Which of these apply to ${subj()}?`),
-    help: "Pick all that fit — you can choose more than one. This is private and never leaves your browser.",
+    help: "Pick all that fit — you can choose more than one. This is private. We do not receive your answers.",
     sideNote: {
       topic: "disabilities",
       label: "Not sure which one to pick?",
@@ -4336,7 +4336,7 @@ const STEPS = [
   {
     id: "income", type: "single", kicker: "Your household",
     q: "Roughly, what's your household income?",
-    help: "Some money benefits are for lower incomes. This rough category is saved only in your browser so your progress survives a reload; it is never sent to us.",
+    help: "Some money benefits are for lower incomes. Your browser saves this rough category so you can come back later. It is never sent to us.",
     key: "income",
     options: [
       { value: "low", label: "Lower income", sub: "Under ~$35,000" },
@@ -4477,8 +4477,9 @@ function persistentState() {
   });
 }
 
-async function saveState() {
+async function saveState(importing = false) {
   const saved = await AbilityFinderDB.saveState(persistentState());
+  if (!saved && importing && AbilityFinderDB.lastWriteConflict) window.alert(t("backup.conflict"));
   // Another tab saved a newer full snapshot. Never overwrite it with stale
   // answers: reload that authoritative record instead.
   if (!saved && AbilityFinderDB.lastWriteConflict) window.location.reload();
@@ -4497,11 +4498,18 @@ async function loadState() {
   await AbilityFinderDB.migrateLegacyState(undefined, (legacy) =>
     AbilityFinderState.sanitizeLegacyState(legacy, PERSISTENCE_SELECTIONS));
   const saved = await AbilityFinderDB.loadState({});
-  const restored = AbilityFinderState.restorePersistedState(saved, {
+  applyRestored(restoreSnapshot(saved));
+}
+
+function restoreSnapshot(saved) {
+  return AbilityFinderState.restorePersistedState(saved, {
     answers: BLANK(),
     theme: document.documentElement.getAttribute("data-theme") || "dark",
     validSelections: PERSISTENCE_SELECTIONS,
   });
+}
+
+function applyRestored(restored) {
   programChanges = restored.programChanges;
   answers = restored.answers;
   // v43 returns to the smaller tap-to-select age ranges. v42 also persisted the
@@ -4792,7 +4800,9 @@ function clearScenario() {
   scenarioChanges.clear();
 }
 
+let pendingGuideSection = null;
 function setState(nextView, opts = {}, push = true) {
+  pendingGuideSection = nextView === "detail" ? opts.section : null;
   if (nextView !== "results") clearScenario();
   if (nextView !== "wizard" && nextView !== "help") lifeEventNote = null;
   view = nextView;
@@ -4807,6 +4817,7 @@ function setState(nextView, opts = {}, push = true) {
 }
 
 window.addEventListener("popstate", (e) => {
+  pendingGuideSection = null;
   clearScenario();
   const s = e.state;
   if (s) {
@@ -4907,6 +4918,8 @@ function render() {
   // a focused column for questions); the stylesheet keys off this attribute.
   document.documentElement.dataset.view = view;
   const app = document.getElementById("app");
+  // Discard the picker and fields even if read-aloud still holds a DOM node.
+  document.getElementById("backupRoot")?.dispatchEvent(new Event("discard"));
   const progress = document.querySelector(".progress");
   const bar = document.getElementById("progress-bar");
   // remember scroll so re-rendering the SAME page (e.g. ticking a checkbox)
@@ -4998,6 +5011,14 @@ function render() {
     progress.style.display = "none";
     app.innerHTML = renderSafely(renderOrganizations, "organizations that can help");
     wireOrganizations();
+  } else if (view === "backup") {
+    progress.style.display = "none";
+    app.innerHTML = renderSafely(renderBackup, "backup");
+    wireBackup();
+  } else if (view === "summary") {
+    progress.style.display = "none";
+    app.innerHTML = renderSafely(renderPhoneSummary, "phone summary");
+    wirePhoneSummary();
   } else if (view === "applications") {
     progress.style.display = "none";
     app.innerHTML = renderSafely(renderApplications, "my applications");
@@ -5044,6 +5065,21 @@ function render() {
   // A link to one section of a topic waits for the page to be there.
   if (view === "topic" && pendingTopicSection) showTopicSection(pendingTopicSection);
   pendingTopicSection = null;
+  if (view === "detail" && pendingGuideSection) focusGuideSection(pendingGuideSection);
+  pendingGuideSection = null;
+}
+
+function focusGuideSection(section) {
+  const target = section === "checklist"
+    ? document.querySelector(".detail .doc-list")?.closest("section")?.querySelector("h2")
+    : section === "help" ? document.querySelector(".detail .doc-help summary")
+    : document.querySelector(`.detail .free-help [data-fh="${section}"] h3`);
+  if (!target) return;
+  const box = target.closest("details");
+  if (box) box.open = true;
+  if (!target.matches("summary")) target.tabIndex = -1;
+  target.focus({ preventScroll: true });
+  target.scrollIntoView({ block: section === "help" ? "center" : "start" });
 }
 
 /* =============================================================================
@@ -5614,6 +5650,7 @@ function landingTailHtml() {
       <div class="sf-brand">${icon("compass")} AbilityFinder</div>
       <div class="sf-links">
         <button class="linklike js-privacy">Privacy &amp; disclaimer</button>
+        <button class="linklike" type="button" data-info-nav="backup">${t("backup.link")}</button>
         <button class="linklike" type="button" data-info-nav="accessibility">${t("footer.accessibility")}</button>
         <button class="linklike js-about">About &amp; how we verify</button>
         <button class="linklike js-support">Support AbilityFinder</button>
@@ -5819,7 +5856,7 @@ function wireNavigation(root) {
   root.querySelectorAll(".js-about").forEach((el) => el.addEventListener("click", navigateAbout));
   root.querySelectorAll(".js-support").forEach((el) => el.addEventListener("click", navigateSupport));
   root.querySelectorAll(".js-updates").forEach((el) => el.addEventListener("click", navigateUpdates));
-  const infoNavigation = { accessibility: navigateAccessibility, professionals: navigateProfessionals, impact: navigateImpact, grants: navigateGrants, organizations: navigateOrganizations };
+  const infoNavigation = { backup: () => setState("backup"), summary: () => setState("summary"), applications: () => setState("applications"), accessibility: navigateAccessibility, professionals: navigateProfessionals, impact: navigateImpact, grants: navigateGrants, organizations: navigateOrganizations };
   root.querySelectorAll("[data-info-nav]").forEach((el) => {
     const navigate = infoNavigation[el.dataset.infoNav];
     if (navigate) el.addEventListener("click", navigate);
@@ -6193,7 +6230,8 @@ function renderPrivacy() {
     <h1 class="legal-title">Your information stays with you</h1>
     <p class="legal-lede">AbilityFinder is built to be private by default. Here's exactly how it works — in plain language.</p>
 
-    ${block("What stays on your device", `<p>AbilityFinder has no accounts, sign-up, or advertising. Your wizard answers, progress, checklist ticks, bookmarks, browse search, and settings live only in <b>your own browser</b>, in this site's IndexedDB database. We can't see that local state, and it is not sent to our Worker. Renewal dates you type stay in your browser too.</p>`)}
+    ${block("What stays on your device", `<p>AbilityFinder has no accounts, sign-up, or advertising. By default, your wizard answers, progress, checklist ticks, bookmarks, browse search, and settings live only in <b>your own browser</b>, in this site's IndexedDB database. We can't see that local state, and it is not sent to our Worker. Renewal dates you type stay in your browser too.</p>`)}
+    ${block(t("backup.title"), `<p>${t("backup.privacy")}</p><button class="btn btn-ghost" type="button" data-info-nav="backup">${t("backup.link")}</button>`)}
     ${block("Two optional ways information leaves your browser", `<p><b>Assistant:</b> The Ask a question button opens an optional assistant. Before you type, you must agree to send data. Each time you send, the entire current in-memory conversation (up to 20 messages) is sent through our Worker to <b>Cloudflare's AI service</b>. It is not saved in IndexedDB or linked to an AbilityFinder account, but the words leave your browser, so <b>please don't type your name, address, or health details you would rather not send</b>.</p><p><b>Feedback:</b> Choosing “Send feedback” posts the type, message, and optional reply email to our Worker. The feedback is emailed to AbilityFinder's pinned inbox and the emailed copy may be retained by the mail provider. Choosing “Open my email app instead” does not submit the form through our Worker.</p><p>The assistant can be <b>wrong</b>. It can explain confusing wording, explain what a form asks for, and point to a guide. It cannot tell you whether you qualify or quote dollar amounts — the checked guides and official pages are the final word.</p>`)}
     ${block("Visit statistics", `<p>AbilityFinder uses <b>Cloudflare Web Analytics</b> to count visits and see which pages and guides are viewed, so we can tell whether the site is helping people. It does not use cookies, does not follow you to other websites, and never sees your answers to the questions, which stay on your device. It records things like the page address, the website that sent you here, your country, your type of device and browser, and how fast the page loaded.</p>`)}
     ${block("No tracking cookies, no ads", `<p>There is no advertising and no tracking across other websites. We don't set tracking cookies.</p>`)}
@@ -6962,7 +7000,7 @@ function applicationCases(now = new Date()) {
     const renewal = rule ? AbilityFinderApplications.renewalFor(rule, renewals[id], now) : null;
     const step = AbilityFinderApplications.nextStep({
       renewal, yearOnly: !!rule && rule.kind === "own-year",
-      stage: progress[id], sentOn: progressDates[id], waitDays: waitToDays(waitText), waitText,
+      stage: progress[id], sentOn: progressDates[id], followUp: BENEFIT_META[id]?.followUp, waitDays: waitToDays(waitText), waitText,
       dates: BENEFIT_DATES[id] || [], status: statusFor(id, now), phone, hasAppeal: !!appeal,
     }, now);
     cases.push({ id, b, step, phone, phoneText, appeal, rule, renewal });
@@ -6983,10 +7021,16 @@ function appsSeasonLinks() {
 }
 
 /* The next step as plain HTML: one translated sentence, record text marked with its language. */
+function checkInNotes(rule) {
+  return [rule?.businessDays && t("apps.holidays"), rule?.receipt && t("apps.receipt")].filter(Boolean).join(" ");
+}
 function appsStepText({ b, step }) {
-  return reqEscape(t(`apps.step.${step.key}`))
+  const { rule, cutoff, wait } = step.params;
+  const sentence = reqEscape(t(`apps.step.${step.key}`))
     .replace("{date}", () => reqEscape(step.params.date ? appsDay(step.params.date) : ""))
-    .replace("{wait}", () => appsRecordText(b, step.params.wait || ""));
+    .replace("{wait}", () => appsRecordText(b, step.key === "contact" ? rule.action
+      : step.key === "urgent" ? wait : String(wait || "").replace(/\.$/, "")));
+  return [sentence, cutoff && appsRecordText(b, cutoff), checkInNotes(rule)].filter(Boolean).join(" ");
 }
 function appsStepDetail({ b, step, appeal }) {
   if (step.key === "deniedAppeal") return `<p class="apps-quote" lang="${recLang(b)}">${reqEscape(appeal)}</p>`;
@@ -7010,7 +7054,7 @@ function appsPhone({ b, phone, phoneText }) {
 }
 function appsLinks(item) {
   // The official page is offered wherever the step is to check or contact someone.
-  const official = ["closed", "passed", "applyExpected", "applyConflict", "callPhone", "callPage", "unpublished", "timing", "renewPassed"].includes(item.step.key);
+  const official = ["closed", "passed", "applyExpected", "applyConflict", "callPhone", "callPage", "contact", "cutoff", "unpublished", "timing", "urgent", "renewPassed"].includes(item.step.key);
   const help = progress[item.id] === "gathering" && AbilityFinderTopicIndex.docTypesFor(item.id).length;
   const want = progress[item.id] === "gathering" ? "forms" : progress[item.id] === "denied" ? "appeals" : "";
   const person = want && AbilityFinderFreeHelp.forGuide(item.b, benefitProvince(item.b) || answers.province || null, HELP_ORGS).groups.some((g) => g.key === want);
@@ -7081,10 +7125,11 @@ function appsRenewal(item) {
   const { b, id, rule } = item;
   if (!rule) return "";
   const saved = renewals[id] || {};
-  const year = new Date().getFullYear() + 30;
+  const maxDate = AbilityFinderState.renewalLimit();
+  const year = maxDate.slice(0, 4);
   const label = rule.ask ? `<span lang="${recLang(b)}">${reqEscape(rule.ask)}</span>` : "";
   const field = rule.kind === "own-date"
-    ? `<label class="renew-field">${label}<input type="date" data-renew-date value="${saved.date || ""}" min="2000-01-01" max="${year}-12-31"></label>`
+    ? `<label class="renew-field">${label}<input type="date" data-renew-date value="${saved.date || ""}" min="2000-01-01" max="${maxDate}"></label>`
     : rule.kind === "own-year"
       ? `<label class="renew-field">${label}<input type="number" inputmode="numeric" data-renew-year min="2000" max="${year}" step="1" value="${saved.year || ""}"${saved.noEnd ? " disabled" : ""}></label>
          <label class="renew-check"><input type="checkbox" data-renew-noend${saved.noEnd ? " checked" : ""}><span>${t("renew.noEnd")}</span></label>`
@@ -7113,22 +7158,30 @@ function saveRenewal(box) {
   const id = box.dataset.renewal;
   const rule = BENEFIT_RENEWALS[id];
   const remind = Number(box.querySelector("[data-renew-remind]").value);
-  const maxYear = new Date().getFullYear() + 30;
+  const invalid = input => {
+    const message = t("renew.invalid").replace("{min}", input.min).replace("{max}", input.max);
+    box.querySelector(".renew-status").textContent = message;
+    appsAnnounce(message);
+    input.setAttribute("aria-invalid", "true");
+    return false;
+  };
+  box.querySelector("[aria-invalid]")?.removeAttribute("aria-invalid");
   let entry = { remind };
   if (rule.kind === "own-date") {
-    const value = box.querySelector("[data-renew-date]").value;
+    const input = box.querySelector("[data-renew-date]");
+    if (!input.validity.valid) return invalid(input);
+    const value = input.value;
     if (!value) entry = null;
-    else if (value < "2000-01-01" || value > `${maxYear}-12-31`) return false;
     else entry.date = value;
   } else if (rule.kind === "own-year") {
     const input = box.querySelector("[data-renew-year]");
     const noEnd = box.querySelector("[data-renew-noend]").checked;
     input.disabled = noEnd;
     if (noEnd) { input.value = ""; entry.noEnd = true; }
+    else if (!input.validity.valid) return invalid(input);
     else if (!input.value) entry = null;
     else {
       const year = Number(input.value);
-      if (!Number.isInteger(year) || year < 2000 || year > maxYear) return false;
       entry.year = year;
     }
   }
@@ -7137,8 +7190,270 @@ function saveRenewal(box) {
   return true;
 }
 
+/* File inputs and the pending preview belong to this render only. No form
+   action, field names, history entries or state changes while previewing. */
+function renderBackup() {
+  const saved = persistentState();
+  const info = AbilityFinderBackup.summary(saved, saved);
+  const hasData = info.programs || info.answers || saved.topicTicks?.length || LANG !== "en" ||
+    saved.ui.theme !== "dark" || Object.entries(a11y).some(([key, value]) => key === "fontScale" ? value !== 1 : value);
+  const b = key => t(`backup.${key}`);
+  const button = (id, key, primary = false) => `<button type="button" class="btn ${primary ? "btn-primary" : "btn-ghost"}" id="${id}">${b(key)}</button>`;
+  const pass = (id, label, opening = false) => `<label for="${id}">${b(label)}</label>
+    <input id="${id}" type="password" autocomplete="${opening ? "off" : "new-password"}" spellcheck="false" autocapitalize="none"
+      aria-describedby="${opening ? "openError" : "passHint saveError"}">`;
+  return `<div class="apps transfer" id="backupRoot">
+    <div class="apps-head"><h1>${b("title")}</h1></div>
+    <section aria-labelledby="saveTitle">
+      <h2 id="saveTitle" tabindex="-1">${b("save")}</h2>
+      ${hasData ? `<h3>${b("holds")}</h3><p>${b("contents")}</p>
+        <label class="protect"><input type="checkbox" id="protect" checked> ${b("protect")}</label>
+        ${globalThis.crypto?.subtle ? `<div id="keys">
+          <p id="passHint">${b("hint")}</p>
+          ${pass("newPass", "pass")}${pass("repeatPass", "repeat")}
+          ${button("showPass", "show")}
+          <p>${b("forget")}</p>
+        </div>` : `<p>${b("unavailable")}</p>`}
+        <p id="plainWarning" hidden>${b("warning")}</p>
+        <p id="saveError" role="alert" tabindex="-1"></p>
+        ${button("saveFile", "download", true)}
+        <p id="saveStatus" role="status" tabindex="-1"></p>` : `<p>${b("empty")}</p>`}
+    </section>
+    <section aria-labelledby="openTitle">
+      <h2 id="openTitle">${b("open")}</h2>
+      <label for="backupFile">${b("choose")}</label>
+      <input id="backupFile" type="file" accept=".json,application/json" autocomplete="off" aria-describedby="openError">
+      <div hidden id="unlockFile">
+        ${pass("openPass", "pass", true)}
+        <div class="apps-actions">${button("showOpen", "show")}${button("unlock", "unlock", true)}</div>
+      </div>
+      <p id="openError" tabindex="-1" role="alert"></p>
+      <div id="preview" hidden>
+        <h3 tabindex="-1" id="previewTitle">${b("preview")}</h3>
+        <ul id="counts"></ul>
+        <p><strong>${b("replace")}</strong></p>
+        <div class="apps-actions">
+          ${hasData ? button("saveFirst", "first") : ""}
+          ${button("replaceFile", "confirm", true)}${button("cancelFile", "cancel")}
+        </div>
+      </div>
+    </section>
+    <button type="button" class="tool-btn" data-info-nav="applications">${t("apps.open")}</button>
+  </div>`;
+}
+
+function wireBackup() {
+  const root = document.getElementById("backupRoot");
+  if (!root) return;
+  const api = AbilityFinderBackup;
+  const el = id => root.querySelector(`#${id}`);
+  const b = key => t(`backup.${key}`);
+  function error(id, code, field) {
+    el(id).textContent = b(code);
+    if (field) field.setAttribute("aria-invalid", "true");
+    (field || el(id)).focus();
+  }
+  function visibility(button, fields) {
+    const show = visible => {
+      fields.forEach(field => { field.type = visible ? "text" : "password"; });
+      button.textContent = b(visible ? "hide" : "show");
+    };
+    button.onclick = () => show(fields[0].type === "password");
+    return () => {
+      show(false);
+      fields.forEach(field => { field.value = ""; field.removeAttribute("aria-invalid"); });
+    };
+  }
+  const protect = el("protect");
+  if (protect) {
+    const save = el("saveFile");
+    const pass = el("newPass"), repeat = el("repeatPass");
+    const clear = pass ? visibility(el("showPass"), [pass, repeat]) : () => {};
+    protect.onchange = () => {
+      clear();
+      el("saveError").textContent = el("saveStatus").textContent = "";
+      if (pass) el("keys").hidden = !protect.checked;
+      el("plainWarning").hidden = protect.checked;
+      save.disabled = protect.checked && !pass;
+    };
+    protect.onchange();
+    save.onclick = async () => {
+      el("saveStatus").textContent = el("saveError").textContent = "";
+      if (protect.checked) {
+        pass.removeAttribute("aria-invalid");
+        repeat.removeAttribute("aria-invalid");
+        if (Array.from(pass.value.normalize("NFC")).length < 10) return error("saveError", "short", pass);
+        if (pass.value.normalize("NFC") !== repeat.value.normalize("NFC")) return error("saveError", "mismatch", repeat);
+      }
+      const made = isoToday();
+      save.disabled = protect.disabled = true;
+      try {
+        const text = await api.seal(api.build(persistentState()), made, protect.checked ? pass.value : null);
+        if (!root.isConnected) return;
+        const link = document.createElement("a");
+        link.download = `af-backup-${made}.json`;
+        link.href = URL.createObjectURL(new Blob([text], { type: "application/json" }));
+        link.click();
+        const url = link.href;
+        setTimeout(() => URL.revokeObjectURL(url), 60000);
+        clear();
+        el("saveStatus").textContent = b("saved").replace("{name}", link.download);
+        el("saveStatus").focus();
+      } catch (err) {
+        error("saveError", err.code === "tooBig" ? "tooBig" : "failed");
+      } finally { save.disabled = protect.disabled = false; }
+    };
+  }
+
+  const picker = el("backupFile"), password = el("openPass");
+  const clearOpen = visibility(el("showOpen"), [password]);
+  let pending = null;
+  let attempt = 0;
+  function discard() {
+    attempt++;
+    pending = null;
+    picker.value = "";
+    clearOpen();
+    el("unlockFile").hidden = el("preview").hidden = true;
+    el("counts").replaceChildren();
+    if (protect) { protect.checked = true; protect.onchange(); }
+  }
+  window.addEventListener("pagehide", discard);
+  root.addEventListener("discard", () => {
+    window.removeEventListener("pagehide", discard);
+    discard();
+  });
+  async function preview() {
+    const token = ++attempt;
+    const current = () => token === attempt && root.isConnected;
+    pending = null;
+    el("preview").hidden = true;
+    picker.removeAttribute("aria-invalid");
+    password.removeAttribute("aria-invalid");
+    el("openError").textContent = "";
+    const file = picker.files[0];
+    if (!file) return;
+    if (file.size > api.MAX_BYTES) return error("openError", "tooBig", picker);
+    el("unlock").disabled = true;
+    try {
+      const text = await file.text();
+      if (!current()) return;
+      const { made, data } = await api.open(text, password.value);
+      if (!current()) return;
+      const restored = restoreSnapshot(data);
+      const info = api.summary(restored, data, PERSISTENCE_SELECTIONS.benefitIds);
+      const lines = [b("made").replace("{date}", appsDay(made)), b("programs").replace("{n}", info.programs),
+        b(info.answers ? "answers" : "noAnswers"), b("dates").replace("{n}", info.dates)];
+      if (info.dropped > 0) lines.push(b("dropped").replace("{n}", info.dropped));
+      el("counts").replaceChildren(...lines.map(line => {
+        const li = document.createElement("li");
+        li.textContent = line;
+        return li;
+      }));
+      clearOpen();
+      pending = restored;
+      el("unlockFile").hidden = true;
+      el("preview").hidden = false;
+      el("previewTitle").focus();
+    } catch (err) {
+      if (!current()) return;
+      if (err.code === "needsPassphrase" && el("unlockFile").hidden) {
+        el("unlockFile").hidden = false;
+        password.focus();
+      } else {
+        const code = typeof err.code === "string" ? err.code : "damaged";
+        error("openError", code, ["wrongPassphrase", "needsPassphrase"].includes(code) ? password : picker);
+      }
+    } finally { if (current()) el("unlock").disabled = false; }
+  }
+  picker.onchange = () => { clearOpen(); el("unlockFile").hidden = true; void preview(); };
+  el("unlock").onclick = preview;
+  password.onkeydown = event => { if (event.key === "Enter") el("unlock").click(); };
+  el("cancelFile").onclick = () => { picker.value = ""; picker.onchange(); picker.focus(); };
+  el("saveFirst")?.addEventListener("click", () => { el("saveTitle").focus(); el("saveTitle").scrollIntoView({ block: "center" }); });
+  el("replaceFile").onclick = async () => {
+    if (!pending) return;
+    const next = pending;
+    const ids = Object.keys(next.progress);
+    el("replaceFile").disabled = true;
+    try {
+      await ensurePacks(packsForIds(ids));
+    } catch {
+      if (pending === next && root.isConnected) error("openError", "retry");
+      return;
+    } finally { el("replaceFile").disabled = false; }
+    if (pending !== next || !root.isConnected || view !== "backup") return;
+    pending = null;
+    root.inert = true;
+    picker.value = "";
+    applyRestored(next);
+    view = ids.length ? "applications" : "landing";
+    const saved = await saveState(true);
+    if (!saved && AbilityFinderDB.lastWriteConflict) return;
+    applyStaticI18n();
+    applyA11y();
+    document.getElementById("askConsent").hidden = false;
+    document.getElementById("askBody").hidden = true;
+    history.replaceState({ view, stepIndex, detailId, topicId }, "", window.location.pathname);
+    render();
+    const message = document.createElement("p");
+    message.className = "backup-confirm";
+    message.tabIndex = -1;
+    message.textContent = b(saved ? "done" : "unsaved");
+    document.getElementById("app").prepend(message);
+    message.focus();
+    appsAnnounce(message.textContent);
+  };
+}
+
+function renderPhoneSummary() {
+  const cases = applicationCases();
+  const programs = cases.map(item => {
+    const { b, id, phone } = item;
+    const url = reqEscape(appsOfficial(b));
+    const page = `<a class="apps-link" href="${url}" aria-label="${t("summary.page")}: ${reqEscape(b.name)}">${t("summary.page")}</a><span class="summary-url">: ${url}</span>`;
+    return `<article>
+      <h2 lang="${recLang(b)}">${reqEscape(b.name)}</h2>
+      <p>${stageLabel(progress[id])}</p>
+      ${progressDates[id] ? `<p>${t("track.submittedOn")} ${appsDay(progressDates[id])}</p>` : ""}
+      <p>${phone ? appsPhone(item) : `${t("summary.noPhone")} ${page}`}</p>
+      <p><strong>${t("apps.nextStep")}:</strong> ${appsStepText(item)}</p>
+    </article>`;
+  }).join("");
+  return `<div class="apps phone-sheet">
+    <div class="apps-head"><h1>${t("summary.title")}</h1></div>
+    <p>${t("summary.date").replace("{date}", appsDay(isoToday()))}</p>
+    <p>${t("summary.privacy")}</p>
+    <div class="apps-actions">
+      ${cases.length ? `<button type="button" class="tool-btn" id="phonePrint">${icon("print")}${t("apps.print")}</button>
+      <button type="button" class="tool-btn" id="phoneCopy" aria-describedby="copyStatus">${t("summary.copy")}</button>` : ""}
+      <button type="button" class="tool-btn" data-info-nav="applications">${t("apps.back")}</button>
+      <span role="status" id="copyStatus" tabindex="-1"></span>
+    </div>
+    ${programs || `<p>${t("apps.empty")}</p>`}
+  </div>`;
+}
+function wirePhoneSummary() {
+  document.getElementById("phonePrint")?.addEventListener("click", () => window.print());
+  document.getElementById("phoneCopy")?.addEventListener("click", async () => {
+    const status = document.getElementById("copyStatus");
+    const blocks = document.querySelectorAll(".phone-sheet h1, .phone-sheet > p, .phone-sheet article");
+    const text = Array.from(blocks, block => block.matches("article")
+      ? Array.from(block.children, line => line.textContent.trim()).join("\n") : block.textContent).join("\n\n");
+    try {
+      await navigator.clipboard.writeText(text);
+      status.textContent = t("summary.copied");
+    } catch {
+      status.textContent = t("summary.failed");
+      status.focus();
+    }
+  });
+}
+
 function renderApplications() {
   const cases = applicationCases();
+  const tools = `<button class="tool-btn" type="button" data-info-nav="backup">${t("backup.link")}</button>
+    <button class="tool-btn" type="button" data-info-nav="summary">${t("summary.title")}</button>`;
   const head = `<div class="apps-head"><h1>${t("apps.title")}</h1><p>${t("apps.privacy")}</p></div>`;
   if (!cases.length) {
     return `<div class="apps" id="appsRoot">${head}
@@ -7146,6 +7461,7 @@ function renderApplications() {
         <div class="apps-actions">
           <button class="btn btn-primary js-start" type="button">${t("apps.start")}</button>
           <button class="btn btn-ghost js-browse" type="button">${t("apps.browse")}</button>
+          ${tools}
         </div>
       </section>${appsSeasonLinks()}</div>`;
   }
@@ -7159,6 +7475,7 @@ function renderApplications() {
   return `<div class="apps${appsOnlyNext ? " only-next" : ""}" id="appsRoot">${head}
     ${appsNextCard(cases)}
     <div class="apps-actions">
+      ${tools}
       <button class="tool-btn apps-only" type="button" aria-pressed="${appsOnlyNext}">${t("apps.onlyNext")}</button>
       ${appsOnlyNext ? "" : `<button class="tool-btn" type="button" id="appsPrint">${icon("print")}${t("apps.print")}</button>
       <button class="tool-btn" type="button" id="appsRemind">${icon("clock")}<span>${t("apps.calendar")}</span></button>`}
@@ -7230,29 +7547,9 @@ function wireApplications() {
       if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
       detailFrom = "applications";
-      setState("detail", { detailId: guide.dataset.appsGuide || guide.dataset.appsHelp || guide.dataset.appsId });
-      if (guide.hasAttribute("data-apps-help")) {
-        const box = document.querySelector(".detail .doc-help");
-        if (box) {
-          box.open = true;
-          const summary = box.querySelector("summary");
-          summary.focus({ preventScroll: true });
-          summary.scrollIntoView({ block: "center" });
-        }
-      }
-      if (guide.hasAttribute("data-apps-free")) {
-        const box = document.querySelector(".detail .free-help");
-        const heading = box?.querySelector(`[data-fh="${guide.dataset.appsFree}"] h3`);
-        if (heading) {
-          box.open = true;
-          heading.focus({ preventScroll: true });
-          heading.scrollIntoView({ block: "start" });
-        }
-      }
-      if (guide.hasAttribute("data-checklist")) {
-        const heading = document.querySelector(".detail .doc-list")?.closest("section")?.querySelector("h2");
-        if (heading) { heading.tabIndex = -1; heading.focus({ preventScroll: true }); heading.scrollIntoView({ block: "start" }); }
-      }
+      const section = guide.dataset.appsFree || (guide.hasAttribute("data-apps-help") ? "help"
+        : guide.hasAttribute("data-checklist") ? "checklist" : null);
+      setState("detail", { detailId: guide.dataset.appsGuide || guide.dataset.appsHelp || guide.dataset.appsId, section });
       return;
     }
     if (event.target.closest(".apps-only")) {
@@ -8167,7 +8464,7 @@ function renderHelpDirectory(province = answers.province, standalone = false) {
     ${standalone ? `<label class="fh-province">${t("fh.page.province")} <select data-fh-province><option value="">${t("fh.page.all")}</option>${COVERED_PROVINCES.map((code) => `<option value="${code}"${code === province ? " selected" : ""}>${PROVINCE_NAME[code]}</option>`).join("")}</select></label>` : ""}
     <div class="fh-filters" role="group" aria-label="${t("fh.filter.kind")}">${F.KINDS.map((k) => button("kind", k, t(`fh.kind.${k}`))).join("")}</div>
     <div class="fh-filters" role="group" aria-label="${t("fh.filter.way")}">${F.WAYS.map((w) => button("way", w, t(`fh.f.${w}`))).join("")}</div>
-    <p class="fh-none" role="status"${shown.some((o) => match(o, helpKind, helpWay)) ? "" : " hidden"}></p>
+    <p class="fh-none" role="status"${shown.some((o) => match(o, helpKind, helpWay)) ? " hidden>" : `>${t("fh.page.none")}`}</p>
     ${sections}
   </div>`;
 }
@@ -8388,7 +8685,8 @@ function renderMatchedGroups(ready, almost) {
 /** "8–20 weeks" → 140 days. "at tax time" → null (we will not invent a date). */
 function waitToDays(wait) {
   const s = String(wait || "").toLowerCase();
-  const range = /(\d+)\s*[–-]\s*(\d+)\s*(week|month)/.exec(s);
+  if (/[;]|\b(?:days?|if|unless|after)\b/.test(s) || (s.match(/weeks?|months?/g) || []).length !== 1) return null;
+  const range = /(\d+)\s*(?:[–-]|to)\s*(\d+)\s*(week|month)/.exec(s);
   const single = /~?\s*(\d+)\s*(week|month)/.exec(s);
   const m = range ? { n: +range[2], unit: range[3] } : single ? { n: +single[1], unit: single[2] } : null;
   if (!m) return null; // "at tax time", "next CCB payment", "same day to open"…
@@ -8440,6 +8738,8 @@ function icsFold(line) {
 
 function buildCalendarIcs(events, now = new Date()) {
   const stamp = icsUtcTimestamp(now);
+  // Seconds since 2020 keep SEQUENCE inside RFC 5545’s signed integer range.
+  const sequence = Math.max(0, Math.floor((now.getTime() - Date.UTC(2020, 0)) / 1000));
   const lines = [
     "BEGIN:VCALENDAR",
     "VERSION:2.0",
@@ -8450,6 +8750,7 @@ function buildCalendarIcs(events, now = new Date()) {
   for (const e of events) {
     lines.push(
       "BEGIN:VEVENT", `UID:${e.uid}`, `DTSTAMP:${stamp}`,
+      `SEQUENCE:${sequence}`, `LAST-MODIFIED:${stamp}`,
       `DTSTART;VALUE=DATE:${icsDate(e.date)}`,
       `DTEND;VALUE=DATE:${icsDate(addCalendarDays(e.date, 1))}`,
       icsFold(`SUMMARY:${icsEsc(e.summary)}`),
@@ -8469,7 +8770,7 @@ function buildCalendarIcs(events, now = new Date()) {
 function benefitDateEvent(b, entry) {
   const official = resolveUrl(b.applyUrl || b.source);
   return {
-    uid: `date-${b.id}-${entry.date.replace(/-/g, "")}@abilityfinder.ca`,
+    uid: `date-${b.id}-${entry.purpose || entry.kind}@abilityfinder.ca`,
     date: localDateFromIso(entry.date),
     summary: `${entry.label}: ${b.name}`,
     desc: `${entry.text} Official page: ${official}`,
@@ -8488,7 +8789,7 @@ function downloadBenefitDate(id, index) {
   const a = document.createElement("a");
   a.href = url; a.download = `abilityfinder-${id}-date.ics`;
   document.body.appendChild(a); a.click(); a.remove();
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  setTimeout(() => URL.revokeObjectURL(url), 60000);
   return true;
 }
 
@@ -8502,24 +8803,22 @@ function buildReminderIcs() {
   for (const b of BENEFITS) {
     const stage = progress[b.id];
     if (stage !== "submitted" && stage !== "waiting") continue;
-    const days = waitToDays(BENEFIT_META[b.id] && BENEFIT_META[b.id].wait);
-    if (!days) continue;
-    // Count from the day the person says they submitted. Without that date we don't
-    // invent one (older saves), so no follow-up is scheduled for that program.
-    const sentOn = progressDates[b.id] && localDateFromIso(progressDates[b.id]);
-    if (!sentOn) continue;
-    let due = addCalendarDays(sentOn, days);
+    const meta = BENEFIT_META[b.id];
+    const check = AbilityFinderApplications.checkIn(progressDates[b.id], meta?.followUp, waitToDays(meta?.wait));
+    if (!check) continue;
+    const sentOn = localDateFromIso(progressDates[b.id]);
+    let due = localDateFromIso(check);
     // Already overdue: remind tomorrow rather than in the past (a follow-up due today stays today).
     if (icsDate(due) < icsDate(now)) due = addDays(1);
     const phone = (b.detail && b.detail.phone) ? ` You can call: ${b.detail.phone}.` : "";
     events.push({
-      uid: `followup-${b.id}-${icsDate(due)}@abilityfinder.ca`,
+      uid: `followup-${b.id}@abilityfinder.ca`,
       date: due,
       summary: `Follow up: ${b.name}`,
       desc:
         `You submitted this on ${sentOn.toLocaleDateString("en-CA")}. ` +
-        `The usual wait is ${BENEFIT_META[b.id].wait}. If you have not heard back, it is worth chasing —` +
-        ` applications do get lost, and chasing is normal.${phone}`,
+        `The usual wait is ${meta.wait.replace(/\.$/, "")}. ` +
+        [checkInNotes(meta.followUp), meta.followUp?.action || "If you have not heard back, check with the program."].filter(Boolean).join(" ") + phone,
     });
   }
 
@@ -8535,14 +8834,14 @@ function buildReminderIcs() {
     const source = rule.kind === "yearly" ? "yearly" : rule.kind === "own-year" ? "year" : "date";
     const desc = `${t(`renew.ics.${source}`).replace("{date}", rule.kind === "own-year" ? date.slice(0, 4) : appsDay(date))} ${t("renew.ics.page")} ${rule.source}`;
     if (icsDate(remind) < icsDate(localDateFromIso(date))) {
-      events.push({ uid: `renewal-remind-${b.id}-${date}@abilityfinder.ca`, date: remind, summary: `${t("renew.ics.remind")}: ${b.name}`, desc });
+      events.push({ uid: `renewal-remind-${b.id}@abilityfinder.ca`, date: remind, summary: `${t("renew.ics.remind")}: ${b.name}`, desc });
     }
-    events.push({ uid: `renewal-date-${b.id}-${date}@abilityfinder.ca`, date: localDateFromIso(date), summary: `${t("renew.ics.on")}: ${b.name}`, desc });
+    events.push({ uid: `renewal-date-${b.id}@abilityfinder.ca`, date: localDateFromIso(date), summary: `${t("renew.ics.on")}: ${b.name}`, desc });
   }
 
   // Amounts and rules change every year; a yearly nudge costs nothing.
   events.push({
-    uid: `recheck-${icsDate(addDays(365))}@abilityfinder.ca`,
+    uid: `recheck-benefits@abilityfinder.ca`,
     date: addDays(365),
     summary: "Re-check your disability benefits (AbilityFinder)",
     desc:
@@ -8571,7 +8870,7 @@ function downloadReminders() {
   document.body.appendChild(a);
   a.click();
   a.remove();
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  setTimeout(() => URL.revokeObjectURL(url), 60000);
   return count;
 }
 
@@ -10401,12 +10700,15 @@ document.addEventListener("DOMContentLoaded", async () => {
   // Restore all records needed by results, saved follow-ups and deep links
   // before readiness is signalled. Landing never waits for province data.
   // A topic that cannot download is reported by render(), with a retry.
-  if (view === "topic") await ensureTopics().catch(() => {});
-  if (view !== "landing") await ensurePacks([answers.province, ...packsForView()]);
-  // Stable deep link for static guide footers. Only this one value is honoured.
+  // Only known deep links. Consume tool links so a reload after import
+  // opens the saved destination rather than returning to the file picker.
   let pendingFix = null;
   try {
     const params = new URLSearchParams(window.location.search);
+    if (["applications", "backup", "summary"].includes(params.get("view"))) {
+      view = params.get("view");
+      history.replaceState(null, "", window.location.pathname);
+    }
     if (params.get("view") === "privacy") view = "privacy";
     // "More help" on a static guide: the full list, for that guide's province only.
     if (params.get("view") === "help") {
@@ -10418,6 +10720,8 @@ document.addEventListener("DOMContentLoaded", async () => {
     const fix = params.get("fix");
     if (fix && /^[a-z0-9-]{1,80}$/.test(fix)) pendingFix = fix;
   } catch (_) { /* malformed query strings must never block boot */ }
+  if (view === "topic") await ensureTopics().catch(() => {});
+  if (view !== "landing" && view !== "backup") await ensurePacks([answers.province, ...packsForView()]);
   applyA11y();
   applyStaticI18n();
   wireAccessibility();
@@ -10429,7 +10733,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   // wired" (see e2e/app-ready.js waitForAppReady). This MUST stay AFTER
   // wireAccessibility() above; test/app-init-order.test.js guards the order so a
   // future reorder cannot silently disarm the readiness wait.
-  history.replaceState({ view, stepIndex, detailId }, "");
+  history.replaceState({ view, stepIndex, detailId, topicId }, "");
   render();
   if (!document.querySelector(".render-error")) baselineProgramChanges();
   if (pendingFix) {

@@ -75,3 +75,16 @@ test("French chrome marks the English content", async ({ page }) => {
   await expect(page.getByRole("table")).toBeVisible();
   expect(await page.locator(".topic-section > div[lang=en]").count()).toBe(9);
 });
+
+test("Back returns to a topic restored by a reload", async ({ page }) => {
+  await gotoReady(page);
+  await openAishGuide(page);
+  await link(page).click();
+  await expect.poll(() => page.evaluate(async () => (await AbilityFinderDB.loadState({})).topicId)).toBe("aish-or-adap");
+  await page.reload();
+  await expect(page.locator(".topic-page h1")).toHaveText("AISH or ADAP?");
+  await page.evaluate(() => setState("detail", { detailId: "aish" }));
+  await expect(page.locator("h1.detail-title")).toContainText("AISH");
+  await page.goBack();
+  await expect(page.locator(".topic-page h1")).toHaveText("AISH or ADAP?");
+});

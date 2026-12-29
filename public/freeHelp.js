@@ -24,7 +24,7 @@
     "cdb-adult": { forms: ["vad", ...NATIONAL_FORMS, "vlrc-gain"], appeals: ["barrier-free-benefits", "vlrc-gain"] },
     rdsp: { forms: ["dabc-access-dtc", "pe-resourceabilities", "rdsp-helpline", "barrier-free-benefits"] },
     "cpp-disability": {
-      forms: ["vad", "dabc-advocacy-access", "dcac", "ns-dals", "ns-sci", "pe-resourceabilities", "disability-alliance-canada"],
+      forms: ["vad", "dabc-advocacy-access", "dcac", "ns-dals", "pe-resourceabilities", "disability-alliance-canada"],
       appeals: ["eclc", "central-alberta-community-legal-clinic", "lethbridge-legal-guidance", "dabc-advocacy-access", "dcac", "legal-aid-manitoba-mb", "unb-legal-clinic", "ns-legal-aid", "ns-dals", "ns-sci", "pe-resourceabilities", "disability-alliance-canada"],
     },
     "bc-pwd-designation": { forms: ["dabc-advocacy-access"], appeals: ["dabc-advocacy-access"] },
@@ -38,7 +38,7 @@
     "nb-social-assistance": { appealsGap: "nbSocial" },
     "nb-disability-support-program": { forms: ["nb-inclusion"], appealsGap: "nbDsp" },
     "nl-income-support": { appealsGap: "nlIncome" },
-    "ns-income-assistance": { forms: ["ns-dals", "ns-sci"], appeals: ["ns-legal-aid", "ns-dals", "ns-sci"] },
+    "ns-income-assistance": { forms: ["ns-dals"], appeals: ["ns-legal-aid", "ns-dals", "ns-sci"] },
     "ns-disability-support-program": { forms: ["ns-dals"], appeals: ["ns-dals"] },
     "pe-social-assistance": { forms: ["pe-resourceabilities"], appealsGap: "pe" },
     "pe-accessability-supports": { forms: ["pe-resourceabilities"], appealsGap: "pe" },

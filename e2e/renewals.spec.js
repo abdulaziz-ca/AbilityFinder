@@ -95,8 +95,8 @@ test("the calendar file has the reminder date, the date itself and the yearly da
   await open(page, { "parking-placard": "approved", "cdb-adult": "approved", aish: "approved" });
   await card(page, "parking-placard").locator("[data-renew-date]").fill("2027-09-30");
   const ics = await calendar(page);
-  for (const part of ["UID:renewal-remind-parking-placard-2027-09-30@abilityfinder.ca", "DTSTART;VALUE=DATE:20270630",
-    "UID:renewal-date-parking-placard-2027-09-30@abilityfinder.ca", "DTSTART;VALUE=DATE:20270930",
+  for (const part of ["UID:renewal-remind-parking-placard@abilityfinder.ca", "DTSTART;VALUE=DATE:20270630",
+    "UID:renewal-date-parking-placard@abilityfinder.ca", "DTSTART;VALUE=DATE:20270930",
     "You entered this date: September 30\\, 2027.", "DTSTART;VALUE=DATE:20270130", "DTSTART;VALUE=DATE:20270430",
     "This is a yearly date: April 30\\, 2027."]) expect(ics).toContain(part);
   expect(ics).not.toContain("renewal-date-aish");

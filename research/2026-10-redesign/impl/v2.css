@@ -1130,6 +1130,58 @@ html.v2 .ts-open .ic { width: 14px; height: 14px; }
   html.v2 .apps-card, html.v2 .apps-card:first-child, html.v2 .apps-next { border: 1px solid #777; border-radius: 0; margin-bottom: 10pt; break-inside: avoid; }
 }
 
+/* Local backup and read-aloud sheet */
+html.v2 .transfer { max-width: 1040px; display: grid; gap: 20px; align-items: start; }
+html.v2 .transfer > * { min-width: 0; }
+html.v2 .transfer > .apps-head { grid-column: 1 / -1; }
+html.v2 .transfer section, html.v2 .backup-confirm { border: 1px solid var(--accent-line); border-radius: 18px; background: var(--panel); padding: clamp(16px, 3vw, 30px); }
+html.v2 .backup-confirm { max-width: 48rem; margin: 16px auto; font-weight: 600; overflow-wrap: anywhere; }
+html.v2 .transfer h2, html.v2 .phone-sheet h2 { font: 600 1.55rem/1.25 var(--font-sans); letter-spacing: -.025em; margin: 0 0 12px; }
+html.v2 .transfer h3 { font: 600 1.1rem/1.4 var(--font-sans); margin: 20px 0 4px; }
+html.v2 .transfer p, html.v2 .phone-sheet p { margin: 6px 0 12px; line-height: 1.5; }
+html.v2 .transfer p:empty, html.v2 .transfer [hidden], html.v2 .transfer[hidden] { display: none; }
+html.v2 .transfer label { display: block; font-weight: 580; margin-top: 12px; }
+html.v2 .transfer .protect { display: flex; align-items: center; gap: 12px; min-height: 44px; cursor: pointer; }
+html.v2 .protect input { flex: none; width: 22px; height: 22px; accent-color: var(--accent); }
+html.v2 .transfer input:not([type="checkbox"]) { display: block; width: 100%; min-width: 0; border: 1px solid var(--text-dim); border-radius: 10px; background: var(--bg); color: var(--text); min-height: 46px; padding: 8px 12px; margin: 6px 0 12px; font: inherit; }
+html.v2 .transfer input[type="file"] { padding: 5px; overflow: hidden; }
+html.v2 .transfer ::file-selector-button { min-height: 44px; padding: 6px; max-width: 100%; white-space: normal; border: none; border-radius: 6px; background: var(--accent-soft); color: var(--text); font: inherit; cursor: pointer; }
+html.v2 .transfer button, html.v2 .apps-actions button, html.v2 [data-info-nav="backup"] { min-height: 44px; max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
+html.v2 .transfer .btn-primary:hover { background: #5141e0; border-color: currentColor; }
+html.v2.motion .transfer .btn-primary::before { content: none; }
+html.v2 .transfer .btn-ghost, html.v2 .transfer .tool-btn, html.v2 .phone-sheet .tool-btn { border-color: var(--text-dim); }
+html.v2 .transfer > button { justify-self: start; grid-column: 1 / -1; }
+html.v2 .transfer [role="alert"], html.v2 .transfer [role="status"], html.v2 #plainWarning { border-left: 4px solid var(--accent); background: var(--accent-soft); padding: 12px; }
+html.v2 .transfer ul { padding-left: 1.4em; }
+html.v2 .transfer :focus, html.v2 .phone-sheet :focus { scroll-margin-block: 96px; }
+html.v2 .transfer, html.v2 .phone-sheet { padding-bottom: 96px; }
+html.v2 .transfer button:disabled { opacity: .65; cursor: not-allowed; }
+html.v2 .transfer input[aria-invalid="true"] { outline: 2px solid var(--danger); outline-offset: 3px; }
+html.v2 .transfer input[aria-invalid="true"]:focus-visible { outline: 3px solid var(--accent); }
+html.v2 .transfer .btn, html.v2 .phone-sheet .tool-btn { height: auto; padding-block: 10px; }
+html.v2 .transfer input, html.v2 .transfer button { scroll-margin-block: 96px; }
+html.v2 .phone-sheet .summary-url { display: none; }
+html.v2 .phone-sheet { font-size: 1.25rem; }
+html.v2 .phone-sheet article { padding: 24px 0 12px; margin-top: 20px; border-top: 1px solid var(--text-dim); }
+html.v2 .phone-sheet .apps-phone, html.v2 .phone-sheet .apps-link { color: var(--text); background: transparent; max-width: 100%; }
+@media (min-width: 54em) {
+  html.v2 .transfer { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media screen and (max-width: 74em) {
+  /* Keep the two floating tools below the file controls and phone numbers. */
+  html.v2[data-view="summary"] body, html.v2[data-view="backup"] body { position: relative; min-height: 100vh; }
+  html.v2[data-view="summary"] .ask-wrap, html.v2[data-view="summary"] .a11y-wrap,
+  html.v2[data-view="backup"] .ask-wrap, html.v2[data-view="backup"] .a11y-wrap { position: absolute; }
+}
+@media print {
+  html.v2 .transfer input, html.v2 .transfer button { display: none !important; }
+  html.v2 .phone-sheet { padding-bottom: 0; }
+  html.v2[data-view="summary"], html.v2[data-view="summary"] body, html.v2[data-view="summary"] body * { background: white !important; color: black !important; box-shadow: none !important; }
+  html.v2 .phone-sheet article { break-inside: avoid; border-color: black; }
+  html.v2 .phone-sheet .summary-url { display: inline; overflow-wrap: anywhere; }
+  html.v2 .phone-sheet a::after { content: none !important; }
+}
+
 /* Topic pages (topics.js): comparison table, expanders and source lists. */
 html.v2 main.topic-page { max-width: 780px; margin-inline: auto; }
 html.v2 .topic-page { max-width: 780px; margin-inline: auto; overflow-wrap: break-word; }

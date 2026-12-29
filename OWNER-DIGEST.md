@@ -6,6 +6,29 @@ Each entry: **Shipped** (commit + live version) · **Verified how** · **Decisio
 
 > Dates corrected 2026-10-16: earlier headings counted work sessions as days and ran ahead of the calendar. They now follow the real commit dates.
 
+## 2026-12-28 — Backup file, phone summary, and 16 review fixes (`?v=258`)
+
+### Shipped
+- **Back up or move to another device.** Saves answers, tracked programs, dates and reading settings to a file. A
+  passphrase is on by default. Opening a file shows what is in it first, then replaces what is in the browser.
+- **Phone summary.** Tracked programs, status, phone numbers and next steps, in large type to read aloud, print or copy.
+  It never shows the person's answers.
+- **16 fixes from the Codex review of v253 to v257** that had been skipped. The main ones: emergency home repairs in Nova
+  Scotia were told to wait a year; the Saskatchewan Housing Benefit follow-up was hidden; the Seniors Care Grant's 4 p.m.
+  cutoff was missing; ODSP, Alberta appeal, Quebec basic income and T5007 rules had lost conditions.
+
+### Verified how
+- 351 unit tests, all 439 Chromium tests, and 36 WebKit tests on the affected pages. The full WebKit suite runs on GitHub.
+
+### Decisions we made for you (reversible)
+- Opening a file replaces what is saved; it never merges. Assistant consent does not move to the new device.
+- When a wait has several cases and we cannot tell which applies, no check-in date is given.
+- Business-day waits add three weekdays for holidays.
+
+### Still open
+- Codex reached its usage limit partway. A Claude worker finished the fixes, so v258 itself has no Codex review.
+- Not tested on a real iPhone, with a screen reader, or in a real calendar app. No native French review.
+
 ## 2026-12-28 — Help with this program, and corrected contacts (`?v=257`)
 
 ### Shipped
