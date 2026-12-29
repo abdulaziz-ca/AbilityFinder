@@ -25,7 +25,9 @@ for (const persona of personas) {
     const counts = {
       // Okotoks is no longer a lead outside its Alberta service area.
       // 2026-10-17 provincial sweep: income-tested provincial benefits added (kit reviewed).
-      'ab-self': [3, 23], 'bc-child': [6, 25], 'on-family': [6, 22],
+      // 2026-12-29: Vancouver Leisure Access moved from ready to check. Its income limit
+      // depends on family size and the Disability Tax Credit, which nobody is asked here.
+      'ab-self': [3, 23], 'bc-child': [5, 26], 'on-family': [6, 22],
       'bc-self': [11, 24], 'no-matches': [0, 11], returning: [3, 23],
     };
     const [ready, almost] = counts[persona.id];

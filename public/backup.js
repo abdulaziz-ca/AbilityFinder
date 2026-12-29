@@ -102,13 +102,26 @@
     // Project again on input: even a handwritten file cannot grant consent.
     return { made, data: build(data) };
   }
+  // Defaults added by the current app are harmless. Every value in the file
+  // must survive, including ordered log entries and individual answer choices.
+  function kept(before, after) {
+    if (Array.isArray(before)) return Array.isArray(after) && before.length === after.length &&
+      before.every((value, i) => kept(value, after[i]));
+    if (plain(before)) return plain(after) && Object.keys(before).every(key => kept(before[key], after[key]));
+    return before === after;
+  }
   function summary(restored, original, knownIds) {
     const known = new Set(knownIds || Object.keys(restored.progress));
+    // A blank derived age group can be filled from the band without losing an answer.
+    const answers = { ...original.answers };
+    if (answers.ageGroup === null) delete answers.ageGroup;
+    const fields = ["progress", "progressDates", "progressLog", "renewals", "topicTicks", "answers", "confirmedFacts", "ui"];
     return {
       programs: Object.keys(restored.progress).length,
       answers: Object.values(restored.answers).some(v => Array.isArray(v) ? v.length : v != null) || Object.keys(restored.confirmedFacts).length > 0,
       dates: Object.keys(restored.progressDates).length + Object.values(restored.renewals).filter(v => v.date || v.year).length,
       dropped: Object.keys(original.progress).filter(id => !known.has(id)).length,
+      losses: fields.filter(key => !kept(key === "answers" ? answers : original[key], restored[key])),
     };
   }
   return Object.freeze({ MAX_BYTES, build, seal, open, summary });

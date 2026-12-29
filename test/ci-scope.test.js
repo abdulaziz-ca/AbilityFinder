@@ -23,7 +23,7 @@ function tools({ files = [], runs = [{ head_sha: BASE }], head = HEAD, fail } = 
     git(args) {
       calls.push(args);
       if (fail === args[0] || (fail === "ancestor" && args.includes("--is-ancestor"))) {
-        throw new Error("git failed");
+        throw Object.assign(new Error("git failed"), { status: 1 });
       }
       if (args[0] === "diff") return files.map((file) => `${file}\0`).join("");
       return args[0] === "rev-parse" ? `${head}\n` : `${BASE}\n`;
@@ -128,6 +128,86 @@ test("base is set only for a push with a verified, older commit", () => {
   }
   assert.equal(decide(pull, tools({ files })).base, "");
   assert.equal(decide({ GITHUB_EVENT_NAME: "workflow_dispatch" }, tools({ files })).base, "");
+});
+
+test("a lookup retries, but an untrusted comparison cannot release a docs push", () => {
+  const fake = tools({ fail: "gh" });
+  const blocked = decide(push, fake);
+  assert.equal(fake.calls.length, 3);
+  assert.deepEqual(blocked.browsers, ALL);
+  assert.equal(blocked.release, false);
+  for (const fail of ["json", "ancestor", "diff"]) {
+    assert.equal(decide(push, tools({ fail })).release, false);
+  }
+  let attempts = 0;
+  const retry = tools({ files: ["public/data.js"] });
+  const recovered = decide(push, { ...retry, gh(endpoint) {
+    if (++attempts < 3) throw new Error("unavailable");
+    return retry.gh(endpoint);
+  } });
+  assert.equal(recovered.release, true);
+  assert.equal(recovered.base, BASE);
+  assert.equal(decide(push, tools({ head: BASE })).release, true);
+  const { jobs } = workflowJobs();
+  assert.match(jobs.scope, /release: \$\{\{ steps.scope.outputs.release \}\}/);
+  assert.match(jobs.deploy, /if: needs.scope.outputs.release != 'true'[\s\S]*Re-run all jobs[\s\S]*exit 1[\s\S]*npx wrangler deploy/);
+});
+
+test("only explicit main recovery can reset history, and the next push uses its commit", () => {
+  const manual = { GITHUB_EVENT_NAME: "workflow_dispatch", GITHUB_REF: "refs/heads/main", RECOVER_MAIN: "true" };
+  const reset = decide(manual, tools({ fail: "ancestor" }));
+  assert.equal(reset.release, true);
+  assert.deepEqual(reset.browsers, ALL);
+  assert.equal(decide({ ...manual, RECOVER_MAIN: "false" }, tools()).release, false);
+  assert.equal(decide({ ...manual, GITHUB_REF: "refs/heads/dev" }, tools()).release, false);
+  assert.equal(decide(manual, tools({ fail: "gh" })).release, false);
+  const recovery = "c".repeat(40);
+  const fake = tools({ files: ["public/data.js"] });
+  const result = decide(push, {
+    git(args) {
+      if (args.includes(BASE)) throw Object.assign(new Error("old history"), { status: 128 });
+      return fake.git(args);
+    },
+    gh(endpoint) {
+      return JSON.stringify({ workflow_runs: endpoint.includes("event=push")
+        ? [{ head_sha: BASE, run_number: 1 }]
+        : [{ head_sha: HEAD, run_number: 3, display_title: "CI on main" },
+           { head_sha: recovery, run_number: 2, display_title: "Deploy main after history rewrite" }] });
+    },
+  });
+  assert.equal(result.base, recovery);
+  assert.equal(result.release, true);
+  assert.deepEqual(result.browsers, ALL);
+  const { text, jobs } = workflowJobs();
+  assert.match(text, /recover_main:[\s\S]*publish main[\s\S]*default: false/);
+  assert.match(jobs.deploy, /github.actor != github.repository_owner[\s\S]*exit 1/);
+  assert.match(jobs.deploy, /github.event_name == 'workflow_dispatch' && github.ref == 'refs\/heads\/main' && inputs.recover_main/);
+});
+
+test("push and manual runs have separate queues; only PRs cancel active runs", () => {
+  const { text } = workflowJobs();
+  assert.ok(text.includes("group: ci-${{ github.event_name }}-${{ github.ref }}"));
+  assert.ok(text.includes("cancel-in-progress: ${{ github.event_name == 'pull_request' }}"));
+  assert.equal(text.match(/concurrency:/g).length, 1);
+});
+
+test("deploy shell rejects stale and unknown tips but allows a current rerun", () => {
+  const { jobs } = workflowJobs();
+  const script = jobs.deploy.slice(jobs.deploy.lastIndexOf("run: |") + 6);
+  assert.match(script, /git ls-remote --exit-code origin refs\/heads\/main/);
+  const run = (tip, token = "test") => execFileSync("bash", ["-ec", `
+    git() { case "$1" in
+      rev-parse) echo '${HEAD}' ;;
+      ls-remote) ${tip ? `printf '${tip}\\trefs/heads/main\\n'` : "return 1"} ;;
+      *) exit 2 ;;
+    esac; }
+    npx() { echo "called $*"; }
+    ${script}`], { env: { CLOUDFLARE_API_TOKEN: token }, encoding: "utf8", stdio: "pipe" });
+  assert.match(run(HEAD), /called wrangler deploy/);
+  for (const tip of [BASE, null]) {
+    assert.throws(() => run(tip), e => e.status === 1 && /tip of main/.test(e.stdout) && !e.stdout.includes("called"));
+  }
+  assert.throws(() => run(HEAD, ""), e => e.status === 1 && /Restore/.test(e.stdout));
 });
 
 test("a pull request compares with the merge base", () => {

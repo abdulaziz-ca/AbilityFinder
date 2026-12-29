@@ -17,13 +17,18 @@ on:
   pull_request:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      recover_main:
+        description: 'Recovery deploy: publish main after a history rewrite. Check the new history first.'
+        type: boolean
+        default: false
 
-# A newer push makes an in-flight run irrelevant; don't burn minutes on it.
-# This is safe for docs pushes only because the scope job compares with the last
-# SUCCESSFUL push run, so a cancelled site change is still counted.
+# Only a successful, explicit recovery can start a new comparison history.
+run-name: ${{ github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.recover_main && 'Deploy main after history rewrite' || format('CI on {0}', github.ref_name) }}
+
 concurrency:
-  group: ci-${{ github.ref }}
-  cancel-in-progress: true
+  group: ci-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 permissions:
   contents: read
@@ -44,6 +49,7 @@ jobs:
     outputs:
       browsers: ${{ steps.scope.outputs.browsers }}
       base: ${{ steps.scope.outputs.base }}
+      release: ${{ steps.scope.outputs.release }}
 
     steps:
       - name: Check out the repository
@@ -58,13 +64,14 @@ jobs:
           node-version: '26'
 
       # The base is the last SUCCESSFUL push run on main, not github.event.before:
-      # a docs push can cancel or follow a failed site push, and comparing with
+      # a docs push can follow a failed site push, and comparing with
       # "before" would then leave that site change undeployed.
       - name: Choose browser engines
         id: scope
         run: node scripts/ci-scope.js
         env:
           GH_TOKEN: ${{ github.token }}
+          RECOVER_MAIN: ${{ inputs.recover_main }}
           PR_BASE_SHA: ${{ github.event.pull_request.base.sha }}
 
   # Unit tests, generated-file checks and the dependency audit. No browsers.
@@ -132,9 +139,9 @@ jobs:
           # this ref, is only the fallback for when scope has no base (no earlier
           # success, a failed lookup, or a re-run of that same commit).
           # pull_request.base.sha is the PR base.
-          # workflow_dispatch supplies none, so the value is empty there; the guard
-          # then uses HEAD's first parent, which is the right question for a manual run
-          # ("what did this commit change") and is deterministic rather than a ref guess.
+          # The fallback is for tests only. A failed comparison blocks deployment.
+          # Manual recovery uses the same base if available. After a rewrite,
+          # the owner checks the new history and the guard checks HEAD's parent.
           # An all-zero, non-ancestor, missing, or HEAD-equal value fails closed instead
           # of guessing, because a wrong baseline passes the guard vacuously.
           DATA_PROCEDURE_BASELINE: ${{ github.event_name == 'pull_request' && github.event.pull_request.base.sha || needs.scope.outputs.base || github.event.before }}
@@ -300,15 +307,15 @@ jobs:
   # the tests pass, and Workers Builds immediately regardless of them — which is
   # worse than no gate, because it looks gated while a red build still ships.
   #
-  # If the CLOUDFLARE_API_TOKEN secret is absent this job warns and exits 0 without
-  # deploying, so a green run is not by itself proof that a release happened.
+  # A missing token must not produce a successful release baseline.
   # Confirm against the live site. See DEPLOY.md, "Post-deploy verification".
   # ---------------------------------------------------------------------------
   deploy:
     name: Deploy to Cloudflare
     needs: [scope, test, browser]
     if: >-
-      github.event_name == 'push' && github.ref == 'refs/heads/main'
+      ((github.event_name == 'push' && github.ref == 'refs/heads/main')
+       || (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.recover_main))
       && needs.browser.result == 'success'
       && contains(needs.scope.outputs.browsers, '"chromium"')
       && contains(needs.scope.outputs.browsers, '"firefox"')
@@ -316,6 +323,18 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
+      - name: Only the repository owner can start a recovery deploy
+        if: github.event_name == 'workflow_dispatch' && github.actor != github.repository_owner
+        run: |
+          echo '::error::Ask the repository owner to start the recovery deploy on main.'
+          exit 1
+
+      - name: Require a trusted comparison
+        if: needs.scope.outputs.release != 'true'
+        run: |
+          echo '::error::Deploy blocked. Re-run all jobs on current main. After a history rewrite, run CI manually on main and select the recovery deploy.'
+          exit 1
+
       - name: Check out the repository
         uses: actions/checkout@v4
 
@@ -328,13 +347,17 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Deploy (skips cleanly until the token exists)
+      - name: Deploy only the current tip of main
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           WRANGLER_SEND_METRICS: 'false'
         run: |
           if [ -z "${CLOUDFLARE_API_TOKEN}" ]; then
-            echo "::warning::CLOUDFLARE_API_TOKEN is not set, so this job deployed nothing. Workers Builds' git integration was disconnected on 2026-07-28, so this push most likely produced NO RELEASE AT ALL despite the green run — confirm against the live site before assuming otherwise. Restore the secret (repo Settings -> Secrets and variables -> Actions -> CLOUDFLARE_API_TOKEN), or deploy manually with npx wrangler deploy, which bypasses this gate."
-            exit 0
+            echo '::error::Restore CLOUDFLARE_API_TOKEN and re-run the job.'
+            exit 1
+          fi
+          if ! tip=$(git ls-remote --exit-code origin refs/heads/main) || [ "$(git rev-parse HEAD)" != "${tip%%[[:space:]]*}" ]; then
+            echo '::error::Cannot confirm this commit is still the tip of main. Nothing deployed. Re-run CI on current main.'
+            exit 1
           fi
           npx wrangler deploy

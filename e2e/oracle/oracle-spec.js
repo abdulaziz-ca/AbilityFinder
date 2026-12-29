@@ -256,7 +256,15 @@ const GATES = {
   niagaraRegion: municipality("St. Catharines", "ON"),
   kingston: municipality("Kingston", "ON"),
   haltonRegion: municipality("Oakville", "ON"),
-  london: municipality("London", "ON"),
+  // London Ontario Renovates: the home must be in London or Middlesex County.
+  londonMiddlesex: {
+    evidence: "answers",
+    satisfy: { set: { city: "London" } },
+    violations: [
+      { name: "outside London and Middlesex County", fragment: { set: { city: "Toronto" } }, expect: "no" },
+      { name: "could live in Middlesex County", fragment: { set: { city: "Other / my town isn't listed" } }, expect: "almost" },
+    ],
+  },
   windsor: municipality("Windsor", "ON"),
   yorkRegion: {
     evidence: "answers",
@@ -321,6 +329,7 @@ const GATES = {
   fortsask: municipality("Fort Saskatchewan", "AB"),
 
   /* ------------------------------------------------------ BC municipalities */
+  vancouverAccessRoute: external("Leisure Access allows several routes, including family-size limits for Disability Tax Credit recipients, subject to exclusions."),
   vancouver: municipality("Vancouver", "BC"),
   surrey: municipality("Surrey", "BC"),
   morden: municipality("Morden", "MB"),
@@ -735,6 +744,16 @@ const GATES = {
     violations: [
       { name: "moderate income: the program's own income test is not collected", fragment: { set: { income: "moderate" } }, expect: "almost" },
       { name: "on disability assistance (PWD), a separate program", fragment: { set: { bcAssistance: "pwd" } }, expect: "almost" },
+    ],
+  },
+  // Nursing Support Services: in-home respite for children and youth up to 19;
+  // school-based care for students in kindergarten to grade 12.
+  bcNursingAge: {
+    evidence: "answers",
+    satisfy: { set: { ageBand: "18" } },
+    violations: [
+      { name: "an adult who is not in high school", fragment: { set: { ageBand: "19to59" } }, expect: "no" },
+      { name: "65 or older is not a child or youth", fragment: { set: { ageBand: "65plus" } }, expect: "no" },
     ],
   },
   bcNursingSupportServicesRoute: external("Depends on a nursing assessment of the child's health care needs, which the wizard cannot make."),
@@ -1251,11 +1270,7 @@ const GATES = {
     satisfy: { set: { income: "low" }, add: { circumstances: ["homeowner"] } },
     violations: [{ name: "moderate income: the program's own income test is not collected", fragment: { set: { income: "moderate" } }, expect: "almost" }],
   },
-  peDentalCareRoute: {
-    evidence: "answers",
-    satisfy: { set: { income: "low" } },
-    violations: [{ name: "neither route established", fragment: { set: { income: "moderate", disabilityVerified: "no" } }, expect: "almost" }],
-  },
+  peDentalCareRoute: external("PEI requires an active health card and qualifying assistance or family income."),
   peHomeEnergyLowIncomeRoute: {
     evidence: "answers",
     satisfy: { set: { income: "low" } },
@@ -1319,16 +1334,11 @@ const GATES = {
       { name: "an adult may have a young child: not asked", fragment: { set: { ageBand: "19to59" } }, expect: "almost" },
     ],
   },
-  // PEI autism funding runs until graduation day: under 18 is met, anyone older
-  // may still be in school, so they are asked and never refused.
-  peAutismAge: {
-    evidence: "answers",
-    satisfy: { set: { ageBand: "6to11" } },
-    violations: [
-      { name: "age 18, may still be in school", fragment: { set: { ageBand: "18" } }, expect: "almost" },
-      { name: "adult age band, may still be in school", fragment: { set: { ageBand: "19to59" } }, expect: "almost" },
-    ],
-  },
+  // PEI autism funding: preschool children must be enrolled in the Early Years
+  // Autism Service; school-age children (until graduation day) must be in school
+  // and need adult support outside it. The wizard asks none of this, so no age
+  // answer meets or refuses the gate.
+  peAutismAge: external("PEI requires Early Years enrolment or school enrolment until graduation with adult support outside school."),
   peAutismFundingRoute: {
     evidence: "answers",
     satisfy: { set: { autismDiagnosis: "yes" } },
@@ -2314,7 +2324,7 @@ const PROGRAM_BEST_CASE = {
   "pe-renovation-persons-disabilities":            "ready",
   "pe-home-renovation-seniors":                    "ready",
   "pe-seniors-safe-at-home":                       "ready",
-  "pe-dental-care":                                "ready",
+  "pe-dental-care":                                "almost", // PEI health card and financial eligibility
   "pe-home-energy-low-income":                     "ready",
   "pe-out-of-province-travel":                     "ready",
   "pe-accessability-supports":                     "ready",
@@ -2329,7 +2339,7 @@ const PROGRAM_BEST_CASE = {
   "pe-family-housing":                             "ready",
   "pe-seniors-housing":                            "ready",
   "pe-child-care-subsidy":                         "ready",
-  "pe-autism-funding":                             "ready",
+  "pe-autism-funding":                             "almost", // PEI enrolment and school-age adult support
   "pe-severe-permanent-disability-benefit":        "almost",
   "pe-accessible-parking":                         "ready",
   "ns-child-benefit":                              "ready",
@@ -2532,7 +2542,7 @@ const PROGRAM_BEST_CASE = {
   "bc-icbc-disability-discount":                   "almost",
   "bc-property-tax-deferment-disabilities":        "almost",
   "bc-sales-tax-credit":                           "ready",
-  "vancouver-leisure-access":                      "ready",
+  "vancouver-leisure-access":                      "almost", // Leisure Access family size, Disability Tax Credit and exclusions
   "surrey-leisure-access":                         "almost",
   "burnaby-fair-play":                             "almost",
   "richmond-rec-fee-subsidy":                      "ready",

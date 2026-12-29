@@ -181,6 +181,7 @@ function render(node, out) {
     if (DROP.has(child.name) || DROP_ROLES.has(roleOf(child))) continue;
     const block = BLOCK.has(child.name);
     if (block) out.push('\n');
+    if (/^h[1-6]$/.test(child.name)) out.push(`\0${child.name}\n`);
     if (child.name === 'td' || child.name === 'th') out.push(' ');
     render(child, out);
     if (child.name === 'td' || child.name === 'th') out.push(' ');
@@ -191,12 +192,8 @@ function render(node, out) {
 const MONTHS_EN = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 const MONTHS_FR = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
 const KEEP = /\$|%|\bdeadline\b|\bapply by\b|\bdue (date|by)\b|date limite|au plus tard|avant le|échéance/i;
-const VOLATILE_LABEL = /^(date modified|date de modification|(page )?last (updated|modified|reviewed|revised)( on| date)?|page (last )?(updated|reviewed|modified)|(content )?(last )?updated( on)?|modified|dernière (mise à jour|modification|révision)|mise à jour|mis à jour le|modifié le)\s*:?$/i;
+const DATE_LABEL = /^(?:(?:this )?(?:(?:web ?)?page |content |site )?(?:was )?(?:last )?(?:date )?(?:updated|modified|reviewed|revised)(?: on| date)?|date de modification|(?:cette page a été |page )?(?:dernière (?:mise à jour|modification|révision)|mise à jour|mis à jour|modifiée?|révisée?)(?: le)?)(?: *: *| |$)/i;
 const VOLATILE = [
-  /^(this )?((web ?)?page |content |site )?(was )?(last )?(date )?(updated|modified|reviewed|revised)( on| date)?\s*:?\s.*\d/i,
-  /^(this )?(web ?)?(page|content) (was )?(last )?(updated|modified|reviewed|revised)\b.*\d/i,
-  /^(date modified|date de modification)\b.*\d/i,
-  /^(cette page a été |page )?(dernière (mise à jour|modification|révision)|mise à jour|mis à jour|modifiée? le|révisée? le)\b.*\d/i,
   /^(©|\(c\)\s|copyright\b).*/i,
   /^.{0,60}(©|copyright)\s*(\(c\))?\s*(19|20)\d\d\b.*/i,
   /^.{0,80}(all rights reserved|tous droits réservés)\.?$/i,
@@ -209,10 +206,10 @@ function todayForms(now) {
   return [`${MONTHS_EN[m]} ${d}, ${y}`, `${d} ${MONTHS_EN[m]} ${y}`, `${d} ${MONTHS_FR[m]} ${y}`, `${d}${d === 1 ? 'er' : ''} ${MONTHS_FR[m]} ${y}`,
     `${y}-${pad(m + 1)}-${pad(d)}`].map(s => s.toLowerCase());
 }
-const DATE_ONLY = /^(\d{4}-\d{2}-\d{2}|\d{1,2}(er)? [a-zéû]+\.? \d{4}|[a-z]+\.? \d{1,2},? \d{4}|[a-z]+ \d{4})\.?$/i;
+
 
 /** Normalise lines and drop the ones that change on their own. */
-function cleanLines(text, now = Date.now()) {
+function cleanLines(text, now = Date.now(), headings = {}) {
   const lines = text.normalize('NFC').split('\n')
     .map(line => line.replace(/[\u200b-\u200d\u2060\ufeff\u00ad]/g, '').replace(/[\s\u00a0\u202f]+/g, ' ').trim())
     .filter(line => /[\p{L}\p{N}]/u.test(line));
@@ -220,10 +217,16 @@ function cleanLines(text, now = Date.now()) {
   const kept = [];
   for (let i = 0; i < lines.length; i++) {
     const line = lines[i];
+    if (/^\0h[1-6]$/.test(line)) {
+      headings[kept.length] = Number(line[2]);
+      continue;
+    }
     if (!KEEP.test(line) && line.length <= 140) {
-      if (VOLATILE_LABEL.test(line)) {
-        if (DATE_ONLY.test(lines[i + 1] || '')) i++;
-        continue;
+      const label = line.match(DATE_LABEL);
+      if (label) {
+        const value = line.slice(label[0].length);
+        if (TIMESTAMP.test(value)) continue;
+        if (!value && TIMESTAMP.test(lines[i + 1] || '')) { i++; continue; }
       }
       if (VOLATILE.some(pattern => pattern.test(line))) continue;
       const bare = line.toLowerCase().replace(/^(today( is|'s date)?|aujourd['’]hui)\s*:?\s*/, '')
@@ -238,10 +241,15 @@ function cleanLines(text, now = Date.now()) {
 // web2.gov.mb.ca drops an empty trap link at random places, even inside tags and words.
 const TRAP_LINK = /<a href="\/40x[^"<>]*">\s*<\/a>/g;
 
-function extractLines(html, now = Date.now()) {
+function extractLines(html, now = Date.now(), page = {}) {
   const tree = parseHtml(html.replace(TRAP_LINK, ''));
   let roots = findAll(tree, n => n.name === 'main' || roleOf(n) === 'main');
-  const read = nodes => { const out = []; for (const n of nodes) { render(n, out); out.push('\n'); } return cleanLines(decodeEntities(out.join('')), now); };
+  const read = nodes => {
+    const out = [];
+    for (const n of nodes) { render(n, out); out.push('\n'); }
+    page.headings = {};
+    return cleanLines(decodeEntities(out.join('')), now, page.headings);
+  };
   if (roots.length) {
     const lines = read(roots);
     // Some sites ship an empty <main> and put the text elsewhere.
@@ -259,6 +267,9 @@ function extractLines(html, now = Date.now()) {
 /* ---------- Facts and keywords ---------- */
 
 const MONTH_ANY = `(?:${MONTHS_EN.join('|')}|(?:Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sept?|Oct|Nov|Dec)\\.?|${MONTHS_FR.join('|')})`;
+const DATE = String.raw`(?:\d{4}-\d{2}-\d{2}|\d{1,2}(?:er)? ${MONTH_ANY} \d{4}|${MONTH_ANY} (?:\d{1,2},? )?\d{4})`;
+const TIME = String.raw`\d{1,2}:\d{2}(?::\d{2})?(?: ?[ap]\.?m\.?)?(?:Z| UTC)?`;
+const TIMESTAMP = new RegExp(`^(?:${DATE}(?:(?:T| | at )${TIME})?|${TIME})\\.?$`, 'i');
 const FACT_PATTERNS = [
   [/\$ ?\d{1,3}(?:,\d{3})+(?:\.\d+)?(?: ?(?:million|billion))?|\$ ?\d+(?:\.\d+)?(?: ?(?:million|billion))?/g, v => v.replace(/\$ /, '$')],
   [/(?<![\d$.,])\d{1,3}(?: \d{3})*(?:,\d{1,2})? ?\$(?! ?\d)/g, v => v.replace(/ ?\$$/, ' $')],
@@ -388,7 +399,7 @@ async function readPage(url, finalUrl, { bytes, contentType }, { now, pdfText })
     }
   } else {
     const html = decodeBody(bytes, contentType);
-    page.lines = /text\/plain/.test(type) ? cleanLines(html, now()) : extractLines(html, now());
+    page.lines = /text\/plain/.test(type) ? cleanLines(html, now()) : extractLines(html, now(), page);
     const text = page.lines.join(' ');
     const title = html.match(/<title[^>]*>([\s\S]*?)<\/title>/i)?.[1] || '';
     // A block page is short AND carries a known marker. A long page that mentions captcha is a real page.
@@ -420,9 +431,23 @@ function summarise(page) {
   if (page.mode) out.mode = page.mode;
   if (page.byteHash) out.byteHash = page.byteHash;
   out.textHash = sha(page.lines.join('\n'));
-  out.lines = page.lines.map(lineHash).sort();
+  out.lines = page.lines.map(lineHash);
+  out.headings = page.headings || {}; // line index -> level; no heading text stored
   out.facts = page.facts;
   return out;
+}
+
+// Prefix each line with its heading path, then compare as a multiset.
+function sectionLines({ lines, headings }) {
+  const path = [];
+  return lines.map((hash, i) => {
+    const level = headings[i];
+    if (level) {
+      path.length = level - 1;
+      path.push(hash);
+    }
+    return `${path.join('/')}:${hash}`;
+  });
 }
 
 /** null when the page matches the accepted baseline. */
@@ -430,20 +455,23 @@ function compare(entry, latest) {
   const none = { factsGone: [], factsNew: [], linesAdded: [], linesRemoved: [] };
   // Without text on either side only the bytes can be compared.
   if (entry.mode === 'bytes' || latest.mode === 'bytes') return entry.byteHash === latest.byteHash ? null : none;
-  const ignore = new Set(entry.unstable || []), ignoreFacts = new Set(entry.unstableFacts || []);
-  const before = entry.lines.filter(h => !ignore.has(h)), after = latest.lines.filter(h => !ignore.has(h));
+  // Legacy snapshots have sorted hashes and no heading information. Compare
+  // plain hashes once; only a match or explicit acceptance upgrades the entry.
+  const before = entry.headings ? sectionLines(entry) : entry.lines;
+  const after = entry.headings ? sectionLines(latest) : latest.lines;
+  const plain = key => key.slice(key.lastIndexOf(':') + 1);
   const diff = {
-    factsGone: entry.facts.filter(f => !latest.facts.includes(f) && !ignoreFacts.has(f)),
-    factsNew: latest.facts.filter(f => !entry.facts.includes(f) && !ignoreFacts.has(f)),
-    linesAdded: subtract(after, before),
-    linesRemoved: subtract(before, after),
+    factsGone: entry.facts.filter(f => !latest.facts.includes(f)),
+    factsNew: latest.facts.filter(f => !entry.facts.includes(f)),
+    linesAdded: subtract(after, before).map(plain),
+    linesRemoved: subtract(before, after).map(plain),
   };
   return Object.values(diff).some(list => list.length) ? diff : null;
 }
 
 /* ---------- Storage ---------- */
 
-const ENTRY_ORDER = ['status', 'reason', 'firstSeen', 'checked', 'contentType', 'finalUrl', 'ids', 'mode', 'byteHash', 'textHash', 'lines', 'facts', 'unstable', 'unstableFacts', 'change'];
+const ENTRY_ORDER = ['status', 'reason', 'firstSeen', 'checked', 'contentType', 'finalUrl', 'ids', 'mode', 'byteHash', 'textHash', 'lines', 'headings', 'facts', 'pending', 'change'];
 const ordered = entry => Object.fromEntries(ENTRY_ORDER.filter(k => entry[k] !== undefined).map(k => [k, entry[k]]));
 
 function writeAtomic(file, content) {
@@ -521,6 +549,8 @@ function buildReport({ urls, uses, verified, store, today }) {
     if (change.factsGone.length) out.push(`- Facts gone: ${change.factsGone.join(' · ')}`);
     if (change.factsNew.length) out.push(`- Facts new: ${change.factsNew.join(' · ')}`);
     if (change.latest.mode === 'bytes' || entry.mode === 'bytes') out.push('- The file bytes changed. No text to compare (pdftotext missing or not a PDF).');
+    const removedHashes = new Set(change.linesRemoved);
+    if (change.linesAdded.some(hash => removedHashes.has(hash))) out.push('- Some text now appears under a different heading.');
     const added = textFor(store, url, true, change.linesAdded);
     if (added?.length) out.push(...added.slice(0, 8).map(line => `- New: \`${safeLine(line)}\``));
     if (change.linesAdded.length > (added ? Math.min(added.length, 8) : 0)) out.push(`- New lines not shown: ${change.linesAdded.length - (added ? Math.min(added.length, 8) : 0)}`);
@@ -534,6 +564,8 @@ function buildReport({ urls, uses, verified, store, today }) {
     out.push(`## ${title} (${list.length})`, '',
       ...(list.length ? list.map(url => `- ${url} (${urls[url].reason})${urls[url].ids?.length ? ` — ${urls[url].ids.join(', ')}` : ''}`) : ['None']), '');
   }
+  const pending = Object.keys(urls).filter(url => urls[url].pending).sort();
+  if (pending.length) out.push('## Pending: two versions seen. Check again next run.', '', ...pending.map(url => `- ${url}`), '');
   const bytesOnly = Object.keys(urls).filter(url => urls[url].mode === 'bytes').sort();
   if (bytesOnly.length) out.push('## Compared by bytes only', '', ...bytesOnly.map(url => `- ${url}`), '');
   return out.join('\n');
@@ -582,7 +614,7 @@ function accept(urls, store, tokens) {
     const entry = urls[url];
     if (!entry.change) continue;
     const { latest } = entry.change;
-    for (const key of ['contentType', 'finalUrl', 'mode', 'byteHash', 'textHash', 'lines', 'facts']) {
+    for (const key of ['contentType', 'finalUrl', 'mode', 'byteHash', 'textHash', 'lines', 'headings', 'facts']) {
       if (latest[key] === undefined) delete entry[key]; else entry[key] = latest[key];
     }
     delete entry.change;
@@ -595,7 +627,44 @@ function accept(urls, store, tokens) {
   return accepted;
 }
 
-async function watch({ rootDir = ROOT, only = null, accept: toAccept = null, dryRun = false,
+// Hold the lock from before load through the report write, including --accept.
+function lockStore(rootDir) {
+  const file = path.join(rootDir, 'research/page-watch/watch.lock');
+  fs.mkdirSync(path.dirname(file), { recursive: true });
+  const claim = () => fs.writeFileSync(file, String(process.pid), { flag: 'wx' });
+  try {
+    claim();
+  } catch (error) {
+    if (error.code !== 'EEXIST') throw error;
+    const busy = new Error(`Page watch is locked. Retry when it finishes. If no check is running, remove ${file}.`);
+    const pid = Number(fs.readFileSync(file, 'utf8'));
+    if (!Number.isSafeInteger(pid) || pid <= 0) throw busy;
+    let dead = false;
+    try { process.kill(pid, 0); }
+    catch (e) { dead = e.code === 'ESRCH'; }
+    if (!dead) throw busy;
+    // Only one contender may clear a dead process's lock. Recheck the owner
+    // under this guard in case another run has already replaced it.
+    const guard = `${file}.recover`;
+    try { fs.mkdirSync(guard); }
+    catch { throw new Error(`Lock recovery in progress. Retry later. If abandoned, remove ${guard}.`); }
+    try {
+      if (Number(fs.readFileSync(file, 'utf8')) !== pid) throw busy;
+      fs.unlinkSync(file);
+      claim();
+    } finally { fs.rmdirSync(guard); }
+  }
+  return () => fs.unlinkSync(file);
+}
+
+async function watch(options = {}) {
+  if (options.dryRun) return runWatch(options);
+  const unlock = lockStore(options.rootDir || ROOT);
+  try { return await runWatch(options); }
+  finally { unlock(); }
+}
+
+async function runWatch({ rootDir = ROOT, only = null, accept: toAccept = null, dryRun = false,
   fetch = globalThis.fetch, now = Date.now, sleep = ms => new Promise(resolve => setTimeout(resolve, ms)),
   pdfText = pdfToText, collected = null } = {}) {
   const started = now();
@@ -640,26 +709,25 @@ async function watch({ rootDir = ROOT, only = null, accept: toAccept = null, dry
   const pages = new Map();
   await eachByHost(wanted, async url => pages.set(url, await get(url)));
 
-  // A page that newly differs is fetched once more: lines that differ between the two are noise.
+  // Confirm changes and apparent reversions. A disputed pair never becomes
+  // an ignore list, and never overwrites a change awaiting review.
   const candidates = wanted.filter(url => {
     const entry = urls[url], page = pages.get(url);
     if (!entry?.textHash || page.status !== 'ok') return false;
-    const latest = summarise(page);
-    if (!compare(entry, latest)) return false;
-    return !entry.change || entry.change.latest.textHash !== latest.textHash || entry.change.latest.byteHash !== latest.byteHash;
+    return entry.pending || entry.change || compare(entry, summarise(page));
   });
   await eachByHost(candidates, async url => {
     const first = pages.get(url), second = await get(url);
-    if (second.status !== 'ok' || first.mode || second.mode) return;
-    const a = first.lines.map(lineHash), b = second.lines.map(lineHash);
-    const lines = [...subtract(a, b), ...subtract(b, a)];
-    const facts = [...first.facts.filter(f => !second.facts.includes(f)), ...second.facts.filter(f => !first.facts.includes(f))];
-    const entry = urls[url];
-    if (lines.length) entry.unstable = unique([...(entry.unstable || []), ...lines]);
-    if (facts.length) entry.unstableFacts = unique([...(entry.unstableFacts || []), ...facts]);
+    if (second.status !== 'ok') {
+      pages.set(url, second);
+      return;
+    }
+    const pending = compare(summarise(first), summarise(second));
+    if (pending) urls[url].pending = pending;
+    else delete urls[url].pending;
   });
 
-  const counts = { checked: wanted.length, same: 0, changed: 0, new: 0, thin: 0, blocked: 0, errors: 0, seconds: 0 };
+  const counts = { checked: wanted.length, same: 0, changed: 0, pending: 0, new: 0, thin: 0, blocked: 0, errors: 0, seconds: 0 };
   for (const url of wanted) {
     const page = pages.get(url);
     const entry = urls[url] || (urls[url] = {});
@@ -675,6 +743,11 @@ async function watch({ rootDir = ROOT, only = null, accept: toAccept = null, dry
       continue;
     }
     delete entry.reason;
+    if (entry.pending) {
+      counts.pending++;
+      if (entry.change) counts.changed++;
+      continue;
+    }
     const latest = summarise(page);
     if (!entry.textHash) {
       Object.assign(entry, latest, { firstSeen: today });
@@ -684,6 +757,10 @@ async function watch({ rootDir = ROOT, only = null, accept: toAccept = null, dry
     }
     const diff = compare(entry, latest);
     if (!diff) {
+      if (!entry.headings && !entry.mode && !latest.mode) {
+        Object.assign(entry, { lines: latest.lines, headings: latest.headings, textHash: latest.textHash });
+        store.writeText(url, page.lines, false);
+      }
       delete entry.change;
       store.removeText(url, true);
       // Keep a local copy of the accepted text so removed lines can be shown later.

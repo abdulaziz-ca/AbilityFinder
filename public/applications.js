@@ -21,7 +21,7 @@
   // weekdays, plus three extra weekdays for holidays (not a holiday calendar).
   function checkIn(sentOn, rule, fallbackDays) {
     if (!sentOn || rule?.none) return null;
-    if (!rule) return fallbackDays > 0 ? addDays(sentOn, fallbackDays) : null;
+    if (!rule) return fallbackDays > 0 ? addDays(sentOn, fallbackDays + 1) : null;
     if (rule.days) return addDays(sentOn, rule.days + 1);
     const date = new Date(sentOn + "T12:00:00");
     for (let left = rule.businessDays + 3; left > 0;) {
@@ -116,7 +116,7 @@
         return step(rule.action ? "contact" : phone ? "callPhone" : "callPage", "check", due, params);
       }
       if (due) {
-        return today > due
+        return today >= due
           ? step(phone ? "callPhone" : "callPage", "check", due, { phone })
           : step("wait", "none", due, { wait: waitText, date: due });
       }

@@ -1200,7 +1200,7 @@ const BENEFIT_META = {
   "bc-safer": { difficulty: 3, effort: "Paper application with income, rent and ID documents", wait: "Not published" },
   "bc-rental-assistance-program": { difficulty: 3, effort: "Paper application with income, rent and asset documents", wait: "Not published" },
   "bc-ppmb": { difficulty: 3, effort: "PPMB application with a health professional's input", wait: "Not published" },
-  "bc-nursing-support-services": { difficulty: 3, effort: "Referral from your child's physician or nurse practitioner", wait: "Not published" },
+  "bc-nursing-support-services": { difficulty: 3, effort: "Rescue training: school referral. Other care: doctor or nurse practitioner referral.", wait: "Not published" },
   "bc-income-assistance": { difficulty: 3, effort: "Online application, work search and eligibility assessment", wait: "Not published" },
   "bc-home-support": { difficulty: 2, effort: "Contact health authority, then assessments", wait: "Not published" },
   "bc-family-benefit": { difficulty: 1, effort: "File taxes and register for the Canada child benefit", wait: "Not published" },
@@ -3200,7 +3200,7 @@ const BENEFITS = [
     summary:
       "Federal and provincial funding, run by the City of London. It helps lower- and moderate-income homeowners make their home accessible or do essential repairs. They must be seniors aged 60 or older, or people with disabilities.",
     note: "2026 applications are closed. The program is expected to reopen April 1, 2027. Funding is first come, first served. You may be asked for more documents, such as a medical form, when they assess accessibility changes.",
-    requires: ["london", "londonRenovatesEligibility"],
+    requires: ["on", "londonMiddlesex", "londonRenovatesEligibility"],
     eligibility: {
       mode: "all",
       items: [
@@ -3233,13 +3233,13 @@ const BENEFITS = [
         "Check the income, liquid asset and property assessment limits before applying",
         "Get three estimates for the proposed repairs or modifications, and take photographs of the work areas",
         "Complete the Homeowner Application with supporting documentation",
-        "Include photo ID for every adult homeowner, your CRA Notice of Assessment, property tax assessment, and confirmation of mortgage and insurance",
+        "Include photo ID and a CRA Notice of Assessment for each adult in the household. Confirm the tax year when applications reopen. Include the property tax assessment and proof of mortgage and insurance.",
         "When applications reopen, apply early: funding is limited",
       ],
       documents: [
         "Completed and signed Ontario Renovates application forms with supporting documentation",
-        "Government-issued photo ID for all homeowners, such as a driver's licence, passport, citizenship document or Ontario photo card",
-        "Your CRA Notice of Assessment",
+        "Government-issued photo ID for each adult in the household",
+        "CRA Notice of Assessment for each adult in the household. Check the tax year when applications reopen.",
         "Property tax assessment showing the assessed value and that payments are up to date",
         "Confirmation of mortgage and of insurance coverage",
         "A list of liquid assets for every household member aged 18 and over",
@@ -5682,14 +5682,17 @@ const BENEFITS = [
         "Two City of Red Deer programs. The Transit Fare Assistance Pass drops a monthly pass to $34 no matter which type you'd normally buy (regular passes run $62–$75). The Recreation Fee Assistance Program adds a Recreation Pass Card for drop-in use plus, pending available funding, up to $200 a year per eligible person toward Safe & Healthy Communities program registrations.",
       aboutList: { lead: "Two City of Red Deer programs.", items: ["The Transit Fare Assistance Pass drops a monthly pass to $34 no matter which type you'd normally buy (regular passes run $62–$75).", "The Recreation Fee Assistance Program adds a Recreation Pass Card for drop-in use.", "Plus, pending available funding, up to $200 a year per eligible person toward Safe & Healthy Communities program registrations."] },
       steps: [
-        "Apply online for Recreation Fee Assistance, or for the Transit Fare Assistance Pass — being approved for recreation also qualifies you for transit.",
-        "For recreation, AISH, ADAP or Income Support may qualify you automatically. For the transit pass, AISH, Alberta Income Support or Guaranteed Income Supplement qualifies.",
-        "Otherwise attach your CRA Notice of Assessment so they can check you against the low-income line.",
+        "For recreation, you may qualify through AISH, ADAP, Income Support or other Alberta Works programs.",
+        "Bridges Community Living tenants, Rental Assistance Benefit (RAB) recipients, refugees and refugee claimants may also qualify.",
+        "Apply online or bring proof to a participating City recreation centre for same-day service. If an agency referred you, give staff your confirmation number.",
+        "If none apply, submit a CRA Notice of Assessment online for each adult applying.",
+        "For the transit pass, apply online. Recreation approval, AISH, Alberta Income Support or the Guaranteed Income Supplement qualifies.",
         "Allow up to 10 business days (recreation applications may take longer due to high volume), then buy the $34 pass.",
         "Re-apply every year — approval expires.",
       ],
       documents: [
-        "Proof you're on AISH or Income Support (ADAP for recreation; GIS for the transit pass only) — or a CRA Notice of Assessment",
+        "Recreation: proof of benefits, housing or refugee status, an agency confirmation number or CRA assessments online",
+        "Transit: proof of recreation approval, AISH, Alberta Income Support or GIS, or a CRA Notice of Assessment",
         "Government-issued ID, and proof of residence if your ID does not show your current Red Deer address",
       ],
       tips: [
@@ -7602,7 +7605,7 @@ const BENEFITS = [
     "requires": [
       "bc",
       "vancouver",
-      "lowIncome"
+      "vancouverAccessRoute"
     ],
     "eligibility": {
       "mode": "any",
@@ -11620,7 +11623,7 @@ const BENEFITS = [
     "note": "Office services run Monday to Friday, 8 a.m. to 4 p.m. For specific questions, contact your local NSS Coordinator, not the central line.",
     "requires": [
       "bc",
-      "child",
+      "bcNursingAge",
       "bcNursingSupportServicesRoute"
     ],
     "eligibility": {
@@ -11645,13 +11648,13 @@ const BENEFITS = [
         ]
       },
       "steps": [
-        "Ask your child's primary physician or nurse practitioner for a referral.",
-        "The referral is for home respite, delegated care in schools, or both.",
-        "For seizure or adrenal rescue training, ask the school to refer.",
+        "For seizure or adrenal rescue training, ask the school to make the referral.",
+        "For home respite or delegated care at school, ask your child's primary doctor or nurse practitioner to refer you.",
         "Contact your local NSS Coordinator for help with your situation."
       ],
       "documents": [
-        "A referral from your child's primary physician or nurse practitioner licensed in B.C."
+        "Rescue training: a referral from the school.",
+        "Home respite or delegated care at school: a referral from your child's primary doctor or nurse practitioner licensed in B.C."
       ],
       "tips": [
         "Home respite: up to age 19, for children who need ongoing life-sustaining care.",
@@ -19121,7 +19124,7 @@ const BENEFITS = [
         "You give your household net income from line 23600 of your latest tax return.",
         "You give proof of your assets, with $100,000 exempt."
       ],
-      "note": "Full benefits need no other medical coverage; if you have some, the program may cover a co-pay gap."
+      "note": "Full benefits require no other medical coverage; help with a hearing aid co-pay requires financial hardship."
     },
     "applyText": "Call or email the screening line to talk about your eligibility.",
     "applyUrl": "https://www.princeedwardisland.ca/en/information/social-development-and-seniors/seniors-hearing-aid-rebate-program",
@@ -19133,7 +19136,7 @@ const BENEFITS = [
           "The rebate is up to $6,000 per person.",
           "Each hearing aid can cost up to $3,000.",
           "At or below the Market Basket Measure, the full cost is covered.",
-          "Above it, a sliding scale covers part of the cost, up to $100,000 household income."
+          "Above it, couples with income below $100,000 may get partial help on a sliding scale."
         ]
       },
       "steps": [
@@ -19150,7 +19153,7 @@ const BENEFITS = [
       "tips": [
         "Call the screening line to talk about eligibility and the sliding scale.",
         "The Market Basket Measure is $22,253 for one person (the page also shows $22,523 once).",
-        "For couples, the line is $31,470; above that, up to $100,000 is on a sliding scale.",
+        "For couples, the line is $31,470; above that but below $100,000, a sliding scale applies.",
         "Your main home and one vehicle not mainly for recreation do not count as assets."
       ],
       "phone": "1-877-569-0546"
@@ -19888,7 +19891,7 @@ const BENEFITS = [
       "items": [
         "Your child is under age eighteen.",
         "Your child has a health condition lasting or expected to last at least three months.",
-        "Your child needs at least two of: ongoing prescribed medication or supplements; frequent medical care, mental health services or extra school supports; frequent medical therapies."
+        "At least two groups must apply: ongoing need for prescribed drugs or supplements; frequent or ongoing care (medical care, mental health services or extra school support); frequent or ongoing medical therapies. Care and therapies count if your child uses or needs them."
       ],
       "note": "Families may self-refer, or a service provider may refer for them."
     },
@@ -19916,8 +19919,8 @@ const BENEFITS = [
       ],
       "tips": [
         "Needs, at least two: ongoing prescribed medication or supplements.",
-        "Needs: frequent medical care, mental health services or extra educational supports.",
-        "Needs: frequent medical therapies such as physical, speech or occupational therapy.",
+        "Your child uses or needs medical care, mental health services or extra school support often or on an ongoing basis.",
+        "Your child uses or needs medical therapies often or on an ongoing basis. Examples include physical, speech or occupational therapy.",
         "When you call or email, give your child's name, your phone number, caregiver's name and a brief description of needs.",
         "A team member responds within 5 business days.",
         "Email: CWCNnavigator@ihis.org. Toll-free: 1-833-664-3461."
@@ -21922,7 +21925,7 @@ const BENEFITS = [
     "category": "Income support",
     "amount": "En 2027, la prestation de base est de 1 378 $ par mois. Sans conjoint, vous pourriez recevoir 383 $ de plus par mois.",
     "summary": "Pour les personnes qui ont des contraintes sévères de santé depuis longtemps : vous gagnez plus en travaillant et gardez plus de biens sans que votre prestation baisse.",
-    "note": "Si vous êtes admissible, vous êtes admis automatiquement et recevez un avis avant le premier versement.",
+    "note": "À la première admission, vous recevez un avis avant le premier versement. Pour revenir, faites une demande de réadmission.",
     "requires": [
       "qc",
       "qcRevenuBaseRoute"
@@ -21937,9 +21940,18 @@ const BENEFITS = [
         "Vous résidiez au Québec et receviez une allocation d'invalidité pour anciens combattants.",
         "Vous receviez l'équivalent de l'allocation de solidarité sociale dans une réserve."
       ],
-      "note": "Il faut ce statut pendant au moins 66 mois au cours des 72 derniers mois."
+      "note": {
+        "lead": "Première admission : il faut ce statut pendant au moins 66 mois sur les 72 derniers mois.",
+        "items": [
+          "Réadmission : ce délai ne s’applique pas.",
+          "La situation qui vous rendait inadmissible doit avoir pris fin.",
+          "Vous devez avoir des contraintes sévères de santé au moment de la demande.",
+          "Vos ressources doivent être insuffisantes ce mois-là, sans compter les prestations spéciales."
+        ],
+        "after": "Pour revenir au programme, remplissez le formulaire de réadmission."
+      }
     },
-    "applyText": "Vous n'avez aucune démarche à faire si vous respectez les critères d'admission.",
+    "applyText": "La première admission est automatique si vous remplissez les critères. Pour revenir au programme, faites une demande de réadmission.",
     "applyUrl": "https://www.quebec.ca/famille-et-soutien-aux-personnes/programmes-assistance-sociale-aide-financiere/presentation-programmes-aide-financiere/programme-revenu-base",
     "source": "https://www.quebec.ca/famille-et-soutien-aux-personnes/programmes-assistance-sociale-aide-financiere/presentation-programmes-aide-financiere/programme-revenu-base",
     "detail": {
@@ -21952,7 +21964,7 @@ const BENEFITS = [
         ]
       },
       "steps": [
-        "Si vous êtes admissible, vous n'avez aucune démarche à faire.",
+        "La première admission est automatique si vous êtes admissible.",
         "Vous recevez un avis quelques semaines avant le premier versement.",
         "Pour refuser, informez un agent d'aide financière dans les six mois suivant l'admission.",
         "Pour changer d'idée plus tard, remplissez le formulaire de changement de programme.",
@@ -21967,7 +21979,7 @@ const BENEFITS = [
         "Le programme est plus avantageux, mais vous n'êtes pas obligé d'y adhérer.",
         "Après un refus, vous pouvez continuer à recevoir la solidarité sociale si vous respectez ses critères.",
         "Transmettez les formulaires par Mon dossier, en personne ou par la poste à Services Québec.",
-        "Pour la réadmission, le critère des 66 mois de solidarité sociale n'est plus requis. Il faut encore avoir des contraintes sévères de santé et manquer de ressources ce mois-là.",
+        "Demandez la réadmission une fois que la situation qui vous rendait inadmissible a pris fin. Le critère des 66 mois de solidarité sociale n'est plus requis. Il faut encore avoir des contraintes sévères de santé et manquer de ressources ce mois-là.",
         "Un montant additionnel pour invalidité après la retraite compte aussi comme rente d'invalidité.",
         "Appel sans frais : 1 877 767-8773.",
         "En 2027, vous pouvez gagner 16 536 $ par année sans baisse. Au-delà, chaque dollar réduit la prestation suivante de 55 cents."
@@ -24859,7 +24871,7 @@ const BENEFITS = [
     "category": "Health",
     "amount": "Services dentaires gratuits; la liste varie selon votre situation",
     "summary": "Des soins dentaires gratuits pour les enfants de moins de 10 ans et les prestataires avec carnet de réclamation, et la chirurgie buccale à l'hôpital.",
-    "note": "À partir de 10 ans, avec un carnet depuis moins de 12 mois de suite : urgences seulement. Plusieurs soins ne sont pas couverts.",
+    "note": "À partir de 10 ans, avec un carnet depuis moins de 12 mois de suite : en clinique, urgences seulement. Plusieurs soins ne sont pas couverts.",
     "requires": [
       "qc",
       "qcServicesDentairesRoute"
@@ -24881,7 +24893,7 @@ const BENEFITS = [
         "lead": "Pour un enfant de moins de 10 ans, les services gratuits comprennent notamment :",
         "items": [
           "L'examen annuel, l'examen d'urgence et la radiographie.",
-          "L'obturation, la couronne et le traitement de canal.",
+          "L'obturation, la couronne et le traitement de canal sur dent permanente.",
           "L'anesthésie locale ou générale et la frénectomie."
         ]
       },
@@ -24892,10 +24904,11 @@ const BENEFITS = [
       ],
       "documents": [
         "Carte d'assurance maladie valide",
-        "Carnet de réclamation valide, s'il y a lieu"
+        "Carnet de réclamation valide, s'il y a lieu",
+        "Prothèses en acrylique : autorisation écrite de votre centre local d’emploi à présenter au dentiste ou au denturologiste participant."
       ],
       "tips": [
-        "Prothèses en acrylique avec un carnet : à partir de 24 mois de suite de prestations.",
+        "Prothèses en acrylique : à partir de 24 mois de suite de prestations. Obtenez l’autorisation écrite de votre centre local d’emploi et présentez-la au dentiste ou au denturologiste participant.",
         "Le ministère de l'Emploi et de la Solidarité sociale fixe les conditions des prestataires avec carnet.",
         "L'extraction de dents et de racines est couverte seulement pour ces deux groupes.",
         "Ne sont pas couverts, notamment : blanchiment, facette, implant dentaire, orthodontie, parodontie et prothèses sur implants.",

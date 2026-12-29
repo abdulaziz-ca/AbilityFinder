@@ -164,19 +164,113 @@ test('a blocked or thin first sight is not baselined, and a blocked URL is asked
   assert.equal(w.state.calls.length, 2);
 });
 
-test('lines that differ between two fetches in one run are ignored from then on', async t => {
+test('two versions stay pending and are checked again, not ignored', async t => {
   const w = world(t);
   let n = 0;
   w.state.site[A] = fixture;
   await w.run();
   w.state.site[A] = () => fixture.replace('<h1>', `<p>Visitor number ${++n}, save $${n}</p><h1>`);
   const second = await w.run();
-  assert.deepEqual([second.counts.same, second.counts.changed], [1, 0]);
-  assert.ok(w.baseline()[A].unstable.length);
+  assert.deepEqual([second.counts.same, second.counts.changed, second.counts.pending], [0, 0, 1]);
+  assert.match(second.report, /Pending: two versions/);
+  assert.ok(w.baseline()[A].pending.factsGone.includes('$1'));
+  assert.equal(w.baseline()[A].unstable, undefined);
   const calls = w.state.calls.length;
   w.state.site[A] = fixture.replace('<h1>', '<p>Visitor number 1, save $1</p><h1>');
+  assert.equal((await w.run()).counts.changed, 1);
+  assert.equal(w.state.calls.length, calls + 2);
+  assert.equal(w.baseline()[A].pending, undefined);
+});
+
+test('a disputed amount, date or eligibility rule never clears an open change', async t => {
+  const w = world(t);
+  w.state.site[A] = fixture;
+  await w.run();
+  for (const revised of [fixture.replace('$1,940', '$2,005'), fixture.replace('March 31', 'April 30'),
+    fixture.replace('Nested block one.', 'Only residents are eligible.')]) {
+    const previous = w.baseline()[A].change;
+    const pair = [revised, fixture];
+    w.state.site[A] = () => pair.shift();
+    assert.equal((await w.run()).counts.pending, 1);
+    assert.deepEqual(w.baseline()[A].change, previous);
+    w.state.site[A] = revised;
+    assert.equal((await w.run()).counts.changed, 1);
+    assert.equal(w.baseline()[A].pending, undefined);
+  }
+  const previous = w.baseline()[A].change;
+  const pair = [fixture, fixture.replace('75%', '90%')];
+  w.state.site[A] = () => pair.shift();
+  assert.equal((await w.run()).counts.pending, 1);
+  assert.deepEqual(w.baseline()[A].change, previous);
+});
+
+test('legacy unstable hashes and facts no longer hide amounts or dates', async t => {
+  const w = world(t);
+  w.state.site[A] = fixture;
+  await w.run();
+  const urls = w.baseline();
+  w.state.site[A] = fixture.replace('$1,940', '$2,005').replace('March 31', 'April 30');
+  const { change } = (await w.run({ dryRun: true })).urls[A];
+  urls[A].unstable = [...change.linesAdded, ...change.linesRemoved];
+  urls[A].unstableFacts = [...change.factsNew, ...change.factsGone];
+  delete urls[A].headings;
+  fs.writeFileSync(w.file('baseline.json'), JSON.stringify({ urls }));
+  assert.equal((await w.run()).counts.changed, 1);
+  assert.deepEqual(w.baseline()[A].change.factsNew, ['$2,005', 'April 30 2027']);
+  assert.equal(w.baseline()[A].change.linesAdded.length, 2);
+});
+
+test('legacy plain hashes upgrade quietly, then heading swaps but not list order are reported', async t => {
+  const w = world(t);
+  const section = (a, b) => fixture.replace('</main>', `<h2>Eligible</h2>${a}<h2>Excluded</h2>${b}</main>`);
+  const student = '<p>Students</p>', worker = '<p>Workers</p>', other = '<p>Other</p>';
+  w.state.site[A] = section(student + other, worker);
+  await w.run();
+  const urls = w.baseline();
+  urls[A].lines.sort();
+  delete urls[A].headings;
+  fs.writeFileSync(w.file('baseline.json'), JSON.stringify({ urls }));
   assert.equal((await w.run()).counts.same, 1);
-  assert.equal(w.state.calls.length, calls + 1);
+  assert.ok(w.baseline()[A].headings);
+  w.state.site[A] = section(other + student, worker);
+  assert.equal((await w.run()).counts.same, 1);
+  w.state.site[A] = section(other + worker, student);
+  const moved = await w.run();
+  assert.equal(moved.counts.changed, 1);
+  assert.match(moved.report, /under a different heading/);
+  assert.match(moved.report, /New: `Students`/);
+  await w.run({ accept: ['alpha'] });
+  assert.equal((await w.run()).counts.same, 1);
+});
+
+test('only a date or time after a metadata label is dropped', () => {
+  const rules = ['Revised eligibility age: 60', 'Revised eligibility age: 65', 'Updated limits 2026',
+    'Last updated: June 1, 2026 for applicants over 60', 'Modified', 'Students aged 18'];
+  const metadata = ['Revised: May 2026', 'Last modified: 2026-01-02T10:30:00Z', 'Modified: 10:15 pm',
+    'Date de modification : 1er mai 2026', 'Page last reviewed', 'March 31, 2027'];
+  const html = [...rules, ...metadata].map(s => `<p>${s}</p>`).join('');
+  assert.deepEqual(extractLines(html, NOW), rules);
+});
+
+test('checks and accepts cannot race; failures release the lock and dead locks recover', async t => {
+  const w = world(t, { [A]: ['alpha'], [B]: ['beta'] });
+  w.state.site = { [A]: fixture, [B]: fixture };
+  await w.run();
+  w.state.site[A] = fixture.replace('75%', '90%');
+  const first = w.run({ only: ['alpha'] });
+  await assert.rejects(w.run({ only: ['beta'] }), /locked/);
+  await assert.rejects(w.run({ accept: ['alpha'] }), /locked/);
+  await first;
+  assert.ok(w.baseline()[A].change);
+  await assert.rejects(w.run({ only: ['missing'] }), UsageError);
+  assert.ok(!fs.existsSync(w.file('watch.lock')));
+  fs.writeFileSync(w.file('watch.lock'), '2147483647');
+  w.state.site[B] = fixture.replace('75%', '80%');
+  await w.run({ only: ['beta'] });
+  assert.ok(w.baseline()[A].change && w.baseline()[B].change);
+  await w.run({ accept: ['alpha'] });
+  assert.ok(!w.baseline()[A].change && w.baseline()[B].change);
+  assert.ok(!fs.existsSync(w.file('watch.lock')));
 });
 
 test('one request at a time per host, one second apart, and at most ten hosts at once', async t => {

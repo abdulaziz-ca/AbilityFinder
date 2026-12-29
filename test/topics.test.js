@@ -221,7 +221,13 @@ test("the map is a list of four known guides", () => {
     assert.ok(c.needs.length >= 1 && c.needs.length <= 3, c.guide);
   }
   const html = renderSections({ sections: [map] });
-  assert.match(html, /<ul class="topic-map-list"><li>/);
+  assert.match(html, /<ul class="topic-map-list" role="list"><li>/);
   assert.equal((html.match(/data-topic-guide=/g) || []).length, 4);
   assert.doesNotMatch(html, /<img|<svg|<script/);
+});
+
+test("guardian proposal requires marked restriction, legal authority and tax filing", () => {
+  const s = dtcSection("guardian");
+  assert.match(s.body.join(" "), /mental functions must markedly restrict a basic activity of daily living/);
+  assert.match(s.items[0], /legal authority.*responsible for filing.*income tax return for that year/);
 });

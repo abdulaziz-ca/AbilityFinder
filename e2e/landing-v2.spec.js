@@ -264,3 +264,64 @@ test("without motion the search demo shows its finished frame at 320px with no o
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
   await expect(page.locator(".v2-cmp [href], .v2-cmp button, .v2-cmp input, .v2-cmp [tabindex]")).toHaveCount(0);
 });
+
+test("Read Aloud includes the summary but no fictional advice", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await gotoReady(page);
+  expect(await page.evaluate(() => {
+    buildTtsUnits();
+    return [ttsUnits.some(el => el.closest(".v2-compare .sr-only")), ttsUnits.some(el => el.closest(".v2-demo"))];
+  })).toEqual([true, false]);
+});
+
+test("language switch preserves Pause and elapsed time, and French search text names benefits and the alinéa", async ({ page }) => {
+  await gotoReady(page);
+  await showDemo(page);
+  await expect.poll(async () => (await demoState(page)).typed[0].length).toBeGreaterThan(4);
+  const pause = page.locator(".v2-compare .v2-pause");
+  await pause.click();
+  const held = await demoState(page);
+  await page.evaluate(() => toggleLang());
+  await showDemo(page);
+  await expect(pause).toHaveAttribute("aria-pressed", "true");
+  await expect(page.locator(".v2-demo")).toContainText("demandes de prestations d’invalidité en Ontario");
+  await expect(page.locator(".v2-demo")).toContainText("voir l’alinéa 4(2)b)");
+  await page.evaluate(() => toggleLang());
+  await showDemo(page);
+  await page.waitForTimeout(400);
+  expect(await demoState(page)).toEqual(held);
+});
+
+test("print holds the transition pointer, search presses a visible suggestion and each new tab matches its page", async ({ page }) => {
+  await gotoReady(page);
+  const frames = await page.evaluate(() => {
+    // Seek by rebuilding a paused comparison, independent of machine speed.
+    const section = document.querySelector(".v2-compare");
+    const start = document.querySelector(".js-start");
+    const seek = time => {
+      v2Observers.forEach(io => io.disconnect());
+      v2Observers.clear();
+      v2DemoResume = { paused: true, time };
+      v2Demo(section);
+    };
+    seek(3200);
+    const pointer = () => section.querySelector(".bx-ptr").style.transform;
+    const before = pointer();
+    window.dispatchEvent(new Event("beforeprint"));
+    window.dispatchEvent(new Event("afterprint"));
+    const after = pointer();
+    seek(10550);
+    const pressed = section.querySelector('.bx-page[data-page="home2"] .bx-sug4.press');
+    const visible = pressed && !pressed.hidden && getComputedStyle(pressed).visibility === "visible";
+    const tabs = [14100, 14700, 15300, 15900].map(time => {
+      seek(time);
+      const tab = section.querySelector(".bx-tab.on");
+      return [tab.hidden, tab.dataset.i, section.querySelector(".v2-demo").dataset.scene];
+    });
+    return { before, after, visible, tabs, stable: start === document.querySelector(".js-start") };
+  });
+  expect(frames.before).toBe(frames.after);
+  expect(frames.visible).toBe(true);
+  expect(frames.tabs).toEqual([[false, "5", "pile-manual"], [false, "7", "pile-results"], [false, "9", "pile-forum"], [false, "11", "stuck"]]);
+  expect(frames.stable).toBe(true);
+});

@@ -30,13 +30,18 @@ test('annotated changelog batches have known ids, allowed kinds, neutral short s
     }
     count++;
   }
-  assert.equal(count, 22);
+  assert.equal(count, 23);
   assert.equal(watermark, previous);
 });
 
 test('initial batches and Kelowna follow release order and only applied fixes are annotated', () => {
   const released = [...entries].reverse().filter(entry => entry.revision);
-  assert.deepEqual(Array.from(released, entry => entry.revision), Array.from({length: 22}, (_, i) => i + 1));
+  assert.deepEqual(Array.from(released, entry => entry.revision), Array.from({length: 23}, (_, i) => i + 1));
+  assert.deepEqual(Array.from(released[22].changes, change => change.recordId).sort(), [
+    'bc-nursing-support-services', 'london-ontario-renovates', 'pe-autism-funding', 'pe-children-complex-needs',
+    'pe-dental-care', 'pe-seniors-hearing-aid', 'qc-revenu-base', 'qc-services-dentaires',
+    'reddeer-fee-assistance', 'vancouver-leisure-access',
+  ]);
   assert.match(released[0].text, /^Corrected Healthy Kids/);
   assert.match(released[1].text, /^Applied twenty-four/);
   assert.match(released[2].text, /^Corrected the Kelowna/);

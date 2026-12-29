@@ -169,20 +169,21 @@
   }
 
   // "Submitted on" dates the person entered: valid calendar dates for known programs,
-  // never in the future. Anything else is dropped rather than guessed.
+  // allow tomorrow for a same-day entry made in another time zone.
   function cleanProgressDates(candidate, validSelections = {}) {
     if (!candidate || typeof candidate !== "object" || Array.isArray(candidate)) return {};
     const clean = {};
     const benefitIds = allowedValues(validSelections, "benefitIds");
     const today = new Date();
-    const todayIso = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, "0")}-${String(today.getDate()).padStart(2, "0")}`;
+    today.setDate(today.getDate() + 1);
+    const latestIso = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, "0")}-${String(today.getDate()).padStart(2, "0")}`;
     Object.keys(candidate).forEach((key) => {
       const value = candidate[key];
       if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return;
       const [y, m, d] = value.split("-").map(Number);
       const date = new Date(y, m - 1, d);
       if (date.getFullYear() !== y || date.getMonth() !== m - 1 || date.getDate() !== d) return;
-      if (value > todayIso || y < 2000) return;
+      if (value > latestIso || y < 2000) return;
       if (benefitIds && !benefitIds.has(key)) return;
       clean[key] = value;
     });

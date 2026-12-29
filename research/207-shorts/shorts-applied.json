@@ -1,4 +1,19 @@
 {
+  "bcNursingAge": {
+    "short": "Check the child or youth's age and school grade",
+    "who": ["you"],
+    "reason": "Program-specific eligibility check (2026-12-29)"
+  },
+  "vancouverAccessRoute": {
+    "short": "Check which Leisure Access rules apply to you",
+    "who": ["you", "program"],
+    "reason": "Program-specific eligibility check (2026-12-29)"
+  },
+  "londonMiddlesex": {
+    "short": "Check that your home is in London or Middlesex County",
+    "who": ["you"],
+    "reason": "Program-specific eligibility check (2026-12-29)"
+  },
   "waterlooHomemakingFinancial": {
     "short": "Ask the Region about the low income or social support route",
     "who": ["you", "program"],
@@ -1777,7 +1792,7 @@
     "reason": "Provincial-sweep record pe-seniors-safe-at-home (2026-10-17)"
   },
   "peDentalCareRoute": {
-    "short": "Check the income or disability route",
+    "short": "Check your PEI Health Card and income or assistance",
     "who": ["you", "program"],
     "reason": "Provincial-sweep record pe-dental-care (2026-10-17)"
   },
@@ -2287,7 +2302,7 @@
     "reason": "Manitoba city record morden-handi-van (2026-10-18)"
   },
   "peAutismAge": {
-    "short": "Check that your child is still in school",
+    "short": "Check enrolment and support needs",
     "who": ["you"],
     "reason": "School-age autism funding runs until graduation day, so age alone never refuses (2026-12-28)"
   },

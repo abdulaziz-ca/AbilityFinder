@@ -53,7 +53,7 @@ test("protected download moves to a clean browser; consent stays behind; no uplo
     await other.click("#unlock");
     await expect(other.locator("#previewTitle")).toBeFocused();
     await expect(other.locator("#counts")).toContainText("Programs tracked: 1");
-    await expect(other.locator("#counts")).not.toContainText("Programs skipped");
+    await expect(other.locator("#counts")).not.toHaveText(/Programs skipped|will not be kept/);
     await expect(other.locator("#counts")).toContainText("Answers: yes");
     await expect(other.locator("#openPass")).toHaveValue("");
     await other.click("#replaceFile");
@@ -198,4 +198,43 @@ test("missing crypto requires a deliberate opt-out; size checked before reading"
   await expect(page.locator("#saveFile")).toBeEnabled();
   await page.setInputFiles("#backupFile", file(Buffer.alloc(1048577)));
   await expect(page.locator("#openError")).toContainText("too large");
+});
+
+test("partial restore lists losses before replacement and advises keeping the original", async ({ page }) => {
+  await seed(page);
+  const json = JSON.parse(await download(page, false));
+  json.data.progress.rdsp = "old";
+  json.data.progressDates.dtc = "2999-01-01";
+  json.data.progressLog.dtc = [{ stage: "submitted", date: "2999-01-01" }];
+  json.data.renewals.dtc = { year: 2999 };
+  json.data.topicTicks.push("obsolete");
+  json.data.answers.income = "obsolete";
+  await page.setInputFiles("#backupFile", file(Buffer.from(JSON.stringify(json))));
+  await expect(page.locator("#counts")).toContainText(/Keep this file.*application stages.*submission dates.*application history.*renewals.*guide checkmarks.*answers/);
+  await page.click("#replaceFile");
+  await expect(page.locator(".backup-confirm")).toHaveText("Only part of your data was saved. Keep the original file.");
+  expect((await snapshot(page)).db.progressDates).toEqual({});
+});
+
+test("replacement aborts a reply and forgets the log, history, draft and live message", async ({ page }) => {
+  await seed(page);
+  await page.setInputFiles("#backupFile", file(await download(page, false)));
+  await page.evaluate(() => {
+    window.fetch = async (_, options) => {
+      window.replySignal = options.signal;
+      return new Promise(resolve => { window.finishReply = () => resolve(new Response('event: delta\ndata: {"text":"old"}\n\n')); });
+    };
+    window.reply = askSend("old question");
+    document.querySelector("#askInput").value = "old draft";
+  });
+  await page.click("#replaceFile");
+  await expect(page.locator(".backup-confirm")).toBeVisible();
+  expect(await page.evaluate(async () => {
+    window.finishReply();
+    await window.reply;
+    return [window.replySignal.aborted, askHistory, askBusy, askConsent];
+  })).toEqual([true, [], false, false]);
+  await expect(page.locator("#askInput")).toHaveValue("");
+  await expect(page.locator("#askLive")).toBeEmpty();
+  await expect(page.locator("#askLog .ask-msg")).toHaveCount(0);
 });

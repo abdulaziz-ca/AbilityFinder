@@ -6,6 +6,29 @@ Each entry: **Shipped** (commit + live version) · **Verified how** · **Decisio
 
 > Dates corrected 2026-10-16: earlier headings counted work sessions as days and ran ahead of the calendar. They now follow the real commit dates.
 
+## 2026-12-29 — Fixes from the Codex reviews of v258 to v262 (`?v=263`)
+
+### Shipped
+- **People we wrongly turned away:** 18-year-olds and 19-year-old high school students for BC nursing support, Vancouver
+  families above our old income cutoff, and Middlesex County residents for London home repairs.
+- **People we wrongly showed as a match:** PEI dental care and PEI autism funding now ask about the missing conditions.
+- **Clearer steps** for Red Deer fee help, PEI hearing aids and complex needs, and Québec dental care and basic income.
+- **Backup:** before replacing anything, it says what will not be kept, and advises keeping the file. It also clears the assistant chat.
+- **Calendar:** the message now says to open the downloaded file. The tracker and calendar agree on the check-in day.
+- **Search demo:** read aloud skips it, Pause survives a language switch, and the pointer and tabs behave.
+- **Publishing:** an old run can no longer replace a newer site, and nothing ships if GitHub cannot compare with the last release.
+- **Official-page checks:** brief page differences no longer hide a real change, and text moved to another heading is reported.
+
+### Verified how
+- Findings were checked against the code and the saved official pages. 420 unit tests and 455 Chromium and worker tests passed.
+
+### Decisions we made for you
+- Two Kelowna findings were left alone. They come from how the whole site treats "low income" and "permanent resident".
+
+### Still open
+- Codex ran out of usage partway, so a Claude worker finished the app fixes. Codex has not reviewed v263.
+- No native French review of the new wording, and no screen reader test.
+
 ## 2026-12-29 — Tax credit changes guide and a real search demo (`?v=262`)
 
 ### Shipped

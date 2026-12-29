@@ -991,6 +991,22 @@ const REQS = {
     fixed: false,
     unmet: "You are in need and have no other resources after using all other income and assets.",
   },
+  vancouverAccessRoute: {
+    short: "Check which Leisure Access rules apply to you",
+    who: ["you", "program"],
+    met: () => false,
+    fixed: false,
+    unmet: "Check routes and exclusions: income limits vary by family size and whether you get the Disability Tax Credit.",
+  },
+  bcNursingAge: {
+    short: "Check the child or youth's age and school grade",
+    who: ["you"],
+    // The questionnaire offers "secondary" to the 19–59 band only for a
+    // 19-year-old still in high school, who can be in grade 12.
+    met: () => isUnder18() || ageIn("18") || (ageIn("19to59") && has(answers.situation, "secondary")),
+    fixed: true,
+    unmet: "Home respite is for children and youth up to age 19; school care is for kindergarten to grade 12.",
+  },
   bcNursingSupportServicesRoute: {
     short: "Ask for a nursing assessment of your child's care needs",
     who: ["you", "program"],
@@ -1839,11 +1855,11 @@ const REQS = {
     unmet: "You must be 60 or older with a combined income of $50,000 or less.",
   },
   peDentalCareRoute: {
-    short: "Check the income or disability route",
+    short: "Check your PEI Health Card and income or assistance",
     who: ["you", "program"],
-    met: () => lowIncome() || answers.disabilityVerified === "yes",
+    met: () => false,
     fixed: false,
-    unmet: "You get provincial assistance, or your family income is within the program's table.",
+    unmet: "You need an active PEI Health Card and either qualifying assistance or income within the limit for your family size.",
   },
   peHomeEnergyLowIncomeRoute: {
     short: "Check the program's income test",
@@ -1923,12 +1939,11 @@ const REQS = {
     unmet: "You have a child aged 12 or under and your income and needs support a subsidy.",
   },
   peAutismAge: {
-    // School-age funding runs until graduation day, so age alone never refuses.
-    short: "Check that your child is still in school",
+    short: "Check enrolment and support needs",
     who: ["you"],
-    met: () => isUnder18(),
+    met: () => false,
     fixed: false,
-    unmet: "School-age funding lasts until graduation day: ask AccessAbility Supports about a student 18 or older.",
+    unmet: "Enrol in the Early Years Autism Service, or be in school until graduation and need adult help outside school hours.",
   },
   peAutismFundingRoute: {
     short: "Check the autism diagnosis",
@@ -3434,7 +3449,6 @@ const REQS = {
   kingston: { met: () => answers.city === "Kingston", fixed: true, unmet: "This is a City of Kingston program." },
   // Halton Region members in ON_CITIES; Halton Hills is not listed in the wizard.
   haltonRegion: { met: () => ["Burlington", "Oakville", "Milton"].includes(answers.city), fixed: true, unmet: "This is a Halton Region program for Halton residents." },
-  london: { met: () => answers.city === "London", fixed: true, unmet: "This is a City of London program." },
   windsor: { met: () => answers.city === "Windsor", fixed: true, unmet: "This is a City of Windsor program." },
   yorkRegion: {
     met: () => ["Aurora", "Markham", "Newmarket", "Richmond Hill", "Vaughan"].includes(answers.city),
@@ -3572,6 +3586,13 @@ const REQS = {
     unmet:
       "You need either a CNIB one-piece photo ID card or an Attorney-General of Ontario Guide Dog photo ID card.",
     action: { text: "See reduced fares", url: "https://www.octranspo.com/en/fares/reduced-fares/" },
+  },
+  londonMiddlesex: {
+    short: "Check that your home is in London or Middlesex County",
+    who: ["you"],
+    met: () => answers.city === "London",
+    fixed: () => ON_CITIES.includes(answers.city),
+    unmet: "Your main home must be in London or Middlesex County.",
   },
   londonRenovatesEligibility: {
     short: "Ask London to check income, assets, home value and residency",
@@ -4702,7 +4723,7 @@ function splitSentences(text) {
 function buildTtsUnits() {
   ttsUnits = [];
   const sel = "#app h1, #app h2, #app h3, #app p, #app li, #app .amount, #app .step-kicker, #app .eyebrow, #app .group-title";
-  const els = [...document.querySelectorAll(sel)].filter((el) => el.offsetParent !== null && el.textContent.trim());
+  const els = [...document.querySelectorAll(sel)].filter((el) => el.offsetParent !== null && !el.closest('[aria-hidden="true"]') && el.textContent.trim());
   els.forEach((el) => {
     // wrap plain-text blocks into sentence spans so each can be highlighted
     if (el.children.length === 0) {
@@ -5149,6 +5170,7 @@ function v2Enhance(currentView, app) {
   // Each render replaces the page, so observers and listeners from the previous one are released first.
   v2Observers.forEach((io) => io.disconnect()); v2Observers.clear();
   if (v2TocCleanup) { v2TocCleanup(); v2TocCleanup = null; }
+  if (currentView !== "landing") v2DemoResume = null;
   if (currentView !== "landing") { v2RibbonToken++; if (v2RibbonStop) { v2RibbonStop(); v2RibbonStop = null; } }
   // The entrance plays only when the view changes; same-view re-renders (a toggle, an answer) stay still.
   if (currentView !== v2LastView && v2MotionAllowed()) { app.classList.remove("v2-route-in"); void app.offsetWidth; app.classList.add("v2-route-in"); }
@@ -5630,8 +5652,8 @@ const V2_DEMO_SCENES = [
   { id: "home", ms: 3100, page: "home1", tabs: 1, url: "new", type: { key: "cmpQuery", from: 300, to: 2250 }, move: [[0, [0.86, 0.9]], [2200, [0.86, 0.9]], [2900, ".bx-sug0 span"]], click: 2950 },
   { id: "results", ms: 2900, page: "res1", tabs: 1, url: "cmpQuery", load: 600, scroll: [[0, 0], [1100, 0], [1900, 56]], move: [[0, [0.5, 0.5]], [1900, [0.5, 0.5]], [2500, ".r-manual .bx-title"]], hover: 2450, click: 2750 },
   { id: "manual", ms: 3000, page: "doc", tabs: 2, url: "manual", slide: true, load: 400, scroll: [[0, 0], [700, 0], [1500, 120], [2000, 120], [2800, 270]], move: [[0, [0.82, 0.62]], [2400, [0.82, 0.62]], [2900, "+"]], click: 2950 },
-  { id: "search-again", ms: 1700, page: "home2", tabs: 3, url: "new", slide: true, type: { key: "cmpQuery2", from: 150, to: 1150 }, move: [[0, "+"], [800, "+"], [1450, ".bx-go"]], click: 1550 },
-  { id: "results-again", ms: 1500, page: "res2", tabs: 3, url: "cmpQuery2", load: 350, move: [[0, "home2|.bx-go"], [950, ".r-forum .bx-title"]], hover: 900, click: 1250 },
+  { id: "search-again", ms: 1700, page: "home2", tabs: 3, url: "new", slide: true, type: { key: "cmpQuery2", from: 150, to: 1150 }, move: [[0, "+"], [800, "+"], [1450, ".bx-sug4 span"]], click: 1550 },
+  { id: "results-again", ms: 1500, page: "res2", tabs: 3, url: "cmpQuery2", load: 350, move: [[0, "home2|.bx-sug4 span"], [950, ".r-forum .bx-title"]], hover: 900, click: 1250 },
   { id: "forum", ms: 1900, page: "forum", tabs: 4, url: "forum", slide: true, load: 300, scroll: [[0, 0], [800, 0], [1600, 90]], move: [[0, [0.7, 0.55]], [1900, [0.9, 0.12]]] },
   { id: "pile-manual", ms: 600, page: "doc", tabs: 6, url: "manual", slide: true, move: [[0, [0.9, 0.12]]] },
   { id: "pile-results", ms: 600, page: "res1", tabs: 8, url: "cmpQuery", slide: true, move: [[0, [0.9, 0.12]]] },
@@ -5644,6 +5666,7 @@ const V2_DEMO_END = V2_DEMO_SCENES.reduce((sum, s) => sum + s.ms, 0);
 
 /* Plays the timeline from one clock, so Pause holds everything exactly where it is.
    Without motion it shows the last frame and the pause button is hidden. */
+let v2DemoResume = null;
 function v2Demo(section) {
   const demo = section.querySelector(".v2-demo"), btn = section.querySelector(".v2-pause");
   const win = demo.querySelector(".bx-win"), view = win.querySelector(".bx-view");
@@ -5708,7 +5731,7 @@ function v2Demo(section) {
     return [Math.max(4, Math.min(x, box.width - 18)), Math.max(4, Math.min(y, box.height - 24))];
   };
 
-  let shown = "", previous = null;
+  let shown = "";
   const render = (time) => {
     let i = 0, ms = Math.min(time, V2_DEMO_END);
     while (i < V2_DEMO_SCENES.length - 1 && ms >= V2_DEMO_SCENES[i].ms) ms -= V2_DEMO_SCENES[i++].ms;
@@ -5721,8 +5744,10 @@ function v2Demo(section) {
     const before = i ? V2_DEMO_SCENES[i - 1].tabs : 1;
     const count = scene.id.startsWith("pile") || scene.id === "stuck" ? Math.min(scene.tabs, before + 1 + Math.floor(ms / 250)) : scene.tabs;
     tabEls.forEach((tab, n) => {
-      tab.hidden = n >= count;
-      tab.classList.toggle("on", n === count - 1);
+      // Show the destination first, then fill in the background tab.
+      const active = scene.tabs - 1;
+      tab.hidden = n !== active && n >= count - 1;
+      tab.classList.toggle("on", n === active);
       const key = n === 0 && i > 0 ? "cmpQuery" : n === 2 && i > 3 ? "cmpQuery2" : V2_DEMO_TAB_NAMES[n];
       const label = query(key);
       const span = tab.children[1];
@@ -5777,9 +5802,13 @@ function v2Demo(section) {
       const to = point(scene, move[k + 1][1]), p = ease((ms - move[k][0]) / (move[k + 1][0] - move[k][0]));
       at = [at[0] + (to[0] - at[0]) * p, at[1] + (to[1] - at[1]) * p];
     }
-    // Ease out of wherever the last scene left it.
-    if (last && previous && ms < 250 && !finished) at = [previous[0] + (at[0] - previous[0]) * ease(ms / 250), previous[1] + (at[1] - previous[1]) * ease(ms / 250)];
-    else previous = at;
+    // Recompute the origin even after print or resize, without frame history.
+    if (last && ms < 250 && !finished) {
+      const prior = V2_DEMO_SCENES[i - 1];
+      pages[prior.page].firstElementChild.style.transform = `translateY(${-scrollAt(prior, prior.ms).y}px)`;
+      const from = point(prior, last[last.length - 1][1]);
+      at = at.map((v, axis) => from[axis] + (v - from[axis]) * ease(ms / 250));
+    }
     ptr.style.transform = `translate(${at[0]}px, ${at[1]}px)`;
     const since = scene.click ? ms - scene.click : -1, clicking = since >= 0 && since < 250;
     ring.style.opacity = clicking ? String(1 - since / 250) : "0";
@@ -5811,7 +5840,7 @@ function v2Demo(section) {
 
   let time = 0, frame = 0, last = 0, paused = false, seen = false, held = null; // held: the time put aside while printing
   const motion = v2MotionAllowed();
-  const redraw = () => { lineCache = new Map(); shown = ""; previous = null; if (demo.isConnected) render(time); };
+  const redraw = () => { lineCache = new Map(); shown = ""; if (demo.isConnected) render(time); };
   const tick = (now) => {
     frame = 0;
     if (!section.isConnected) { teardown(); return; }
@@ -5842,7 +5871,11 @@ function v2Demo(section) {
     window.removeEventListener("beforeprint", printing);
     window.removeEventListener("afterprint", printed);
   };
-  v2Observers.add({ disconnect: teardown });
+  v2Observers.add({ disconnect() {
+    if (motion) v2DemoResume = { time: held ?? time, paused };
+    teardown();
+  } });
+  if (motion && v2DemoResume) ({ time, paused } = v2DemoResume);
   if (!motion) { time = V2_DEMO_END; if (btn) btn.hidden = true; }
   render(time);
   // Line positions change with the width of the window and when the fonts arrive.
@@ -5852,10 +5885,14 @@ function v2Demo(section) {
   window.addEventListener("beforeprint", printing);
   window.addEventListener("afterprint", printed);
   document.addEventListener("visibilitychange", sync);
-  btn.addEventListener("click", () => {
-    paused = !paused;
+  const showPauseState = () => {
     btn.setAttribute("aria-pressed", String(paused)); btn.setAttribute("aria-label", t(paused ? "l2.play" : "l2.pause")); btn.title = t(paused ? "l2.play" : "l2.pause");
     demo.classList.toggle("paused", paused);
+  };
+  showPauseState();
+  btn.addEventListener("click", () => {
+    paused = !paused;
+    showPauseState();
     sync();
   });
   // Starts when it scrolls into view and rests while it is out of view.
@@ -7248,7 +7285,7 @@ function wireUpdates() {
    The rules live in applications.js; this only gathers record facts and draws.
    ========================================================================== */
 // The first number in a record's phone text that can be dialled, if there is one.
-const PHONE_RE = /(?:\+?1[-. ]?)?\(?\b\d{3}\)?[-. ]?\d{3}[-. ]\d{4}\b|\b[2-9]11\b/;
+const PHONE_RE = /(?:\+?1[-.\s]?)?\(?\b\d{3}\)?[-.\s]?\d{3}[-.\s]\d{4}\b|\b[2-9]-?1-?1\b/;
 
 function applicationCases(now = new Date()) {
   const catalog = browseCatalog();
@@ -7605,17 +7642,21 @@ function wireBackup() {
       const { made, data } = await api.open(text, password.value);
       if (!current()) return;
       const restored = restoreSnapshot(data);
-      const info = api.summary(restored, data, PERSISTENCE_SELECTIONS.benefitIds);
+      // Match applyRestored and the write allowlist, not just the read allowlist.
+      restored.answers.ageGroup = ageGroupForBand(restored.answers.ageBand);
+      const saved = AbilityFinderState.buildPersistedState({ ...restored, validSelections: PERSISTENCE_SELECTIONS });
+      const info = api.summary(api.build(saved), data, PERSISTENCE_SELECTIONS.benefitIds);
       const lines = [b("made").replace("{date}", appsDay(made)), b("programs").replace("{n}", info.programs),
         b(info.answers ? "answers" : "noAnswers"), b("dates").replace("{n}", info.dates)];
       if (info.dropped > 0) lines.push(b("dropped").replace("{n}", info.dropped));
+      if (info.losses.length) lines.push(b("partial"), ...info.losses.map(key => b(`loss.${key}`)));
       el("counts").replaceChildren(...lines.map(line => {
         const li = document.createElement("li");
         li.textContent = line;
         return li;
       }));
       clearOpen();
-      pending = restored;
+      pending = { restored, partial: info.losses.length > 0 };
       el("unlockFile").hidden = true;
       el("preview").hidden = false;
       el("previewTitle").focus();
@@ -7637,19 +7678,20 @@ function wireBackup() {
   el("saveFirst")?.addEventListener("click", () => { el("saveTitle").focus(); el("saveTitle").scrollIntoView({ block: "center" }); });
   el("replaceFile").onclick = async () => {
     if (!pending) return;
-    const next = pending;
+    const { restored: next, partial } = pending;
     const ids = Object.keys(next.progress);
     el("replaceFile").disabled = true;
     try {
       await ensurePacks(packsForIds(ids));
     } catch {
-      if (pending === next && root.isConnected) error("openError", "retry");
+      if (pending?.restored === next && root.isConnected) error("openError", "retry");
       return;
     } finally { el("replaceFile").disabled = false; }
-    if (pending !== next || !root.isConnected || view !== "backup") return;
+    if (pending?.restored !== next || !root.isConnected || view !== "backup") return;
     pending = null;
     root.inert = true;
     picker.value = "";
+    resetAskConversation(true);
     applyRestored(next);
     view = ids.length ? "applications" : "landing";
     const saved = await saveState(true);
@@ -7663,7 +7705,7 @@ function wireBackup() {
     const message = document.createElement("p");
     message.className = "backup-confirm";
     message.tabIndex = -1;
-    message.textContent = b(saved ? "done" : "unsaved");
+    message.textContent = b(!saved ? "unsaved" : partial ? "partialDone" : "done");
     document.getElementById("app").prepend(message);
     message.focus();
     appsAnnounce(message.textContent);
@@ -7673,14 +7715,14 @@ function wireBackup() {
 function renderPhoneSummary() {
   const cases = applicationCases();
   const programs = cases.map(item => {
-    const { b, id, phone } = item;
+    const { b, id, phoneText } = item;
     const url = reqEscape(appsOfficial(b));
     const page = `<a class="apps-link" href="${url}" aria-label="${t("summary.page")}: ${reqEscape(b.name)}">${t("summary.page")}</a><span class="summary-url">: ${url}</span>`;
     return `<article>
       <h2 lang="${recLang(b)}">${reqEscape(b.name)}</h2>
       <p>${stageLabel(progress[id])}</p>
       ${progressDates[id] ? `<p>${t("track.submittedOn")} ${appsDay(progressDates[id])}</p>` : ""}
-      <p>${phone ? appsPhone(item) : `${t("summary.noPhone")} ${page}`}</p>
+      <p>${phoneText ? appsPhone(item) : `${t("summary.noPhone")} ${page}`}</p>
       <p><strong>${t("apps.nextStep")}:</strong> ${appsStepText(item)}</p>
     </article>`;
   }).join("");
@@ -7833,7 +7875,7 @@ function wireApplications() {
     const remind = event.target.closest("#appsRemind");
     if (remind) {
       const n = downloadReminders();
-      const done = t(n === 1 ? "apps.added.one" : "apps.added.other").replace("{n}", n);
+      const done = calendarDownloadMessage(n);
       remind.querySelector("span").textContent = done;
       appsAnnounce(done);
     }
@@ -9124,6 +9166,9 @@ function buildReminderIcs() {
   return { ics: buildCalendarIcs(events, now), count: events.length };
 }
 
+function calendarDownloadMessage(n) {
+  return t(n === 1 ? "apps.added.one" : "apps.added.other").replace("{n}", n);
+}
 function downloadReminders() {
   const { ics, count } = buildReminderIcs();
   const blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
@@ -9627,7 +9672,9 @@ function wireResults() {
     remind.addEventListener("click", () => {
       const n = downloadReminders();
       remind.classList.add("done");
-      remind.innerHTML = `${icon("check")} Added ${n} reminder${n === 1 ? "" : "s"} — check your downloads`;
+      const done = calendarDownloadMessage(n);
+      remind.innerHTML = `${icon("check")} ${reqEscape(done)}`;
+      appsAnnounce(done);
     });
 
   document.getElementById("tsApps")?.addEventListener("click", () => setState("applications"));
@@ -10791,9 +10838,10 @@ async function askSend(question) {
   askCancelled = false;
   let askTimedOut = false;
   let idleTimer = null;
-  askController = new AbortController();
+  const controller = new AbortController();
+  askController = controller;
   const clearIdle = () => { if (idleTimer) { clearTimeout(idleTimer); idleTimer = null; } };
-  const bumpIdle = () => { clearIdle(); idleTimer = setTimeout(() => { askTimedOut = true; if (askController) askController.abort(); }, askTimeoutMs()); };
+  const bumpIdle = () => { clearIdle(); idleTimer = setTimeout(() => { askTimedOut = true; controller.abort(); }, askTimeoutMs()); };
 
   try {
     bumpIdle();
@@ -10801,12 +10849,14 @@ async function askSend(question) {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ messages: askHistory }),
-      signal: askController.signal,
+      signal: controller.signal,
     });
+    if (controller !== askController) return;
     if (!res.ok) {
       clearIdle();
       let msg = t("ask.generic");
       try { msg = (await res.json()).error || msg; } catch (e) {}
+      if (controller !== askController) return;
       bubble.remove();
       askBubble("err", msg);
       askAnnounce(msg);
@@ -10820,6 +10870,7 @@ async function askSend(question) {
     let failed = null;
     for (;;) {
       const { done, value } = await reader.read();
+      if (controller !== askController) return;
       if (done) break;
       bumpIdle();
       buf += decoder.decode(value, { stream: true });
@@ -10852,6 +10903,7 @@ async function askSend(question) {
     }
   } catch (e) {
     clearIdle();
+    if (controller !== askController) return;
     bubble.remove();
     askHistory.pop();
     const m = askCancelled ? t("ask.stopped") : askTimedOut ? t("ask.timeout") : t("ask.netfail");
@@ -10859,8 +10911,10 @@ async function askSend(question) {
     askAnnounce(m);
   } finally {
     clearIdle();
-    askController = null;
-    askSetBusy(false);
+    if (controller === askController) {
+      askController = null;
+      askSetBusy(false);
+    }
   }
 }
 
@@ -10873,7 +10927,10 @@ function showAskCap() {
   if (send) send.disabled = true;
   askAnnounce(t("ask.capReached"));
 }
-function resetAskConversation() {
+function resetAskConversation(restoring = false) {
+  askController?.abort();
+  askController = null;
+  askSetBusy(false);
   askHistory = []; // in-memory only; questionnaire/profile answers are untouched
   const log = document.getElementById("askLog");
   if (log) {
@@ -10888,8 +10945,8 @@ function resetAskConversation() {
   const send = document.getElementById("askSend");
   if (newBtn) newBtn.hidden = true;
   if (send) send.disabled = false;
-  if (input) { input.disabled = false; input.value = ""; input.focus(); }
-  askAnnounce(t("ask.newStarted"));
+  if (input) { input.disabled = false; input.value = ""; if (!restoring) input.focus(); }
+  askAnnounce(restoring ? "" : t("ask.newStarted"));
 }
 
 function wireAssistant() {

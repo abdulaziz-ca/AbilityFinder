@@ -1206,8 +1206,9 @@
       },
       {
         id: "guardian", heading: "Proposed: adults under a public guardian or trustee", kind: "list",
-        body: ["Not law yet. This is for an impairment in mental functions."],
+        body: ["Not law yet. An impairment in mental functions must markedly restrict a basic activity of daily living."],
         items: [
+          "The public guardian or trustee must have legal authority to act for the adult and be responsible for filing the adult’s income tax return for that year.",
           "The guardian could certify that the person has a valid certificate of incapacity. A medical practitioner would not have to certify the impairment.",
           "The CRA could still ask for more information.",
         ],
@@ -1296,7 +1297,7 @@
       return `${lines([s.what])}${sub("How to get it", `<ol class="guide-list">${s.get.map(line => `<li>${e(line)}</li>`).join("")}</ol>`)}${s.cost ? sub("Cost and time", bullets(s.cost)) : ""}${provinceBlock(s)}${sub("If you do not have it", bullets(s.without))}`;
     };
     /* kind "map": a start box, then a real list of branches. The connectors are CSS borders. */
-    const mapList = s => `<div class="topic-map"><p class="topic-map-start">${e(s.start)}</p><ul class="topic-map-list">${s.cards.map(c => `<li><div class="topic-map-card"><h3 class="topic-sub">${anyLink({ guide: c.guide, text: c.name })}</h3><p>${e(c.what)}</p><p class="topic-map-need">${e(s.needLabel)}</p><ul>${c.needs.map(line => `<li>${e(line)}</li>`).join("")}</ul></div></li>`).join("")}</ul></div>`;
+    const mapList = s => `<div class="topic-map"><p class="topic-map-start">${e(s.start)}</p><ul class="topic-map-list" role="list">${s.cards.map(c => `<li><div class="topic-map-card"><h3 class="topic-sub">${anyLink({ guide: c.guide, text: c.name })}</h3><p>${e(c.what)}</p><p class="topic-map-need">${e(s.needLabel)}</p><ul>${c.needs.map(line => `<li>${e(line)}</li>`).join("")}</ul></div></li>`).join("")}</ul></div>`;
     const factList = s => `<dl class="topic-facts">${s.rows.map(row => `<div><dt>${e(row.label)}</dt><dd>${lines(row.lines)}</dd></div>`).join("")}</dl>`;
     const known = topic.sections.find(s => s.region && s.region === opts.province);
     const regions = topic.sections.filter(s => s.region);

@@ -191,8 +191,12 @@ test.describe("eligibility oracle", () => {
     // 44/90 since 2026-10-16: the LD assessment bursary's documentation gate
     // became a school-referral check (research/2026-10-site-audit/G3-RULES.md).
     // 54 since 2026-10-17: three Ontario transit programs and seven B.C. recreation programs added.
-    expect(results.filter(r => r.status === "ready")).toHaveLength(279);
-    expect(results.filter(r => r.status === "almost")).toHaveLength(184);
+    // 279/184 became 276/187 on 2026-12-29, three records corrected to official rules:
+    // Vancouver Leisure Access (income limit depends on family size and the Disability
+    // Tax Credit), PEI Dental Care (active Health Card plus income or assistance) and
+    // PEI Autism Funding (enrolment, and adult support for school-age children).
+    expect(results.filter(r => r.status === "ready")).toHaveLength(276);
+    expect(results.filter(r => r.status === "almost")).toHaveLength(187);
   });
 
   test("every program's best-case persona lands on its specified outcome", async ({ page }) => {

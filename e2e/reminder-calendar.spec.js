@@ -281,19 +281,19 @@ test.describe("all-day reminder calendar dates", () => {
   test("uses calendar-day arithmetic through Edmonton spring and fall DST changes", async ({ page }) => {
     await openEdmontonResults(page);
 
-    // These anchors make the 84-day follow-up land exactly on the spring-forward and fall-back days.
+    // The check-in is the day after the 84-day wait ends. These anchors make it land exactly on the spring-forward and fall-back days.
     const cases = [
       {
-        now: new Date("2025-12-14T23:30:15-07:00"),
+        now: new Date("2025-12-13T23:30:15-07:00"),
         start: "20260308",
         end: "20260309",
-        stamp: "20251215T063015Z",
+        stamp: "20251214T063015Z",
       },
       {
-        now: new Date("2026-08-09T00:30:15-06:00"),
+        now: new Date("2026-08-08T00:30:15-06:00"),
         start: "20261101",
         end: "20261102",
-        stamp: "20260809T063015Z",
+        stamp: "20260808T063015Z",
       },
     ];
 

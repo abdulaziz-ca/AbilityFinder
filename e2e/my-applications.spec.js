@@ -69,7 +69,8 @@ test("a sent application waits for the published time, then asks for one call; a
     setState("applications");
   });
   const card = (id) => page.locator(`[data-app="${id}"]`);
-  await expect(card("calgary-fair-entry").locator(".apps-step-text")).toHaveText("Nothing to do yet. Usual wait: 1–2 weeks. Check in after January 3, 2027.");
+  // Two weeks from December 20 ends January 3; the first check-in day is the next one.
+  await expect(card("calgary-fair-entry").locator(".apps-step-text")).toHaveText("Nothing to do yet. Usual wait: 1–2 weeks. Check in on January 4, 2027.");
   await expect(card("dtc").locator(".apps-step-text")).toHaveText("Add the day you sent it.");
   await expect(card("aish").locator(".apps-step-text")).toHaveText("Keep your approval letter.");
   // Older saves have a stage but no history: the date is never guessed.
@@ -140,6 +141,10 @@ test("fits 320px with 44px targets, and follow-ups download", async ({ page }) =
   const download = page.waitForEvent("download");
   await page.locator("#appsRemind").click();
   expect((await download).suggestedFilename()).toBe("abilityfinder-reminders.ics");
+  await expect(page.locator("#routeLive")).toHaveText(/File downloaded. Open the .ics file to add \d+ reminder/);
+  await page.evaluate(() => toggleLang());
+  await page.locator("#appsRemind").click();
+  await expect(page.locator("#routeLive")).toHaveText(/Fichier téléchargé. Ouvrez le fichier .ics pour ajouter \d+ rappel/);
 });
 
 test("a form-help link lands on its section after a province's records download", async ({ page }) => {
@@ -169,4 +174,32 @@ test("a date past the storage limit shows a message", async ({ page }) => {
   await date.fill("2056-12-31");
   await expect(card.locator(".renew-status")).toHaveText("Enter a value between 2000-01-01 and 2056-12-28.");
   await expect(date).toHaveAttribute("aria-invalid", "true");
+});
+
+test("French phone sheet keeps Unicode spacing, short codes and non-numeric contacts", async ({ page }) => {
+  await gotoReady(page);
+  await page.evaluate(async () => {
+    await ensurePacks(["QC", "SK"]);
+    LANG = "fr";
+    progress = { "qc-solidarite-sociale": "saved", "sk-said": "saved", "local-supports": "saved" };
+    setState("summary");
+  });
+  const sheet = page.locator(".phone-sheet");
+  await expect(sheet.locator('[href="tel:5148734000"]')).toHaveText("514 873-4000");
+  await expect(sheet.locator('[href="tel:211"]')).toHaveText("2-1-1");
+  await expect(sheet).toContainText("1-888-567-SAID (7243)");
+  await expect(sheet).not.toContainText("Notre guide ne donne pas");
+});
+
+test("Nova Scotia eight-week wait and downloaded event share the first check-in day", async ({ page }) => {
+  await at(page, "2027-02-27T12:00:00");
+  await gotoReady(page);
+  const result = await page.evaluate(async () => {
+    await ensurePacks(["NS"]);
+    progress = { "ns-child-care-subsidy": "submitted" };
+    progressDates = { "ns-child-care-subsidy": "2027-01-01" };
+    return { step: applicationCases()[0].step, calendar: buildReminderIcs().ics };
+  });
+  expect(result.step).toMatchObject({ due: "2027-02-27", urgency: "check" });
+  expect(result.calendar).toContain("DTSTART;VALUE=DATE:20270227");
 });

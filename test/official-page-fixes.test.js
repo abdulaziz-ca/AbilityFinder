@@ -112,3 +112,105 @@ test("the PEI complex needs referral uses the new address", () => {
     "https://services.princeedwardisland.ca/en/service/children-complex-needs-program-referral/");
   assert.deepEqual(published.filter(file => read(file).includes("children-complex-needs-navigator-referral")), []);
 });
+
+function match(id, answers) {
+  E.setAnswers({ disabilities: [], circumstances: [], receives: [], situation: [], functionalNeeds: [], ...answers });
+  try { return E.evaluate(record(id), {}); } finally { E.setAnswers(null); }
+}
+
+test("BC nursing leaves respite at eighteen and school cases to assessment", () => {
+  for (const ageBand of ["6to11", "18"]) assert.equal(match("bc-nursing-support-services", { province: "BC", ageBand }).status, "almost");
+  // A 19-year-old still in high school is asked; other adults are not shown a children's program.
+  assert.equal(match("bc-nursing-support-services", { province: "BC", ageBand: "19to59", situation: ["secondary"] }).status, "almost");
+  for (const ageBand of ["19to59", "60to64", "65plus"]) assert.equal(match("bc-nursing-support-services", { province: "BC", ageBand }).status, "no");
+});
+
+test("Vancouver asks about family size and DTC instead of deciding by band", () => {
+  for (const income of ["low", "moderate", "high"]) {
+    const result = match("vancouver-leisure-access", { province: "BC", city: "Vancouver", income });
+    assert.equal(result.status, "almost");
+    assert.match(result.needs[0].text, /family size.*Disability Tax Credit/);
+  }
+});
+
+test("London or Middlesex County includes unlisted Ontario towns, not Toronto or other provinces", () => {
+  for (const city of ["London", "Strathroy", "Other / my town isn't listed"]) {
+    const result = match("london-ontario-renovates", { province: "ON", city });
+    assert.equal(result.status, "almost");
+    assert.equal(result.needs.some(n => n.key === "londonMiddlesex"), city !== "London");
+  }
+  for (const [province, city] of [["ON", "Toronto"], ["BC", "Other / my town isn't listed"]])
+    assert.equal(match("london-ontario-renovates", { province, city }).status, "no");
+});
+
+test("PEI dental requires the card and financial test even with documentation", () => {
+  for (const income of ["high", "low"]) {
+    const result = match("pe-dental-care", { province: "PE", disabilityVerified: "yes", income });
+    assert.equal(result.status, "almost");
+    assert.match(result.needs[0].text, /active PEI Health Card.*assistance.*income/);
+  }
+});
+
+test("PEI diagnosis alone does not establish either autism stream for minors", () => {
+  for (const ageBand of ["under6", "16to17"]) {
+    const result = match("pe-autism-funding", { province: "PE", disabilities: ["autism"], autismDiagnosis: "yes", ageBand });
+    assert.equal(result.status, "almost");
+    assert.match(result.needs.find(n => n.key === "peAutismAge").text, /Early Years Autism Service.*school until graduation.*adult help outside school hours/);
+  }
+});
+
+test("PEI ongoing care and therapies count separately", () => {
+  const b = record("pe-children-complex-needs");
+  assert.match(b.eligibility.items.join(" "), /two groups.*frequent or ongoing care.*frequent or ongoing medical therapies.*uses or needs/);
+  assert.equal(b.detail.tips.filter(t => /uses or needs.*ongoing/.test(t)).length, 2);
+});
+
+test("school initiates BC rescue training, clinician refers for care", () => {
+  const d = record("bc-nursing-support-services").detail;
+  for (const lines of [d.steps, d.documents]) {
+    assert.match(lines[0], /rescue training.*school/i);
+    assert.match(lines[1], /respite.*doctor or nurse practitioner/);
+  }
+  assert.match(read("public/data.js"), /"bc-nursing-support-services": .*effort: "Rescue training: school referral/);
+});
+
+test("Red Deer recreation routes come before the online tax option", () => {
+  const d = record("reddeer-fee-assistance").detail;
+  assert.match(d.steps.join(" "), /Alberta Works.*Bridges.*RAB.*refugee claimants.*same-day.*confirmation number.*CRA.*online/);
+  assert.match(d.documents.join(" "), /Transit:.*recreation approval.*GIS/);
+});
+
+test("London needs ID and assessments for every adult", () => {
+  const d = record("london-ontario-renovates").detail;
+  assert.match(d.steps.join(" "), /photo ID and a CRA Notice of Assessment for each adult.*tax year/);
+  assert.equal(d.documents.filter(t => /(?:photo ID|CRA Notice of Assessment) for each adult in the household/.test(t)).length, 2);
+});
+
+test("Québec acrylic dentures require written approval", () => {
+  const d = record("qc-services-dentaires").detail;
+  for (const list of [d.documents, d.tips]) assert.match(list.join(" "), /acrylique.*autorisation écrite.*centre local d’emploi.*dentiste ou au denturologiste participant/);
+});
+
+test("Québec clinic emergencies and permanent teeth are scoped", () => {
+  const b = record("qc-services-dentaires");
+  assert.match(b.note, /en clinique, urgences seulement/);
+  assert.match(b.detail.aboutList.items.join(" "), /traitement de canal sur dent permanente/);
+});
+
+test("PEI hearing rebate excludes the couple ceiling and requires hardship for co-pays", () => {
+  const b = record("pe-seniors-hearing-aid");
+  for (const list of [b.detail.aboutList.items, b.detail.tips]) assert.match(list.join(" "), /couples.*below \$100,000/);
+  assert.match(b.eligibility.note, /financial hardship/);
+});
+
+test("Québec readmission waives the duration once the prior barrier ends", () => {
+  const { lead, items } = record("qc-revenu-base").eligibility.note;
+  assert.match([lead, ...items].join(" "), /Première admission.*66 mois.*72.*Réadmission.*ne s’applique pas.*pris fin.*contraintes sévères.*ressources.*ce mois-là/);
+});
+
+test("calendar downloads say the file must be opened, in English and French", () => {
+  const strings = read("public/i18n.js");
+  for (const text of ["Open the .ics file to add the date to your calendar", "Ouvrez le fichier .ics pour ajouter la date à votre calendrier"])
+    assert.ok(strings.includes(text), text);
+  assert.doesNotMatch(read("public/app.js"), /check your downloads/);
+});

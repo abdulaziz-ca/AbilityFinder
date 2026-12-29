@@ -1,5 +1,20 @@
 /* Public record of material catalog and guide changes. Keep newest entries first. */
 const DATA_CHANGELOG = [
+  { date: "2026-12-29", text: "We corrected program rules and application steps in five provinces.",
+    revision: 23,
+    changes: [
+      { recordId: "bc-nursing-support-services", kind: "rule", summary: "Kept older youth in the assessment and clarified when the school makes the referral." },
+      { recordId: "vancouver-leisure-access", kind: "rule", summary: "Replaced a single income cutoff with a check of the available routes and exclusions." },
+      { recordId: "london-ontario-renovates", kind: "rule", summary: "Included Middlesex County and listed the documents needed for every adult in the household." },
+      { recordId: "pe-children-complex-needs", kind: "rule", summary: "Clarified that ongoing care or therapy can count even when it is not frequent." },
+      { recordId: "pe-autism-funding", kind: "rule", summary: "Kept enrolment and school-age support needs open for confirmation." },
+      { recordId: "pe-dental-care", kind: "rule", summary: "Asked about the health card and financial test instead of relying on disability records." },
+      { recordId: "qc-services-dentaires", kind: "rule", summary: "Clarified clinic and root canal coverage and the written approval needed for acrylic dentures." },
+      { recordId: "reddeer-fee-assistance", kind: "application", summary: "Listed more ways to qualify for recreation and separated transit proof." },
+      { recordId: "pe-seniors-hearing-aid", kind: "rule", summary: "Clarified the income limit for couples and the hardship test for help with a co-pay." },
+      { recordId: "qc-revenu-base", kind: "rule", summary: "Explained when people can return without meeting the waiting period again." },
+    ],
+  },
   { date: "2026-12-29", text: "New page: Proposed changes to the disability tax credit. It explains what a bill in Parliament would change and what approval can open up today. The bill is not law yet. It is linked from four guides." },
   { date: "2026-12-28", text: "We corrected several Prince Edward Island program rules, documents and contacts.",
     revision: 22,

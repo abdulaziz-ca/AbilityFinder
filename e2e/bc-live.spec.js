@@ -272,6 +272,7 @@ async function completeBcWizard(page, forWho = "Myself") {
 }
 
 test.beforeEach(async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
   await deleteAppStorage(page);
 });
 

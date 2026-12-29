@@ -1202,7 +1202,7 @@ const BENEFIT_META = {
   "bc-safer": { difficulty: 3, effort: "Paper application with income, rent and ID documents", wait: "Not published" },
   "bc-rental-assistance-program": { difficulty: 3, effort: "Paper application with income, rent and asset documents", wait: "Not published" },
   "bc-ppmb": { difficulty: 3, effort: "PPMB application with a health professional's input", wait: "Not published" },
-  "bc-nursing-support-services": { difficulty: 3, effort: "Referral from your child's physician or nurse practitioner", wait: "Not published" },
+  "bc-nursing-support-services": { difficulty: 3, effort: "Rescue training: school referral. Other care: doctor or nurse practitioner referral.", wait: "Not published" },
   "bc-income-assistance": { difficulty: 3, effort: "Online application, work search and eligibility assessment", wait: "Not published" },
   "bc-home-support": { difficulty: 2, effort: "Contact health authority, then assessments", wait: "Not published" },
   "bc-family-benefit": { difficulty: 1, effort: "File taxes and register for the Canada child benefit", wait: "Not published" },

@@ -48,16 +48,18 @@ test("saved and gathering without a deadline", () => {
   assert.deepEqual(step({ stage: "gathering", dates: [deadline("2026-12-27")] }), { key: "passed", params: { date: "2026-12-27" }, due: "2026-12-27", urgency: "deadline" });
 });
 
-test("sent: nothing to do through the due date, then check in", () => {
+test("sent: nothing to do through the wait, then check in", () => {
+  // Product rule, matching day-count rules and the calendar: the check-in day is
+  // the day after the published wait ends, and the tracker acts on that day.
   const item = { stage: "submitted", sentOn: "2026-12-14", waitDays: 14, waitText: "2 weeks", phone: "1-800-000-0000" };
-  assert.deepEqual(step(item), { key: "wait", params: { wait: "2 weeks", date: "2026-12-28" }, due: "2026-12-28", urgency: "none" });
-  assert.deepEqual(step(item, "2026-12-29"), { key: "callPhone", params: { phone: "1-800-000-0000" }, due: "2026-12-28", urgency: "check" });
+  assert.deepEqual(step(item), { key: "wait", params: { wait: "2 weeks", date: "2026-12-29" }, due: "2026-12-29", urgency: "none" });
+  assert.deepEqual(step(item, "2026-12-29"), { key: "callPhone", params: { phone: "1-800-000-0000" }, due: "2026-12-29", urgency: "check" });
   assert.equal(step({ ...item, stage: "waiting", phone: null }, "2026-12-29").key, "callPage");
 });
 
 test("sent: the wait is counted across the year end", () => {
   const out = step({ stage: "waiting", sentOn: "2026-12-20", waitDays: 28, waitText: "4 weeks" });
-  assert.equal(out.due, "2027-01-17");
+  assert.equal(out.due, "2027-01-18");
 });
 
 test("sent: a missing, malformed or future sent date is asked for, never guessed", () => {

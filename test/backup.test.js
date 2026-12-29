@@ -67,9 +67,38 @@ test("catalogue validation drops unknown answers, stages, programs and future da
   assert.deepEqual(restored.progressDates, {});
   assert.deepEqual(restored.answers, { ...saved.answers, disabilities: ["physical"] });
   assert.equal(restored.askConsent, false);
-  assert.deepEqual(summary(restored, data, validSelections.benefitIds), { programs: 1, answers: true, dates: 0, dropped: 1 });
+  assert.deepEqual(summary(build(buildPersistedState({ ...restored, validSelections })), data, validSelections.benefitIds),
+    { programs: 1, answers: true, dates: 0, dropped: 1, losses: ["progress", "progressDates", "answers"] });
 });
 
 test("passphrases work across composed and decomposed French keyboards", async () => {
   assert.deepEqual(await open(await seal(payload, made, pass.normalize("NFD")), pass.normalize("NFC")), { made, data: payload });
+});
+
+test("preview compares all portable fields with the write projection", () => {
+  const dirty = structuredClone(payload);
+  dirty.progress.dtc = "obsolete";
+  dirty.progressDates.dtc = made;
+  dirty.progressLog[id] = [{ stage: "obsolete", date: made }];
+  dirty.renewals[id] = { year: 2030 };
+  dirty.topicTicks.push("retired");
+  dirty.answers.income = "invalid";
+  dirty.confirmedFacts.old = true;
+  dirty.ui.theme = "obsolete";
+  const project = data => build(buildPersistedState({ ...restorePersistedState(data, { validSelections }), validSelections }));
+  assert.deepEqual(summary(project(payload), payload).losses, []);
+  assert.deepEqual(summary(project(dirty), dirty).losses,
+    ["progress", "progressDates", "progressLog", "renewals", "topicTicks", "answers", "confirmedFacts", "ui"]);
+});
+
+test("submission and history dates survive a one-day time zone difference but no more", () => {
+  for (const delta of [1, 2]) {
+    const d = new Date();
+    d.setDate(d.getDate() + delta);
+    const date = [d.getFullYear(), String(d.getMonth() + 1).padStart(2, "0"), String(d.getDate()).padStart(2, "0")].join("-");
+    const state = buildPersistedState({ validSelections, progress: payload.progress, progressDates: { [id]: date },
+      progressLog: { [id]: [{ stage: "waiting", date }] } });
+    assert.equal(state.progressDates[id], delta === 1 ? date : undefined);
+    assert.equal(state.progressLog[id]?.[0].date, delta === 1 ? date : undefined);
+  }
 });
