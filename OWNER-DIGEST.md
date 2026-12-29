@@ -6,6 +6,22 @@ Each entry: **Shipped** (commit + live version) · **Verified how** · **Decisio
 
 > Dates corrected 2026-10-16: earlier headings counted work sessions as days and ran ahead of the calendar. They now follow the real commit dates.
 
+## 2026-12-28 — PEI pages compared (`?v=261`)
+
+### Shipped
+- **23 PEI pages read in the owner's Chrome**, after the owner passed the site's captcha, then compared with our records.
+- **Autism funding:** the quiz no longer turns away students aged 18 or older. PEI funds them until graduation day.
+- **Children with complex needs:** the full list of needs that count, and the new referral link.
+- **Social assistance and dental:** two PEI pages disagree on automatic dental enrolment, so both records say to apply or ask.
+- **Also:** complete income documents for social assistance, "before tax" on housing limits, and PEI Legal Aid phone numbers.
+
+### Verified how
+- Every correction was checked against the saved page text. 390 unit tests and 439 Chromium and worker tests passed.
+
+### Still open
+- PEI programs with no page in this batch keep their October date, and so does AccessAbility Supports.
+- Codex review of v258 to v261.
+
 ## 2026-12-28 — Corrections from pages that block automated visits (`?v=260`)
 
 ### Shipped
@@ -22,7 +38,7 @@ Each entry: **Shipped** (commit + live version) · **Verified how** · **Decisio
 - Every correction was checked against the saved page text. 387 unit tests and the Chromium suite.
 
 ### Still open
-- 22 PEI pages show a captcha, which agents do not solve. empowernl.ca does not load.
+- 22 PEI pages show a captcha, which agents do not solve (read later the same day, see v261). empowernl.ca does not load.
 - disabilitycan.ca and the new Kelowna page also block the automatic check, so they need a visit by hand.
 - Codex review of v258, v259 and v260.
 

@@ -82,3 +82,33 @@ test("March of Dimes is only named together with Disability Can", () => {
   }
   assert.deepEqual(alone, []);
 });
+
+test("a 19-year-old still in school is asked about autism funding, not refused", () => {
+  assert.ok(!record("pe-autism-funding").requires.includes("child"));
+  for (const ageBand of ["18", "19to59"]) {
+    E.setAnswers({ forWho: "child", province: "PE", city: "Charlottetown", ageBand, ageGroup: "adult",
+      disabilities: ["autism"], autismDiagnosis: "yes", situation: ["secondary"], functionalNeeds: ["learning"],
+      circumstances: [], receives: [] });
+    try {
+      const result = E.evaluate(record("pe-autism-funding"), {});
+      assert.notEqual(result.status, "no", ageBand);
+      assert.ok(result.needs.some(n => n.key === "peAutismAge"), ageBand);
+    } finally { E.setAnswers(null); }
+  }
+});
+
+test("PEI dental and social assistance both say automatic enrolment is listed and to apply", () => {
+  const lines = [record("pe-social-assistance").detail.aboutList.items, record("pe-dental-care").detail.tips]
+    .map(list => list.filter(line => /dental/i.test(line) && /automatic/i.test(line)));
+  for (const found of lines) {
+    assert.equal(found.length, 1);
+    assert.match(found[0], /apply or ask/);
+  }
+  assert.doesNotMatch(JSON.stringify(record("pe-social-assistance")), /enrols you automatically/);
+});
+
+test("the PEI complex needs referral uses the new address", () => {
+  assert.equal(record("pe-children-complex-needs").applyUrl,
+    "https://services.princeedwardisland.ca/en/service/children-complex-needs-program-referral/");
+  assert.deepEqual(published.filter(file => read(file).includes("children-complex-needs-navigator-referral")), []);
+});

@@ -1956,7 +1956,7 @@ export const LINKS = [
     "kind": "apply"
   },
   {
-    "url": "https://services.princeedwardisland.ca/en/service/children-complex-needs-navigator-referral",
+    "url": "https://services.princeedwardisland.ca/en/service/children-complex-needs-program-referral/",
     "label": "Children with Complex Needs Program — apply",
     "kind": "apply"
   },

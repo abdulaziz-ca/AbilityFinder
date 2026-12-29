@@ -1922,6 +1922,14 @@ const REQS = {
     fixed: false,
     unmet: "You have a child aged 12 or under and your income and needs support a subsidy.",
   },
+  peAutismAge: {
+    // School-age funding runs until graduation day, so age alone never refuses.
+    short: "Check that your child is still in school",
+    who: ["you"],
+    met: () => isUnder18(),
+    fixed: false,
+    unmet: "School-age funding lasts until graduation day: ask AccessAbility Supports about a student 18 or older.",
+  },
   peAutismFundingRoute: {
     short: "Check the autism diagnosis",
     who: ["you", "professional"],

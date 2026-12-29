@@ -170,316 +170,316 @@ None
 | 144 | passport-program | Passport program (adults with a developmental disability) | 2026-10 | false | 89 | https://www.ontario.ca/page/passport-program-adults-developmental-disability |
 | 145 | pe-accessability-supports | AccessAbility Supports | 2026-10 | false | 89 | https://www.princeedwardisland.ca/en/information/social-development-and-seniors/accessability-supports |
 | 146 | pe-caregiver-benefit | At Home Caregiver Benefit | 2026-10 | false | 89 | https://www.princeedwardisland.ca/sites/default/files/publications/at_home_caregiver_benefit_handbook.pdf |
-| 147 | pe-generic-drug | Generic Drug Program | 2026-10 | false | 89 | https://www.princeedwardisland.ca/en/service/apply-for-the-generic-drug-program |
-| 148 | pe-home-energy-low-income | Home Energy Low-income Program (HELP) | 2026-10 | false | 89 | https://www.princeedwardisland.ca/sites/default/files/forms/help_program_application-efficiency_pei_1.pdf |
-| 149 | pe-home-renovation-seniors | Seniors Home Repair Program | 2026-10 | false | 89 | https://www.princeedwardisland.ca/sites/default/files/publications/peihrp_brochure_july_2021.pdf |
-| 150 | pe-out-of-province-travel | Out-of-Province Travel Support | 2026-10 | false | 89 | https://www.princeedwardisland.ca/sites/default/files/forms/out_of_province_travel_support_application.pdf |
-| 151 | pe-renovation-persons-disabilities | Renovation Program for Persons with Disabilities | 2026-10 | false | 89 | https://www.princeedwardisland.ca/sites/default/files/publications/peihrp_brochure_july_2021.pdf |
-| 152 | pe-seniors-drug | Seniors' Drug Program | 2026-10 | false | 89 | https://www.princeedwardisland.ca/en/information/health-and-wellness/seniors-drug-program |
-| 153 | pe-seniors-hearing-aid | Seniors Hearing Aid Rebate Program | 2026-10 | false | 89 | https://www.princeedwardisland.ca/en/information/social-development-and-seniors/seniors-hearing-aid-rebate-program |
-| 154 | pe-seniors-independence-initiative | Seniors Independence Initiative | 2026-10 | false | 89 | https://www.princeedwardisland.ca/en/service/seniors-independence-initiative |
-| 155 | pe-seniors-safe-at-home | Seniors Safe @ Home Program | 2026-10 | false | 89 | https://www.princeedwardisland.ca/sites/default/files/forms/seniorssafehomeprog-web_version.pdf |
-| 156 | peterborough-ow-odsp-transit-pass | Subsidized City Bus Pass (Peterborough, OW and ODSP) | 2026-10 | false | 89 | https://peterborough.ca/recreation-culture-social-services/social-services/ontario-works/transportation-help |
-| 157 | peterborough-recreation-subsidy | Recreation Program Subsidy (Peterborough) | 2026-10 | false | 89 | https://www.peterborough.ca/recsubsidy |
-| 158 | port-coquitlam-financial-assistance | Financial Assistance for Recreation (Port Coquitlam) | 2026-10 | false | 89 | https://www.portcoquitlam.ca/node/949 |
-| 159 | prince-george-lap | Leisure Access Program (Prince George) | 2026-10 | false | 89 | https://www.princegeorge.ca/node/5327 |
-| 160 | ramp | Residential Access Modification Program (RAMP) | 2026-10 | false | 89 | https://www.alberta.ca/residential-access-modification-program |
-| 161 | rdsp | Registered Disability Savings Plan (RDSP) | 2026-10 | false | 89 | https://www.canada.ca/en/employment-social-development/programs/disability/savings.html |
-| 162 | regina-discounted-31-day-pass | Regina Discounted 31-Day Transit Pass | 2026-10 | false | 89 | https://www.regina.ca/transportation-roads-parking/transit/fares-passes/ |
-| 163 | richmond-rec-fee-subsidy | Recreation Fee Subsidy Program (RFSP) | 2026-10 | false | 89 | https://www.richmond.ca/culture/social/accessibility/subsidies/recreation-fee.htm |
-| 164 | saanich-life | L.I.F.E. Program (Leisure Involvement For Everyone) | 2026-10 | false | 89 | https://www.saanich.ca/EN/main/parks-recreation-community/community-services/financial-assistance/financial-assistance.html |
-| 165 | saint-john-accessible-transit | Saint John Accessible Transit | 2026-10 | false | 89 | https://saintjohn.ca/en/transit/accessibility/handi-bus-service |
-| 166 | sarnia-cnib-pass | Annual CNIB Pass (Sarnia Transit) | 2026-10 | false | 89 | https://www.sarnia.ca/living-here/getting-around/sarnia-transit/transit-fares/ |
-| 167 | saskatoon-accessible-parking-permit-subsidy | Saskatoon Accessible Parking Permit Subsidy | 2026-10 | false | 89 | https://www.saskatoon.ca/moving-around/parking/parking-programs-permits/parking-people-disability/accessible-parking-permit |
-| 168 | saskatoon-low-income-bus-pass | Low-Income Bus Pass (Saskatoon) | 2026-10 | false | 89 | https://saskatoontransit.ca/fares-passes/low-income-bus-pass-programs |
-| 169 | sk-accessible-parking | Accessible Parking Program (SaskAbilities) | 2026-10 | false | 89 | https://www.saskabilities.ca/services/independent-living/accessible-parking/ |
-| 170 | sk-active-families-benefit | Active Families Benefit | 2026-10 | false | 89 | https://www.saskatchewan.ca/residents/parks-culture-heritage-and-sport/sport-and-recreation/programs-and-supports/active-families-benefit |
-| 171 | sk-adaptations-for-independence | Home Repair Program - Adaptations for Independence | 2026-10 | false | 89 | https://www.saskatchewan.ca/residents/housing-and-renting/home-repairs-and-renovations/adapt-a-home-for-a-person-with-a-disability |
-| 172 | sk-autism-individualized-funding | Autism Spectrum Disorder Individualized Funding (ASD-IF) | 2026-10 | false | 89 | https://www.saskatchewan.ca/residents/health/accessing-health-care-services/health-services-for-people-with-disabilities/autism-services |
-| 173 | sk-cochlear-processor | Cochlear Implant Processor Replacement Program | 2026-10 | false | 89 | https://www.saskatchewan.ca/residents/health/accessing-health-care-services/audiology-and-hearing-services |
-| 174 | sk-employment-incentive | Saskatchewan Employment Incentive (SEI) | 2026-10 | false | 89 | https://www.saskatchewan.ca/residents/family-and-social-support/financial-help/saskatchewan-employment-incentive-sei |
-| 175 | sk-housing-benefit | Saskatchewan Housing Benefit | 2026-10 | false | 89 | https://www.saskatchewan.ca/residents/housing-and-renting/renting-and-leasing/saskatchewan-housing-benefit |
-| 176 | sk-income-support | Saskatchewan Income Support (SIS) | 2026-10 | false | 89 | https://www.saskatchewan.ca/residents/family-and-social-support/financial-help/saskatchewan-income-support-sis |
-| 177 | sk-low-income-tax-credit | Saskatchewan Low-Income Tax Credit | 2026-10 | false | 89 | https://www.saskatchewan.ca/residents/taxes-and-investments/tax-credits/low-income-tax-credit |
-| 178 | sk-personal-care-home-benefit | Personal Care Home Benefit (PCHB) | 2026-10 | false | 89 | https://www.saskatchewan.ca/residents/family-and-social-support/seniors-services/seniors-living-in-personal-care-homes |
-| 179 | sk-seniors-drug-plan | Seniors' Drug Plan | 2026-10 | false | 89 | https://www.saskatchewan.ca/residents/health/accessing-health-care-services/seniors-drug-plan |
-| 180 | sk-seniors-income-plan | Seniors Income Plan (SIP) | 2026-10 | false | 89 | https://www.saskatchewan.ca/residents/family-and-social-support/seniors-services/seniors-income-plan |
-| 181 | sk-supplementary-health | Supplementary Health Benefits | 2026-10 | false | 89 | https://www.saskatchewan.ca/residents/health/prescription-drug-plans-and-health-coverage/extended-benefits-and-drug-plan/supplementary-health-benefits |
-| 182 | sparc-parking-permit | Accessible Parking Permit (SPARC BC) | 2026-10 | false | 89 | https://www.sparc.bc.ca/parking-permits/ |
-| 183 | sprucegrove-low-income-transit | Spruce Grove Low Income Transit Pass | 2026-10 | false | 89 | https://www.sprucegrove.org/services/spruce-grove-transit/transit-fares/ |
-| 184 | surrey-leisure-access | Leisure Access Program (LAP) | 2026-10 | false | 89 | https://www.surrey.ca/parks-recreation/activities-registration/admissions-passes/leisure-access-program |
-| 185 | swift-current-access-transit | Access Transit (Swift Current) | 2026-10 | false | 89 | https://www.swiftcurrent.ca/i-want-to-/learn-about-city-services/swift-transit |
-| 186 | taxi-saver-bctransit | Taxi Saver Program (BC Transit) | 2026-10 | false | 89 | https://www.bctransit.com/victoria/riderinfo/handydart/taxi-saver/ |
-| 187 | taxisaver-translink | TaxiSaver Program (TransLink) | 2026-10 | false | 89 | https://www.translink.ca/rider-guide/transit-accessibility/how-to-use-accessible-transit |
-| 188 | toronto-fair-pass | Fair Pass Transit Discount (Toronto) | 2026-10 | false | 89 | https://www.toronto.ca/community-people/employment-social-support/support-for-people-in-financial-need/assistance-through-ontario-works/transit-discount/ |
-| 189 | toronto-welcome-policy | Welcome Policy recreation fee subsidy (Toronto) | 2026-10 | false | 89 | https://www.toronto.ca/community-people/employment-social-support/child-family-support/welcome-policy-recreation-fee-subsidy/ |
-| 190 | trillium-drug-program | Trillium Drug Program | 2026-10 | false | 89 | https://www.ontario.ca/page/get-help-high-prescription-drug-costs |
-| 191 | victoria-life | L.I.F.E. Program (Leisure Involvement For Everyone) | 2026-10 | false | 89 | https://www.victoria.ca/parks-recreation/recreation/accessibility-inclusion/life-program |
-| 192 | waterloo-ontario-renovates | Ontario Renovates home repair and accessibility funding (Region of Waterloo) | 2026-10 | false | 89 | https://www.regionofwaterloo.ca/programs-and-services/employment-and-financial-supports/financial-support-for-renters-and-homeowners/funding-for-home-repairs/ |
-| 193 | white-rock-leisure-access | Leisure Access Program (White Rock) | 2026-10 | false | 89 | https://www.whiterockcity.ca/825/Leisure-Access-Program |
-| 194 | windsor-affordable-pass | Affordable Pass Program (Windsor) | 2026-10 | false | 89 | https://www.citywindsor.ca/residents/social-services/social-policy-and-pathway-to-potential/pathway-to-potential/p2p-programs/affordable-pass-program |
-| 195 | winnipeg-recreation-fee-assistance | Recreation Fee Assistance Program (Winnipeg) | 2026-10 | false | 89 | https://www.winnipeg.ca/recreation-leisure/recreation-facility-admission-passes-rentals/recreation-fee-assistance-program |
-| 196 | woodbuffalo-lift | Wood Buffalo LIFT (Low-Income Fare Transit) | 2026-10 | false | 89 | https://www.rmwb.ca/LIFT<br>https://forms.rmwb.ca/Community-Services/LIFT-Program-Application |
-| 197 | yorkton-discounted-monthly-pass | Yorkton Discounted Monthly Transit Pass | 2026-10 | false | 89 | https://www.yorkton.ca/living-in-yorkton/transit/ |
-| 198 | aadl | Alberta Aids to Daily Living (AADL) | 2026-10 | false | 89 | https://www.alberta.ca/aadl-eligibility-and-application-for-benefits<br>https://www.alberta.ca/alberta-aids-to-daily-living |
-| 199 | ab-brain-injury | Alberta Brain Injury Initiative | 2026-10 | false | 89 | https://www.alberta.ca/brain-injury-supports |
-| 200 | ab-capcc | Community Access for People in Continuing Care (CAPCC) | 2026-10 | false | 89 | https://www.alberta.ca/community-access-continuing-care |
-| 201 | ab-home-care | Home and Community Care (continuing care at home) | 2026-10 | false | 89 | https://www.alberta.ca/about-continuing-care |
-| 202 | ab-income-support | Alberta Income Support | 2026-10 | false | 89 | https://www.alberta.ca/income-support-eligibility<br>https://www.alberta.ca/income-support-how-to-apply |
-| 203 | ab-rent-assistance-benefit | Rent Assistance Benefit | 2026-10 | false | 89 | https://www.alberta.ca/rent-assistance |
-| 204 | ab-special-needs-housing | Special Needs Housing | 2026-10 | false | 89 | https://www.alberta.ca/affordable-housing-programs<br>https://findhousing.alberta.ca/ |
-| 205 | abbotsford-prc-subsidy | PRC Subsidy Program (Abbotsford) | 2026-10 | false | 89 | https://www.abbotsford.ca/node/10757 |
-| 206 | abbotsford-specialized-access | Specialized Access Program (Abbotsford) | 2026-10 | false | 89 | https://www.abbotsford.ca/node/10757 |
-| 207 | banff-access-program | Banff Access Program | 2026-10 | false | 89 | https://banff.ca/963/Banff-Access-Program |
-| 208 | bc-clbc | Community Living BC (CLBC) Adult Supports | 2026-10 | false | 89 | https://www.communitylivingbc.ca/what-support-is-available/<br>https://www.communitylivingbc.ca/who-does-clbc-support/eligible-clbc-support/ |
-| 209 | bc-fnha-health-benefits | First Nations Health Benefits (FNHA) | 2026-10 | false | 89 | https://www2.gov.bc.ca/gov/content/health/health-drug-coverage/pharmacare-for-bc-residents/who-we-cover/first-nations-health-authority-clients<br>https://www.fnha.ca/benefits |
-| 210 | bc-icbc-disability-discount | ICBC Disability Discount (Basic Autoplan) | 2026-10 | false | 89 | https://www2.gov.bc.ca/gov/content/taxes/sales-taxes/motor-fuel-carbon-tax/refund-disabilities |
-| 211 | bc-income-assistance | Income Assistance | 2026-10 | false | 89 | https://www2.gov.bc.ca/gov/content/family-social-supports/income-assistance |
-| 212 | bc-nursing-support-services | Nursing Support Services (BC Children's Hospital) | 2026-10 | false | 89 | https://www.bcchildrens.ca/clinics-services/nursing-support-services |
-| 213 | bc-pharmacare-plan-c | PharmaCare Plan C (Income & Disability Assistance) | 2026-10 | false | 89 | https://www2.gov.bc.ca/gov/content/health/health-drug-coverage/pharmacare-for-bc-residents/who-we-cover/plan-c |
-| 214 | bc-pharmacare-plan-g | PharmaCare Plan G (Psychiatric Medications) | 2026-10 | false | 89 | https://www2.gov.bc.ca/gov/content/health/health-drug-coverage/pharmacare-for-bc-residents/who-we-cover#plang |
-| 215 | bc-pharmacare-plan-p | PharmaCare Plan P (BC Palliative Care Benefits) | 2026-10 | false | 89 | https://www2.gov.bc.ca/gov/content/health/health-drug-coverage/pharmacare-for-bc-residents/who-we-cover#planp<br>https://www2.gov.bc.ca/gov/content/health/practitioner-professional-resources/pharmacare/pharmacare-publications/patient-information-sheets#planp |
-| 216 | bc-ppmb | Persons with Persistent Multiple Barriers (PPMB) | 2026-10 | false | 89 | https://www2.gov.bc.ca/gov/content/governments/policies-for-government/bcea-policy-and-procedure-manual/persons-with-persistent-multiple-barriers/persons-with-persistent-multiple-barriers-topic |
-| 217 | bc-pwd-designation | Persons with Disabilities (PWD) Designation | 2026-10 | false | 89 | https://www2.gov.bc.ca/gov/content/governments/policies-for-government/bcea-policy-and-procedure-manual/pwd-designation-and-application/designation-application<br>https://myselfserve.gov.bc.ca/ |
-| 218 | bc-rental-assistance-program | Rental Assistance Program (RAP) | 2026-10 | false | 89 | https://www.bchousing.org/housing-assistance/rental-assistance-programs/RAP |
-| 219 | bc-subsidized-housing | Subsidized housing (BC Housing Registry) for people with disabilities | 2026-10 | false | 89 | https://www.bchousing.org/housing-assistance/rental-housing/subsidized-housing |
-| 220 | bc-supported-child-development | Supported Child Development | 2026-10 | false | 89 | https://www2.gov.bc.ca/gov/content/health/managing-your-health/child-behaviour-development/early-childhood-intervention |
-| 221 | bc-work-able-internship | Work-Able Accessible Employment Program (BC Public Service) | 2026-10 | false | 89 | https://www2.gov.bc.ca/gov/content/careers-myhr/job-seekers/internship-co-op-opportunities/work-able |
-| 222 | bc-workbc-assistive-technology | WorkBC Assistive Technology Services | 2026-10 | false | 89 | https://www.workbc.ca/get-support/assistive-technology-pwd<br>https://apply.workbc.ca/ |
-| 223 | bc-workbc-employment-services | WorkBC Employment Services | 2026-10 | false | 89 | https://www.workbc.ca/get-support/workbc-centre-services |
-| 224 | belleville-recreation-fee-assistance | Recreation Fee Assistance (Belleville) | 2026-10 | false | 89 | https://www.belleville.ca/learn-and-play/recreation/recreation-guide-and-registration-information/recreation-fee-assistance/ |
-| 225 | blackfalds-recreation-fee-assistance | Recreation Fee Assistance Program (PASS) | 2026-10 | false | 89 | https://irec.wolfcreek.ab.ca/download/108425 |
-| 226 | brandon-access-transit | Brandon Access Transit | 2026-10 | false | 89 | https://www.brandon.ca/roads-parking-transportation/brandon-transit/access-transit/ |
-| 227 | brandon-cnib-free-transit | Free Brandon Transit for CNIB clients | 2026-10 | false | 89 | https://www.brandon.ca/roads-parking-transportation/brandon-transit/fares/special-programs/ |
-| 228 | brantford-recreation-subsidy | Recreation Financial Assistance (Brantford) | 2026-10 | false | 89 | https://www.brantford.ca/en/things-to-do/recreational-programs-financial-assistance.aspx |
-| 229 | bridgewater-pro-kids | PROKids recreation fee help | 2026-10 | false | 89 | https://bridgewater.ca/town-services/parks-recreation-a-culture/p-r-o-kids |
-| 230 | campbell-river-life | L.I.F.E. Program (Campbell River) | 2026-10 | false | 89 | https://www.campbellriver.ca/parks-recreation-culture/recreation/affordable-recreation |
-| 231 | canmore-affordable-services | Canmore Affordable Services Program | 2026-10 | false | 89 | https://www.canmore.ca/your-community/community-supports-and-services/affordable-services-program |
-| 232 | chestermere-community-access-program | Community Access Program (CAP) | 2026-10 | false | 89 | https://thecityofchestermere.ca/community-services/cap-registration/ |
-| 233 | child-health-benefit | Alberta Child Health Benefit | 2026-10 | false | 89 | https://www.alberta.ca/alberta-child-health-benefit |
-| 234 | cochrane-connect-card | Cochrane Connect Card | 2026-10 | false | 89 | https://www.cochrane.ca/node/241/financial-resources/cochrane-connect-card |
-| 235 | colwood-langford-life | LIFE Program (West Shore Parks & Recreation) | 2026-10 | false | 89 | https://www.wspr.ca/inclusion-support/financial-support |
-| 236 | corner-brook-cbt-link | CBT Link accessible transit | 2026-10 | false | 89 | https://www.cornerbrook.com/bus-transit/ |
-| 237 | corner-brook-free-transit-pass | Free Transit Pass Program | 2026-10 | false | 89 | https://www.cornerbrook.com/bus-transit/ |
-| 238 | cornwall-community-bus-pass | Community Bus Pass (Cornwall) | 2026-10 | false | 89 | https://www.cornwall.ca/en/public-safety-transportation/transit/fares-and-passes/community-passes/ |
-| 239 | cranbrook-leisure-access | Leisure Access Program (Cranbrook) | 2026-10 | false | 89 | https://cranbrook.ca/our-city/city-departments/leisure-services/services/leisure-access-program |
-| 240 | cwb-disability | Canada Workers Benefit — Disability Supplement | 2026-10 | false | 89 | https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-45300-canada-workers-benefit-cwb.html |
-| 241 | dawson-creek-leisure-access | Leisure Access Program (Dawson Creek) | 2026-10 | false | 89 | https://www.dawsoncreek.ca/parks-recreation/recreation-programs/leisure-access-and-funding-assistance/ |
-| 242 | disability-supports-deduction | Disability Supports Deduction (line 21500) | 2026-10 | false | 89 | https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-21500-disability-supports-deduction.html |
-| 243 | drayton-valley-recreation-fee-assistance | Recreation Fee Assistance Program (RFAP) | 2026-10 | false | 89 | https://www.draytonvalley.ca/recreation-fee-assistance-program/ |
-| 244 | dres | Disability Related Employment Supports (DRES) | 2026-10 | false | 89 | https://www.alberta.ca/disability-related-employment-supports |
-| 245 | dtc | Disability Tax Credit (DTC) | 2026-10 | false | 89 | https://www.canada.ca/en/revenue-agency/services/tax/individuals/segments/tax-credits-deductions-persons-disabilities/disability-tax-credit.html<br>https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t2201.html |
-| 246 | duncan-leisure-access | Leisure Access Program (Duncan) | 2026-10 | false | 89 | https://www.northcowichan.ca/form/leisure-access-program-application |
-| 247 | excise-gasoline-tax-refund | Excise Gasoline Tax Refund | 2026-10 | false | 89 | https://www.canada.ca/en/revenue-agency/services/tax/individuals/segments/tax-credits-deductions-persons-disabilities/excise-gasoline-tax-refund.html<br>https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/xe8.html |
-| 248 | exo-transport-adapte | Transport adapté d’exo | 2026-10 | false | 89 | https://www.exo.quebec/fr/transport-adapte |
-| 249 | fortsask-access | Fort Saskatchewan Access for Everyone | 2026-10 | false | 89 | https://www.fortsask.ca/recreation-parks/program-registrations-drop-in-classes/access-for-everyone-program/ |
-| 250 | fscd | Family Support for Children with Disabilities (FSCD) | 2026-10 | false | 89 | https://www.alberta.ca/fscd-eligibility<br>https://www.alberta.ca/fscd |
-| 251 | gatineau-echo | Programme ÉCHO (tarification sociale) | 2026-10 | false | 89 | https://www.sto.ca/tarifs/programme-echo/ |
-| 252 | gatineau-transport-adapte | Transport adapté de la STO | 2026-10 | false | 89 | https://www.sto.ca/transport-adapte/demandes-et-conditions-dadmission/ |
-| 253 | grt-cnib-pass | CNIB pass (Grand River Transit) | 2026-10 | false | 89 | https://www.grt.ca/fares-and-payment/tickets-and-passes/passes/cnib-pass/ |
-| 254 | grt-support-person | Transit Support Person program (Grand River Transit) | 2026-10 | false | 89 | https://www.grt.ca/rider-information/transit-support-person-program/ |
-| 255 | halifax-access-a-bus | Access-A-Bus | 2026-10 | false | 89 | https://www.halifax.ca/transportation/halifax-transit/access-a-bus |
-| 256 | halifax-affordable-transit-pass | Affordable Access Transit Pass | 2026-10 | false | 89 | https://www.halifax.ca/about-halifax/affordable-access-program/about-affordable-access-program |
-| 257 | halifax-recreation-access | Recreation Access Program (Halifax) | 2026-10 | false | 89 | https://www.halifax.ca/about-halifax/affordable-access-program/about-affordable-access-program |
-| 258 | halton-split | Halton SPLIT transit subsidy (Burlington, Oakville, Milton) | 2026-10 | false | 89 | https://www.halton.ca/For-Residents/Employment-and-Financial-Assistance/Subsidized-Passes-for-Low-Income-Transit-(SPLIT) |
-| 259 | handycard-translink | HandyCard (TransLink) | 2026-10 | false | 89 | https://www.translink.ca/rider-guide/transit-accessibility/handydart |
-| 260 | high-river-community-access-program | Community Access Program (High River) | 2026-10 | false | 89 | https://highriver.ca/community/community-support-services/cap |
-| 261 | kingston-affordable-transit-pass | Kingston Affordable Transit Pass | 2026-10 | false | 89 | https://www.cityofkingston.ca/MFAP |
-| 262 | langley-leisure-access-grant | Leisure Access Grant (City of Langley) | 2026-10 | false | 89 | https://langleycity.ca/recreation-culture/recreation/admission-rates-passes-and-financial-assistance |
-| 263 | laval-transport-adapte | Transport adapté de la STL | 2026-10 | false | 89 | https://stlaval.ca/admission-ta |
-| 264 | leduc-subsidies | Leduc Transit & Recreation Subsidies | 2026-10 | false | 89 | https://www.leduc.ca/community/family-community-support-services/housing-financial-support |
-| 265 | local-supports | Local transit & recreation discounts | 2026-10 | false | 89 | https://ab.211.ca/<br>https://bc.211.ca/<br>https://211ontario.ca |
-| 266 | mb-childrens-disability-services | Children's disABILITY Services (CDS) | 2026-10 | false | 89 | https://www.gov.mb.ca/fs/cds/index.html |
-| 267 | mb-community-living-disability-services | Community Living disABILITY Services (CLDS) | 2026-10 | false | 89 | https://www.gov.mb.ca/fs/clds/index.html<br>https://manitoba.ca/fs/clds/eligible.html |
-| 268 | mb-disability-health-supports | Disability and Health Supports Unit (DHSU) | 2026-10 | false | 89 | https://www.gov.mb.ca/fs/dhsu/index.html |
-| 269 | mb-eapd | Employability Assistance for People with Disabilities (EAPD) | 2026-10 | false | 89 | https://gov.mb.ca/wd/ites/pwd_work/where.html |
-| 270 | mb-home-care | Manitoba Home Care | 2026-10 | false | 89 | https://www.gov.mb.ca/health/homecare/index.html |
-| 271 | mb-rent-assist | Rent Assist (not on EIA) | 2026-10 | false | 89 | https://www.gov.mb.ca/fs/eia/non_rentassist_facts.html |
-| 272 | mb-rent-supplement | Rent Supplement (Manitoba Housing) | 2026-10 | false | 89 | https://gov.mb.ca/housing/progs/rent_supplement.html |
-| 273 | mb-supports-persons-disabilities | Manitoba Supports for Persons with Disabilities (MSPD) | 2026-10 | false | 89 | https://www.gov.mb.ca/fs/manitobasupports/index.html |
-| 274 | mission-play-pass | PLAY Pass (Mission) | 2026-10 | false | 89 | https://www.mission.ca/node/1114<br>https://mission.ca/playpass |
-| 275 | moncton-cnib-free-transit | Free Codiac Transpo rides for CNIB cardholders | 2026-10 | false | 89 | https://www.codiactranspo.ca/moncton-transport/accessibility |
-| 276 | montreal-transport-adapte | Transport adapté de la STM | 2026-10 | false | 89 | https://www.stm.info/fr/ta/formulaires |
-| 277 | moose-jaw-paratransit | Moose Jaw Paratransit Service | 2026-10 | false | 89 | https://moosejaw.ca/transit/paratransit-service/ |
-| 278 | morden-handi-van | Community Handi-Van | 2026-10 | false | 89 | https://morden.ca/community-handi-van |
-| 279 | nb-accessible-parking | Accessible (Disabled) Parking Permit | 2026-10 | false | 89 | https://www.gnb.ca/en/topic/driving-transportation/driving-safety/disabled-parking.html |
-| 280 | nb-disability-support-program | Disability Support Program | 2026-10 | false | 89 | https://www.gnb.ca/en/topic/family-home-community/persons-with-disabilities/disability-support.html |
-| 281 | nb-employment-support-services | Employment and Support Services Program | 2026-10 | false | 89 | https://www.gnb.ca/en/topic/family-home-community/persons-with-disabilities/employment-support.html |
-| 282 | nb-extra-mural | Extra-Mural Program (home healthcare) | 2026-10 | false | 89 | https://www.gnb.ca/en/topic/health-wellness/medicare-plans-programs/extra-mural.html |
-| 283 | nb-family-supports-children | Family Supports for Children with Disabilities | 2026-10 | false | 89 | https://www.gnb.ca/en/topic/family-home-community/persons-with-disabilities/supports-children.html |
-| 284 | nb-health-services-equipment | Health Services equipment and supplies (Social Development) | 2026-10 | false | 89 | https://www.gnb.ca/en/topic/family-home-community/persons-with-disabilities.html |
-| 285 | nb-healthy-smiles-clear-vision | Healthy Smiles, Clear Vision | 2026-10 | false | 89 | https://www.gnb.ca/en/topic/health-wellness/manage-health-disease/smiles-vision.html |
-| 286 | nb-long-term-care-home-support | Long-Term Care Program (home support) | 2026-10 | false | 89 | https://www2.gnb.ca/content/dam/gnb/Departments/sd-ds/pdf/LTC/LongTermCare-e.pdf<br>https://socialsupportsnb.ca/en/ |
-| 287 | nb-portable-rent-supplement | Portable Rent Supplement (persons with disabilities) | 2026-10 | false | 89 | https://www.gnb.ca/en/topic/family-home-community/renting/portable-rent.html |
-| 288 | nb-preschool-autism | Preschool Autism Program | 2026-10 | false | 89 | https://www2.gnb.ca/content/gnb/en/services/services_renderer.13836.Preschool_Autism_Program.html |
-| 289 | nb-rent-supplement | Rent Supplement Program | 2026-10 | false | 89 | https://www.gnb.ca/en/topic/family-home-community/renting/rent-suppplement.html |
-| 290 | nb-self-managed-support | Self-Managed Support | 2026-10 | false | 89 | https://www.gnb.ca/en/topic/family-home-community/persons-with-disabilities/self-support.html |
-| 291 | nb-social-assistance | Social Assistance Program (Income Assistance) | 2026-10 | false | 89 | https://www2.gnb.ca/content/gnb/en/services/services_renderer.10295.html |
-| 292 | nb-tess | Training and Employment Support Services (TESS) | 2026-10 | false | 89 | https://www.gnb.ca/en/topic/family-home-community/persons-with-disabilities/tess-disabilities.html |
-| 293 | nl-access-plan | Prescription Drug Program: Access Plan | 2026-10 | false | 89 | https://www.gov.nl.ca/hcs/prescription/nlpdp-plan-overview/ |
-| 294 | nl-accessible-parking | Accessible Parking Permit | 2026-10 | false | 89 | https://www.gov.nl.ca/motorregistration/accessible-parking-permit/application/ |
-| 295 | nl-assurance-plan | Prescription Drug Program: Assurance Plan | 2026-10 | false | 89 | https://www.gov.nl.ca/hcs/prescription/nlpdp-plan-overview/ |
-| 296 | nl-community-behavioural-services | Community Behavioural Services Program | 2026-10 | false | 89 | https://www.gov.nl.ca/hcs/personsdisabilities/fundingprograms-hcs/ |
-| 297 | nl-dental-programs | Dental Health Plan (children, youth and adults) | 2026-10 | false | 89 | https://www.gov.nl.ca/hcs/dentalservices/general-info/ |
-| 298 | nl-direct-home-services | Direct Home Services Program | 2026-10 | false | 89 | https://www.gov.nl.ca/hcs/personsdisabilities/fundingprograms-hcs/ |
-| 299 | nl-foundation-plan | Prescription Drug Program: Foundation Plan | 2026-10 | false | 89 | https://www.gov.nl.ca/hcs/prescription/nlpdp-plan-overview/ |
-| 300 | nl-home-support | Provincial Home Support Program | 2026-10 | false | 89 | https://www.gov.nl.ca/hcs/personsdisabilities/fundingprograms-hcs/ |
-| 301 | nl-housing-benefit | Canada-NL Housing Benefit | 2026-10 | false | 89 | https://www.nlhc.nl.ca/wp-content/uploads/2023/08/CNLHB-QA-with-Conversion-Information.pdf |
-| 302 | nl-mtap | Medical Transportation Assistance Program (MTAP) | 2026-10 | false | 89 | https://www.gov.nl.ca/la/files/MTAP-FACT-Sheet_Aug-26.pdf |
-| 303 | nl-paid-family-caregiving | Paid Family Caregiving Option | 2026-10 | false | 89 | https://www.gov.nl.ca/hcs/long-term-care/family-caregiving/ |
-| 304 | nl-rental-housing | Rental Housing Program | 2026-10 | false | 89 | https://www.nlhc.nl.ca/housing-programs/rental-housing-program/ |
-| 305 | nl-special-assistance | Special Assistance Program | 2026-10 | false | 89 | https://www.gov.nl.ca/seniors/seniors-health-care/special-assistance-program/ |
-| 306 | nl-special-child-welfare-allowance | Special Child Welfare Allowance | 2026-10 | false | 89 | https://www.gov.nl.ca/hcs/personsdisabilities/fundingprograms-hcs/ |
-| 307 | nl-student-disabilities | Student Aid for Students with Disabilities (provincial supports) | 2026-10 | false | 89 | https://www.gov.nl.ca/education/studentaid/disabilities/ |
-| 308 | north-battleford-handi-bus | Battlefords Handi-Bus | 2026-10 | false | 89 | https://www.cityofnb.ca/roads-parking-transportation/public-transportation/ |
-| 309 | ns-accessible-parking | Accessible Parking Permits and Plates | 2026-10 | false | 89 | https://novascotia.ca/sns/rmv/registration/mobility.asp |
-| 310 | ns-ambulance-fee-waiver | Ambulance fee waiver | 2026-10 | false | 89 | https://novascotia.ca/dhw/ehs/ambulance-fees.asp |
-| 311 | ns-child-care-subsidy | Nova Scotia Child Care Subsidy | 2026-10 | false | 89 | https://childcarenovascotia.ca/families/child-care-subsidy |
-| 312 | ns-childrens-oral-health | Children's Oral Health Program | 2026-10 | false | 89 | https://novascotia.ca/dhw/dental-programs/children-oral-health-program.asp |
-| 313 | ns-community-bus-pass | Community Bus Pass (Halifax and Cape Breton) | 2026-10 | false | 89 | https://novascotia.ca/bus-pass/ |
-| 314 | ns-day-programs | Community inclusion and day programs | 2026-10 | false | 89 | https://novascotia.ca/coms/disabilities/community-inclusion-day-programming.html |
-| 315 | ns-direct-family-support-children | Direct Family Support for Children | 2026-10 | false | 89 | https://novascotia.ca/coms/disabilities/DirectFamilySupportforChildren.html |
-| 316 | ns-disability-support-program | Disability Support Program (Flex and Independent Living Support) | 2026-10 | false | 89 | https://novascotia.ca/Coms/disabilities/IndependentLiving.html<br>https://novascotia.ca/coms/disabilities/FlexProgram.html |
-| 317 | ns-family-pharmacare | Family Pharmacare Program | 2026-10 | false | 89 | https://novascotia.ca/dhw/pharmacare/family-pharmacare.asp |
-| 318 | ns-home-care | Nova Scotia Home Care | 2026-10 | false | 89 | https://novascotia.ca/dhw/ccs/home-care.asp |
-| 319 | ns-home-lift | Home Lift Program | 2026-10 | false | 89 | https://novascotia.ca/dhw/ccs/home-lift-program.asp |
-| 320 | ns-home-support-direct-funding | Home Support Direct Funding Program | 2026-10 | false | 89 | https://novascotia.ca/dhw/CCS/FactSheets/home-support-direct-funding-program-en.pdf |
-| 321 | ns-osd-pharmacare | Pharmacare for Income Assistance and Disability Support Program clients | 2026-10 | false | 89 | https://novascotia.ca/dhw/pharmacare/DCS-drug-program.asp |
-| 322 | ns-preschool-autism | Provincial Preschool Autism Service | 2026-10 | false | 89 | https://novascotia.ca/autism/ |
-| 323 | ns-public-housing | Public Housing (Nova Scotia Provincial Housing Agency) | 2026-10 | false | 89 | https://nspha.ca/applicants/eligibility |
-| 324 | ns-rent-supplement | Canada-Nova Scotia Targeted Housing Benefit | 2026-10 | false | 89 | https://www.novascotia.ca/apply-rent-supplement-canada-nova-scotia-targeted-housing-benefit |
-| 325 | ns-respite-care | Facility Based Respite Care | 2026-10 | false | 89 | https://novascotia.ca/dhw/ccs/respite-care.asp |
-| 326 | ns-self-managed-care | Self-Managed Care Program | 2026-10 | false | 89 | https://novascotia.ca/dhw/CCS/FactSheets/Self-Managed-Care.pdf |
-| 327 | ns-seniors-pharmacare | Seniors' Pharmacare Program | 2026-10 | false | 89 | https://novascotia.ca/dhw/pharmacare/seniors-pharmacare.asp |
-| 328 | ns-seniors-wheelchair-loan | Seniors Community Wheelchair Loan Program | 2026-10 | false | 89 | https://novascotia.ca/dhw/ccs/wheelchair-loan-program.asp |
-| 329 | ns-specialized-bed-loan | Community Bed Loan Program | 2026-10 | false | 89 | https://novascotia.ca/dhw/ccs/health-equipment.asp |
-| 330 | ns-student-loan-forgiveness-disabilities | Student loan forgiveness for students with disabilities | 2026-10 | false | 89 | https://novascotia.ca/student-loan-forgiveness-program-disabilities/ |
-| 331 | okotoks-fee-assistance | Okotoks Recreation Fee Assistance | 2026-10 | false | 89 | https://www.okotoks.ca/your-community/social-well-being/family-community-resources/okotoks-family-resource-centre-7 |
-| 332 | on-adp | Assistive Devices Program (Ontario) | 2026-10 | false | 89 | https://www.ontario.ca/page/assistive-devices-program |
-| 333 | on-childrens-rehab | Children's Rehabilitation Services (Children's Treatment Centres) | 2026-10 | false | 89 | https://www.ontario.ca/page/childrens-rehabilitation-services |
-| 334 | on-dso-adult-services | Developmental Services Ontario adult services | 2026-10 | false | 89 | https://www.ontario.ca/page/programs-and-services-adults-developmental-disabilities-ontario |
-| 335 | on-healthy-smiles | Healthy Smiles Ontario | 2026-10 | false | 89 | https://www.ontario.ca/page/get-dental-care |
-| 336 | on-home-community-care | Home and community care (Ontario Health atHome) | 2026-10 | false | 89 | https://www.ontario.ca/page/homecare-seniors |
-| 337 | on-parking-permit | Accessible Parking Permit (Ontario) | 2026-10 | false | 89 | https://www.ontario.ca/page/get-accessible-parking-permit |
-| 338 | on-seniors-dental | Ontario Seniors Dental Care Program | 2026-10 | false | 89 | https://www.ontario.ca/page/dental-care-seniors |
-| 339 | ontario-autism-program | Ontario Autism Program | 2026-10 | false | 89 | https://www.ontario.ca/page/ontario-autism-program |
-| 340 | ottawa-a-card | a-card — free OC Transpo travel if you are blind or partially sighted (Ottawa) | 2026-10 | false | 89 | https://www.octranspo.com/en/fares/reduced-fares/ |
-| 341 | paradise-accessible-transit | Accessible Transit Project | 2026-10 | false | 89 | https://www.paradise.ca/recycling-garbage-roads/accessible-transit-project/ |
-| 342 | parking-placard | Disability Parking Placard | 2026-10 | false | 89 | https://www.alberta.ca/parking-placard-disabilities<br>https://www.alberta.ca/get-parking-placard-people-disabilities |
-| 343 | pdd | Persons with Developmental Disabilities (PDD) | 2026-10 | false | 89 | https://www.alberta.ca/persons-with-developmental-disabilities-pdd |
-| 344 | pe-accessible-parking | Designated Parking Permit | 2026-10 | false | 89 | https://resourceabilities.ca/parking-permits/ |
-| 345 | pe-adult-day-programs | Adult Day Programs | 2026-10 | false | 89 | https://www.princeedwardisland.ca/en/information/health-pei/adult-day-programs |
-| 346 | pe-autism-funding | Autism Funding | 2026-10 | false | 89 | https://www.princeedwardisland.ca/en/information/education-and-early-years/autism-funding |
-| 347 | pe-catastrophic-drug | Catastrophic Drug Program | 2026-10 | false | 89 | https://www.princeedwardisland.ca/en/information/health-and-wellness/catastrophic-drug-program |
-| 348 | pe-child-care-subsidy | Child Care Subsidy Program | 2026-10 | false | 89 | https://www.princeedwardisland.ca/en/information/social-development-and-seniors/help-for-child-care-expenses |
-| 349 | pe-children-complex-needs | Children with Complex Needs Program | 2026-10 | false | 89 | https://www.princeedwardisland.ca/en/service/children-with-complex-needs-program<br>https://services.princeedwardisland.ca/en/service/children-complex-needs-navigator-referral |
-| 350 | pe-coach | COACH Program (Caring for Older Adults in the Community and at Home) | 2026-10 | false | 89 | https://www.princeedwardisland.ca/en/information/health-pei/caring-for-older-adults-in-the-community-and-at-home-coach-program |
-| 351 | pe-family-health-benefit | Family Health Benefit Drug Program | 2026-10 | false | 89 | https://www.princeedwardisland.ca/en/information/health-and-wellness/family-health-benefit-drug-program |
-| 352 | pe-family-housing | Family Housing Program | 2026-10 | false | 89 | https://www.princeedwardisland.ca/en/service/family-housing |
-| 353 | pe-financial-assistance-drug | Financial Assistance Drug Program | 2026-10 | false | 89 | https://www.princeedwardisland.ca/en/information/health-and-wellness/financial-assistance-drug-program |
-| 354 | pe-home-care | Home Care Program | 2026-10 | false | 89 | https://www.princeedwardisland.ca/en/information/health-pei/home-care-program |
-| 355 | pe-seniors-housing | Seniors Housing Program | 2026-10 | false | 89 | https://www.princeedwardisland.ca/en/service/seniors-housing |
-| 356 | pe-seniors-property-tax-deferral | Seniors Property Tax Deferral Program | 2026-10 | false | 89 | https://www.princeedwardisland.ca/en/information/finance-and-affordability/seniors-property-tax-deferral-program |
-| 357 | pe-severe-permanent-disability-benefit | Severe Permanent Disability Benefit | 2026-10 | false | 89 | https://www.princeedwardisland.ca/en/information/workforce-advanced-learning-and-population/severe-permanent-disability-benefit |
-| 358 | pe-social-assistance | Social Assistance Program | 2026-10 | false | 89 | https://www.princeedwardisland.ca/en/information/social-development-and-seniors/social-assistance-program |
-| 359 | penticton-access-pass | Access Pass (Penticton) | 2026-10 | false | 89 | https://www.penticton.ca/node/71 |
-| 360 | penticton-life | LIFE Program (Penticton) | 2026-10 | false | 89 | https://www.penticton.ca/node/71 |
-| 361 | pitt-meadows-fee-subsidy | Program and Admission Fee Subsidy (Pitt Meadows) | 2026-10 | false | 89 | https://www.pittmeadows.ca/media/5925 |
-| 362 | port-moody-leisure-access | Leisure Access Program (Port Moody) | 2026-10 | false | 89 | https://www.portmoody.ca/media/pybmlml1/leisure-access-application-form.pdf |
-| 363 | prince-albert-access-transit | Prince Albert Access Transit | 2026-10 | false | 89 | https://www.citypa.ca/parking-streets-and-transportation/transit/access-transit/ |
-| 364 | prince-rupert-recreation-access | Recreation Access Program (Prince Rupert) | 2026-10 | false | 89 | https://www.princerupert.ca/node/988 |
-| 365 | qc-adaptation-domicile | Programme d'adaptation de domicile (PAD) | 2026-10 | false | 89 | https://www.quebec.ca/habitation-territoire/construction-renovation/adapter-etablissement-domicile-personnes-handicapees/programme-adaptation-domicile/a-propos-programme-adaptation-domicile |
-| 366 | qc-adaptation-vehicule | Adaptation d'un véhicule pour personne à mobilité réduite (SAAQ et PAV) | 2026-10 | false | 89 | https://saaq.gouv.qc.ca/vehicule-artisanal-modifie-reconstruit/adaptation-achat-vehicule |
-| 367 | qc-agir-tot | Programme Agir tôt | 2026-10 | false | 89 | https://www.quebec.ca/famille-et-soutien-aux-personnes/enfance/developpement-des-enfants/outils-ressources-developpement-enfants/programme-agir-tot-depister-tot-pour-mieux-repondre-aux-besoins-des-enfants |
-| 368 | qc-aide-sociale | Programme d'aide sociale | 2026-10 | false | 89 | https://www.quebec.ca/famille-et-soutien-aux-personnes/programmes-assistance-sociale-aide-financiere/presentation-programmes-aide-financiere/programme-aide-sociale-programme-solidarite-sociale |
-| 369 | qc-aides-communication | Programme d'aides techniques à la communication (PMATCOM) | 2026-10 | false | 89 | https://www.quebec.ca/sante/systeme-et-services-de-sante/aides-techniques-deficiences-et-handicaps/aides-techniques-communication |
-| 370 | qc-aides-elimination | Programme d'aides matérielles pour les fonctions d'élimination | 2026-10 | false | 89 | https://www.quebec.ca/sante/systeme-et-services-de-sante/aides-techniques-deficiences-et-handicaps/aides-materielles-fonctions-elimination |
-| 371 | qc-aides-vie-quotidienne | Programme d'aides à la vie quotidienne et à la vie domestique | 2026-10 | false | 89 | https://www.quebec.ca/sante/systeme-et-services-de-sante/aides-techniques-deficiences-et-handicaps/aides-vie-quotidienne-et-vie-domestique |
-| 372 | qc-allocation-famille | Allocation famille | 2026-10 | false | 89 | https://www.retraitequebec.gouv.qc.ca/fr/citoyens/enfants/allocation-famille |
-| 373 | qc-allocation-logement | Programme Allocation-logement | 2026-10 | false | 89 | https://www.quebec.ca/habitation-territoire/location/aides-financieres-au-logement/programme-allocation-logement |
-| 374 | qc-ambulateurs | Programme d'attribution des ambulateurs | 2026-10 | false | 89 | https://www.quebec.ca/sante/systeme-et-services-de-sante/aides-techniques-deficiences-et-handicaps/programme-attribution-ambulateurs |
-| 375 | qc-appareils-deficience-physique | Programme d'appareils suppléant à une déficience physique | 2026-10 | false | 89 | https://www.ramq.gouv.qc.ca/fr/citoyens/programmes-aide/appareils-suppleant-a-deficience-physique |
-| 376 | qc-artistes-handicap | Soutien financier aux artistes et aux écrivains en situation de handicap | 2026-10 | false | 89 | https://www.quebec.ca/culture/aide-financiere/soutien-financier-artistes-ecrivains-situation-handicap |
-| 377 | qc-assurance-medicaments | Régime public d'assurance médicaments | 2026-10 | false | 89 | https://www.ramq.gouv.qc.ca/fr/citoyens/assurance-medicaments/connaitre-conditions-admissibilite-regime-public |
-| 378 | qc-besoins-particuliers-adultes | Programme d'allocation pour des besoins particuliers (adultes) | 2026-10 | false | 89 | https://www.quebec.ca/education/aide-financiere-aux-etudes/allocation-besoins-particuliers-adultes/admissibilite-programme |
-| 379 | qc-besoins-particuliers-jeunes | Programme d'allocation pour des besoins particuliers (jeunes) | 2026-10 | false | 89 | https://www.quebec.ca/education/aide-financiere-aux-etudes/allocation-besoins-particuliers-jeunes/conditions-admissibilite |
-| 380 | qc-carte-accompagnement-autocar | Carte québécoise à l'accompagnement au transport interurbain en autocar | 2026-10 | false | 89 | https://www.federationautobus.com/carte-a-laccompagnement |
-| 381 | qc-carte-accompagnement-loisir | Carte d'accompagnement loisir (CAL) | 2026-10 | false | 89 | https://www.keroul.qc.ca/en/travel/assistance-services |
-| 382 | qc-chaussures-orthetiques | Programme d'attribution de chaussures orthétiques et d'appareillage de chaussures | 2026-10 | false | 89 | https://www.quebec.ca/sante/systeme-et-services-de-sante/aides-techniques-deficiences-et-handicaps/programme-attribution-chaussures-orthetiques |
-| 383 | qc-chien-assistance | Programme de remboursement de frais relatifs à l'utilisation d'un chien d'assistance à la motricité | 2026-10 | false | 89 | https://www.quebec.ca/sante/systeme-et-services-de-sante/aides-techniques-deficiences-et-handicaps/chien-dassistance-remboursement-de-frais |
-| 384 | qc-credit-maintien-domicile | Crédit d'impôt pour maintien à domicile des aînés | 2026-10 | false | 89 | https://www.revenuquebec.ca/fr/citoyens/credits-dimpot/credit-dimpot-pour-maintien-a-domicile/ |
-| 385 | qc-credit-personne-aidante | Crédit d'impôt pour personne aidante | 2026-10 | false | 89 | https://www.revenuquebec.ca/fr/citoyens/credits-dimpot/credit-dimpot-pour-personne-aidante/ |
-| 386 | qc-credit-solidarite | Crédit d'impôt pour solidarité | 2026-10 | false | 89 | https://www.revenuquebec.ca/fr/citoyens/credits-dimpot/credit-dimpot-pour-solidarite/ |
-| 387 | qc-deficience-grave-prolongee | Montant pour déficience grave et prolongée des fonctions mentales ou physiques | 2026-10 | false | 89 | https://www.revenuquebec.ca/fr/citoyens/credits-dimpot/montant-pour-deficience-grave-et-prolongee-des-fonctions-mentales-ou-physiques/ |
-| 388 | qc-hlm | Programme de logement sans but lucratif (Programme HLM) | 2026-10 | false | 89 | https://www.quebec.ca/habitation-territoire/location/aides-financieres-au-logement/programme-logement-sans-but-lucratif |
-| 389 | qc-lunettes-enfants | Mieux voir pour réussir : lunettes et verres de contact pour les enfants | 2026-10 | false | 89 | https://www.ramq.gouv.qc.ca/fr/citoyens/programmes-aide/lunettes-verres-contact-enfants |
-| 390 | qc-objectif-emploi | Programme objectif emploi | 2026-10 | false | 89 | https://www.quebec.ca/famille-et-soutien-aux-personnes/programmes-assistance-sociale-aide-financiere/presentation-programmes-aide-financiere/programme-objectif-emploi |
-| 391 | qc-prestations-speciales | Prestations spéciales (programmes d'assistance sociale) | 2026-10 | false | 89 | https://www.quebec.ca/famille-et-soutien-aux-personnes/programmes-assistance-sociale-aide-financiere/montants-dates-versements-prestations/montants-supplementaires/obtenir-prestation-speciale |
-| 392 | qc-prets-bourses-dfm | Prêts et bourses – déficience fonctionnelle majeure | 2026-10 | false | 89 | https://www.quebec.ca/education/aide-financiere-aux-etudes/prets-bourses-temps-plein/conditions-admissibilite/etudes-temps-plein |
-| 393 | qc-prime-travail-adaptee | Prime au travail adaptée | 2026-10 | false | 89 | https://www.revenuquebec.ca/fr/citoyens/credits-dimpot/credits-dimpot-relatifs-a-la-prime-au-travail/ |
-| 394 | qc-rente-invalidite | Rente d'invalidité du Régime de rentes du Québec | 2026-10 | false | 89 | https://www.retraitequebec.gouv.qc.ca/fr/citoyens/invalidite/prestations-invalidite-regime-rentes-quebec/rente-invalidite |
-| 395 | qc-reussir | Programme d'aide et d'accompagnement social Réussir | 2026-10 | false | 89 | https://www.quebec.ca/emploi/perfectionner/formation/reussir |
-| 396 | qc-revenu-base | Programme de revenu de base | 2026-10 | false | 89 | https://www.quebec.ca/famille-et-soutien-aux-personnes/programmes-assistance-sociale-aide-financiere/presentation-programmes-aide-financiere/programme-revenu-base |
-| 397 | qc-sehnse | Supplément pour enfant handicapé nécessitant des soins exceptionnels (SEHNSE) | 2026-10 | false | 89 | https://www.retraitequebec.gouv.qc.ca/fr/citoyens/enfants/enfant-handicape/supplement-enfant-handicape-necessitant-soins-exceptionnels-sehnse |
-| 398 | qc-services-deficience | Services aux personnes ayant une déficience physique, intellectuelle ou un trouble du spectre de l'autisme (TSA) | 2026-10 | false | 89 | https://www.quebec.ca/sante/systeme-et-services-de-sante/aides-techniques-deficiences-et-handicaps/services-aux-personnes-ayant-une-deficience |
-| 399 | qc-solidarite-sociale | Programme de solidarité sociale | 2026-10 | false | 89 | https://www.quebec.ca/famille-et-soutien-aux-personnes/programmes-assistance-sociale-aide-financiere/presentation-programmes-aide-financiere/programme-aide-sociale-programme-solidarite-sociale |
-| 400 | qc-soutien-domicile | Soutien à domicile et allocation autonomie à domicile (AAD) | 2026-10 | false | 89 | https://www.quebec.ca/famille-et-soutien-aux-personnes/inaptitude-perte-autonomie/services-soutien-domicile |
-| 401 | qc-soutien-familles | Programme de soutien aux familles | 2026-10 | false | 89 | https://www.quebec.ca/sante/systeme-et-services-de-sante/aides-techniques-deficiences-et-handicaps/programme-soutien-aux-familles |
-| 402 | qc-supplement-enfant-handicape | Supplément pour enfant handicapé (SEH) | 2026-10 | false | 89 | https://www.retraitequebec.gouv.qc.ca/fr/citoyens/enfants/enfant-handicape/supplement-enfant-handicape |
-| 403 | qc-supplement-loyer | Programme de supplément au loyer Québec (PSLQ) | 2026-10 | false | 89 | https://www.quebec.ca/habitation-territoire/location/aides-financieres-au-logement/programme-supplement-loyer-quebec/a-propos-du-programme |
-| 404 | qc-transport-hebergement | Programme Transport-Hébergement | 2026-10 | false | 89 | https://www.quebec.ca/sante/systeme-et-services-de-sante/aides-techniques-deficiences-et-handicaps/programme-transport-hebergement |
-| 405 | qc-tricycles | Programme d'attribution des tricycles et des vélos adaptés | 2026-10 | false | 89 | https://www.quebec.ca/sante/systeme-et-services-de-sante/aides-techniques-deficiences-et-handicaps/programme-attribution-tricyles-et-velos-adaptes |
-| 406 | qc-triporteurs | Programme d'attribution des triporteurs et des quadriporteurs | 2026-10 | false | 89 | https://www.quebec.ca/sante/systeme-et-services-de-sante/aides-techniques-deficiences-et-handicaps/programme-attribution-triporteurs-et-quadriporteurs |
-| 407 | qc-vignette-stationnement | Vignette de stationnement pour personnes handicapées | 2026-10 | false | 89 | https://saaq.gouv.qc.ca/blob/saaq/documents/publications/vignette-stationnement-handicapees.pdf |
-| 408 | quebec-equimobilite | ÉquiMobilité (tarif réduit pour faible revenu) | 2026-10 | false | 89 | https://www.ville.quebec.qc.ca/citoyens/mobilite/transport-collectif/equimobilite.aspx |
-| 409 | quesnel-leisure-access | Leisure Access Card (Quesnel) | 2026-10 | false | 89 | https://www.quesnel.ca/node/4489 |
-| 410 | regina-affordable-access | Affordable Access Program (Regina) | 2026-10 | false | 89 | https://www.regina.ca/parks-recreation-culture/classes-programs/affordable-access-program/ |
-| 411 | regina-paratransit | Regina Paratransit | 2026-10 | false | 89 | https://www.regina.ca/transportation-roads-parking/transit/paratransit/ |
-| 412 | rocky-mountain-house-rfap | Recreation Facility Access Program (Rocky Mountain House) | 2026-10 | false | 89 | https://www.rockymtnhouse.com/p/rfap |
-| 413 | rtl-transport-adapte | Transport adapté du RTL | 2026-10 | false | 89 | https://www.rtl-longueuil.qc.ca/transport-adapte/admission |
-| 414 | saint-john-pro-kids | P.R.O. Kids recreation fee help | 2026-10 | false | 89 | https://saintjohn.ca/en/parks-and-recreation/recreation/financial-assistance |
-| 415 | saskatoon-access-transit | Access Transit (Saskatoon) | 2026-10 | false | 89 | https://saskatoontransit.ca/access-transit/about-access-transit |
-| 416 | saskatoon-leisure-access-program | Leisure Access Program (Saskatoon) | 2026-10 | false | 89 | https://www.saskatoon.ca/parks-recreation-attractions/recreational-programs-activities/leisure-access-program |
-| 417 | sherbrooke-transport-adapte | Transport adapté de la STS | 2026-10 | false | 89 | https://www.sts.qc.ca/transport-adapte/admission/ |
-| 418 | sk-cognitive-disability-strategy | Cognitive Disability Strategy (CDS) Support | 2026-10 | false | 89 | https://www.saskatchewan.ca/residents/family-and-social-support/people-with-disabilities/financial-help-and-support-for-people-with-cognitive-disabilities |
-| 419 | sk-eapd | Employability Assistance for Persons with Disabilities (EAPD) | 2026-10 | false | 89 | https://www.saskatchewan.ca/residents/jobs-working-and-training/job-training-and-financial-support-programs/employability-assistance-for-persons-with-disabilities |
-| 420 | sk-early-childhood-intervention | Early Childhood Intervention Program (ECIP) | 2026-10 | false | 89 | https://www.saskatchewan.ca/residents/family-and-social-support/child-care/community-programs-for-families-with-young-children |
-| 421 | sk-family-health-benefits | Family Health Benefits | 2026-10 | false | 89 | https://www.saskatchewan.ca/residents/health/prescription-drug-plans-and-health-coverage/extended-benefits-and-drug-plan/family-health-benefits |
-| 422 | sk-family-respite-intellectual-disability | Family Respite Benefit (child with an intellectual disability) | 2026-10 | false | 89 | https://www.saskatchewan.ca/residents/family-and-social-support/people-with-disabilities/temporary-help-for-families-caring-for-a-child-with-intellectual-disabilities |
-| 423 | sk-home-care | Home Care and Individualized Funding for Home Care | 2026-10 | false | 89 | https://www.saskatchewan.ca/residents/health/accessing-health-care-services/care-at-home-and-outside-the-hospital/home-care |
-| 424 | sk-said | Saskatchewan Assured Income for Disability (SAID) | 2026-10 | false | 89 | https://www.saskatchewan.ca/residents/family-and-social-support/people-with-disabilities/income-support-for-people-with-disabilities |
-| 425 | sk-sail | Saskatchewan Aids to Independent Living (SAIL) | 2026-10 | false | 89 | https://www.saskatchewan.ca/residents/family-and-social-support/people-with-disabilities/saskatchewan-aids-to-independent-living |
-| 426 | sk-special-support | Special Support Program (drug costs) | 2026-10 | false | 89 | https://www.saskatchewan.ca/residents/health/prescription-drug-plans-and-health-coverage/extended-benefits-and-drug-plan/drug-cost-assistance |
-| 427 | ssah | Special Services at Home (SSAH) | 2026-10 | false | 89 | https://www.ontario.ca/page/special-services-home |
-| 428 | st-johns-adult-recreation-subsidy | Adult recreation financial subsidy | 2026-10 | false | 89 | https://stjohns.ca/recreation-culture/recreation-programs/financial-supports/ |
-| 429 | st-johns-attendant-pass | Attendant Pass | 2026-10 | false | 89 | https://stjohns.ca/recreation-culture/accessible-inclusive-recreation/attendant-passes/ |
-| 430 | st-johns-children-recreation-subsidy | Children's recreation financial subsidy | 2026-10 | false | 89 | https://stjohns.ca/recreation-culture/recreation-programs/financial-supports/ |
-| 431 | st-johns-gobus | GoBus accessible transit | 2026-10 | false | 89 | https://metrobus.com/alf/gobus_info.asp |
-| 432 | stalbert-subsidy | St. Albert Transit & Recreation Subsidy | 2026-10 | false | 89 | https://stalbert.ca/city/fcss/programs-services/subsidy/ |
-| 433 | strathcona-subsidy | Strathcona County Everybody Rides & Everybody Gets to Play | 2026-10 | false | 89 | https://www.strathcona.ca/community-families/affordable-services/<br>https://www.strathcona.ca/community-families/affordable-services/subsidized-fares/ |
-| 434 | strathmore-community-access-card | Community Access Card (Strathmore) | 2026-10 | false | 89 | https://www.strathmore.ca/living-here/family-community-support-services/resources-financial-support/community-access-card/ |
-| 435 | taber-fee-assistance | Fee Assistance Program (Taber) | 2026-10 | false | 89 | https://www.taber.ca/town-services/recreation/fee-assistance |
-| 436 | terrace-affordable-recreation-access | Affordable Recreation Access Program (Terrace) | 2026-10 | false | 89 | https://www.terrace.ca/sites/default/files/2026-06/Affordable%20Recreation%20Access%20Program%20-%20Revised%20June%2022%202026.pdf |
-| 437 | trois-rivieres-tarification-sociale | Tarification sociale de la STTR | 2026-10 | false | 89 | https://sttr.qc.ca/tarification-sociale/ |
-| 438 | trois-rivieres-transport-adapte | Transport adapté de la STTR | 2026-10 | false | 89 | https://sttr.qc.ca/transport-adapte/ |
-| 439 | waterloo-curbside-waste-support | Curbside waste support programs (Region of Waterloo) | 2026-10 | false | 89 | https://www.regionofwaterloo.ca/programs-and-services/garbage-and-organics/garbage/curbside-waste-support/ |
-| 440 | waterloo-homemaking-support | Homemaking Support Services Program (Region of Waterloo) | 2026-10 | false | 89 | https://www.regionofwaterloo.ca/programs-and-services/seniors-and-long-term-care/community-programs-for-older-adults/homemaking-support/ |
-| 441 | west-vancouver-recreation-financial-assistance | Recreation Financial Assistance Program (West Vancouver) | 2026-10 | false | 89 | https://westvancouver.ca/parks-recreation/recreation-programs-services/financial-assistance-support |
-| 442 | whitecourt-recreation-fee-assistance | Recreational Fee Assistance Program (Whitecourt) | 2026-10 | false | 89 | https://whitecourt.ca/play/allan-jean-millar-centre/facility-admission-information |
-| 443 | windsor-recreation-assistance | 90% Recreation Discount (Windsor) | 2026-10 | false | 89 | https://www.citywindsor.ca/residents/social-services/social-policy-and-pathway-to-potential/pathway-to-potential/p2p-programs/recreation-assistance-program |
-| 444 | winnipeg-transit-plus | Winnipeg Transit Plus | 2026-10 | false | 89 | https://info.winnipegtransit.com/en/winnipeg-transit-plus/winnipeg-transit-plus/<br>https://info.winnipegtransit.com/en/winnipeg-transit-plus/become-a-registrant/application-process/ |
-| 445 | winnipeg-winnpass | WINNpass Low-Income Transit Pass (Winnipeg) | 2026-10 | false | 89 | https://info.winnipegtransit.com/en/fares/winnpass |
-| 446 | york-region-homemakers | Homemakers Services (York Region) | 2026-10 | false | 89 | https://www.york.ca/support/financial-assistance/homemakers-services |
-| 447 | york-region-recreation-subsidies | Recreation subsidies (York Region) | 2026-10 | false | 89 | https://www.york.ca/support/financial-assistance/recreation-subsidies |
-| 448 | yorkton-access-transit | Yorkton Access Transit | 2026-10 | false | 89 | https://www.yorkton.ca/living-in-yorkton/transit/ |
-| 449 | bc-csil | Choice in Supports for Independent Living (CSIL) | 2026-12 | false | 28 | https://www2.gov.bc.ca/gov/content/health/accessing-health-care/home-community-care/care-options-and-cost/choice-in-supports-for-independent-living |
-| 450 | kelowna-recreation-assistance | Financial Assistance Program | 2026-12 | false | 28 | https://www.kelowna.ca/city-services/financial-assistance/financial-assistance-program<br>https://financialassistance.kelowna.ca/ |
-| 451 | london-ontario-renovates | Ontario Renovates home repair and accessibility funding (London) | 2026-12 | false | 28 | https://london.ca/living-london/building-renovating/home-repair-accessibility-funding |
-| 452 | ns-seniors-care-grant | Seniors Care Grant | 2026-12 | false | 28 | https://www.novascotia.ca/apply-help-household-healthcare-and-home-heating-costs-seniors-care-grant |
-| 453 | reddeer-fee-assistance | Red Deer Transit & Recreation Fee Assistance | 2026-12 | false | 28 | https://www.reddeer.ca/recreation-and-culture/recreation/facility-admission-fees--pass-prices/fee-assistance-program/<br>https://www.reddeer.ca/city-services/transit/fares-and-passes/transit-fare-assistance-pass/ |
-| 454 | vancouver-leisure-access | Leisure Access Program (LAP) | 2026-12 | false | 28 | https://vancouver.ca/parks-recreation-culture/leisure-access-card.aspx |
-| 455 | ab-service-dog-id-card | Alberta Service Dog Identification Card | 2026-12 | false | 28 | https://www.alberta.ca/service-dog-identification-card |
-| 456 | pe-dental-care | Provincial Dental Care Program | 2026-12 | false | 28 | https://www.princeedwardisland.ca/en/information/health-pei/provincial-dental-care-program |
+| 147 | pe-home-energy-low-income | Home Energy Low-income Program (HELP) | 2026-10 | false | 89 | https://www.princeedwardisland.ca/sites/default/files/forms/help_program_application-efficiency_pei_1.pdf |
+| 148 | pe-home-renovation-seniors | Seniors Home Repair Program | 2026-10 | false | 89 | https://www.princeedwardisland.ca/sites/default/files/publications/peihrp_brochure_july_2021.pdf |
+| 149 | pe-out-of-province-travel | Out-of-Province Travel Support | 2026-10 | false | 89 | https://www.princeedwardisland.ca/sites/default/files/forms/out_of_province_travel_support_application.pdf |
+| 150 | pe-renovation-persons-disabilities | Renovation Program for Persons with Disabilities | 2026-10 | false | 89 | https://www.princeedwardisland.ca/sites/default/files/publications/peihrp_brochure_july_2021.pdf |
+| 151 | pe-seniors-safe-at-home | Seniors Safe @ Home Program | 2026-10 | false | 89 | https://www.princeedwardisland.ca/sites/default/files/forms/seniorssafehomeprog-web_version.pdf |
+| 152 | peterborough-ow-odsp-transit-pass | Subsidized City Bus Pass (Peterborough, OW and ODSP) | 2026-10 | false | 89 | https://peterborough.ca/recreation-culture-social-services/social-services/ontario-works/transportation-help |
+| 153 | peterborough-recreation-subsidy | Recreation Program Subsidy (Peterborough) | 2026-10 | false | 89 | https://www.peterborough.ca/recsubsidy |
+| 154 | port-coquitlam-financial-assistance | Financial Assistance for Recreation (Port Coquitlam) | 2026-10 | false | 89 | https://www.portcoquitlam.ca/node/949 |
+| 155 | prince-george-lap | Leisure Access Program (Prince George) | 2026-10 | false | 89 | https://www.princegeorge.ca/node/5327 |
+| 156 | ramp | Residential Access Modification Program (RAMP) | 2026-10 | false | 89 | https://www.alberta.ca/residential-access-modification-program |
+| 157 | rdsp | Registered Disability Savings Plan (RDSP) | 2026-10 | false | 89 | https://www.canada.ca/en/employment-social-development/programs/disability/savings.html |
+| 158 | regina-discounted-31-day-pass | Regina Discounted 31-Day Transit Pass | 2026-10 | false | 89 | https://www.regina.ca/transportation-roads-parking/transit/fares-passes/ |
+| 159 | richmond-rec-fee-subsidy | Recreation Fee Subsidy Program (RFSP) | 2026-10 | false | 89 | https://www.richmond.ca/culture/social/accessibility/subsidies/recreation-fee.htm |
+| 160 | saanich-life | L.I.F.E. Program (Leisure Involvement For Everyone) | 2026-10 | false | 89 | https://www.saanich.ca/EN/main/parks-recreation-community/community-services/financial-assistance/financial-assistance.html |
+| 161 | saint-john-accessible-transit | Saint John Accessible Transit | 2026-10 | false | 89 | https://saintjohn.ca/en/transit/accessibility/handi-bus-service |
+| 162 | sarnia-cnib-pass | Annual CNIB Pass (Sarnia Transit) | 2026-10 | false | 89 | https://www.sarnia.ca/living-here/getting-around/sarnia-transit/transit-fares/ |
+| 163 | saskatoon-accessible-parking-permit-subsidy | Saskatoon Accessible Parking Permit Subsidy | 2026-10 | false | 89 | https://www.saskatoon.ca/moving-around/parking/parking-programs-permits/parking-people-disability/accessible-parking-permit |
+| 164 | saskatoon-low-income-bus-pass | Low-Income Bus Pass (Saskatoon) | 2026-10 | false | 89 | https://saskatoontransit.ca/fares-passes/low-income-bus-pass-programs |
+| 165 | sk-accessible-parking | Accessible Parking Program (SaskAbilities) | 2026-10 | false | 89 | https://www.saskabilities.ca/services/independent-living/accessible-parking/ |
+| 166 | sk-active-families-benefit | Active Families Benefit | 2026-10 | false | 89 | https://www.saskatchewan.ca/residents/parks-culture-heritage-and-sport/sport-and-recreation/programs-and-supports/active-families-benefit |
+| 167 | sk-adaptations-for-independence | Home Repair Program - Adaptations for Independence | 2026-10 | false | 89 | https://www.saskatchewan.ca/residents/housing-and-renting/home-repairs-and-renovations/adapt-a-home-for-a-person-with-a-disability |
+| 168 | sk-autism-individualized-funding | Autism Spectrum Disorder Individualized Funding (ASD-IF) | 2026-10 | false | 89 | https://www.saskatchewan.ca/residents/health/accessing-health-care-services/health-services-for-people-with-disabilities/autism-services |
+| 169 | sk-cochlear-processor | Cochlear Implant Processor Replacement Program | 2026-10 | false | 89 | https://www.saskatchewan.ca/residents/health/accessing-health-care-services/audiology-and-hearing-services |
+| 170 | sk-employment-incentive | Saskatchewan Employment Incentive (SEI) | 2026-10 | false | 89 | https://www.saskatchewan.ca/residents/family-and-social-support/financial-help/saskatchewan-employment-incentive-sei |
+| 171 | sk-housing-benefit | Saskatchewan Housing Benefit | 2026-10 | false | 89 | https://www.saskatchewan.ca/residents/housing-and-renting/renting-and-leasing/saskatchewan-housing-benefit |
+| 172 | sk-income-support | Saskatchewan Income Support (SIS) | 2026-10 | false | 89 | https://www.saskatchewan.ca/residents/family-and-social-support/financial-help/saskatchewan-income-support-sis |
+| 173 | sk-low-income-tax-credit | Saskatchewan Low-Income Tax Credit | 2026-10 | false | 89 | https://www.saskatchewan.ca/residents/taxes-and-investments/tax-credits/low-income-tax-credit |
+| 174 | sk-personal-care-home-benefit | Personal Care Home Benefit (PCHB) | 2026-10 | false | 89 | https://www.saskatchewan.ca/residents/family-and-social-support/seniors-services/seniors-living-in-personal-care-homes |
+| 175 | sk-seniors-drug-plan | Seniors' Drug Plan | 2026-10 | false | 89 | https://www.saskatchewan.ca/residents/health/accessing-health-care-services/seniors-drug-plan |
+| 176 | sk-seniors-income-plan | Seniors Income Plan (SIP) | 2026-10 | false | 89 | https://www.saskatchewan.ca/residents/family-and-social-support/seniors-services/seniors-income-plan |
+| 177 | sk-supplementary-health | Supplementary Health Benefits | 2026-10 | false | 89 | https://www.saskatchewan.ca/residents/health/prescription-drug-plans-and-health-coverage/extended-benefits-and-drug-plan/supplementary-health-benefits |
+| 178 | sparc-parking-permit | Accessible Parking Permit (SPARC BC) | 2026-10 | false | 89 | https://www.sparc.bc.ca/parking-permits/ |
+| 179 | sprucegrove-low-income-transit | Spruce Grove Low Income Transit Pass | 2026-10 | false | 89 | https://www.sprucegrove.org/services/spruce-grove-transit/transit-fares/ |
+| 180 | surrey-leisure-access | Leisure Access Program (LAP) | 2026-10 | false | 89 | https://www.surrey.ca/parks-recreation/activities-registration/admissions-passes/leisure-access-program |
+| 181 | swift-current-access-transit | Access Transit (Swift Current) | 2026-10 | false | 89 | https://www.swiftcurrent.ca/i-want-to-/learn-about-city-services/swift-transit |
+| 182 | taxi-saver-bctransit | Taxi Saver Program (BC Transit) | 2026-10 | false | 89 | https://www.bctransit.com/victoria/riderinfo/handydart/taxi-saver/ |
+| 183 | taxisaver-translink | TaxiSaver Program (TransLink) | 2026-10 | false | 89 | https://www.translink.ca/rider-guide/transit-accessibility/how-to-use-accessible-transit |
+| 184 | toronto-fair-pass | Fair Pass Transit Discount (Toronto) | 2026-10 | false | 89 | https://www.toronto.ca/community-people/employment-social-support/support-for-people-in-financial-need/assistance-through-ontario-works/transit-discount/ |
+| 185 | toronto-welcome-policy | Welcome Policy recreation fee subsidy (Toronto) | 2026-10 | false | 89 | https://www.toronto.ca/community-people/employment-social-support/child-family-support/welcome-policy-recreation-fee-subsidy/ |
+| 186 | trillium-drug-program | Trillium Drug Program | 2026-10 | false | 89 | https://www.ontario.ca/page/get-help-high-prescription-drug-costs |
+| 187 | victoria-life | L.I.F.E. Program (Leisure Involvement For Everyone) | 2026-10 | false | 89 | https://www.victoria.ca/parks-recreation/recreation/accessibility-inclusion/life-program |
+| 188 | waterloo-ontario-renovates | Ontario Renovates home repair and accessibility funding (Region of Waterloo) | 2026-10 | false | 89 | https://www.regionofwaterloo.ca/programs-and-services/employment-and-financial-supports/financial-support-for-renters-and-homeowners/funding-for-home-repairs/ |
+| 189 | white-rock-leisure-access | Leisure Access Program (White Rock) | 2026-10 | false | 89 | https://www.whiterockcity.ca/825/Leisure-Access-Program |
+| 190 | windsor-affordable-pass | Affordable Pass Program (Windsor) | 2026-10 | false | 89 | https://www.citywindsor.ca/residents/social-services/social-policy-and-pathway-to-potential/pathway-to-potential/p2p-programs/affordable-pass-program |
+| 191 | winnipeg-recreation-fee-assistance | Recreation Fee Assistance Program (Winnipeg) | 2026-10 | false | 89 | https://www.winnipeg.ca/recreation-leisure/recreation-facility-admission-passes-rentals/recreation-fee-assistance-program |
+| 192 | woodbuffalo-lift | Wood Buffalo LIFT (Low-Income Fare Transit) | 2026-10 | false | 89 | https://www.rmwb.ca/LIFT<br>https://forms.rmwb.ca/Community-Services/LIFT-Program-Application |
+| 193 | yorkton-discounted-monthly-pass | Yorkton Discounted Monthly Transit Pass | 2026-10 | false | 89 | https://www.yorkton.ca/living-in-yorkton/transit/ |
+| 194 | aadl | Alberta Aids to Daily Living (AADL) | 2026-10 | false | 89 | https://www.alberta.ca/aadl-eligibility-and-application-for-benefits<br>https://www.alberta.ca/alberta-aids-to-daily-living |
+| 195 | ab-brain-injury | Alberta Brain Injury Initiative | 2026-10 | false | 89 | https://www.alberta.ca/brain-injury-supports |
+| 196 | ab-capcc | Community Access for People in Continuing Care (CAPCC) | 2026-10 | false | 89 | https://www.alberta.ca/community-access-continuing-care |
+| 197 | ab-home-care | Home and Community Care (continuing care at home) | 2026-10 | false | 89 | https://www.alberta.ca/about-continuing-care |
+| 198 | ab-income-support | Alberta Income Support | 2026-10 | false | 89 | https://www.alberta.ca/income-support-eligibility<br>https://www.alberta.ca/income-support-how-to-apply |
+| 199 | ab-rent-assistance-benefit | Rent Assistance Benefit | 2026-10 | false | 89 | https://www.alberta.ca/rent-assistance |
+| 200 | ab-special-needs-housing | Special Needs Housing | 2026-10 | false | 89 | https://www.alberta.ca/affordable-housing-programs<br>https://findhousing.alberta.ca/ |
+| 201 | abbotsford-prc-subsidy | PRC Subsidy Program (Abbotsford) | 2026-10 | false | 89 | https://www.abbotsford.ca/node/10757 |
+| 202 | abbotsford-specialized-access | Specialized Access Program (Abbotsford) | 2026-10 | false | 89 | https://www.abbotsford.ca/node/10757 |
+| 203 | banff-access-program | Banff Access Program | 2026-10 | false | 89 | https://banff.ca/963/Banff-Access-Program |
+| 204 | bc-clbc | Community Living BC (CLBC) Adult Supports | 2026-10 | false | 89 | https://www.communitylivingbc.ca/what-support-is-available/<br>https://www.communitylivingbc.ca/who-does-clbc-support/eligible-clbc-support/ |
+| 205 | bc-fnha-health-benefits | First Nations Health Benefits (FNHA) | 2026-10 | false | 89 | https://www2.gov.bc.ca/gov/content/health/health-drug-coverage/pharmacare-for-bc-residents/who-we-cover/first-nations-health-authority-clients<br>https://www.fnha.ca/benefits |
+| 206 | bc-icbc-disability-discount | ICBC Disability Discount (Basic Autoplan) | 2026-10 | false | 89 | https://www2.gov.bc.ca/gov/content/taxes/sales-taxes/motor-fuel-carbon-tax/refund-disabilities |
+| 207 | bc-income-assistance | Income Assistance | 2026-10 | false | 89 | https://www2.gov.bc.ca/gov/content/family-social-supports/income-assistance |
+| 208 | bc-nursing-support-services | Nursing Support Services (BC Children's Hospital) | 2026-10 | false | 89 | https://www.bcchildrens.ca/clinics-services/nursing-support-services |
+| 209 | bc-pharmacare-plan-c | PharmaCare Plan C (Income & Disability Assistance) | 2026-10 | false | 89 | https://www2.gov.bc.ca/gov/content/health/health-drug-coverage/pharmacare-for-bc-residents/who-we-cover/plan-c |
+| 210 | bc-pharmacare-plan-g | PharmaCare Plan G (Psychiatric Medications) | 2026-10 | false | 89 | https://www2.gov.bc.ca/gov/content/health/health-drug-coverage/pharmacare-for-bc-residents/who-we-cover#plang |
+| 211 | bc-pharmacare-plan-p | PharmaCare Plan P (BC Palliative Care Benefits) | 2026-10 | false | 89 | https://www2.gov.bc.ca/gov/content/health/health-drug-coverage/pharmacare-for-bc-residents/who-we-cover#planp<br>https://www2.gov.bc.ca/gov/content/health/practitioner-professional-resources/pharmacare/pharmacare-publications/patient-information-sheets#planp |
+| 212 | bc-ppmb | Persons with Persistent Multiple Barriers (PPMB) | 2026-10 | false | 89 | https://www2.gov.bc.ca/gov/content/governments/policies-for-government/bcea-policy-and-procedure-manual/persons-with-persistent-multiple-barriers/persons-with-persistent-multiple-barriers-topic |
+| 213 | bc-pwd-designation | Persons with Disabilities (PWD) Designation | 2026-10 | false | 89 | https://www2.gov.bc.ca/gov/content/governments/policies-for-government/bcea-policy-and-procedure-manual/pwd-designation-and-application/designation-application<br>https://myselfserve.gov.bc.ca/ |
+| 214 | bc-rental-assistance-program | Rental Assistance Program (RAP) | 2026-10 | false | 89 | https://www.bchousing.org/housing-assistance/rental-assistance-programs/RAP |
+| 215 | bc-subsidized-housing | Subsidized housing (BC Housing Registry) for people with disabilities | 2026-10 | false | 89 | https://www.bchousing.org/housing-assistance/rental-housing/subsidized-housing |
+| 216 | bc-supported-child-development | Supported Child Development | 2026-10 | false | 89 | https://www2.gov.bc.ca/gov/content/health/managing-your-health/child-behaviour-development/early-childhood-intervention |
+| 217 | bc-work-able-internship | Work-Able Accessible Employment Program (BC Public Service) | 2026-10 | false | 89 | https://www2.gov.bc.ca/gov/content/careers-myhr/job-seekers/internship-co-op-opportunities/work-able |
+| 218 | bc-workbc-assistive-technology | WorkBC Assistive Technology Services | 2026-10 | false | 89 | https://www.workbc.ca/get-support/assistive-technology-pwd<br>https://apply.workbc.ca/ |
+| 219 | bc-workbc-employment-services | WorkBC Employment Services | 2026-10 | false | 89 | https://www.workbc.ca/get-support/workbc-centre-services |
+| 220 | belleville-recreation-fee-assistance | Recreation Fee Assistance (Belleville) | 2026-10 | false | 89 | https://www.belleville.ca/learn-and-play/recreation/recreation-guide-and-registration-information/recreation-fee-assistance/ |
+| 221 | blackfalds-recreation-fee-assistance | Recreation Fee Assistance Program (PASS) | 2026-10 | false | 89 | https://irec.wolfcreek.ab.ca/download/108425 |
+| 222 | brandon-access-transit | Brandon Access Transit | 2026-10 | false | 89 | https://www.brandon.ca/roads-parking-transportation/brandon-transit/access-transit/ |
+| 223 | brandon-cnib-free-transit | Free Brandon Transit for CNIB clients | 2026-10 | false | 89 | https://www.brandon.ca/roads-parking-transportation/brandon-transit/fares/special-programs/ |
+| 224 | brantford-recreation-subsidy | Recreation Financial Assistance (Brantford) | 2026-10 | false | 89 | https://www.brantford.ca/en/things-to-do/recreational-programs-financial-assistance.aspx |
+| 225 | bridgewater-pro-kids | PROKids recreation fee help | 2026-10 | false | 89 | https://bridgewater.ca/town-services/parks-recreation-a-culture/p-r-o-kids |
+| 226 | campbell-river-life | L.I.F.E. Program (Campbell River) | 2026-10 | false | 89 | https://www.campbellriver.ca/parks-recreation-culture/recreation/affordable-recreation |
+| 227 | canmore-affordable-services | Canmore Affordable Services Program | 2026-10 | false | 89 | https://www.canmore.ca/your-community/community-supports-and-services/affordable-services-program |
+| 228 | chestermere-community-access-program | Community Access Program (CAP) | 2026-10 | false | 89 | https://thecityofchestermere.ca/community-services/cap-registration/ |
+| 229 | child-health-benefit | Alberta Child Health Benefit | 2026-10 | false | 89 | https://www.alberta.ca/alberta-child-health-benefit |
+| 230 | cochrane-connect-card | Cochrane Connect Card | 2026-10 | false | 89 | https://www.cochrane.ca/node/241/financial-resources/cochrane-connect-card |
+| 231 | colwood-langford-life | LIFE Program (West Shore Parks & Recreation) | 2026-10 | false | 89 | https://www.wspr.ca/inclusion-support/financial-support |
+| 232 | corner-brook-cbt-link | CBT Link accessible transit | 2026-10 | false | 89 | https://www.cornerbrook.com/bus-transit/ |
+| 233 | corner-brook-free-transit-pass | Free Transit Pass Program | 2026-10 | false | 89 | https://www.cornerbrook.com/bus-transit/ |
+| 234 | cornwall-community-bus-pass | Community Bus Pass (Cornwall) | 2026-10 | false | 89 | https://www.cornwall.ca/en/public-safety-transportation/transit/fares-and-passes/community-passes/ |
+| 235 | cranbrook-leisure-access | Leisure Access Program (Cranbrook) | 2026-10 | false | 89 | https://cranbrook.ca/our-city/city-departments/leisure-services/services/leisure-access-program |
+| 236 | cwb-disability | Canada Workers Benefit — Disability Supplement | 2026-10 | false | 89 | https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-45300-canada-workers-benefit-cwb.html |
+| 237 | dawson-creek-leisure-access | Leisure Access Program (Dawson Creek) | 2026-10 | false | 89 | https://www.dawsoncreek.ca/parks-recreation/recreation-programs/leisure-access-and-funding-assistance/ |
+| 238 | disability-supports-deduction | Disability Supports Deduction (line 21500) | 2026-10 | false | 89 | https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-21500-disability-supports-deduction.html |
+| 239 | drayton-valley-recreation-fee-assistance | Recreation Fee Assistance Program (RFAP) | 2026-10 | false | 89 | https://www.draytonvalley.ca/recreation-fee-assistance-program/ |
+| 240 | dres | Disability Related Employment Supports (DRES) | 2026-10 | false | 89 | https://www.alberta.ca/disability-related-employment-supports |
+| 241 | dtc | Disability Tax Credit (DTC) | 2026-10 | false | 89 | https://www.canada.ca/en/revenue-agency/services/tax/individuals/segments/tax-credits-deductions-persons-disabilities/disability-tax-credit.html<br>https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t2201.html |
+| 242 | duncan-leisure-access | Leisure Access Program (Duncan) | 2026-10 | false | 89 | https://www.northcowichan.ca/form/leisure-access-program-application |
+| 243 | excise-gasoline-tax-refund | Excise Gasoline Tax Refund | 2026-10 | false | 89 | https://www.canada.ca/en/revenue-agency/services/tax/individuals/segments/tax-credits-deductions-persons-disabilities/excise-gasoline-tax-refund.html<br>https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/xe8.html |
+| 244 | exo-transport-adapte | Transport adapté d’exo | 2026-10 | false | 89 | https://www.exo.quebec/fr/transport-adapte |
+| 245 | fortsask-access | Fort Saskatchewan Access for Everyone | 2026-10 | false | 89 | https://www.fortsask.ca/recreation-parks/program-registrations-drop-in-classes/access-for-everyone-program/ |
+| 246 | fscd | Family Support for Children with Disabilities (FSCD) | 2026-10 | false | 89 | https://www.alberta.ca/fscd-eligibility<br>https://www.alberta.ca/fscd |
+| 247 | gatineau-echo | Programme ÉCHO (tarification sociale) | 2026-10 | false | 89 | https://www.sto.ca/tarifs/programme-echo/ |
+| 248 | gatineau-transport-adapte | Transport adapté de la STO | 2026-10 | false | 89 | https://www.sto.ca/transport-adapte/demandes-et-conditions-dadmission/ |
+| 249 | grt-cnib-pass | CNIB pass (Grand River Transit) | 2026-10 | false | 89 | https://www.grt.ca/fares-and-payment/tickets-and-passes/passes/cnib-pass/ |
+| 250 | grt-support-person | Transit Support Person program (Grand River Transit) | 2026-10 | false | 89 | https://www.grt.ca/rider-information/transit-support-person-program/ |
+| 251 | halifax-access-a-bus | Access-A-Bus | 2026-10 | false | 89 | https://www.halifax.ca/transportation/halifax-transit/access-a-bus |
+| 252 | halifax-affordable-transit-pass | Affordable Access Transit Pass | 2026-10 | false | 89 | https://www.halifax.ca/about-halifax/affordable-access-program/about-affordable-access-program |
+| 253 | halifax-recreation-access | Recreation Access Program (Halifax) | 2026-10 | false | 89 | https://www.halifax.ca/about-halifax/affordable-access-program/about-affordable-access-program |
+| 254 | halton-split | Halton SPLIT transit subsidy (Burlington, Oakville, Milton) | 2026-10 | false | 89 | https://www.halton.ca/For-Residents/Employment-and-Financial-Assistance/Subsidized-Passes-for-Low-Income-Transit-(SPLIT) |
+| 255 | handycard-translink | HandyCard (TransLink) | 2026-10 | false | 89 | https://www.translink.ca/rider-guide/transit-accessibility/handydart |
+| 256 | high-river-community-access-program | Community Access Program (High River) | 2026-10 | false | 89 | https://highriver.ca/community/community-support-services/cap |
+| 257 | kingston-affordable-transit-pass | Kingston Affordable Transit Pass | 2026-10 | false | 89 | https://www.cityofkingston.ca/MFAP |
+| 258 | langley-leisure-access-grant | Leisure Access Grant (City of Langley) | 2026-10 | false | 89 | https://langleycity.ca/recreation-culture/recreation/admission-rates-passes-and-financial-assistance |
+| 259 | laval-transport-adapte | Transport adapté de la STL | 2026-10 | false | 89 | https://stlaval.ca/admission-ta |
+| 260 | leduc-subsidies | Leduc Transit & Recreation Subsidies | 2026-10 | false | 89 | https://www.leduc.ca/community/family-community-support-services/housing-financial-support |
+| 261 | local-supports | Local transit & recreation discounts | 2026-10 | false | 89 | https://ab.211.ca/<br>https://bc.211.ca/<br>https://211ontario.ca |
+| 262 | mb-childrens-disability-services | Children's disABILITY Services (CDS) | 2026-10 | false | 89 | https://www.gov.mb.ca/fs/cds/index.html |
+| 263 | mb-community-living-disability-services | Community Living disABILITY Services (CLDS) | 2026-10 | false | 89 | https://www.gov.mb.ca/fs/clds/index.html<br>https://manitoba.ca/fs/clds/eligible.html |
+| 264 | mb-disability-health-supports | Disability and Health Supports Unit (DHSU) | 2026-10 | false | 89 | https://www.gov.mb.ca/fs/dhsu/index.html |
+| 265 | mb-eapd | Employability Assistance for People with Disabilities (EAPD) | 2026-10 | false | 89 | https://gov.mb.ca/wd/ites/pwd_work/where.html |
+| 266 | mb-home-care | Manitoba Home Care | 2026-10 | false | 89 | https://www.gov.mb.ca/health/homecare/index.html |
+| 267 | mb-rent-assist | Rent Assist (not on EIA) | 2026-10 | false | 89 | https://www.gov.mb.ca/fs/eia/non_rentassist_facts.html |
+| 268 | mb-rent-supplement | Rent Supplement (Manitoba Housing) | 2026-10 | false | 89 | https://gov.mb.ca/housing/progs/rent_supplement.html |
+| 269 | mb-supports-persons-disabilities | Manitoba Supports for Persons with Disabilities (MSPD) | 2026-10 | false | 89 | https://www.gov.mb.ca/fs/manitobasupports/index.html |
+| 270 | mission-play-pass | PLAY Pass (Mission) | 2026-10 | false | 89 | https://www.mission.ca/node/1114<br>https://mission.ca/playpass |
+| 271 | moncton-cnib-free-transit | Free Codiac Transpo rides for CNIB cardholders | 2026-10 | false | 89 | https://www.codiactranspo.ca/moncton-transport/accessibility |
+| 272 | montreal-transport-adapte | Transport adapté de la STM | 2026-10 | false | 89 | https://www.stm.info/fr/ta/formulaires |
+| 273 | moose-jaw-paratransit | Moose Jaw Paratransit Service | 2026-10 | false | 89 | https://moosejaw.ca/transit/paratransit-service/ |
+| 274 | morden-handi-van | Community Handi-Van | 2026-10 | false | 89 | https://morden.ca/community-handi-van |
+| 275 | nb-accessible-parking | Accessible (Disabled) Parking Permit | 2026-10 | false | 89 | https://www.gnb.ca/en/topic/driving-transportation/driving-safety/disabled-parking.html |
+| 276 | nb-disability-support-program | Disability Support Program | 2026-10 | false | 89 | https://www.gnb.ca/en/topic/family-home-community/persons-with-disabilities/disability-support.html |
+| 277 | nb-employment-support-services | Employment and Support Services Program | 2026-10 | false | 89 | https://www.gnb.ca/en/topic/family-home-community/persons-with-disabilities/employment-support.html |
+| 278 | nb-extra-mural | Extra-Mural Program (home healthcare) | 2026-10 | false | 89 | https://www.gnb.ca/en/topic/health-wellness/medicare-plans-programs/extra-mural.html |
+| 279 | nb-family-supports-children | Family Supports for Children with Disabilities | 2026-10 | false | 89 | https://www.gnb.ca/en/topic/family-home-community/persons-with-disabilities/supports-children.html |
+| 280 | nb-health-services-equipment | Health Services equipment and supplies (Social Development) | 2026-10 | false | 89 | https://www.gnb.ca/en/topic/family-home-community/persons-with-disabilities.html |
+| 281 | nb-healthy-smiles-clear-vision | Healthy Smiles, Clear Vision | 2026-10 | false | 89 | https://www.gnb.ca/en/topic/health-wellness/manage-health-disease/smiles-vision.html |
+| 282 | nb-long-term-care-home-support | Long-Term Care Program (home support) | 2026-10 | false | 89 | https://www2.gnb.ca/content/dam/gnb/Departments/sd-ds/pdf/LTC/LongTermCare-e.pdf<br>https://socialsupportsnb.ca/en/ |
+| 283 | nb-portable-rent-supplement | Portable Rent Supplement (persons with disabilities) | 2026-10 | false | 89 | https://www.gnb.ca/en/topic/family-home-community/renting/portable-rent.html |
+| 284 | nb-preschool-autism | Preschool Autism Program | 2026-10 | false | 89 | https://www2.gnb.ca/content/gnb/en/services/services_renderer.13836.Preschool_Autism_Program.html |
+| 285 | nb-rent-supplement | Rent Supplement Program | 2026-10 | false | 89 | https://www.gnb.ca/en/topic/family-home-community/renting/rent-suppplement.html |
+| 286 | nb-self-managed-support | Self-Managed Support | 2026-10 | false | 89 | https://www.gnb.ca/en/topic/family-home-community/persons-with-disabilities/self-support.html |
+| 287 | nb-social-assistance | Social Assistance Program (Income Assistance) | 2026-10 | false | 89 | https://www2.gnb.ca/content/gnb/en/services/services_renderer.10295.html |
+| 288 | nb-tess | Training and Employment Support Services (TESS) | 2026-10 | false | 89 | https://www.gnb.ca/en/topic/family-home-community/persons-with-disabilities/tess-disabilities.html |
+| 289 | nl-access-plan | Prescription Drug Program: Access Plan | 2026-10 | false | 89 | https://www.gov.nl.ca/hcs/prescription/nlpdp-plan-overview/ |
+| 290 | nl-accessible-parking | Accessible Parking Permit | 2026-10 | false | 89 | https://www.gov.nl.ca/motorregistration/accessible-parking-permit/application/ |
+| 291 | nl-assurance-plan | Prescription Drug Program: Assurance Plan | 2026-10 | false | 89 | https://www.gov.nl.ca/hcs/prescription/nlpdp-plan-overview/ |
+| 292 | nl-community-behavioural-services | Community Behavioural Services Program | 2026-10 | false | 89 | https://www.gov.nl.ca/hcs/personsdisabilities/fundingprograms-hcs/ |
+| 293 | nl-dental-programs | Dental Health Plan (children, youth and adults) | 2026-10 | false | 89 | https://www.gov.nl.ca/hcs/dentalservices/general-info/ |
+| 294 | nl-direct-home-services | Direct Home Services Program | 2026-10 | false | 89 | https://www.gov.nl.ca/hcs/personsdisabilities/fundingprograms-hcs/ |
+| 295 | nl-foundation-plan | Prescription Drug Program: Foundation Plan | 2026-10 | false | 89 | https://www.gov.nl.ca/hcs/prescription/nlpdp-plan-overview/ |
+| 296 | nl-home-support | Provincial Home Support Program | 2026-10 | false | 89 | https://www.gov.nl.ca/hcs/personsdisabilities/fundingprograms-hcs/ |
+| 297 | nl-housing-benefit | Canada-NL Housing Benefit | 2026-10 | false | 89 | https://www.nlhc.nl.ca/wp-content/uploads/2023/08/CNLHB-QA-with-Conversion-Information.pdf |
+| 298 | nl-mtap | Medical Transportation Assistance Program (MTAP) | 2026-10 | false | 89 | https://www.gov.nl.ca/la/files/MTAP-FACT-Sheet_Aug-26.pdf |
+| 299 | nl-paid-family-caregiving | Paid Family Caregiving Option | 2026-10 | false | 89 | https://www.gov.nl.ca/hcs/long-term-care/family-caregiving/ |
+| 300 | nl-rental-housing | Rental Housing Program | 2026-10 | false | 89 | https://www.nlhc.nl.ca/housing-programs/rental-housing-program/ |
+| 301 | nl-special-assistance | Special Assistance Program | 2026-10 | false | 89 | https://www.gov.nl.ca/seniors/seniors-health-care/special-assistance-program/ |
+| 302 | nl-special-child-welfare-allowance | Special Child Welfare Allowance | 2026-10 | false | 89 | https://www.gov.nl.ca/hcs/personsdisabilities/fundingprograms-hcs/ |
+| 303 | nl-student-disabilities | Student Aid for Students with Disabilities (provincial supports) | 2026-10 | false | 89 | https://www.gov.nl.ca/education/studentaid/disabilities/ |
+| 304 | north-battleford-handi-bus | Battlefords Handi-Bus | 2026-10 | false | 89 | https://www.cityofnb.ca/roads-parking-transportation/public-transportation/ |
+| 305 | ns-accessible-parking | Accessible Parking Permits and Plates | 2026-10 | false | 89 | https://novascotia.ca/sns/rmv/registration/mobility.asp |
+| 306 | ns-ambulance-fee-waiver | Ambulance fee waiver | 2026-10 | false | 89 | https://novascotia.ca/dhw/ehs/ambulance-fees.asp |
+| 307 | ns-child-care-subsidy | Nova Scotia Child Care Subsidy | 2026-10 | false | 89 | https://childcarenovascotia.ca/families/child-care-subsidy |
+| 308 | ns-childrens-oral-health | Children's Oral Health Program | 2026-10 | false | 89 | https://novascotia.ca/dhw/dental-programs/children-oral-health-program.asp |
+| 309 | ns-community-bus-pass | Community Bus Pass (Halifax and Cape Breton) | 2026-10 | false | 89 | https://novascotia.ca/bus-pass/ |
+| 310 | ns-day-programs | Community inclusion and day programs | 2026-10 | false | 89 | https://novascotia.ca/coms/disabilities/community-inclusion-day-programming.html |
+| 311 | ns-direct-family-support-children | Direct Family Support for Children | 2026-10 | false | 89 | https://novascotia.ca/coms/disabilities/DirectFamilySupportforChildren.html |
+| 312 | ns-disability-support-program | Disability Support Program (Flex and Independent Living Support) | 2026-10 | false | 89 | https://novascotia.ca/Coms/disabilities/IndependentLiving.html<br>https://novascotia.ca/coms/disabilities/FlexProgram.html |
+| 313 | ns-family-pharmacare | Family Pharmacare Program | 2026-10 | false | 89 | https://novascotia.ca/dhw/pharmacare/family-pharmacare.asp |
+| 314 | ns-home-care | Nova Scotia Home Care | 2026-10 | false | 89 | https://novascotia.ca/dhw/ccs/home-care.asp |
+| 315 | ns-home-lift | Home Lift Program | 2026-10 | false | 89 | https://novascotia.ca/dhw/ccs/home-lift-program.asp |
+| 316 | ns-home-support-direct-funding | Home Support Direct Funding Program | 2026-10 | false | 89 | https://novascotia.ca/dhw/CCS/FactSheets/home-support-direct-funding-program-en.pdf |
+| 317 | ns-osd-pharmacare | Pharmacare for Income Assistance and Disability Support Program clients | 2026-10 | false | 89 | https://novascotia.ca/dhw/pharmacare/DCS-drug-program.asp |
+| 318 | ns-preschool-autism | Provincial Preschool Autism Service | 2026-10 | false | 89 | https://novascotia.ca/autism/ |
+| 319 | ns-public-housing | Public Housing (Nova Scotia Provincial Housing Agency) | 2026-10 | false | 89 | https://nspha.ca/applicants/eligibility |
+| 320 | ns-rent-supplement | Canada-Nova Scotia Targeted Housing Benefit | 2026-10 | false | 89 | https://www.novascotia.ca/apply-rent-supplement-canada-nova-scotia-targeted-housing-benefit |
+| 321 | ns-respite-care | Facility Based Respite Care | 2026-10 | false | 89 | https://novascotia.ca/dhw/ccs/respite-care.asp |
+| 322 | ns-self-managed-care | Self-Managed Care Program | 2026-10 | false | 89 | https://novascotia.ca/dhw/CCS/FactSheets/Self-Managed-Care.pdf |
+| 323 | ns-seniors-pharmacare | Seniors' Pharmacare Program | 2026-10 | false | 89 | https://novascotia.ca/dhw/pharmacare/seniors-pharmacare.asp |
+| 324 | ns-seniors-wheelchair-loan | Seniors Community Wheelchair Loan Program | 2026-10 | false | 89 | https://novascotia.ca/dhw/ccs/wheelchair-loan-program.asp |
+| 325 | ns-specialized-bed-loan | Community Bed Loan Program | 2026-10 | false | 89 | https://novascotia.ca/dhw/ccs/health-equipment.asp |
+| 326 | ns-student-loan-forgiveness-disabilities | Student loan forgiveness for students with disabilities | 2026-10 | false | 89 | https://novascotia.ca/student-loan-forgiveness-program-disabilities/ |
+| 327 | okotoks-fee-assistance | Okotoks Recreation Fee Assistance | 2026-10 | false | 89 | https://www.okotoks.ca/your-community/social-well-being/family-community-resources/okotoks-family-resource-centre-7 |
+| 328 | on-adp | Assistive Devices Program (Ontario) | 2026-10 | false | 89 | https://www.ontario.ca/page/assistive-devices-program |
+| 329 | on-childrens-rehab | Children's Rehabilitation Services (Children's Treatment Centres) | 2026-10 | false | 89 | https://www.ontario.ca/page/childrens-rehabilitation-services |
+| 330 | on-dso-adult-services | Developmental Services Ontario adult services | 2026-10 | false | 89 | https://www.ontario.ca/page/programs-and-services-adults-developmental-disabilities-ontario |
+| 331 | on-healthy-smiles | Healthy Smiles Ontario | 2026-10 | false | 89 | https://www.ontario.ca/page/get-dental-care |
+| 332 | on-home-community-care | Home and community care (Ontario Health atHome) | 2026-10 | false | 89 | https://www.ontario.ca/page/homecare-seniors |
+| 333 | on-parking-permit | Accessible Parking Permit (Ontario) | 2026-10 | false | 89 | https://www.ontario.ca/page/get-accessible-parking-permit |
+| 334 | on-seniors-dental | Ontario Seniors Dental Care Program | 2026-10 | false | 89 | https://www.ontario.ca/page/dental-care-seniors |
+| 335 | ontario-autism-program | Ontario Autism Program | 2026-10 | false | 89 | https://www.ontario.ca/page/ontario-autism-program |
+| 336 | ottawa-a-card | a-card — free OC Transpo travel if you are blind or partially sighted (Ottawa) | 2026-10 | false | 89 | https://www.octranspo.com/en/fares/reduced-fares/ |
+| 337 | paradise-accessible-transit | Accessible Transit Project | 2026-10 | false | 89 | https://www.paradise.ca/recycling-garbage-roads/accessible-transit-project/ |
+| 338 | parking-placard | Disability Parking Placard | 2026-10 | false | 89 | https://www.alberta.ca/parking-placard-disabilities<br>https://www.alberta.ca/get-parking-placard-people-disabilities |
+| 339 | pdd | Persons with Developmental Disabilities (PDD) | 2026-10 | false | 89 | https://www.alberta.ca/persons-with-developmental-disabilities-pdd |
+| 340 | pe-accessible-parking | Designated Parking Permit | 2026-10 | false | 89 | https://resourceabilities.ca/parking-permits/ |
+| 341 | penticton-access-pass | Access Pass (Penticton) | 2026-10 | false | 89 | https://www.penticton.ca/node/71 |
+| 342 | penticton-life | LIFE Program (Penticton) | 2026-10 | false | 89 | https://www.penticton.ca/node/71 |
+| 343 | pitt-meadows-fee-subsidy | Program and Admission Fee Subsidy (Pitt Meadows) | 2026-10 | false | 89 | https://www.pittmeadows.ca/media/5925 |
+| 344 | port-moody-leisure-access | Leisure Access Program (Port Moody) | 2026-10 | false | 89 | https://www.portmoody.ca/media/pybmlml1/leisure-access-application-form.pdf |
+| 345 | prince-albert-access-transit | Prince Albert Access Transit | 2026-10 | false | 89 | https://www.citypa.ca/parking-streets-and-transportation/transit/access-transit/ |
+| 346 | prince-rupert-recreation-access | Recreation Access Program (Prince Rupert) | 2026-10 | false | 89 | https://www.princerupert.ca/node/988 |
+| 347 | qc-adaptation-domicile | Programme d'adaptation de domicile (PAD) | 2026-10 | false | 89 | https://www.quebec.ca/habitation-territoire/construction-renovation/adapter-etablissement-domicile-personnes-handicapees/programme-adaptation-domicile/a-propos-programme-adaptation-domicile |
+| 348 | qc-adaptation-vehicule | Adaptation d'un véhicule pour personne à mobilité réduite (SAAQ et PAV) | 2026-10 | false | 89 | https://saaq.gouv.qc.ca/vehicule-artisanal-modifie-reconstruit/adaptation-achat-vehicule |
+| 349 | qc-agir-tot | Programme Agir tôt | 2026-10 | false | 89 | https://www.quebec.ca/famille-et-soutien-aux-personnes/enfance/developpement-des-enfants/outils-ressources-developpement-enfants/programme-agir-tot-depister-tot-pour-mieux-repondre-aux-besoins-des-enfants |
+| 350 | qc-aide-sociale | Programme d'aide sociale | 2026-10 | false | 89 | https://www.quebec.ca/famille-et-soutien-aux-personnes/programmes-assistance-sociale-aide-financiere/presentation-programmes-aide-financiere/programme-aide-sociale-programme-solidarite-sociale |
+| 351 | qc-aides-communication | Programme d'aides techniques à la communication (PMATCOM) | 2026-10 | false | 89 | https://www.quebec.ca/sante/systeme-et-services-de-sante/aides-techniques-deficiences-et-handicaps/aides-techniques-communication |
+| 352 | qc-aides-elimination | Programme d'aides matérielles pour les fonctions d'élimination | 2026-10 | false | 89 | https://www.quebec.ca/sante/systeme-et-services-de-sante/aides-techniques-deficiences-et-handicaps/aides-materielles-fonctions-elimination |
+| 353 | qc-aides-vie-quotidienne | Programme d'aides à la vie quotidienne et à la vie domestique | 2026-10 | false | 89 | https://www.quebec.ca/sante/systeme-et-services-de-sante/aides-techniques-deficiences-et-handicaps/aides-vie-quotidienne-et-vie-domestique |
+| 354 | qc-allocation-famille | Allocation famille | 2026-10 | false | 89 | https://www.retraitequebec.gouv.qc.ca/fr/citoyens/enfants/allocation-famille |
+| 355 | qc-allocation-logement | Programme Allocation-logement | 2026-10 | false | 89 | https://www.quebec.ca/habitation-territoire/location/aides-financieres-au-logement/programme-allocation-logement |
+| 356 | qc-ambulateurs | Programme d'attribution des ambulateurs | 2026-10 | false | 89 | https://www.quebec.ca/sante/systeme-et-services-de-sante/aides-techniques-deficiences-et-handicaps/programme-attribution-ambulateurs |
+| 357 | qc-appareils-deficience-physique | Programme d'appareils suppléant à une déficience physique | 2026-10 | false | 89 | https://www.ramq.gouv.qc.ca/fr/citoyens/programmes-aide/appareils-suppleant-a-deficience-physique |
+| 358 | qc-artistes-handicap | Soutien financier aux artistes et aux écrivains en situation de handicap | 2026-10 | false | 89 | https://www.quebec.ca/culture/aide-financiere/soutien-financier-artistes-ecrivains-situation-handicap |
+| 359 | qc-assurance-medicaments | Régime public d'assurance médicaments | 2026-10 | false | 89 | https://www.ramq.gouv.qc.ca/fr/citoyens/assurance-medicaments/connaitre-conditions-admissibilite-regime-public |
+| 360 | qc-besoins-particuliers-adultes | Programme d'allocation pour des besoins particuliers (adultes) | 2026-10 | false | 89 | https://www.quebec.ca/education/aide-financiere-aux-etudes/allocation-besoins-particuliers-adultes/admissibilite-programme |
+| 361 | qc-besoins-particuliers-jeunes | Programme d'allocation pour des besoins particuliers (jeunes) | 2026-10 | false | 89 | https://www.quebec.ca/education/aide-financiere-aux-etudes/allocation-besoins-particuliers-jeunes/conditions-admissibilite |
+| 362 | qc-carte-accompagnement-autocar | Carte québécoise à l'accompagnement au transport interurbain en autocar | 2026-10 | false | 89 | https://www.federationautobus.com/carte-a-laccompagnement |
+| 363 | qc-carte-accompagnement-loisir | Carte d'accompagnement loisir (CAL) | 2026-10 | false | 89 | https://www.keroul.qc.ca/en/travel/assistance-services |
+| 364 | qc-chaussures-orthetiques | Programme d'attribution de chaussures orthétiques et d'appareillage de chaussures | 2026-10 | false | 89 | https://www.quebec.ca/sante/systeme-et-services-de-sante/aides-techniques-deficiences-et-handicaps/programme-attribution-chaussures-orthetiques |
+| 365 | qc-chien-assistance | Programme de remboursement de frais relatifs à l'utilisation d'un chien d'assistance à la motricité | 2026-10 | false | 89 | https://www.quebec.ca/sante/systeme-et-services-de-sante/aides-techniques-deficiences-et-handicaps/chien-dassistance-remboursement-de-frais |
+| 366 | qc-credit-maintien-domicile | Crédit d'impôt pour maintien à domicile des aînés | 2026-10 | false | 89 | https://www.revenuquebec.ca/fr/citoyens/credits-dimpot/credit-dimpot-pour-maintien-a-domicile/ |
+| 367 | qc-credit-personne-aidante | Crédit d'impôt pour personne aidante | 2026-10 | false | 89 | https://www.revenuquebec.ca/fr/citoyens/credits-dimpot/credit-dimpot-pour-personne-aidante/ |
+| 368 | qc-credit-solidarite | Crédit d'impôt pour solidarité | 2026-10 | false | 89 | https://www.revenuquebec.ca/fr/citoyens/credits-dimpot/credit-dimpot-pour-solidarite/ |
+| 369 | qc-deficience-grave-prolongee | Montant pour déficience grave et prolongée des fonctions mentales ou physiques | 2026-10 | false | 89 | https://www.revenuquebec.ca/fr/citoyens/credits-dimpot/montant-pour-deficience-grave-et-prolongee-des-fonctions-mentales-ou-physiques/ |
+| 370 | qc-hlm | Programme de logement sans but lucratif (Programme HLM) | 2026-10 | false | 89 | https://www.quebec.ca/habitation-territoire/location/aides-financieres-au-logement/programme-logement-sans-but-lucratif |
+| 371 | qc-lunettes-enfants | Mieux voir pour réussir : lunettes et verres de contact pour les enfants | 2026-10 | false | 89 | https://www.ramq.gouv.qc.ca/fr/citoyens/programmes-aide/lunettes-verres-contact-enfants |
+| 372 | qc-objectif-emploi | Programme objectif emploi | 2026-10 | false | 89 | https://www.quebec.ca/famille-et-soutien-aux-personnes/programmes-assistance-sociale-aide-financiere/presentation-programmes-aide-financiere/programme-objectif-emploi |
+| 373 | qc-prestations-speciales | Prestations spéciales (programmes d'assistance sociale) | 2026-10 | false | 89 | https://www.quebec.ca/famille-et-soutien-aux-personnes/programmes-assistance-sociale-aide-financiere/montants-dates-versements-prestations/montants-supplementaires/obtenir-prestation-speciale |
+| 374 | qc-prets-bourses-dfm | Prêts et bourses – déficience fonctionnelle majeure | 2026-10 | false | 89 | https://www.quebec.ca/education/aide-financiere-aux-etudes/prets-bourses-temps-plein/conditions-admissibilite/etudes-temps-plein |
+| 375 | qc-prime-travail-adaptee | Prime au travail adaptée | 2026-10 | false | 89 | https://www.revenuquebec.ca/fr/citoyens/credits-dimpot/credits-dimpot-relatifs-a-la-prime-au-travail/ |
+| 376 | qc-rente-invalidite | Rente d'invalidité du Régime de rentes du Québec | 2026-10 | false | 89 | https://www.retraitequebec.gouv.qc.ca/fr/citoyens/invalidite/prestations-invalidite-regime-rentes-quebec/rente-invalidite |
+| 377 | qc-reussir | Programme d'aide et d'accompagnement social Réussir | 2026-10 | false | 89 | https://www.quebec.ca/emploi/perfectionner/formation/reussir |
+| 378 | qc-revenu-base | Programme de revenu de base | 2026-10 | false | 89 | https://www.quebec.ca/famille-et-soutien-aux-personnes/programmes-assistance-sociale-aide-financiere/presentation-programmes-aide-financiere/programme-revenu-base |
+| 379 | qc-sehnse | Supplément pour enfant handicapé nécessitant des soins exceptionnels (SEHNSE) | 2026-10 | false | 89 | https://www.retraitequebec.gouv.qc.ca/fr/citoyens/enfants/enfant-handicape/supplement-enfant-handicape-necessitant-soins-exceptionnels-sehnse |
+| 380 | qc-services-deficience | Services aux personnes ayant une déficience physique, intellectuelle ou un trouble du spectre de l'autisme (TSA) | 2026-10 | false | 89 | https://www.quebec.ca/sante/systeme-et-services-de-sante/aides-techniques-deficiences-et-handicaps/services-aux-personnes-ayant-une-deficience |
+| 381 | qc-solidarite-sociale | Programme de solidarité sociale | 2026-10 | false | 89 | https://www.quebec.ca/famille-et-soutien-aux-personnes/programmes-assistance-sociale-aide-financiere/presentation-programmes-aide-financiere/programme-aide-sociale-programme-solidarite-sociale |
+| 382 | qc-soutien-domicile | Soutien à domicile et allocation autonomie à domicile (AAD) | 2026-10 | false | 89 | https://www.quebec.ca/famille-et-soutien-aux-personnes/inaptitude-perte-autonomie/services-soutien-domicile |
+| 383 | qc-soutien-familles | Programme de soutien aux familles | 2026-10 | false | 89 | https://www.quebec.ca/sante/systeme-et-services-de-sante/aides-techniques-deficiences-et-handicaps/programme-soutien-aux-familles |
+| 384 | qc-supplement-enfant-handicape | Supplément pour enfant handicapé (SEH) | 2026-10 | false | 89 | https://www.retraitequebec.gouv.qc.ca/fr/citoyens/enfants/enfant-handicape/supplement-enfant-handicape |
+| 385 | qc-supplement-loyer | Programme de supplément au loyer Québec (PSLQ) | 2026-10 | false | 89 | https://www.quebec.ca/habitation-territoire/location/aides-financieres-au-logement/programme-supplement-loyer-quebec/a-propos-du-programme |
+| 386 | qc-transport-hebergement | Programme Transport-Hébergement | 2026-10 | false | 89 | https://www.quebec.ca/sante/systeme-et-services-de-sante/aides-techniques-deficiences-et-handicaps/programme-transport-hebergement |
+| 387 | qc-tricycles | Programme d'attribution des tricycles et des vélos adaptés | 2026-10 | false | 89 | https://www.quebec.ca/sante/systeme-et-services-de-sante/aides-techniques-deficiences-et-handicaps/programme-attribution-tricyles-et-velos-adaptes |
+| 388 | qc-triporteurs | Programme d'attribution des triporteurs et des quadriporteurs | 2026-10 | false | 89 | https://www.quebec.ca/sante/systeme-et-services-de-sante/aides-techniques-deficiences-et-handicaps/programme-attribution-triporteurs-et-quadriporteurs |
+| 389 | qc-vignette-stationnement | Vignette de stationnement pour personnes handicapées | 2026-10 | false | 89 | https://saaq.gouv.qc.ca/blob/saaq/documents/publications/vignette-stationnement-handicapees.pdf |
+| 390 | quebec-equimobilite | ÉquiMobilité (tarif réduit pour faible revenu) | 2026-10 | false | 89 | https://www.ville.quebec.qc.ca/citoyens/mobilite/transport-collectif/equimobilite.aspx |
+| 391 | quesnel-leisure-access | Leisure Access Card (Quesnel) | 2026-10 | false | 89 | https://www.quesnel.ca/node/4489 |
+| 392 | regina-affordable-access | Affordable Access Program (Regina) | 2026-10 | false | 89 | https://www.regina.ca/parks-recreation-culture/classes-programs/affordable-access-program/ |
+| 393 | regina-paratransit | Regina Paratransit | 2026-10 | false | 89 | https://www.regina.ca/transportation-roads-parking/transit/paratransit/ |
+| 394 | rocky-mountain-house-rfap | Recreation Facility Access Program (Rocky Mountain House) | 2026-10 | false | 89 | https://www.rockymtnhouse.com/p/rfap |
+| 395 | rtl-transport-adapte | Transport adapté du RTL | 2026-10 | false | 89 | https://www.rtl-longueuil.qc.ca/transport-adapte/admission |
+| 396 | saint-john-pro-kids | P.R.O. Kids recreation fee help | 2026-10 | false | 89 | https://saintjohn.ca/en/parks-and-recreation/recreation/financial-assistance |
+| 397 | saskatoon-access-transit | Access Transit (Saskatoon) | 2026-10 | false | 89 | https://saskatoontransit.ca/access-transit/about-access-transit |
+| 398 | saskatoon-leisure-access-program | Leisure Access Program (Saskatoon) | 2026-10 | false | 89 | https://www.saskatoon.ca/parks-recreation-attractions/recreational-programs-activities/leisure-access-program |
+| 399 | sherbrooke-transport-adapte | Transport adapté de la STS | 2026-10 | false | 89 | https://www.sts.qc.ca/transport-adapte/admission/ |
+| 400 | sk-cognitive-disability-strategy | Cognitive Disability Strategy (CDS) Support | 2026-10 | false | 89 | https://www.saskatchewan.ca/residents/family-and-social-support/people-with-disabilities/financial-help-and-support-for-people-with-cognitive-disabilities |
+| 401 | sk-eapd | Employability Assistance for Persons with Disabilities (EAPD) | 2026-10 | false | 89 | https://www.saskatchewan.ca/residents/jobs-working-and-training/job-training-and-financial-support-programs/employability-assistance-for-persons-with-disabilities |
+| 402 | sk-early-childhood-intervention | Early Childhood Intervention Program (ECIP) | 2026-10 | false | 89 | https://www.saskatchewan.ca/residents/family-and-social-support/child-care/community-programs-for-families-with-young-children |
+| 403 | sk-family-health-benefits | Family Health Benefits | 2026-10 | false | 89 | https://www.saskatchewan.ca/residents/health/prescription-drug-plans-and-health-coverage/extended-benefits-and-drug-plan/family-health-benefits |
+| 404 | sk-family-respite-intellectual-disability | Family Respite Benefit (child with an intellectual disability) | 2026-10 | false | 89 | https://www.saskatchewan.ca/residents/family-and-social-support/people-with-disabilities/temporary-help-for-families-caring-for-a-child-with-intellectual-disabilities |
+| 405 | sk-home-care | Home Care and Individualized Funding for Home Care | 2026-10 | false | 89 | https://www.saskatchewan.ca/residents/health/accessing-health-care-services/care-at-home-and-outside-the-hospital/home-care |
+| 406 | sk-said | Saskatchewan Assured Income for Disability (SAID) | 2026-10 | false | 89 | https://www.saskatchewan.ca/residents/family-and-social-support/people-with-disabilities/income-support-for-people-with-disabilities |
+| 407 | sk-sail | Saskatchewan Aids to Independent Living (SAIL) | 2026-10 | false | 89 | https://www.saskatchewan.ca/residents/family-and-social-support/people-with-disabilities/saskatchewan-aids-to-independent-living |
+| 408 | sk-special-support | Special Support Program (drug costs) | 2026-10 | false | 89 | https://www.saskatchewan.ca/residents/health/prescription-drug-plans-and-health-coverage/extended-benefits-and-drug-plan/drug-cost-assistance |
+| 409 | ssah | Special Services at Home (SSAH) | 2026-10 | false | 89 | https://www.ontario.ca/page/special-services-home |
+| 410 | st-johns-adult-recreation-subsidy | Adult recreation financial subsidy | 2026-10 | false | 89 | https://stjohns.ca/recreation-culture/recreation-programs/financial-supports/ |
+| 411 | st-johns-attendant-pass | Attendant Pass | 2026-10 | false | 89 | https://stjohns.ca/recreation-culture/accessible-inclusive-recreation/attendant-passes/ |
+| 412 | st-johns-children-recreation-subsidy | Children's recreation financial subsidy | 2026-10 | false | 89 | https://stjohns.ca/recreation-culture/recreation-programs/financial-supports/ |
+| 413 | st-johns-gobus | GoBus accessible transit | 2026-10 | false | 89 | https://metrobus.com/alf/gobus_info.asp |
+| 414 | stalbert-subsidy | St. Albert Transit & Recreation Subsidy | 2026-10 | false | 89 | https://stalbert.ca/city/fcss/programs-services/subsidy/ |
+| 415 | strathcona-subsidy | Strathcona County Everybody Rides & Everybody Gets to Play | 2026-10 | false | 89 | https://www.strathcona.ca/community-families/affordable-services/<br>https://www.strathcona.ca/community-families/affordable-services/subsidized-fares/ |
+| 416 | strathmore-community-access-card | Community Access Card (Strathmore) | 2026-10 | false | 89 | https://www.strathmore.ca/living-here/family-community-support-services/resources-financial-support/community-access-card/ |
+| 417 | taber-fee-assistance | Fee Assistance Program (Taber) | 2026-10 | false | 89 | https://www.taber.ca/town-services/recreation/fee-assistance |
+| 418 | terrace-affordable-recreation-access | Affordable Recreation Access Program (Terrace) | 2026-10 | false | 89 | https://www.terrace.ca/sites/default/files/2026-06/Affordable%20Recreation%20Access%20Program%20-%20Revised%20June%2022%202026.pdf |
+| 419 | trois-rivieres-tarification-sociale | Tarification sociale de la STTR | 2026-10 | false | 89 | https://sttr.qc.ca/tarification-sociale/ |
+| 420 | trois-rivieres-transport-adapte | Transport adapté de la STTR | 2026-10 | false | 89 | https://sttr.qc.ca/transport-adapte/ |
+| 421 | waterloo-curbside-waste-support | Curbside waste support programs (Region of Waterloo) | 2026-10 | false | 89 | https://www.regionofwaterloo.ca/programs-and-services/garbage-and-organics/garbage/curbside-waste-support/ |
+| 422 | waterloo-homemaking-support | Homemaking Support Services Program (Region of Waterloo) | 2026-10 | false | 89 | https://www.regionofwaterloo.ca/programs-and-services/seniors-and-long-term-care/community-programs-for-older-adults/homemaking-support/ |
+| 423 | west-vancouver-recreation-financial-assistance | Recreation Financial Assistance Program (West Vancouver) | 2026-10 | false | 89 | https://westvancouver.ca/parks-recreation/recreation-programs-services/financial-assistance-support |
+| 424 | whitecourt-recreation-fee-assistance | Recreational Fee Assistance Program (Whitecourt) | 2026-10 | false | 89 | https://whitecourt.ca/play/allan-jean-millar-centre/facility-admission-information |
+| 425 | windsor-recreation-assistance | 90% Recreation Discount (Windsor) | 2026-10 | false | 89 | https://www.citywindsor.ca/residents/social-services/social-policy-and-pathway-to-potential/pathway-to-potential/p2p-programs/recreation-assistance-program |
+| 426 | winnipeg-transit-plus | Winnipeg Transit Plus | 2026-10 | false | 89 | https://info.winnipegtransit.com/en/winnipeg-transit-plus/winnipeg-transit-plus/<br>https://info.winnipegtransit.com/en/winnipeg-transit-plus/become-a-registrant/application-process/ |
+| 427 | winnipeg-winnpass | WINNpass Low-Income Transit Pass (Winnipeg) | 2026-10 | false | 89 | https://info.winnipegtransit.com/en/fares/winnpass |
+| 428 | york-region-homemakers | Homemakers Services (York Region) | 2026-10 | false | 89 | https://www.york.ca/support/financial-assistance/homemakers-services |
+| 429 | york-region-recreation-subsidies | Recreation subsidies (York Region) | 2026-10 | false | 89 | https://www.york.ca/support/financial-assistance/recreation-subsidies |
+| 430 | yorkton-access-transit | Yorkton Access Transit | 2026-10 | false | 89 | https://www.yorkton.ca/living-in-yorkton/transit/ |
+| 431 | bc-csil | Choice in Supports for Independent Living (CSIL) | 2026-12 | false | 28 | https://www2.gov.bc.ca/gov/content/health/accessing-health-care/home-community-care/care-options-and-cost/choice-in-supports-for-independent-living |
+| 432 | kelowna-recreation-assistance | Financial Assistance Program | 2026-12 | false | 28 | https://www.kelowna.ca/city-services/financial-assistance/financial-assistance-program<br>https://financialassistance.kelowna.ca/ |
+| 433 | london-ontario-renovates | Ontario Renovates home repair and accessibility funding (London) | 2026-12 | false | 28 | https://london.ca/living-london/building-renovating/home-repair-accessibility-funding |
+| 434 | ns-seniors-care-grant | Seniors Care Grant | 2026-12 | false | 28 | https://www.novascotia.ca/apply-help-household-healthcare-and-home-heating-costs-seniors-care-grant |
+| 435 | pe-generic-drug | Generic Drug Program | 2026-12 | false | 28 | https://www.princeedwardisland.ca/en/service/apply-for-the-generic-drug-program |
+| 436 | pe-seniors-drug | Seniors' Drug Program | 2026-12 | false | 28 | https://www.princeedwardisland.ca/en/information/health-and-wellness/seniors-drug-program |
+| 437 | pe-seniors-hearing-aid | Seniors Hearing Aid Rebate Program | 2026-12 | false | 28 | https://www.princeedwardisland.ca/en/information/social-development-and-seniors/seniors-hearing-aid-rebate-program |
+| 438 | pe-seniors-independence-initiative | Seniors Independence Initiative | 2026-12 | false | 28 | https://www.princeedwardisland.ca/en/service/seniors-independence-initiative |
+| 439 | reddeer-fee-assistance | Red Deer Transit & Recreation Fee Assistance | 2026-12 | false | 28 | https://www.reddeer.ca/recreation-and-culture/recreation/facility-admission-fees--pass-prices/fee-assistance-program/<br>https://www.reddeer.ca/city-services/transit/fares-and-passes/transit-fare-assistance-pass/ |
+| 440 | vancouver-leisure-access | Leisure Access Program (LAP) | 2026-12 | false | 28 | https://vancouver.ca/parks-recreation-culture/leisure-access-card.aspx |
+| 441 | ab-service-dog-id-card | Alberta Service Dog Identification Card | 2026-12 | false | 28 | https://www.alberta.ca/service-dog-identification-card |
+| 442 | pe-adult-day-programs | Adult Day Programs | 2026-12 | false | 28 | https://www.princeedwardisland.ca/en/information/health-pei/adult-day-programs |
+| 443 | pe-autism-funding | Autism Funding | 2026-12 | false | 28 | https://www.princeedwardisland.ca/en/information/education-and-early-years/autism-funding |
+| 444 | pe-catastrophic-drug | Catastrophic Drug Program | 2026-12 | false | 28 | https://www.princeedwardisland.ca/en/information/health-and-wellness/catastrophic-drug-program |
+| 445 | pe-child-care-subsidy | Child Care Subsidy Program | 2026-12 | false | 28 | https://www.princeedwardisland.ca/en/information/social-development-and-seniors/help-for-child-care-expenses |
+| 446 | pe-children-complex-needs | Children with Complex Needs Program | 2026-12 | false | 28 | https://www.princeedwardisland.ca/en/service/children-with-complex-needs-program<br>https://services.princeedwardisland.ca/en/service/children-complex-needs-program-referral/ |
+| 447 | pe-coach | COACH Program (Caring for Older Adults in the Community and at Home) | 2026-12 | false | 28 | https://www.princeedwardisland.ca/en/information/health-pei/caring-for-older-adults-in-the-community-and-at-home-coach-program |
+| 448 | pe-dental-care | Provincial Dental Care Program | 2026-12 | false | 28 | https://www.princeedwardisland.ca/en/information/health-pei/provincial-dental-care-program |
+| 449 | pe-family-health-benefit | Family Health Benefit Drug Program | 2026-12 | false | 28 | https://www.princeedwardisland.ca/en/information/health-and-wellness/family-health-benefit-drug-program |
+| 450 | pe-family-housing | Family Housing Program | 2026-12 | false | 28 | https://www.princeedwardisland.ca/en/service/family-housing |
+| 451 | pe-financial-assistance-drug | Financial Assistance Drug Program | 2026-12 | false | 28 | https://www.princeedwardisland.ca/en/information/health-and-wellness/financial-assistance-drug-program |
+| 452 | pe-home-care | Home Care Program | 2026-12 | false | 28 | https://www.princeedwardisland.ca/en/information/health-pei/home-care-program |
+| 453 | pe-seniors-housing | Seniors Housing Program | 2026-12 | false | 28 | https://www.princeedwardisland.ca/en/service/seniors-housing |
+| 454 | pe-seniors-property-tax-deferral | Seniors Property Tax Deferral Program | 2026-12 | false | 28 | https://www.princeedwardisland.ca/en/information/finance-and-affordability/seniors-property-tax-deferral-program |
+| 455 | pe-severe-permanent-disability-benefit | Severe Permanent Disability Benefit | 2026-12 | false | 28 | https://www.princeedwardisland.ca/en/information/workforce-advanced-learning-and-population/severe-permanent-disability-benefit |
+| 456 | pe-social-assistance | Social Assistance Program | 2026-12 | false | 28 | https://www.princeedwardisland.ca/en/information/social-development-and-seniors/social-assistance-program |
 | 457 | qc-aides-auditives | Programme d'aides auditives | 2026-12 | false | 28 | https://www.ramq.gouv.qc.ca/fr/citoyens/programmes-aide/aides-auditives |
 | 458 | qc-aides-visuelles | Programme d'aides visuelles | 2026-12 | false | 28 | https://www.ramq.gouv.qc.ca/fr/citoyens/programmes-aide/aides-visuelles |
 | 459 | qc-pefsad | Programme d'exonération financière pour les services d'aide à domicile | 2026-12 | false | 28 | https://www.ramq.gouv.qc.ca/fr/citoyens/programmes-aide/aide-a-domicile |

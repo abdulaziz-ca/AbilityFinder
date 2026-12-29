@@ -1319,6 +1319,16 @@ const GATES = {
       { name: "an adult may have a young child: not asked", fragment: { set: { ageBand: "19to59" } }, expect: "almost" },
     ],
   },
+  // PEI autism funding runs until graduation day: under 18 is met, anyone older
+  // may still be in school, so they are asked and never refused.
+  peAutismAge: {
+    evidence: "answers",
+    satisfy: { set: { ageBand: "6to11" } },
+    violations: [
+      { name: "age 18, may still be in school", fragment: { set: { ageBand: "18" } }, expect: "almost" },
+      { name: "adult age band, may still be in school", fragment: { set: { ageBand: "19to59" } }, expect: "almost" },
+    ],
+  },
   peAutismFundingRoute: {
     evidence: "answers",
     satisfy: { set: { autismDiagnosis: "yes" } },

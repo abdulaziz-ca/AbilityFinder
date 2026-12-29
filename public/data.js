@@ -2359,7 +2359,7 @@ const HELP_ORGS = [
   {
     id: "pe-legal-aid", cat: "Legal information and rights", name: "PEI Legal Aid",
     summary: "Legal help for serious criminal, youth, and family and civil needs. Benefit appeals are not listed.",
-    serves: "Low-income people", cost: "income", channels: {},
+    serves: "Low-income people", cost: "income", channels: { phone: [["902-368-6656", "Family and civil, Charlottetown"], ["902-888-8066", "Family and civil, Summerside"], ["902-368-6043", "Criminal, Charlottetown"], ["902-888-8219", "Criminal, Summerside"]] },
     helps: {},
     url: "https://www.princeedwardisland.ca/en/information/justice-and-public-safety/legal-aid", urlText: "princeedwardisland.ca",
     focus: ["rights"], coverage: ["PE"], verified: "2026-12-28",
@@ -18870,7 +18870,7 @@ const BENEFITS = [
       "tips": [
         "A one-person household at $22,014 or less gets 100% coverage.",
         "A one-person household up to $30,820 gets 20% coverage.",
-        "If you get social assistance, you must also apply to this program separately.",
+        "On Social Assistance? Its page says dental is automatic; this program says apply, so apply or ask.",
         "If you have dental insurance, use it first.",
         "You can use private dental offices or Health PEI clinics."
       ],
@@ -18991,7 +18991,7 @@ const BENEFITS = [
     "category": "Daily living supports",
     "amount": "Funding set by assessment; respite up to $430 a month",
     "summary": "Funding for Islanders under 65 with a diagnosed disability. It covers personal, housing, community and caregiver supports. Assured Income helps with basic needs.",
-    "note": "Page published September 17, 2026. Clients may pay part of their disability costs based on income.",
+    "note": "Clients may pay part of their disability costs based on income.",
     "requires": [
       "pe",
       "peAccessabilitySupportsRoute"
@@ -19035,7 +19035,7 @@ const BENEFITS = [
       "tips": [
         "Vehicle changes: up to $6,000 every 8 years, set by an occupational therapist.",
         "Home changes: up to $10,000 every 10 years, set by an occupational therapist.",
-        "Supervision and peer connection supports start at age 12.",
+        "Supervision and peer connection supports are for people over age 12.",
         "You pay no client contribution if you get Assured Income or are under 18.",
         "Bring a friend, family member or advocate to appointments."
       ],
@@ -19073,7 +19073,7 @@ const BENEFITS = [
           "Basic needs also include phone or internet costs and utilities.",
           "Other needs may include child care, transportation and medications.",
           "Other needs may also include hearing aids, eyeglasses and rent deposits.",
-          "Social Assistance enrols you automatically in the Financial Assistance Drug and Provincial Dental Care programs."
+          "Enrolment in drug and dental is listed as automatic, but the dental page says to apply, so apply or ask."
         ]
       },
       "steps": [
@@ -19086,7 +19086,8 @@ const BENEFITS = [
         "Identification for each adult family member.",
         "Citizenship papers for each person born outside Canada.",
         "Direct deposit information and bank statements.",
-        "Pay stubs for the previous 31 days, or other proof of income.",
+        "Proof of income for each adult, and pay stubs for the previous 31 days if employed.",
+        "A Record of Employment if you recently stopped working; business records if self-employed.",
         "Utility bills and proof of expenses, and PEI resident confirmation."
       ],
       "tips": [
@@ -19136,7 +19137,7 @@ const BENEFITS = [
         ]
       },
       "steps": [
-        "Get a hearing assessment from a certified audiologist.",
+        "Get a hearing assessment from a certified audiologist, in consultation with your family doctor or an ENT specialist.",
         "Contact the screening line or email screening@gov.pe.ca.",
         "Staff review your income and assets.",
         "Staff tell you how much of the cost is covered."
@@ -19203,6 +19204,7 @@ const BENEFITS = [
         "Income limit with 1 dependent is under $24,800; 2 is under $27,800.",
         "Limit with 3 is under $30,800; 4 is under $33,800.",
         "Add $3,000 for each dependent past 4.",
+        "Household income is line 236 minus lines 210, 214 and 220, added up for each household member.",
         "Coverage is not retroactive.",
         "Any community retail pharmacy in PEI can fill your prescriptions."
       ],
@@ -19507,7 +19509,7 @@ const BENEFITS = [
         "Other income documents, such as pay stubs or pension verification."
       ],
       "tips": [
-        "Income limits as of April 24, 2026: $26,500 bachelor; $41,000 one bedroom.",
+        "Income limits (before tax) as of April 24, 2026: $26,500 bachelor; $41,000 one bedroom.",
         "Two bedroom $46,500; three bedroom $48,500; four bedroom $45,000.",
         "Spending 30% or more of income on suitable housing is one factor the board looks at.",
         "Housing offices: Summerside 902-888-8436; Charlottetown 902-368-5770.",
@@ -19561,7 +19563,7 @@ const BENEFITS = [
         "Other income documents."
       ],
       "tips": [
-        "Income limits as of April 24, 2026: $26,500 bachelor; $41,000 one bedroom.",
+        "Income limits (before tax) as of April 24, 2026: $26,500 bachelor; $41,000 one bedroom.",
         "Two bedroom $46,500; three bedroom $48,500; four bedroom $45,000.",
         "Tenants pay electricity, TV, phone and internet, and must arrange electricity hook-up.",
         "Housing offices: Summerside 902-888-8436; Charlottetown 902-368-5770.",
@@ -19628,7 +19630,7 @@ const BENEFITS = [
     "note": "Page published July 2, 2026. Each stream has a different application route.",
     "requires": [
       "pe",
-      "child",
+      "peAutismAge",
       "autismSelected",
       "peAutismFundingRoute"
     ],
@@ -19636,8 +19638,7 @@ const BENEFITS = [
       "mode": "any",
       "items": [
         "Preschool: a diagnosed autism child enrolled in the Early Years Autism Service.",
-        "School-age: a diagnosed child in a public or private school until graduation.",
-        "School-age: the child needs an adult's support for community activities or tutoring outside school."
+        "School-age: a diagnosed child in a public or private school, until graduation day, who needs an adult's support for community activities or tutoring outside school hours."
       ]
     },
     "applyText": "Preschool: your Early Years Autism Specialist applies for you. School-age: contact AccessAbility Supports.",
@@ -19887,12 +19888,12 @@ const BENEFITS = [
       "items": [
         "Your child is under age eighteen.",
         "Your child has a health condition lasting or expected to last at least three months.",
-        "Your child needs at least two of: ongoing medication, frequent medical care, or frequent therapies."
+        "Your child needs at least two of: ongoing prescribed medication or supplements; frequent medical care, mental health services or extra school supports; frequent medical therapies."
       ],
       "note": "Families may self-refer, or a service provider may refer for them."
     },
     "applyText": "Call, email or fill out the online Referral Form.",
-    "applyUrl": "https://services.princeedwardisland.ca/en/service/children-complex-needs-navigator-referral",
+    "applyUrl": "https://services.princeedwardisland.ca/en/service/children-complex-needs-program-referral/",
     "source": "https://www.princeedwardisland.ca/en/service/children-with-complex-needs-program",
     "detail": {
       "aboutList": {
@@ -25467,25 +25468,25 @@ const BENEFIT_VERIFIED = {
   "nl-health-related-services": "2026-10", // new 2026-10-17 from the official page (research/2026-10-prov-sweep/snapshots)
   "nl-disability-benefit": "2026-10", // new 2026-10-17 from the official page (research/2026-10-prov-sweep/snapshots)
   "nl-income-support": "2026-10", // new 2026-10-17 from the official page (research/2026-10-prov-sweep/snapshots)
-  "pe-adult-day-programs": "2026-10", // new 2026-10-17 from the official page (research/2026-10-prov-sweep/snapshots)
-  "pe-coach": "2026-10", // new 2026-10-17 from the official page (research/2026-10-prov-sweep/snapshots)
-  "pe-children-complex-needs": "2026-10", // new 2026-10-17 from the official page (research/2026-10-prov-sweep/snapshots)
-  "pe-seniors-property-tax-deferral": "2026-10", // new 2026-10-17 from the official page (research/2026-10-prov-sweep/snapshots)
-  "pe-home-care": "2026-10", // new 2026-10-17 from the official page (research/2026-10-prov-sweep/snapshots)
+  "pe-adult-day-programs": "2026-12", // official page read 2026-12-28
+  "pe-coach": "2026-12", // official page read 2026-12-28
+  "pe-children-complex-needs": "2026-12", // official page read 2026-12-28
+  "pe-seniors-property-tax-deferral": "2026-12", // official page read 2026-12-28
+  "pe-home-care": "2026-12", // official page read 2026-12-28
   "pe-accessible-parking": "2026-10", // new 2026-10-17 from the official page (research/2026-10-prov-sweep/snapshots)
-  "pe-severe-permanent-disability-benefit": "2026-10", // new 2026-10-17 from the official page (research/2026-10-prov-sweep/snapshots)
-  "pe-autism-funding": "2026-10", // new 2026-10-17 from the official page (research/2026-10-prov-sweep/snapshots)
-  "pe-child-care-subsidy": "2026-10", // new 2026-10-17 from the official page (research/2026-10-prov-sweep/snapshots)
-  "pe-seniors-housing": "2026-10", // new 2026-10-17 from the official page (research/2026-10-prov-sweep/snapshots)
-  "pe-family-housing": "2026-10", // new 2026-10-17 from the official page (research/2026-10-prov-sweep/snapshots)
-  "pe-seniors-independence-initiative": "2026-10", // new 2026-10-17 from the official page (research/2026-10-prov-sweep/snapshots)
-  "pe-seniors-drug": "2026-10", // new 2026-10-17 from the official page (research/2026-10-prov-sweep/snapshots)
-  "pe-financial-assistance-drug": "2026-10", // new 2026-10-17 from the official page (research/2026-10-prov-sweep/snapshots)
-  "pe-generic-drug": "2026-10", // new 2026-10-17 from the official page (research/2026-10-prov-sweep/snapshots)
-  "pe-catastrophic-drug": "2026-10", // new 2026-10-17 from the official page (research/2026-10-prov-sweep/snapshots)
-  "pe-family-health-benefit": "2026-10", // new 2026-10-17 from the official page (research/2026-10-prov-sweep/snapshots)
-  "pe-seniors-hearing-aid": "2026-10", // new 2026-10-17 from the official page (research/2026-10-prov-sweep/snapshots)
-  "pe-social-assistance": "2026-10", // new 2026-10-17 from the official page (research/2026-10-prov-sweep/snapshots)
+  "pe-severe-permanent-disability-benefit": "2026-12", // official page read 2026-12-28
+  "pe-autism-funding": "2026-12", // official page read 2026-12-28
+  "pe-child-care-subsidy": "2026-12", // official page read 2026-12-28
+  "pe-seniors-housing": "2026-12", // official page read 2026-12-28
+  "pe-family-housing": "2026-12", // official page read 2026-12-28
+  "pe-seniors-independence-initiative": "2026-12", // official page read 2026-12-28
+  "pe-seniors-drug": "2026-12", // official page read 2026-12-28
+  "pe-financial-assistance-drug": "2026-12", // official page read 2026-12-28
+  "pe-generic-drug": "2026-12", // official page read 2026-12-28
+  "pe-catastrophic-drug": "2026-12", // official page read 2026-12-28
+  "pe-family-health-benefit": "2026-12", // official page read 2026-12-28
+  "pe-seniors-hearing-aid": "2026-12", // official page read 2026-12-28
+  "pe-social-assistance": "2026-12", // official page read 2026-12-28
   "pe-accessability-supports": "2026-10", // new 2026-10-17 from the official page (research/2026-10-prov-sweep/snapshots)
   "pe-out-of-province-travel": "2026-10", // new 2026-10-17 from the official page (research/2026-10-prov-sweep/snapshots)
   "pe-home-energy-low-income": "2026-10", // new 2026-10-17 from the official page (research/2026-10-prov-sweep/snapshots)

@@ -2361,7 +2361,7 @@ const HELP_ORGS = [
   {
     id: "pe-legal-aid", cat: "Legal information and rights", name: "PEI Legal Aid",
     summary: "Legal help for serious criminal, youth, and family and civil needs. Benefit appeals are not listed.",
-    serves: "Low-income people", cost: "income", channels: {},
+    serves: "Low-income people", cost: "income", channels: { phone: [["902-368-6656", "Family and civil, Charlottetown"], ["902-888-8066", "Family and civil, Summerside"], ["902-368-6043", "Criminal, Charlottetown"], ["902-888-8219", "Criminal, Summerside"]] },
     helps: {},
     url: "https://www.princeedwardisland.ca/en/information/justice-and-public-safety/legal-aid", urlText: "princeedwardisland.ca",
     focus: ["rights"], coverage: ["PE"], verified: "2026-12-28",
@@ -2763,25 +2763,25 @@ const BENEFIT_VERIFIED = {
   "nl-health-related-services": "2026-10", // new 2026-10-17 from the official page (research/2026-10-prov-sweep/snapshots)
   "nl-disability-benefit": "2026-10", // new 2026-10-17 from the official page (research/2026-10-prov-sweep/snapshots)
   "nl-income-support": "2026-10", // new 2026-10-17 from the official page (research/2026-10-prov-sweep/snapshots)
-  "pe-adult-day-programs": "2026-10", // new 2026-10-17 from the official page (research/2026-10-prov-sweep/snapshots)
-  "pe-coach": "2026-10", // new 2026-10-17 from the official page (research/2026-10-prov-sweep/snapshots)
-  "pe-children-complex-needs": "2026-10", // new 2026-10-17 from the official page (research/2026-10-prov-sweep/snapshots)
-  "pe-seniors-property-tax-deferral": "2026-10", // new 2026-10-17 from the official page (research/2026-10-prov-sweep/snapshots)
-  "pe-home-care": "2026-10", // new 2026-10-17 from the official page (research/2026-10-prov-sweep/snapshots)
+  "pe-adult-day-programs": "2026-12", // official page read 2026-12-28
+  "pe-coach": "2026-12", // official page read 2026-12-28
+  "pe-children-complex-needs": "2026-12", // official page read 2026-12-28
+  "pe-seniors-property-tax-deferral": "2026-12", // official page read 2026-12-28
+  "pe-home-care": "2026-12", // official page read 2026-12-28
   "pe-accessible-parking": "2026-10", // new 2026-10-17 from the official page (research/2026-10-prov-sweep/snapshots)
-  "pe-severe-permanent-disability-benefit": "2026-10", // new 2026-10-17 from the official page (research/2026-10-prov-sweep/snapshots)
-  "pe-autism-funding": "2026-10", // new 2026-10-17 from the official page (research/2026-10-prov-sweep/snapshots)
-  "pe-child-care-subsidy": "2026-10", // new 2026-10-17 from the official page (research/2026-10-prov-sweep/snapshots)
-  "pe-seniors-housing": "2026-10", // new 2026-10-17 from the official page (research/2026-10-prov-sweep/snapshots)
-  "pe-family-housing": "2026-10", // new 2026-10-17 from the official page (research/2026-10-prov-sweep/snapshots)
-  "pe-seniors-independence-initiative": "2026-10", // new 2026-10-17 from the official page (research/2026-10-prov-sweep/snapshots)
-  "pe-seniors-drug": "2026-10", // new 2026-10-17 from the official page (research/2026-10-prov-sweep/snapshots)
-  "pe-financial-assistance-drug": "2026-10", // new 2026-10-17 from the official page (research/2026-10-prov-sweep/snapshots)
-  "pe-generic-drug": "2026-10", // new 2026-10-17 from the official page (research/2026-10-prov-sweep/snapshots)
-  "pe-catastrophic-drug": "2026-10", // new 2026-10-17 from the official page (research/2026-10-prov-sweep/snapshots)
-  "pe-family-health-benefit": "2026-10", // new 2026-10-17 from the official page (research/2026-10-prov-sweep/snapshots)
-  "pe-seniors-hearing-aid": "2026-10", // new 2026-10-17 from the official page (research/2026-10-prov-sweep/snapshots)
-  "pe-social-assistance": "2026-10", // new 2026-10-17 from the official page (research/2026-10-prov-sweep/snapshots)
+  "pe-severe-permanent-disability-benefit": "2026-12", // official page read 2026-12-28
+  "pe-autism-funding": "2026-12", // official page read 2026-12-28
+  "pe-child-care-subsidy": "2026-12", // official page read 2026-12-28
+  "pe-seniors-housing": "2026-12", // official page read 2026-12-28
+  "pe-family-housing": "2026-12", // official page read 2026-12-28
+  "pe-seniors-independence-initiative": "2026-12", // official page read 2026-12-28
+  "pe-seniors-drug": "2026-12", // official page read 2026-12-28
+  "pe-financial-assistance-drug": "2026-12", // official page read 2026-12-28
+  "pe-generic-drug": "2026-12", // official page read 2026-12-28
+  "pe-catastrophic-drug": "2026-12", // official page read 2026-12-28
+  "pe-family-health-benefit": "2026-12", // official page read 2026-12-28
+  "pe-seniors-hearing-aid": "2026-12", // official page read 2026-12-28
+  "pe-social-assistance": "2026-12", // official page read 2026-12-28
   "pe-accessability-supports": "2026-10", // new 2026-10-17 from the official page (research/2026-10-prov-sweep/snapshots)
   "pe-out-of-province-travel": "2026-10", // new 2026-10-17 from the official page (research/2026-10-prov-sweep/snapshots)
   "pe-home-energy-low-income": "2026-10", // new 2026-10-17 from the official page (research/2026-10-prov-sweep/snapshots)

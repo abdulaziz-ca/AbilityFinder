@@ -4,7 +4,7 @@ Bullet surfaces (gate.unmet, eligibility.note, detail.aboutList.items) are flagg
 
 | Surface | Total | Flagged | Longest id | Chars |
 |---|---:|---:|---|---:|
-| gate.unmet | 600 | 114 | cwbEligibility.unmet | 626 |
+| gate.unmet | 601 | 114 | cwbEligibility.unmet | 626 |
 | eligibility.note | 338 | 44 | surrey-leisure-access.eligibility.note | 684 |
 | detail.about | 134 | 95 | dtc.detail.about | 1697 |
 | detail.aboutList.items | 1554 | 150 | dtc.detail.aboutList.items[1] | 636 |

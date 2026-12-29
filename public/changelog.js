@@ -1,5 +1,21 @@
 /* Public record of material catalog and guide changes. Keep newest entries first. */
 const DATA_CHANGELOG = [
+  { date: "2026-12-28", text: "We corrected several Prince Edward Island program rules, documents and contacts.",
+    revision: 22,
+    changes: [
+      { recordId: "pe-autism-funding", kind: "rule", summary: "Students past childhood are no longer ruled out, and school-age conditions apply together." },
+      { recordId: "pe-children-complex-needs", kind: "rule", summary: "Listed every qualifying need." },
+      { recordId: "pe-children-complex-needs", kind: "application", summary: "Updated the referral form link." },
+      { recordId: "pe-social-assistance", kind: "application", summary: "Added documents and noted that dental may need its own application." },
+      { recordId: "pe-dental-care", kind: "application", summary: "Noted that the social assistance page lists automatic dental enrolment." },
+      { recordId: "pe-family-housing", kind: "rule", summary: "The income limits are before tax." },
+      { recordId: "pe-seniors-housing", kind: "rule", summary: "The income limits are before tax." },
+      { recordId: "pe-seniors-hearing-aid", kind: "application", summary: "Added who the audiologist consults for the assessment." },
+      { recordId: "pe-family-health-benefit", kind: "rule", summary: "Explained how household income is counted." },
+      { recordId: "pe-accessability-supports", kind: "rule", summary: "Corrected the age for supervision and peer connection supports." },
+      { recordId: "local-supports", kind: "contact", summary: "Added phone numbers for PEI Legal Aid." },
+    ],
+  },
   { date: "2026-12-28", text: "We replaced a dead link, added home change funding limits and corrected several program rules.",
     revision: 21,
     changes: [

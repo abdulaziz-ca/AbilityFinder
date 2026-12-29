@@ -2286,6 +2286,11 @@
     "who": ["you", "professional"],
     "reason": "Manitoba city record morden-handi-van (2026-10-18)"
   },
+  "peAutismAge": {
+    "short": "Check that your child is still in school",
+    "who": ["you"],
+    "reason": "School-age autism funding runs until graduation day, so age alone never refuses (2026-12-28)"
+  },
   "kelownaIncome": {
     "short": "Check Kelowna's three income routes",
     "who": ["you", "program"],
