@@ -1,5 +1,25 @@
 /* Public record of material catalog and guide changes. Keep newest entries first. */
 const DATA_CHANGELOG = [
+  { date: "2026-12-28", text: "We replaced a dead link, added home change funding limits and corrected several program rules.",
+    revision: 21,
+    changes: [
+      { recordId: "kelowna-recreation-assistance", kind: "application", summary: "Replaced a dead link with the new program and updated who can apply, income limits and documents." },
+      { recordId: "hvmp", kind: "amount", summary: "Added published funding limits, income limits by household size, documents and the new provider name." },
+      { recordId: "reddeer-fee-assistance", kind: "rule", summary: "Added the new Alberta disability program as a recreation qualifier." },
+      { recordId: "mission-play-pass", kind: "application", summary: "Listed the documents the application form asks for." },
+      { recordId: "vancouver-leisure-access", kind: "rule", summary: "Separated which income assistance proof families and single people can use." },
+      { recordId: "bc-nursing-support-services", kind: "application", summary: "Schools refer for rescue training, and home respite has an age limit." },
+      { recordId: "london-ontario-renovates", kind: "deadline", summary: "This year’s applications are closed, and some funded projects are excluded." },
+      { recordId: "qc-aides-auditives", kind: "rule", summary: "The situations are now shown as alternatives, not all required." },
+      { recordId: "qc-aides-visuelles", kind: "rule", summary: "The situations are now shown as alternatives, not all required." },
+      { recordId: "qc-protheses-oculaires", kind: "rule", summary: "The eye conditions are now shown as alternatives, not all required." },
+      { recordId: "qc-services-dentaires", kind: "coverage", summary: "Added that new assistance recipients get emergency care only at first." },
+      { recordId: "qc-services-optometriques", kind: "coverage", summary: "Only car and motorcycle licence eye exams are listed as not covered." },
+      { recordId: "qc-assurance-medicaments", kind: "coverage", summary: "Updated the number of medicines the public plan covers." },
+      { recordId: "qc-pefsad", kind: "contact", summary: "Added the toll-free number and the current ministry name." },
+      { recordId: "qc-revenu-base", kind: "rule", summary: "Returning to basic income still requires severe health limits and financial need." },
+    ],
+  },
   { date: "2026-12-28", text: "We corrected an hourly rate and replaced links that no longer opened.",
     revision: 20,
     changes: [

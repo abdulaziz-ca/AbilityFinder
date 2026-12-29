@@ -590,7 +590,7 @@ const BENEFIT_VALUES = {
   "toronto-welcome-policy": { kind: "discount", note: "$683.04/year up to age 24; $314.60/year at 25 and over" },
   "trillium-drug-program": { kind: "coverage", excludeFromEstimate: true, note: "for most people the deductible is about 4% of after-tax household income, then up to $2 for each drug filled or refilled" },
   "passport-program": { kind: "grant", excludeFromEstimate: true, note: "$5,665 a year minimum; up to $45,604 based on assessed need" },
-  hvmp: { kind: "grant", excludeFromEstimate: true, note: "funds approved home or vehicle modifications; no published maximum" },
+  hvmp: { kind: "grant", excludeFromEstimate: true, note: "up to $15,000 for home changes (lifetime) and $15,000 for vehicle changes every 10 years" },
   ssah: { kind: "grant", excludeFromEstimate: true, note: "discretionary funding for respite and support services; no published amount" },
   acsd: { kind: "cash", excludeFromEstimate: true, monthlyMax: 678, note: "income-tested; $25 to $678 a month depending on income, family size and disability costs (July 2026)" },
   "on-adp": { kind: "coverage", excludeFromEstimate: true, note: "ADP pays up to 75% of the approved amount, depending on the device's funding model; may be the full amount if you receive ODSP, Ontario Works or ACSD" },
@@ -714,7 +714,7 @@ const BENEFIT_VALUES = {
   "richmond-rec-fee-subsidy": { kind: "discount", excludeFromEstimate: true, note: "Unlimited free admission to many drop-in programs and services + 90% off most registered programs (up to $300/year for children and youth or $100/year for adults and seniors)" },
   "victoria-life": { kind: "discount", excludeFromEstimate: true, note: "2 yrs free drop-ins (opens early 2027) + $80-120 program credit" },
   "saanich-life": { kind: "discount", excludeFromEstimate: true, note: "Choose for two years: Saanich free drop-ins, 52 regional visits/year and a one-time $80–$120 age-based Saanich program grant; or 50% off an annual Regional Recreation Pass" },
-  "kelowna-recreation-assistance": { kind: "discount", excludeFromEstimate: true, note: "credit toward a pass or City programs" },
+  "kelowna-recreation-assistance": { kind: "discount", excludeFromEstimate: true, note: "recreation passes, account credits or discounts" },
   "coquitlam-far": { kind: "discount", excludeFromEstimate: true, note: "50 drop-in passes + $225 credit per member" },
   "kamloops-arch": { kind: "discount", excludeFromEstimate: true, note: "up to $400/yr recreation credits" },
   "bc-clbc": { kind: "services", excludeFromEstimate: true, note: "individually planned developmental-disability services" },
@@ -1293,7 +1293,7 @@ const BENEFIT_META = {
   "toronto-welcome-policy": { difficulty: 2, effort: "Application with proof of income for each family member 18 or older, or an OW, ODSP or Child Care Fee Subsidy ID", wait: "Email on the outcome within 5 business days; paper applications can take up to 8 weeks; missing documents add time", followUp: { none: true } },
   "trillium-drug-program": { difficulty: 2, effort: "Household application, online or on paper", wait: "Not published" },
   "passport-program": { difficulty: 4, effort: "Apply through Developmental Services Ontario, then work with a local Passport agency", wait: "Not published" },
-  hvmp: { difficulty: 3, effort: "Application details via the March of Dimes website; eligibility assessed by the program's service coordinator", wait: "Not published" },
+  hvmp: { difficulty: 3, effort: "Application form, income and disability proof, and quotes", wait: "They aim to say no within 10 business days or yes within 15", followUp: { businessDays: 15, receipt: true } },
   ssah: { difficulty: 3, effort: "Application with medical documentation, sent to your local Ministry regional office", wait: "Not published" },
   acsd: { difficulty: 3, effort: "Online or paper application reviewed by a special agreements officer", wait: "Not published" },
   "on-adp": { difficulty: 3, effort: "Assessment by a registered authorizer, then purchase (through a registered vendor, except for grant-funded equipment)", wait: "Not published" },
@@ -1399,7 +1399,7 @@ const BENEFIT_META = {
   "richmond-rec-fee-subsidy": { difficulty: 2, effort: "Application + residency and income proof", wait: "Confirm with the City" },
   "victoria-life": { difficulty: 2, effort: "Application + residency and income proof", wait: "Confirm with the City" },
   "saanich-life": { difficulty: 2, effort: "Online application + CRA income statements for most households, or documents for an alternative route", wait: "Allow time before registering" },
-  "kelowna-recreation-assistance": { difficulty: 2, effort: "Email application + income assessment", wait: "Up to 2 weeks from submission, if all information is received", followUp: { days: 14, receipt: true } },
+  "kelowna-recreation-assistance": { difficulty: 2, effort: "Online or in-person application with proof of address and income", wait: "Usually within ten business days once complete", followUp: { businessDays: 10, receipt: true } },
   "coquitlam-far": { difficulty: 2, effort: "Application + residency and income proof", wait: "Confirm with the City" },
   "kamloops-arch": { difficulty: 2, effort: "Annual ARCH/KamPASS application", wait: "Confirm with the City" },
 };
@@ -3199,7 +3199,7 @@ const BENEFITS = [
     amount: "A 10-year forgivable loan up to $25,000 — the first $5,000 is a grant for accessibility work",
     summary:
       "Federal and provincial funding, run by the City of London. It helps lower- and moderate-income homeowners make their home accessible or do essential repairs. They must be seniors aged 60 or older, or people with disabilities.",
-    note: "Funding is limited. Applications close October 30, 2026 at 4:30 p.m. Apply early: it is first come, first served. You may be asked for more documents, such as a medical form, when they assess accessibility changes.",
+    note: "2026 applications are closed. The program is expected to reopen April 1, 2027. Funding is first come, first served. You may be asked for more documents, such as a medical form, when they assess accessibility changes.",
     requires: ["london", "londonRenovatesEligibility"],
     eligibility: {
       mode: "all",
@@ -3232,9 +3232,9 @@ const BENEFITS = [
       steps: [
         "Check the income, liquid asset and property assessment limits before applying",
         "Get three estimates for the proposed repairs or modifications, and take photographs of the work areas",
-        "Complete the 2026 Homeowner Application with supporting documentation",
+        "Complete the Homeowner Application with supporting documentation",
         "Include photo ID for every adult homeowner, your CRA Notice of Assessment, property tax assessment, and confirmation of mortgage and insurance",
-        "Apply as early as you can — funding is limited and processed first come, first served",
+        "When applications reopen, apply early: funding is limited",
       ],
       documents: [
         "Completed and signed Ontario Renovates application forms with supporting documentation",
@@ -3250,6 +3250,7 @@ const BENEFITS = [
         "Cosmetic work is not covered. This includes driveway paving, painting and flooring. Landscaping, central air conditioning and solar panels are also not covered.",
         "You may be asked for a medical form when they assess accessibility changes.",
         "You can only get Ontario Renovates funding once.",
+        "Projects funded by the Ministry of Health, the Ministry of Community and Social Services or another capital support program are not eligible.",
         "Send questions to housingprograms@london.ca or call 519-661-2489 extension 7831.",
       ],
       phone: "519-661-2489 ext. 7831",
@@ -3824,26 +3825,31 @@ const BENEFITS = [
     name: "Home and Vehicle Modification Program",
     level: "Ontario",
     category: "Home",
-    amount: "Funding for approved home or vehicle modifications (no published maximum)",
+    amount: "Up to $15,000 for home changes (lifetime) and $15,000 for vehicle changes (every 10 years)",
     summary:
-      "Pays for changes to your home or vehicle. It is for children, adults and seniors with a disability that limits mobility. The changes help them keep living safely at home, take part in their community, and avoid losing a job. The Ontario page sends applicants to March of Dimes for eligibility and application details.",
-    note: "You must first use any other public or private funding you can get before you can be considered eligible. If your household income is over $38,000, you may have to pay part of the cost of the modification.",
+      "Pays for changes to your home or vehicle. It is for children, adults and seniors with a disability that limits mobility. The changes help them keep living safely at home, take part in their community, and avoid losing a job. Disability Can (formerly March of Dimes Canada) takes applications.",
+    note: "Work started before approval is not paid back. Funding is not guaranteed; priority goes by need. Use other public or private funding first.",
     requires: ["on", "hvmpMobility", "hvmpIncome", "hvmpCoordinator"],
     eligibility: {
       mode: "all",
       items: [
         "A permanent Ontario resident",
-        "A household income that does not exceed the established threshold",
+        "Net household income within the limit for the number of adults counted (see the table)",
         "A disability that impedes mobility and results in substantial restriction in activities of daily living, such as personal care or accessing medical care or community services",
       ],
       note: "Applicants must also meet other criteria set out in the Home and Vehicle Modification Program Guidelines. The program's service coordinator decides whether an applicant is eligible and approves expenditures.",
     },
-    applyText: "See how to apply",
-    applyUrl: "https://www.ontario.ca/page/home-and-vehicle-modification-program",
+    amountTiers: {
+      caption: "Net household income by number of adults. Count everyone 18 or older at home; for a child, parents or guardians too. Between the two limits you pay 10% to 40% of the cost.",
+      headers: ["Adults counted", "Full funding at or below", "Not eligible"],
+      rows: [["1 adult", "$38,000", "$54,000 or more"], ["2 adults", "$54,000", "$65,000 or more"], ["3 adults", "$65,000", "$71,000 or more"], ["4 or more adults", "$71,000", "Above $71,000"]],
+    },
+    applyText: "Apply through Disability Can",
+    applyUrl: "https://disabilitycan.ca/program/ontario-home-and-vehicle-modification-program",
     source: "https://www.ontario.ca/page/home-and-vehicle-modification-program",
     detail: {
       about:
-        "The Home and Vehicle Modification Program provides home or vehicle modifications so that children, adults and seniors with disabilities that restrict mobility can continue living safely in their homes, participate in their communities, and avoid job loss. It is intended to serve individuals and families most in need of assistance. Applicants must first access any other sources of available public or private funding before being considered eligible, and applicants with a household income over $38,000 may be required to contribute toward the cost.",
+        "The Home and Vehicle Modification Program provides home or vehicle modifications so that children, adults and seniors with disabilities that restrict mobility can continue living safely in their homes, participate in their communities, and avoid job loss. It is intended to serve individuals and families most in need of assistance. Applicants must first access any other sources of available public or private funding before being considered eligible, and applicants may pay part of the cost, depending on the number of adults and income.",
       aboutList: {
         lead: "The Home and Vehicle Modification Program pays for changes to a home or vehicle for a person whose disability restricts their mobility.",
         items: [
@@ -3851,26 +3857,38 @@ const BENEFITS = [
           "Vehicle, garage and carport changes can include hand or foot controls, lifts, specialized seating, remote garage-door openers, raising a roof or lowering a floor, and barrier-free garage modifications.",
           "Funding can also cover an assessment completed after you apply, professional fees for planning the work, equipment and warranties, installation and labour, and training on how to use the equipment.",
           "You must first access any other available public or private funding.",
-          "With a household income over $38,000 you may be required to contribute toward the cost.",
+          "Home changes, adaptations and devices: up to $15,000 in your lifetime.",
+          "Vehicle changes: up to $15,000 every 10 years.",
         ],
       },
       steps: [
         "Check that you are a permanent Ontario resident with a disability that restricts mobility and substantially limits your daily activities",
         "Access any other sources of public or private funding available to you first",
-        "Visit the March of Dimes website to learn about eligibility and how to apply",
+        "Apply to Disability Can (formerly March of Dimes Canada) with your documents",
+        "Wait for approval before any work starts",
         "The program's service coordinator determines eligibility and approves expenditures, and may assess your home or vehicle if more information is needed",
       ],
       documents: [
-        "Information about your household income",
-        "Information about your disability and how it restricts your mobility and daily activities",
+        "Application form",
+        "Latest Notice of Assessment",
+        "Occupational therapist assessment letter, or Verification of Disability Form completed by a healthcare provider",
+        "Detailed quotes",
+        "Property tax bill or landlord approval",
+        "Photos, drawings or measurements (some projects)",
+        "For vehicle changes: driver's licence, ownership, insurance, VIN and vehicle photos, and Safety Standards Certificate",
       ],
       tips: [
         "You must use other available public or private funding before the program will consider you eligible.",
-        "A household income over $38,000 may mean you pay part of the cost of the modification.",
+        "Depending on the number of adults and income, you may pay 10% to 40% of the cost.",
+        "Renters can apply with the landlord's consent.",
+        "They aim to process an application in 5 business days, say no within 10 or yes within 15.",
+        "Phone hours: Monday to Friday, 9:00 am to 4:30 pm ET. Email hvmp@marchofdimes.ca.",
         "If a specialized adapted appliance is only sold as a whole item, the program pays the difference between its cost and the market value of a similar non-specialized appliance.",
         "Equipment such as hand controls and lifts should be fully convertible where possible, so it can move to another vehicle later.",
         "Special Services at Home will not repay structural home or vehicle changes that this program covers.",
       ],
+      time: "They aim to say no within 10 business days or yes within 15",
+      phone: "1-877-369-4867",
     },
   },
   {
@@ -5650,10 +5668,10 @@ const BENEFITS = [
     category: "Getting around & recreation",
     amount: "$34/month transit pass + up to $200/year per eligible person for recreation programs (pending available funding)",
     summary:
-      "A reduced monthly transit pass plus help with City recreation fees. If you are on AISH, you may automatically qualify when you show the City your documents.",
+      "A reduced monthly transit pass plus help with City recreation fees. If you are on AISH or ADAP, you may automatically qualify for recreation help when you show the City your documents.",
     requires: ["reddeer", "lowIncomeOrDisabilityIncome"],
     note:
-      "If you're on AISH or Income Support, you may automatically qualify when you provide the listed document. You may not need to send a Notice of Assessment. The transit pass is a permanent program (not a pilot). Both programs need renewing each year.",
+      "If you're on AISH, ADAP or Income Support, you may automatically qualify for recreation help when you provide the listed document. You may not need to send a Notice of Assessment. The transit pass is a permanent program (not a pilot). Both programs need renewing each year.",
     applyText: "Open the official page on reddeer.ca",
     applyUrl:
       "https://www.reddeer.ca/city-services/transit/fares-and-passes/transit-fare-assistance-pass/",
@@ -5665,13 +5683,13 @@ const BENEFITS = [
       aboutList: { lead: "Two City of Red Deer programs.", items: ["The Transit Fare Assistance Pass drops a monthly pass to $34 no matter which type you'd normally buy (regular passes run $62–$75).", "The Recreation Fee Assistance Program adds a Recreation Pass Card for drop-in use.", "Plus, pending available funding, up to $200 a year per eligible person toward Safe & Healthy Communities program registrations."] },
       steps: [
         "Apply online for Recreation Fee Assistance, or for the Transit Fare Assistance Pass — being approved for recreation also qualifies you for transit.",
-        "If you're on AISH or Income Support, provide that document (Guaranteed Income Supplement qualifies for the transit pass only) — the City says you may automatically qualify.",
+        "For recreation, AISH, ADAP or Income Support may qualify you automatically. For the transit pass, AISH, Alberta Income Support or Guaranteed Income Supplement qualifies.",
         "Otherwise attach your CRA Notice of Assessment so they can check you against the low-income line.",
         "Allow up to 10 business days (recreation applications may take longer due to high volume), then buy the $34 pass.",
         "Re-apply every year — approval expires.",
       ],
       documents: [
-        "Proof you're on AISH / Income Support (or GIS, for the transit pass only) — or a CRA Notice of Assessment",
+        "Proof you're on AISH or Income Support (ADAP for recreation; GIS for the transit pass only) — or a CRA Notice of Assessment",
         "Government-issued ID, and proof of residence if your ID does not show your current Red Deer address",
       ],
       tips: [
@@ -7591,7 +7609,7 @@ const BENEFITS = [
       "items": [
         "Child Disability Benefit: a family with a child up to 17 that receives the Child Disability Benefit, shown on its Canada Child Benefit notice",
         "Disability Tax Credit: you, your spouse or partner, or a dependent aged 18 or older qualifies for the Disability Tax Credit, and your family's combined net income is at or below the table maximum",
-        "Income assistance: you receive income assistance or one of the listed provincial or federal subsidies (for example MSDPR assistance, Guaranteed Income Supplement, RAP, SAFER or a valid red bus pass)",
+        "Income assistance: families need MSDPR income assistance. Single people can use MSDPR, Guaranteed Income Supplement, RAP, SAFER or a red bus pass.",
         "Agency referral: you are a client of a non-profit or government agency that can refer you",
         "Asylum seeker or temporary foreign worker: the non-profit or government agency you are a client of refers you (Third Party Referral form)",
         "Low income without income assistance, and you cannot be referred: your net family income is at or below the table maximum",
@@ -7928,44 +7946,89 @@ const BENEFITS = [
   },
   {
     "id": "kelowna-recreation-assistance",
-    "name": "Financial Assistance for Recreation (KFAP)",
+    "name": "Financial Assistance Program",
     "level": "Kelowna",
     "category": "Recreation",
-    "amount": "A credit toward a Parkinson Recreation Centre pass or City programs",
-    "summary": "Kelowna's recreation subsidy for residents on a low income. It gives a credit you can spend on a facility pass or on programs.",
-    "requires": ["bc", "kelowna", "lowIncome", "citizenPR", "notPostSecondaryStudent"],
+    "amount": "Drop-in recreation passes, or account credits or discounts for eligible recreation programs",
+    "summary": "Kelowna's help with recreation costs. It is for residents with a low income, government or community assistance, or financial hardship.",
+    "requires": [
+      "bc",
+      "kelowna",
+      "kelownaIncome",
+      "kelownaStatus",
+      "notPostSecondaryStudent"
+    ],
     "eligibility": {
       "mode": "all",
       "items": [
-        "You are a Canadian citizen or permanent resident currently residing in Kelowna as a full-time resident.",
-        "You meet the family net income threshold based on the after-tax Low Income Cut-off (see the table below). You must also meet income verification requirements and have all the necessary documentation. People receiving government financial assistance are eligible to apply, as are people who do not receive it but are experiencing financial hardship and meet the guidelines.",
+        "You live full time in Kelowna.",
+        "You are a Canadian citizen, permanent resident, refugee or recent immigrant.",
+        "One of these: household income within the guideline (see the table), government or community financial assistance, or financial hardship under the program guidelines."
       ],
-      "note": "Post-secondary students are not eligible, though they can ask for the discounted student rate on passes instead. Also not eligible: temporary residents and visitors, including anyone on a study or work permit; immigrants classified as business class, investor or entrepreneur; and anyone banned from City recreation facilities, including Parkinson Recreation Centre and the Kelowna-area YMCAs. Recreation Services may exercise discretion when determining eligibility for Financial Assistance for individuals with previous suspensions or bans.",
+      "note": "Not eligible: temporary visitors, including on a study or work permit; business class, investor or entrepreneur immigrants; people banned from City facilities; and post-secondary students. Students can get the student rate with a student ID and proof of full-time enrolment."
     },
     "amountTiers": {
-      "caption": "City of Kelowna — Low Income Cut-Offs (LICO) 2025 (family net income after tax)",
-      "headers": ["Family size", "Family net income"],
-      "rows": [
-        ["1", "$26,926"],
-        ["2", "$33,519"],
-        ["3", "$41,208"],
-        ["4", "$50,032"],
-        ["5", "$56,744"],
-        ["6", "$64,000"],
-        ["7", "$71,254"],
+      "caption": "Income guideline by household size",
+      "headers": [
+        "Household size",
+        "Income after tax"
       ],
+      "rows": [
+        [
+          "1",
+          "$26,926"
+        ],
+        [
+          "2",
+          "$33,159"
+        ],
+        [
+          "3",
+          "$41,208"
+        ],
+        [
+          "4",
+          "$50,032"
+        ],
+        [
+          "5",
+          "$56,744"
+        ],
+        [
+          "6",
+          "$64,000"
+        ],
+        [
+          "7 or more",
+          "$71,254"
+        ]
+      ]
     },
-    "requiresNote": "You must be a Canadian citizen or permanent resident currently residing in Kelowna as a full-time resident, and meet the family net income threshold based on the after-tax Low Income Cut-off published by Statistics Canada. The City 2025 LICO table lists $26,926 for a family of 1, $33,519 for 2, $41,208 for 3, $50,032 for 4, $56,744 for 5, $64,000 for 6 and $71,254 for 7. You must also meet income verification requirements and have all the necessary documentation. People receiving government financial assistance are eligible to apply, as are people who do not receive it but are experiencing financial hardship and meet the guidelines. Post-secondary students are not eligible, though they can ask for the discounted student rate on passes instead. Also not eligible: temporary residents and visitors, including anyone on a study or work permit; immigrants classified as business class, investor or entrepreneur; and anyone banned from City recreation facilities, including Parkinson Recreation Centre and the Kelowna-area YMCAs. Recreation Services may exercise discretion when determining eligibility for Financial Assistance for individuals with previous suspensions or bans.",
-    "note": "To apply, email the Access to Recreation Department. The assessment may take up to two weeks from the date you submit, if all required information is received. The income assessment counts income from all sources. This includes disability benefits and workers' compensation, as well as employment, investments, pensions, child and foster child support, rental income and funds held in trust.",
-    "applyText": "Email Access to Recreation to apply",
-    "applyUrl": "https://www.kelowna.ca/parks-recreation/recreation-sport/recreation-programs-registration/financial-assistance-recreation",
-    "source": "https://www.kelowna.ca/parks-recreation/recreation-sport/recreation-programs-registration/financial-assistance-recreation",
+    "requiresNote": "You live full time in Kelowna and are a Canadian citizen, permanent resident, refugee or recent immigrant. Your household income after tax is within the guideline, or you get government or community financial assistance, or you are in financial hardship and meet the program guidelines. The guideline is $26,926 for 1, $33,159 for 2, $41,208 for 3, $50,032 for 4, $56,744 for 5, $64,000 for 6 and $71,254 for 7 or more. Temporary visitors, business class, investor or entrepreneur immigrants, people banned from City facilities and post-secondary students are not eligible.",
+    "note": "Valid for one year. Credits cannot be used for rentals, merchandise or birthday parties.",
+    "applyText": "Apply online or in person",
+    "applyUrl": "https://financialassistance.kelowna.ca/",
+    "source": "https://www.kelowna.ca/city-services/financial-assistance/financial-assistance-program",
     "detail": {
-      "about": "Kelowna assesses combined household income from all sources and places an approved credit on the recreation account for passes or City programs.",
-      "steps": ["Email the Access to Recreation Department to request the current application process", "Gather proof of a Kelowna address from the last three months", "Get a CRA Income Statement (Option C print, not Notice of Assessment) for each household member who contributes income or expenses", "Submit the completed application and all supporting documents", "Wait for approval before buying a pass or program; approved credit can then be used during registration"],
-      "documents": ["Recent utility, cable or internet bill, rental agreement, or government document showing a Kelowna address", "CRA Income Statement for contributing household members", "Government-assistance confirmation when using that qualifying route", "Citizenship or permanent-resident information requested by the form"],
-      "tips": ["Past purchases are not covered, so wait for approval", "All income sources count, including disability benefits and income from outside Canada", "A clerk at Parkinson Recreation Centre can check whether processing is complete", "You must re-apply every year. You can resubmit up to one month before your current term ends.", "If you are a post-secondary student, you cannot use this program. You can still get the discounted student rate on a pass. Show a valid student ID and proof of full-time enrolment."],
-      "time": "The assessment may take up to two weeks from the date of submission, provided all required information is received."
+      "about": "The program gives drop-in recreation passes, or account credits or discounts for eligible recreation programs.",
+      "steps": [
+        "Gather copies of your proof of income and proof of address",
+        "Apply online, or in person at Parkinson Recreation Centre (1800 Parkinson Way) or a participating community agency",
+        "Apply again each year, up to one month before your term ends"
+      ],
+      "documents": [
+        "Proof of address: a utility, cable or internet bill from the last 3 months, a rental agreement or a government document",
+        "Proof of income, such as a CRA Notice of Assessment for each family member who contributes",
+        "If you cannot give standard income documents, you may need a Canada Child Benefit statement, confirmation of government assistance, or a referral letter from a participating agency"
+      ],
+      "tips": [
+        "Send copies only, not originals.",
+        "Report changes in your household, income or address within 30 days.",
+        "Email accesstorecreation@kelowna.ca for help.",
+        "A Recreation Access Pass for people with disabilities does not need this yearly application."
+      ],
+      "time": "Usually within ten business days once your application is complete",
+      "phone": "250-469-8800 (ask for the Access Program Coordinator)"
     }
   },
   {
@@ -9567,7 +9630,12 @@ const BENEFITS = [
         "Pay the admin fee when your application is approved",
         "Wait up to three weeks for processing"
       ],
-      "documents": [],
+      "documents": [
+        "New applicants: a clear photo of government photo ID, such as a driver's licence or BC ID (not needed if you had a pass in the last two years)",
+        "Proof you have lived in Mission for at least 3 months: a photo of a utility bill, tenant agreement or government document with your name and address",
+        "On income assistance: a photo or screenshot of your last payment, or proof you get it now, showing your name, the date and the Ministry",
+        "Not on income assistance: for each adult, a Notice of Assessment, GST Credit statement or Canada Child Tax Benefit statement"
+      ],
       "tips": [
         "The page points to a more information link for the full rules."
       ]
@@ -11560,7 +11628,7 @@ const BENEFITS = [
       "items": [
         "You are a child or youth in B.C. with a chronic, complex medical condition.",
         "Your care, or part of it, needs a registered nurse's knowledge, judgement and skill.",
-        "A B.C.-licensed primary physician or nurse practitioner refers you."
+        "A B.C.-licensed primary physician or nurse practitioner refers you. For school seizure or adrenal rescue training, the school refers."
       ]
     },
     "applyText": "Ask for a referral",
@@ -11579,12 +11647,14 @@ const BENEFITS = [
       "steps": [
         "Ask your child's primary physician or nurse practitioner for a referral.",
         "The referral is for home respite, delegated care in schools, or both.",
+        "For seizure or adrenal rescue training, ask the school to refer.",
         "Contact your local NSS Coordinator for help with your situation."
       ],
       "documents": [
         "A referral from your child's primary physician or nurse practitioner licensed in B.C."
       ],
       "tips": [
+        "Home respite: up to age 19, for children who need ongoing life-sustaining care.",
         "Email nss@cw.bc.ca with general questions about the services or how to make a referral.",
         "The central inbox and phone do not handle specific queries about your child.",
         "Referral details are on the program's referral page."
@@ -21896,7 +21966,7 @@ const BENEFITS = [
         "Le programme est plus avantageux, mais vous n'êtes pas obligé d'y adhérer.",
         "Après un refus, vous pouvez continuer à recevoir la solidarité sociale si vous respectez ses critères.",
         "Transmettez les formulaires par Mon dossier, en personne ou par la poste à Services Québec.",
-        "Pour la réadmission, le critère des 66 mois de solidarité sociale n'est plus requis.",
+        "Pour la réadmission, le critère des 66 mois de solidarité sociale n'est plus requis. Il faut encore avoir des contraintes sévères de santé et manquer de ressources ce mois-là.",
         "Un montant additionnel pour invalidité après la retraite compte aussi comme rente d'invalidité.",
         "Appel sans frais : 1 877 767-8773.",
         "En 2027, vous pouvez gagner 16 536 $ par année sans baisse. Au-delà, chaque dollar réduit la prestation suivante de 55 cents."
@@ -22293,15 +22363,14 @@ const BENEFITS = [
       "qcAidesAuditivesRoute"
     ],
     "eligibility": {
-      "mode": "all",
+      "mode": "any",
       "items": [
-        "Vous avez une carte d'assurance maladie valide.",
         "Enfant de 11 ans ou moins : déficience auditive pouvant nuire à la parole et au langage.",
         "De 12 à 18 ans, ou 19 ans ou plus aux études : perte moyenne d'au moins 25 décibels à une oreille.",
         "Adulte de 19 ans ou plus : perte moyenne d'au moins 35 décibels à l'oreille qui entend le mieux.",
-        "Autre déficience en plus de l'audition qui empêche l'intégration sociale, scolaire ou professionnelle."
+        "Perte auditive avec une autre déficience qui empêche l'intégration sociale, scolaire ou professionnelle."
       ],
-      "note": "Les fréquences exigées pour la perte moyenne sont celles du programme."
+      "note": "Il faut aussi une carte d'assurance maladie valide, et les fréquences exigées sont celles du programme."
     },
     "applyText": "Obtenez vos documents auprès d'un audiologiste (ou d'un ORL, selon votre âge), puis rencontrez un audioprothésiste ou un distributeur.",
     "applyUrl": "https://www.ramq.gouv.qc.ca/fr/citoyens/programmes-aide/aides-auditives",
@@ -22351,14 +22420,13 @@ const BENEFITS = [
       "qcAidesVisuellesRoute"
     ],
     "eligibility": {
-      "mode": "all",
+      "mode": "any",
       "items": [
-        "Vous êtes assuré par le régime d'assurance maladie.",
-        "Vous avez une déficience visuelle permanente qui vous empêche de lire ou d'écrire.",
-        "Ou elle vous empêche de circuler dans un environnement non familier.",
-        "Ou elle vous empêche de réaliser des activités liées à vos habitudes de vie ou à vos rôles sociaux."
+        "La déficience vous empêche de lire ou d'écrire.",
+        "Elle vous empêche de circuler dans un environnement non familier.",
+        "Elle vous empêche de réaliser des activités liées à vos habitudes de vie ou à vos rôles sociaux."
       ],
-      "note": "Un seul de ces empêchements suffit; l'évaluation doit montrer des besoins fonctionnels."
+      "note": "Il faut aussi être assuré, avoir une déficience visuelle permanente et des besoins fonctionnels évalués."
     },
     "applyText": "Demandez une aide visuelle à un établissement de réadaptation spécialisé en déficience visuelle.",
     "applyUrl": "https://www.ramq.gouv.qc.ca/fr/citoyens/programmes-aide/aides-visuelles",
@@ -23393,7 +23461,7 @@ const BENEFITS = [
     "lang": "fr",
     "category": "Health",
     "amount": "Du 1er juillet 2026 au 30 juin 2027 : prime de 0 à 789 $, franchise de 21,25 $, coassurance de 30 %",
-    "summary": "L'assurance médicaments est obligatoire pour toute personne installée au Québec de façon permanente. Le régime public de la RAMQ couvre environ 8 000 médicaments pour les personnes sans régime privé.",
+    "summary": "L'assurance médicaments est obligatoire pour toute personne installée au Québec de façon permanente. Le régime public de la RAMQ couvre environ 9 000 médicaments pour les personnes sans régime privé.",
     "note": "Certaines personnes sont assurées sans frais. Les tarifs sont ajustés chaque année le 1er juillet.",
     "requires": [
       "qc",
@@ -24646,7 +24714,7 @@ const BENEFITS = [
       "items": [
         "Vous êtes couvert par le régime d'assurance maladie.",
         "Vous avez 18 ans ou plus.",
-        "Vous faites appel à une entreprise d'économie sociale en aide à domicile reconnue par le MSSS."
+        "Vous faites appel à une entreprise d'économie sociale en aide à domicile reconnue par le ministère de la Santé, de la Prévention et des Aînés."
       ],
       "note": "L'aide variable dépend de votre âge, de votre revenu et de votre situation familiale."
     },
@@ -24675,7 +24743,7 @@ const BENEFITS = [
         "Un outil d'estimation du montant de l'aide est offert sur le site de la RAMQ.",
         "L'entreprise peut vous accompagner dans la préparation de votre demande."
       ],
-      "phone": "514 873-9504"
+      "phone": "1 888 594-5155 (Montréal : 514 873-9504)"
     }
   },
   {
@@ -24692,13 +24760,13 @@ const BENEFITS = [
       "qcProthesesOculairesRoute"
     ],
     "eligibility": {
-      "mode": "all",
+      "mode": "any",
       "items": [
-        "Vous avez une carte d'assurance maladie valide.",
-        "Vous avez perdu un œil, ou avez un œil atrophié ou sans vision utile.",
+        "Vous avez perdu un œil.",
+        "Vous avez un œil atrophié ou sans vision utile.",
         "Vous avez une maladie inflammatoire de l'œil depuis la naissance."
       ],
-      "note": "Il suffit de remplir l'une des trois conditions liées à l'œil, en plus de la carte valide."
+      "note": "Il faut aussi une carte d'assurance maladie valide."
     },
     "applyText": "Obtenez une ordonnance d'un ophtalmologiste, puis prenez rendez-vous avec un oculariste.",
     "applyUrl": "https://www.ramq.gouv.qc.ca/fr/citoyens/programmes-aide/protheses-oculaires-oeil-artificiel",
@@ -24790,7 +24858,7 @@ const BENEFITS = [
     "category": "Health",
     "amount": "Services dentaires gratuits; la liste varie selon votre situation",
     "summary": "Des soins dentaires gratuits pour les enfants de moins de 10 ans et les prestataires avec carnet de réclamation, et la chirurgie buccale à l'hôpital.",
-    "note": "Le ministère de l'Emploi et de la Solidarité sociale fixe les conditions des prestataires avec carnet. Plusieurs soins ne sont pas couverts.",
+    "note": "À partir de 10 ans, avec un carnet depuis moins de 12 mois de suite : urgences seulement. Plusieurs soins ne sont pas couverts.",
     "requires": [
       "qc",
       "qcServicesDentairesRoute"
@@ -24809,7 +24877,7 @@ const BENEFITS = [
     "source": "https://www.ramq.gouv.qc.ca/fr/citoyens/assurance-maladie/services-dentaires",
     "detail": {
       "aboutList": {
-        "lead": "Pour un enfant de cet âge, les services gratuits comprennent notamment :",
+        "lead": "Pour un enfant de moins de 10 ans, les services gratuits comprennent notamment :",
         "items": [
           "L'examen annuel, l'examen d'urgence et la radiographie.",
           "L'obturation, la couronne et le traitement de canal.",
@@ -24826,6 +24894,8 @@ const BENEFITS = [
         "Carnet de réclamation valide, s'il y a lieu"
       ],
       "tips": [
+        "Prothèses en acrylique avec un carnet : à partir de 24 mois de suite de prestations.",
+        "Le ministère de l'Emploi et de la Solidarité sociale fixe les conditions des prestataires avec carnet.",
         "L'extraction de dents et de racines est couverte seulement pour ces deux groupes.",
         "Ne sont pas couverts, notamment : blanchiment, facette, implant dentaire, orthodontie, parodontie et prothèses sur implants.",
         "Sous certaines conditions, des hygiénistes dentaires autonomes qui ont signé un accord avec la RAMQ offrent des services couverts, en cabinet, en clinique mobile ou à domicile.",
@@ -24880,7 +24950,7 @@ const BENEFITS = [
       "tips": [
         "Chez les moins de 18 ans et les 65 ans ou plus, l'examen complet est couvert une fois par année civile.",
         "Avec un carnet, la mention « OUI » doit figurer sous « Message » de la section Examens des yeux.",
-        "Exemples de services non couverts : l'achat de lunettes, leur ajustement, l'examen pour un permis de conduire et la photo de rétine.",
+        "Exemples de services non couverts : l'achat de lunettes, leur ajustement, l'examen pour un permis d'auto ou de moto et la photo de rétine.",
         "Les moins de 18 ans peuvent être remboursés pour des lunettes grâce au programme Mieux voir pour réussir."
       ]
     }
@@ -25298,15 +25368,16 @@ const BENEFIT_STATUS = {
 };
 
 const BENEFIT_VERIFIED = {
+  "vancouver-leisure-access": "2026-12", // official page read 2026-12-28
   "morden-handi-van": "2026-10", // new 2026-10-17 from the official page (research/2026-10-manitoba/city-snapshots)
   "halifax-recreation-access": "2026-10", // new 2026-10-17 from the official page (research/2026-10-nova-scotia/city-snapshots)
   "halifax-affordable-transit-pass": "2026-10", // new 2026-10-17 from the official page (research/2026-10-nova-scotia/city-snapshots)
   "halifax-access-a-bus": "2026-10", // new 2026-10-17 from the official page (research/2026-10-nova-scotia/city-snapshots)
-  "qc-services-optometriques": "2026-10", // new 2026-10-17 from the official page (research/2026-10-prov-sweep/snapshots)
-  "qc-services-dentaires": "2026-10", // new 2026-10-17 from the official page (research/2026-10-prov-sweep/snapshots)
+  "qc-services-optometriques": "2026-12", // official page read 2026-12-28
+  "qc-services-dentaires": "2026-12", // official page read 2026-12-28
   "qc-lunettes-enfants": "2026-10", // new 2026-10-17 from the official page (research/2026-10-prov-sweep/snapshots)
-  "qc-protheses-oculaires": "2026-10", // new 2026-10-17 from the official page (research/2026-10-prov-sweep/snapshots)
-  "qc-pefsad": "2026-10", // new 2026-10-17 from the official page (research/2026-10-prov-sweep/snapshots)
+  "qc-protheses-oculaires": "2026-12", // official page read 2026-12-28
+  "qc-pefsad": "2026-12", // official page read 2026-12-28
   "qc-credit-maintien-domicile": "2026-10", // new 2026-10-17 from the official page (research/2026-10-prov-sweep/snapshots)
   "qc-prime-travail-adaptee": "2026-10", // new 2026-10-17 from the official page (research/2026-10-prov-sweep/snapshots)
   "qc-deficience-grave-prolongee": "2026-10", // new 2026-10-17 from the official page (research/2026-10-prov-sweep/snapshots)
@@ -25349,8 +25420,8 @@ const BENEFIT_VERIFIED = {
   "qc-chien-assistance": "2026-10", // new 2026-10-17 from the official page (research/2026-10-prov-sweep/snapshots)
   "qc-aides-elimination": "2026-10", // new 2026-10-17 from the official page (research/2026-10-prov-sweep/snapshots)
   "qc-appareils-deficience-physique": "2026-10", // new 2026-10-17 from the official page (research/2026-10-prov-sweep/snapshots)
-  "qc-aides-visuelles": "2026-10", // new 2026-10-17 from the official page (research/2026-10-prov-sweep/snapshots)
-  "qc-aides-auditives": "2026-10", // new 2026-10-17 from the official page (research/2026-10-prov-sweep/snapshots)
+  "qc-aides-visuelles": "2026-12", // official page read 2026-12-28
+  "qc-aides-auditives": "2026-12", // official page read 2026-12-28
   "qc-soutien-familles": "2026-10", // new 2026-10-17 from the official page (research/2026-10-prov-sweep/snapshots)
   "qc-rente-invalidite": "2026-10", // new 2026-10-17 from the official page (research/2026-10-prov-sweep/snapshots)
   "qc-sehnse": "2026-10", // new 2026-10-17 from the official page (research/2026-10-prov-sweep/snapshots)
@@ -25686,12 +25757,12 @@ const BENEFIT_VERIFIED = {
   "medical-expense-tax-credit": "2026-10", // re-verified 2026-10-19 (full audit; canada.ca pages read in the browser pane)
   "multigenerational-home-renovation-tax-credit": "2026-10", // re-verified 2026-10-19 (full audit; canada.ca pages read in the browser pane)
   "rdsp": "2026-10", // re-verified 2026-10-19 (full audit; canada.ca pages read in the browser pane)
-  "london-ontario-renovates": "2026-10", // re-verified 2026-10-19 (full audit; fresh official snapshot, research/2026-10-full-audit/rv)
+  "london-ontario-renovates": "2026-12", // official page read 2026-12-28
   "bc-supported-child-development": "2026-10", // re-verified 2026-10-19 (full audit; fresh official snapshot, research/2026-10-full-audit/rv)
   "dres": "2026-10", // re-verified 2026-10-19 (full audit; fresh official snapshot, research/2026-10-full-audit/rv)
   "sparc-parking-permit": "2026-10", // re-verified 2026-10-19 (full audit; fresh official snapshot, research/2026-10-full-audit/rv)
   "bc-workbc-employment-services": "2026-10", // re-verified 2026-10-19 (full audit; fresh official snapshot, research/2026-10-full-audit/rv)
-  "kelowna-recreation-assistance": "2026-10", // re-verified 2026-10-19 (full audit; fresh official snapshot, research/2026-10-full-audit/rv)
+  "kelowna-recreation-assistance": "2026-12", // official page read 2026-12-28
   "woodbuffalo-lift": "2026-10", // re-verified 2026-10-19 (full audit; fresh official snapshot, research/2026-10-full-audit/rv)
   "bc-optical-supplement": "2026-10", // re-verified 2026-10-19 (full audit; fresh official snapshot, research/2026-10-full-audit/rv)
   "stalbert-subsidy": "2026-10", // re-verified 2026-10-19 (full audit; fresh official snapshot, research/2026-10-full-audit/rv)
@@ -25700,7 +25771,7 @@ const BENEFIT_VERIFIED = {
   "bc-medical-equipment-devices": "2026-10", // re-verified 2026-10-19 (full audit; fresh official snapshot, research/2026-10-full-audit/rv)
   "bc-msp-supplementary-benefits": "2026-10", // re-verified 2026-10-19 (full audit; fresh official snapshot, research/2026-10-full-audit/rv)
   "bc-work-able-internship": "2026-10", // re-verified 2026-10-19 (full audit; fresh official snapshot, research/2026-10-full-audit/rv)
-  "reddeer-fee-assistance": "2026-10", // re-verified 2026-10-19 (full audit; fresh official snapshot, research/2026-10-full-audit/rv)
+  "reddeer-fee-assistance": "2026-12", // official page read 2026-12-28
   "ramp": "2026-10", // re-verified 2026-10-19 (full audit; fresh official snapshot, research/2026-10-full-audit/rv)
   "edmonton-fare-assistance": "2026-10", // re-verified 2026-10-19 (full audit; fresh official snapshot, research/2026-10-full-audit/rv)
   "aadl": "2026-10", // re-verified 2026-10-19 (full audit; fresh official snapshot, research/2026-10-full-audit/rv)

@@ -290,7 +290,6 @@ async function checkOne(link) {
  */
 const BOT_GATED_VERIFIED = Object.freeze({
   "https://vancouver.ca/parks-recreation-culture/leisure-access-card.aspx": "2026-10-17",
-  "https://www.kelowna.ca/parks-recreation/recreation-sport/recreation-programs-registration/financial-assistance-recreation": "2026-10-17",
   "https://www.variety.bc.ca/grant-qualifications/": "2026-10-17",
 });
 

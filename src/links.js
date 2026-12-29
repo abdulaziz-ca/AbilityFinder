@@ -3,7 +3,7 @@
 // Sources of truth: public/data.js (BENEFITS.applyUrl/.source, HELP_ORGS),
 // public/grants-data.js (GRANTS_DIRECTORY), public/orgs-data.js (ORGS_DIRECTORY)
 //
-// 633 links. The monitor checks a bounded rotating batch every
+// 635 links. The monitor checks a bounded rotating batch every
 // three hours, so this catalog can grow past the Workers FREE plan's 50
 // external-subrequest per-invocation limit without dropping coverage.
 // 4 dynamic (function) URLs are skipped — they depend on the
@@ -121,9 +121,14 @@ export const LINKS = [
     "kind": "apply"
   },
   {
-    "url": "https://www.ontario.ca/page/home-and-vehicle-modification-program",
+    "url": "https://disabilitycan.ca/program/ontario-home-and-vehicle-modification-program",
     "label": "Home and Vehicle Modification Program — apply",
     "kind": "apply"
+  },
+  {
+    "url": "https://www.ontario.ca/page/home-and-vehicle-modification-program",
+    "label": "Home and Vehicle Modification Program — official source",
+    "kind": "source"
   },
   {
     "url": "https://www.ontario.ca/page/special-services-home",
@@ -776,9 +781,14 @@ export const LINKS = [
     "kind": "apply"
   },
   {
-    "url": "https://www.kelowna.ca/parks-recreation/recreation-sport/recreation-programs-registration/financial-assistance-recreation",
-    "label": "Financial Assistance for Recreation (KFAP) — apply",
+    "url": "https://financialassistance.kelowna.ca/",
+    "label": "Financial Assistance Program — apply",
     "kind": "apply"
+  },
+  {
+    "url": "https://www.kelowna.ca/city-services/financial-assistance/financial-assistance-program",
+    "label": "Financial Assistance Program — official source",
+    "kind": "source"
   },
   {
     "url": "https://www.coquitlam.ca/499/Financial-Assistance-for-Recreation",
@@ -2916,8 +2926,8 @@ export const LINKS = [
     "kind": "org"
   },
   {
-    "url": "https://www.marchofdimes.ca/en-ca",
-    "label": "org:march-of-dimes-canada — March of Dimes Canada",
+    "url": "https://disabilitycan.ca/",
+    "label": "org:march-of-dimes-canada — Disability Can (formerly March of Dimes Canada)",
     "kind": "org"
   },
   {

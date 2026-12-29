@@ -2285,5 +2285,15 @@
     "short": "Check that you are a senior or have limited mobility",
     "who": ["you", "professional"],
     "reason": "Manitoba city record morden-handi-van (2026-10-18)"
+  },
+  "kelownaIncome": {
+    "short": "Check Kelowna's three income routes",
+    "who": ["you", "program"],
+    "reason": "Assistance and hardship are also routes, so an income that is not low never refuses (2026-12-28)"
+  },
+  "kelownaStatus": {
+    "short": "Check Kelowna's immigration status rules",
+    "who": ["you"],
+    "reason": "Kelowna also takes refugees and recent immigrants, so a no to citizen or permanent resident never refuses (2026-12-28)"
   }
 }

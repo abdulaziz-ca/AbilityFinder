@@ -397,8 +397,8 @@ const REQS = {
     met: () => false,
     fixed: false,
     unmet:
-      "Your household income must not exceed the program's established threshold. With a household income over $38,000 you may be required to contribute toward the cost of the modification.",
-    action: { text: "See how to apply", url: "https://www.ontario.ca/page/home-and-vehicle-modification-program" },
+      "Income limits depend on the number of adults, so check the table in the guide.",
+    action: { text: "See how to apply", url: "https://disabilitycan.ca/program/ontario-home-and-vehicle-modification-program" },
   },
   hvmpCoordinator: {
     short: "Check other funding first and ask the coordinator about approval",
@@ -407,7 +407,7 @@ const REQS = {
     fixed: false,
     unmet:
       "You must first access any other sources of available public or private funding, and the program's service coordinator decides whether you meet the eligibility criteria and approves expenditures that comply with the program guidelines.",
-    action: { text: "See how to apply", url: "https://www.ontario.ca/page/home-and-vehicle-modification-program" },
+    action: { text: "See how to apply", url: "https://disabilitycan.ca/program/ontario-home-and-vehicle-modification-program" },
   },
   ssahDocumentation: {
     short: "A health professional documents your child's limits; funding is not guaranteed",
@@ -3213,6 +3213,24 @@ const REQS = {
     fixed: false,
     unmet: "WorkBC serves people who are unemployed or underemployed. People with disabilities who are employed also qualify if they are at significant risk of losing a job, or work more than 20 hours a week and are seeking more hours. Final-year high-school and post-secondary students with disabilities qualify too. Confirm which route applies to you.",
     action: { text: "Check WorkBC eligibility", url: "https://www.workbc.ca/discover-employment-services/workbc-centres/employment-services/employment-services-eligibility" },
+  },
+  kelownaStatus: {
+    // A "no" to citizen/PR may still be a refugee or recent immigrant, so this never refuses.
+    short: "Check Kelowna's immigration status rules",
+    who: ["you"],
+    met: () => answers.citizenPR === true,
+    fixed: false,
+    unmet: "Temporary visitors and business class, investor or entrepreneur immigrants cannot use this Kelowna program.",
+    action: { text: "Review Kelowna's eligibility", url: "https://www.kelowna.ca/city-services/financial-assistance/financial-assistance-program" },
+  },
+  kelownaIncome: {
+    // Assistance and hardship are also routes, so an income that is not "low" never refuses.
+    short: "Check Kelowna's three income routes",
+    who: ["you", "program"],
+    met: () => answers.income === "low",
+    fixed: false,
+    unmet: "You need one: income within the guideline, government or community assistance, or financial hardship.",
+    action: { text: "Review Kelowna's eligibility", url: "https://www.kelowna.ca/city-services/financial-assistance/financial-assistance-program" },
   },
   coquitlamStatus: {
     short: "Check Coquitlam's residency and immigration status rules",

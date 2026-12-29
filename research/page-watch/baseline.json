@@ -4415,6 +4415,14 @@
    ],
    "facts": []
   },
+  "https://disabilitycan.ca/program/ontario-home-and-vehicle-modification-program": {
+   "status": "blocked",
+   "reason": "status 403",
+   "checked": "2026-12-29",
+   "ids": [
+    "hvmp"
+   ]
+  },
   "https://easterseals.ab.ca/": {
    "status": "ok",
    "firstSeen": "2026-12-29",
@@ -5141,6 +5149,49 @@
     "Jan 7",
     "March 31 2028"
    ]
+  },
+  "https://financialassistance.kelowna.ca/": {
+   "status": "ok",
+   "firstSeen": "2026-12-29",
+   "checked": "2026-12-29",
+   "contentType": "text/html",
+   "ids": [
+    "kelowna-recreation-assistance"
+   ],
+   "textHash": "b691291bb6bfe2fd56f1ab50aab7a3f13be58bebe9a922f222bdd4697ce47c01",
+   "lines": [
+    "1186181b5805",
+    "2f3734329eb5",
+    "3b47fe9d6531",
+    "3b47fe9d6531",
+    "47d2a515ef2f",
+    "51af437deb67",
+    "54a0e8c17ebb",
+    "6d7fce11ae00",
+    "76d051d3bd79",
+    "8198b202a8b8",
+    "872102aba1e5",
+    "8a386dd14cb9",
+    "8d69f726b222",
+    "90779bacd72f",
+    "9287d7bc7546",
+    "92eee4a4930f",
+    "96ce6e6193a0",
+    "a0958dac523e",
+    "acecdfcebe44",
+    "b125e742808f",
+    "c6bdc3740169",
+    "c93f8b779120",
+    "dd7e82f60653",
+    "ddec0fc313b4",
+    "e4139c6e9273",
+    "f0061beeed3d",
+    "f2488fd4ef4a",
+    "f55563b386a3",
+    "fc33f73246f4",
+    "fe47439ea60b"
+   ],
+   "facts": []
   },
   "https://findhousing.alberta.ca/": {
    "status": "ok",
@@ -79878,7 +79929,7 @@
     "July 31"
    ]
   },
-  "https://www.kelowna.ca/parks-recreation/recreation-sport/recreation-programs-registration/financial-assistance-recreation": {
+  "https://www.kelowna.ca/city-services/financial-assistance/financial-assistance-program": {
    "status": "blocked",
    "reason": "status 403",
    "checked": "2026-12-29",
@@ -80949,11 +81000,6 @@
     "December 25",
     "January 1"
    ]
-  },
-  "https://www.marchofdimes.ca/en-ca": {
-   "status": "blocked",
-   "reason": "status 403",
-   "checked": "2026-12-29"
   },
   "https://www.medicinehat.ca/community-support-culture-safety/community-support/fair-entry/": {
    "status": "ok",

@@ -592,7 +592,7 @@ const BENEFIT_VALUES = {
   "toronto-welcome-policy": { kind: "discount", note: "$683.04/year up to age 24; $314.60/year at 25 and over" },
   "trillium-drug-program": { kind: "coverage", excludeFromEstimate: true, note: "for most people the deductible is about 4% of after-tax household income, then up to $2 for each drug filled or refilled" },
   "passport-program": { kind: "grant", excludeFromEstimate: true, note: "$5,665 a year minimum; up to $45,604 based on assessed need" },
-  hvmp: { kind: "grant", excludeFromEstimate: true, note: "funds approved home or vehicle modifications; no published maximum" },
+  hvmp: { kind: "grant", excludeFromEstimate: true, note: "up to $15,000 for home changes (lifetime) and $15,000 for vehicle changes every 10 years" },
   ssah: { kind: "grant", excludeFromEstimate: true, note: "discretionary funding for respite and support services; no published amount" },
   acsd: { kind: "cash", excludeFromEstimate: true, monthlyMax: 678, note: "income-tested; $25 to $678 a month depending on income, family size and disability costs (July 2026)" },
   "on-adp": { kind: "coverage", excludeFromEstimate: true, note: "ADP pays up to 75% of the approved amount, depending on the device's funding model; may be the full amount if you receive ODSP, Ontario Works or ACSD" },
@@ -716,7 +716,7 @@ const BENEFIT_VALUES = {
   "richmond-rec-fee-subsidy": { kind: "discount", excludeFromEstimate: true, note: "Unlimited free admission to many drop-in programs and services + 90% off most registered programs (up to $300/year for children and youth or $100/year for adults and seniors)" },
   "victoria-life": { kind: "discount", excludeFromEstimate: true, note: "2 yrs free drop-ins (opens early 2027) + $80-120 program credit" },
   "saanich-life": { kind: "discount", excludeFromEstimate: true, note: "Choose for two years: Saanich free drop-ins, 52 regional visits/year and a one-time $80–$120 age-based Saanich program grant; or 50% off an annual Regional Recreation Pass" },
-  "kelowna-recreation-assistance": { kind: "discount", excludeFromEstimate: true, note: "credit toward a pass or City programs" },
+  "kelowna-recreation-assistance": { kind: "discount", excludeFromEstimate: true, note: "recreation passes, account credits or discounts" },
   "coquitlam-far": { kind: "discount", excludeFromEstimate: true, note: "50 drop-in passes + $225 credit per member" },
   "kamloops-arch": { kind: "discount", excludeFromEstimate: true, note: "up to $400/yr recreation credits" },
   "bc-clbc": { kind: "services", excludeFromEstimate: true, note: "individually planned developmental-disability services" },
@@ -1295,7 +1295,7 @@ const BENEFIT_META = {
   "toronto-welcome-policy": { difficulty: 2, effort: "Application with proof of income for each family member 18 or older, or an OW, ODSP or Child Care Fee Subsidy ID", wait: "Email on the outcome within 5 business days; paper applications can take up to 8 weeks; missing documents add time", followUp: { none: true } },
   "trillium-drug-program": { difficulty: 2, effort: "Household application, online or on paper", wait: "Not published" },
   "passport-program": { difficulty: 4, effort: "Apply through Developmental Services Ontario, then work with a local Passport agency", wait: "Not published" },
-  hvmp: { difficulty: 3, effort: "Application details via the March of Dimes website; eligibility assessed by the program's service coordinator", wait: "Not published" },
+  hvmp: { difficulty: 3, effort: "Application form, income and disability proof, and quotes", wait: "They aim to say no within 10 business days or yes within 15", followUp: { businessDays: 15, receipt: true } },
   ssah: { difficulty: 3, effort: "Application with medical documentation, sent to your local Ministry regional office", wait: "Not published" },
   acsd: { difficulty: 3, effort: "Online or paper application reviewed by a special agreements officer", wait: "Not published" },
   "on-adp": { difficulty: 3, effort: "Assessment by a registered authorizer, then purchase (through a registered vendor, except for grant-funded equipment)", wait: "Not published" },
@@ -1401,7 +1401,7 @@ const BENEFIT_META = {
   "richmond-rec-fee-subsidy": { difficulty: 2, effort: "Application + residency and income proof", wait: "Confirm with the City" },
   "victoria-life": { difficulty: 2, effort: "Application + residency and income proof", wait: "Confirm with the City" },
   "saanich-life": { difficulty: 2, effort: "Online application + CRA income statements for most households, or documents for an alternative route", wait: "Allow time before registering" },
-  "kelowna-recreation-assistance": { difficulty: 2, effort: "Email application + income assessment", wait: "Up to 2 weeks from submission, if all information is received", followUp: { days: 14, receipt: true } },
+  "kelowna-recreation-assistance": { difficulty: 2, effort: "Online or in-person application with proof of address and income", wait: "Usually within ten business days once complete", followUp: { businessDays: 10, receipt: true } },
   "coquitlam-far": { difficulty: 2, effort: "Application + residency and income proof", wait: "Confirm with the City" },
   "kamloops-arch": { difficulty: 2, effort: "Annual ARCH/KamPASS application", wait: "Confirm with the City" },
 };
@@ -2664,15 +2664,16 @@ const BENEFIT_STATUS = {
 };
 
 const BENEFIT_VERIFIED = {
+  "vancouver-leisure-access": "2026-12", // official page read 2026-12-28
   "morden-handi-van": "2026-10", // new 2026-10-17 from the official page (research/2026-10-manitoba/city-snapshots)
   "halifax-recreation-access": "2026-10", // new 2026-10-17 from the official page (research/2026-10-nova-scotia/city-snapshots)
   "halifax-affordable-transit-pass": "2026-10", // new 2026-10-17 from the official page (research/2026-10-nova-scotia/city-snapshots)
   "halifax-access-a-bus": "2026-10", // new 2026-10-17 from the official page (research/2026-10-nova-scotia/city-snapshots)
-  "qc-services-optometriques": "2026-10", // new 2026-10-17 from the official page (research/2026-10-prov-sweep/snapshots)
-  "qc-services-dentaires": "2026-10", // new 2026-10-17 from the official page (research/2026-10-prov-sweep/snapshots)
+  "qc-services-optometriques": "2026-12", // official page read 2026-12-28
+  "qc-services-dentaires": "2026-12", // official page read 2026-12-28
   "qc-lunettes-enfants": "2026-10", // new 2026-10-17 from the official page (research/2026-10-prov-sweep/snapshots)
-  "qc-protheses-oculaires": "2026-10", // new 2026-10-17 from the official page (research/2026-10-prov-sweep/snapshots)
-  "qc-pefsad": "2026-10", // new 2026-10-17 from the official page (research/2026-10-prov-sweep/snapshots)
+  "qc-protheses-oculaires": "2026-12", // official page read 2026-12-28
+  "qc-pefsad": "2026-12", // official page read 2026-12-28
   "qc-credit-maintien-domicile": "2026-10", // new 2026-10-17 from the official page (research/2026-10-prov-sweep/snapshots)
   "qc-prime-travail-adaptee": "2026-10", // new 2026-10-17 from the official page (research/2026-10-prov-sweep/snapshots)
   "qc-deficience-grave-prolongee": "2026-10", // new 2026-10-17 from the official page (research/2026-10-prov-sweep/snapshots)
@@ -2715,8 +2716,8 @@ const BENEFIT_VERIFIED = {
   "qc-chien-assistance": "2026-10", // new 2026-10-17 from the official page (research/2026-10-prov-sweep/snapshots)
   "qc-aides-elimination": "2026-10", // new 2026-10-17 from the official page (research/2026-10-prov-sweep/snapshots)
   "qc-appareils-deficience-physique": "2026-10", // new 2026-10-17 from the official page (research/2026-10-prov-sweep/snapshots)
-  "qc-aides-visuelles": "2026-10", // new 2026-10-17 from the official page (research/2026-10-prov-sweep/snapshots)
-  "qc-aides-auditives": "2026-10", // new 2026-10-17 from the official page (research/2026-10-prov-sweep/snapshots)
+  "qc-aides-visuelles": "2026-12", // official page read 2026-12-28
+  "qc-aides-auditives": "2026-12", // official page read 2026-12-28
   "qc-soutien-familles": "2026-10", // new 2026-10-17 from the official page (research/2026-10-prov-sweep/snapshots)
   "qc-rente-invalidite": "2026-10", // new 2026-10-17 from the official page (research/2026-10-prov-sweep/snapshots)
   "qc-sehnse": "2026-10", // new 2026-10-17 from the official page (research/2026-10-prov-sweep/snapshots)
@@ -3052,12 +3053,12 @@ const BENEFIT_VERIFIED = {
   "medical-expense-tax-credit": "2026-10", // re-verified 2026-10-19 (full audit; canada.ca pages read in the browser pane)
   "multigenerational-home-renovation-tax-credit": "2026-10", // re-verified 2026-10-19 (full audit; canada.ca pages read in the browser pane)
   "rdsp": "2026-10", // re-verified 2026-10-19 (full audit; canada.ca pages read in the browser pane)
-  "london-ontario-renovates": "2026-10", // re-verified 2026-10-19 (full audit; fresh official snapshot, research/2026-10-full-audit/rv)
+  "london-ontario-renovates": "2026-12", // official page read 2026-12-28
   "bc-supported-child-development": "2026-10", // re-verified 2026-10-19 (full audit; fresh official snapshot, research/2026-10-full-audit/rv)
   "dres": "2026-10", // re-verified 2026-10-19 (full audit; fresh official snapshot, research/2026-10-full-audit/rv)
   "sparc-parking-permit": "2026-10", // re-verified 2026-10-19 (full audit; fresh official snapshot, research/2026-10-full-audit/rv)
   "bc-workbc-employment-services": "2026-10", // re-verified 2026-10-19 (full audit; fresh official snapshot, research/2026-10-full-audit/rv)
-  "kelowna-recreation-assistance": "2026-10", // re-verified 2026-10-19 (full audit; fresh official snapshot, research/2026-10-full-audit/rv)
+  "kelowna-recreation-assistance": "2026-12", // official page read 2026-12-28
   "woodbuffalo-lift": "2026-10", // re-verified 2026-10-19 (full audit; fresh official snapshot, research/2026-10-full-audit/rv)
   "bc-optical-supplement": "2026-10", // re-verified 2026-10-19 (full audit; fresh official snapshot, research/2026-10-full-audit/rv)
   "stalbert-subsidy": "2026-10", // re-verified 2026-10-19 (full audit; fresh official snapshot, research/2026-10-full-audit/rv)
@@ -3066,7 +3067,7 @@ const BENEFIT_VERIFIED = {
   "bc-medical-equipment-devices": "2026-10", // re-verified 2026-10-19 (full audit; fresh official snapshot, research/2026-10-full-audit/rv)
   "bc-msp-supplementary-benefits": "2026-10", // re-verified 2026-10-19 (full audit; fresh official snapshot, research/2026-10-full-audit/rv)
   "bc-work-able-internship": "2026-10", // re-verified 2026-10-19 (full audit; fresh official snapshot, research/2026-10-full-audit/rv)
-  "reddeer-fee-assistance": "2026-10", // re-verified 2026-10-19 (full audit; fresh official snapshot, research/2026-10-full-audit/rv)
+  "reddeer-fee-assistance": "2026-12", // official page read 2026-12-28
   "ramp": "2026-10", // re-verified 2026-10-19 (full audit; fresh official snapshot, research/2026-10-full-audit/rv)
   "edmonton-fare-assistance": "2026-10", // re-verified 2026-10-19 (full audit; fresh official snapshot, research/2026-10-full-audit/rv)
   "aadl": "2026-10", // re-verified 2026-10-19 (full audit; fresh official snapshot, research/2026-10-full-audit/rv)

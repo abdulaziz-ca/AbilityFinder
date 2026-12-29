@@ -6,6 +6,26 @@ Each entry: **Shipped** (commit + live version) · **Verified how** · **Decisio
 
 > Dates corrected 2026-10-16: earlier headings counted work sessions as days and ran ahead of the calendar. They now follow the real commit dates.
 
+## 2026-12-28 — Corrections from pages that block automated visits (`?v=260`)
+
+### Shipped
+- **35 pages read by hand in the owner's Chrome**, then compared with our records. 15 records corrected.
+- **Ontario Home and Vehicle Modification Program:** published maximums, income limits by household, documents, timelines and
+  phone. We had said there was no published maximum.
+- **Kelowna recreation help:** new program page and online form. Refugees, recent immigrants, and people on assistance or in
+  hardship are no longer turned away by our quiz.
+- **March of Dimes Canada is now Disability Can.** The old name stays searchable.
+- **Quebec:** hearing, visual and eye-prosthesis lists read as alternatives; dental care shows the 12 and 24 month rules;
+  basic income readmission shows its two conditions.
+
+### Verified how
+- Every correction was checked against the saved page text. 387 unit tests and the Chromium suite.
+
+### Still open
+- 22 PEI pages show a captcha, which agents do not solve. empowernl.ca does not load.
+- disabilitycan.ca and the new Kelowna page also block the automatic check, so they need a visit by hand.
+- Codex review of v258, v259 and v260.
+
 ## 2026-12-28 — Official-page change checks, tiered CI, and four corrections (`?v=259`)
 
 ### Shipped

@@ -1648,6 +1648,21 @@ const GATES = {
     violations: [{ name: "higher income", fragment: { set: { income: "high" } }, expect: "no" }],
   },
 
+  // City of Kelowna: income guideline, government or community assistance, or
+  // hardship. Only the first is answerable, so anything else is asked, not refused.
+  kelownaIncome: {
+    evidence: "answers",
+    satisfy: { set: { income: "low" } },
+    violations: [{ name: "higher income: assistance and hardship routes remain", fragment: { set: { income: "high" } }, expect: "almost" }],
+  },
+  // City of Kelowna: citizens, permanent residents, refugees and recent
+  // immigrants. A "no" to citizen or PR does not rule out the last two.
+  kelownaStatus: {
+    evidence: "answers",
+    satisfy: { set: { citizenPR: true } },
+    violations: [{ name: "not a citizen or PR: refugees and recent immigrants remain", fragment: { set: { citizenPR: false } }, expect: "almost" }],
+  },
+
   /* ------------------------------------------------------------ disability */
   disabilityDoc: {
     // Soft: getting a professional to verify is an action the user can take.

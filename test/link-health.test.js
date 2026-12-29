@@ -137,7 +137,7 @@ test("a 403 from a hand-verified bot-gated URL is inconclusive; any other 403 is
   };
   vm.createContext(context);
   vm.runInContext(source, context);
-  const gated = await context.checkOne({ url: "https://www.kelowna.ca/parks-recreation/recreation-sport/recreation-programs-registration/financial-assistance-recreation", label: "x", kind: "apply" });
+  const gated = await context.checkOne({ url: "https://vancouver.ca/parks-recreation-culture/leisure-access-card.aspx", label: "x", kind: "apply" });
   assert.equal(gated.inconclusive, true);
   assert.match(gated.error, /real browser/);
   const other = await context.checkOne({ url: "https://example.org/some-page", label: "y", kind: "apply" });
