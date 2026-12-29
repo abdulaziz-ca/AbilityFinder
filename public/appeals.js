@@ -127,6 +127,10 @@
     "nl-appform-2025": ["Application for appeal", "https://www.gov.nl.ca/cssd/files/appeal-application-july-2025.pdf"],
     "nl-act": ["Income Support law", "https://www.assembly.nl.ca/legislation/sr/statutes/i00-1.htm"],
     "nl-hs-handbook": ["Home support handbook", "https://www.gov.nl.ca/hcs/files/personsdisabilities-pdf-home-support-program-client-handbook.pdf"],
+    "ab-over": ["AISH and ADAP overpayments", "https://www.alberta.ca/aish-overpayments"],
+    "odsp-over": ["ODSP overpayment rules", "https://www.ontario.ca/document/ontario-disability-support-program-policy-directives-income-support/111-recovery"],
+    "ow-over": ["Ontario Works overpayment rules", "https://www.ontario.ca/document/ontario-works-policy-directives/93-recovery-overpayments"],
+    "nl-over": ["Overpayment rules", "https://www.gov.nl.ca/sswb/policymanual/files/policymanual-pdf-is-uor-overpayments.pdf"],
     "nl-db": ["Disability Benefit", "https://www.gov.nl.ca/sswb/newfoundland-and-labrador-disability-benefit/"],
   };
   const routes = [];
@@ -177,13 +181,13 @@
   const extension = "Ask for more time. Say when you got the decision, when you learned the deadline and why you missed it.";
   const secretariat = phone("Appeals Secretariat in Edmonton", "780-427-2709");
   route("AB", "aish-adap", "AISH and ADAP", "aish adap",
-    "ab-adap-appeal ab-aish-appeal ab-notice ab-aishm-appealing ab-aishm-limits ab-after-hearing ab-contacts ab-duties ab-admin-review ab-advocate",
+    "ab-adap-appeal ab-aish-appeal ab-notice ab-aishm-appealing ab-aishm-limits ab-after-hearing ab-contacts ab-duties ab-admin-review ab-advocate ab-over",
     step("Appeal in writing. You cannot appeal an AISH medical refusal. You can appeal an ADAP medical refusal and many money or eligibility decisions.", abTime,
       "Give new evidence to the program first. Then send Notice of Appeal form AAS13358 or a signed letter to the Appeals Secretariat at ALSS.Appeals@gov.ab.ca.", "ab-aishm-appealing"), panel("ab-after-hearing"), {
       late: extension, keep: ["If you miss the 30 days, you can ask for more time to appeal.", "If your application was denied, you have 12 months from notice of the first decision to send more information. You cannot do this while an appeal is underway."], phones: [secretariat, phone("Appeals Secretariat in Calgary", "403-297-5636"), phone("Appeals Secretariat in Red Deer", "403-340-5531"), phone("Appeals Secretariat in Lethbridge", "403-381-5681"), phone("Advocate for Persons with Disabilities", "1-800-272-8841")],
       cannot: ["You cannot appeal a move from AISH to ADAP or decisions about work duties."],
       timing: "After you file, another worker reviews the decision first. This is usually done in 14 to 21 calendar days, sometimes longer.",
-      help: ["If your application was denied, you have 12 months from notice of the first decision to send more information. You cannot do this while an appeal is underway.", "You can also appeal not being sent to the AISH medical panel.", "For a toll-free call to the Appeals Secretariat, dial 310-0000 first.", "The Advocate’s office helps you find supports. It cannot represent you at a hearing."],
+      help: ["If your application was denied, you have 12 months from notice of the first decision to send more information. You cannot do this while an appeal is underway.", "You can also appeal not being sent to the AISH medical panel.", "For a toll-free call to the Appeals Secretariat, dial 310-0000 first.", "The Advocate’s office helps you find supports. It cannot represent you at a hearing.", "For an overpayment, you can also ask in writing not to repay it, within 30 days of the notice."],
     });
   route("AB", "income-support", "Income Support", "ab-income-support", "ab-ies-appeal ab-notice ab-is-brochure ab-ies-hearing ab-contacts",
     step("Appeal in writing. Give the program any new information first.", "30 days from when you get notice of the decision.", "Send Notice of Appeal form AAS13358 or a letter to the Appeals Secretariat.", "ab-is-brochure"), panel("ab-ies-hearing"), {
@@ -260,14 +264,14 @@
     const key = disability ? "odsp" : "ow";
     const policy = disability ? "on-odsp-132" : "ow-102";
     route("ON", key, disability ? "Ontario Disability Support Program (ODSP) and Assistance for Children with Severe Disabilities" : "Ontario Works",
-      disability ? "odsp acsd" : "on-ontario-works", `on-appeals ${policy} ${key}-reg ${key}a sbt-form1 sbt-rules sbt-brochure`,
+      disability ? "odsp acsd" : "on-ontario-works", `on-appeals ${policy} ${key}-reg ${key}a sbt-form1 sbt-rules sbt-brochure ${key}-over`,
       step("Ask for an internal review in writing.", "30 calendar days from receipt or assumed receipt of the decision. Ordinary mail counts as received on the third day after mailing.",
         "Send the Request for Internal Review or a letter to the office that sent the decision." + (disability ? " For a disability refusal, write to the Disability Adjudication Unit." : " You can use MyBenefits."), `${key}-reg`),
       step("Appeal to the Social Benefits Tribunal.", "30 calendar days from receipt or assumed receipt of the review result, or from when it was due, whichever comes first.", "File Form 1. Do not wait for a late reply. Review is due 30 calendar days after the office gets your request.", policy), {
         late: "In your review request, explain what was beyond your control. Ask the tribunal about extra time for a late appeal. No appeal can start more than one year after the review decision.",
         payments: "Current recipients facing hardship can ask the tribunal for temporary help. You may have to repay it. This does not apply to refused applications.",
         cannot: [disability ? "The tribunal cannot hear employment support or discretionary benefit appeals." : "The tribunal cannot hear appeals about emergency or discretionary benefits.", "You cannot appeal a refusal of extra time for review.", "If you cancel your review request, you cannot appeal that decision later."],
-        help: ["If you miss your hearing without a good reason, the appeal is denied. You may not appeal the same issue for two years.", "Filing is free. A friend, relative or paralegal can represent you. Interpreters are free if you ask.", "Community legal clinics can help. Legal Aid Ontario: 1-800-668-8258.", ...(disability ? ["For a disability refusal, send new medical evidence to the Disability Adjudication Unit and the tribunal at least 30 days before the hearing, with Form 5."] : [])],
+        help: ["If you miss your hearing without a good reason, the appeal is denied. You may not appeal the same issue for two years.", "Filing is free. A friend, relative or paralegal can represent you. Interpreters are free if you ask.", "Community legal clinics can help. Legal Aid Ontario: 1-800-668-8258.", "For an overpayment, you can appeal the repayment rate as well as the amount. Hardship can lower the rate.", ...(disability ? ["For a disability refusal, send new medical evidence to the Disability Adjudication Unit and the tribunal at least 30 days before the hearing, with Form 5."] : [])],
         timing: "A tribunal hearing is generally several months away.",
         phones: [phone("Tribunal", "1-800-753-3895"), phone("Legal Aid Ontario", "1-800-668-8258")],
       });
@@ -336,6 +340,7 @@
     step("Ask for a decision review in writing.", "30 business days from the date on the letter.", "Sign the form or a letter stating the decision and your reasons. Send to your local office or DecisionReview@novascotia.ca.", "ns-ia-appeal"),
     step("Ask for an appeal hearing.", "10 business days after you get the review letter.", "Tick “Yes, I want an appeal hearing”, sign and return the letter. After the deadline the case is closed and cannot be reopened.", "ns-dsp-howto"), {
       cannot: ["This process cannot change the rules or forgive an overpayment. It excludes Direct and Enhanced Family Support for Children and adult day programs."], timing: "The review answer is due within 10 business days. A hearing is scheduled within 45 days of your request.", phones: [phone("Help", "1-833-424-5124")],
+      help: ["Income Assistance overpayments keep coming off your payments while you appeal. Asking to have one waived is a separate request."],
     });
   route("PE", "pe-board", "Social Assistance and AccessAbility Supports", "pe-social-assistance pe-accessability-supports", "pe-sa-regs pe-ch35 pe-social-programs-booklet",
     step("Appeal directly to the Social Programs Appeal Board.", "30 days from the date of the decision.", "Send the board a notice of appeal with your reasons. Ask your worker or coordinator for the form and where to send it.", "pe-sa-regs"),
@@ -343,10 +348,10 @@
       payments: "If a benefit is cut, suspended, cancelled or withheld, payments continue until the board decides. You may have to pay them back. A refused application is not paid while you wait.",
       help: ["Your coordinator can guide you. Include each reason you want the board to consider."], timing: "The law says the board holds a hearing and decides within 30 days of getting your notice.",
     });
-  route("NL", "nl-income", "Income Support", "nl-income-support", "nl-appeal nl-appform nl-appform-2025 nl-act",
+  route("NL", "nl-income", "Income Support", "nl-income-support", "nl-appeal nl-appform nl-appform-2025 nl-act nl-over",
     step("Speak with a manager, then request an internal review in writing. Do not wait to file.", "60 days from the date of the initial decision.", "Send form 14-859 to incomesupport@gov.nl.ca.", "nl-appeal"),
     step("Appeal to the Income and Employment Support Appeal Board.", "60 days from the date of the review decision.", "Send form 14-858 to IESABAppeal@gov.nl.ca.", "nl-appeal"), {
-      late: "Late requests and appeals are not accepted.", cannot: ["Only decisions confirmed by internal review can go to the board."], timing: "The internal review is done within 15 days. A board hearing is held within 30 days of your request.", phones: [phone("Manager", "1-877-729-7888"), phone("Board", "709-729-2479")],
+      late: "Late requests and appeals are not accepted.", help: ["For an overpayment, the office can set the repayment rate to zero while you appeal. Ask."], cannot: ["Only decisions confirmed by internal review can go to the board."], timing: "The internal review is done within 15 days. A board hearing is held within 30 days of your request.", phones: [phone("Manager", "1-877-729-7888"), phone("Board", "709-729-2479")],
     });
   route("NL", "nl-home", "Provincial Home Support Program", "nl-home-support", "nl-hs-handbook",
     step("Ask for a review of your home support assessment.", unknown, "Contact the health professional who assessed you.", "nl-hs-handbook"));
@@ -359,11 +364,14 @@
     NB: ["New Brunswick", "Nouveau-Brunswick"], NS: ["Nova Scotia", "Nouvelle-Écosse"],
     PE: ["Prince Edward Island", "Île-du-Prince-Édouard"], NL: ["Newfoundland and Labrador", "Terre-Neuve-et-Labrador"],
   };
-  const sections = Object.entries(regions).map(([code, [en, fr = en]]) => {
-    const cards = routes.filter(r => r.region === code);
-    return { id: code.toLowerCase(), kind: "appeals", heading: en, lang: code === "QC" ? "fr" : "en",
-      region: code === "FED" ? null : code, regionName: { en, fr }, cards, sources: cards.flatMap(r => r.sources) };
+  // Shared with payments.js: one section per region, in the same order.
+  const regionSections = (list, kind) => Object.entries(regions).map(([code, [en, fr = en]]) => {
+    const cards = list.filter(r => r.region === code);
+    const sources = [...new Map(cards.flatMap(r => r.sources).map(s => [s.url, s])).values()];
+    return { id: code.toLowerCase(), kind, heading: en, lang: code === "QC" ? "fr" : "en",
+      region: code === "FED" ? null : code, regionName: { en, fr }, cards, sources };
   });
+  const sections = regionSections(routes, "appeals");
   const topic = {
     id: "appeals", title: "If a program says no", kickerKey: "appeals.kicker", place: "Canada-wide", updated: "2026-12",
     lead: "How to challenge a decision. Find your program below and check the deadline first.",
@@ -375,7 +383,7 @@
         "Ask the office what was missing.",
         "Keep a copy and proof of the date you sent it.",
         "Get free help early.",
-      ], links: [{ text: "Find free help in the organizations directory", url: "/?view=help" }],
+      ], links: [{ text: "Find free help in the organizations directory", url: "/?view=help" }, { text: "If a payment is late or wrong", topic: "payments" }],
     },
     introduction: [{
       id: "request", heading: "What to put in your request", kind: "checklist", body: ["Our guidance"], items: [
@@ -432,5 +440,5 @@
     if (!r) return "";
     return `<section class="guide-block appeal-guide"><h2 class="guide-h">${t("guide.appeal", lang)}</h2><div lang="${r.region === "QC" ? "fr" : "en"}">${stepsHtml(r)}${(r.keep || []).map(line => `<p class="detail-about">${esc(line)}</p>`).join("")}</div><p class="topic-cta"><a class="guide-link" href="/guides/appeals#topic-${r.key}" data-open-topic="appeals" data-topic-section="${r.key}">${t(r.published ? "appeals.steps" : "appeals.general", lang)}</a></p></section>`;
   }
-  return { routes, byId, topic, stepsHtml, cardsHtml, guideHtml };
+  return { routes, byId, topic, stepsHtml, cardsHtml, guideHtml, esc, regionSections };
 });

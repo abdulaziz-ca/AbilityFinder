@@ -3345,6 +3345,11 @@ html.v2 .appeal-card .topic-links li { margin: 0; }
 html.v2 .appeal-card .topic-links a { display: inline-block; min-height: 0; padding: 7px 0; margin: 0; line-height: 1.45; }
 html.v2 .appeal-guide a { color: var(--accent-hi); overflow-wrap: anywhere; }
 html.v2 .appeal-card :focus-visible, html.v2 .appeal-guide a:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+html.v2 .pay-card .appeal-next .appeal-more-h { margin-top: 6px; }
+html.v2 .pay-tel { display: inline-block; min-height: 24px; padding: 2px 0; color: var(--accent-hi); white-space: nowrap; }
+html.v2 .pay-guide p { margin: 4px 0; overflow-wrap: anywhere; }
+html.v2 .pay-guide a { color: var(--accent-hi); }
+html.v2 .pay-tel:focus-visible, html.v2 .pay-guide a:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
 @media print {
   html.v2 .appeal-card { border: 0; padding: 0; }
   html.v2 .appeal-steps, html.v2 .appeal-card li { break-inside: avoid; }

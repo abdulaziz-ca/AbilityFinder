@@ -6,6 +6,32 @@ Each entry: **Shipped** (commit + live version) · **Verified how** · **Decisio
 
 > Dates corrected 2026-10-16: earlier headings counted work sessions as days and ran ahead of the calendar. They now follow the real commit dates.
 
+## 2026-12-29 — Help with late or wrong payments (`?v=266`)
+
+### Shipped
+- **New page: "If a payment is late or wrong".** How long to wait, who to call, how an overpayment is taken back, how to ask for
+  smaller payments, and official scam advice. 26 entries for federal programs and all ten provinces.
+- **Program guides:** a short payment block with the waiting time, the phone number and a link.
+- **My applications:** an approved program links to its payment help.
+- **Appeals page:** new overpayment lines for AISH and ADAP, Ontario, Nova Scotia and Newfoundland and Labrador.
+
+### Verified how
+- Every phone number and amount was matched to a saved official page. Links were opened, except Quebec's law site and PEI's site,
+  which block automated visits.
+- Unit, Chromium and worker tests passed. Checked by eye at phone and desktop widths.
+
+### Decisions we made for you
+- Where no waiting time is published, the page says so and gives a number to call where there is one.
+- Left out: amounts from old staff manuals (Saskatchewan SAID 2018, New Brunswick's 35-day rule) and rules on blocked pages.
+- For CPP, OAS, Manitoba and PEI, the pages do not say if an overpayment can be appealed, so we say to ask the office.
+
+### Still open
+- Codex has not reviewed v264, v265 or v266.
+- The January 2027 note for Alberta should come out in February.
+- PEI's $25 a month comes from a 2022 handbook. Nova Scotia's payment calendar stops at January 2027.
+- The BC page that the autism funding guides use now shows the new disability benefit. Those guides need a re-check.
+- No native French review and no screen reader test.
+
 ## 2026-12-29 — Appeals help (`?v=265`)
 
 ### Shipped

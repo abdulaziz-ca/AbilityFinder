@@ -1,5 +1,6 @@
 /* Public record of material catalog and guide changes. Keep newest entries first. */
 const DATA_CHANGELOG = [
+  { date: "2026-12-29", text: "New page: If a payment is late or wrong. Find how long to wait, who to call, how overpayments are taken back and how to spot scams." },
   { date: "2026-12-29", text: "New page: If a program says no. Find review steps, appeal deadlines and free help for federal and provincial programs." },
   { date: "2026-12-29", text: "We updated guide instructions for challenging benefit decisions.",
     revision: 25,

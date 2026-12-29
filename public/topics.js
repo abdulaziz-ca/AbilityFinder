@@ -1258,9 +1258,10 @@
 
   // The app may open another topic before it ever requests the appeal routes.
   const appeals = () => typeof module === "object" && module.exports ? require("./appeals.js") : globalThis.AbilityFinderAppeals;
+  const payments = () => typeof module === "object" && module.exports ? require("./payments.js") : globalThis.AbilityFinderPayments;
   function allTopics() {
-    const page = appeals()?.topic;
-    return page ? [...TOPICS, { ...page, ...INDEX.META.appeals }] : TOPICS;
+    const extra = [appeals()?.topic, payments()?.topic].filter(Boolean);
+    return [...TOPICS, ...extra.map(page => ({ ...page, ...INDEX.META[page.id] }))];
   }
   const topicById = id => allTopics().find(topic => topic.id === id) || null;
   // The only ids a saved tick may carry.
@@ -1324,7 +1325,7 @@
       const items = !s.items ? "" : s.tick && opts.ticks
         ? `<ul class="topic-ticks">${s.items.map(item => `<li><label><input type="checkbox" data-topic-tick="${e(item.id)}"${opts.ticks.includes(item.id) ? " checked" : ""}> <span>${e(item.text)}</span></label></li>`).join("")}</ul>`
         : `<${tag} class="${listClass}">${s.items.map(item => `<li>${e(itemText(item))}</li>`).join("")}</${tag}>`;
-      const inner = s.kind === "appeals" ? `<div${attrs}>${appeals().cardsHtml(s, link)}</div>` : `<div${attrs}>${lines(s.body || [])}${items}${s.kind === "table" ? table(s) : s.kind === "facts" ? factList(s) : s.kind === "doc" ? docBody(s) : s.kind === "map" ? mapList(s) : ""}${s.after ? lines([s.after]) : ""}${s.own ? lines([s.own]) : ""}${s.status ? `<p class="detail-about topic-status">${e(s.status)}</p>` : ""}${linkList(s.links)}${s.more ? `<details class="topic-more"><summary>${e(s.more.summary)}</summary>${s.more.items ? `<ul class="eligibility-list">${s.more.items.map(line => `<li>${e(line)}</li>`).join("")}</ul>` : ""}${lines(s.more.lines)}${linkList(s.more.links)}</details>` : ""}</div>${s.sources ? `<details class="topic-more topic-sources"><summary>${e(opts.sourcesLabel || "Official sources")}</summary><ul class="topic-links"${attrs}>${s.sources.map(x => `<li>${link(x.label, x.url)}</li>`).join("")}</ul></details>` : ""}`;
+      const inner = s.kind === "appeals" || s.kind === "payments" ? `<div${attrs}>${(s.kind === "appeals" ? appeals() : payments()).cardsHtml(s, link)}</div>` : `<div${attrs}>${lines(s.body || [])}${items}${s.kind === "table" ? table(s) : s.kind === "facts" ? factList(s) : s.kind === "doc" ? docBody(s) : s.kind === "map" ? mapList(s) : ""}${s.after ? lines([s.after]) : ""}${s.own ? lines([s.own]) : ""}${s.status ? `<p class="detail-about topic-status">${e(s.status)}</p>` : ""}${linkList(s.links)}${s.more ? `<details class="topic-more"><summary>${e(s.more.summary)}</summary>${s.more.items ? `<ul class="eligibility-list">${s.more.items.map(line => `<li>${e(line)}</li>`).join("")}</ul>` : ""}${lines(s.more.lines)}${linkList(s.more.links)}</details>` : ""}</div>${s.sources ? `<details class="topic-more topic-sources"><summary>${e(opts.sourcesLabel || "Official sources")}</summary><ul class="topic-links"${attrs}>${s.sources.map(x => `<li>${link(x.label, x.url)}</li>`).join("")}</ul></details>` : ""}`;
       const heading = `<h2 class="guide-h" id="topic-h-${e(s.id)}"${attrs}>${e(s.heading)}</h2>`;
       if (!s.region) return `<section class="guide-block topic-section" id="topic-${e(s.id)}">${heading}${inner}</section>`;
       return `<section class="guide-block topic-section topic-region" id="topic-${e(s.id)}">${heading}${s.note ? `<p class="detail-about" lang="en">${e(s.note)}</p>` : ""}<details class="topic-region-body"${s === known ? " open" : ""}><summary>${e(labels.showRegion.replace("{name}", regionName(s)))}</summary>${inner}</details></section>`;

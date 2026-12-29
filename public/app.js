@@ -57,6 +57,21 @@ function ensureAppeals() {
   }
   return appealsRequest;
 }
+let paymentsRequest = null;
+// payments.js reads its time limits from appeals.js, so that loads first.
+function ensurePayments() {
+  if (typeof AbilityFinderPayments !== "undefined") return Promise.resolve();
+  if (!paymentsRequest) {
+    paymentsRequest = ensureAppeals().then(() => loadDataScript(`payments.js?v=${dataAssetVersion()}`))
+      .catch(error => { paymentsRequest = null; throw error; });
+  }
+  return paymentsRequest;
+}
+// Only the topic page waits for it. A guide fills its short block afterwards, so
+// focus moved to a heading right after navigation is not lost.
+function needsPaymentsForView() {
+  return view === "topic" && topicId === "payments" && typeof AbilityFinderPayments === "undefined";
+}
 function needsAppealsForView() {
   if (typeof AbilityFinderAppeals !== "undefined") return false;
   if (view === "topic") return topicId === "appeals";
@@ -4831,6 +4846,7 @@ function wireHeaderMenu() {
     coverage: () => setState("coverage"),
     grants: navigateGrants,
     appeals: () => navigateTopic("appeals"),
+    payments: () => navigateTopic("payments"),
     organizations: navigateOrganizations,
     about: navigateAbout,
     support: navigateSupport,
@@ -4964,10 +4980,11 @@ function render() {
   const required = packsForView();
   const needsTopics = view === "topic" && typeof AbilityFinderTopics === "undefined";
   const needsAppeals = needsAppealsForView();
-  if (needsTopics || needsAppeals || DATA_PACKS && typeof AF_LOADED_PACKS !== "undefined" && required.some(p => COVERED_PROVINCES.includes(p) && !AF_LOADED_PACKS.has(p))) {
+  const needsPayments = needsPaymentsForView();
+  if (needsTopics || needsAppeals || needsPayments || DATA_PACKS && typeof AF_LOADED_PACKS !== "undefined" && required.some(p => COVERED_PROVINCES.includes(p) && !AF_LOADED_PACKS.has(p))) {
     // Keep the current page visible while its successor downloads. A newer
     // navigation wins over an older in-flight render (including Back/Forward).
-    void Promise.all([needsTopics ? ensureTopics() : null, needsAppeals ? ensureAppeals() : null, ensurePacks(required)]).then(() => {
+    void Promise.all([needsTopics ? ensureTopics() : null, needsAppeals ? ensureAppeals() : null, needsPayments ? ensurePayments() : null, ensurePacks(required)]).then(() => {
       if (revision === packRenderRevision) render();
     }).catch(error => {
       if (revision !== packRenderRevision) return;
@@ -6864,6 +6881,7 @@ function wireTopic() {
   document.querySelectorAll("[data-topic-back]").forEach((el) => el.addEventListener("click", () =>
     setState(topicFrom || (detailId && ([...topic.related, ...topic.guideLinks].includes(detailId)
       || topic.id === "appeals" && AbilityFinderTopicIndex.APPEAL_KEYS[detailId]
+      || topic.id === "payments" && AbilityFinderTopicIndex.PAYMENT_KEYS[detailId]
       || topic.id === "documents" && AbilityFinderTopicIndex.docTypesFor(detailId).length) ? "detail" : "landing"))));
   document.querySelectorAll("[data-topic-tick]").forEach((box) => box.addEventListener("change", () => {
     const id = box.dataset.topicTick;
@@ -7390,6 +7408,7 @@ function appsLinks(item) {
   return `<p class="apps-links">${appsGuideLink(item.b, item.step.key)}
     ${help ? `<a class="apps-link" href="/guides/${guideSlug(item.b)}" data-apps-help="${item.id}">${AbilityFinderTopicIndex.DOC_HELP_TITLE[LANG === "fr" ? "fr" : "en"]}<span class="sr-only">: ${reqEscape(item.b.name)}</span></a>` : ""}
     ${person ? `<a class="apps-link" href="/guides/${guideSlug(item.b)}" data-apps-free="${want}" data-apps-id="${item.id}">${t(`fh.apps.${want}`)}<span class="sr-only">: ${reqEscape(item.b.name)}</span></a>` : ""}
+    ${progress[item.id] === "approved" && AbilityFinderTopicIndex.PAYMENT_KEYS[item.id] ? `<a class="apps-link" href="/guides/payments#topic-${AbilityFinderTopicIndex.PAYMENT_KEYS[item.id]}" data-apps-topic="payments" data-topic-section="${AbilityFinderTopicIndex.PAYMENT_KEYS[item.id]}">${t("payments.link")}<span class="sr-only">: ${reqEscape(item.b.name)}</span></a>` : ""}
     ${official ? `<a class="apps-link" href="${reqEscape(appsOfficial(item.b))}" target="_blank" rel="noopener noreferrer" data-ext>${t("apps.official")} ${icon("external")}<span class="sr-only">: ${reqEscape(item.b.name)}</span></a>` : ""}
     ${appsPhone(item)}</p>`;
 }
@@ -10499,6 +10518,10 @@ function renderGuideBody(b, r = evaluate(b), options = {}) {
   const appealMore = !routeKey ? "" : typeof AbilityFinderAppeals !== "undefined"
     ? AbilityFinderAppeals.guideHtml(b.id, LANG, t)
     : `<p class="topic-cta" data-appeal-slot="${b.id}"><a href="/guides/appeals#topic-${routeKey}">${t("appeals.steps")}</a></p>`;
+  const paymentKey = typeof AbilityFinderTopicIndex !== "undefined" && AbilityFinderTopicIndex.PAYMENT_KEYS[b.id];
+  const paymentMore = !paymentKey ? "" : typeof AbilityFinderPayments !== "undefined"
+    ? AbilityFinderPayments.guideHtml(b.id, LANG, t)
+    : `<p class="topic-cta" data-payment-slot="${b.id}"><a href="/guides/payments#topic-${paymentKey}">${t("payments.steps")}</a></p>`;
   const faqsMore = (x.faqs && x.faqs.length)
     ? `<section class="guide-block"><h2 class="guide-h">${t("guide.faqs")}</h2><div class="faqs">${x.faqs.map((f) => `<div class="faq-item"><p class="faq-q">${f.q}</p><p class="faq-a">${f.a}</p></div>`).join("")}</div></section>`
     : "";
@@ -10585,6 +10608,7 @@ function renderGuideBody(b, r = evaluate(b), options = {}) {
         ${tipsMore}
         ${denialsMore}
         ${appealMore}
+        ${paymentMore}
         ${faqsMore}
         ${glossaryBlock(b)}
         ${inline ? `<div class="inline-guide-full"><button class="inline-guide-full-link" type="button" data-open-full-guide="${b.id}">${t("guide.openFull")} ${icon("arrowRight")}</button></div>` : ""}
@@ -10685,6 +10709,16 @@ function wireGuideInteractions(root) {
       const block = document.createElement("div");
       block.innerHTML = AbilityFinderAppeals.guideHtml(slot.dataset.appealSlot, LANG, t);
       slot.replaceWith(block);
+      wireTopicLinks(block);
+    }).catch(() => { /* The static link remains usable offline from the app. */ });
+  }
+  const paymentSlot = root.querySelector("[data-payment-slot]");
+  if (paymentSlot) {
+    void ensurePayments().then(() => {
+      if (!paymentSlot.isConnected) return;
+      const block = document.createElement("div");
+      block.innerHTML = AbilityFinderPayments.guideHtml(paymentSlot.dataset.paymentSlot, LANG, t);
+      paymentSlot.replaceWith(block);
       wireTopicLinks(block);
     }).catch(() => { /* The static link remains usable offline from the app. */ });
   }

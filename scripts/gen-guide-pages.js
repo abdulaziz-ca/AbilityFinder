@@ -8,6 +8,7 @@ const { t } = require("../public/i18n.js");
 const { TOPICS, renderSections } = require("../public/topics.js");
 const { docHelpHtml } = require("../public/topicIndex.js");
 const appeals = require("../public/appeals.js");
+const payments = require("../public/payments.js");
 const freeHelp = require("../public/freeHelp.js");
 // The build day comes from the changelog, not the clock, so the same sources give
 // the same files on any day. The visitor's browser refreshes each status badge.
@@ -427,6 +428,7 @@ ${TOPICS.filter((topic) => topic.guideLinks.includes(b.id)).map((topic) => `    
             ${detail.documents && detail.documents.length ? docHelpHtml(b.id, { lang: b.lang, linkClass: "guide-link" }) : ""}
             ${list(L.tips, detail.tips, false, "tip-list")}
             ${appeals.guideHtml(b.id, L.html.slice(0, 2), t)}
+            ${payments.guideHtml(b.id, L.html.slice(0, 2), t)}
             ${freeHelp.sectionHtml(b, { province: helpProvinceOf(b), orgs: ctx.__HELP, t, lang: L.html.slice(0, 2), today: buildDay, linkClass: "guide-link" })}
             ${detail.time ? `<section class="guide-block"><h2 class="guide-h">${L.timing}</h2><p class="detail-about">${esc(detail.time)}</p></section>` : ""}
             ${(() => { const terms = glossaryTermsFor(b); return terms.length ? `<section class="guide-block"><h2 class="guide-h">${L.abbr}</h2><dl class="guide-list">${terms.map(([a, e]) => `<div><dt><abbr title="${esc(e)}">${esc(a)}</abbr></dt><dd>${esc(e)}</dd></div>`).join("")}</dl></section>` : ""; })()}

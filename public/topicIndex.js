@@ -19,6 +19,7 @@
     "working-on-assistance": {"guideLinks":["aish","adap","bc-disability-assistance-pwd","sk-said","mb-supports-persons-disabilities","mb-eia","odsp","on-odsp-employment-supports","qc-solidarite-sociale","qc-revenu-base","nb-social-assistance","ns-income-assistance","pe-accessability-supports","pe-social-assistance","nl-income-support","cpp-disability","cdb-adult"],"anchors":{"aish":"ab","adap":"ab","bc-disability-assistance-pwd":"bc","sk-said":"sk","mb-supports-persons-disabilities":"mb","mb-eia":"mb","odsp":"on","on-odsp-employment-supports":"on","qc-solidarite-sociale":"qc","qc-revenu-base":"qc","nb-social-assistance":"nb","ns-income-assistance":"ns","pe-accessability-supports":"pe","pe-social-assistance":"pe","nl-income-support":"nl","cpp-disability":"federal","cdb-adult":"federal"},"linkText":{"en":"Working while on assistance? See the rules","fr":"Travailler en recevant une aide : voir les règles"}},
     documents: { guideLinks: [] },
     appeals: { guideLinks: [] },
+    payments: { guideLinks: [] },
   };
   // The only ids a saved tick may carry.
   const TICK_IDS = ["t4a-p","t4a-oas","t4a","t5007","t4e","medical-receipts","support-receipts","dtc-notice","last-assessment"];
@@ -95,6 +96,43 @@
     "nl-disability-benefit": "nl-benefit",
   };
 
+  // Programs with payment help (payments.js).
+  const PAYMENT_KEYS = {
+    "cpp-disability": "cpp",
+    "cpp-childrens-benefit": "cpp",
+    "cdb-adult": "cdb",
+    "child-disability-benefit": "ccb",
+    "cwb-disability": "cgeb",
+    "aish": "aish-adap",
+    "adap": "aish-adap",
+    "ab-income-support": "ab-is",
+    "fscd": "fscd",
+    "bc-disability-assistance-pwd": "bc-assistance",
+    "bc-income-assistance": "bc-assistance",
+    "bc-ppmb": "bc-assistance",
+    "sk-said": "sk-said",
+    "sk-income-support": "sk-sis",
+    "mb-eia": "mb-eia",
+    "mb-supports-persons-disabilities": "mb-mspd",
+    "odsp": "odsp",
+    "on-ontario-works": "ow",
+    "ssah": "ssah",
+    "qc-aide-sociale": "qc-aide",
+    "qc-solidarite-sociale": "qc-aide",
+    "qc-revenu-base": "qc-aide",
+    "qc-objectif-emploi": "qc-aide",
+    "qc-allocation-famille": "qc-famille",
+    "qc-supplement-enfant-handicape": "qc-famille",
+    "qc-rente-invalidite": "qc-rente",
+    "nb-social-assistance": "nb-assistance",
+    "ns-income-assistance": "ns-ia",
+    "ns-disability-support-program": "ns-dsp",
+    "pe-social-assistance": "pe-sa",
+    "pe-accessability-supports": "pe-aas",
+    "nl-income-support": "nl-is",
+    "nl-disability-benefit": "nl-db",
+  };
+
   const DOC_IDS = {
     noa: "grt-affordable-transit ottawa-equipass london-ontario-renovates windsor-affordable-pass windsor-recreation-assistance hamilton-fare-assist ottawa-hand-in-hand trillium-drug-program medical-expense-tax-credit reddeer-fee-assistance lethbridge-fee-assistance medicinehat-fair-entry strathcona-subsidy bc-fair-pharmacare bc-msp-supplementary-benefits vancouver-leisure-access surrey-leisure-access victoria-life saanich-life kamloops-arch halton-split abbotsford-prc-subsidy maple-ridge-access-pass-financial nanaimo-leap banff-access-program blackfalds-recreation-fee-assistance chestermere-community-access-program drayton-valley-recreation-fee-assistance edson-leisure-assist rocky-mountain-house-rfap strathmore-community-access-card belleville-recreation-fee-assistance chatham-kent-affordable-bus-pass cornwall-fair peterborough-recreation-subsidy campbell-river-life colwood-langford-life cranbrook-leisure-access duncan-leisure-access port-moody-leisure-access prince-rupert-recreation-access quesnel-leisure-access squamish-recreation-access brantford-recreation-subsidy high-river-community-access-program langley-leisure-access-grant nelson-rdck-leisure-access port-coquitlam-financial-assistance bc-rental-assistance-program bc-safer ab-blue-cross-non-group sk-employment-incentive sk-family-respite-intellectual-disability saskatoon-leisure-access-program saskatoon-low-income-bus-pass winnipeg-recreation-fee-assistance nb-healthy-smiles-clear-vision ns-harp ns-housing-repair-accessibility bridgewater-pro-kids ns-child-care-subsidy pe-caregiver-benefit pe-renovation-persons-disabilities pe-home-renovation-seniors pe-seniors-safe-at-home pe-out-of-province-travel pe-seniors-hearing-aid pe-seniors-independence-initiative pe-family-housing pe-seniors-housing pe-seniors-property-tax-deferral st-johns-children-recreation-subsidy st-johns-adult-recreation-subsidy quebec-equimobilite halifax-affordable-transit-pass halifax-recreation-access aish adap waterloo-ontario-renovates hvmp kelowna-recreation-assistance mission-play-pass",
     income: "brampton-activeassist toronto-fair-pass toronto-welcome-policy odsp cdb-adult canadian-dental-care-plan child-health-benefit calgary-fair-entry edmonton-fare-assistance airdrie-fair-access woodbuffalo-lift sprucegrove-low-income-transit cochrane-connect-card okotoks-fee-assistance canmore-affordable-services lloydminster-recreation-access fortsask-access bc-healthy-kids bc-raha bc-workbc-assistive-technology bc-sales-tax-credit niagara-transit-benefit-pass new-westminster-financial-assistance prince-george-lap morinville-wrap west-vancouver-recreation-financial-assistance on-child-benefit on-gains on-ontario-works on-trillium-benefit bc-family-benefit ab-sharp bc-subsidized-housing sk-income-support sk-seniors-income-plan sk-personal-care-home-benefit sk-low-income-tax-credit mb-rent-assist mb-prenatal-benefit ns-seniors-care-grant ns-seniors-property-tax-rebate ns-rent-supplement pe-home-energy-low-income pe-social-assistance nl-child-benefit nl-child-care-subsidy qc-allocation-famille qc-credit-solidarite qc-prime-travail-adaptee qc-credit-maintien-domicile",
@@ -154,5 +192,5 @@
 
   const IDS = Object.keys(META);
   const inSeason = (season, isoDay) => !!season && isoDay >= season.from && isoDay <= season.to;
-  return { META, IDS, APPEAL_KEYS, TICK_IDS, DOC_IDS, DOC_TYPES, DOC_HELP_TITLE, docTypesFor, docHelpHtml, inSeason };
+  return { META, IDS, APPEAL_KEYS, PAYMENT_KEYS, TICK_IDS, DOC_IDS, DOC_TYPES, DOC_HELP_TITLE, docTypesFor, docHelpHtml, inSeason };
 });
