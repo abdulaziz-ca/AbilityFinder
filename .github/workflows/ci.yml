@@ -19,6 +19,8 @@ on:
   workflow_dispatch:
 
 # A newer push makes an in-flight run irrelevant; don't burn minutes on it.
+# This is safe for docs pushes only because the scope job compares with the last
+# SUCCESSFUL push run, so a cancelled site change is still counted.
 concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress: true
@@ -26,10 +28,51 @@ concurrency:
 permissions:
   contents: read
 
+# Tiers: unit tests run on every change. Browsers depend on scripts/ci-scope.js:
+#   docs only (root .md files; notes, data and images under research/): none
+#   pull request: chromium
+#   push to main, or a manual run: all three (a manual run even for docs)
 jobs:
+  scope:
+    name: Choose browser tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      # To look up the last successful run.
+      actions: read
+    outputs:
+      browsers: ${{ steps.scope.outputs.browsers }}
+      base: ${{ steps.scope.outputs.base }}
+
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v4
+        with:
+          # Full history: the comparison base can be many commits back.
+          fetch-depth: 0
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '26'
+
+      # The base is the last SUCCESSFUL push run on main, not github.event.before:
+      # a docs push can cancel or follow a failed site push, and comparing with
+      # "before" would then leave that site change undeployed.
+      - name: Choose browser engines
+        id: scope
+        run: node scripts/ci-scope.js
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_BASE_SHA: ${{ github.event.pull_request.base.sha }}
+
   # Unit tests, generated-file checks and the dependency audit. No browsers.
   test:
     name: Unit tests and checks
+    needs: scope
+    # Run even if scope failed (the deploy is still skipped then).
+    if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     timeout-minutes: 20
 
@@ -78,18 +121,23 @@ jobs:
         env:
           # WHY: test/data-procedure.test.js needs a baseline commit to prove a data
           # change also moved the shared ?v=N and appended a DATA_CHANGELOG entry.
-          # Declare it from the event rather than letting the test guess from refs:
+          # Declare it rather than letting the test guess from refs:
           # on a push, actions/checkout points origin/main at the pushed commit, so
           # merge-base(HEAD, origin/main) == HEAD and that candidate is rejected. The
           # guess then survives only on leftover merged feature branches, so deleting
-          # them would silently start failing every data deploy. github.event.before
-          # is the previous tip of this ref; pull_request.base.sha is the PR base.
-          # workflow_dispatch supplies neither, so the value is empty there; the guard
+          # them would silently start failing every data deploy. On a push the value is
+          # the scope job's base, the last SUCCESSFUL push run: with github.event.before,
+          # a data change that failed this guard would pass on the next push (say a
+          # docs-only one) and be deployed. github.event.before, the previous tip of
+          # this ref, is only the fallback for when scope has no base (no earlier
+          # success, a failed lookup, or a re-run of that same commit).
+          # pull_request.base.sha is the PR base.
+          # workflow_dispatch supplies none, so the value is empty there; the guard
           # then uses HEAD's first parent, which is the right question for a manual run
           # ("what did this commit change") and is deterministic rather than a ref guess.
           # An all-zero, non-ancestor, missing, or HEAD-equal value fails closed instead
           # of guessing, because a wrong baseline passes the guard vacuously.
-          DATA_PROCEDURE_BASELINE: ${{ github.event_name == 'pull_request' && github.event.pull_request.base.sha || github.event.before }}
+          DATA_PROCEDURE_BASELINE: ${{ github.event_name == 'pull_request' && github.event.pull_request.base.sha || needs.scope.outputs.base || github.event.before }}
 
       - name: Audit production dependencies
         run: npm audit --omit=dev --audit-level=high
@@ -100,8 +148,12 @@ jobs:
   # One browser engine per job, in parallel (site audit 2026-10, D-ENGINEERING.md
   # P2-7): the single three-engine job took 19-26 minutes. fail-fast is off so one
   # engine's failure still reports the other two.
+  # The scope job picks the engines. The `if` is needed because GitHub Actions
+  # treats an empty matrix as an error.
   browser:
     name: Browser tests (${{ matrix.engine }})
+    needs: scope
+    if: needs.scope.outputs.browsers != '[]'
     runs-on: ubuntu-latest
     # See the cache-miss budget note on the install step: a miss for ONE engine is
     # well under the old three-engine arithmetic, so 45 stays generous.
@@ -109,7 +161,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        engine: [chromium, firefox, webkit]
+        engine: ${{ fromJSON(needs.scope.outputs.browsers) }}
 
     steps:
       - name: Check out the repository
@@ -128,7 +180,7 @@ jobs:
 
       # The Playwright browser binaries are not in node_modules; --with-deps also
       # pulls the system libraries each engine needs on CI. All three are required
-      # because the suite runs a Chromium/Firefox/WebKit matrix — WebKit most of
+      # before a deploy because the suite runs a Chromium/Firefox/WebKit matrix — WebKit most of
       # all, since this is a disability product whose audience skews to iOS.
       # Cached because on 2026-07-28 this download took 16m37s on one runner and the
       # job hit its 30-minute cap mid-suite and was CANCELLED. The tests were fine.
@@ -229,10 +281,12 @@ jobs:
   # deploys directly from a working tree and bypasses this gate entirely, which
   # DEPLOY.md documents as a recovery route.
   #
-  # `needs: [test, browser]` makes the deploy conditional on the full suite passing, so a red
-  # suite cannot reach production *through this workflow*.
+  # `needs: [scope, test, browser]` makes the deploy conditional on the full suite passing,
+  # so a red suite cannot reach production *through this workflow*. A skipped browser job
+  # (docs-only push) skips the deploy too. The `if` also checks that all three engines
+  # were chosen. Never add a status function that lets it run after a failed or skipped need.
   #
-  # Only the gate WIRING is provable from this repository — `needs: [test, browser]` below.
+  # Only the gate WIRING is provable from this repository — the `needs` and `if` below.
   # The other two enabling facts are owner-observed external conditions, recorded
   # in REMAINING-WORK.md, that no file here can assert: that CLOUDFLARE_API_TOKEN
   # exists as a repository secret, and that Workers Builds' git integration is
@@ -252,8 +306,13 @@ jobs:
   # ---------------------------------------------------------------------------
   deploy:
     name: Deploy to Cloudflare
-    needs: [test, browser]
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: [scope, test, browser]
+    if: >-
+      github.event_name == 'push' && github.ref == 'refs/heads/main'
+      && needs.browser.result == 'success'
+      && contains(needs.scope.outputs.browsers, '"chromium"')
+      && contains(needs.scope.outputs.browsers, '"firefox"')
+      && contains(needs.scope.outputs.browsers, '"webkit"')
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:

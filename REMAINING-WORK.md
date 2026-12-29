@@ -92,8 +92,9 @@ with fixes for what it surfaces produces an unreviewable diff and un-bisectable 
 **The gate is live and no longer advisory. Do not describe it as inert.** Earlier notes in this
 file said otherwise; they were wrong and are corrected here.
 
-`.github/workflows/ci.yml` runs `npm test` plus the full six-project Playwright matrix on every
-push to `main`, and the `deploy` job has `needs: test`, so a red suite physically cannot reach
+`.github/workflows/ci.yml` runs `npm test` on every change and the full six-project Playwright
+matrix on every push to `main` that is not docs-only (a docs-only push deploys nothing). The
+`deploy` job has `needs: [scope, test, browser]`, so a red suite physically cannot reach
 production. `CLOUDFLARE_API_TOKEN` **is** set as a repository secret, and Workers Builds **is**
 disconnected, so CI is the only path to production.
 

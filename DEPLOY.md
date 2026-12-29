@@ -42,6 +42,22 @@ git commit -m "..."
 git push origin main        # CI deploys main, but only if the suite is green
 ```
 
+CI runs in tiers (`scripts/ci-scope.js` decides). Unit tests run on every change.
+
+| Event | Browser tests | Deploys |
+|---|---|---|
+| Pull request | Chromium | No |
+| Push to `main` | Chromium, Firefox and WebKit | Yes, if everything passed |
+| Manual run | Chromium, Firefox and WebKit | No |
+| Docs only (pull request or push) | None | No |
+
+"Docs only" means every changed file is a `.md` file at the repository root, or a
+`.md`, `.json`, `.txt` or image file under `research/`. Code under `research/` is not
+docs, because tests load it. A push is compared with the last successful push run on
+`main`, not just the previous commit, both to choose browser tests and for the data
+change check. If that comparison fails, the browser tests run and the data check uses
+the previous commit.
+
 An explicit deployment is also supported:
 
 ```sh
@@ -171,7 +187,7 @@ production. Verify, then push again.
 
 1. **Confirm the release actually happened**, in whichever of the two ways it shipped.
    *Normal push to `main`:* `origin/main` matches the intended commit and the CI run for
-   that commit completed green. **A `deploy` job reporting success does not prove it
+   that commit completed green. A docs-only push is green with `deploy` skipped. **A `deploy` job reporting success does not prove it
    deployed** — it exits 0 either way, warning and skipping when the token is absent, so
    confirm against the live site rather than the job's own conclusion.
    *Direct `npx wrangler deploy` recovery:* there is no CI run and `origin/main` may not
