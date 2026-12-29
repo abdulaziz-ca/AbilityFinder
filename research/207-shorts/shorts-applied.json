@@ -12,7 +12,7 @@
   "londonMiddlesex": {
     "short": "Check that your home is in London or Middlesex County",
     "who": ["you"],
-    "reason": "Program-specific eligibility check (2026-12-29)"
+    "reason": "A nearby city or unlisted town does not establish county residence (2026-12-29)"
   },
   "waterlooHomemakingFinancial": {
     "short": "Ask the Region about the low income or social support route",
@@ -1812,9 +1812,9 @@
     "reason": "Provincial-sweep record pe-social-assistance (2026-10-17)"
   },
   "peSeniorsHearingAidRoute": {
-    "short": "Check the program's income test",
+    "short": "Check your audiogram, coverage and income",
     "who": ["you", "program"],
-    "reason": "Provincial-sweep record pe-seniors-hearing-aid (2026-10-17)"
+    "reason": "PEI checks a four-frequency average of at least 50 dB, coverage, assets and income (2026-12-29)"
   },
   "peFamilyHealthBenefitRoute": {
     "short": "Check the income limit and that you are raising a child",
@@ -2302,9 +2302,9 @@
     "reason": "Manitoba city record morden-handi-van (2026-10-18)"
   },
   "peAutismAge": {
-    "short": "Check enrolment and support needs",
+    "short": "Check preschool or school enrolment and support needs",
     "who": ["you"],
-    "reason": "School-age autism funding runs until graduation day, so age alone never refuses (2026-12-28)"
+    "reason": "Preschool or school until graduation; only the two oldest bands are ruled out (2026-12-29)"
   },
   "kelownaIncome": {
     "short": "Check Kelowna's three income routes",

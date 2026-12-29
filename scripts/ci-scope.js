@@ -46,10 +46,11 @@ function successfulRun(repository, { gh, wait }, recovery = false) {
   for (let attempt = 1; ; attempt++) {
     try {
       const runs = JSON.parse(gh(path)).workflow_runs;
-      const run = recovery ? runs.find(r => r.display_title === "Deploy main after history rewrite") : runs[0];
-      if (recovery && !run) return null;
-      if (!SHA.test(run?.head_sha || "")) throw new Error(`no valid successful ${event} run on main`);
-      return run;
+      if (!Array.isArray(runs) || runs.some(r => typeof r?.head_sha !== "string" || !SHA.test(r.head_sha))) {
+        throw new Error(`invalid ${event} run list`);
+      }
+      if (!runs.length) return null; // Verified empty history, not a failed lookup.
+      return recovery ? runs.find(r => r.display_title === "Deploy main after history rewrite") || null : runs[0];
     } catch (error) {
       if (attempt === 3) throw error;
       wait?.(attempt);
@@ -74,10 +75,10 @@ function findBase(env, tools) {
     }
   };
   const push = successfulRun(env.GITHUB_REPOSITORY, tools);
-  if (ancestor(push.head_sha)) return push.head_sha;
-  // Bridge the first push after a successful recovery. Normal pushes need only one lookup.
+  if (push && ancestor(push.head_sha)) return push.head_sha;
+  // Bridge rewritten or empty history only via a successful explicit recovery.
   const recovery = successfulRun(env.GITHUB_REPOSITORY, tools, true);
-  if (recovery && recovery.run_number > push.run_number && ancestor(recovery.head_sha)) return recovery.head_sha;
+  if (recovery && (!push || recovery.run_number > push.run_number) && ancestor(recovery.head_sha)) return recovery.head_sha;
   if (env.GITHUB_EVENT_NAME === "workflow_dispatch") return null; // Explicit reset: guard checks HEAD's parent.
   throw new Error("last successful push is not a verified ancestor of HEAD");
 }

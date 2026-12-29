@@ -134,13 +134,30 @@ test("Vancouver asks about family size and DTC instead of deciding by band", () 
 });
 
 test("London or Middlesex County includes unlisted Ontario towns, not Toronto or other provinces", () => {
-  for (const city of ["London", "Strathroy", "Other / my town isn't listed"]) {
+  const other = "Other / my town isn't listed";
+  assert.equal(E.CITIES_BY_PROVINCE.ON.at(-1), other);
+  const nearby = ["London", "Woodstock", "Stratford", "Sarnia", "Chatham-Kent", other];
+  for (const city of nearby) assert.ok(E.CITIES_BY_PROVINCE.ON.includes(city));
+  for (const city of [null, ...E.CITIES_BY_PROVINCE.ON]) {
+    if (city && !nearby.includes(city)) {
+      assert.equal(match("london-ontario-renovates", { province: "ON", city }).status, "no", city);
+      continue;
+    }
     const result = match("london-ontario-renovates", { province: "ON", city });
     assert.equal(result.status, "almost");
     assert.equal(result.needs.some(n => n.key === "londonMiddlesex"), city !== "London");
   }
   for (const [province, city] of [["ON", "Toronto"], ["BC", "Other / my town isn't listed"]])
     assert.equal(match("london-ontario-renovates", { province, city }).status, "no");
+});
+
+test('the Ontario catch-all never unlocks a city program or changes provincial matches', () => {
+  const profile = { province:'ON', city:E.CITIES_BY_PROVINCE.ON.at(-1), disabilities:['physical'], ageBand:'19to59' };
+  for (const b of E.BENEFITS.filter(b => E.benefitProvince(b) === 'ON')) {
+    const result = match(b.id, profile);
+    if (b.level === 'Ontario') assert.equal(result.status, match(b.id, {...profile, city:'London'}).status, b.id);
+    else if (b.id !== 'london-ontario-renovates') assert.equal(result.status, 'no', b.id);
+  }
 });
 
 test("PEI dental requires the card and financial test even with documentation", () => {
@@ -201,6 +218,46 @@ test("PEI hearing rebate excludes the couple ceiling and requires hardship for c
   const b = record("pe-seniors-hearing-aid");
   for (const list of [b.detail.aboutList.items, b.detail.tips]) assert.match(list.join(" "), /couples.*below \$100,000/);
   assert.match(b.eligibility.note, /financial hardship/);
+});
+
+test('PEI checks hearing loss and finances in every income band', () => {
+  for (const income of ['low','moderate','high']) {
+    const r = match('pe-seniors-hearing-aid', { province:'PE', ageBand:'65plus', disabilities:['hearing'], income });
+    assert.equal(r.status, 'almost');
+    assert.match(r.needs.find(n => n.key === 'peSeniorsHearingAidRoute').text, /audiogram.*50 dB.*coverage.*income.*assets/);
+  }
+});
+
+test('PEI child funding excludes only bands wholly past school', () => {
+  for (const ageBand of ['under6','6to11','12to15','16to17','18','19to59','60to64','65plus']) {
+    const r = match('pe-autism-funding', {province:'PE', ageBand, disabilities:['autism'], autismDiagnosis:'yes'});
+    // Preschool or school until graduation: the broad adult band still includes students.
+    assert.equal(r.status, ['60to64','65plus'].includes(ageBand) ? 'no' : 'almost', ageBand);
+  }
+});
+
+test('PEI dental distinguishes intermediate coverage from the last band', () => {
+  const tips = record('pe-dental-care').detail.tips.join(' ');
+  assert.match(tips, /over \$22,014 to \$24,215: 80%.*over \$28,618 to \$30,820: 20%/);
+});
+
+test('PEI dental assistance means financial help, not all disability services', () => {
+  const b = record('pe-dental-care');
+  assert.match(b.eligibility.items[0], /financial assistance from the Department of Social Development and Housing/);
+  assert.doesNotMatch(JSON.stringify(b), /AccessAbility Supports|disability assistance/);
+});
+
+test('Red Deer transit lists housing and income independently of recreation', () => {
+  const d = record('reddeer-fee-assistance').detail;
+  for (const list of [d.steps,d.documents]) assert.match(list.join(' '), /current tenant.*Red Deer Housing Authority.*low income cut-off/i);
+  assert.doesNotMatch(d.tips.join(' '), /one application/i);
+});
+
+test('Québec first admission requires both conditions and limits carnet credit', () => {
+  const e = record('qc-revenu-base').eligibility;
+  assert.equal(e.mode, 'all');
+  assert.match(e.items.join(' '), /^Première admission.*contraintes sévères.*solidarité sociale.*adulte.*66.*72/);
+  assert.match(e.note.items.join(' '), /Carnet.*article 48.*perdu.*solidarité sociale.*dentaires et pharmaceutiques/);
 });
 
 test("Québec readmission waives the duration once the prior barrier ends", () => {

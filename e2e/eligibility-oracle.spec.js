@@ -195,8 +195,9 @@ test.describe("eligibility oracle", () => {
     // Vancouver Leisure Access (income limit depends on family size and the Disability
     // Tax Credit), PEI Dental Care (active Health Card plus income or assistance) and
     // PEI Autism Funding (enrolment, and adult support for school-age children).
-    expect(results.filter(r => r.status === "ready")).toHaveLength(276);
-    expect(results.filter(r => r.status === "almost")).toHaveLength(187);
+    // PEI hearing aid rebate also requires a 50 dB audiogram and financial review.
+    expect(results.filter(r => r.status === "ready")).toHaveLength(275);
+    expect(results.filter(r => r.status === "almost")).toHaveLength(188);
   });
 
   test("every program's best-case persona lands on its specified outcome", async ({ page }) => {

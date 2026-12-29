@@ -268,6 +268,17 @@ test("the CLI, on a real repository, writes the output and counts both sides of 
   assert.equal(scope("c".repeat(40)), 'browsers=["chromium"]\nbase=\n', "unknown base");
 });
 
+test('empty push history needs a successful owner recovery, not a failed lookup', () => {
+  const manual = { GITHUB_EVENT_NAME: 'workflow_dispatch', GITHUB_REF: 'refs/heads/main', RECOVER_MAIN: 'true' };
+  assert.equal(decide(push, tools({ runs: [] })).release, false);
+  assert.equal(decide(manual, tools({ runs: [] })).release, true);
+  for (const runs of [null, {}, [null], [{}]]) assert.equal(decide(manual, tools({ runs })).release, false);
+  const result = decide(push, { ...tools(), gh: url => JSON.stringify({ workflow_runs: url.includes('event=push') ? [] :
+    [{ head_sha: BASE, display_title: 'Deploy main after history rewrite' }] }) });
+  assert.equal(result.release, true);
+  assert.equal(result.base, BASE);
+});
+
 // Wiring: the workflow is read as text, so no YAML library is needed.
 function workflowJobs() {
   const text = fs.readFileSync(path.join(ROOT, ".github", "workflows", "ci.yml"), "utf8")

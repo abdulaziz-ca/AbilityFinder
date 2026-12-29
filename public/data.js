@@ -102,6 +102,7 @@ const ON_CITIES = [
   "Peterborough", "Pickering", "Richmond Hill", "Sarnia", "Sault Ste. Marie",
   "St. Catharines", "Stratford", "Thunder Bay", "Timmins", "Toronto", "Vaughan",
   "Waterloo", "Welland", "Wellesley", "Whitby", "Wilmot", "Windsor", "Woolwich", "Woodstock",
+  "Other / my town isn't listed",
 ];
 /* Every province in COVERED_PROVINCES gets a key here, even when its list is still
    empty, so callers can tell "covered, no municipalities yet" from "not covered".
@@ -351,7 +352,7 @@ const BENEFIT_VALUES = {
   "pe-generic-drug": { kind: "discount", note: "Caps your cost for each eligible generic prescription." },
   "pe-catastrophic-drug": { kind: "discount", note: "Prescription costs covered after your household reaches its yearly cap." },
   "pe-family-health-benefit": { kind: "discount", note: "Full cost of approved medications covered for low-income families with children." },
-  "pe-seniors-hearing-aid": { kind: "discount", note: "Rebate toward hearing aids, covering the full cost at lower incomes." },
+  "pe-seniors-hearing-aid": { kind: "discount", note: "A hearing aid rebate. Full coverage depends on your income and other medical coverage." },
   "pe-social-assistance": { kind: "grant", note: "Monthly money for basic needs, with more help for other needs." },
   "pe-accessability-supports": { kind: "grant", note: "Funding for supports set by an assessment, plus basic-needs money through Assured Income." },
   "pe-out-of-province-travel": { kind: "discount", note: "Pays 50% or 100% of bus tickets for approved medical travel, by household income." },
@@ -5686,17 +5687,21 @@ const BENEFITS = [
         "Bridges Community Living tenants, Rental Assistance Benefit (RAB) recipients, refugees and refugee claimants may also qualify.",
         "Apply online or bring proof to a participating City recreation centre for same-day service. If an agency referred you, give staff your confirmation number.",
         "If none apply, submit a CRA Notice of Assessment online for each adult applying.",
-        "For the transit pass, apply online. Recreation approval, AISH, Alberta Income Support or the Guaranteed Income Supplement qualifies.",
+        "For transit, apply online. Recreation approval, AISH, Alberta Income Support or the Guaranteed Income Supplement qualifies.",
+        "Current tenants in the Red Deer Housing Authority Program also qualify for transit.",
+        "You can also qualify for transit under the low income cut-off.",
         "Allow up to 10 business days (recreation applications may take longer due to high volume), then buy the $34 pass.",
         "Re-apply every year — approval expires.",
       ],
       documents: [
         "Recreation: proof of benefits, housing or refugee status, an agency confirmation number or CRA assessments online",
-        "Transit: proof of recreation approval, AISH, Alberta Income Support or GIS, or a CRA Notice of Assessment",
+        "Transit: proof of recreation approval, AISH, Alberta Income Support or GIS",
+        "Or proof you are a current tenant in the Red Deer Housing Authority Program",
+        "Or proof your income meets the low income cut-off",
         "Government-issued ID, and proof of residence if your ID does not show your current Red Deer address",
       ],
       tips: [
-        "One application can cover both. Being approved for Recreation Fee Assistance is itself a way to qualify for the transit pass.",
+        "Approval for Recreation Fee Assistance qualifies you for the transit pass.",
         "Recreation funding is 'pending available funding'. Apply early in the year, not late.",
         "Sorensen Station staff will help you apply in person if the online form is hard to use.",
       ],
@@ -18829,7 +18834,7 @@ const BENEFITS = [
     "level": "Prince Edward Island",
     "category": "Health",
     "amount": "Coverage from 20% to 100%",
-    "summary": "Covers exams, fillings, extractions, limited cleanings and removable dentures for PEI residents on social or disability assistance, or whose family income is under the program's thresholds.",
+    "summary": "Help with exams, fillings, extractions, limited cleanings and removable dentures. PEI checks family income or financial assistance.",
     "note": "You must reapply every year. Cards expire on June 30.",
     "requires": [
       "pe",
@@ -18838,7 +18843,7 @@ const BENEFITS = [
     "eligibility": {
       "mode": "any",
       "items": [
-        "You get Social Assistance or Assured Income, including AccessAbility Supports.",
+        "You get financial assistance from the Department of Social Development and Housing.",
         "Your family income is within the program's financial threshold for your family size."
       ],
       "note": "You also need an active PEI Health Card."
@@ -18871,8 +18876,12 @@ const BENEFITS = [
         "Consent for Health PEI to get your financial information."
       ],
       "tips": [
+        "Use net family income from line 23600 of last year’s tax return.",
         "A one-person household at $22,014 or less gets 100% coverage.",
-        "A one-person household up to $30,820 gets 20% coverage.",
+        "One person, over $22,014 to $24,215: 80% coverage.",
+        "One person, over $24,215 to $26,417: 60% coverage.",
+        "One person, over $26,417 to $28,618: 40% coverage.",
+        "One person, over $28,618 to $30,820: 20% coverage.",
         "On Social Assistance? Its page says dental is automatic; this program says apply, so apply or ask.",
         "If you have dental insurance, use it first.",
         "You can use private dental offices or Health PEI clinics."
@@ -19108,7 +19117,7 @@ const BENEFITS = [
     "level": "Prince Edward Island",
     "category": "Health",
     "amount": "Rebate up to $6,000 per person",
-    "summary": "A rebate toward hearing aids for people 65 and older with hearing loss. Full cost is covered at lower incomes, and part of the cost above that.",
+    "summary": "Help with hearing aids for people 65 and older. PEI checks your hearing test, other coverage, income and assets.",
     "note": "Page published December 12, 2024. Hearing aids are payable once every 5 years.",
     "requires": [
       "pe",
@@ -19135,7 +19144,7 @@ const BENEFITS = [
         "items": [
           "The rebate is up to $6,000 per person.",
           "Each hearing aid can cost up to $3,000.",
-          "At or below the Market Basket Measure, the full cost is covered.",
+          "At or below the Market Basket Measure, you may get full coverage if you have no other medical coverage.",
           "Above it, couples with income below $100,000 may get partial help on a sliding scale."
         ]
       },
@@ -21931,18 +21940,26 @@ const BENEFITS = [
       "qcRevenuBaseRoute"
     ],
     "eligibility": {
-      "mode": "any",
+      "mode": "all",
       "items": [
-        "Vous avez reçu des prestations de solidarité sociale ou bénéficié du carnet de réclamation.",
-        "Un de vos parents a reçu le SEHNSE de Retraite Québec quand vous étiez mineur.",
-        "Vous résidiez au Québec et receviez une rente d'invalidité de Retraite Québec.",
-        "Vous résidiez au Québec et receviez une pension d'invalidité du Régime de pensions du Canada.",
-        "Vous résidiez au Québec et receviez une allocation d'invalidité pour anciens combattants.",
-        "Vous receviez l'équivalent de l'allocation de solidarité sociale dans une réserve."
+        "Première admission : il faut des contraintes sévères de santé.",
+        "Vous recevez des prestations du Programme de solidarité sociale à titre d’adulte.",
+        "Ces deux conditions doivent être remplies pendant au moins 66 des 72 derniers mois."
       ],
       "note": {
-        "lead": "Première admission : il faut ce statut pendant au moins 66 mois sur les 72 derniers mois.",
+        "lead": "Première admission : certains mois peuvent compter dans les 66 mois sur 72.",
         "items": [
+          "Carnet de réclamation : seuls les mois visés par l’article 48 comptent à ce titre.",
+          "Vous aviez perdu votre admissibilité à la solidarité sociale et bénéficié des services dentaires et pharmaceutiques.",
+          "Un parent a reçu pour vous le supplément pour enfant handicapé nécessitant des soins exceptionnels (SEHNSE).",
+          "Certains mois sans versement comptent aussi si votre parent aurait continué à recevoir le SEHNSE.",
+          "Le versement a cessé à cause de votre placement, de votre hébergement ou d’une aide personnelle à domicile au parent.",
+          "Si vous résidiez au Québec, ces mois peuvent aussi compter :",
+          "Vous receviez l’équivalent de la solidarité sociale du programme fédéral d’aide au revenu dans les réserves.",
+          "Vous touchiez une rente d’invalidité du Québec ou une pension d’invalidité du Canada.",
+          "Les montants pour invalidité après la retraite de ces deux régimes comptent aussi.",
+          "Vous receviez une allocation d’invalidité pour anciens combattants.",
+          "Ces mois d’invalidité ne comptent qu’une fois, à la première admission à la solidarité sociale.",
           "Réadmission : ce délai ne s’applique pas.",
           "La situation qui vous rendait inadmissible doit avoir pris fin.",
           "Vous devez avoir des contraintes sévères de santé au moment de la demande.",
@@ -21979,7 +21996,7 @@ const BENEFITS = [
         "Le programme est plus avantageux, mais vous n'êtes pas obligé d'y adhérer.",
         "Après un refus, vous pouvez continuer à recevoir la solidarité sociale si vous respectez ses critères.",
         "Transmettez les formulaires par Mon dossier, en personne ou par la poste à Services Québec.",
-        "Demandez la réadmission une fois que la situation qui vous rendait inadmissible a pris fin. Le critère des 66 mois de solidarité sociale n'est plus requis. Il faut encore avoir des contraintes sévères de santé et manquer de ressources ce mois-là.",
+        "Pour revenir, faites votre demande dès que la situation qui vous excluait du programme a pris fin.",
         "Un montant additionnel pour invalidité après la retraite compte aussi comme rente d'invalidité.",
         "Appel sans frais : 1 877 767-8773.",
         "En 2027, vous pouvez gagner 16 536 $ par année sans baisse. Au-delà, chaque dollar réduit la prestation suivante de 55 cents."

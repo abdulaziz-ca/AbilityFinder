@@ -262,6 +262,9 @@ const GATES = {
     satisfy: { set: { city: "London" } },
     violations: [
       { name: "outside London and Middlesex County", fragment: { set: { city: "Toronto" } }, expect: "no" },
+      ...[null, "Woodstock", "Stratford", "Sarnia", "Chatham-Kent"].map(city => ({
+        name: `in or near ${city || 'an unspecified town'} may mean Middlesex County`, fragment: { set: { city } }, expect: "almost",
+      })),
       { name: "could live in Middlesex County", fragment: { set: { city: "Other / my town isn't listed" } }, expect: "almost" },
     ],
   },
@@ -1289,11 +1292,7 @@ const GATES = {
     satisfy: { set: { income: "low" } },
     violations: [{ name: "moderate income: the program's own income test is not collected", fragment: { set: { income: "moderate" } }, expect: "almost" }],
   },
-  peSeniorsHearingAidRoute: {
-    evidence: "answers",
-    satisfy: { set: { income: "low" } },
-    violations: [{ name: "moderate income: the program's own income test is not collected", fragment: { set: { income: "moderate" } }, expect: "almost" }],
-  },
+  peSeniorsHearingAidRoute: external("PEI requires a four-frequency average of at least 50 dB and checks coverage, assets and income."),
   peFamilyHealthBenefitRoute: {
     evidence: "answers",
     satisfy: { set: { income: "low", ageBand: "6to11" } },
@@ -1338,7 +1337,12 @@ const GATES = {
   // Autism Service; school-age children (until graduation day) must be in school
   // and need adult support outside it. The wizard asks none of this, so no age
   // answer meets or refuses the gate.
-  peAutismAge: external("PEI requires Early Years enrolment or school enrolment until graduation with adult support outside school."),
+  peAutismAge: {
+    ...external("PEI funds preschool or school-age children until graduation, with enrolment and support needs to confirm."),
+    violations: ["60to64", "65plus"].map(ageBand => ({
+      name: `${ageBand} is outside both child streams`, fragment: { set: { ageBand } }, expect: "no",
+    })),
+  },
   peAutismFundingRoute: {
     evidence: "answers",
     satisfy: { set: { autismDiagnosis: "yes" } },
@@ -2329,7 +2333,8 @@ const PROGRAM_BEST_CASE = {
   "pe-out-of-province-travel":                     "ready",
   "pe-accessability-supports":                     "ready",
   "pe-social-assistance":                          "ready",
-  "pe-seniors-hearing-aid":                        "ready",
+  // PEI requires an audiogram averaging at least 50 dB; income alone cannot qualify.
+  "pe-seniors-hearing-aid":                        "almost",
   "pe-family-health-benefit":                      "ready",
   "pe-catastrophic-drug":                          "ready",
   "pe-generic-drug":                               "ready",

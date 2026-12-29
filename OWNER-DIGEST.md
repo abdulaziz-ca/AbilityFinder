@@ -6,6 +6,24 @@ Each entry: **Shipped** (commit + live version) · **Verified how** · **Decisio
 
 > Dates corrected 2026-10-16: earlier headings counted work sessions as days and ran ahead of the calendar. They now follow the real commit dates.
 
+## 2026-12-29 — Fixes from the Codex review of v263 (`?v=264`)
+
+### Shipped
+- **Ontario small towns:** the town question now has "Other / my town isn't listed", like every other province. This also makes
+  the London home repair fix work for people in Middlesex County.
+- **PEI:** hearing aid help asks for the hearing test, dental lists all five coverage levels, and autism funding is no longer
+  shown to people aged 60 or older.
+- **Québec basic income** and **Red Deer transit** say who qualifies more exactly.
+- **Backup:** a damaged file can no longer freeze the page. If a restore fails, your data stays as it was.
+- **Calendar date button:** the label is in the page language, and the next step is read out loud.
+- **Official-page checks** catch swapped amounts and renamed fold-out headings. **Publishing** can recover if run history is empty.
+
+### Verified how
+- All 12 findings were fixed, each with a test. 431 unit tests and 459 Chromium and worker tests passed.
+
+### Still open
+- No native French review and no screen reader test.
+
 ## 2026-12-29 — Fixes from the Codex reviews of v258 to v262 (`?v=263`)
 
 ### Shipped
@@ -26,7 +44,7 @@ Each entry: **Shipped** (commit + live version) · **Verified how** · **Decisio
 - Two Kelowna findings were left alone. They come from how the whole site treats "low income" and "permanent resident".
 
 ### Still open
-- Codex ran out of usage partway, so a Claude worker finished the app fixes. Codex has not reviewed v263.
+- Codex ran out of usage partway, so a Claude worker finished the app fixes. Codex reviewed v263 later that day (see v264).
 - No native French review of the new wording, and no screen reader test.
 
 ## 2026-12-29 — Tax credit changes guide and a real search demo (`?v=262`)

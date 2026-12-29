@@ -104,6 +104,7 @@ const ON_CITIES = [
   "Peterborough", "Pickering", "Richmond Hill", "Sarnia", "Sault Ste. Marie",
   "St. Catharines", "Stratford", "Thunder Bay", "Timmins", "Toronto", "Vaughan",
   "Waterloo", "Welland", "Wellesley", "Whitby", "Wilmot", "Windsor", "Woolwich", "Woodstock",
+  "Other / my town isn't listed",
 ];
 /* Every province in COVERED_PROVINCES gets a key here, even when its list is still
    empty, so callers can tell "covered, no municipalities yet" from "not covered".
@@ -353,7 +354,7 @@ const BENEFIT_VALUES = {
   "pe-generic-drug": { kind: "discount", note: "Caps your cost for each eligible generic prescription." },
   "pe-catastrophic-drug": { kind: "discount", note: "Prescription costs covered after your household reaches its yearly cap." },
   "pe-family-health-benefit": { kind: "discount", note: "Full cost of approved medications covered for low-income families with children." },
-  "pe-seniors-hearing-aid": { kind: "discount", note: "Rebate toward hearing aids, covering the full cost at lower incomes." },
+  "pe-seniors-hearing-aid": { kind: "discount", note: "A hearing aid rebate. Full coverage depends on your income and other medical coverage." },
   "pe-social-assistance": { kind: "grant", note: "Monthly money for basic needs, with more help for other needs." },
   "pe-accessability-supports": { kind: "grant", note: "Funding for supports set by an assessment, plus basic-needs money through Assured Income." },
   "pe-out-of-province-travel": { kind: "discount", note: "Pays 50% or 100% of bus tickets for approved medical travel, by household income." },

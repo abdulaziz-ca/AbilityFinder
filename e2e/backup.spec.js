@@ -33,6 +33,35 @@ async function download(page, protectedFile = true) {
   return fs.readFile(await d.path());
 }
 
+test('null multi-selects are reported and restored as empty lists', async ({ page }) => {
+  await seed(page);
+  const backup = JSON.parse(await download(page, false));
+  const fields = ['disabilities','situation','functionalNeeds','circumstances','receives'];
+  for (const key of fields) backup.data.answers[key] = null;
+  await page.setInputFiles('#backupFile', file(Buffer.from(JSON.stringify(backup))));
+  await expect(page.locator('#counts li').last()).toHaveText('answers');
+  await page.click('#replaceFile');
+  await expect(page.locator('.backup-confirm')).toBeVisible();
+  for (const key of fields) expect(await page.evaluate(k => answers[k], key)).toEqual([]);
+});
+
+test('failed replacement rolls back and leaves the file picker usable', async ({ page }) => {
+  await seed(page);
+  const backup = JSON.parse(await download(page, false));
+  backup.data.answers.income = 'high';
+  await page.setInputFiles('#backupFile', file(Buffer.from(JSON.stringify(backup))));
+  await page.evaluate(() => {
+    const apply = applyRestored;
+    applyRestored = data => { apply(data); if (data.answers.income === 'high') throw Error('apply failed'); };
+  });
+  await page.click('#replaceFile');
+  await expect(page.locator('#openError')).toContainText('could not restore');
+  await expect(page.locator('#openError')).toBeFocused();
+  expect(await page.evaluate(() => answers.income)).toBe('low');
+  await page.locator('#backupFile').focus();
+  await expect(page.locator('#backupFile')).toBeFocused();
+});
+
 test("protected download moves to a clean browser; consent stays behind; no uploads", async ({ page, browser, baseURL }) => {
   const requests = [];
   const record = r => requests.push({ url: r.url(), method: r.method(), body: r.postData(), headers: r.headers() });

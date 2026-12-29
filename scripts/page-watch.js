@@ -172,18 +172,49 @@ function findAll(node, test, found = []) {
   return found;
 }
 
-function render(node, out) {
+function render(node, out, legacy = false, inHeading = false) {
+  // A term can own several definitions. Keep each pair on one line so
+  // multiset comparison ignores group order but catches reassigned values.
+  let terms = [], hadValue = false;
+  const inline = child => {
+    const parts = [];
+    render(child, parts, false, inHeading);
+    return parts.join('').replace(/\0h[1-6]/g, '').replace(/\s+/g, ' ').trim();
+  };
   for (const child of node.children) {
     if (typeof child === 'string') {
       out.push(node.name === 'pre' ? child : child.replace(/\s+/g, ' '));
       continue;
     }
-    if (DROP.has(child.name) || DROP_ROLES.has(roleOf(child))) continue;
+    const label = !legacy && inHeading && child.name === 'button';
+    if ((!label && DROP.has(child.name)) || DROP_ROLES.has(roleOf(child))) continue;
+    if (!legacy && child.name === 'dt') {
+      if (hadValue) terms = [];
+      hadValue = false;
+      terms.push(inline(child));
+    }
+    if (!legacy && child.name === 'dd' && terms.length) {
+      hadValue = true;
+      const term = terms.join(' / ').replace(/:$/, '');
+      const value = inline(child);
+      // Keep volatile date metadata in the two-line form cleanLines recognises.
+      if (DATE_LABEL.test(term) && TIMESTAMP.test(value)) out.push('\n', value, '\n');
+      else out.push('\n', term, ': ', value, '\n');
+      continue;
+    }
+    if (!legacy && child.name === 'tr') {
+      const cells = child.children.filter(c => c.name === 'td' || c.name === 'th');
+      if (cells.length > 1 && cells[0].name === 'th' && cells.slice(1).every(c => c.name === 'td')) {
+        // Preserve column order and flatten nested paragraphs within each cell.
+        out.push('\n', cells.map(inline).join(' '), '\n');
+        continue;
+      }
+    }
     const block = BLOCK.has(child.name);
     if (block) out.push('\n');
     if (/^h[1-6]$/.test(child.name)) out.push(`\0${child.name}\n`);
     if (child.name === 'td' || child.name === 'th') out.push(' ');
-    render(child, out);
+    render(child, out, legacy, inHeading || /^h[1-6]$/.test(child.name));
     if (child.name === 'td' || child.name === 'th') out.push(' ');
     if (block) out.push('\n');
   }
@@ -246,7 +277,7 @@ function extractLines(html, now = Date.now(), page = {}) {
   let roots = findAll(tree, n => n.name === 'main' || roleOf(n) === 'main');
   const read = nodes => {
     const out = [];
-    for (const n of nodes) { render(n, out); out.push('\n'); }
+    for (const n of nodes) { render(n, out, page.legacy); out.push('\n'); }
     page.headings = {};
     return cleanLines(decodeEntities(out.join('')), now, page.headings);
   };
@@ -348,7 +379,7 @@ async function readCapped(response) {
 const failure = (status, reason) => ({ status, reason });
 
 /** One plain GET (plus redirects). Never retried. Returns ok | blocked | thin | error. */
-async function fetchPage(url, { fetch, throttle, now, pdfText }) {
+async function fetchPage(url, { fetch, throttle, now, pdfText, migrate }) {
   let current = url;
   try {
     for (let hop = 0; hop <= MAX_REDIRECTS; hop++) {
@@ -373,7 +404,7 @@ async function fetchPage(url, { fetch, throttle, now, pdfText }) {
       });
       if (step.redirect) { current = step.redirect; continue; }
       if (step.status) return step;
-      return await readPage(url, current, step, { now, pdfText });
+      return await readPage(url, current, step, { now, pdfText, migrate });
     }
     return failure('error', 'too many redirects');
   } catch (error) {
@@ -382,7 +413,7 @@ async function fetchPage(url, { fetch, throttle, now, pdfText }) {
   }
 }
 
-async function readPage(url, finalUrl, { bytes, contentType }, { now, pdfText }) {
+async function readPage(url, finalUrl, { bytes, contentType }, { now, pdfText, migrate }) {
   const type = contentType.split(';')[0].trim().toLowerCase();
   const page = { status: 'ok', contentType: type };
   if (finalUrl !== url) page.finalUrl = finalUrl;
@@ -399,7 +430,17 @@ async function readPage(url, finalUrl, { bytes, contentType }, { now, pdfText })
     }
   } else {
     const html = decodeBody(bytes, contentType);
-    page.lines = /text\/plain/.test(type) ? cleanLines(html, now()) : extractLines(html, now(), page);
+    const timestamp = now();
+    page.lines = /text\/plain/.test(type) ? cleanLines(html, timestamp) : extractLines(html, timestamp, page);
+    // Old hashes cannot recover term/value associations or discarded labels.
+    // Replay the former renderer on the SAME response once. Only an exact
+    // match under the old comparison permits a silent upgrade.
+    if (migrate && page.headings) {
+      const old = { legacy: true };
+      old.lines = extractLines(html, timestamp, old);
+      old.facts = extractFacts(old.lines);
+      page.previousFormat = summarise(old);
+    }
     const text = page.lines.join(' ');
     const title = html.match(/<title[^>]*>([\s\S]*?)<\/title>/i)?.[1] || '';
     // A block page is short AND carries a known marker. A long page that mentions captcha is a real page.
@@ -432,6 +473,7 @@ function summarise(page) {
   if (page.byteHash) out.byteHash = page.byteHash;
   out.textHash = sha(page.lines.join('\n'));
   out.lines = page.lines.map(lineHash);
+  if (page.headings && !page.legacy) out.format = 2;
   out.headings = page.headings || {}; // line index -> level; no heading text stored
   out.facts = page.facts;
   return out;
@@ -471,7 +513,7 @@ function compare(entry, latest) {
 
 /* ---------- Storage ---------- */
 
-const ENTRY_ORDER = ['status', 'reason', 'firstSeen', 'checked', 'contentType', 'finalUrl', 'ids', 'mode', 'byteHash', 'textHash', 'lines', 'headings', 'facts', 'pending', 'change'];
+const ENTRY_ORDER = ['status', 'reason', 'firstSeen', 'checked', 'contentType', 'finalUrl', 'ids', 'mode', 'byteHash', 'textHash', 'format', 'lines', 'headings', 'facts', 'pending', 'change'];
 const ordered = entry => Object.fromEntries(ENTRY_ORDER.filter(k => entry[k] !== undefined).map(k => [k, entry[k]]));
 
 function writeAtomic(file, content) {
@@ -614,7 +656,7 @@ function accept(urls, store, tokens) {
     const entry = urls[url];
     if (!entry.change) continue;
     const { latest } = entry.change;
-    for (const key of ['contentType', 'finalUrl', 'mode', 'byteHash', 'textHash', 'lines', 'headings', 'facts']) {
+    for (const key of ['contentType', 'finalUrl', 'mode', 'byteHash', 'textHash', 'format', 'lines', 'headings', 'facts']) {
       if (latest[key] === undefined) delete entry[key]; else entry[key] = latest[key];
     }
     delete entry.change;
@@ -691,7 +733,12 @@ async function runWatch({ rootDir = ROOT, only = null, accept: toAccept = null, 
   }
 
   const throttle = createThrottle({ now, sleep });
-  const get = url => fetchPage(url, { fetch, throttle, now, pdfText });
+  const get = url => fetchPage(url, { fetch, throttle, now, pdfText,
+    migrate: urls[url]?.textHash && !urls[url].format && !urls[url].mode });
+  const compareAccepted = (entry, page) => {
+    if (page.previousFormat && !compare(entry, page.previousFormat)) return null;
+    return compare(entry, summarise(page));
+  };
   // One queue per host, biggest first, up to ten hosts at a time.
   const eachByHost = async (list, task) => {
     const groups = new Map();
@@ -714,7 +761,7 @@ async function runWatch({ rootDir = ROOT, only = null, accept: toAccept = null, 
   const candidates = wanted.filter(url => {
     const entry = urls[url], page = pages.get(url);
     if (!entry?.textHash || page.status !== 'ok') return false;
-    return entry.pending || entry.change || compare(entry, summarise(page));
+    return entry.pending || entry.change || compareAccepted(entry, page);
   });
   await eachByHost(candidates, async url => {
     const first = pages.get(url), second = await get(url);
@@ -755,10 +802,10 @@ async function runWatch({ rootDir = ROOT, only = null, accept: toAccept = null, 
       counts.new++;
       continue;
     }
-    const diff = compare(entry, latest);
+    const diff = compareAccepted(entry, page);
     if (!diff) {
-      if (!entry.headings && !entry.mode && !latest.mode) {
-        Object.assign(entry, { lines: latest.lines, headings: latest.headings, textHash: latest.textHash });
+      if ((!entry.headings || page.previousFormat) && !entry.mode && !latest.mode) {
+        Object.assign(entry, latest);
         store.writeText(url, page.lines, false);
       }
       delete entry.change;

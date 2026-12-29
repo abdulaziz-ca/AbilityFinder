@@ -30,13 +30,16 @@ test('annotated changelog batches have known ids, allowed kinds, neutral short s
     }
     count++;
   }
-  assert.equal(count, 23);
+  assert.equal(count, 24);
   assert.equal(watermark, previous);
 });
 
 test('initial batches and Kelowna follow release order and only applied fixes are annotated', () => {
   const released = [...entries].reverse().filter(entry => entry.revision);
-  assert.deepEqual(Array.from(released, entry => entry.revision), Array.from({length: 23}, (_, i) => i + 1));
+  assert.deepEqual(Array.from(released, entry => entry.revision), Array.from({length: 24}, (_, i) => i + 1));
+  assert.deepEqual(Array.from(released[23].changes, change => change.recordId).sort(), [
+    'london-ontario-renovates', 'pe-autism-funding', 'pe-dental-care', 'pe-seniors-hearing-aid', 'qc-revenu-base', 'reddeer-fee-assistance',
+  ]);
   assert.deepEqual(Array.from(released[22].changes, change => change.recordId).sort(), [
     'bc-nursing-support-services', 'london-ontario-renovates', 'pe-autism-funding', 'pe-children-complex-needs',
     'pe-dental-care', 'pe-seniors-hearing-aid', 'qc-revenu-base', 'qc-services-dentaires',

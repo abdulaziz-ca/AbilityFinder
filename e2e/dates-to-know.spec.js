@@ -36,6 +36,17 @@ test.describe('Dates to know', () => {
     await expect(page.locator('.detail .dates-to-know')).toContainText('Applications close');
   });
 
+  test('French Passport date announces the import step and updates its name', async ({page}) => {
+    await openProfile(page, profile());
+    await page.evaluate(() => { LANG = 'fr'; applyStaticI18n(); setState('detail', { detailId:'passport-program' }); });
+    const button = page.locator('[data-date-program="passport-program"]');
+    await expect(button).toHaveAccessibleName(/Ajouter au calendrier.*Passport.*31 mars 2027/i);
+    await Promise.all([page.waitForEvent('download'), button.click()]);
+    const message = 'Fichier téléchargé. Ouvrez le fichier .ics pour ajouter la date à votre calendrier.';
+    await expect(button).toHaveAccessibleName(message);
+    await expect(page.locator('#routeLive')).toHaveText(message);
+  });
+
   test('after closing day London hides the deadline but qualifies the expected reopening', async ({page}) => {
     await openProfile(page, profile(), '2026-10-31T12:00:00-04:00');
     const block=page.locator('.dates-to-know').first();

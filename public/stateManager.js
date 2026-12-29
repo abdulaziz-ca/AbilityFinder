@@ -96,10 +96,10 @@
   }
 
   function answerValueIsValid(key, value) {
-    if (value === null) return true;
     if (key === "disabilities" || key === "situation" || key === "functionalNeeds" || key === "circumstances" || key === "receives") {
       return Array.isArray(value) && value.every((item) => typeof item === "string");
     }
+    if (value === null) return true;
     if (key === "onsetBefore18" || key === "canWalkFar" || key === "citizenPR") {
       return typeof value === "boolean";
     }

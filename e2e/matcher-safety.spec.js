@@ -106,6 +106,35 @@ test("batch two: HATC known answers satisfy only their listed checks", async ({ 
   }
 });
 
+test('Ontario town choices preserve county checks and survive restore', async ({page}) => {
+  await gotoReadyApp(page);
+  await page.evaluate(model => {
+    answers = { ...BLANK(), ...model };
+    setState('wizard', { stepIndex: visibleSteps().findIndex(s => s.id === 'city') });
+  }, answerModel({province:'ON', city:null, disabilities:['physical']}));
+  const other = "Other / my town isn't listed";
+  await expect(page.locator('#selInput option').last()).toHaveText(other);
+  for (const city of ['London','Toronto','Woodstock','Stratford','Sarnia','Chatham-Kent',other]) {
+    await page.selectOption('#selInput', city);
+    await page.click('#next');
+    const result = await page.evaluate(() => {
+      const check = id => evaluate(BENEFITS.find(b => b.id === id), {});
+      const london = check('london-ontario-renovates');
+      return { restored: restoreSnapshot(persistentState()).answers.city, london: london.status,
+        ask: london.needs.some(n => n.key === 'londonMiddlesex'), note: localCoverageNote(),
+        ottawa: check('ottawa-equipass').status, provincial: check('on-ontario-works').status };
+    });
+    expect(result.restored).toBe(city);
+    expect(result.london).toBe(city === 'Toronto' ? 'no' : 'almost');
+    if (city !== 'Toronto') expect(result.ask).toBe(city !== 'London');
+    if (city === other) {
+      expect(result.note).toBe('');
+      expect(result.ottawa).toBe('no');
+      expect(result.provincial).not.toBe('no');
+    } else await page.evaluate(() => setState('wizard', { stepIndex: visibleSteps().findIndex(s => s.id === 'city') }));
+  }
+});
+
 function answerModel(overrides = {}) {
   return {
     forWho: "self",

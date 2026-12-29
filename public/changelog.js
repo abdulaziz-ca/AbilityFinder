@@ -1,5 +1,16 @@
 /* Public record of material catalog and guide changes. Keep newest entries first. */
 const DATA_CHANGELOG = [
+  { date: "2026-12-29", text: "We corrected local eligibility checks and clarified program rules in four provinces.",
+    revision: 24,
+    changes: [
+      { recordId: "london-ontario-renovates", kind: "rule", summary: "Kept the county check open for unlisted towns and places near Middlesex County." },
+      { recordId: "pe-seniors-hearing-aid", kind: "rule", summary: "Ask about the hearing test, other coverage, income and assets before counting on a rebate." },
+      { recordId: "pe-dental-care", kind: "rule", summary: "Clarified the financial assistance route and the coverage bands for one person." },
+      { recordId: "qc-revenu-base", kind: "rule", summary: "Précisé les conditions de première admission et les mois qui peuvent compter." },
+      { recordId: "reddeer-fee-assistance", kind: "application", summary: "Added the housing and low income routes to the transit checklist." },
+      { recordId: "pe-autism-funding", kind: "rule", summary: "Limited the school enrolment check to age groups that could include students up to graduation." },
+    ],
+  },
   { date: "2026-12-29", text: "We corrected program rules and application steps in five provinces.",
     revision: 23,
     changes: [

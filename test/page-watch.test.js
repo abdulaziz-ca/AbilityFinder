@@ -220,6 +220,58 @@ test('legacy unstable hashes and facts no longer hide amounts or dates', async t
   assert.equal(w.baseline()[A].change.linesAdded.length, 2);
 });
 
+test('binds each definition and simple row to its label, not list order', async t => {
+  for (const pair of [
+    (k,v) => `<dt>${k}</dt><dd><p>${v}</p></dd>`,
+    (k,v) => `<tr><th>${k}</th><td><p>${v}</p></td></tr>`,
+  ]) {
+    const w = world(t);
+    const rates = body => fixture.replace('</main>', `<h2>Rates</h2>${body}</main>`);
+    w.state.site[A] = rates(pair('Single','$100') + pair('Couple','$200'));
+    await w.run();
+    w.state.site[A] = rates(pair('Couple','$200') + pair('Single','$100'));
+    assert.equal((await w.run()).counts.same, 1);
+    w.state.site[A] = rates(pair('Single','$200') + pair('Couple','$100'));
+    assert.equal((await w.run()).counts.changed, 1);
+  }
+});
+
+test('migration compares old definition hashes before learning the new pairs', async t => {
+  const w = world(t);
+  const base = fixture.replace('</main>', '<h2>Rates</h2><p>Single</p><p>$100</p><p>Couple</p><p>$200</p></main>');
+  w.state.site[A] = base;
+  await w.run();
+  const urls = w.baseline();
+  delete urls[A].format;
+  fs.writeFileSync(w.file('baseline.json'), JSON.stringify({ urls }));
+  const rates = base.replace(/<p>Single<\/p>.*<p>\$200<\/p>/, '<dl><dt>Single</dt><dd>$100</dd><dt>Couple</dt><dd>$200</dd></dl>');
+  w.state.site[A] = rates.replace('$100', '$110');
+  assert.equal((await w.run()).counts.changed, 1);
+  assert.equal(w.baseline()[A].format, undefined);
+  w.state.site[A] = rates;
+  assert.equal((await w.run()).counts.same, 1);
+  assert.equal(w.baseline()[A].format, 2);
+  w.state.site[A] = rates.replace('$100', '$200').replace('Couple</dt><dd>$200', 'Couple</dt><dd>$100');
+  assert.equal((await w.run()).counts.changed, 1);
+});
+
+test('old renderer upgrades quietly, then accordion labels but not controls count', async t => {
+  const w = world(t);
+  const page = (heading, control) => fixture.replace('</main>', `<h2>${heading}</h2><p>Travel</p><button>${control}</button></main>`);
+  w.state.site[A] = page('', 'Print'); // old renderer dropped the entire button
+  await w.run();
+  const urls = w.baseline();
+  delete urls[A].format;
+  fs.writeFileSync(w.file('baseline.json'), JSON.stringify({ urls }));
+  w.state.site[A] = page('<button>Eligible expenses</button>', 'Print');
+  assert.equal((await w.run()).counts.same, 1);
+  assert.equal(w.baseline()[A].format, 2);
+  w.state.site[A] = page('<button>Eligible expenses</button>', 'Share');
+  assert.equal((await w.run()).counts.same, 1);
+  w.state.site[A] = page('<button>Excluded expenses</button>', 'Share');
+  assert.equal((await w.run()).counts.changed, 1);
+});
+
 test('legacy plain hashes upgrade quietly, then heading swaps but not list order are reported', async t => {
   const w = world(t);
   const section = (a, b) => fixture.replace('</main>', `<h2>Eligible</h2>${a}<h2>Excluded</h2>${b}</main>`);

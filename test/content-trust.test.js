@@ -73,38 +73,14 @@ test('changelog is newest-first, has no future dates, and October review count m
   const ctx = context();
   vm.runInContext(fs.readFileSync('public/changelog.js', 'utf8') + '\nglobalThis.entries = DATA_CHANGELOG;', ctx);
   assert.equal(ctx.entries[0].date, '2026-12-29');
-  assert.equal(ctx.entries[0].revision, 23);
-  // Entry 1 is the new-page note: no record changed, so it has no revision.
   assert.equal(ctx.entries[1].date, '2026-12-29');
-  assert.equal(ctx.entries[1].revision, undefined);
-  assert.equal(ctx.entries[2].date, '2026-12-28');
-  assert.equal(ctx.entries[2].revision, 22);
-  assert.equal(ctx.entries[3].date, '2026-12-28');
-  assert.equal(ctx.entries[3].revision, 21);
-  assert.equal(ctx.entries[4].date, '2026-12-28');
-  assert.equal(ctx.entries[4].revision, 20);
-  assert.equal(ctx.entries[5].date, '2026-12-28');
-  assert.equal(ctx.entries[5].revision, 19);
-  assert.equal(ctx.entries[6].date, '2026-12-28');
-  assert.equal(ctx.entries[7].date, '2026-12-28');
-  assert.equal(ctx.entries[8].date, '2026-12-28');
-  assert.equal(ctx.entries[9].date, '2026-12-28');
-  assert.equal(ctx.entries[10].date, '2026-12-28');
-  assert.equal(ctx.entries[11].date, '2026-12-28');
-  assert.equal(ctx.entries[12].date, '2026-12-28');
-  assert.equal(ctx.entries[13].date, '2026-12-28');
-  assert.equal(ctx.entries[14].date, '2026-12-28');
-  assert.equal(ctx.entries[15].date, '2026-12-28');
-  assert.equal(ctx.entries[16].date, '2026-12-28');
-  assert.equal(ctx.entries[17].date, '2026-10-22');
-  assert.equal(ctx.entries[6].revision, undefined);
-  assert.equal(ctx.entries[7].revision, undefined);
-  assert.equal(ctx.entries[8].revision, undefined);
-  assert.equal(ctx.entries[9].revision, 18);
-  assert.equal(ctx.entries[10].revision, undefined);
-  assert.equal(ctx.entries[11].revision, 17);
-  assert.equal(ctx.entries[12].revision, undefined);
-  assert.equal(ctx.entries[13].revision, 16);
+  assert.equal(ctx.entries[2].date, '2026-12-29');
+  for (let i = 3; i <= 17; i++) assert.equal(ctx.entries[i].date, '2026-12-28');
+  assert.equal(ctx.entries[18].date, '2026-10-22');
+  // New-page notes have no record revision.
+  assert.deepEqual(Array.from(ctx.entries.slice(0, 15), e => e.revision), [
+    24, 23, undefined, 22, 21, 20, 19, undefined, undefined, undefined, 18, undefined, 17, undefined, 16,
+  ]);
   for (let i = 0; i < ctx.entries.length; i++) {
     assert.ok(ctx.entries[i].date <= '2026-12-29');
     if (i) assert.ok(ctx.entries[i-1].date >= ctx.entries[i].date, ctx.entries[i].text);

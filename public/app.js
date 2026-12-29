@@ -1883,11 +1883,11 @@ const REQS = {
     unmet: "You are 18 or older and your income cannot cover the basic costs of living.",
   },
   peSeniorsHearingAidRoute: {
-    short: "Check the program's income test",
+    short: "Check your audiogram, coverage and income",
     who: ["you", "program"],
-    met: () => lowIncome(),
+    met: () => false,
     fixed: false,
-    unmet: "You are 65 or older; lower income gets the full cost covered, higher income a part.",
+    unmet: "PEI checks your audiogram (average of 50 dB or more across four pitches), other coverage, income and assets.",
   },
   peFamilyHealthBenefitRoute: {
     short: "Check the income limit and that you are raising a child",
@@ -1939,10 +1939,11 @@ const REQS = {
     unmet: "You have a child aged 12 or under and your income and needs support a subsidy.",
   },
   peAutismAge: {
-    short: "Check enrolment and support needs",
+    short: "Check preschool or school enrolment and support needs",
     who: ["you"],
     met: () => false,
-    fixed: false,
+    // School funding runs until graduation. The broad adult band includes students.
+    fixed: () => ageIn("60to64", "65plus"),
     unmet: "Enrol in the Early Years Autism Service, or be in school until graduation and need adult help outside school hours.",
   },
   peAutismFundingRoute: {
@@ -3590,8 +3591,10 @@ const REQS = {
   londonMiddlesex: {
     short: "Check that your home is in London or Middlesex County",
     who: ["you"],
-    met: () => answers.city === "London",
-    fixed: () => ON_CITIES.includes(answers.city),
+    met: () => answers.province === "ON" && answers.city === "London",
+    // The wizard asks where you live in or near, not which county owns the address.
+    fixed: () => answers.province !== "ON" || (ON_CITIES.includes(answers.city) &&
+      !["Other / my town isn't listed", "Woodstock", "Stratford", "Sarnia", "Chatham-Kent"].includes(answers.city)),
     unmet: "Your main home must be in London or Middlesex County.",
   },
   londonRenovatesEligibility: {
@@ -7690,11 +7693,28 @@ function wireBackup() {
     if (pending?.restored !== next || !root.isConnected || view !== "backup") return;
     pending = null;
     root.inert = true;
-    picker.value = "";
-    resetAskConversation(true);
-    applyRestored(next);
-    view = ids.length ? "applications" : "landing";
-    const saved = await saveState(true);
+    let previous, saved;
+    try {
+      previous = restoreSnapshot(persistentState());
+      picker.value = "";
+      applyRestored(next);
+      view = ids.length ? "applications" : "landing";
+      resetAskConversation(true);
+      saved = await saveState(true);
+    } catch {
+      try {
+        if (previous) applyRestored(previous);
+      } catch {
+        // Even if the same UI hook fails on rollback, leave the file picker usable.
+      }
+      view = "backup";
+      root.inert = false;
+      discard();
+      error("openError", "applyError");
+      return;
+    } finally {
+      root.inert = false;
+    }
     if (!saved && AbilityFinderDB.lastWriteConflict) return;
     applyStaticI18n();
     applyA11y();
@@ -8514,7 +8534,7 @@ function renderBenefitDates(benefits, options = {}) {
       const A = recAttr(b);
       const expected = entry.expected && !/expect/i.test(entry.label) ? ` ${t("dates.expected")}` : "";
       const action = benefitDateCalendarEligible(entry) && !options.noCalendar
-        ? `<button class="tool-btn date-calendar" type="button" data-date-program="${reqEscape(b.id)}" data-date-index="${index}" aria-label="${reqEscape(`Add ${b.name} ${entry.label.toLowerCase()} to calendar`)}">${icon("clock")}${t("dates.add")}</button>`
+        ? `<button class="tool-btn date-calendar" type="button" data-date-program="${reqEscape(b.id)}" data-date-index="${index}" aria-label="${reqEscape(t("dates.addLabel").replace("{name}", b.name).replace("{date}", LANG === "fr" ? appsDay(entry.date) : entry.label.toLowerCase()))}">${icon("clock")}${t("dates.add")}</button>`
         : `<p class="date-not-final">${t("dates.notFinal")}</p>`;
       return `<li><p class="date-when">${reqEscape(formatBenefitDate(entry))}</p><h3${A}>${reqEscape(entry.label)}${expected}</h3><p><span${A}>${reqEscape(b.name)}</span> — ${guideLink(b)}</p><p${A}>${reqEscape(entry.text)}</p>${action}</li>`;
     }).join("")}</ul></div>
@@ -9549,7 +9569,9 @@ function wireBenefitDateButtons(root = document) {
   root.querySelectorAll(".date-calendar").forEach((button) => button.addEventListener("click", () => {
     if (downloadBenefitDate(button.dataset.dateProgram, Number(button.dataset.dateIndex))) {
       button.classList.add("done");
+      button.removeAttribute("aria-label");
       button.innerHTML = `${icon("check")} ${t("dates.downloaded")}`;
+      appsAnnounce(t("dates.downloaded"));
     }
   }));
 }
