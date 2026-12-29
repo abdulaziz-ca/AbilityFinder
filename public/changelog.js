@@ -1,5 +1,14 @@
 /* Public record of material catalog and guide changes. Keep newest entries first. */
 const DATA_CHANGELOG = [
+  { date: "2026-12-28", text: "We corrected an hourly rate and replaced links that no longer opened.",
+    revision: 20,
+    changes: [
+      { recordId: "bc-csil", kind: "amount", summary: "The approved hourly rate was updated." },
+      { recordId: "squamish-recreation-access", kind: "application", summary: "Replaced a dead form link and updated income limits and documents." },
+      { recordId: "pe-dental-care", kind: "application", summary: "Replaced a dead brochure link and added application and renewal rules." },
+      { recordId: "ab-service-dog-id-card", kind: "application", summary: "The online portal did not open, so ask for a form by phone." },
+    ],
+  },
   { date: "2026-12-28", text: "We corrected wait times, a grant cutoff and several program rules.",
     revision: 19,
     changes: [

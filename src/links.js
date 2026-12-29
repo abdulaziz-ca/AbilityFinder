@@ -331,14 +331,9 @@ export const LINKS = [
     "kind": "source"
   },
   {
-    "url": "https://servicedogs.alberta.ca/",
+    "url": "https://www.alberta.ca/service-dog-identification-card",
     "label": "Alberta Service Dog Identification Card — apply",
     "kind": "apply"
-  },
-  {
-    "url": "https://www.alberta.ca/service-dog-identification-card",
-    "label": "Alberta Service Dog Identification Card — official source",
-    "kind": "source"
   },
   {
     "url": "https://www.alberta.ca/community-access-continuing-care",
@@ -961,9 +956,14 @@ export const LINKS = [
     "kind": "apply"
   },
   {
-    "url": "https://squamish.ca/assets/000-Recreation-Services/000_Forms/RAP-updated-form_-2024.pdf",
+    "url": "https://squamish.ca/assets/000-Recreation-Services/000_Forms/RAP-form_-2026-v2.pdf",
     "label": "Recreation Access Program (Squamish) — apply",
     "kind": "apply"
+  },
+  {
+    "url": "https://squamish.ca/rec/",
+    "label": "Recreation Access Program (Squamish) — official source",
+    "kind": "source"
   },
   {
     "url": "https://www.terrace.ca/sites/default/files/2026-06/Affordable%20Recreation%20Access%20Program%20-%20Revised%20June%2022%202026.pdf",
@@ -1846,7 +1846,7 @@ export const LINKS = [
     "kind": "apply"
   },
   {
-    "url": "https://www.princeedwardisland.ca/sites/default/files/publications/provincial_dental_care_program_brochure.pdf",
+    "url": "https://www.princeedwardisland.ca/en/information/health-pei/provincial-dental-care-program",
     "label": "Provincial Dental Care Program — apply",
     "kind": "apply"
   },

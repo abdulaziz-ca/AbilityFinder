@@ -1059,7 +1059,7 @@ const BENEFIT_META = {
   "pe-accessability-supports": { difficulty: 4, effort: "Phone screening, then an assessment", wait: "Not published" },
   "pe-out-of-province-travel": { difficulty: 3, effort: "Form with tax documents; approval needed first", wait: "Not published" },
   "pe-home-energy-low-income": { difficulty: 2, effort: "Mail a paper form with income proof and an electric bill", wait: "Not published" },
-  "pe-dental-care": { difficulty: 3, effort: "Request and return a signed paper form", wait: "Not published" },
+  "pe-dental-care": { difficulty: 3, effort: "Request and return a signed paper form", wait: "Three to four weeks for the card" },
   "pe-seniors-safe-at-home": { difficulty: 3, effort: "Application with income proof and two estimates", wait: "Not published" },
   "pe-home-renovation-seniors": { difficulty: 4, effort: "Application with income proof and two quotes", wait: "Not published" },
   "pe-renovation-persons-disabilities": { difficulty: 4, effort: "Application with medical form, income proof and two quotes", wait: "Not published" },
@@ -5448,16 +5448,16 @@ const BENEFITS = [
       "The card has an expiration date. Check it and renew before it ends. The Alberta.ca identification card page does not explain how to renew. Call the Service Dog Assessment team at 780-427-9136. In Alberta, dial 310-0000 first, before the phone number, to call toll free.",
     requiresNote:
       "Your service dog must have passed an assessment from one of Alberta's approved service dog providers, graduated from a program accredited by Assistance Dogs International, or been qualified by an organization contracted by a provincial or territorial government in Canada to train or assess service dogs to standards equivalent to the Alberta Training Standard.",
-    applyUrl: "https://servicedogs.alberta.ca/",
+    applyUrl: "https://www.alberta.ca/service-dog-identification-card",
     source: "https://www.alberta.ca/service-dog-identification-card",
     detail: {
       about:
-        "Each card shows the handler's name, the dog's name, photos, a validation number and an expiration date. You apply online through the Service Dogs Portal, or you can ask the Service Dog Assessment team for a form. There is no fee, and the official identification card is mailed in approximately two weeks. Alberta.ca says qualified service dog teams must have the card to ensure access to public places, and that it verifies you and your service dog have protected public access rights in Alberta. Carry it with you at all times when in public.",
-      aboutList: { lead: "Each card shows the handler's name, the dog's name, photos, a validation number and an expiration date.", items: ["You apply online through the Service Dogs Portal, or you can ask the Service Dog Assessment team for a form.", "There is no fee, and the official identification card is mailed in approximately two weeks.", "Alberta.ca says qualified service dog teams must have the card to ensure access to public places, and that it verifies you and your service dog have protected public access rights in Alberta. Carry it with you at all times when in public."] },
+        "Each card shows the handler's name, the dog's name, photos, a validation number and an expiration date. On December 28, 2026, the online portal did not open. Call the Service Dog Assessment team at 780-427-9136 and ask for a form. In Alberta, dial 310-0000 first. There is no fee, and the official identification card is mailed in approximately two weeks. Alberta.ca says qualified service dog teams must have the card to ensure access to public places, and that it verifies you and your service dog have protected public access rights in Alberta. Carry it with you at all times when in public.",
+      aboutList: { lead: "Each card shows the handler's name, the dog's name, photos, a validation number and an expiration date.", items: ["Portal did not open December 28, 2026; call 780-427-9136 and ask for a form (in Alberta, dial 310-0000 first).", "There is no fee, and the official identification card is mailed in approximately two weeks.", "Alberta.ca says qualified service dog teams must have the card to ensure access to public places, and that it verifies you and your service dog have protected public access rights in Alberta. Carry it with you at all times when in public."] },
       steps: [
         "Make sure your dog has qualified by one of the three accepted routes: an assessment from one of Alberta's approved service dog providers, graduation from a program accredited by Assistance Dogs International, or qualification by an organization contracted by a provincial or territorial government in Canada to standards equivalent to the Alberta Training Standard",
         "Take one photo that clearly shows you and your service dog, with no other dogs or people in it",
-        "Apply online at the Service Dogs Portal, servicedogs.alberta.ca, or contact the Service Dog Assessment team to request a form",
+        "Call the Service Dog Assessment team at 780-427-9136 and ask for a form. In Alberta, dial 310-0000 first",
         "Wait about two weeks for the card to arrive in the mail",
       ],
       documents: [
@@ -5468,7 +5468,7 @@ const BENEFITS = [
       tips: [
         "The photo rules are specific and easy to get wrong. Use portrait format, taken from at least six feet away. Your face must be clear and facing the camera. No other people or dogs may be in it. Your dog's head should be at roughly the same height as yours.",
         "The photo has to go in as a PDF, not a JPEG or a phone screenshot.",
-        "If you would rather use paper, phone the Service Dog Assessment team at 780-427-9136. In Alberta, dial 310-0000 before the phone number to call toll free. Ask for a form.",
+        "On December 28, 2026, the online portal did not open. Ask for a form by phone instead.",
       ],
       time: "The card is mailed in approximately 2 weeks.",
     },
@@ -9872,8 +9872,8 @@ const BENEFITS = [
     "level": "Squamish",
     "category": "Recreation",
     "amount": "50% off recreation services and registered programs",
-    "summary": "Squamish residents in financial need get 50% off recreation services and registered programs. The card is valid for one year.",
-    "note": "Gross household income must be under the limit for your size (from $26,570 for one person, 2024 form). The form also mentions a minimum; ask the District.",
+    "summary": "Squamish residents in financial need get 50% off recreation services and registered programs. The card is valid for one year from the day it is issued.",
+    "note": "Gross household income must be under the limit for your size (from $24,486 for one person). The form also mentions a minimum of the same amount; ask the District at 604-898-3604.",
     "requires": [
       "bc",
       "squamish",
@@ -9886,15 +9886,18 @@ const BENEFITS = [
         "Your household income is under the limit for your household size",
         "You have the original required documents"
       ],
-      "note": "The page lists limits from $26,570 for one person to $70,298 for seven."
+      "note": "The form lists limits from $24,486 for one person to $64,797 for seven."
     },
     "applyText": "See the application form",
-    "applyUrl": "https://squamish.ca/assets/000-Recreation-Services/000_Forms/RAP-updated-form_-2024.pdf",
-    "source": "https://squamish.ca/assets/000-Recreation-Services/000_Forms/RAP-updated-form_-2024.pdf",
+    "applyUrl": "https://squamish.ca/assets/000-Recreation-Services/000_Forms/RAP-form_-2026-v2.pdf",
+    "source": "https://squamish.ca/rec/",
     "detail": {
       "aboutList": {
         "lead": "The Recreation Access Card lowers the cost of recreation for households in need.",
         "items": [
+          "Income limits by household size: 1 person, $24,486; 2, $30,481; 3, $37,472; 4, $45,498.",
+          "Larger households: 5 people, $51,603; 6, $58,200; 7, $64,797.",
+          "Each program takes no more than two Recreation Access Program participants."
         ]
       },
       "steps": [
@@ -9903,9 +9906,9 @@ const BENEFITS = [
         "Bring it with your documents to Brennan Park Recreation Centre"
       ],
       "documents": [
-        "Government-issued ID for the main applicant",
-        "For each adult, a Notice of Assessment, proof of income, or an income assistance or disability statement",
-        "Proof of residency such as a lease or Canada Child Benefit notice"
+        "Government ID for the main applicant",
+        "For each adult over 18, one of: Notice of Assessment, proof of income statement, income assistance statement or disability support statement",
+        "Proof of residency, one of: current lease, BC Housing approval letter, government document or Canada Child Benefit notice"
       ],
       "tips": [
         "Approved agencies can take your application, including PearlSpace and Sea to Sky Community Services.",
@@ -11328,7 +11331,7 @@ const BENEFITS = [
     "name": "Choice in Supports for Independent Living (CSIL)",
     "level": "British Columbia",
     "category": "Home support",
-    "amount": "Monthly funds from your health authority; minimum $38.19 an hour (April 1, 2024)",
+    "amount": "Monthly funds from your health authority, based on $40.52 an hour, $41.73 from April 1, 2027",
     "summary": "Your health authority sends you money each month so you can hire and manage your own home support workers. For people with a significant physical disability who want more control.",
     "note": "You pay a daily rate based on income, and no more than $300 a month if you or your spouse has earned income. You pay no daily rate if you get GIS, support and shelter allowance, or War Veterans Allowance.",
     "requires": [
@@ -11371,7 +11374,8 @@ const BENEFITS = [
         "Read the CSIL Online Workbook to see what being an employer involves.",
         "Tell your responsible assessor about any earned income during your financial assessment.",
         "If the daily rate would cause serious financial hardship, you can ask for a temporary reduction.",
-        "If you cannot manage CSIL alone, a client support group or a representative can act as employer."
+        "If you cannot manage CSIL alone, a client support group or a representative can act as employer.",
+        "The approved hourly rate is set to rise again, to $42.98, on April 1, 2028."
       ],
       "time": "Not published"
     }
@@ -18753,7 +18757,7 @@ const BENEFITS = [
     "category": "Health",
     "amount": "Coverage from 20% to 100%",
     "summary": "Covers exams, fillings, extractions, limited cleanings and removable dentures for PEI residents on social or disability assistance, or whose family income is under the program's thresholds.",
-    "note": "The brochure shows no date. The income table is in it, so confirm the current figures with the program.",
+    "note": "You must reapply every year. Cards expire on June 30.",
     "requires": [
       "pe",
       "peDentalCareRoute"
@@ -18767,34 +18771,40 @@ const BENEFITS = [
       "note": "You also need an active PEI Health Card."
     },
     "applyText": "Call to request an application form, or complete and return the original form.",
-    "applyUrl": "https://www.princeedwardisland.ca/sites/default/files/publications/provincial_dental_care_program_brochure.pdf",
-    "source": "https://www.princeedwardisland.ca/sites/default/files/publications/provincial_dental_care_program_brochure.pdf",
+    "applyUrl": "https://www.princeedwardisland.ca/en/information/health-pei/provincial-dental-care-program",
+    "source": "https://www.princeedwardisland.ca/en/information/health-pei/provincial-dental-care-program",
     "detail": {
       "aboutList": {
         "lead": "What is covered:",
         "items": [
-          "An annual exam once per 12 months, and emergency exams as required.",
-          "Fillings, limited root canal treatment and extractions.",
-          "Removable dentures once every 10 years, though you may pay lab fees.",
-          "Sealants and fluoride have age limits."
+          "An exam once a year, and emergency exams as required.",
+          "Three units of scaling and one unit of polishing a year.",
+          "Fillings and extractions.",
+          "Root canals on front teeth only, with limits.",
+          "New dentures once every 10 years; you may pay lab fees.",
+          "Sealants if you are under 18.",
+          "Fluoride once a year if you are under 18 or over 54."
         ]
       },
       "steps": [
         "Complete the application form, or call to request one.",
         "Fill it in and give consent for Health PEI to get your income from the Canada Revenue Agency.",
-        "Return the signed original form to Dental Public Health.",
+        "Return the signed original form to Dental Health Services in Charlottetown.",
+        "Wait until you are approved. Your card can take three to four weeks, and care before approval is not paid back.",
         "Get treatment at a private dental office or a Health PEI clinic."
       ],
       "documents": [
-        "Completed and signed original application form.",
+        "Completed application form with an original ink signature. Copies and faxes are not accepted.",
         "Consent for Health PEI to get your financial information."
       ],
       "tips": [
-        "A one-person household at $22,014 or less gets 100% coverage, per the brochure table.",
+        "A one-person household at $22,014 or less gets 100% coverage.",
         "A one-person household up to $30,820 gets 20% coverage.",
+        "If you get social assistance, you must also apply to this program separately.",
+        "If you have dental insurance, use it first.",
         "You can use private dental offices or Health PEI clinics."
       ],
-      "phone": "1-866-368-5460"
+      "phone": "902-368-5460 or 1-866-368-5460"
     }
   },
   {
@@ -25408,7 +25418,7 @@ const BENEFIT_VERIFIED = {
   "pe-accessability-supports": "2026-10", // new 2026-10-17 from the official page (research/2026-10-prov-sweep/snapshots)
   "pe-out-of-province-travel": "2026-10", // new 2026-10-17 from the official page (research/2026-10-prov-sweep/snapshots)
   "pe-home-energy-low-income": "2026-10", // new 2026-10-17 from the official page (research/2026-10-prov-sweep/snapshots)
-  "pe-dental-care": "2026-10", // new 2026-10-17 from the official page (research/2026-10-prov-sweep/snapshots)
+  "pe-dental-care": "2026-12", // re-verified 2026-12-28 from the official page
   "pe-seniors-safe-at-home": "2026-10", // new 2026-10-17 from the official page (research/2026-10-prov-sweep/snapshots)
   "pe-home-renovation-seniors": "2026-10", // new 2026-10-17 from the official page (research/2026-10-prov-sweep/snapshots)
   "pe-renovation-persons-disabilities": "2026-10", // new 2026-10-17 from the official page (research/2026-10-prov-sweep/snapshots)
@@ -25553,7 +25563,7 @@ const BENEFIT_VERIFIED = {
   "bc-income-assistance": "2026-10", // new 2026-10-17 from the official page (research/2026-10-prov-sweep/snapshots)
   "bc-home-support": "2026-10", // new 2026-10-17 from the official page (research/2026-10-prov-sweep/snapshots)
   "bc-family-benefit": "2026-10", // new 2026-10-17 from the official page (research/2026-10-prov-sweep/snapshots)
-  "bc-csil": "2026-10", // new 2026-10-17 from the official page (research/2026-10-prov-sweep/snapshots)
+  "bc-csil": "2026-12", // re-verified 2026-12-28 from the official page
   "on-oesp": "2026-10", // new 2026-10-17 from the official page (research/2026-10-prov-sweep/snapshots)
   "on-odsp-health-benefits": "2026-10", // new 2026-10-17 from the official page (research/2026-10-prov-sweep/snapshots)
   "on-odsp-employment-supports": "2026-10", // new 2026-10-17 from the official page (research/2026-10-prov-sweep/snapshots)
@@ -25581,7 +25591,7 @@ const BENEFIT_VERIFIED = {
   "brantford-recreation-subsidy": "2026-10", // new 2026-10-17 from the official page (research/2026-10-city-sweep/snapshots)
   "white-rock-leisure-access": "2026-10", // new 2026-10-17 from the official page (research/2026-10-city-sweep/snapshots)
   "terrace-affordable-recreation-access": "2026-10", // new 2026-10-17 from the official page (research/2026-10-city-sweep/snapshots)
-  "squamish-recreation-access": "2026-10", // new 2026-10-17 from the official page (research/2026-10-city-sweep/snapshots)
+  "squamish-recreation-access": "2026-12", // re-verified 2026-12-28 from the official page
   "quesnel-leisure-access": "2026-10", // new 2026-10-17 from the official page (research/2026-10-city-sweep/snapshots)
   "prince-rupert-recreation-access": "2026-10", // new 2026-10-17 from the official page (research/2026-10-city-sweep/snapshots)
   "port-moody-leisure-access": "2026-10", // new 2026-10-17 from the official page (research/2026-10-city-sweep/snapshots)
@@ -25641,7 +25651,8 @@ const BENEFIT_VERIFIED = {
   dtc: "2026-07", aish: "2026-07", adap: "2026-07",
   "adult-health-benefit": "2026-07",
   ramp: "2026-07",
-  "ab-service-dog-id-card": "2026-10", "ab-special-needs-housing": "2026-10",
+  "ab-service-dog-id-card": "2026-12", // re-verified 2026-12-28 from the official page
+  "ab-special-needs-housing": "2026-10",
   "canmore-affordable-services": "2026-10", "cochrane-connect-card": "2026-10",
   "fortsask-access": "2026-10",
   "lloydminster-recreation-access": "2026-10", "okotoks-fee-assistance": "2026-10",

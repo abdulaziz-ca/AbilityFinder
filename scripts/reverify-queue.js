@@ -7,7 +7,17 @@ const vm = require('node:vm');
 const ROOT = path.resolve(__dirname, '..');
 const DAY = 86400000;
 
+// Open text changes recorded by scripts/page-watch.js. A missing or bad file means none.
+function openPageChanges(rootDir) {
+  try {
+    const { urls } = JSON.parse(fs.readFileSync(path.join(rootDir, 'research/page-watch/baseline.json'), 'utf8'));
+    return Object.entries(urls).filter(([, entry]) => typeof entry?.change?.seen === 'string')
+      .map(([url, entry]) => ({ url, ids: Array.isArray(entry.ids) ? entry.ids : [], seen: entry.change.seen }));
+  } catch { return []; }
+}
+
 function buildQueue({ rootDir = ROOT, today = new Date() } = {}) {
+  const pageChanges = openPageChanges(rootDir);
   const context = vm.createContext({ window: {}, document: {}, console });
   vm.runInContext(fs.readFileSync(path.join(rootDir, 'public/data.js'), 'utf8') +
     ';globalThis.catalogue = { benefits: BENEFITS, dates: BENEFIT_VERIFIED, events: BENEFIT_DATES, statuses: BENEFIT_STATUS };', context);
@@ -41,8 +51,10 @@ function buildQueue({ rootDir = ROOT, today = new Date() } = {}) {
       const end = d ? Date.UTC(y, m - 1, d) : Date.UTC(y, m, 0);
       return end <= midnight + 30 * DAY;
     }).sort();
-    return { reviewDates, id: b.id, name: b.name, scope: b.level || null, verified, inherited, ageDays, urls,
-      hasDollarFigures, priority: ageDays + (inherited ? 60 : 0) + (hasDollarFigures ? 30 : 0) };
+    const pageChanged = pageChanges.filter(c => c.ids.includes(b.id) || urls.some(u => u.split('#')[0] === c.url))
+      .map(c => c.seen).sort()[0] || null;
+    return { reviewDates, pageChanged, id: b.id, name: b.name, scope: b.level || null, verified, inherited, ageDays, urls,
+      hasDollarFigures, priority: ageDays + (inherited ? 60 : 0) + (hasDollarFigures ? 30 : 0) + (pageChanged ? 90 : 0) };
   }).sort((a, b) => b.priority - a.priority || a.id.localeCompare(b.id));
 }
 
@@ -133,10 +145,11 @@ async function main() {
     `Oldest: ${oldest ? `${oldest.verified} (${oldest.ageDays} days)` : 'none'}`];
   const cell = value => String(value ?? '').replace(/\|/g, '&#124;').replace(/[\r\n]/g, ' ');
   const due = queue.filter(b => b.reviewDates.length).map(b => `- ${cell(b.id)}: ${b.reviewDates.join(', ')}`);
-  const review = `## Listed dates passed or within 30 days\n\n${due.join('\n') || 'None'}\n\n## All records`;
+  const changed = queue.filter(b => b.pageChanged).map(b => `- ${cell(b.id)}: since ${cell(b.pageChanged)}`);
+  const review = `## Official page text changed\n\n${changed.join('\n') || 'None'}\n\n## Listed dates passed or within 30 days\n\n${due.join('\n') || 'None'}\n\n## All records`;
   const rows = queue.map((b, i) => `| ${i + 1} | ${cell(b.id)} | ${cell(b.name)} | ${b.verified || 'unknown'} | ${b.inherited} | ${b.ageDays} | ${b.urls.map(cell).join('<br>')} |`);
   fs.mkdirSync(directory, { recursive: true });
-  fs.writeFileSync(path.join(directory, 'QUEUE.md'), `# Benefit re-verification queue\n\n${summary.join('  \n')}\n\nMonth-only ages use the first day of the month, not an asserted verification day. Priority = age + 60 inherited + 30 dollar figures. This queue never changes facts.\n\n${review}\n\n| rank | id | name | verified | inherited | age (days) | official URL |\n|---:|---|---|---|---|---:|---|\n${rows.join('\n')}\n`);
+  fs.writeFileSync(path.join(directory, 'QUEUE.md'), `# Benefit re-verification queue\n\n${summary.join('  \n')}\n\nMonth-only ages use the first day of the month, not an asserted verification day. Priority = age + 60 inherited + 30 dollar figures + 90 page text changed (see research/page-watch/REPORT.md). This queue never changes facts.\n\n${review}\n\n| rank | id | name | verified | inherited | age (days) | official URL |\n|---:|---|---|---|---|---:|---|\n${rows.join('\n')}\n`);
   console.log(summary.join('\n'));
   if (options.selected) await snapshots(options.selected, path.join(directory, 'snapshots'), options.diff);
 }

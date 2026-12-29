@@ -24,3 +24,6 @@ canada.ca automated-fetch 403 responses are expected, not a failed fact check.
 Sentence comparisons are heuristic text leads, not authoritative page parsing.
 A snapshot diff is a LEAD: a fact changes only after same-day verification
 on the official page plus cross-agent review.
+
+To see which official pages changed their text, run `npm run watch:pages` first
+(see ../page-watch/README.md). QUEUE.md lists those records and adds 90 to their priority.

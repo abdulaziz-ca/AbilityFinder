@@ -6,6 +6,30 @@ Each entry: **Shipped** (commit + live version) · **Verified how** · **Decisio
 
 > Dates corrected 2026-10-16: earlier headings counted work sessions as days and ran ahead of the calendar. They now follow the real commit dates.
 
+## 2026-12-28 — Official-page change checks, tiered CI, and four corrections (`?v=259`)
+
+### Shipped
+- **`npm run watch:pages`.** Reads the official pages behind the site (about 800, 4 minutes) and flags the ones whose text
+  changed, amounts and dates first. A flagged page stays on the re-check queue until it is reviewed. It never edits facts.
+- **Tiered CI.** Pull requests run unit tests and Chromium. A deploy still needs all three browsers. A push that only
+  touches notes or research runs no browser tests and deploys nothing.
+- **Four corrections found on the way.** BC CSIL hourly rate ($38.19 is now $40.52); Squamish recreation income limits and
+  form (2026); PEI dental care page and yearly renewal; Alberta service dog card (online portal does not open, so phone).
+
+### Verified how
+- Second full run within minutes: one false alarm, a menu on 211qc.ca. An altered amount on a real page was caught.
+- The four corrections were read on the official pages on 2026-12-28.
+
+### Decisions we made for you (reversible)
+- The public repo stores fingerprints and figures only, never page text.
+- It runs when someone starts it. There is no schedule.
+
+### Still open
+- 45 pages block automated visits (mostly PEI and RAMQ), 11 give almost no text and 11 fail. They need a check by hand.
+- "Same" means unchanged since the first check, not that our record is right.
+- sdhhs.com (Saskatchewan Deaf and Hard of Hearing Services) let its security certificate expire on December 23, 2026.
+- No Codex review of v258 or v259: Codex was out of usage.
+
 ## 2026-12-28 — Backup file, phone summary, and 16 review fixes (`?v=258`)
 
 ### Shipped

@@ -1061,7 +1061,7 @@ const BENEFIT_META = {
   "pe-accessability-supports": { difficulty: 4, effort: "Phone screening, then an assessment", wait: "Not published" },
   "pe-out-of-province-travel": { difficulty: 3, effort: "Form with tax documents; approval needed first", wait: "Not published" },
   "pe-home-energy-low-income": { difficulty: 2, effort: "Mail a paper form with income proof and an electric bill", wait: "Not published" },
-  "pe-dental-care": { difficulty: 3, effort: "Request and return a signed paper form", wait: "Not published" },
+  "pe-dental-care": { difficulty: 3, effort: "Request and return a signed paper form", wait: "Three to four weeks for the card" },
   "pe-seniors-safe-at-home": { difficulty: 3, effort: "Application with income proof and two estimates", wait: "Not published" },
   "pe-home-renovation-seniors": { difficulty: 4, effort: "Application with income proof and two quotes", wait: "Not published" },
   "pe-renovation-persons-disabilities": { difficulty: 4, effort: "Application with medical form, income proof and two quotes", wait: "Not published" },
@@ -2784,7 +2784,7 @@ const BENEFIT_VERIFIED = {
   "pe-accessability-supports": "2026-10", // new 2026-10-17 from the official page (research/2026-10-prov-sweep/snapshots)
   "pe-out-of-province-travel": "2026-10", // new 2026-10-17 from the official page (research/2026-10-prov-sweep/snapshots)
   "pe-home-energy-low-income": "2026-10", // new 2026-10-17 from the official page (research/2026-10-prov-sweep/snapshots)
-  "pe-dental-care": "2026-10", // new 2026-10-17 from the official page (research/2026-10-prov-sweep/snapshots)
+  "pe-dental-care": "2026-12", // re-verified 2026-12-28 from the official page
   "pe-seniors-safe-at-home": "2026-10", // new 2026-10-17 from the official page (research/2026-10-prov-sweep/snapshots)
   "pe-home-renovation-seniors": "2026-10", // new 2026-10-17 from the official page (research/2026-10-prov-sweep/snapshots)
   "pe-renovation-persons-disabilities": "2026-10", // new 2026-10-17 from the official page (research/2026-10-prov-sweep/snapshots)
@@ -2929,7 +2929,7 @@ const BENEFIT_VERIFIED = {
   "bc-income-assistance": "2026-10", // new 2026-10-17 from the official page (research/2026-10-prov-sweep/snapshots)
   "bc-home-support": "2026-10", // new 2026-10-17 from the official page (research/2026-10-prov-sweep/snapshots)
   "bc-family-benefit": "2026-10", // new 2026-10-17 from the official page (research/2026-10-prov-sweep/snapshots)
-  "bc-csil": "2026-10", // new 2026-10-17 from the official page (research/2026-10-prov-sweep/snapshots)
+  "bc-csil": "2026-12", // re-verified 2026-12-28 from the official page
   "on-oesp": "2026-10", // new 2026-10-17 from the official page (research/2026-10-prov-sweep/snapshots)
   "on-odsp-health-benefits": "2026-10", // new 2026-10-17 from the official page (research/2026-10-prov-sweep/snapshots)
   "on-odsp-employment-supports": "2026-10", // new 2026-10-17 from the official page (research/2026-10-prov-sweep/snapshots)
@@ -2957,7 +2957,7 @@ const BENEFIT_VERIFIED = {
   "brantford-recreation-subsidy": "2026-10", // new 2026-10-17 from the official page (research/2026-10-city-sweep/snapshots)
   "white-rock-leisure-access": "2026-10", // new 2026-10-17 from the official page (research/2026-10-city-sweep/snapshots)
   "terrace-affordable-recreation-access": "2026-10", // new 2026-10-17 from the official page (research/2026-10-city-sweep/snapshots)
-  "squamish-recreation-access": "2026-10", // new 2026-10-17 from the official page (research/2026-10-city-sweep/snapshots)
+  "squamish-recreation-access": "2026-12", // re-verified 2026-12-28 from the official page
   "quesnel-leisure-access": "2026-10", // new 2026-10-17 from the official page (research/2026-10-city-sweep/snapshots)
   "prince-rupert-recreation-access": "2026-10", // new 2026-10-17 from the official page (research/2026-10-city-sweep/snapshots)
   "port-moody-leisure-access": "2026-10", // new 2026-10-17 from the official page (research/2026-10-city-sweep/snapshots)
@@ -3017,7 +3017,8 @@ const BENEFIT_VERIFIED = {
   dtc: "2026-07", aish: "2026-07", adap: "2026-07",
   "adult-health-benefit": "2026-07",
   ramp: "2026-07",
-  "ab-service-dog-id-card": "2026-10", "ab-special-needs-housing": "2026-10",
+  "ab-service-dog-id-card": "2026-12", // re-verified 2026-12-28 from the official page
+  "ab-special-needs-housing": "2026-10",
   "canmore-affordable-services": "2026-10", "cochrane-connect-card": "2026-10",
   "fortsask-access": "2026-10",
   "lloydminster-recreation-access": "2026-10", "okotoks-fee-assistance": "2026-10",

@@ -186,7 +186,7 @@ test("A-D: passphrase form, download lifetime, skipped count and summary links",
 });
 
 test("changelog revision 19 lists only records whose shown facts changed", () => {
-  const ids = run("DATA_CHANGELOG[0].changes.map(c => c.recordId)");
+  const ids = run("DATA_CHANGELOG.find(e => e.revision === 19).changes.map(c => c.recordId)");
   for (const id of ["ns-housing-repair-accessibility", "sk-housing-benefit", "ns-seniors-care-grant"]) assert.ok(ids.includes(id), id);
   for (const id of ["gatineau-echo", "rdsp", "parking-placard", "london-ontario-renovates"]) assert.ok(!ids.includes(id), id);
 });
