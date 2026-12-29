@@ -6,6 +6,20 @@ Each entry: **Shipped** (commit + live version) · **Verified how** · **Decisio
 
 > Dates corrected 2026-10-16: earlier headings counted work sessions as days and ran ahead of the calendar. They now follow the real commit dates.
 
+## 2026-12-29 — BC Autism Funding is still open (`?v=267`)
+
+### Fixed
+- Both Autism Funding guides said the program ends March 31, 2027. BC extended it in December 2026: it takes new applications until
+  further notice. We removed the end date and the March, May and September 2027 cut-offs, which BC no longer publishes.
+- The BC Children and Youth Disability Benefit guide now says current programs stay open and that the new programs are under review.
+
+### Verified how
+- Read from BC's own pages, updated December 23, 2026. One BC page (autism travel, April 2026) still has the old date.
+
+### Still open
+- The new BC Children and Youth Disability Supplement (up to $6,000 a year per child, first payments July 2027) is not on the site.
+- SAET and At Home still show March 2027, because BC's At Home page still does. Re-check soon.
+
 ## 2026-12-29 — Help with late or wrong payments (`?v=266`)
 
 ### Shipped
@@ -29,7 +43,6 @@ Each entry: **Shipped** (commit + live version) · **Verified how** · **Decisio
 - Codex has not reviewed v264, v265 or v266.
 - The January 2027 note for Alberta should come out in February.
 - PEI's $25 a month comes from a 2022 handbook. Nova Scotia's payment calendar stops at January 2027.
-- The BC page that the autism funding guides use now shows the new disability benefit. Those guides need a re-check.
 - No native French review and no screen reader test.
 
 ## 2026-12-29 — Appeals help (`?v=265`)

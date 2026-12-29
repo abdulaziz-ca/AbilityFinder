@@ -3131,7 +3131,7 @@ const REQS = {
   bcCydbIntake: {
     met: () => false,
     fixed: false,
-    unmet: "Support is available now: new families apply through the existing pathways — Autism Funding or the At Home Program. Children and youth receiving CYSN services before March 31, 2027 will transition to the Disability Benefit if they are eligible. New applicants after April 1, 2027 will apply directly for the Disability Benefit.",
+    unmet: "Support is available now: new families apply through the existing pathways — Autism Funding or the At Home Program. Autism Funding is open until further notice. Children and youth in those programs will move to the Disability Benefit if they are eligible. BC plans to take direct applications after April 1, 2027.",
     action: { text: "Read the transition guidance", url: "https://www2.gov.bc.ca/gov/content/health/managing-your-health/child-behaviour-development/support-needs/financial-supports/disability-benefit" },
   },
   bcFuelTaxRoute: {

@@ -298,7 +298,7 @@ test("batch five: youth transition boundaries remain conditional and isolated", 
   }
   assert.match(b.note, /Eligible families.*will not need to apply.*may be asked.*additional information/);
   assert.match(b.note, /province-wide by April 1, 2027/);
-  assert.match(b.detail.steps[1], /before March 31, 2027.*if they are eligible/);
+  assert.match(b.detail.steps[1], /open until further notice.*if they are eligible/);
   assert.match(b.detail.tips[0], /if they are eligible/);
   assert.match(b.detail.documents[0], /others may be asked for additional information/);
   assert.match(b.detail.steps[2], /^After April 1, 2027/);

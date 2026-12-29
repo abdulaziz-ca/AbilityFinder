@@ -48,19 +48,18 @@ test("AISH and ADAP explain the mandatory CDB or DTC outcome update", async ({ p
   }
 });
 
-test("both Autism Funding records preserve the normal limit and the final-period exception", async ({ page }) => {
+// BC extended the program in December 2026 and stopped publishing the 2027 cut-offs.
+test("both Autism Funding records keep the 50% rule, stay open and show no old cut-off", async ({ page }) => {
   for (const id of ["bc-autism-funding-under-6", "bc-autism-funding-6-18"]) {
     const entry = await catalogEntry(page, id);
-    const copy = [entry.benefit.detail.about, ...entry.benefit.detail.tips].join(" ");
-    expect(copy).toMatch(/normal.*20%/i);
-    expect(copy).toMatch(/50%.*final aligned funding period|final aligned funding period.*50%/i);
-    expect(copy).toMatch(/March 31, 2027/i);
-    expect(copy).toMatch(/May 31, 2027/i);
-    expect(copy).toMatch(/September 30, 2027/i);
-
+    const copy = [entry.benefit.note, entry.benefit.detail.about, entry.benefit.detail.time, ...entry.benefit.detail.tips].join(" ");
     const guide = await (await page.request.get(`/guides/${id}.html`)).text();
-    expect(guide).toMatch(/increased the allowable TTE portion to 50%|raised it to 50%/i);
-    expect(guide).toMatch(/September 30, 2027/i);
+    for (const text of [copy, guide]) {
+      expect(text).toMatch(/must not exceed 50%.*first 12 months being available at 20%/i);
+      expect(text).toMatch(/until further notice/i);
+      expect(text).toMatch(/within 6 months of each service or purchase/i);
+      expect(text).not.toMatch(/ends March 31, 2027|until March 2027|May 31, 2027|September 30, 2027|delivered by March 31/i);
+    }
   }
 });
 

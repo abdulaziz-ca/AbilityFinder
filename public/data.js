@@ -671,8 +671,8 @@ const BENEFIT_VALUES = {
   "bc-disability-assistance-pwd": { kind: "cash", excludeFromEstimate: true, monthlyMax: 1535.5, note: "primary BC disability income support (support + max shelter + $52 transport); income-tested — excluded like AISH/ADAP" },
   "bc-cy-disability-benefit": { kind: "cash", excludeFromEstimate: true, annualMax: 17000, note: "need-based tier ($6,500 or $17,000); replaces Autism Funding — never counted with bc-autism-funding-*" },
   "bc-monthly-nutritional-supplement": { kind: "cash", excludeFromEstimate: true, monthlyMax: 225, note: "conditional supplement (<=$180 diet + <=$45 vitamins) stacked on PWD" },
-  "bc-autism-funding-under-6": { kind: "grant", excludeFromEstimate: true, annualMax: 22000, note: "open to Mar 2027; replaced by bc-cy-disability-benefit — mutually exclusive" },
-  "bc-autism-funding-6-18": { kind: "grant", excludeFromEstimate: true, annualMax: 6000, note: "open to Mar 2027; replaced by bc-cy-disability-benefit — mutually exclusive" },
+  "bc-autism-funding-under-6": { kind: "grant", excludeFromEstimate: true, annualMax: 22000, note: "open until further notice; bc-cy-disability-benefit is planned to replace it — mutually exclusive" },
+  "bc-autism-funding-6-18": { kind: "grant", excludeFromEstimate: true, annualMax: 6000, note: "open until further notice; bc-cy-disability-benefit is planned to replace it — mutually exclusive" },
   "bc-csg-students-disabilities": { kind: "grant", excludeFromEstimate: true, annualMax: 2800, note: "same program as federal csg-disability via StudentAid BC — never double-counted" },
   "bc-csg-services-equipment": { kind: "grant", excludeFromEstimate: true, annualMax: 20000, note: "same program as federal csg-dse via StudentAid BC — never double-counted" },
   "bc-access-grant-students-disabilities": { kind: "grant", excludeFromEstimate: true, annualMax: 1560, note: "student-only; $30 per week of study" },
@@ -791,16 +791,6 @@ const BENEFIT_DATES = {
   ],
   "ssah": [
     { kind: "deadline", date: "2027-03-31", label: "Claim 2025–26 funding by", text: "Funding received between April 1, 2025 and March 31, 2026 must be claimed by March 31, 2027." },
-  ],
-  "bc-autism-funding-under-6": [
-    { kind: "ends", date: "2027-03-31", label: "Services must be delivered by", text: "Approved services and purchases must be delivered by March 31, 2027." },
-    { kind: "deadline", date: "2027-05-31", label: "Direct-payment documents due", text: "Direct-payment supporting documents are due May 31, 2027." },
-    { kind: "deadline", date: "2027-09-30", purpose: "invoices", label: "Last invoices (for March 31, 2027 services)", text: "For services and purchases made on March 31, 2027, the last day to submit invoices is September 30, 2027." },
-  ],
-  "bc-autism-funding-6-18": [
-    { kind: "ends", date: "2027-03-31", label: "Services must be delivered by", text: "Approved services and purchases must be delivered by March 31, 2027." },
-    { kind: "deadline", date: "2027-05-31", label: "Direct-payment documents due", text: "Direct-payment supporting documents are due May 31, 2027." },
-    { kind: "deadline", date: "2027-09-30", purpose: "invoices", label: "Last invoices (for March 31, 2027 services)", text: "For services and purchases made on March 31, 2027, the last day to submit invoices is September 30, 2027." },
   ],
   "bc-at-home-saet": [
     { kind: "ends", date: "2027-03-31", label: "SAET available until", text: "SAET stays available until March 31, 2027, or until your child transitions, whichever comes first." },
@@ -6622,12 +6612,12 @@ const BENEFITS = [
       "autismDiagnosis"
     ],
     "requiresNote": "Child under age 6 with an autism spectrum disorder diagnosis meeting BC standards (BCAAN or qualified private assessment)",
-    "note": "Autism Funding accepts new applications until March 2027 and ends March 31, 2027. The ministry says it will contact all recipients about their eligibility to transfer to the BC Children and Youth Disability Benefit ahead of the transition. Final aligned funding periods may be prorated to March 31, 2027.",
+    "note": "Autism Funding is open to new applications until further notice. In December 2026 BC extended it while it reviews its new disability programs. BC still plans to move eligible families to the BC Children and Youth Disability Benefit. The ministry will contact families about their eligibility to transfer.",
     "applyText": "Apply for autism funding",
     "applyUrl": "https://www2.gov.bc.ca/gov/content/health/managing-your-health/child-behaviour-development/support-needs/autism-spectrum-disorder/autism-funding/apply",
     "source": "https://www2.gov.bc.ca/gov/content/health/managing-your-health/child-behaviour-development/support-needs/autism-spectrum-disorder/autism-funding/funding-amount",
     "detail": {
-      "about": "Normally, up to 20% of the allocation can go to training, travel and equipment (TTE). For the final aligned funding period ending March 31, 2027, BC increased the allowable TTE portion to 50%. Requests must not exceed 50% of a child/youth’s annual funding amount for benefit plans that are 12 months or less. For benefit plans that are 13 months or longer, the limit is 50% on the adjusted portion, with the first 12 months being available at 20%. Families are encouraged to check their TTE balance on MyFamily Services (MyFS) or call Autism Funding to confirm their balance (Toll Free: 1 877 777-3530).",
+      "about": "Part of the funding can go to training, travel and equipment (TTE). Requests must not exceed 50% of a child/youth’s annual funding amount for benefit plans that are 12 months or less. For benefit plans that are 13 months or longer, the limit is 50% on the adjusted portion, with the first 12 months being available at 20%. Families are encouraged to check their TTE balance on MyFamily Services (MyFS) or call Autism Funding to confirm their balance (Toll Free: 1 877 777-3530).",
       "coversList": {
         "lead": "Up to $22,000 per year per child covers:",
         "items": [
@@ -6654,12 +6644,12 @@ const BENEFITS = [
       ],
       "tips": [
         "Intervention services must come from providers on the RASP registry, or from behaviour interventionists supervised by a RASP professional. Family counselling or therapy providers do not need to be on RASP.",
-        "The normal training, travel and equipment limit is 20%, but BC raised it to 50% for the final aligned funding period ending March 31, 2027. Requests must not exceed 50% of a child/youth’s annual funding amount for benefit plans that are 12 months or less. For benefit plans that are 13 months or longer, the limit is 50% on the adjusted portion, with the first 12 months being available at 20%. Families are encouraged to check their TTE balance on MyFamily Services (MyFS) or call Autism Funding to confirm their balance (Toll Free: 1 877 777-3530).",
-        "Approved services and purchases must be delivered by March 31, 2027; direct-payment supporting documents are due May 31, 2027. Submit invoices and reimbursement requests within 6 months of each service or purchase; for those made on March 31, 2027, the last day is September 30, 2027",
-        "From July 2026 the ministry contacts Autism Funding families about moving to the new Disability Benefit ($6,500 or $17,000/year). You keep your current funding until your transition date.",
+        "There is a limit on training, travel and equipment. Requests must not exceed 50% of a child/youth’s annual funding amount for benefit plans that are 12 months or less. For benefit plans that are 13 months or longer, the limit is 50% on the adjusted portion, with the first 12 months being available at 20%. Families are encouraged to check their TTE balance on MyFamily Services (MyFS) or call Autism Funding to confirm their balance (Toll Free: 1 877 777-3530).",
+        "Submit invoices and reimbursement requests within 6 months of each service or purchase.",
+        "The ministry is contacting Autism Funding families about the new Disability Benefit ($6,500 or $17,000/year). Keep using your current funding until any move is complete.",
         "These professionals may be eligible to provide family counselling or therapy: Canadian Certified Counsellors, Registered Clinical Counsellors, Registered Marriage and Family Therapists, Registered Psychiatrists, Registered Psychologists, and Registered Social Workers or Registered Clinical Social Workers. Contact Autism Funding or Autism Information Services BC for more information."
       ],
-      "time": "New applications are accepted until March 2027. The program and final aligned funding periods end March 31, 2027; later paperwork deadlines do not extend the service-delivery date.",
+      "time": "New applications are accepted until further notice. BC has not published a new end date.",
       "phone": "1-877-777-3530"
     }
   },
@@ -6678,12 +6668,12 @@ const BENEFITS = [
       "autismDiagnosis"
     ],
     "requiresNote": "Child or youth aged 6-18 with an autism spectrum disorder diagnosis meeting BC standards",
-    "note": "Autism Funding accepts new applications until March 2027 and ends March 31, 2027. The ministry says it will contact all recipients about their eligibility to transfer to the BC Children and Youth Disability Benefit ahead of the transition. Final aligned funding periods may be prorated to March 31, 2027.",
+    "note": "Autism Funding is open to new applications until further notice. In December 2026 BC extended it while it reviews its new disability programs. BC still plans to move eligible families to the BC Children and Youth Disability Benefit. The ministry will contact families about their eligibility to transfer.",
     "applyText": "Apply for autism funding",
     "applyUrl": "https://www2.gov.bc.ca/gov/content/health/managing-your-health/child-behaviour-development/support-needs/autism-spectrum-disorder/autism-funding/apply",
     "source": "https://www2.gov.bc.ca/gov/content/health/managing-your-health/child-behaviour-development/support-needs/autism-spectrum-disorder/autism-funding/funding-amount",
     "detail": {
-      "about": "Administrative costs are limited to up to $50 a month for a bookkeeper, or $600 per funding period for direct payment accountant fees. The normal training, travel and equipment (TTE) limit is 20%. For the final aligned funding period ending March 31, 2027, BC increased the allowable TTE portion to 50%. Requests must not exceed 50% of a child/youth’s annual funding amount for benefit plans that are 12 months or less. For benefit plans that are 13 months or longer, the limit is 50% on the adjusted portion, with the first 12 months being available at 20%. Families are encouraged to check their TTE balance on MyFamily Services (MyFS) or call Autism Funding to confirm their balance (Toll Free: 1 877 777-3530). For families with youth aging out (turning 19) prior to March 31, 2027, requests for travel, training and equipment purchases must not exceed 20%.",
+      "about": "Administrative costs are limited to up to $50 a month for a bookkeeper, or $600 per funding period for direct payment accountant fees. Part of the funding can go to training, travel and equipment (TTE). Requests must not exceed 50% of a child/youth’s annual funding amount for benefit plans that are 12 months or less. For benefit plans that are 13 months or longer, the limit is 50% on the adjusted portion, with the first 12 months being available at 20%. Families are encouraged to check their TTE balance on MyFamily Services (MyFS) or call Autism Funding to confirm their balance (Toll Free: 1 877 777-3530). For families with youth aging out (turning 19) prior to March 31, 2027, requests for travel, training and equipment purchases must not exceed 20%.",
       "coversList": {
         "lead": "Up to $6,000 per year per child for:",
         "items": [
@@ -6714,12 +6704,12 @@ const BENEFITS = [
       ],
       "tips": [
         "For ages 6-18, providers do not have to be RASP-listed for every service type. So therapy, tutoring and camps are easier to fund than under the Under-6 program.",
-        "The normal training, travel and equipment limit is 20%, but BC raised it to 50% for the final aligned funding period ending March 31, 2027. Requests must not exceed 50% of a child/youth’s annual funding amount for benefit plans that are 12 months or less. For benefit plans that are 13 months or longer, the limit is 50% on the adjusted portion, with the first 12 months being available at 20%. Families are encouraged to check their TTE balance on MyFamily Services (MyFS) or call Autism Funding to confirm their balance (Toll Free: 1 877 777-3530).",
-        "Approved services and purchases must be delivered by March 31, 2027; direct-payment supporting documents are due May 31, 2027. Submit invoices and reimbursement requests within 6 months of each service or purchase; for those made on March 31, 2027, the last day is September 30, 2027",
+        "There is a limit on training, travel and equipment. Requests must not exceed 50% of a child/youth’s annual funding amount for benefit plans that are 12 months or less. For benefit plans that are 13 months or longer, the limit is 50% on the adjusted portion, with the first 12 months being available at 20%. Families are encouraged to check their TTE balance on MyFamily Services (MyFS) or call Autism Funding to confirm their balance (Toll Free: 1 877 777-3530).",
+        "Submit invoices and reimbursement requests within 6 months of each service or purchase.",
         "For families with youth aging out (turning 19) before March 31, 2027, requests for travel, training and equipment purchases must not exceed 20%.",
-        "Ask your CYSN office about the transition schedule if you have not been contacted by fall 2026"
+        "Ask your CYSN office about the move to the new benefit if you have not been contacted"
       ],
-      "time": "New applications are accepted until March 2027. The program and final aligned funding periods end March 31, 2027; later paperwork deadlines do not extend the service-delivery date.",
+      "time": "New applications are accepted until further notice. BC has not published a new end date.",
       "phone": "1-877-777-3530"
     }
   },
@@ -6730,7 +6720,7 @@ const BENEFITS = [
     "level": "British Columbia",
     "category": "Money",
     "amount": "$6,500 or $17,000/year",
-    "summary": "New direct funding for children and youth, from age 0 until the last day of their 19th birthday month, who have significant disabilities of any diagnosis (autism, Down syndrome, cerebral palsy, intellectual disability and more). It replaces Autism Funding and the School-Aged Extended Therapies stream.",
+    "summary": "New direct funding for children and youth, from age 0 until the last day of their 19th birthday month, who have significant disabilities of any diagnosis (autism, Down syndrome, cerebral palsy, intellectual disability and more). BC plans for it to replace Autism Funding and the School-Aged Extended Therapies stream.",
     "requires": ["bc", "bcCydbAge", "childHighNeeds", "bcCydbIntake"],
     eligibility: {
       mode: "all",
@@ -6740,17 +6730,17 @@ const BENEFITS = [
       ],
     },
     "requiresNote": "Ages 0 until the last day of the 19th birthday month, with a long-term disability causing significant and complex developmental support needs, based on diagnosis and/or functional impact",
-    "note": "Began April 1, 2026. Eligible families already receiving ministry services for children and youth with support needs, including autism funding, will not need to apply, although some may be asked to provide additional information. The benefit will be available province-wide by April 1, 2027.",
+    "note": "Began April 1, 2026. Eligible families already receiving ministry services for children and youth with support needs, including autism funding, will not need to apply, although some may be asked to provide additional information. BC has said the benefit will be available province-wide by April 1, 2027. In December 2026 it said its new disability programs are under review.",
     "applyText": "Learn about the Disability Benefit",
     "applyUrl": "https://www2.gov.bc.ca/gov/content/health/managing-your-health/child-behaviour-development/support-needs/financial-supports/disability-benefit",
     "source": "https://www2.gov.bc.ca/gov/content/health/managing-your-health/child-behaviour-development/support-needs/financial-supports/disability-benefit",
     "detail": {
       "about": "Two funding tiers: a base tier of $6,500/year and a higher tier of $17,000/year set through support planning with a ministry worker. Funding covers disability-related expenses including respite, paediatric therapies, behavioural intervention, and assistive and augmentative communication supports. Eligibility is needs-based, not diagnosis-specific: direct admission for conditions such as moderate-to-profound intellectual disability, autism with intellectual disability, and degenerative conditions with predictable decline (such as Duchenne muscular dystrophy and SMA types 1 and 2), plus a needs-based clinical review pathway for rare or atypical cases. Part of a $475-million, three-year provincial investment that also expands free community services (therapies from spring 2026, behaviour and mental-health supports 2027, navigation and school-aged programming 2027-2028).",
       "aboutList": { "lead": "Two funding tiers: a base tier of $6,500/year and a higher tier of $17,000/year set through support planning with a ministry worker.", "items": ["Funding covers disability-related expenses including respite, paediatric therapies, behavioural intervention, and assistive and augmentative communication supports.", "Eligibility is needs-based, not diagnosis-specific: direct admission for conditions such as moderate-to-profound intellectual disability, autism with intellectual disability, and degenerative conditions with predictable decline (such as Duchenne muscular dystrophy and SMA types 1 and 2), plus a needs-based clinical review pathway for rare or atypical cases.", "Part of a $475-million, three-year provincial investment that also expands free community services (therapies from spring 2026, behaviour and mental-health supports 2027, navigation and school-aged programming 2027-2028)."] },
-      "steps": ["Already receiving Autism Funding or SAET: wait to be contacted — a ministry worker manages your transition between April 2026 and March 2027", "Not yet in a program: before March 31, 2027 you can apply through the current pathways (such as Autism Funding or the School-Aged Extended Therapies stream). Children and youth receiving CYSN services before March 31, 2027 will transition to the Disability Benefit if they are eligible.", "After April 1, 2027: new applicants apply directly to the Disability Benefit", "Work with a ministry worker on support planning if your child may qualify for the $17,000 higher tier"],
+      "steps": ["Already receiving Autism Funding or SAET: wait to be contacted — the ministry contacts each family. Keep using your current funding until your move is complete", "Not yet in a program: apply now through the current pathways, such as Autism Funding, which is open until further notice. Children and youth in those programs will move to the Disability Benefit if they are eligible.", "After April 1, 2027: BC plans to let new applicants apply directly to the Disability Benefit. Check the official page first", "Work with a ministry worker on support planning if your child may qualify for the $17,000 higher tier"],
       "documents": ["Existing program enrolment (some children move directly based on information on file; others may be asked for additional information), or", "Diagnostic reports and functional assessments showing significant support needs (communication, cognitive/adaptive functioning, safety or behavioural complexity)"],
-      "tips": ["Do not wait for 2027. Before March 31, 2027 you can apply through the current pathways. Those receiving CYSN services by then will move to the Disability Benefit if they are eligible.", "Funding is flexible across respite, therapy, behaviour intervention and AAC (augmentative and alternative communication), rather than tied to one diagnosis stream", "Services outside British Columbia and unresearched interventions are not eligible uses", "Call the toll-free helpline for families (1-844-442-2800) with questions. To ask about using the funding, call PAIRS (1-844-878-4700, 8:30am to 4:30pm Monday to Friday, excluding statutory holidays)."],
-      "time": "Transition runs April 2026 to March 2027; new applicants apply directly after April 1, 2027.",
+      "tips": ["Do not wait for the new benefit. You can apply through the current pathways now. Children in those programs will move to the Disability Benefit if they are eligible.", "Funding is flexible across respite, therapy, behaviour intervention and AAC (augmentative and alternative communication), rather than tied to one diagnosis stream", "Services outside British Columbia and unresearched interventions are not eligible uses", "Call the toll-free helpline for families (1-844-442-2800) with questions. To ask about using the funding, call PAIRS (1-844-878-4700, 8:30am to 4:30pm Monday to Friday, excluding statutory holidays)."],
+      "time": "The move is happening in phases. BC plans to take direct applications after April 1, 2027, but the new programs are under review.",
       "phone": "1-844-442-2800"
     }
   },
@@ -25350,14 +25340,12 @@ function glossaryTermsFor(b) {
 
 const BENEFIT_STATUS = {
   "bc-autism-funding-under-6": {
-    kind: "closing", text: "Ending: new applications until March 2027; the program ends March 31, 2027", until: "2027-03-31",
-    after: { kind: "ended", text: "The program ended March 31, 2027." },
-    source: "https://www2.gov.bc.ca/gov/content/health/managing-your-health/child-behaviour-development/support-needs/autism-spectrum-disorder/autism-funding/funding-amount", verified: "2026-07",
+    kind: "info", text: "Open to new applications until further notice",
+    source: "https://www2.gov.bc.ca/gov/content/health/managing-your-health/child-behaviour-development/support-needs/autism-spectrum-disorder/autism-funding/funding-amount", verified: "2026-12",
   },
   "bc-autism-funding-6-18": {
-    kind: "closing", text: "Ending: new applications until March 2027; the program ends March 31, 2027", until: "2027-03-31",
-    after: { kind: "ended", text: "The program ended March 31, 2027." },
-    source: "https://www2.gov.bc.ca/gov/content/health/managing-your-health/child-behaviour-development/support-needs/autism-spectrum-disorder/autism-funding/funding-amount", verified: "2026-10",
+    kind: "info", text: "Open to new applications until further notice",
+    source: "https://www2.gov.bc.ca/gov/content/health/managing-your-health/child-behaviour-development/support-needs/autism-spectrum-disorder/autism-funding/funding-amount", verified: "2026-12",
   },
   "bc-at-home-medical": {
     kind: "closing", text: "New families can apply until March 2027", until: "2027-03",

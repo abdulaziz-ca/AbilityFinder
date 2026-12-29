@@ -673,8 +673,8 @@ const BENEFIT_VALUES = {
   "bc-disability-assistance-pwd": { kind: "cash", excludeFromEstimate: true, monthlyMax: 1535.5, note: "primary BC disability income support (support + max shelter + $52 transport); income-tested — excluded like AISH/ADAP" },
   "bc-cy-disability-benefit": { kind: "cash", excludeFromEstimate: true, annualMax: 17000, note: "need-based tier ($6,500 or $17,000); replaces Autism Funding — never counted with bc-autism-funding-*" },
   "bc-monthly-nutritional-supplement": { kind: "cash", excludeFromEstimate: true, monthlyMax: 225, note: "conditional supplement (<=$180 diet + <=$45 vitamins) stacked on PWD" },
-  "bc-autism-funding-under-6": { kind: "grant", excludeFromEstimate: true, annualMax: 22000, note: "open to Mar 2027; replaced by bc-cy-disability-benefit — mutually exclusive" },
-  "bc-autism-funding-6-18": { kind: "grant", excludeFromEstimate: true, annualMax: 6000, note: "open to Mar 2027; replaced by bc-cy-disability-benefit — mutually exclusive" },
+  "bc-autism-funding-under-6": { kind: "grant", excludeFromEstimate: true, annualMax: 22000, note: "open until further notice; bc-cy-disability-benefit is planned to replace it — mutually exclusive" },
+  "bc-autism-funding-6-18": { kind: "grant", excludeFromEstimate: true, annualMax: 6000, note: "open until further notice; bc-cy-disability-benefit is planned to replace it — mutually exclusive" },
   "bc-csg-students-disabilities": { kind: "grant", excludeFromEstimate: true, annualMax: 2800, note: "same program as federal csg-disability via StudentAid BC — never double-counted" },
   "bc-csg-services-equipment": { kind: "grant", excludeFromEstimate: true, annualMax: 20000, note: "same program as federal csg-dse via StudentAid BC — never double-counted" },
   "bc-access-grant-students-disabilities": { kind: "grant", excludeFromEstimate: true, annualMax: 1560, note: "student-only; $30 per week of study" },
@@ -793,16 +793,6 @@ const BENEFIT_DATES = {
   ],
   "ssah": [
     { kind: "deadline", date: "2027-03-31", label: "Claim 2025–26 funding by", text: "Funding received between April 1, 2025 and March 31, 2026 must be claimed by March 31, 2027." },
-  ],
-  "bc-autism-funding-under-6": [
-    { kind: "ends", date: "2027-03-31", label: "Services must be delivered by", text: "Approved services and purchases must be delivered by March 31, 2027." },
-    { kind: "deadline", date: "2027-05-31", label: "Direct-payment documents due", text: "Direct-payment supporting documents are due May 31, 2027." },
-    { kind: "deadline", date: "2027-09-30", purpose: "invoices", label: "Last invoices (for March 31, 2027 services)", text: "For services and purchases made on March 31, 2027, the last day to submit invoices is September 30, 2027." },
-  ],
-  "bc-autism-funding-6-18": [
-    { kind: "ends", date: "2027-03-31", label: "Services must be delivered by", text: "Approved services and purchases must be delivered by March 31, 2027." },
-    { kind: "deadline", date: "2027-05-31", label: "Direct-payment documents due", text: "Direct-payment supporting documents are due May 31, 2027." },
-    { kind: "deadline", date: "2027-09-30", purpose: "invoices", label: "Last invoices (for March 31, 2027 services)", text: "For services and purchases made on March 31, 2027, the last day to submit invoices is September 30, 2027." },
   ],
   "bc-at-home-saet": [
     { kind: "ends", date: "2027-03-31", label: "SAET available until", text: "SAET stays available until March 31, 2027, or until your child transitions, whichever comes first." },
@@ -2629,14 +2619,12 @@ function glossaryTermsFor(b) {
 
 const BENEFIT_STATUS = {
   "bc-autism-funding-under-6": {
-    kind: "closing", text: "Ending: new applications until March 2027; the program ends March 31, 2027", until: "2027-03-31",
-    after: { kind: "ended", text: "The program ended March 31, 2027." },
-    source: "https://www2.gov.bc.ca/gov/content/health/managing-your-health/child-behaviour-development/support-needs/autism-spectrum-disorder/autism-funding/funding-amount", verified: "2026-07",
+    kind: "info", text: "Open to new applications until further notice",
+    source: "https://www2.gov.bc.ca/gov/content/health/managing-your-health/child-behaviour-development/support-needs/autism-spectrum-disorder/autism-funding/funding-amount", verified: "2026-12",
   },
   "bc-autism-funding-6-18": {
-    kind: "closing", text: "Ending: new applications until March 2027; the program ends March 31, 2027", until: "2027-03-31",
-    after: { kind: "ended", text: "The program ended March 31, 2027." },
-    source: "https://www2.gov.bc.ca/gov/content/health/managing-your-health/child-behaviour-development/support-needs/autism-spectrum-disorder/autism-funding/funding-amount", verified: "2026-10",
+    kind: "info", text: "Open to new applications until further notice",
+    source: "https://www2.gov.bc.ca/gov/content/health/managing-your-health/child-behaviour-development/support-needs/autism-spectrum-disorder/autism-funding/funding-amount", verified: "2026-12",
   },
   "bc-at-home-medical": {
     kind: "closing", text: "New families can apply until March 2027", until: "2027-03",

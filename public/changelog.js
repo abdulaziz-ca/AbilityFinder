@@ -1,5 +1,13 @@
 /* Public record of material catalog and guide changes. Keep newest entries first. */
 const DATA_CHANGELOG = [
+  { date: "2026-12-29", text: "British Columbia extended Autism Funding. It is open to new applications until further notice, so we removed the old end date.",
+    revision: 26,
+    changes: [
+      { recordId: "bc-autism-funding-under-6", kind: "deadline", summary: "Removed the old end date. New applications are open until further notice." },
+      { recordId: "bc-autism-funding-6-18", kind: "deadline", summary: "Removed the old end date. New applications are open until further notice." },
+      { recordId: "bc-cy-disability-benefit", kind: "application", summary: "Explained that current programs stay open while the province reviews the new benefit." },
+    ],
+  },
   { date: "2026-12-29", text: "New page: If a payment is late or wrong. Find how long to wait, who to call, how overpayments are taken back and how to spot scams." },
   { date: "2026-12-29", text: "New page: If a program says no. Find review steps, appeal deadlines and free help for federal and provincial programs." },
   { date: "2026-12-29", text: "We updated guide instructions for challenging benefit decisions.",

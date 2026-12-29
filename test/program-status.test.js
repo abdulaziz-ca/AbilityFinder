@@ -17,12 +17,16 @@ function validDate(value) {
 }
 
 test('editorial statuses have provenance, a real expiry and bounded, valid transitions', () => {
+  // Extended by the province with no end date (official pages updated December 23, 2026).
+  // The status was checked after the rest of the record.
+  const openEnded = new Map([['bc-autism-funding-under-6', '2026-12'], ['bc-autism-funding-6-18', '2026-12']]);
   for (const [id, s] of Object.entries(statuses)) {
     assert.ok(ids.has(id), id);
     assert.equal(new URL(s.source).protocol, 'https:', id);
     assert.match(s.verified, month, id);
-    assert.equal(s.verified, verified[id] || '2026-07', id);
-    assert.ok(validDate(s.until), id);
+    assert.equal(s.verified, openEnded.get(id) || verified[id] || '2026-07', id);
+    if (openEnded.has(id)) assert.deepEqual([s.kind, s.until, s.after], ['info', undefined, undefined], id);
+    else assert.ok(validDate(s.until), id);
     for (const item of s.after ? [s, s.after] : [s]) {
       assert.ok(['closing', 'deadline', 'paused', 'ended', 'replaced', 'info'].includes(item.kind), id);
       assert.ok(item.text.trim() && item.text.length <= 120, id);
@@ -89,7 +93,9 @@ test('month boundaries, multiple deadlines, leap day and year rollover', () => {
 test('explicit after wins; only a stated ending is permanent; replacement keeps its id', () => {
   assert.equal(status('bc-at-home-medical', '2027-03-31').state, 'closing');
   assert.equal(status('bc-at-home-medical', '2027-04-01').state, 'paused');
-  assert.equal(status('bc-autism-funding-6-18', '2027-04-01').state, 'ended');
+  // BC extended Autism Funding in December 2026 with no end date, so no date may end it.
+  for (const id of ['bc-autism-funding-6-18', 'bc-autism-funding-under-6'])
+    for (const day of ['2027-03-31', '2027-04-01']) assert.deepEqual(status(id, day), { state: 'info', text: 'Open to new applications until further notice' });
   const entry = { kind: 'closing', until: '2026-12', text: 'Ending', replacedBy: 'dtc', after: { kind: 'replaced', text: 'See replacement' } };
   assert.deepEqual(programStatus('x', '2027-01-01', entry, dates['london-ontario-renovates']), { state: 'replaced', text: 'See replacement', replacedBy: 'dtc' });
 });
