@@ -1411,7 +1411,6 @@ const BENEFIT_META = {
               "likely eligible — depends on…")
    taxNote  → tax / interaction warnings (does it count as income? affect AISH?)
    denials  → common reasons applications get rejected
-   appeal   → what to do if you're denied
    faqs     → real questions people ask
    related  → other benefits that stack with / are unlocked by this one (ids)
    ========================================================================== */
@@ -1474,7 +1473,6 @@ const BENEFIT_EXTRA = {
       "Limitations weren't shown to be present all or almost all of the time (generally at least 90%).",
       "Not enough detail on how much longer everyday tasks take you than others.",
     ],
-    appeal: "Read the CRA decision letter and ask what information was missing. You may send additional medical information, request a review, or file a Notice of Objection within 90 days of the date on the CRA’s notice of determination.",
     faqs: [
       { q: "Do I need a family doctor?", a: "Not always. A medical doctor or nurse practitioner can certify any impairment. Other practitioners can certify only the functional categories listed by the CRA, so check the official matrix before booking." },
       { q: "Does a diagnosis alone qualify me?", a: "No. Approval is about how much your condition limits daily functions, not the diagnosis name." },
@@ -1490,7 +1488,6 @@ const BENEFIT_EXTRA = {
       "Not enough CPP contributions in the qualifying period.",
       "The medical report was thin — describe your worst days, not your best.",
     ],
-    appeal: "Request reconsideration within 90 days of receiving your decision letter. You can use My Service Canada Account. If you disagree with the new decision, you have 90 days to appeal to the Social Security Tribunal.",
     faqs: [
       { q: "Can I get CPP-D and the DTC?", a: "Yes — they're separate, and CPP-D can even support a DTC application." },
       { q: "What happens at 65?", a: "It automatically converts to your CPP retirement pension." },
@@ -1507,7 +1504,6 @@ const BENEFIT_EXTRA = {
       "Income or assets over the limit.",
       "The financial assessment did not meet the program rules.",
     ],
-    appeal: "A medical refusal for AISH cannot be appealed. Many money and eligibility decisions can. Notify the Appeals Secretariat in writing within 30 days of notice of the decision and your right to appeal. You can ask for more time. If your application was denied, you have 12 months from notice of the first decision to send more information. You cannot do this while an appeal is underway.",
     faqs: [
       { q: "Do I apply separately for ADAP?", a: "No. Alberta's current application assesses both AISH and ADAP and places eligible applicants in the program that fits." },
       { q: "Do I need the DTC first?", a: "No, AISH is separate. But you and your partner must apply for other government benefits and income you may be eligible for." },
@@ -1518,7 +1514,6 @@ const BENEFIT_EXTRA = {
   adap: {
     confirm: "a severe disability that significantly impedes employment continuously or episodically, plus Alberta's age, residency, status and financial rules",
     taxNote: "ADAP takes off your own CPP-D and, unless you get the modified living allowance, the Canada Disability Benefit, dollar for dollar. If you receive ADAP or AISH, Alberta requires you to report the outcome of your Canada Disability Benefit and/or Disability Tax Credit application, including the approved CDB amount or a denial.",
-    appeal: "Notify the Appeals Secretariat in writing within 30 days of notice of the decision and your right to appeal. You can ask for more time. If your application was denied, you have 12 months from notice of the first decision to send more information. You cannot do this while an appeal is underway. An ADAP medical refusal can be appealed. An AISH medical refusal cannot.",
     faqs: [
       { q: "Do I have to choose AISH or ADAP?", a: "No, one application covers both. On ADAP you can later ask for an AISH assessment, and some people on AISH could choose ADAP." },
       { q: "Can a fluctuating condition count?", a: "ADAP's official eligibility describes barriers that significantly impede employment continuously or episodically. Alberta makes the decision from the full application and medical report." },
@@ -4002,7 +3997,6 @@ const BENEFITS = [
         "If you have more than one child with a severe disability, submit a separate application for each.",
         "You have 90 days to finish and submit an online application. After that, you have to start a new one.",
         "If you need help with the application, a community agency, health care professional, social worker, family member or friend can help you complete it.",
-        "If you disagree with the decision, you can ask for an internal review within 30 days of getting the decision letter.",
       ],
     },
   },
@@ -4279,7 +4273,6 @@ const BENEFITS = [
       tips: [
         "Ask your practitioner to describe the effects on your daily life, with examples. The CRA uses that information to decide eligibility.",
         "Your practitioner may charge you to complete the form. You pay that fee, but you may be able to claim it as a medical expense.",
-        "Denied? Read the decision letter, ask what information was missing, and use the CRA review or objection process that applies to your case.",
         "List the everyday activities affected, and whether they fall under walking, mental functions, dressing, feeding, eliminating, hearing, speaking or vision.",
         "Discuss whether the difficulty continues even with appropriate therapy, medication and devices.",
         "Compare how long affected tasks take with someone of similar age without the impairment.",
@@ -4342,7 +4335,6 @@ const BENEFITS = [
         "You can apply up to six months early. Processing starts no earlier than your 18th birthday.",
         "Back payments may cover up to 24 months from when your application is received, never before June 2025. At 65 or older, you may still get them through the month you turned 65.",
         "Expect a decision in about 28 calendar days, or 49 if a legal representative applies for you.",
-        "You can ask for reconsideration within 180 days of the date on your decision letter.",
         "In Alberta: if you receive AISH or ADAP, report the outcome of your CDB and/or DTC application to Alberta, including the approved CDB amount or a denial. Not applying or not reporting costs $200 a month.",
       ],
       time: "Payments normally arrive on the third Thursday of each month after approval. If your July-to-June total is $240 or less, you get one lump sum instead.",
@@ -4501,7 +4493,6 @@ const BENEFITS = [
       ],
       tips: [
         "'Severe and prolonged' is a high bar. Describe your worst days honestly, not your best.",
-        "If denied, you can request reconsideration. Don't give up after a first no.",
         "Apply as soon as you stop being able to work. There can be back-pay.",
         "Usually you need contributions in four of the six years before disability stopped you working. Three of those six may be enough if you contributed for at least 25 years.",
         "For 2026, the basic amount is $610.46 a month. Your contributions affect the total.",
@@ -6781,7 +6772,7 @@ const BENEFITS = [
       "aboutList": { "lead": "The MNS is for people on disability assistance with the PWD designation who have a severe medical condition causing chronic, progressive deterioration of health with wasting-type symptoms, and who need additional nutritional items or vitamins and minerals to prevent imminent danger to life.", "items": ["Current maximums (Health Supplements & Programs rate table, effective August 1, 2023) are $180/month for dietary items and $45/month for vitamins or minerals."] },
       "steps": ["Get form HR2847 (Application for Monthly Nutritional Supplement) from your ministry office, My Self Serve or the link above", "Complete Part B yourself", "Have a medical practitioner, nurse practitioner or registered dietitian complete Part C describing your condition, symptoms and the items needed", "Submit the form; the ministry's Health Assistance staff review and decide"],
       "documents": ["Form HR2847 with the practitioner or dietitian section completed"],
-      "tips": ["A registered dietitian can complete Part C. This is often faster than waiting for a specialist appointment.", "Be specific about each symptom: two or more must be documented for approval", "If denied, request reconsideration. Better medical detail can help a reconsideration."],
+      "tips": ["A registered dietitian can complete Part C. This is often faster than waiting for a specialist appointment.", "Be specific about each symptom: two or more must be documented for approval"],
       "time": "Typically a few weeks after the ministry receives the completed form",
       "phone": "1-866-866-0800"
     }
@@ -11175,7 +11166,6 @@ const BENEFITS = [
       "tips": [
         "A short respite stay in long-term care can be up to 60 days, and no more than 90 days in a calendar year.",
         "Adult day programs need a referral from Ontario Health atHome and usually charge a fee per day.",
-        "If you are refused, you can complain to Ontario Health atHome or appeal to the Health Services Appeal and Review Board."
       ],
       "phone": "1-833-515-1234"
     }
@@ -11612,7 +11602,6 @@ const BENEFITS = [
         "Single parents of a child under three, and people with a condition that prevents a work search, may also skip it.",
         "A work search is also not needed if you or a close family member is a person with disabilities (PWD).",
         "Not eligible but still in need? You may be able to get hardship assistance, so contact the ministry.",
-        "If you disagree with a decision, speak to a worker first, then ask for a reconsideration."
       ],
       "time": "Not published",
       "phone": "1-866-866-0800"
@@ -11911,7 +11900,6 @@ const BENEFITS = [
         "The provider has 120 days to send PBC the records, and PBC makes the final decision.",
         "Once authorized, you get a 60-day trial period.",
         "For the alternative supplement, your hearing health professional contacts PBC, which notifies you in writing.",
-        "If denied, you can ask the ministry for a reconsideration (form HR0100)."
       ],
       "documents": [
         "Assessment from an audiologist or a registered hearing instrument practitioner",
@@ -12619,7 +12607,6 @@ const BENEFITS = [
       ],
       "tips": [
         "An online application expires if you do not submit it within 15 days of starting.",
-        "If your application is denied, you have 15 days from the date on the letter to appeal.",
         "Report changes such as a new job or a move right away. You may have to repay money if you do not.",
         "Current Saskatchewan Income Support clients who want to apply for SAID should speak with their Planning and Support Specialist first.",
         "A trustee or direct payment of shelter costs may be arranged if managing money is hard.",
@@ -14395,7 +14382,7 @@ const BENEFITS = [
     "category": "Income support",
     "amount": "Not published on these pages. The page lists two types of assistance.",
     "summary": "A Manitoba program for people with severe and prolonged disabilities who are financially eligible for income assistance. It started April 1, 2023.",
-    "note": "The pages we read give no dollar amounts. Some people are instantly eligible. Others apply and are assessed. Decisions can be appealed.",
+    "note": "The pages we read give no dollar amounts. Some people are instantly eligible. Others apply and are assessed.",
     "requires": [
       "mb",
       "age18plus",
@@ -14421,7 +14408,6 @@ const BENEFITS = [
           "The page says benefits and supports come in two types of assistance.",
           "Some people are welcomed into the program right away.",
           "Others apply, and staff decide whether all requirements are met.",
-          "Decisions can be appealed to the Social Services Appeal Board."
         ]
       },
       "steps": [
@@ -14727,7 +14713,6 @@ const BENEFITS = [
       "steps": [
         "Contact the Winnipeg or Rural intake office.",
         "Send your CLDS Application Form with a report on intellectual functioning and adaptive behaviour.",
-        "If you are refused, you can appeal to the Social Services Appeal Board."
       ],
       "documents": [
         "CLDS Application Form",
@@ -14780,7 +14765,6 @@ const BENEFITS = [
       "documents": [],
       "tips": [
         "You can download Your Guide to Home Care Services in Manitoba.",
-        "The program page links to the Manitoba Health Appeal Board."
       ]
     }
   },
@@ -17043,7 +17027,6 @@ const BENEFITS = [
       ],
       "tips": [
         "Some people qualify for a co-pay exemption. Ask your caseworker.",
-        "You may appeal any decision about your application or the amount of your assistance.",
         "Active clients can submit monthly income statements online.",
         "The first $350 a month of job earnings is not counted, and part of the rest.",
         "Drug coverage can continue up to one year after leaving, if you have no other drug plan."
@@ -19036,7 +19019,6 @@ const BENEFITS = [
         "Call the screening line to check if you may be eligible.",
         "Meet a staff person for an assessment of how disability affects your daily life.",
         "Staff explain which supports can meet your needs.",
-        "The handbook says you can ask for an appeal of a decision within 30 days."
       ],
       "documents": [
         "Identification for each adult family member.",

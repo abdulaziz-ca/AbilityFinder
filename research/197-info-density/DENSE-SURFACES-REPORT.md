@@ -7,7 +7,7 @@ Bullet surfaces (gate.unmet, eligibility.note, detail.aboutList.items) are flagg
 | gate.unmet | 603 | 114 | cwbEligibility.unmet | 626 |
 | eligibility.note | 354 | 44 | surrey-leisure-access.eligibility.note | 684 |
 | detail.about | 134 | 95 | dtc.detail.about | 1697 |
-| detail.aboutList.items | 1554 | 150 | dtc.detail.aboutList.items[1] | 636 |
+| detail.aboutList.items | 1553 | 150 | dtc.detail.aboutList.items[1] | 636 |
 | summary | 463 | 26 | bc-clbc.summary | 377 |
 | note | 463 | 64 | surrey-leisure-access.note | 690 |
 

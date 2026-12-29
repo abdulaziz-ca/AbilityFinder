@@ -48,6 +48,21 @@ function ensureTopics() {
   }
   return topicsRequest;
 }
+let appealsRequest = null;
+function ensureAppeals() {
+  if (typeof AbilityFinderAppeals !== "undefined") return Promise.resolve();
+  if (!appealsRequest) {
+    appealsRequest = loadDataScript(`appeals.js?v=${dataAssetVersion()}`)
+      .catch(error => { appealsRequest = null; throw error; });
+  }
+  return appealsRequest;
+}
+function needsAppealsForView() {
+  if (typeof AbilityFinderAppeals !== "undefined") return false;
+  if (view === "topic") return topicId === "appeals";
+  if (view === "detail") return !!AbilityFinderTopicIndex.APPEAL_KEYS[detailId];
+  return view === "applications" && Object.keys(progress).some(id => progress[id] === "denied" && AbilityFinderTopicIndex.APPEAL_KEYS[id]);
+}
 function packsForIds(ids) {
   const selected = new Set(ids);
   return CATALOGUE_INDEX.filter(row => selected.has(row[0])).map(row => row[2]).filter(Boolean);
@@ -4815,6 +4830,7 @@ function wireHeaderMenu() {
     browse: navigateBrowse,
     coverage: () => setState("coverage"),
     grants: navigateGrants,
+    appeals: () => navigateTopic("appeals"),
     organizations: navigateOrganizations,
     about: navigateAbout,
     support: navigateSupport,
@@ -4947,10 +4963,11 @@ function render() {
   const revision = ++packRenderRevision;
   const required = packsForView();
   const needsTopics = view === "topic" && typeof AbilityFinderTopics === "undefined";
-  if (needsTopics || DATA_PACKS && typeof AF_LOADED_PACKS !== "undefined" && required.some(p => COVERED_PROVINCES.includes(p) && !AF_LOADED_PACKS.has(p))) {
+  const needsAppeals = needsAppealsForView();
+  if (needsTopics || needsAppeals || DATA_PACKS && typeof AF_LOADED_PACKS !== "undefined" && required.some(p => COVERED_PROVINCES.includes(p) && !AF_LOADED_PACKS.has(p))) {
     // Keep the current page visible while its successor downloads. A newer
     // navigation wins over an older in-flight render (including Back/Forward).
-    void Promise.all([needsTopics ? ensureTopics() : null, ensurePacks(required)]).then(() => {
+    void Promise.all([needsTopics ? ensureTopics() : null, needsAppeals ? ensureAppeals() : null, ensurePacks(required)]).then(() => {
       if (revision === packRenderRevision) render();
     }).catch(error => {
       if (revision !== packRenderRevision) return;
@@ -6144,10 +6161,10 @@ window.addEventListener("beforeprint", () => document.querySelectorAll(".topic-p
 function showTopicSection(id) {
   const section = document.getElementById(id);
   if (!section) return;
-  const body = section.querySelector(".topic-region-body");
+  const body = section.closest(".topic-region-body") || section.querySelector(".topic-region-body");
   if (body) body.open = true;
   section.scrollIntoView();
-  const heading = section.querySelector("h2");
+  const heading = section.querySelector("h2, h3") || section;
   heading.tabIndex = -1;
   heading.focus({ preventScroll: true });
 }
@@ -6846,6 +6863,7 @@ function wireTopic() {
   if (!topic) return;
   document.querySelectorAll("[data-topic-back]").forEach((el) => el.addEventListener("click", () =>
     setState(topicFrom || (detailId && ([...topic.related, ...topic.guideLinks].includes(detailId)
+      || topic.id === "appeals" && AbilityFinderTopicIndex.APPEAL_KEYS[detailId]
       || topic.id === "documents" && AbilityFinderTopicIndex.docTypesFor(detailId).length) ? "detail" : "landing"))));
   document.querySelectorAll("[data-topic-tick]").forEach((box) => box.addEventListener("change", () => {
     const id = box.dataset.topicTick;
@@ -6859,7 +6877,7 @@ function wireTopic() {
   }));
   document.querySelectorAll("[data-topic-open]").forEach((el) => el.addEventListener("click", (event) => {
     event.preventDefault();
-    navigateTopic(el.dataset.topicOpen);
+    navigateTopic(el.dataset.topicOpen, null, el.dataset.topicSection);
   }));
   document.querySelectorAll("[data-topic-jump]").forEach((el) => el.addEventListener("click", (event) => {
     event.preventDefault();
@@ -7299,13 +7317,13 @@ function applicationCases(now = new Date()) {
     const phoneText = (b.detail && b.detail.phone) || "";
     const phone = PHONE_RE.exec(phoneText)?.[0] || null;
     const waitText = (BENEFIT_META[id] && BENEFIT_META[id].wait) || "";
-    const appeal = (BENEFIT_EXTRA[id] && BENEFIT_EXTRA[id].appeal) || "";
+    const appeal = typeof AbilityFinderAppeals !== "undefined" && AbilityFinderAppeals.byId[id];
     const rule = progress[id] === "approved" ? BENEFIT_RENEWALS[id] || null : null;
     const renewal = rule ? AbilityFinderApplications.renewalFor(rule, renewals[id], now) : null;
     const step = AbilityFinderApplications.nextStep({
       renewal, yearOnly: !!rule && rule.kind === "own-year",
       stage: progress[id], sentOn: progressDates[id], followUp: BENEFIT_META[id]?.followUp, waitDays: waitToDays(waitText), waitText,
-      dates: BENEFIT_DATES[id] || [], status: statusFor(id, now), phone, hasAppeal: !!appeal,
+      dates: BENEFIT_DATES[id] || [], status: statusFor(id, now), phone, hasAppeal: !!appeal?.published,
     }, now);
     cases.push({ id, b, step, phone, phoneText, appeal, rule, renewal });
   }
@@ -7337,7 +7355,14 @@ function appsStepText({ b, step }) {
   return [sentence, cutoff && appsRecordText(b, cutoff), checkInNotes(rule)].filter(Boolean).join(" ");
 }
 function appsStepDetail({ b, step, appeal }) {
-  if (step.key === "deniedAppeal") return `<p class="apps-quote" lang="${recLang(b)}">${reqEscape(appeal)}</p>`;
+  if (step.key === "deniedAppeal" || step.key === "deniedLetter") {
+    const first = appeal?.first;
+    const target = first ? `#topic-${appeal.key}` : "";
+    // Only a real time limit is bold; "not published" is plain text.
+    const due = first && (/^Not published/.test(first.deadline) ? reqEscape(first.deadline) : `<strong>${reqEscape(first.deadline)}</strong>`);
+    const summary = first ? `<p class="apps-quote" lang="${appeal.region === "QC" ? "fr" : "en"}">${reqEscape(first.what)} ${due}</p>` : "";
+    return `${summary}<a class="apps-link" href="/guides/appeals${target}" data-apps-topic="appeals" data-topic-section="${first ? appeal.key : ""}">${t(first ? "appeals.steps" : "appeals.general")}<span class="sr-only">: ${reqEscape(b.name)}</span></a>`;
+  }
   if (step.params.dates && step.params.dates.length) {
     return `<ul class="apps-dates">${step.params.dates.map((e) =>
       `<li><b>${reqEscape(appsDay(e.date))}</b> <span lang="${recLang(b)}">${reqEscape(e.text)}</span></li>`).join("")}</ul>`;
@@ -7826,8 +7851,12 @@ function appsAnnounceStep(id) {
 function wireApplications() {
   const root = document.getElementById("appsRoot");
   if (!root) return;
-  root.querySelector("[data-apps-topic]")?.addEventListener("click", (event) =>
-    navigateTopic(event.currentTarget.dataset.appsTopic, "applications"));
+  root.addEventListener("click", event => {
+    const link = event.target.closest("[data-apps-topic]");
+    if (!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    navigateTopic(link.dataset.appsTopic, "applications", link.dataset.topicSection);
+  });
   root.addEventListener("change", (event) => {
     const select = event.target.closest("[data-track]");
     if (select) {
@@ -10353,10 +10382,10 @@ function verifiedFor(b) {
   return { label, inherited, wording: inherited ? `Part of the ${label} catalogue review` : `Info verified ${label}`, months: Math.max(0, months), stale: months >= STALE_MONTHS };
 }
 
-/* Phase-2 detail sections: tax warning, denial reasons, appeals, FAQs, related */
+/* Phase-2 detail sections: tax warning, denial reasons, FAQs, related */
 function p2Sections(b) {
   const x = BENEFIT_EXTRA[b.id];
-  if (!x) return { tax: "", denials: "", appeal: "", faqs: "", related: "", plainTest: "" };
+  if (!x) return { tax: "", denials: "", faqs: "", related: "", plainTest: "" };
   /* "What 'severe and prolonged' actually means."
      Deliberately NOT collapsed: the six headings are the lesson. Skim them in
      fifteen seconds and you've got it; read the paragraphs if you want the why.
@@ -10385,9 +10414,6 @@ function p2Sections(b) {
     ? `<div class="guide-block"><div class="guide-h">${icon("info")} Common reasons people get denied</div>
        <ul class="guide-list warn-list">${x.denials.map((d) => `<li>${d}</li>`).join("")}</ul></div>`
     : "";
-  const appeal = x.appeal
-    ? `<div class="guide-block"><div class="guide-h">${icon("key")} If you're denied</div><p class="p2-text">${x.appeal}</p></div>`
-    : "";
   const faqs = x.faqs && x.faqs.length
     ? `<div class="guide-block"><div class="guide-h">${icon("info")} Questions people ask</div>
        <div class="faqs">${x.faqs.map((f) => `<details class="faq"><summary>${f.q}</summary><p>${f.a}</p></details>`).join("")}</div></div>`
@@ -10399,7 +10425,7 @@ function p2Sections(b) {
       .join("");
     if (chips) related = `<div class="guide-block"><div class="guide-h">${icon("key")} Works well with</div><div class="related-chips">${chips}</div></div>`;
   }
-  return { tax, denials, appeal, faqs, related, plainTest };
+  return { tax, denials, faqs, related, plainTest };
 }
 
 function renderGuideBody(b, r = evaluate(b), options = {}) {
@@ -10469,7 +10495,10 @@ function renderGuideBody(b, r = evaluate(b), options = {}) {
   const documentsMore = moreList(t("guide.need"), d.documents, "doc-list");
   const tipsMore = moreList(t("guide.tips"), d.tips, "tip-list");
   const denialsMore = moreList(t("guide.denials"), x.denials, "warn-list");
-  const appealMore = x.appeal ? `<section class="guide-block"><h2 class="guide-h">${t("guide.appeal")}</h2><p class="p2-text">${x.appeal}</p></section>` : "";
+  const routeKey = typeof AbilityFinderTopicIndex !== "undefined" && AbilityFinderTopicIndex.APPEAL_KEYS[b.id];
+  const appealMore = !routeKey ? "" : typeof AbilityFinderAppeals !== "undefined"
+    ? AbilityFinderAppeals.guideHtml(b.id, LANG, t)
+    : `<p class="topic-cta" data-appeal-slot="${b.id}"><a href="/guides/appeals#topic-${routeKey}">${t("appeals.steps")}</a></p>`;
   const faqsMore = (x.faqs && x.faqs.length)
     ? `<section class="guide-block"><h2 class="guide-h">${t("guide.faqs")}</h2><div class="faqs">${x.faqs.map((f) => `<div class="faq-item"><p class="faq-q">${f.q}</p><p class="faq-a">${f.a}</p></div>`).join("")}</div></section>`
     : "";
@@ -10634,8 +10663,31 @@ function saveSentDate(input) {
   return true;
 }
 
+function wireTopicLinks(root) {
+  root.querySelectorAll("[data-open-topic]").forEach((btn) =>
+    btn.addEventListener("click", (event) => {
+      if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      // Back returns to this guide, also when it was open inside the results list.
+      if (btn.closest(".inline-guide")) detailFrom = "results";
+      const benefit = btn.closest(".inline-guide")?.id.replace("guide-panel-", "");
+      if (benefit) detailId = benefit;
+      navigateTopic(btn.dataset.openTopic, null, btn.dataset.topicSection);
+    }));
+}
 function wireGuideInteractions(root) {
   if (!root || root.dataset.guideWired === "true") return;
+  // Hidden result guides are pre-rendered. Only request appeal data on expansion.
+  const slot = root.querySelector("[data-appeal-slot]");
+  if (slot) {
+    void ensureAppeals().then(() => {
+      if (!slot.isConnected) return;
+      const block = document.createElement("div");
+      block.innerHTML = AbilityFinderAppeals.guideHtml(slot.dataset.appealSlot, LANG, t);
+      slot.replaceWith(block);
+      wireTopicLinks(block);
+    }).catch(() => { /* The static link remains usable offline from the app. */ });
+  }
   root.dataset.guideWired = "true";
   wireBenefitDateButtons(root);
   root.querySelectorAll("[data-copy-guide-link]").forEach((btn) => btn.addEventListener("click", async () => {
@@ -10663,16 +10715,7 @@ function wireGuideInteractions(root) {
   );
 
   // The DTC guide links to the printable practitioner-visit preparation sheet.
-  root.querySelectorAll("[data-open-topic]").forEach((btn) =>
-    btn.addEventListener("click", (event) => {
-      if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-      event.preventDefault();
-      // Back returns to this guide, also when it was open inside the results list.
-      if (btn.closest(".inline-guide")) detailFrom = "results";
-      const benefit = btn.closest(".inline-guide")?.id.replace("guide-panel-", "");
-      if (benefit) detailId = benefit;
-      navigateTopic(btn.dataset.openTopic, null, btn.dataset.topicSection);
-    }));
+  wireTopicLinks(root);
   root.querySelectorAll("[data-open-dtc-prep]").forEach((btn) =>
     btn.addEventListener("click", () => navigateDtcPrep("detail"))
   );

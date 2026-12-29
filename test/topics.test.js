@@ -12,9 +12,10 @@ const ROOT = path.join(__dirname, "..");
 const ctx = vm.createContext({ window: {}, document: {}, console });
 vm.runInContext(fs.readFileSync(path.join(ROOT, "public/data.js"), "utf8") + "\nglobalThis.ids = BENEFITS.map(b => b.id);", ctx);
 const known = new Set(ctx.ids);
-const KINDS = new Set(["text", "table", "steps", "checklist", "list", "links", "facts", "doc", "map"]);
+const KINDS = new Set(["text", "table", "steps", "checklist", "list", "links", "facts", "doc", "map", "appeals"]);
 // Each topic names the official hosts it may cite.
 const OFFICIAL = {
+  appeals: /^(?:accessoap\.ca|catalogue\.servicecanada\.gc\.ca|cdn-contenu\.quebec\.ca|cfr\.forms\.gov\.ab\.ca|docs\.assembly\.pe\.ca|eaat\.ca|files\.ontario\.ca|forms\.gov\.mb\.ca|forms\.mgcs\.gov\.on\.ca|laws\.gnb\.ca|manuals\.alberta\.ca|novascotia\.ca|ontariohealthathome\.ca|open\.alberta\.ca|publications\.saskatchewan\.ca|pubsaskdev\.blob\.core\.windows\.net|saaq\.gouv\.qc\.ca|tribunalsontario\.ca|web2\.gov\.mb\.ca|www\.alberta\.ca|www\.assembly\.nl\.ca|www\.bclaws\.gov\.bc\.ca|www\.canada\.ca|www\.communitylivingbc\.ca|www\.gnb\.ca|www\.gov\.mb\.ca|www\.gov\.nl\.ca|www\.hsarb\.on\.ca|www\.humanservices\.alberta\.ca|www\.legisquebec\.gouv\.qc\.ca|www\.ontario\.ca|www\.princeedwardisland\.ca|www\.retraitequebec\.gouv\.qc\.ca|www\.rrq\.gouv\.qc\.ca|www\.saskatchewan\.ca|www\.sst-tss\.gc\.ca|www\.taq\.gouv\.qc\.ca|www2\.gnb\.ca|www2\.gov\.bc\.ca)$/,
   "dtc-changes": /^(?:www\.)?(?:parl|canada)\.ca$/,
   "aish-or-adap": /^(?:www\.|manuals\.|open\.)?alberta\.ca$/,
   documents: /^(?:(?:www2?|sgi|manuals|open|partners|ircc|catalogue|vitalstats|etatcivil)\.){0,2}(?:canada|gc|servicecanada\.gc|sac-isc\.gc|alberta|albertafindaprovider|gov\.bc|bclaws\.gov\.bc|healthlinkbc|sk|ehealthsask|saskatchewan|gov\.mb|mpi\.mb|ontario|quebec|gouv\.qc|gnb|novascotia|nshealth|gov\.nl)\.ca$|^(?:www\.|www\.partners\.)icbc\.com$|^albertafindaprovider\.ca$/,

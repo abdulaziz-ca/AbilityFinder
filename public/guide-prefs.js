@@ -104,7 +104,7 @@ window.addEventListener("beforeprint", function () {
 (function () {
   function openTarget() {
     var target = location.hash && document.getElementById(location.hash.slice(1));
-    var body = target && target.querySelector(".topic-region-body");
+    var body = target && (target.closest(".topic-region-body") || target.querySelector(".topic-region-body"));
     if (body) { body.open = true; target.scrollIntoView(); }
   }
   document.addEventListener("DOMContentLoaded", openTarget);

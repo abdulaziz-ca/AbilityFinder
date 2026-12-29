@@ -1,5 +1,27 @@
 /* Public record of material catalog and guide changes. Keep newest entries first. */
 const DATA_CHANGELOG = [
+  { date: "2026-12-29", text: "New page: If a program says no. Find review steps, appeal deadlines and free help for federal and provincial programs." },
+  { date: "2026-12-29", text: "We updated guide instructions for challenging benefit decisions.",
+    revision: 25,
+    changes: [
+      { recordId: "dtc", kind: "application", summary: "Clarified when to object and how a second look differs from an objection." },
+      { recordId: "cpp-disability", kind: "application", summary: "Explained when to ask for reconsideration and how to appeal the result." },
+      { recordId: "cdb-adult", kind: "application", summary: "Added the reconsideration form and the tribunal deadline." },
+      { recordId: "aish", kind: "application", summary: "Separated medical refusals from money decisions and explained review after the panel." },
+      { recordId: "adap", kind: "application", summary: "Clarified medical appeals and when to send new evidence." },
+      { recordId: "bc-monthly-nutritional-supplement", kind: "application", summary: "Added the steps and time limits for challenging a ministry decision." },
+      { recordId: "on-home-community-care", kind: "application", summary: "Explained that a complaint comes before a hearing request." },
+      { recordId: "bc-income-assistance", kind: "application", summary: "Added the ministry review and tribunal time limits." },
+      { recordId: "acsd", kind: "application", summary: "Moved the review steps to the appeal block with the full time limits." },
+      { recordId: "bc-hearing-supplements", kind: "application", summary: "Added the time limits for review and appeal of a ministry decision." },
+      { recordId: "sk-said", kind: "application", summary: "Explained the conflicting appeal limits and when to ask for reconsideration." },
+      { recordId: "mb-supports-persons-disabilities", kind: "application", summary: "Explained when to file with the board and when to ask it to reconsider." },
+      { recordId: "mb-community-living-disability-services", kind: "application", summary: "Clarified the limits on board appeals and how to file." },
+      { recordId: "mb-home-care", kind: "application", summary: "Added the health appeal form and filing limit." },
+      { recordId: "ns-income-assistance", kind: "application", summary: "Explained the required review before an appeal hearing." },
+      { recordId: "pe-accessability-supports", kind: "application", summary: "Clarified when the appeal period starts and what happens to payments." },
+    ],
+  },
   { date: "2026-12-29", text: "We corrected local eligibility checks and clarified program rules in four provinces.",
     revision: 24,
     changes: [

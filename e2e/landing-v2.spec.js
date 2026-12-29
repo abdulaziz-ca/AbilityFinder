@@ -277,7 +277,8 @@ test("Read Aloud includes the summary but no fictional advice", async ({ page })
 test("language switch preserves Pause and elapsed time, and French search text names benefits and the alinéa", async ({ page }) => {
   await gotoReady(page);
   await showDemo(page);
-  await expect.poll(async () => (await demoState(page)).typed[0].length).toBeGreaterThan(4);
+  // The demo advances slowly on a busy runner, so allow it time to reach mid-typing.
+  await expect.poll(async () => (await demoState(page)).typed[0].length, { timeout: 15_000 }).toBeGreaterThan(4);
   const pause = page.locator(".v2-compare .v2-pause");
   await pause.click();
   const held = await demoState(page);

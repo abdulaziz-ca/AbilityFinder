@@ -1,0 +1,110 @@
+"use strict";
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const path = require("node:path");
+const vm = require("node:vm");
+
+const ROOT = path.join(__dirname, "..");
+const read = (...parts) => fs.readFileSync(path.join(ROOT, ...parts), "utf8");
+const { routes, byId, topic, stepsHtml, guideHtml } = require("../public/appeals.js");
+const { APPEAL_KEYS } = require("../public/topicIndex.js");
+const { TOPICS, renderSections } = require("../public/topics.js");
+const { t } = require("../public/i18n.js");
+
+const ctx = vm.createContext({ window: {} });
+vm.runInContext(`${read("public/data.js")}\nglobalThis.records = BENEFITS; globalThis.meta = BENEFIT_META; globalThis.extra = BENEFIT_EXTRA;`, ctx);
+const records = new Map(ctx.records.map(b => [b.id, b]));
+const published = routes.filter(r => r.published);
+const steps = r => [r.first, r.next].filter(Boolean);
+
+test("every route has a unique key, a known region and dated official sources", () => {
+  assert.equal(new Set(routes.map(r => r.key)).size, routes.length);
+  for (const r of routes) {
+    assert.match(r.region, /^(FED|AB|BC|SK|MB|ON|QC|NB|NS|PE|NL)$/, r.key);
+    assert.ok(r.name && r.sources.length, r.key);
+    for (const s of r.sources) {
+      assert.match(s.url, /^https:\/\//, `${r.key} ${s.id}`);
+      assert.ok(s.label, `${r.key} ${s.id}`);
+      assert.equal(s.verified, "2026-12");
+    }
+    assert.equal(r.published, !!r.first, r.key);
+    if (!r.published) assert.equal(r.next, null, r.key);
+  }
+});
+
+test("every covered id exists, belongs to one route and matches the route's province", () => {
+  const all = routes.flatMap(r => r.ids);
+  assert.equal(new Set(all).size, all.length);
+  const names = { AB: "Alberta", BC: "British Columbia", SK: "Saskatchewan", MB: "Manitoba", ON: "Ontario", QC: "Quebec", NB: "New Brunswick", NS: "Nova Scotia", PE: "Prince Edward Island", NL: "Newfoundland and Labrador", FED: "Federal" };
+  const alberta = new Set(["aish", "adap", "aadl", "pdd", "fscd", "adult-health-benefit", "child-health-benefit"]);
+  const ontario = new Set(["odsp", "ssah", "on-adp", "ontario-autism-program", "acsd"]);
+  for (const r of routes) for (const id of r.ids) {
+    assert.ok(records.has(id), `${r.key}: ${id}`);
+    const level = records.get(id).level;
+    const expected = names[r.region];
+    assert.ok(level === expected || r.region === "AB" && alberta.has(id) || r.region === "ON" && ontario.has(id), `${id} is ${level}, route is ${expected}`);
+  }
+});
+
+test("the small id index used at start-up matches the route data", () => {
+  assert.deepEqual(APPEAL_KEYS, Object.fromEntries(Object.entries(byId).map(([id, r]) => [id, r.key])));
+});
+
+test("every step has what, how, a source in its route and a deadline that says what it counts from", () => {
+  for (const r of published) for (const s of steps(r)) {
+    assert.ok(s.what && s.how && s.deadline, r.key);
+    assert.ok(r.sources.some(x => x.id === s.source), `${r.key}: ${s.source}`);
+    if (/^Not published/.test(s.deadline)) continue;
+    assert.match(s.deadline, /\bfrom\b|\bafter\b|of notice|before it ends|à partir|à compter/i, `${r.key}: ${s.deadline}`);
+  }
+});
+
+// A sentence about challenging a decision that also carries a time limit.
+const CHALLENGE = /\bappeal|reconsider|objection|internal review|\brévision\b|contester/i;
+const LIMIT = /\d+[\s-]*(?:business |calendar |clear )?(?:days?|months?|jours|mois)\b/i;
+const strings = value => typeof value === "string" ? [value] : value && typeof value === "object" ? Object.values(value).flatMap(strings) : [];
+
+test("covered guide records carry no deadline of their own, so appeals.js is the one source", () => {
+  for (const id of Object.keys(byId)) {
+    const text = strings([records.get(id), ctx.meta[id], ctx.extra[id]]).flatMap(s => s.split(/(?<=[.!?])\s+/));
+    assert.deepEqual(text.filter(s => CHALLENGE.test(s) && LIMIT.test(s)), [], id);
+    assert.equal(ctx.extra[id]?.appeal, undefined, id);
+  }
+});
+
+test("the AISH or ADAP page gives no time limit that the Alberta entry does not", () => {
+  const section = TOPICS.find(x => x.id === "aish-or-adap").sections.find(s => s.id === "disagree");
+  const limits = text => new Set(text.match(new RegExp(LIMIT.source, "gi")));
+  const route = limits(JSON.stringify(byId.aish));
+  const page = limits(JSON.stringify(section));
+  assert.ok(page.size);
+  for (const limit of page) assert.ok(route.has(limit), limit);
+});
+
+test("the static appeals page and covered guides show the same text as the app", () => {
+  const page = read("public/guides/appeals.html");
+  for (const r of routes) assert.ok(page.includes(`id="topic-${r.key}"`), r.key);
+  for (const r of published) assert.ok(page.includes(stepsHtml(r)), r.key);
+  for (const [id, r] of Object.entries(byId)) {
+    const file = path.join(ROOT, "public/guides", `${id}.html`);
+    if (!fs.existsSync(file)) continue;
+    const html = fs.readFileSync(file, "utf8");
+    assert.ok(html.includes(guideHtml(id, records.get(id).lang === "fr" ? "fr" : "en", t)), `${id} (${r.key})`);
+  }
+});
+
+test("unpublished routes use the fixed sentence and borrow no other program's steps", () => {
+  for (const r of routes.filter(x => !x.published)) {
+    const html = stepsHtml(r);
+    assert.doesNotMatch(html, /appeal-steps|<strong>/, r.key);
+    assert.match(html, r.region === "QC" ? /Les pages consultées ne donnent pas les étapes d’appel/ : /No appeal steps published on the pages we read\. Ask how to challenge the decision, and by when, using the contact on your letter\./);
+  }
+});
+
+test("the page opens with our guidance, the checklist and the words, then federal programs for everyone", () => {
+  const html = renderSections({ ...topic }, { province: "NS" });
+  const order = ["topic-start", "topic-request", "topic-words", "topic-fed", "topic-ns", "topic-ab"].map(id => html.indexOf(`id="${id}"`));
+  assert.ok(order.every((at, i) => at >= 0 && (!i || at > order[i - 1])), order.join());
+  assert.doesNotMatch(html.slice(order[3], order[4]), /topic-region-body/);
+});

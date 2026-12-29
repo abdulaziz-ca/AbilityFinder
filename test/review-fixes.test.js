@@ -32,7 +32,7 @@ function appContext() {
   context.globalThis = context;
   vm.createContext(context);
   for (const file of ["stateManager.js", "icons.js", "i18n.js", "data.js", "changelog.js", "grants-data.js", "orgs-data.js",
-    "resultsGroups.js", "programStatus.js", "topicIndex.js", "topics.js", "freeHelp.js", "applications.js", "backup.js", "app.js"]) {
+    "resultsGroups.js", "programStatus.js", "topicIndex.js", "topics.js", "appeals.js", "freeHelp.js", "applications.js", "backup.js", "app.js"]) {
     vm.runInContext(read("public", file), context, { filename: file });
   }
   return context;
@@ -80,7 +80,7 @@ test("3: the grant keeps its closing terms, and closing day is not an instructio
 });
 
 test("4: Alberta clocks start at notice, and 12 months is for denied applicants", () => {
-  for (const text of [run('BENEFIT_EXTRA.aish.appeal'), run('BENEFIT_EXTRA.adap.appeal'), topics]) {
+  for (const text of [...["aish", "adap"].map(id => run(`AbilityFinderAppeals.guideHtml("${id}", "en", () => "")`)), topics]) {
     assert.match(text, /30 days of notice of the decision and your right to appeal/);
     assert.match(text, /application was denied, you have 12 months from notice of the first decision/);
     assert.match(text, /cannot do this while an appeal is underway/);

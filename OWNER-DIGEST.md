@@ -6,6 +6,29 @@ Each entry: **Shipped** (commit + live version) · **Verified how** · **Decisio
 
 > Dates corrected 2026-10-16: earlier headings counted work sessions as days and ran ahead of the calendar. They now follow the real commit dates.
 
+## 2026-12-29 — Appeals help (`?v=265`)
+
+### Shipped
+- **New page: "If a program says no".** What to do first, what to put in a request, and the steps for federal programs and all
+  ten provinces: first step, deadline and what it counts from, how to ask, and what comes next.
+- **Program guides:** "If you're denied" is filled in from the same rules, or says that no steps are published.
+- **My applications:** a program marked Denied shows its first step and deadline, and says to go by the date on the letter.
+
+### Verified how
+- Every deadline was checked against a saved official page. Every phone number, email, form and link comes from one too.
+- 440 unit tests and 464 Chromium and worker tests passed. Checked by eye at phone and desktop widths.
+
+### Decisions we made for you
+- Where official pages disagree and it is unclear which one governs, we show the earlier deadline (Saskatchewan SAID: 15 days, not 30).
+- BC: the law and the tribunal say 20 business days. One ministry page still says 7, so we mention it and say to send it early.
+- We never work out someone's deadline. The letter builder from the roadmap is left for later.
+
+### Still open
+- Codex hit its limit, so a Claude worker finished the build. Codex has not reviewed v265.
+- Quebec's RAMQ review page and PEI's appeal form could not be opened. Some programs publish no steps at all.
+- No native French review and no screen reader test.
+- v264 did not go live by itself: a slow Safari test held it back. It ships with v265.
+
 ## 2026-12-29 — Fixes from the Codex review of v263 (`?v=264`)
 
 ### Shipped
