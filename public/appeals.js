@@ -23,6 +23,7 @@
     "cra-obj-it": ["How to object (use RC592, not the old form listed)", "https://www.canada.ca/en/revenue-agency/services/about-canada-revenue-agency-cra/complaints-disputes/file-objection-cppei-appeal-minister/income-tax.html"],
     "cra-rc4443": ["Tax Court steps", "https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/rc4443-2/appealing-income-tax-assessments-tax-court-canada.html"],
     "cpp-recon": ["CPP reconsideration", "https://www.canada.ca/en/services/benefits/publicpensions/cpp/request-reconsideration.html"],
+    "esdc-cpp-toolkit": ["CPP disability toolkit", "https://www.canada.ca/en/employment-social-development/programs/pension-plan-disability-benefits/reports/toolkit.html"],
     "isp1145": ["Form ISP-1145", "https://catalogue.servicecanada.gc.ca/apps/EForms/pdf/en/ISP-1145.pdf"],
     "sst-cpp-gd-when": ["Tribunal deadlines for CPP", "https://www.sst-tss.gc.ca/en/your-appeal/canada-pension-plan-disability-general-division-when-appeal"],
     "sst-cpp-gd-how": ["How to appeal a CPP decision", "https://www.sst-tss.gc.ca/en/your-appeal/canada-pension-plan-disability-general-division-appeal"],
@@ -97,9 +98,10 @@
     "hccsa-reg": ["Home care appeal rules", "https://www.ontario.ca/laws/regulation/220187"],
     "hsarb": ["Appeal board contacts", "https://www.hsarb.on.ca/scripts/english/"],
     "qc-rev-form": ["Formulaire de révision de Services Québec", "https://cdn-contenu.quebec.ca/cdn-contenu/adm/min/emploi-solidarite-sociale/aide-sociale-solidarite-sociale/FO-0023-dem-revision.pdf"],
-    "lsrq": ["Loi sur l’aide aux personnes et aux familles", "https://www.legisquebec.gouv.qc.ca/fr/document/lc/S-32.001"],
-    "taq-form": ["Formulaire du Tribunal", "https://www.taq.gouv.qc.ca/fileadmin/user_upload/formulaire_recours_introductif2024.pdf"],
+    "lsrq": ["Loi sur l’aide aux personnes et aux familles", "https://www.legisquebec.gouv.qc.ca/fr/document/lc/A-13.1.1"],
+    "taq-form": ["Formulaire du Tribunal", "https://www.taq.gouv.qc.ca/fileadmin/documents/file/publications/formulaires/recours-introductif/formulaires_requete_introductive_2026/formulaire_recours_introductif2026.pdf"],
     "taq-depliant": ["Démarches au Tribunal", "https://www.taq.gouv.qc.ca/fileadmin/documents/file/publications/Depliants/Feuillet-A_contester-decision_VF062025.pdf"],
+    "taq-suspension": ["Suspension d’une décision", "https://www.taq.gouv.qc.ca/fileadmin/documents/file/publications/Depliants/Depliant_107_SAS.pdf"],
     "taq-handicap": ["Mesures d’adaptation", "https://www.taq.gouv.qc.ca/le-tribunal/les-engagements-du-tribunal/personnes-handicapees"],
     "rq-af": ["Révision de l’Allocation famille", "https://www.retraitequebec.gouv.qc.ca/fr/nous-joindre/Pages/recours-insatisfaction-af.aspx"],
     "rq-seh-form": ["Formulaire de révision du supplément (anglais)", "https://www.retraitequebec.gouv.qc.ca/en/forms/forms-concerning-family-allowance/application-review-forms-family-allowance/application-review-supplement-handicapped-children"],
@@ -120,11 +122,12 @@
     "ns-dsp-policy": ["Disability Support policy", "https://novascotia.ca/coms/disabilities/documents/Disability_Support_Program_Policies.pdf"],
     "ns-appeal-regs": ["Appeal regulations", "https://novascotia.ca/just/regulations/regs/esiaappl.htm"],
     "pe-sa-regs": ["Appeal rules and payments", "https://www.princeedwardisland.ca/sites/default/files/legislation/s04-3g-social_assistance_act_regulations.pdf"],
+    "pe-appform": ["Appeal application form", "https://www.princeedwardisland.ca/sites/default/files/publications/applicant_appeal_declaration.pdf"],
     "pe-ch35": ["Social programs legislation", "https://docs.assembly.pe.ca/download/dms?objectId=3022b878-2bf6-4c7f-ba3d-052eb4ab3189&fileName=chapter-35.pdf"],
     "pe-social-programs-booklet": ["Social programs booklet", "https://www.princeedwardisland.ca/sites/default/files/publications/aasbooklet.pdf"],
     "nl-appeal": ["Review and appeal steps", "https://www.gov.nl.ca/sswb/the-appeal-process/"],
-    "nl-appform": ["Application for review", "https://www.gov.nl.ca/sswb/files/forms-applicationforreview.pdf"],
-    "nl-appform-2025": ["Application for appeal", "https://www.gov.nl.ca/cssd/files/appeal-application-july-2025.pdf"],
+    "nl-appform": ["Application for review", "https://www.gov.nl.ca/sswb/files/applicationforreview-nov-2025.pdf"],
+    "nl-appform-2025": ["Application for appeal", "https://www.gov.nl.ca/sswb/files/appeal-application-nov-2025.pdf"],
     "nl-act": ["Income Support law", "https://www.assembly.nl.ca/legislation/sr/statutes/i00-1.htm"],
     "nl-hs-handbook": ["Home support handbook", "https://www.gov.nl.ca/hcs/files/personsdisabilities-pdf-home-support-program-client-handbook.pdf"],
     "ab-over": ["AISH and ADAP overpayments", "https://www.alberta.ca/aish-overpayments"],
@@ -162,10 +165,10 @@
   const sstNext = "If the General Division says no, the Appeal Division must receive your appeal within 90 days after you get that decision. The same weekend and holiday rule applies.";
   const reconsider = "Ask Service Canada for reconsideration.";
   const received = "90 days after you receive the decision letter.";
-  route("FED", "cpp", "CPP disability and CPP children’s benefit", "cpp-disability cpp-childrens-benefit", "cpp-recon isp1145 sst-cpp-gd-when sst-cpp-gd-how sst-cpp-ad-when sst-help",
+  route("FED", "cpp", "CPP disability and CPP children’s benefit", "cpp-disability cpp-childrens-benefit", "cpp-recon isp1145 sst-cpp-gd-when sst-cpp-gd-how sst-cpp-ad-when sst-help esdc-cpp-toolkit",
     step(reconsider, received, "Use My Service Canada Account or send ISP-1145 to the return address on your letter.", "cpp-recon"), sst("sst-cpp-gd-when"), {
       late: `For reconsideration, explain the delay and show you always meant to ask. Service Canada may allow more time in special cases. ${sstLate}`,
-      help: ["A tribunal navigator can explain the process.", sstNext], timing: "Service Canada aims to decide a disability reconsideration within 120 calendar days.",
+      help: ["A tribunal navigator can explain the process.", sstNext], timing: "Service Canada says it will decide a disability reconsideration within 120 days of getting your request.",
       phones: [phone("Service Canada", "1-800-277-9914"), phone("Tribunal", "1-877-227-8577")],
     });
   route("FED", "cdb", "Canada Disability Benefit", "cdb-adult", "cdb-after cdb0006 sst-cdb-when sst-cdb-gd sst-cdb-help",
@@ -189,7 +192,7 @@
       late: extension, keep: ["If you miss the 30 days, you can ask for more time to appeal.", "If your application was denied, you have 12 months from notice of the first decision to send more information. You cannot do this while an appeal is underway."], phones: [secretariat, phone("Appeals Secretariat in Calgary", "403-297-5636"), phone("Appeals Secretariat in Red Deer", "403-340-5531"), phone("Appeals Secretariat in Lethbridge", "403-381-5681"), phone("Advocate for Persons with Disabilities", "1-800-272-8841")],
       cannot: ["You cannot appeal a move from AISH to ADAP or decisions about work duties."],
       timing: "After you file, another worker reviews the decision first. This is usually done in 14 to 21 calendar days, sometimes longer.",
-      help: ["If your application was denied, you have 12 months from notice of the first decision to send more information. You cannot do this while an appeal is underway.", "You can also appeal not being sent to the AISH medical panel.", "For a toll-free call to the Appeals Secretariat, dial 310-0000 first.", "The Advocate’s office helps you find supports. It cannot represent you at a hearing.", "For an overpayment, you can also ask in writing not to repay it, within 30 days of the notice, or within 30 days of being told the panel’s decision."],
+      help: ["If your application was denied, you have 12 months from notice of the first decision to send more information. You cannot do this while an appeal is underway.", "You can also appeal not being sent to the AISH medical panel.", "ADAP medical appeals go to the Medical Appeal Panel. It usually decides on documents only.", "For a toll-free call to the Appeals Secretariat, dial 310-0000 first.", "The Advocate’s office helps you find supports. It cannot represent you at a hearing.", "For an overpayment, you can also ask in writing not to repay it, within 30 days of the notice, or within 30 days of being told the panel’s decision."],
     });
   route("AB", "income-support", "Income Support", "ab-income-support", "ab-ies-appeal ab-notice ab-is-brochure ab-ies-hearing ab-contacts",
     step("Appeal in writing. Give the program any new information first.", abTime, "Send Notice of Appeal form AAS13358 or a letter to the Appeals Secretariat. Say when you got the decision and when you were told you could appeal.", "ab-is-brochure"), panel("ab-ies-hearing"), {
@@ -220,8 +223,8 @@
     "bc-pwd-designation bc-disability-assistance-pwd bc-income-assistance bc-monthly-nutritional-supplement bc-medical-transportation bc-optical-supplement bc-medical-equipment-devices bc-dental-supplement bc-hearing-supplements bc-ppmb bc-bus-pass",
     "bc-hr0100 bc-recon-policy eaat-home eaat-how bc-recon-public bc-appeal-policy bc-ea-reg bc-eapwd-reg eaat-interp eaat-after",
     step("Talk to a worker, then request reconsideration.", "20 business days after you were told the decision.", "Send HR0100 through My Self Serve or take it to a ministry or Service BC office.", "bc-recon-policy"),
-    step("Appeal to the Employment and Assistance Appeal Tribunal.", "20 business days after you receive the reconsideration decision.", "Send a Notice of Appeal early. One ministry page still says 7 business days after that decision.", "eaat-home"), {
-      late: "Ask about extra time for special circumstances, like a hospital stay.",
+    step("Appeal to the Employment and Assistance Appeal Tribunal.", "20 business days after you receive the reconsideration decision.", "Send a Notice of Appeal early. An older ministry page says 7.", "eaat-home"), {
+      late: "The tribunal chair may allow more time for special circumstances.",
       payments: "If assistance is cut or stopped, ask for a supplement at each stage. You must agree to repay it if the decision stands.",
       cannot: ["No reconsideration for service complaints. The tribunal cannot review the amount you owe for an overpayment or a refusal of an appeal supplement."],
       phones: [phone("Ministry", "1-866-866-0800"), phone("Tribunal", "1-866-557-0035")], help: ["Ask an advocate for help with the form. Ask the tribunal for an interpreter.", "After a tribunal decision, a court review (judicial review) must be filed within 60 days of the date of that decision."],
@@ -238,7 +241,7 @@
 
   const skFunds = "Ask about temporary benefits while waiting. Exceptions apply.";
   route("SK", "said", "Saskatchewan Assured Income for Disability (SAID)", "sk-said", "sk-said-page sk-said-handbook sk-said-reg",
-    step("Ask for reconsideration in writing.", "15 days from the date on the letter.", "Write to the manager at your nearest regional office. Other official documents say 30 days from the decision letter. Go by your letter and send it early.", "sk-said-page"),
+    step("Ask for reconsideration in writing.", "15 days from the date on the letter.", "Write to the manager at your nearest regional office. The regulation says 30 days. A government page still says 15. Send it early.", "sk-said-page"),
     step("Tell the ministry you want to appeal.", unknown, "Money issues go to the Regional Appeal Committee. For a disability assessment, ask for an independent reviewer (adjudicator) by phone or in writing.", "sk-said-reg"), {
       payments: skFunds, help: ["An advocate can help.", "For money issues, you can go on to the Social Services Appeal Board. Tell the ministry in writing within 20 days of receiving the committee’s decision."], late: "No extension published.", timing: "The reconsideration should be done within 10 days of your request.",
     });
@@ -253,8 +256,8 @@
     "mb-supports-persons-disabilities mb-eia mb-disability-health-supports mb-community-living-disability-services", "mb-forms-ssab mb-ssab mb-ssab-act mb-ssab-brochure",
     step("Appeal to the Social Services Appeal Board. This includes disability health supports under EIA or Manitoba Supports.", "30 days from the date of the decision.", "Use the online Notice of Appeal or send a signed letter to ssab@gov.mb.ca.", "mb-ssab-act"),
     step("Ask the board to reconsider.", "30 days after the date of the board’s order.", "Write to the board with your reasons.", "mb-ssab-act"), {
-      late: "The board can extend the appeal deadline before or after it passes.", cannot: ["Community Living appeals exclude requests for more funding for supports and changes to rules or policies."],
-      phones: [phone("Board", "204-945-3003")], help: ["A friend, advocate or lawyer can help.", "You can ask the Court of Appeal for permission to appeal within 30 days of the board’s order. This is only for questions of law or of the board’s powers."], timing: "A hearing is set within 35 days unless you ask for more time. The board makes its order within 15 days after the hearing.",
+      late: "The board can extend the appeal deadline before or after it passes.", keep: ["Before a hearing, call 204-945-3003 at least 2 working days ahead to confirm you are coming, or the appeal is dismissed."], cannot: ["Community Living appeals exclude requests for more funding for supports and changes to rules or policies."],
+      phones: [phone("Board", "204-945-3003")], help: ["Call at least 2 working days before your hearing to confirm you are coming, or the appeal is dismissed.", "A friend, advocate or lawyer can help.", "You can ask the Court of Appeal for permission to appeal within 30 days of the board’s order. This is only for questions of law or of the board’s powers. If you asked the board to reconsider, the 30 days can run from that outcome."], timing: "A hearing is set within 35 days unless you ask for more time. The board makes its order within 15 days after the hearing.",
     });
   route("MB", "mb-home", "Home care", "mb-home-care", "mb-mhab-faq mb-hsia",
     step("Appeal to the Manitoba Health Appeal Board about eligibility, type or level of service.", "30 days after receiving notice of the decision.", "Send the home care Notice of Appeal to appeals@gov.mb.ca. Talk to the health authority without missing the deadline.", "mb-mhab-faq"),
@@ -271,9 +274,9 @@
         "Send the Request for Internal Review or a letter with your date of birth to the office that sent the decision." + (disability ? " For a disability refusal, write to the Disability Adjudication Unit." : " You can use MyBenefits."), `${key}-reg`),
       step("Appeal to the Social Benefits Tribunal.", "30 calendar days from receipt or assumed receipt of the review result, or from when it was due, whichever comes first.", "File Form 1. Do not wait for a late reply. Review is due 30 calendar days after the office gets your request.", policy), {
         late: "In your review request, explain what was beyond your control. Ask the tribunal about extra time for a late appeal. No appeal can start more than one year after the review decision.",
-        payments: "Current recipients facing hardship can ask the tribunal for temporary help. You may have to repay it. This does not apply to refused applications.",
+        payments: disability ? "If you already get ODSP and face hardship, you can ask the tribunal for temporary help. You may have to repay it. This does not apply to refused applications." : "If you face hardship, you can ask the tribunal for temporary help, even if your application was refused. You may have to repay it.",
         cannot: [disability ? "The tribunal cannot hear employment support or discretionary benefit appeals." : "The tribunal cannot hear appeals about emergency or discretionary benefits.", "You cannot appeal a refusal of extra time for review.", "If you cancel your review request, you cannot appeal that decision later."],
-        help: ["Email or fax that reaches the tribunal after 5 p.m. counts as the next open day. If the last day is a weekend or a day the tribunal is closed, you have until the next open day. This is a tribunal rule, not a rule for the internal review.", "If you miss your hearing without a good reason, the appeal is denied. You may not appeal the same issue for two years.", "Filing is free. A friend, relative or paralegal can represent you. Interpreters are free if you ask.", "Community legal clinics can help. Legal Aid Ontario: 1-800-668-8258.", "For an overpayment, you can appeal the repayment rate as well as the amount. Hardship can lower the rate.", ...(disability ? ["For a disability refusal, send new medical evidence to the Disability Adjudication Unit and the tribunal at least 30 days before the hearing, with Form 5."] : [])],
+        help: ["Email or fax that reaches the tribunal after 5 p.m. counts as the next open day. If the last day is a weekend or a day the tribunal is closed, you have until the next open day. This is a tribunal rule, not a rule for the internal review.", "If you miss your hearing without a good reason, the appeal is denied. You may not appeal the same issue for two years, with exceptions.", "Filing is free. A lawyer, paralegal, or an unpaid friend or relative can represent you. You can ask for an interpreter.", "Community legal clinics can help. Legal Aid Ontario: 1-800-668-8258.", "For an overpayment, you can appeal the repayment rate as well as the amount. Hardship can lower the rate.", ...(disability ? ["For a disability refusal, send new medical evidence to the Disability Adjudication Unit and the tribunal at least 30 days before the hearing, with Form 5.", "Send other documents at least 20 days before the hearing."] : ["Send documents at least 20 days before the hearing."])],
         timing: "A tribunal hearing is generally several months away.",
         phones: [phone("Tribunal", "1-800-753-3895"), phone("Legal Aid Ontario", "1-800-668-8258")],
       });
@@ -306,10 +309,10 @@
   const retraite = "Demandez une révision à Retraite Québec.";
   const sent = "90 jours à compter de la date d’envoi de la décision.";
   const qcForms = "taq-form taq-depliant taq-handicap";
-  route("QC", "aide", "Aide sociale, solidarité sociale, revenu de base et Objectif emploi", "qc-aide-sociale qc-solidarite-sociale qc-revenu-base qc-objectif-emploi qc-prestations-speciales", `qc-rev-form lsrq ${qcForms}`,
+  route("QC", "aide", "Aide sociale, solidarité sociale, revenu de base et Objectif emploi", "qc-aide-sociale qc-solidarite-sociale qc-revenu-base qc-objectif-emploi qc-prestations-speciales", `qc-rev-form lsrq taq-suspension ${qcForms}`,
     step("Demandez une révision par écrit.", "90 jours à partir du moment où on vous avise de la décision.", "Envoyez le formulaire 0023 au bureau de Services Québec qui a pris la décision.", "lsrq"), taq("lsrq"), {
       ...tribunal, late: "Montrez pourquoi vous ne pouviez pas agir plus tôt. Si on refuse pour retard, vous avez 15 jours après l’avis du refus pour le contester au Tribunal.",
-      cannot: ["Certaines décisions laissées au choix du ministre sont exclues."], payments: "La demande ne suspend pas la décision. Si l’aide est annulée ou réduite de plus de la moitié, signalez-le : la demande est traitée en priorité. Aide sociale et solidarité sociale : si l’aide (sauf une prestation spéciale) est réduite de plus de la moitié et que la révision n’est pas rendue dans les 10 jours ouvrables, elle est rétablie jusqu’à la décision. Les 10 jours comptent à partir de la réception de votre demande ou de l’entrée en vigueur de la réduction, selon la plus tardive. Si vous avez demandé du temps pour vos documents, ils comptent à partir du jour où vous êtes prêt.",
+      cannot: ["Certaines décisions laissées au choix du ministre sont exclues."], payments: "La demande ne suspend pas la décision. Si l’aide est annulée ou réduite de plus de la moitié, signalez-le : la demande est traitée en priorité. Aide sociale et solidarité sociale : si l’aide (sauf une prestation spéciale) est réduite de plus de la moitié et que la révision n’est pas rendue dans les 10 jours ouvrables, elle est rétablie jusqu’à la décision. Les 10 jours comptent à partir de la réception de votre demande ou de l’entrée en vigueur de la réduction, selon la plus tardive. Si vous avez demandé du temps pour vos documents, ils comptent à partir du jour où vous êtes prêt. Au Tribunal, vous pouvez demander de suspendre une annulation ou une réduction en cas d’urgence ou de conséquences graves. Vous pourriez devoir rembourser.",
       phones: [phone("Ministère", "1-877-767-8773"), ...tribunal.phones],
     });
   route("QC", "enfant", "Allocation famille et supplément pour enfant handicapé", "qc-allocation-famille qc-supplement-enfant-handicape qc-sehnse", `rq-af rq-seh-form i3-seh ${qcForms}`,
@@ -344,11 +347,11 @@
       cannot: ["This process cannot change the rules or forgive an overpayment. It excludes Direct and Enhanced Family Support for Children and adult day programs."], timing: "The review answer is due within 10 business days. The board aims to hold the hearing and decide within 45 business days of the department getting your request. It can be postponed.", phones: [phone("Help", "1-833-424-5124")],
       help: ["If the letter came by mail, policy starts the 30 days 5 business days after the letter date. To be safe, count from the letter date. If you are close to the limit, send it now.", "Income Assistance overpayments keep coming off your payments while you appeal. Asking to have one waived is a separate request."],
     });
-  route("PE", "pe-board", "Social Assistance and AccessAbility Supports", "pe-social-assistance pe-accessability-supports", "pe-sa-regs pe-ch35 pe-social-programs-booklet",
-    step("Appeal directly to the Social Programs Appeal Board.", "30 days from the date of the decision.", "Send the board a notice of appeal with your reasons. Ask your worker or coordinator for the form and where to send it.", "pe-sa-regs"),
+  route("PE", "pe-board", "Social Assistance and AccessAbility Supports", "pe-social-assistance pe-accessability-supports", "pe-sa-regs pe-appform pe-ch35 pe-social-programs-booklet",
+    step("Appeal directly to the Social Programs Appeal Board.", "30 days from the date of the decision.", "Fill in the online Applicant Appeal Application with your reasons. Send it to SPappeals@gov.pe.ca. The law counts from when you were told.", "pe-sa-regs"),
     step("Ask the board to review its decision only if you have new evidence.", "10 clear days after receiving the written decision.", "Give the board the new evidence. Ask how to count clear days right away.", "pe-sa-regs"), {
       payments: "If a benefit is cut, suspended, cancelled or withheld, payments continue until the board decides. You may have to pay them back. A refused application is not paid while you wait.",
-      help: ["Your coordinator can guide you. Include each reason you want the board to consider."], timing: "The law says the board holds a hearing and decides within 30 days of getting your notice.",
+      help: ["If you miss your hearing, the appeal is dismissed.", "Your coordinator can guide you. Include each reason you want the board to consider."], timing: "The law says the board holds a hearing and decides within 30 days of getting your notice.",
     });
   route("NL", "nl-income", "Income Support", "nl-income-support", "nl-appeal nl-appform nl-appform-2025 nl-act nl-over",
     step("Speak with a manager, then request an internal review in writing. Do not wait to file.", "60 days from the date of the initial decision.", "Send form 14-859 to incomesupport@gov.nl.ca.", "nl-appeal"),
@@ -431,14 +434,21 @@
     if (!id || !translate) return "";
     return `<a class="apps-link letter-link" lang="${lang}" href="/?view=letter&amp;for=${id}" data-letter="${id}">${translate(`letter.${r.kind}`, lang)}<span class="sr-only">: ${esc(name)}</span></a>`;
   }
+  // Routes with tribunal papers. test/tribunal.test.js keeps this matched to tribunal.js.
+  const tribunalKeys = ["cpp", "cdb", "dtc", "assistance", "aish-adap", "income-support", "fscd", "pdd", "said", "sis", "ssab", "mb-home", "odsp", "ow", "aide", "enfant", "rente", "ramq", "nb-assistance", "ns-review", "pe-board", "nl-income"];
+  function tribunalLink(r, id, lang, translate, name = r.name) {
+    if (!tribunalKeys.includes(r.key) || !translate) return "";
+    return `<a class="apps-link letter-link" lang="${lang}" href="/?view=tribunal&amp;for=${id}" data-tribunal="${id}">${translate("tribunal.link", lang)}<span class="sr-only">: ${esc(name)}</span></a>`;
+  }
   function cardsHtml(section, link, lang = "en") {
     const translate = typeof module === "object" && module.exports ? require("./i18n.js").t : t;
     const fr = section.lang === "fr";
     const write = r => letterLink(r, r.ids[0], fr ? "fr" : lang, translate);
+    const papers = r => tribunalLink(r, r.ids[0], fr ? "fr" : lang, translate);
     const cards = section.cards.filter(r => r.published).map(r => {
       const links = r.links.map(l => `<li>${link(l.label, l.url)}</li>`);
       if (r.key === "aish-adap") links.unshift('<li><a class="guide-link" href="/guides/aish-or-adap#topic-disagree" data-topic-open="aish-or-adap" data-topic-section="disagree">AISH or ADAP: if you disagree</a></li>');
-      return `<section class="appeal-card" id="topic-${r.key}"><h3 class="topic-sub" tabindex="-1">${esc(r.name)}</h3>${stepsHtml(r)}${write(r)}<details class="topic-more"><summary>${fr ? "Aide, formulaires et détails" : "Help, forms and details"}</summary>${moreHtml(r, fr)}<h4 class="appeal-more-h">${fr ? "Formulaires, pages et téléphones" : "Forms, pages and phone numbers"}</h4><ul class="topic-links">${links.join("")}</ul></details></section>`;
+      return `<section class="appeal-card" id="topic-${r.key}"><h3 class="topic-sub" tabindex="-1">${esc(r.name)}</h3>${stepsHtml(r)}${write(r)} ${papers(r)}<details class="topic-more"><summary>${fr ? "Aide, formulaires et détails" : "Help, forms and details"}</summary>${moreHtml(r, fr)}<h4 class="appeal-more-h">${fr ? "Formulaires, pages et téléphones" : "Forms, pages and phone numbers"}</h4><ul class="topic-links">${links.join("")}</ul></details></section>`;
     });
     const missing = section.cards.filter(r => !r.published);
     if (missing.length) cards.push(`<section class="appeal-card"><h3 class="topic-sub" tabindex="-1">${fr ? "Étapes non publiées" : "Steps not published"}</h3><ul class="topic-links">${missing.map(r => `<li id="topic-${r.key}" tabindex="-1">${link(r.name, r.sources[0].url)} ${write(r)}</li>`).join("")}</ul>${stepsHtml(missing[0])}</section>`);
@@ -447,7 +457,7 @@
   function guideHtml(id, lang, t) {
     const r = byId[id];
     if (!r) return "";
-    return `<section class="guide-block appeal-guide"><h2 class="guide-h">${t("guide.appeal", lang)}</h2><div lang="${r.region === "QC" ? "fr" : "en"}">${stepsHtml(r)}${(r.keep || []).map(line => `<p class="detail-about">${esc(line)}</p>`).join("")}</div><p class="topic-cta">${letterLink(r, id, lang, t)}</p><p class="topic-cta"><a class="guide-link" href="/guides/appeals#topic-${r.key}" data-open-topic="appeals" data-topic-section="${r.key}">${t(r.published ? "appeals.steps" : "appeals.general", lang)}</a></p></section>`;
+    return `<section class="guide-block appeal-guide"><h2 class="guide-h">${t("guide.appeal", lang)}</h2><div lang="${r.region === "QC" ? "fr" : "en"}">${stepsHtml(r)}${(r.keep || []).map(line => `<p class="detail-about">${esc(line)}</p>`).join("")}</div><p class="topic-cta">${letterLink(r, id, lang, t)} ${tribunalLink(r, id, lang, t)}</p><p class="topic-cta"><a class="guide-link" href="/guides/appeals#topic-${r.key}" data-open-topic="appeals" data-topic-section="${r.key}">${t(r.published ? "appeals.steps" : "appeals.general", lang)}</a></p></section>`;
   }
-  return { letterLink, unknown, routes, byId, topic, stepsHtml, cardsHtml, guideHtml, esc, regionSections };
+  return { letterLink, tribunalLink, tribunalKeys, pages, unknown, routes, byId, topic, stepsHtml, cardsHtml, guideHtml, esc, regionSections };
 });

@@ -1401,15 +1401,24 @@ html.v2 .letter button, html.v2 .letter a, html.v2 .letter input, html.v2 .lette
 html.v2 .letter button { min-height: 44px; white-space: normal; overflow-wrap: anywhere; }
 html.v2 .letter :focus-visible { outline: 3px solid var(--accent-hi); outline-offset: 3px; }
 html.v2 .letter ul { padding-inline-start: 1.25rem; }
-html.v2 #letter-preview { white-space: pre-wrap; overflow-wrap: anywhere; padding: clamp(12px, 4vw, 36px); background: var(--panel); border: 1px solid var(--hair-2); border-radius: 12px; margin-bottom: 1rem; }
+/* Tribunal papers (tribunal.js) reuse the letter page. Keep the drawn select arrow and box-sized ticks. */
+html.v2 .letter .renew-field { justify-items: stretch; }
+html.v2 .letter .renew-field select { margin: 0; padding-right: 36px; background-color: var(--bg);
+  background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%);
+  background-position: right 18px center, right 13px center; background-size: 5px 5px; background-repeat: no-repeat; }
+html.v2 .letter .renew-check input { display: inline-block; width: 22px; min-height: 22px; height: 22px; margin: 0; padding: 0; }
+html.v2 #trib-preview, html.v2 #letter-preview { white-space: pre-wrap; overflow-wrap: anywhere; padding: clamp(12px, 4vw, 36px); background: var(--panel); border: 1px solid var(--hair-2); border-radius: 12px; margin-bottom: 1rem; }
 @media print {
   html.v2[data-view=letter] body > :not(.wrap), html.v2[data-view=letter] .wrap > :not(#app),
-  html.v2[data-view=letter] #app > :not(#letterRoot), html.v2 #letterRoot > :not(#letter-preview) { display: none !important; }
-  html.v2[data-view=letter], html.v2[data-view=letter] body, html.v2[data-view=letter] .wrap, html.v2[data-view=letter] #app, html.v2 #letterRoot, html.v2 #letterRoot #letter-preview {
+  html.v2[data-view=letter] #app > :not(#letterRoot), html.v2 #letterRoot > :not(#letter-preview),
+  html.v2[data-view=tribunal] body > :not(.wrap), html.v2[data-view=tribunal] .wrap > :not(#app),
+  html.v2[data-view=tribunal] #app > :not(#tribunalRoot), html.v2 #tribunalRoot > :not(#trib-preview) { display: none !important; }
+  html.v2[data-view=letter], html.v2[data-view=letter] body, html.v2[data-view=letter] .wrap, html.v2[data-view=letter] #app, html.v2 #letterRoot, html.v2 #letterRoot #letter-preview,
+  html.v2[data-view=tribunal], html.v2[data-view=tribunal] body, html.v2[data-view=tribunal] .wrap, html.v2[data-view=tribunal] #app, html.v2 #tribunalRoot, html.v2 #tribunalRoot #trib-preview {
     display: block !important; margin: 0 !important; padding: 0 !important; border: none !important;
     color: black !important; background: white !important; font: 11.5pt/1.4 sans-serif !important; max-width: none; box-shadow: none;
   }
-  html.v2 #letter-preview { widows: 5; orphans: 3; }
+  html.v2 #letter-preview, html.v2 #trib-preview { widows: 5; orphans: 3; }
 }
 /* Moving to another province (moving.js): the two selects, the plan and the cards. */
 html.v2 .moving-picks { display: flex; flex-wrap: wrap; gap: 12px 20px; }

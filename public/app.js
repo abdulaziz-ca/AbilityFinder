@@ -66,6 +66,15 @@ function ensureLetter() {
   }
   return letterRequest;
 }
+let tribunalRequest = null;
+function ensureTribunal() {
+  if (typeof AbilityFinderTribunal !== "undefined") return Promise.resolve();
+  if (!tribunalRequest) {
+    tribunalRequest = ensureLetter().then(() => loadDataScript(`tribunal.js?v=${dataAssetVersion()}`))
+      .catch(error => { tribunalRequest = null; throw error; });
+  }
+  return tribunalRequest;
+}
 let paymentsRequest = null;
 // payments.js reads its time limits from appeals.js, so that loads first.
 function ensurePayments() {
@@ -116,7 +125,7 @@ function packsForIds(ids) {
   return CATALOGUE_INDEX.filter(row => selected.has(row[0])).map(row => row[2]).filter(Boolean);
 }
 function packsForView() {
-  if (view === "letter") return packsForIds([detailId]);
+  if (view === "letter" || view === "tribunal") return packsForIds([detailId]);
   if (view === "applications" || view === "summary") return packsForIds(Object.keys(progress));
   if (view === "topic") return typeof AbilityFinderTopics === "undefined" ? [] : packsForIds(AbilityFinderTopics.topicById(topicId)?.related || []);
   if (["browse", "coverage", "updates", "impact"].includes(view)) return COVERED_PROVINCES;
@@ -5021,21 +5030,22 @@ function renderSafely(fn, label) {
 let packRenderRevision = 0;
 function render() {
   const revision = ++packRenderRevision;
-  if (view === "letter" && !Object.hasOwn(AbilityFinderTopicIndex.APPEAL_KEYS, detailId)) {
+  if ((view === "letter" || view === "tribunal") && !Object.hasOwn(AbilityFinderTopicIndex.APPEAL_KEYS, detailId)) {
     setState("topic", { topicId: "appeals", detailId: null }, false);
     return;
   }
   const needsLetter = view === "letter" && typeof AbilityFinderLetter === "undefined";
+  const needsTribunal = view === "tribunal" && typeof AbilityFinderTribunal === "undefined";
   const required = packsForView();
   const needsTopics = view === "topic" && typeof AbilityFinderTopics === "undefined";
   const needsAppeals = needsAppealsForView();
   const needsPayments = needsPaymentsForView();
   const needsMoving = needsMovingForView();
   const needsHelping = needsHelpingForView();
-  if (needsLetter || needsTopics || needsAppeals || needsPayments || needsMoving || needsHelping || DATA_PACKS && typeof AF_LOADED_PACKS !== "undefined" && required.some(p => COVERED_PROVINCES.includes(p) && !AF_LOADED_PACKS.has(p))) {
+  if (needsLetter || needsTribunal || needsTopics || needsAppeals || needsPayments || needsMoving || needsHelping || DATA_PACKS && typeof AF_LOADED_PACKS !== "undefined" && required.some(p => COVERED_PROVINCES.includes(p) && !AF_LOADED_PACKS.has(p))) {
     // Keep the current page visible while its successor downloads. A newer
     // navigation wins over an older in-flight render (including Back/Forward).
-    void Promise.all([needsTopics ? ensureTopics() : null, needsAppeals ? ensureAppeals() : null, needsPayments ? ensurePayments() : null, needsMoving ? ensureMoving() : null, needsHelping ? ensureHelping() : null, needsLetter ? ensureLetter() : null, ensurePacks(required)]).then(() => {
+    void Promise.all([needsTopics ? ensureTopics() : null, needsAppeals ? ensureAppeals() : null, needsPayments ? ensurePayments() : null, needsMoving ? ensureMoving() : null, needsHelping ? ensureHelping() : null, needsLetter ? ensureLetter() : null, needsTribunal ? ensureTribunal() : null, ensurePacks(required)]).then(() => {
       if (revision === packRenderRevision) render();
     }).catch(error => {
       if (revision !== packRenderRevision) return;
@@ -5158,6 +5168,12 @@ function render() {
     progress.style.display = "none";
     app.innerHTML = renderSafely(renderLetter, "letter");
     if (document.getElementById("letterRoot")) wireLetter();
+  } else if (view === "tribunal") {
+    // A known id with no tribunal papers behaves like the letter page's unknown id.
+    if (!AbilityFinderTribunal.docsFor(detailId).length) { setState("topic", { topicId: "appeals", detailId: null }, false); return; }
+    progress.style.display = "none";
+    app.innerHTML = renderSafely(renderTribunal, "tribunal");
+    if (document.getElementById("tribunalRoot")) wireTribunal();
   } else if (view === "applications") {
     progress.style.display = "none";
     app.innerHTML = renderSafely(renderApplications, "my applications");
@@ -7646,6 +7662,7 @@ function renderLetter() {
       ${cfg.form ? `<p>${label("form")} ${reqEscape(cfg.form)}</p>` : ""}
       ${kind === "ask" ? `<p>${label("warning")}</p>` : ""}
       ${key === "aadl" ? `<p>${label("aadl")}</p>` : ""}
+      ${AbilityFinderAppeals.tribunalKeys.includes(key) ? `<p><a class="apps-link letter-link" href="/?view=tribunal&amp;for=${detailId}" data-tribunal="${detailId}">${t("tribunal.fromLetter")}</a></p>` : ""}
       <a class="apps-link" id="letter-steps" href="/guides/appeals#topic-${key}">${t(first ? "appeals.steps" : "appeals.general")}</a>
     </section>
     <section><h2>${label("about")}</h2>
@@ -7751,6 +7768,167 @@ function wireLetter() {
     render();
     document.querySelector("#letterRoot h1").focus();
     document.getElementById("letter-status").textContent = label("cleared");
+  });
+}
+
+// Tribunal papers share the letter's tab-only draft and its Clear.
+function tribunalDoc(id) {
+  const docs = AbilityFinderTribunal.docsFor(id);
+  const saved = getLetterDraft().fields[AbilityFinderTribunal.fieldKey(id, "doc")];
+  return docs.includes(saved) ? saved : docs[0];
+}
+function renderTribunal() {
+  const T = AbilityFinderTribunal;
+  const id = detailId;
+  const route = AbilityFinderAppeals.byId[id];
+  const doc = tribunalDoc(id);
+  const draft = getLetterDraft();
+  const fields = T.values(id, doc, draft);
+  const benefit = BENEFITS.find(b => b.id === id);
+  const province = benefitProvince(benefit) || answers.province || "";
+  const hasHelp = AbilityFinderFreeHelp.forGuide(benefit, province || null, HELP_ORGS).groups.some(g => g.key === "appeals");
+  const helpUrl = hasHelp ? `/guides/${guideSlug(benefit)}` : `/?view=help&amp;in=${province}`;
+  const label = k => t(`tribunal.${k}`);
+  const shared = k => t(`letter.${k}`);
+  const program = x => reqEscape(AbilityFinderLetter.programName(x, listingName(x), LANG));
+  const sourceLang = route.region === "QC" ? "fr" : "en";
+  const note = T.notes(id, doc, LANG);
+  const list = lines => `<ul>${lines.map(n => `<li>${reqEscape(n)}</li>`).join("")}</ul>`;
+  const select = (name, title, options, chosen) => `<div class="renew-field"><label for="trib-${name}">${title}</label><select id="trib-${name}">${options.map(([value, text]) => `<option value="${value}"${value === chosen ? " selected" : ""}>${text}</option>`).join("")}</select></div>`;
+  const attrs = k => `id="trib-${k}" data-field="${k}"`;
+  const areas = ["address", "decided", "facts", "r1", "r2", "r3", "r4", "r5", "daily", "asking", "sending", "docs", "shows", "delay", "stopped", "grounds", "why", "dates", "told", "repContact", "repCan", "badDay", "missed", "questions"];
+  const types = { decision: "date", received: "date", helpFrom: "date", hearing: "date", phone: "tel", email: "email" };
+  const complete = { name: "name", address: "street-address", phone: "tel", email: "email" };
+  const title = k => /^r\d$/.test(k) ? `${label("r")} ${k[1]}` : ["self", "person", "relationship", "name", "address", "phone", "email"].includes(k) ? shared(k)
+    : k === "decision" && route.key === "dtc" ? label("dtcDecision") : label(k);
+  const radio = (k, choices, text) => `<fieldset><legend>${title(k)}</legend>${choices.map(choice =>
+    `<label><input type="radio" name="trib-${k}" data-field="${k}" value="${choice}">${text(choice)}</label>`).join("")}</fieldset>`;
+  const shown = Math.max(1, ...[1, 2, 3, 4, 5].filter(n => fields[`r${n}`]));
+  const field = k => {
+    if (k === "self") return radio(k, ["yes", "no"], c => shared(c === "no" ? "someone" : c));
+    if (k === "agree") return radio(k, ["yes", "no", "none"], c => label(`agree.${c}`));
+    if (k === "confirmLimit" || T.supports.includes(k)) return `<label class="renew-check"><input type="checkbox" ${attrs(k)}>${label(k)}</label>`;
+    const owner = Object.keys(T.details).find(s => T.details[s] === k);
+    const optional = ["relationship", "email", "file", "shows", "helpFrom", "stopped", "daily", "sending"].includes(k) ? ` ${shared("optional")}` : "";
+    const hint = k === "r1" && id === "cpp-disability" && doc === "reasons" ? label("cppHint") : "";
+    const control = areas.includes(k) ? `<textarea ${attrs(k)} rows="3" maxlength="5000"${hint ? ` aria-describedby="trib-hint-${k}"` : ""}></textarea>`
+      : `<input ${attrs(k)} type="${types[k] || "text"}" maxlength="5000" autocomplete="${complete[k] || "off"}">`;
+    const wrap = owner ? ` data-detail="${owner}" hidden` : k === "person" || k === "relationship" ? ` data-proxy hidden` : /^r\d$/.test(k) && +k[1] > shown ? " hidden" : "";
+    return `<div${wrap}><label for="trib-${k}">${title(k)}${optional}</label>${hint ? `<p id="trib-hint-${k}">${hint}</p>` : ""}${control}</div>`;
+  };
+  const names = T.fieldsFor(id, doc);
+  const form = names.map(k => (k === "interpreter" ? `<p>${label("hint")}</p><h3>${label("access")}</h3>` : "") + field(k) + (k === "r5" ? `<button type="button" class="tool-btn" id="trib-add"${shown === 5 ? " hidden" : ""}>${label("add")}</button>` : "")).join("");
+  const button = k => `<button type="button" class="tool-btn" id="trib-${k}">${shared(k)}</button>`;
+  const to = T.where(id, doc, LANG);
+  const formName = T.formName(id, doc, LANG);
+  return `<div class="apps letter" id="tribunalRoot">
+    <div class="apps-head"><h1 tabindex="-1">${label("title")}: ${program(id)}</h1><p>${shared("privacy")}</p></div>
+    ${route.ids.length > 1 ? select("program", shared("program"), route.ids.map(x => [x, program(x)]), id) : ""}
+    ${select("doc", label("what"), T.docsFor(id).map(d => [d, T.docName(d, LANG)]), doc)}
+    <section class="apps-next"><h2>${label("know")}</h2>
+      ${note.first ? `<p><strong>${reqEscape(note.first)}</strong></p>` : ""}
+      ${note.deadline ? `<p>${label("deadline")} <strong lang="${sourceLang}">${reqEscape(note.deadline)}</strong></p>` : ""}
+      ${note.lines.length ? list(note.lines) : ""}
+      ${note.refused.length ? `<p>${label("not")}</p><ul>${note.refused.map(r => `<li>${reqEscape(r.name)}. ${reqEscape(r.why)}</li>`).join("")}</ul>` : ""}
+      <details><summary>${label("sources")}</summary>${note.more.length ? list(note.more) : ""}<ul>${T.sources(id).map(s => `<li><a class="apps-link" href="${reqEscape(s.url)}" rel="noopener noreferrer" target="_blank">${reqEscape(s.label)}</a></li>`).join("")}</ul></details>
+      <a class="apps-link" id="trib-steps" href="/guides/appeals#topic-${route.key}">${t("appeals.steps")}</a>
+    </section>
+    <section><h2>${label("fill")}</h2>${form}</section>
+    <fieldset><legend>${shared("lang")}</legend>${["en", "fr"].map(c => `<label><input type="radio" name="trib-lang" data-field="lang" value="${c}">${shared(c)}</label>`).join("")}</fieldset>
+    <h2>${label("preview")}</h2><div id="trib-preview"></div>
+    <div id="trib-missing"></div>
+    <div class="apps-actions">${["copy", "print", "download", "clear"].map(button).join("")}</div>
+    <div id="trib-confirm" hidden><p>${shared("confirm")}</p>${button("yes")} ${button("cancel")}</div>
+    <p role="status" id="trib-status"></p>
+    <section>${to ? `<h2>${shared("send")}</h2>${formName ? `<p>${label("form")} ${reqEscape(formName)}</p>` : ""}<p>${reqEscape(to)}</p><p>${label("keep")}</p>` : ""}
+      <p>${shared("help")}</p>
+      <a class="apps-link" id="trib-help" href="${helpUrl}"${hasHelp ? "" : ` data-province="${province}"`}>${t("fh.apps.appeals")}</a>
+    </section>
+  </div>`;
+}
+function wireTribunal() {
+  const T = AbilityFinderTribunal;
+  const id = detailId;
+  const route = AbilityFinderAppeals.byId[id];
+  const doc = tribunalDoc(id);
+  const draft = getLetterDraft();
+  const fields = T.values(id, doc, draft);
+  const root = document.getElementById("tribunalRoot");
+  const el = key => root.querySelector(`#trib-${key}`);
+  const status = key => { el("status").textContent = key ? t(`letter.${key}`) : ""; };
+  const preview = el("preview");
+  const save = () => { try { sessionStorage.setItem(letterStorageKey, JSON.stringify(draft)); } catch { /* memory only */ } };
+  const labelFor = k => root.querySelector(`[data-field="${k}"]`)?.closest("div, fieldset")?.querySelector("label, legend")?.textContent;
+  const refresh = () => {
+    for (const box of root.querySelectorAll("[data-proxy]")) box.hidden = fields.self !== "no";
+    for (const box of root.querySelectorAll("[data-detail]")) box.hidden = !fields[box.dataset.detail];
+    preview.lang = AbilityFinderLetter.language(route, LANG, draft);
+    const { text, missing } = T.build(id, doc, listingName(id), fields, preview.lang, isoToday());
+    preview.textContent = text;
+    el("missing").innerHTML = missing.length ? `<h3>${t("letter.missing")}</h3><ul>${missing.map(k =>
+      `<li><button class="tool-btn" type="button" data-missing="${k}">${reqEscape(k === "interpreter" ? t("tribunal.access") : k === "address" && route.key !== "dtc" ? t("letter.contact") : labelFor(k) || k)}</button></li>`).join("")}</ul>` : `<p>${t("letter.check")}</p>`;
+  };
+  for (const input of root.querySelectorAll("[data-field]")) {
+    const key = input.dataset.field;
+    const value = key === "lang" ? AbilityFinderLetter.language(route, LANG, draft) : fields[key];
+    if (input.type === "radio") input.checked = value === input.value;
+    else if (input.type === "checkbox") input.checked = !!value;
+    else input.value = value;
+    input.addEventListener("input", () => {
+      const typed = input.type === "checkbox" ? (input.checked ? "1" : "") : input.value.slice(0, 5000);
+      if (key === "lang") draft.lang = typed;
+      else draft.fields[T.fieldKey(id, key)] = fields[key] = typed;
+      save();
+      status();
+      refresh();
+    });
+  }
+  refresh();
+  el("missing").addEventListener("click", event => {
+    const key = event.target.closest("[data-missing]")?.dataset.missing;
+    if (key) (el(key) || root.querySelector(`[data-field="${key}"]`)).focus();
+  });
+  el("add")?.addEventListener("click", () => {
+    const next = [2, 3, 4, 5].map(n => el(`r${n}`).parentElement).find(box => box.hidden);
+    if (next) { next.hidden = false; next.querySelector("textarea").focus(); }
+    el("add").hidden = !el("r5").parentElement.hidden;
+  });
+  el("doc").addEventListener("change", event => {
+    draft.fields[T.fieldKey(id, "doc")] = event.target.value;
+    save();
+    render();
+    document.getElementById("trib-doc").focus();
+  });
+  el("program")?.addEventListener("change", event => {
+    setState("tribunal", { detailId: event.target.value });
+    document.getElementById("trib-program")?.focus();
+  });
+  el("steps").addEventListener("click", event => { event.preventDefault(); navigateTopic("appeals", null, route.key); });
+  el("help").addEventListener("click", event => {
+    event.preventDefault();
+    if (el("help").hasAttribute("data-province")) openFreeHelpPage(el("help").dataset.province);
+    else setState("detail", { detailId: id, section: "appeals" });
+  });
+  el("copy").addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText(preview.textContent); status("copied"); }
+    catch { status("failed"); }
+  });
+  el("print").addEventListener("click", () => window.print());
+  el("download").addEventListener("click", () => {
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(new Blob(["\ufeff", preview.textContent], { type: "text/plain;charset=utf-8" }));
+    link.download = `${doc}-${id}.txt`;
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+    status("saved");
+  });
+  el("clear").addEventListener("click", () => { el("confirm").hidden = false; el("cancel").focus(); });
+  el("cancel").addEventListener("click", () => { el("confirm").hidden = true; el("clear").focus(); });
+  el("yes").addEventListener("click", () => {
+    clearLetterDraft();
+    render();
+    document.querySelector("#tribunalRoot h1").focus();
+    document.getElementById("trib-status").textContent = t("letter.cleared");
   });
 }
 
@@ -11357,10 +11535,11 @@ document.addEventListener("DOMContentLoaded", async () => {
   let pendingFix = null;
   try {
     const params = new URLSearchParams(window.location.search);
-    if (params.get("view") === "letter" || !params.has("view") && history.state?.view === "letter") {
+    const paper = params.has("view") ? params.get("view") : history.state?.view;
+    if (paper === "letter" || paper === "tribunal") {
       const id = params.has("view") ? params.get("for") : history.state.detailId;
       detailId = Object.hasOwn(AbilityFinderTopicIndex.APPEAL_KEYS, id) ? id : null;
-      view = detailId ? "letter" : "topic";
+      view = detailId ? paper : "topic";
       topicId = detailId ? null : "appeals";
       history.replaceState(null, "", window.location.pathname);
     }
@@ -11442,10 +11621,11 @@ document.addEventListener("DOMContentLoaded", async () => {
     });
 
   document.getElementById("app").addEventListener("click", event => {
-    const link = event.target.closest("[data-letter]");
+    const link = event.target.closest("[data-letter], [data-tribunal]");
     if (!link || event.button || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
-    setState("letter", { detailId: link.dataset.letter });
+    if (link.dataset.tribunal) setState("tribunal", { detailId: link.dataset.tribunal });
+    else setState("letter", { detailId: link.dataset.letter });
   });
 
   // "Suggest a fix" buttons anywhere in the app (guides, grants, organizations).

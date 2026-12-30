@@ -1,5 +1,27 @@
 /* Public record of material catalog and guide changes. Keep newest entries first. */
 const DATA_CHANGELOG = [
+  { date: "2026-12-30", text: "Tribunal papers are here: reasons, letters and hearing notes for the second stage of an appeal. We also corrected some appeal details.",
+    revision: 30,
+    changes: [
+      { recordId: "on-ontario-works", kind: "application", summary: "Added that applicants can also ask the tribunal for temporary help." },
+      { recordId: "odsp", kind: "application", summary: "Corrected who can ask for temporary help, and who can represent you." },
+      { recordId: "acsd", kind: "application", summary: "Corrected the tribunal help and representation details." },
+      { recordId: "qc-aide-sociale", kind: "application", summary: "Added that the tribunal can be asked to pause a cut." },
+      { recordId: "qc-solidarite-sociale", kind: "application", summary: "Added that the tribunal can be asked to pause a cut." },
+      { recordId: "qc-revenu-base", kind: "application", summary: "Added that the tribunal can be asked to pause a cut." },
+      { recordId: "qc-objectif-emploi", kind: "application", summary: "Added that the tribunal can be asked to pause a cut." },
+      { recordId: "pe-social-assistance", kind: "application", summary: "Added the online appeal form and where to send it." },
+      { recordId: "pe-accessability-supports", kind: "application", summary: "Added the online appeal form and where to send it." },
+      { recordId: "nl-income-support", kind: "application", summary: "Updated the review and appeal form links." },
+      { recordId: "sk-said", kind: "application", summary: "Clarified which review time limit the regulation gives." },
+      { recordId: "bc-income-assistance", kind: "application", summary: "Clarified the rule for a late tribunal appeal." },
+      { recordId: "bc-disability-assistance-pwd", kind: "application", summary: "Clarified the rule for a late tribunal appeal." },
+      { recordId: "mb-supports-persons-disabilities", kind: "application", summary: "Added that you must call to confirm you will attend your hearing." },
+      { recordId: "mb-eia", kind: "application", summary: "Added that you must call to confirm you will attend your hearing." },
+      { recordId: "adap", kind: "application", summary: "Added where medical appeals go." },
+      { recordId: "cpp-disability", kind: "application", summary: "Updated the source for the reconsideration wait time." },
+    ],
+  },
   { date: "2026-12-30", text: "The rule that lets some family members open an RDSP for an adult ends December 31, 2026, unless a bill in Parliament passes. Our guide now explains it.",
     revision: 29,
     changes: [

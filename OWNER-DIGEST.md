@@ -6,6 +6,16 @@ Each entry: **Shipped** (commit + live version) · **Verified how** · **Decisio
 
 > Dates corrected 2026-10-16: earlier headings counted work sessions as days and ran ahead of the calendar. They now follow the real commit dates.
 
+## 2026-12-30 — Tribunal papers (`?v=275`)
+
+- New page "Tribunal papers" for the second stage: reasons, more documents, late appeal, moving a hearing, support at the hearing, naming a helper, and private hearing notes.
+- Linked from the letter page, the appeals page and the guide appeal sections.
+- It only offers what each tribunal allows, and says why for the rest.
+- Corrected appeal details for Ontario, Quebec, PEI, Newfoundland and Labrador, Saskatchewan, B.C., Manitoba, Alberta and CPP.
+- Facts and quotes: `research/2026-12-tribunal/TRIBUNAL.md`.
+- Tax Court: its site would not load, so Disability Tax Credit appeals get only the notice of appeal and hearing notes.
+- Codex review owed.
+
 ## 2026-12-30 — Applying for someone else (`?v=274`)
 
 - New guide at `/guides/helping`: pick their province and what you need to do, and get the local rule plus the Canada-wide ones. All ten provinces are also listed in full.

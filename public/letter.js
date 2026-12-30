@@ -45,7 +45,7 @@
     ramq: { request: review, to: "Régie de l’assurance maladie du Québec" },
     "nb-assistance": { request: review, form: ["Request for Review form", "formulaire de demande de révision"] },
     "ns-review": { request: ["decision review", "révision de la décision"], to: "Income Assistance / Disability Support Program office", needs: ["dob", "caseworker"], number: ["Case number", "Numéro de dossier"] },
-    "pe-board": { request: appeal, form: ["the notice of appeal form from your worker", "formulaire d’avis d’appel fourni par votre intervenant"] },
+    "pe-board": { request: appeal, form: ["Applicant Appeal Application form", "formulaire « Applicant Appeal Application »"] },
     "nl-income": { request: internal, form: ["form 14-859", "formulaire 14-859"] },
   };
   function options(route, lang) {
@@ -61,6 +61,13 @@
     return [...personal.filter(key => key !== "dob"), ...common, ...cfg.needs, ...(cfg.noLate ? [] : ["delay"])];
   }
   const fieldKey = (route, key) => personal.includes(key) ? key : `${route.key}.${key}`;
+  // Tribunal page fields (tribunal.js). Listed here so this page never drops them.
+  const tribunalFields = ["doc", "file", "decision", "received", "decided", "r1", "r2", "r3", "r4", "r5", "daily", "asking", "sending", "facts",
+    "docs", "shows", "copyTo", "delay", "stopped", "helpFrom", "grounds", "confirmLimit", "hearing", "why", "dates", "agree", "told",
+    "interpreter", "interpreterLang", "sign", "signLang", "captions", "wheelchair", "breaks", "remote", "support", "other", "accDetail",
+    "repName", "repRel", "repContact", "repCan", "badDay", "missed", "questions"];
+  const dateText = (iso, lang) => new Date(`${iso}T12:00:00`).toLocaleDateString(`${lang}-CA`, { dateStyle: "long" });
+  const lines = (...parts) => parts.filter(Boolean).join("\n");
   function readDraft(raw) {
     const fields = {};
     if (raw?.v !== 1 || !raw.fields || typeof raw.fields !== "object") return { v: 1, fields, lang: "" };
@@ -69,6 +76,10 @@
         const key = fieldKey(route, field);
         if (typeof raw.fields[key] === "string") fields[key] = raw.fields[key].slice(0, 5000);
       }
+    }
+    for (const key of new Set(appeals.routes.filter(r => r.kind).map(r => r.key))) for (const field of tribunalFields) {
+      const name = `tribunal.${key}.${field}`;
+      if (typeof raw.fields[name] === "string") fields[name] = raw.fields[name].slice(0, 5000);
     }
     return { v: 1, fields, lang: ["fr", "en"].includes(raw.lang) ? raw.lang : "" };
   }
@@ -84,9 +95,8 @@
     const program = programName(id, catalogue, lang);
     const fr = lang === "fr";
     const say = (en, french) => fr ? french : en;
-    const date = iso => new Date(`${iso}T12:00:00`).toLocaleDateString(`${lang}-CA`, { dateStyle: "long" });
+    const date = iso => dateText(iso, lang);
     const line = (label, value) => value ? `${label}${say(": ", " : ")}${value}` : "";
-    const lines = (...parts) => parts.filter(Boolean).join("\n");
     const f = Object.fromEntries(Object.entries(fields).filter(([, v]) => v.trim()));
     const missing = [];
     function need(field, placeholder) {
@@ -141,5 +151,5 @@
       attach ? line(say("Attached to", "Pièce jointe au formulaire"), cfg.form) : say("Sincerely,", "Salutations distinguées,"), sign].filter(Boolean).join("\n\n");
     return { text, missing };
   }
-  return { options, programName, fieldsFor, fieldKey, readDraft, values, language, build };
+  return { pick, personal, dateText, lines, tribunalFields, options, programName, fieldsFor, fieldKey, readDraft, values, language, build };
 });

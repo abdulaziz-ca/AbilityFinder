@@ -69,6 +69,8 @@
   Cache-Control: public, max-age=31536000, immutable
 /letter.js
   Cache-Control: public, max-age=31536000, immutable
+/tribunal.js
+  Cache-Control: public, max-age=31536000, immutable
 /payments.js
   Cache-Control: public, max-age=31536000, immutable
 /moving.js

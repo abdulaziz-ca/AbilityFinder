@@ -75,7 +75,7 @@ test("Alberta AISH shows each region, area first", () => {
 });
 
 test("no string pairs Legal Aid Alberta with AISH", () => {
-  const sources = ["data.js", "orgs-data.js", "grants-data.js", "i18n.js", "topics.js", "appeals.js", "payments.js", "moving.js", "helping.js", "letter.js", "app.js", "freeHelp.js", "changelog.js"].map((f) => read("public", f));
+  const sources = ["data.js", "orgs-data.js", "grants-data.js", "i18n.js", "topics.js", "appeals.js", "payments.js", "moving.js", "helping.js", "letter.js", "tribunal.js", "app.js", "freeHelp.js", "changelog.js"].map((f) => read("public", f));
   sources.push(read("src", "benefits-context.js"), read("src", "index.js"));
   for (const source of sources) {
     for (const line of source.split("\n")) {
