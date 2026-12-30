@@ -229,6 +229,8 @@ test("the search demo keeps its height and its tab count through every scene", a
   await page.clock.install();
   await gotoReady(page);
   await showDemo(page);
+  // As below: only the test moves the clock.
+  await page.clock.pauseAt(await page.evaluate(() => Date.now()) + 1000);
   const seen = [];
   await expect.poll(async () => {
     await page.clock.runFor(450);
@@ -347,11 +349,14 @@ test("the AbilityFinder window keeps one tab and its height, opens the guide and
   await page.clock.install();
   await gotoReady(page);
   await showDemo(page);
+  // Installed clocks also follow real time; on a slow machine a whole scene could pass between two samples.
+  await page.clock.pauseAt(await page.evaluate(() => Date.now()) + 1000);
   const seen = [];
   await expect.poll(async () => {
     await page.clock.runFor(450);
+    const { step } = await demoState(page);
     seen.push(await goodState(page));
-    return (await demoState(page)).step;
+    return step;
   }, { timeout: 90_000, intervals: [20] }).toBe("4");
   expect([...new Set(seen.map((s) => s.scene))]).toEqual(["af-home", "af-where", "af-age", "af-work", "af-list", "af-guide", "af-back"]);
   expect(new Set(seen.map((s) => s.tabs))).toEqual(new Set([1]));
