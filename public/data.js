@@ -4396,6 +4396,13 @@ const BENEFITS = [
           "A beneficiary's RDSP can receive a grant on contributions made until December 31 of the year in which the beneficiary turns 49.",
           "A bond can be paid into an RDSP until the year in which the beneficiary turns 49.",
           "Check which of the two windows applies to you. <a href=\"https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/registered-disability-savings-plan-rdsp/canada-disability-savings-grant-canada-disability-savings-bond.html\">Grant and bond rules</a>.",
+          "Some family members can open a plan for an adult who may not be able to sign a contract.",
+          "They can be a parent, brother, sister, spouse or partner.",
+          "The adult must have no plan yet and no legal representative.",
+          // CRA "Opening an RDSP" (topics/registered-disability-savings-plan-rdsp/opening-rdsp.html) and RC4460, read 2026-12-30. Re-check when Bill C-43 passes or dies.
+          "The CRA says this rule ends December 31, 2026.",
+          "Bill C-43 would make it permanent from January 1, 2027.", // parl.ca/legisinfo/en/bill/45-1/c-43
+          "The bill was not law on December 30, 2026, so ask the bank what it accepts now.",
         ],
       },
       steps: [

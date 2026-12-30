@@ -1,5 +1,11 @@
 /* Public record of material catalog and guide changes. Keep newest entries first. */
 const DATA_CHANGELOG = [
+  { date: "2026-12-30", text: "The rule that lets some family members open an RDSP for an adult ends December 31, 2026, unless a bill in Parliament passes. Our guide now explains it.",
+    revision: 29,
+    changes: [
+      { recordId: "rdsp", kind: "deadline", summary: "Added when the family member rule for opening a plan ends." },
+    ],
+  },
   { date: "2026-12-29", text: "A second review corrected appeal, payment and eligibility details in several guides.",
     revision: 28,
     changes: [

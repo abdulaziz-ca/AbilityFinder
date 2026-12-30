@@ -6,6 +6,13 @@ Each entry: **Shipped** (commit + live version) · **Verified how** · **Decisio
 
 > Dates corrected 2026-10-16: earlier headings counted work sessions as days and ran ahead of the calendar. They now follow the real commit dates.
 
+## 2026-12-30 — RDSP family rule deadline (`?v=273`)
+
+- The CRA says the rule that lets some family members open an RDSP for an adult ends December 31, 2026. The RDSP guide and the change log now say so.
+- Bill C-43 would make the rule permanent from January 1, 2027. It was still in a House of Commons committee on December 30.
+- Re-check in January and update the guide when the bill passes or fails.
+- Codex review owed.
+
 ## 2026-12-29 — Quebec and PEI added to the moving guide (`?v=272`)
 
 - The Quebec and PEI pages that blocked automated visits were read in your Chrome. No page asked for a check.
