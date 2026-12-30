@@ -76,6 +76,18 @@ function ensurePayments() {
   }
   return paymentsRequest;
 }
+let movingRequest = null;
+function ensureMoving() {
+  if (typeof AbilityFinderMoving !== "undefined") return Promise.resolve();
+  if (!movingRequest) {
+    movingRequest = loadDataScript(`moving.js?v=${dataAssetVersion()}`)
+      .catch(error => { movingRequest = null; throw error; });
+  }
+  return movingRequest;
+}
+function needsMovingForView() {
+  return view === "topic" && topicId === "moving" && typeof AbilityFinderMoving === "undefined";
+}
 // Only the topic page waits for it. A guide fills its short block afterwards, so
 // focus moved to a heading right after navigation is not lost.
 function needsPaymentsForView() {
@@ -4865,6 +4877,7 @@ function wireHeaderMenu() {
     grants: navigateGrants,
     appeals: () => navigateTopic("appeals"),
     payments: () => navigateTopic("payments"),
+    moving: () => navigateTopic("moving"),
     organizations: navigateOrganizations,
     about: navigateAbout,
     support: navigateSupport,
@@ -5004,10 +5017,11 @@ function render() {
   const needsTopics = view === "topic" && typeof AbilityFinderTopics === "undefined";
   const needsAppeals = needsAppealsForView();
   const needsPayments = needsPaymentsForView();
-  if (needsLetter || needsTopics || needsAppeals || needsPayments || DATA_PACKS && typeof AF_LOADED_PACKS !== "undefined" && required.some(p => COVERED_PROVINCES.includes(p) && !AF_LOADED_PACKS.has(p))) {
+  const needsMoving = needsMovingForView();
+  if (needsLetter || needsTopics || needsAppeals || needsPayments || needsMoving || DATA_PACKS && typeof AF_LOADED_PACKS !== "undefined" && required.some(p => COVERED_PROVINCES.includes(p) && !AF_LOADED_PACKS.has(p))) {
     // Keep the current page visible while its successor downloads. A newer
     // navigation wins over an older in-flight render (including Back/Forward).
-    void Promise.all([needsTopics ? ensureTopics() : null, needsAppeals ? ensureAppeals() : null, needsPayments ? ensurePayments() : null, needsLetter ? ensureLetter() : null, ensurePacks(required)]).then(() => {
+    void Promise.all([needsTopics ? ensureTopics() : null, needsAppeals ? ensureAppeals() : null, needsPayments ? ensurePayments() : null, needsMoving ? ensureMoving() : null, needsLetter ? ensureLetter() : null, ensurePacks(required)]).then(() => {
       if (revision === packRenderRevision) render();
     }).catch(error => {
       if (revision !== packRenderRevision) return;
@@ -6909,6 +6923,7 @@ function wireTopic() {
     setState(topicFrom || (detailId && ([...topic.related, ...topic.guideLinks].includes(detailId)
       || topic.id === "appeals" && AbilityFinderTopicIndex.APPEAL_KEYS[detailId]
       || topic.id === "payments" && AbilityFinderTopicIndex.PAYMENT_KEYS[detailId]
+      || topic.id === "moving" && AbilityFinderTopicIndex.MOVING_IDS.includes(detailId)
       || topic.id === "documents" && AbilityFinderTopicIndex.docTypesFor(detailId).length) ? "detail" : "landing"))));
   document.querySelectorAll("[data-topic-tick]").forEach((box) => box.addEventListener("change", () => {
     const id = box.dataset.topicTick;
@@ -6928,6 +6943,7 @@ function wireTopic() {
     event.preventDefault();
     showTopicSection(el.dataset.topicJump);
   }));
+  if (topic.id === "moving") AbilityFinderMoving.wire(document, { province: answers.province, lang: LANG });
   document.querySelector("[data-topic-show-all]")?.addEventListener("click", () =>
     document.querySelectorAll(".topic-region-body").forEach((el) => { el.open = true; }));
   document.querySelector("[data-topic-print]")?.addEventListener("click", () => {
@@ -10718,6 +10734,7 @@ function renderGuideBody(b, r = evaluate(b), options = {}) {
   const paymentMore = !paymentKey ? "" : typeof AbilityFinderPayments !== "undefined"
     ? AbilityFinderPayments.guideHtml(b.id, LANG, t)
     : `<p class="topic-cta" data-payment-slot="${b.id}"><a href="/guides/payments#topic-${paymentKey}">${t("payments.steps")}</a></p>`;
+  const movingMore = typeof AbilityFinderTopicIndex === "undefined" ? "" : AbilityFinderTopicIndex.movingLinkHtml(b.id, LANG, t);
   const faqsMore = (x.faqs && x.faqs.length)
     ? `<section class="guide-block"><h2 class="guide-h">${t("guide.faqs")}</h2><div class="faqs">${x.faqs.map((f) => `<div class="faq-item"><p class="faq-q">${f.q}</p><p class="faq-a">${f.a}</p></div>`).join("")}</div></section>`
     : "";
@@ -10805,6 +10822,7 @@ function renderGuideBody(b, r = evaluate(b), options = {}) {
         ${denialsMore}
         ${appealMore}
         ${paymentMore}
+        ${movingMore}
         ${faqsMore}
         ${glossaryBlock(b)}
         ${inline ? `<div class="inline-guide-full"><button class="inline-guide-full-link" type="button" data-open-full-guide="${b.id}">${t("guide.openFull")} ${icon("arrowRight")}</button></div>` : ""}

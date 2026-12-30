@@ -29,6 +29,19 @@ var DESIGN_V2 = true;
   }).catch(function () {});
 })();
 
+// The moving page's tool is the only extra script a guide needs. It is added here,
+// with this file's own ?v=, so every guide keeps the same versioned assets.
+(function () {
+  var own = document.currentScript && document.currentScript.getAttribute("src");
+  if (!own) return;
+  document.addEventListener("DOMContentLoaded", function () {
+    if (!document.querySelector("[data-moving-tool]")) return;
+    var script = document.createElement("script");
+    script.src = own.replace("guide-prefs.js", "moving.js");
+    document.body.appendChild(script);
+  }, { once: true });
+})();
+
 // Design v2: an "On this page" list beside the guide, built from its section headings,
 // with the current section marked while scrolling. The page reads fine without it.
 (function () {

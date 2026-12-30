@@ -71,6 +71,8 @@
   Cache-Control: public, max-age=31536000, immutable
 /payments.js
   Cache-Control: public, max-age=31536000, immutable
+/moving.js
+  Cache-Control: public, max-age=31536000, immutable
 /topics.js
   Cache-Control: public, max-age=31536000, immutable
 /styles.css

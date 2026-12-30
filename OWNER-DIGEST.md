@@ -6,6 +6,15 @@ Each entry: **Shipped** (commit + live version) · **Verified how** · **Decisio
 
 > Dates corrected 2026-10-16: earlier headings counted work sessions as days and ran ahead of the calendar. They now follow the real commit dates.
 
+## 2026-12-29 — Moving to another province (`?v=271`)
+
+- New guide at `/guides/moving`: pick the province you are leaving and the one you are moving to, and get one short plan (before you leave, when you get there, what carries on). All ten provinces are also listed in full.
+- The choice is never saved and does not change your answers.
+- 16 assistance guides link to it, and it is in the menu.
+- Facts come from official pages, listed in `research/2026-12-moving/MOVING.md`. The page says so where a rule is not published.
+- Could not read: Quebec assistance and health insurance pages, and several PEI pages (blocked to automated visits). The main health card rules for both come from the federal Canada Health Act report.
+- Built by a Claude helper because Codex was out of usage. Codex review owed.
+
 ## 2026-12-29 — Appeal letter builder (`?v=270`)
 
 - New page: answer a few questions, see the letter as you type, then copy, print or download it. English or French.
