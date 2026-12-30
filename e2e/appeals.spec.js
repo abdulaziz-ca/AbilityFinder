@@ -38,12 +38,13 @@ for (const [id, key, text] of [
     const block = page.locator(".appeal-guide");
     await expect(block).toContainText(text);
     const copy = await block.innerText();
-    await block.locator("a").click();
+    await block.locator("[data-open-topic]").click();
     await expect(page.locator(`#topic-${key}`)).toBeVisible();
     await expect(page.locator(`#topic-${key} h3, #topic-${key}[tabindex]`)).toBeFocused();
     await page.goto(`/guides/${id}.html`);
     await expect(block).toHaveText(copy, { useInnerText: true });
-    await expect(block.locator("a")).toHaveAttribute("href", `/guides/appeals#topic-${key}`);
+    await expect(block.locator("[data-letter]")).toHaveAttribute("href", `/?view=letter&for=${id}`);
+    await expect(block.locator("[data-open-topic]")).toHaveAttribute("href", `/guides/appeals#topic-${key}`);
     await page.goto(`/guides/appeals.html#topic-${key}`);
     await expect(page.locator(`#topic-${key}`)).toBeVisible();
   });

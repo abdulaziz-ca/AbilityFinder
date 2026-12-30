@@ -6,6 +6,17 @@ Each entry: **Shipped** (commit + live version) · **Verified how** · **Decisio
 
 > Dates corrected 2026-10-16: earlier headings counted work sessions as days and ran ahead of the calendar. They now follow the real commit dates.
 
+## 2026-12-29 — Appeal letter builder (`?v=270`)
+
+- New page: answer a few questions, see the letter as you type, then copy, print or download it. English or French.
+- Three kinds, by what the program accepts: a full letter; a reasons page to go with the program's own form; or a short letter asking how to
+  appeal, where no clear steps are published. 68 programs.
+- Opens from the appeals page, program guides and denied programs in My applications.
+- What people type stays in the browser tab and is gone when it closes. It is not in backups, saved answers or the assistant.
+- We never ask for a Social Insurance Number or health card number. The letter leaves a line to fill in by hand.
+- It suggests no reasons and makes no legal claims.
+- Not done: letters for the second step (tribunals), and French wording has not been read by a native speaker.
+
 ## 2026-12-29 — Codex review of v264 to v268: 35 findings (`?v=269`)
 
 ### Fixed

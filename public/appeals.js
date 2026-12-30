@@ -139,7 +139,9 @@
   const phone = (label, number) => ({ label: `${label}: ${number}`, url: `tel:${number.replace(/\D/g, "")}` });
   function route(region, key, name, ids, refs, first = null, next = null, extra = {}) {
     const sources = refs.split(" ").map(id => ({ id, label: pages[id][0], url: pages[id][1], verified: "2026-12" }));
-    routes.push({ key, region, name, ids: ids ? ids.split(" ") : [], published: !!first,
+    const kind = !ids ? null : !first || ["at-home", "on-home", "nl-home"].includes(key) ? "ask"
+      : ["cdb", "fscd", "pdd", "aadl", "assistance", "mb-home", "autism-review", "aide", "nb-assistance", "pe-board", "nl-income"].includes(key) ? "attach" : "letter";
+    routes.push({ key, kind, region, name, ids: ids ? ids.split(" ") : [], published: !!first,
       first, next, late: "", payments: "", cannot: [], help: [], timing: "", ...extra, sources,
       links: [...(extra.phones || []), ...sources.map(({ label, url }) => ({ label, url }))] });
   }
@@ -425,21 +427,27 @@
       return items.length ? `<h4 class="appeal-more-h">${title}</h4><ul class="appeal-list">${items.map(n => `<li>${esc(n)}</li>`).join("")}</ul>` : "";
     }).join("");
   }
-  function cardsHtml(section, link) {
+  function letterLink(r, id, lang, translate, name = r.name) {
+    if (!id || !translate) return "";
+    return `<a class="apps-link letter-link" lang="${lang}" href="/?view=letter&amp;for=${id}" data-letter="${id}">${translate(`letter.${r.kind}`, lang)}<span class="sr-only">: ${esc(name)}</span></a>`;
+  }
+  function cardsHtml(section, link, lang = "en") {
+    const translate = typeof module === "object" && module.exports ? require("./i18n.js").t : t;
     const fr = section.lang === "fr";
+    const write = r => letterLink(r, r.ids[0], fr ? "fr" : lang, translate);
     const cards = section.cards.filter(r => r.published).map(r => {
       const links = r.links.map(l => `<li>${link(l.label, l.url)}</li>`);
       if (r.key === "aish-adap") links.unshift('<li><a class="guide-link" href="/guides/aish-or-adap#topic-disagree" data-topic-open="aish-or-adap" data-topic-section="disagree">AISH or ADAP: if you disagree</a></li>');
-      return `<section class="appeal-card" id="topic-${r.key}"><h3 class="topic-sub" tabindex="-1">${esc(r.name)}</h3>${stepsHtml(r)}<details class="topic-more"><summary>${fr ? "Aide, formulaires et détails" : "Help, forms and details"}</summary>${moreHtml(r, fr)}<h4 class="appeal-more-h">${fr ? "Formulaires, pages et téléphones" : "Forms, pages and phone numbers"}</h4><ul class="topic-links">${links.join("")}</ul></details></section>`;
+      return `<section class="appeal-card" id="topic-${r.key}"><h3 class="topic-sub" tabindex="-1">${esc(r.name)}</h3>${stepsHtml(r)}${write(r)}<details class="topic-more"><summary>${fr ? "Aide, formulaires et détails" : "Help, forms and details"}</summary>${moreHtml(r, fr)}<h4 class="appeal-more-h">${fr ? "Formulaires, pages et téléphones" : "Forms, pages and phone numbers"}</h4><ul class="topic-links">${links.join("")}</ul></details></section>`;
     });
     const missing = section.cards.filter(r => !r.published);
-    if (missing.length) cards.push(`<section class="appeal-card"><h3 class="topic-sub" tabindex="-1">${fr ? "Étapes non publiées" : "Steps not published"}</h3><ul class="topic-links">${missing.map(r => `<li id="topic-${r.key}" tabindex="-1">${link(r.name, r.sources[0].url)}</li>`).join("")}</ul>${stepsHtml(missing[0])}</section>`);
+    if (missing.length) cards.push(`<section class="appeal-card"><h3 class="topic-sub" tabindex="-1">${fr ? "Étapes non publiées" : "Steps not published"}</h3><ul class="topic-links">${missing.map(r => `<li id="topic-${r.key}" tabindex="-1">${link(r.name, r.sources[0].url)} ${write(r)}</li>`).join("")}</ul>${stepsHtml(missing[0])}</section>`);
     return cards.join("");
   }
   function guideHtml(id, lang, t) {
     const r = byId[id];
     if (!r) return "";
-    return `<section class="guide-block appeal-guide"><h2 class="guide-h">${t("guide.appeal", lang)}</h2><div lang="${r.region === "QC" ? "fr" : "en"}">${stepsHtml(r)}${(r.keep || []).map(line => `<p class="detail-about">${esc(line)}</p>`).join("")}</div><p class="topic-cta"><a class="guide-link" href="/guides/appeals#topic-${r.key}" data-open-topic="appeals" data-topic-section="${r.key}">${t(r.published ? "appeals.steps" : "appeals.general", lang)}</a></p></section>`;
+    return `<section class="guide-block appeal-guide"><h2 class="guide-h">${t("guide.appeal", lang)}</h2><div lang="${r.region === "QC" ? "fr" : "en"}">${stepsHtml(r)}${(r.keep || []).map(line => `<p class="detail-about">${esc(line)}</p>`).join("")}</div><p class="topic-cta">${letterLink(r, id, lang, t)}</p><p class="topic-cta"><a class="guide-link" href="/guides/appeals#topic-${r.key}" data-open-topic="appeals" data-topic-section="${r.key}">${t(r.published ? "appeals.steps" : "appeals.general", lang)}</a></p></section>`;
   }
-  return { routes, byId, topic, stepsHtml, cardsHtml, guideHtml, esc, regionSections };
+  return { letterLink, unknown, routes, byId, topic, stepsHtml, cardsHtml, guideHtml, esc, regionSections };
 });

@@ -57,6 +57,15 @@ function ensureAppeals() {
   }
   return appealsRequest;
 }
+let letterRequest = null;
+function ensureLetter() {
+  if (typeof AbilityFinderLetter !== "undefined") return Promise.resolve();
+  if (!letterRequest) {
+    letterRequest = ensureAppeals().then(() => loadDataScript(`letter.js?v=${dataAssetVersion()}`))
+      .catch(error => { letterRequest = null; throw error; });
+  }
+  return letterRequest;
+}
 let paymentsRequest = null;
 // payments.js reads its time limits from appeals.js, so that loads first.
 function ensurePayments() {
@@ -83,6 +92,7 @@ function packsForIds(ids) {
   return CATALOGUE_INDEX.filter(row => selected.has(row[0])).map(row => row[2]).filter(Boolean);
 }
 function packsForView() {
+  if (view === "letter") return packsForIds([detailId]);
   if (view === "applications" || view === "summary") return packsForIds(Object.keys(progress));
   if (view === "topic") return typeof AbilityFinderTopics === "undefined" ? [] : packsForIds(AbilityFinderTopics.topicById(topicId)?.related || []);
   if (["browse", "coverage", "updates", "impact"].includes(view)) return COVERED_PROVINCES;
@@ -4985,21 +4995,26 @@ function renderSafely(fn, label) {
 let packRenderRevision = 0;
 function render() {
   const revision = ++packRenderRevision;
+  if (view === "letter" && !Object.hasOwn(AbilityFinderTopicIndex.APPEAL_KEYS, detailId)) {
+    setState("topic", { topicId: "appeals", detailId: null }, false);
+    return;
+  }
+  const needsLetter = view === "letter" && typeof AbilityFinderLetter === "undefined";
   const required = packsForView();
   const needsTopics = view === "topic" && typeof AbilityFinderTopics === "undefined";
   const needsAppeals = needsAppealsForView();
   const needsPayments = needsPaymentsForView();
-  if (needsTopics || needsAppeals || needsPayments || DATA_PACKS && typeof AF_LOADED_PACKS !== "undefined" && required.some(p => COVERED_PROVINCES.includes(p) && !AF_LOADED_PACKS.has(p))) {
+  if (needsLetter || needsTopics || needsAppeals || needsPayments || DATA_PACKS && typeof AF_LOADED_PACKS !== "undefined" && required.some(p => COVERED_PROVINCES.includes(p) && !AF_LOADED_PACKS.has(p))) {
     // Keep the current page visible while its successor downloads. A newer
     // navigation wins over an older in-flight render (including Back/Forward).
-    void Promise.all([needsTopics ? ensureTopics() : null, needsAppeals ? ensureAppeals() : null, needsPayments ? ensurePayments() : null, ensurePacks(required)]).then(() => {
+    void Promise.all([needsTopics ? ensureTopics() : null, needsAppeals ? ensureAppeals() : null, needsPayments ? ensurePayments() : null, needsLetter ? ensureLetter() : null, ensurePacks(required)]).then(() => {
       if (revision === packRenderRevision) render();
     }).catch(error => {
       if (revision !== packRenderRevision) return;
       document.getElementById("app").innerHTML = renderSafely(() => { throw error; }, "program data");
       document.getElementById("reRetry")?.addEventListener("click", () => render());
       document.getElementById("reReset")?.addEventListener("click", () => {
-        answers = BLANK(); confirmedFacts = {}; progress = {}; progressDates = {}; progressLog = {}; renewals = {}; topicTicks = []; stepIndex = 0; detailId = null;
+        answers = BLANK(); confirmedFacts = {}; progress = {}; progressDates = {}; progressLog = {}; renewals = {}; topicTicks = []; clearLetterDraft(); stepIndex = 0; detailId = null;
         setState("landing");
       });
     });
@@ -5111,6 +5126,10 @@ function render() {
     progress.style.display = "none";
     app.innerHTML = renderSafely(renderPhoneSummary, "phone summary");
     wirePhoneSummary();
+  } else if (view === "letter") {
+    progress.style.display = "none";
+    app.innerHTML = renderSafely(renderLetter, "letter");
+    if (document.getElementById("letterRoot")) wireLetter();
   } else if (view === "applications") {
     progress.style.display = "none";
     app.innerHTML = renderSafely(renderApplications, "my applications");
@@ -5143,7 +5162,7 @@ function render() {
   const reReset = document.getElementById("reReset");
   if (reReset)
     reReset.addEventListener("click", () => {
-      answers = BLANK(); confirmedFacts = {}; progress = {}; progressDates = {}; progressLog = {}; renewals = {}; topicTicks = []; stepIndex = 0; detailId = null;
+      answers = BLANK(); confirmedFacts = {}; progress = {}; progressDates = {}; progressLog = {}; renewals = {}; topicTicks = []; clearLetterDraft(); stepIndex = 0; detailId = null;
       setState("landing");
     });
   // Content CTAs can appear on results and information pages as well as the
@@ -6226,11 +6245,11 @@ function startFromLifeEvent(startingPoint) {
   // Every starting point begins a fresh questionnaire — so, like the logo, ask before
   // clearing answers or tracked applications the person would lose.
   const hasWork = JSON.stringify(answers) !== JSON.stringify(BLANK()) || Object.keys(progress).length > 0 || topicTicks.length > 0;
-  if (hasWork && !window.confirm(t("brand.confirmStartOver"))) return;
+  if ((hasWork || hasLetterDraft()) && !window.confirm(t("brand.confirmStartOver"))) return;
   // Preseeds are applied by the same validated selection helper the wizard's own taps use.
   answers = BLANK();
   confirmedFacts = {};
-  progress = {}; progressDates = {}; progressLog = {}; renewals = {}; topicTicks = [];
+  progress = {}; progressDates = {}; progressLog = {}; renewals = {}; topicTicks = []; clearLetterDraft();
   editingReturn = false;
   selections.forEach(([key, value]) => {
     const step = STEPS.find((candidate) => candidate.key === key);
@@ -6576,7 +6595,7 @@ function renderPrivacy() {
     <h1 class="legal-title">Your information stays with you</h1>
     <p class="legal-lede">AbilityFinder is built to be private by default. Here's exactly how it works — in plain language.</p>
 
-    ${block("What stays on your device", `<p>AbilityFinder has no accounts, sign-up, or advertising. By default, your wizard answers, progress, checklist ticks, bookmarks, browse search, and settings live only in <b>your own browser</b>, in this site's IndexedDB database. We can't see that local state, and it is not sent to our Worker. Renewal dates you type stay in your browser too.</p>`)}
+    ${block("What stays on your device", `<p>AbilityFinder has no accounts, sign-up, or advertising. By default, your wizard answers, progress, checklist ticks, bookmarks, browse search, and settings live only in <b>your own browser</b>, in this site's IndexedDB database. We can't see that local state, and it is not sent to our Worker. Renewal dates you type stay in your browser too. ${t("letter.storage")}</p>`)}
     ${block(t("backup.title"), `<p>${t("backup.privacy")}</p><button class="btn btn-ghost" type="button" data-info-nav="backup">${t("backup.link")}</button>`)}
     ${block("Two optional ways information leaves your browser", `<p><b>Assistant:</b> The Ask a question button opens an optional assistant. Before you type, you must agree to send data. Each time you send, the entire current in-memory conversation (up to 20 messages) is sent through our Worker to <b>Cloudflare's AI service</b>. It is not saved in IndexedDB or linked to an AbilityFinder account, but the words leave your browser, so <b>please don't type your name, address, or health details you would rather not send</b>.</p><p><b>Feedback:</b> Choosing “Send feedback” posts the type, message, and optional reply email to our Worker. The feedback is emailed to AbilityFinder's pinned inbox and the emailed copy may be retained by the mail provider. Choosing “Open my email app instead” does not submit the form through our Worker.</p><p>The assistant can be <b>wrong</b>. It can explain confusing wording, explain what a form asks for, and point to a guide. It cannot tell you whether you qualify or quote dollar amounts — the checked guides and official pages are the final word.</p>`)}
     ${block("Visit statistics", `<p>AbilityFinder uses <b>Cloudflare Web Analytics</b> to count visits and see which pages and guides are viewed, so we can tell whether the site is helping people. It does not use cookies, does not follow you to other websites, and never sees your answers to the questions, which stay on your device. It records things like the page address, the website that sent you here, your country, your type of device and browser, and how fast the page loaded.</p>`)}
@@ -7387,7 +7406,7 @@ function appsStepDetail({ b, step, appeal }) {
     // Only a real time limit is bold; "not published" is plain text.
     const due = first && (/^Not published/.test(first.deadline) ? reqEscape(first.deadline) : `<strong>${reqEscape(first.deadline)}</strong>`);
     const summary = first ? `<p class="apps-quote" lang="${appeal.region === "QC" ? "fr" : "en"}">${reqEscape(first.what)} ${due}</p>` : "";
-    return `${summary}<a class="apps-link" href="/guides/appeals${target}" data-apps-topic="appeals" data-topic-section="${first ? appeal.key : ""}">${t(first ? "appeals.steps" : "appeals.general")}<span class="sr-only">: ${reqEscape(b.name)}</span></a>`;
+    return `${summary}<a class="apps-link" href="/guides/appeals${target}" data-apps-topic="appeals" data-topic-section="${first ? appeal.key : ""}">${t(first ? "appeals.steps" : "appeals.general")}<span class="sr-only">: ${reqEscape(b.name)}</span></a> ${appeal ? AbilityFinderAppeals.letterLink(appeal, b.id, LANG, t, b.name) : ""}`;
   }
   if (step.params.dates && step.params.dates.length) {
     return `<ul class="apps-dates">${step.params.dates.map((e) =>
@@ -7544,6 +7563,163 @@ function saveRenewal(box) {
   if (entry) renewals[id] = entry; else delete renewals[id];
   notifyStateChange("progress-change");
   return true;
+}
+
+// Kept outside the app state snapshot, including when storage is unavailable.
+const letterStorageKey = "af-letter-draft";
+let letterDraft = null;
+function getLetterDraft() {
+  if (!letterDraft) {
+    let raw;
+    try { raw = JSON.parse(sessionStorage.getItem(letterStorageKey)); } catch { /* memory only */ }
+    letterDraft = AbilityFinderLetter.readDraft(raw);
+  }
+  return letterDraft;
+}
+function hasLetterDraft() {
+  if (letterDraft) return Object.values(letterDraft.fields).some(Boolean);
+  try { return !!sessionStorage.getItem(letterStorageKey); } catch { return false; }
+}
+function clearLetterDraft() {
+  letterDraft = null;
+  try { sessionStorage.removeItem(letterStorageKey); } catch { /* memory only */ }
+}
+function renderLetter() {
+  const route = AbilityFinderAppeals.byId[detailId];
+  const { first, key, kind } = route;
+  const cfg = AbilityFinderLetter.options(route, LANG);
+  const benefit = BENEFITS.find(b => b.id === detailId);
+  const province = benefitProvince(benefit) || answers.province || "";
+  const hasHelp = AbilityFinderFreeHelp.forGuide(benefit, province || null, HELP_ORGS).groups.some(g => g.key === "appeals");
+  const helpUrl = hasHelp ? `/guides/${guideSlug(benefit)}` : `/?view=help&amp;in=${province}`;
+  const label = k => t(`letter.${k}`);
+  const program = id => reqEscape(AbilityFinderLetter.programName(id, listingName(id), LANG));
+  const sourceLang = route.region === "QC" ? "fr" : "en";
+  const field = (k, type = "text", autocomplete = "off", optional = false, hint = "") => {
+    const title = k === "number" ? cfg.number : label(k === "other" ? "describe" : k);
+    const attrs = `id="letter-${k}" data-field="${k}" autocomplete="${autocomplete}" maxlength="5000"${hint ? ` aria-describedby="hint-${k}"` : ""}`;
+    return `<label for="letter-${k}">${title}${optional ? ` ${label("optional")}` : ""}</label>
+      ${hint ? `<p id="hint-${k}"${k === "delay" ? ` lang="${sourceLang}"` : ""}>${reqEscape(hint)}</p>` : ""}
+      ${type === "area" ? `<textarea ${attrs} rows="4"></textarea>` : `<input ${attrs} type="${type}">`}`;
+  };
+  const radio = (k, choices) => `<fieldset><legend>${label(k)}</legend>${choices.map(choice =>
+    `<label><input type="radio" name="letter-${k}" data-field="${k}" value="${choice}">${label(k === "self" && choice === "no" ? "someone" : choice)}</label>`).join("")}</fieldset>`;
+  const button = k => `<button type="button" class="tool-btn" id="letter-${k}">${label(k)}</button>`;
+  const due = first && reqEscape(first.deadline);
+  return `<div class="apps letter" id="letterRoot">
+    <div class="apps-head"><h1 tabindex="-1">${label(kind)}: ${program(detailId)}</h1><p>${label("privacy")}</p></div>
+    ${route.ids.length > 1 ? `<label for="letter-program">${label("program")}</label><select id="letter-program">${route.ids.map(id => `<option value="${id}"${id === detailId ? " selected" : ""}>${program(id)}</option>`).join("")}</select>` : ""}
+    <section class="apps-next"><h2>${label("before")}</h2>
+      ${first ? `<p lang="${sourceLang}">${reqEscape(first.what)} ${first.deadline === AbilityFinderAppeals.unknown ? due : `<strong>${due}</strong>`}</p>` : ""}
+      ${cfg.form ? `<p>${label("form")} ${reqEscape(cfg.form)}</p>` : ""}
+      ${kind === "ask" ? `<p>${label("warning")}</p>` : ""}
+      ${key === "aadl" ? `<p>${label("aadl")}</p>` : ""}
+      <a class="apps-link" id="letter-steps" href="/guides/appeals#topic-${key}">${t(first ? "appeals.steps" : "appeals.general")}</a>
+    </section>
+    <section><h2>${label("about")}</h2>
+      ${radio("self", ["yes", "no"])}
+      <div id="letter-proxy" hidden>${field("person")}${field("relationship", "text", "off", false, label("permission"))}</div>
+      ${field("name", "text", "name")}${field("address", "area", "street-address")}${field("phone", "tel", "tel")}${field("email", "email", "email")}
+      ${cfg.needs.includes("dob") ? field("dob", "date", "bday") : ""}
+      ${cfg.hand ? `<p>${label(key === "devices" ? "health" : key === "dtc" ? "sin" : "client")}</p>` : ""}
+      ${field("number", "text", "off", true)}${cfg.needs.includes("caseworker") ? field("caseworker", "text", "off", true) : ""}
+    </section>
+    <section><h2>${label("decisionTitle")}</h2>
+      ${field("decision", "date")}${field("received", "date")}${cfg.needs.includes("toldDate") ? field("toldDate", "date") : ""}
+      ${radio("event", ["refused", "stopped", "cut", "repay", "other"])}<div id="letter-detail" hidden>${field("other")}</div>
+      ${cfg.needs.includes("taxYears") ? field("taxYears", "text", "off", true) : ""}
+    </section>
+    <section><h2>${label("why")}</h2><p>${label("truth")}</p>
+      ${field("reasons", "area", "off", false, label("reasonHint"))}${field("daily", "area", "off", true, label("dailyHint"))}${field("files", "area", "off", true)}
+    </section>
+    <section><h2>${label("time")}</h2>${radio("late", ["no", "yes", "unsure"])}
+      ${cfg.noLate ? `<p lang="${sourceLang}">${reqEscape(route.late)}</p>` : `<div id="letter-lateInfo" hidden>${field("delay", "area", "off", false, route.late)}</div>`}
+    </section>
+    ${radio("lang", ["en", "fr"])}
+    <h2>${label("preview")}</h2><div id="letter-preview"></div>
+    <div id="letter-missing"></div>
+    <div class="apps-actions">${["copy", "print", "download", "clear"].map(button).join("")}</div>
+    <div id="letter-confirm" hidden><p>${label("confirm")}</p>${button("yes")} ${button("cancel")}</div>
+    <p role="status" id="letter-status"></p>
+    <section><h2>${label("send")}</h2>
+      <div lang="${sourceLang}">${first ? `<p>${reqEscape(first.how)}</p>` : AbilityFinderAppeals.stepsHtml(route)}
+      <details><summary>${sourceLang === "fr" ? "Formulaires, pages et téléphones" : "Forms, pages and phone numbers"}</summary><ul>${route.links.map(link => `<li><a class="apps-link" href="${reqEscape(link.url)}" rel="noopener noreferrer" target="_blank">${reqEscape(link.label)}</a></li>`).join("")}</ul></details></div>
+      <p>${label("keep")}</p><p>${label("help")}</p>
+      <a class="apps-link" id="letter-help" href="${helpUrl}"${hasHelp ? "" : ` data-province="${province}"`}>${t("fh.apps.appeals")}</a>
+    </section>
+  </div>`;
+}
+function wireLetter() {
+  const id = detailId;
+  const route = AbilityFinderAppeals.byId[id];
+  const L = AbilityFinderLetter;
+  const draft = getLetterDraft();
+  const fields = L.values(route, draft);
+  const root = document.getElementById("letterRoot");
+  const el = key => root.querySelector(`#letter-${key}`);
+  const label = key => t(`letter.${key}`);
+  const status = key => { el("status").textContent = key ? label(key) : ""; };
+  const preview = el("preview");
+  const refresh = () => {
+    el("proxy").hidden = fields.self !== "no";
+    el("detail").hidden = fields.event !== "other";
+    if (el("lateInfo")) el("lateInfo").hidden = !["yes", "unsure"].includes(fields.late);
+    preview.lang = L.language(route, LANG, draft);
+    const { text, missing } = L.build(id, listingName(id), fields, preview.lang, isoToday());
+    preview.textContent = text;
+    el("missing").innerHTML = missing.length ? `<h3>${label("missing")}</h3><ul>${missing.map(k =>
+      `<li><button class="tool-btn" type="button" data-missing="${k}">${label(k === "address" && id !== "dtc" ? "contact" : k === "other" ? "describe" : k)}</button></li>`).join("")}</ul>` : `<p>${label("check")}</p>`;
+  };
+  for (const input of root.querySelectorAll("[data-field]")) {
+    const key = input.dataset.field;
+    const value = key === "lang" ? L.language(route, LANG, draft) : fields[key];
+    if (input.type === "radio") input.checked = value === input.value;
+    else input.value = value;
+    input.addEventListener("input", () => {
+      if (key === "lang") draft.lang = input.value;
+      else draft.fields[L.fieldKey(route, key)] = fields[key] = input.value.slice(0, 5000);
+      try { sessionStorage.setItem(letterStorageKey, JSON.stringify(draft)); } catch { /* memory only */ }
+      status();
+      refresh();
+    });
+  }
+  refresh();
+  el("missing").addEventListener("click", event => {
+    const key = event.target.dataset.missing;
+    // "What happened" is a set of choices, so its first one takes the focus.
+    if (key) (el(key) || root.querySelector(`[data-field="${key}"]`)).focus();
+  });
+  el("program")?.addEventListener("change", event => {
+    setState("letter", { detailId: event.target.value });
+    document.getElementById("letter-program")?.focus();
+  });
+  el("steps").addEventListener("click", event => { event.preventDefault(); navigateTopic("appeals", null, route.key); });
+  el("help").addEventListener("click", event => {
+    event.preventDefault();
+    if (el("help").hasAttribute("data-province")) openFreeHelpPage(el("help").dataset.province);
+    else setState("detail", { detailId: id, section: "appeals" });
+  });
+  el("copy").addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText(preview.textContent); status("copied"); }
+    catch { status("failed"); }
+  });
+  el("print").addEventListener("click", () => window.print());
+  el("download").addEventListener("click", () => {
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(new Blob(["﻿", preview.textContent], { type: "text/plain;charset=utf-8" }));
+    link.download = `letter-${id}.txt`;
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+    status("saved");
+  });
+  el("clear").addEventListener("click", () => { el("confirm").hidden = false; el("cancel").focus(); });
+  el("cancel").addEventListener("click", () => { el("confirm").hidden = true; el("clear").focus(); });
+  el("yes").addEventListener("click", () => {
+    clearLetterDraft();
+    render();
+    document.querySelector("#letterRoot h1").focus();
+    document.getElementById("letter-status").textContent = label("cleared");
+  });
 }
 
 /* File inputs and the pending preview belong to this render only. No form
@@ -9805,7 +9981,7 @@ function wireResults() {
     r.addEventListener("click", () => {
       answers = BLANK();
       confirmedFacts = {};
-      progress = {}; progressDates = {}; progressLog = {}; renewals = {}; topicTicks = [];
+      progress = {}; progressDates = {}; progressLog = {}; renewals = {}; topicTicks = []; clearLetterDraft();
       stepIndex = 0;
       detailId = null;
       setState("landing", {}, true);
@@ -11145,6 +11321,13 @@ document.addEventListener("DOMContentLoaded", async () => {
   let pendingFix = null;
   try {
     const params = new URLSearchParams(window.location.search);
+    if (params.get("view") === "letter" || !params.has("view") && history.state?.view === "letter") {
+      const id = params.has("view") ? params.get("for") : history.state.detailId;
+      detailId = Object.hasOwn(AbilityFinderTopicIndex.APPEAL_KEYS, id) ? id : null;
+      view = detailId ? "letter" : "topic";
+      topicId = detailId ? null : "appeals";
+      history.replaceState(null, "", window.location.pathname);
+    }
     if (["applications", "backup", "summary"].includes(params.get("view"))) {
       view = params.get("view");
       history.replaceState(null, "", window.location.pathname);
@@ -11212,15 +11395,22 @@ document.addEventListener("DOMContentLoaded", async () => {
       // People expect a logo to mean "home", not "erase". Ask before clearing
       // anything they would lose (site audit 2026-10, D-ENGINEERING P3).
       const hasWork = JSON.stringify(answers) !== JSON.stringify(BLANK()) || Object.keys(progress).length > 0 || topicTicks.length > 0;
-      if (hasWork && !window.confirm(t("brand.confirmStartOver"))) return;
+      if ((hasWork || hasLetterDraft()) && !window.confirm(t("brand.confirmStartOver"))) return;
       stopReadAloud();
       answers = BLANK();
       confirmedFacts = {};
-      progress = {}; progressDates = {}; progressLog = {}; renewals = {}; topicTicks = [];
+      progress = {}; progressDates = {}; progressLog = {}; renewals = {}; topicTicks = []; clearLetterDraft();
       stepIndex = 0;
       detailId = null;
       setState("landing");
     });
+
+  document.getElementById("app").addEventListener("click", event => {
+    const link = event.target.closest("[data-letter]");
+    if (!link || event.button || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    setState("letter", { detailId: link.dataset.letter });
+  });
 
   // "Suggest a fix" buttons anywhere in the app (guides, grants, organizations).
   document.addEventListener("click", (e) => {
