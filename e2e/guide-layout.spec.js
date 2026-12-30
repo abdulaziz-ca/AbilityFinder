@@ -4,12 +4,12 @@
 const { test, expect } = require("@playwright/test");
 const { gotoReady } = require("./app-ready");
 
-const openGuide = (page, id, pack, province) => page.evaluate(async ([id, pack, province]) => {
+const openGuide = (page, id, pack, province, section) => page.evaluate(async ([id, pack, province, section]) => {
   await ensurePacks([pack]);
   answers.province = province;
   detailFrom = "browse";
-  setState("detail", { detailId: id });
-}, [id, pack, province]);
+  setState("detail", { detailId: id, section });
+}, [id, pack, province, section]);
 const row = (page, key) => page.locator(`.detail .k-more.g-${key}`);
 const noOverflow = async (page) => expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(page.viewportSize().width);
 
@@ -58,11 +58,14 @@ test("printing opens every row and closes the ones it opened", async ({ page }) 
 });
 
 test("a link into a closed row opens it, in the app and on a static guide", async ({ page }) => {
+  // The guide waits for appeals.js. Slow it down, so the link must survive that wait.
+  let slowed = 0;
+  await page.route(/\/appeals\.js/, async (route) => { slowed++; await new Promise((done) => setTimeout(done, 400)); await route.continue(); });
   await gotoReady(page);
-  await openGuide(page, "aish", "AB", "AB");
-  await page.evaluate(() => focusGuideSection("forms"));
+  await openGuide(page, "aish", "AB", "AB", "forms");
   await expect(row(page, "help")).toHaveAttribute("open", "");
   await expect(page.locator('.detail .free-help [data-fh="forms"] h3')).toBeFocused();
+  expect(slowed).toBe(1);
   await page.goto("/guides/aish.html");
   await page.evaluate(() => { document.querySelector(".g-tips .k-more-b").id = "probe"; location.hash = "#probe"; });
   await expect(page.locator(".g-tips")).toHaveAttribute("open", "");
