@@ -21,6 +21,7 @@
     appeals: { guideLinks: [] },
     payments: { guideLinks: [] },
     moving: { guideLinks: [] },
+    helping: { guideLinks: [] },
   };
   // The only ids a saved tick may carry.
   const TICK_IDS = ["t4a-p","t4a-oas","t4a","t5007","t4e","medical-receipts","support-receipts","dtc-notice","last-assessment"];
@@ -143,6 +144,14 @@
     return `<p class="topic-cta moving-link" lang="${lang}"><a class="guide-link" href="/guides/moving" data-open-topic="moving">${t("moving.link", lang)}</a></p>`;
   }
 
+  // Guides that link to the page about helping someone apply.
+  const HELPING_IDS = [...MOVING_IDS, "cdb-adult", "cpp-disability", "dtc", "rdsp", "cpp-childrens-benefit", "bc-clbc", "qc-rente-invalidite", "passport-program", "pdd", "fscd"];
+  function helpingLinkHtml(id, uiLang, t) {
+    if (!HELPING_IDS.includes(id)) return "";
+    const lang = id.startsWith("qc-") || uiLang === "fr" ? "fr" : "en";
+    return `<p class="topic-cta helping-link" lang="${lang}"><a class="guide-link" href="/guides/helping" data-open-topic="helping">${t("helping.link", lang)}</a></p>`;
+  }
+
   const DOC_IDS = {
     noa: "grt-affordable-transit ottawa-equipass london-ontario-renovates windsor-affordable-pass windsor-recreation-assistance hamilton-fare-assist ottawa-hand-in-hand trillium-drug-program medical-expense-tax-credit reddeer-fee-assistance lethbridge-fee-assistance medicinehat-fair-entry strathcona-subsidy bc-fair-pharmacare bc-msp-supplementary-benefits vancouver-leisure-access surrey-leisure-access victoria-life saanich-life kamloops-arch halton-split abbotsford-prc-subsidy maple-ridge-access-pass-financial nanaimo-leap banff-access-program blackfalds-recreation-fee-assistance chestermere-community-access-program drayton-valley-recreation-fee-assistance edson-leisure-assist rocky-mountain-house-rfap strathmore-community-access-card belleville-recreation-fee-assistance chatham-kent-affordable-bus-pass cornwall-fair peterborough-recreation-subsidy campbell-river-life colwood-langford-life cranbrook-leisure-access duncan-leisure-access port-moody-leisure-access prince-rupert-recreation-access quesnel-leisure-access squamish-recreation-access brantford-recreation-subsidy high-river-community-access-program langley-leisure-access-grant nelson-rdck-leisure-access port-coquitlam-financial-assistance bc-rental-assistance-program bc-safer ab-blue-cross-non-group sk-employment-incentive sk-family-respite-intellectual-disability saskatoon-leisure-access-program saskatoon-low-income-bus-pass winnipeg-recreation-fee-assistance nb-healthy-smiles-clear-vision ns-harp ns-housing-repair-accessibility bridgewater-pro-kids ns-child-care-subsidy pe-caregiver-benefit pe-renovation-persons-disabilities pe-home-renovation-seniors pe-seniors-safe-at-home pe-out-of-province-travel pe-seniors-hearing-aid pe-seniors-independence-initiative pe-family-housing pe-seniors-housing pe-seniors-property-tax-deferral st-johns-children-recreation-subsidy st-johns-adult-recreation-subsidy quebec-equimobilite halifax-affordable-transit-pass halifax-recreation-access aish adap waterloo-ontario-renovates hvmp kelowna-recreation-assistance mission-play-pass",
     income: "brampton-activeassist toronto-fair-pass toronto-welcome-policy odsp cdb-adult canadian-dental-care-plan child-health-benefit calgary-fair-entry edmonton-fare-assistance airdrie-fair-access woodbuffalo-lift sprucegrove-low-income-transit cochrane-connect-card okotoks-fee-assistance canmore-affordable-services lloydminster-recreation-access fortsask-access bc-healthy-kids bc-raha bc-workbc-assistive-technology bc-sales-tax-credit niagara-transit-benefit-pass new-westminster-financial-assistance prince-george-lap morinville-wrap west-vancouver-recreation-financial-assistance on-child-benefit on-gains on-ontario-works on-trillium-benefit bc-family-benefit ab-sharp bc-subsidized-housing sk-income-support sk-seniors-income-plan sk-personal-care-home-benefit sk-low-income-tax-credit mb-rent-assist mb-prenatal-benefit ns-seniors-care-grant ns-seniors-property-tax-rebate ns-rent-supplement pe-home-energy-low-income pe-social-assistance nl-child-benefit nl-child-care-subsidy qc-allocation-famille qc-credit-solidarite qc-prime-travail-adaptee qc-credit-maintien-domicile",
@@ -202,5 +211,5 @@
 
   const IDS = Object.keys(META);
   const inSeason = (season, isoDay) => !!season && isoDay >= season.from && isoDay <= season.to;
-  return { META, IDS, APPEAL_KEYS, PAYMENT_KEYS, MOVING_IDS, movingLinkHtml, TICK_IDS, DOC_IDS, DOC_TYPES, DOC_HELP_TITLE, docTypesFor, docHelpHtml, inSeason };
+  return { META, IDS, APPEAL_KEYS, PAYMENT_KEYS, MOVING_IDS, movingLinkHtml, HELPING_IDS, helpingLinkHtml, TICK_IDS, DOC_IDS, DOC_TYPES, DOC_HELP_TITLE, docTypesFor, docHelpHtml, inSeason };
 });

@@ -6,6 +6,15 @@ Each entry: **Shipped** (commit + live version) · **Verified how** · **Decisio
 
 > Dates corrected 2026-10-16: earlier headings counted work sessions as days and ran ahead of the calendar. They now follow the real commit dates.
 
+## 2026-12-30 — Applying for someone else (`?v=274`)
+
+- New guide at `/guides/helping`: pick their province and what you need to do, and get the local rule plus the Canada-wide ones. All ten provinces are also listed in full.
+- The choice is never saved and does not change your answers.
+- Linked from the menu, the assistance guides and several federal and disability guides.
+- Facts come from official pages, listed in `research/2026-12-helping/HELPING.md`.
+- Where a program publishes no rule, the guide says so and tells people to ask.
+- Codex review owed.
+
 ## 2026-12-30 — RDSP family rule deadline (`?v=273`)
 
 - The CRA says the rule that lets some family members open an RDSP for an adult ends December 31, 2026. The RDSP guide and the change log now say so.

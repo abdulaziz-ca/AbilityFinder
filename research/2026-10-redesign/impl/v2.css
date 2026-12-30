@@ -1433,7 +1433,9 @@ html.v2 .moving-card { margin-top: 12px; padding: 0 clamp(10px, 3vw, 18px); bord
 html.v2 .moving-card[open] { padding-bottom: 8px; }
 html.v2 .moving-card > summary { min-height: 44px; padding: 10px 0; cursor: pointer; }
 html.v2 .moving-card > summary h3 { display: inline; margin: 0; font-size: 1.05rem; color: var(--text); }
-html.v2 .moving-link a { color: var(--accent-hi); }
+html.v2 .moving-link a, html.v2 .helping-link a { color: var(--accent-hi); }
+/* Applying for someone else (helping.js) reuses the moving styles; it adds task headings in a card. */
+html.v2 .moving-card h4 { margin: 18px 0 0; }
 @media print {
   html.v2 .moving-picks, html.v2 .moving-print { display: none; }
   html.v2 .moving-card { border: 0; padding: 0; }

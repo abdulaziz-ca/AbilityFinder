@@ -76,6 +76,18 @@ function ensurePayments() {
   }
   return paymentsRequest;
 }
+let helpingRequest = null;
+function ensureHelping() {
+  if (typeof AbilityFinderHelping !== "undefined") return Promise.resolve();
+  if (!helpingRequest) {
+    helpingRequest = loadDataScript(`helping.js?v=${dataAssetVersion()}`)
+      .catch(error => { helpingRequest = null; throw error; });
+  }
+  return helpingRequest;
+}
+function needsHelpingForView() {
+  return view === "topic" && topicId === "helping" && typeof AbilityFinderHelping === "undefined";
+}
 let movingRequest = null;
 function ensureMoving() {
   if (typeof AbilityFinderMoving !== "undefined") return Promise.resolve();
@@ -4878,6 +4890,7 @@ function wireHeaderMenu() {
     appeals: () => navigateTopic("appeals"),
     payments: () => navigateTopic("payments"),
     moving: () => navigateTopic("moving"),
+    helping: () => navigateTopic("helping"),
     organizations: navigateOrganizations,
     about: navigateAbout,
     support: navigateSupport,
@@ -5018,10 +5031,11 @@ function render() {
   const needsAppeals = needsAppealsForView();
   const needsPayments = needsPaymentsForView();
   const needsMoving = needsMovingForView();
-  if (needsLetter || needsTopics || needsAppeals || needsPayments || needsMoving || DATA_PACKS && typeof AF_LOADED_PACKS !== "undefined" && required.some(p => COVERED_PROVINCES.includes(p) && !AF_LOADED_PACKS.has(p))) {
+  const needsHelping = needsHelpingForView();
+  if (needsLetter || needsTopics || needsAppeals || needsPayments || needsMoving || needsHelping || DATA_PACKS && typeof AF_LOADED_PACKS !== "undefined" && required.some(p => COVERED_PROVINCES.includes(p) && !AF_LOADED_PACKS.has(p))) {
     // Keep the current page visible while its successor downloads. A newer
     // navigation wins over an older in-flight render (including Back/Forward).
-    void Promise.all([needsTopics ? ensureTopics() : null, needsAppeals ? ensureAppeals() : null, needsPayments ? ensurePayments() : null, needsMoving ? ensureMoving() : null, needsLetter ? ensureLetter() : null, ensurePacks(required)]).then(() => {
+    void Promise.all([needsTopics ? ensureTopics() : null, needsAppeals ? ensureAppeals() : null, needsPayments ? ensurePayments() : null, needsMoving ? ensureMoving() : null, needsHelping ? ensureHelping() : null, needsLetter ? ensureLetter() : null, ensurePacks(required)]).then(() => {
       if (revision === packRenderRevision) render();
     }).catch(error => {
       if (revision !== packRenderRevision) return;
@@ -6924,6 +6938,7 @@ function wireTopic() {
       || topic.id === "appeals" && AbilityFinderTopicIndex.APPEAL_KEYS[detailId]
       || topic.id === "payments" && AbilityFinderTopicIndex.PAYMENT_KEYS[detailId]
       || topic.id === "moving" && AbilityFinderTopicIndex.MOVING_IDS.includes(detailId)
+      || topic.id === "helping" && AbilityFinderTopicIndex.HELPING_IDS.includes(detailId)
       || topic.id === "documents" && AbilityFinderTopicIndex.docTypesFor(detailId).length) ? "detail" : "landing"))));
   document.querySelectorAll("[data-topic-tick]").forEach((box) => box.addEventListener("change", () => {
     const id = box.dataset.topicTick;
@@ -6944,6 +6959,7 @@ function wireTopic() {
     showTopicSection(el.dataset.topicJump);
   }));
   if (topic.id === "moving") AbilityFinderMoving.wire(document, { province: answers.province, lang: LANG });
+  if (topic.id === "helping") AbilityFinderHelping.wire(document, { province: answers.province, lang: LANG });
   document.querySelector("[data-topic-show-all]")?.addEventListener("click", () =>
     document.querySelectorAll(".topic-region-body").forEach((el) => { el.open = true; }));
   document.querySelector("[data-topic-print]")?.addEventListener("click", () => {
@@ -10735,6 +10751,7 @@ function renderGuideBody(b, r = evaluate(b), options = {}) {
     ? AbilityFinderPayments.guideHtml(b.id, LANG, t)
     : `<p class="topic-cta" data-payment-slot="${b.id}"><a href="/guides/payments#topic-${paymentKey}">${t("payments.steps")}</a></p>`;
   const movingMore = typeof AbilityFinderTopicIndex === "undefined" ? "" : AbilityFinderTopicIndex.movingLinkHtml(b.id, LANG, t);
+  const helpingMore = typeof AbilityFinderTopicIndex === "undefined" ? "" : AbilityFinderTopicIndex.helpingLinkHtml(b.id, LANG, t);
   const faqsMore = (x.faqs && x.faqs.length)
     ? `<section class="guide-block"><h2 class="guide-h">${t("guide.faqs")}</h2><div class="faqs">${x.faqs.map((f) => `<div class="faq-item"><p class="faq-q">${f.q}</p><p class="faq-a">${f.a}</p></div>`).join("")}</div></section>`
     : "";
@@ -10823,6 +10840,7 @@ function renderGuideBody(b, r = evaluate(b), options = {}) {
         ${appealMore}
         ${paymentMore}
         ${movingMore}
+        ${helpingMore}
         ${faqsMore}
         ${glossaryBlock(b)}
         ${inline ? `<div class="inline-guide-full"><button class="inline-guide-full-link" type="button" data-open-full-guide="${b.id}">${t("guide.openFull")} ${icon("arrowRight")}</button></div>` : ""}

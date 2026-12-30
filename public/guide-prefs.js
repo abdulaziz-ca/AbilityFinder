@@ -42,6 +42,18 @@ var DESIGN_V2 = true;
   }, { once: true });
 })();
 
+// The page about helping someone apply has its own tool, added the same way.
+(function () {
+  var own = document.currentScript && document.currentScript.getAttribute("src");
+  if (!own) return;
+  document.addEventListener("DOMContentLoaded", function () {
+    if (!document.querySelector("[data-helping-tool]")) return;
+    var script = document.createElement("script");
+    script.src = own.replace("guide-prefs.js", "helping.js");
+    document.body.appendChild(script);
+  }, { once: true });
+})();
+
 // Design v2: an "On this page" list beside the guide, built from its section headings,
 // with the current section marked while scrolling. The page reads fine without it.
 (function () {
