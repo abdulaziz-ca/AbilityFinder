@@ -92,7 +92,7 @@ resolveBcTransitHandyDartUrl.staticUrl = BC_TRANSIT_HANDYDART_CHOOSER;
 /* Ontario regional municipalities that deliver programs on behalf of their member cities.
    These are NOT city options in the questionnaire — nobody selects "York Region" — but a
    record can carry one as its `level`, so the province filter has to know about them. */
-const ON_REGIONS = ["York Region", "Region of Waterloo", "Niagara Region", "Halton Region"];
+const ON_REGIONS = ["York Region", "Region of Waterloo", "Niagara Region", "Halton Region", "Durham Region"];
 
 const ON_CITIES = [
   "Ajax", "Aurora", "Barrie", "Belleville", "Brampton", "Brantford", "Burlington",
@@ -237,6 +237,115 @@ const EMPLOYMENT = {
    official source). These are ESTIMATES — actual amounts depend on the person.
    ========================================================================== */
 const BENEFIT_VALUES = {
+  "beaumont-recreation-inclusion-subsidy": { kind: "discount", note: "$150 per person a year, or free access with AISH" },
+  "brooks-recreation-fee-assistance": { kind: "discount", note: "50% off an annual City recreation membership" },
+  "hinton-freedom-express": { kind: "access", note: "Door-to-door accessible rides, Tuesday to Thursday" },
+  "hinton-low-income-recreation-access": { kind: "discount", note: "50% off punch and monthly passes" },
+  "innisfail-fee-assistance": { kind: "grant", note: "Up to $200 a year per eligible resident" },
+  "cold-lake-adaptive-transit": { kind: "access", note: "Accessible rides in Cold Lake for $1.75 each way" },
+  "peace-river-taxi-pass": { kind: "discount", note: "$100 of taxi passes for $35 from 2027" },
+  "peace-river-snow-angels": { kind: "access", note: "Volunteers shovel your sidewalk when they can" },
+  "peace-river-ron-campbell-sports-fund": { kind: "grant", note: "Up to $200 per child for minor sports" },
+  "ponoka-aish-recreation-discount": { kind: "discount", note: "50% off passes with AISH" },
+  "slave-lake-leap": { kind: "access", note: "Free admissions for a year and up to $40 in program credit" },
+  "olds-sunshine-bus": { kind: "access", note: "Bookable rides for $5, support person free" },
+  "olds-aish-pdd-aquatic-rate": { kind: "discount", note: "$4.50 drop-in instead of $6.50" },
+  "stettler-handi-bus": { kind: "access", note: "Handi bus rides, $6 each way in town" },
+  "vegreville-transportation-services": { kind: "discount", note: "Taxi vouchers and a wheelchair van for eligible riders" },
+  "wetaskiwin-manluk-support-person": { kind: "access", note: "Free entry for a support person at the Manluk Centre" },
+  "martensville-recreation-accessibility": { kind: "discount", note: "50% off MAP yearly membership, 80% off City programs" },
+  "warman-community-culture-arts-fund": { kind: "grant", note: "Up to $750 a year per child, paid to the club" },
+  "sylvan-lake-you-can-play-too": { kind: "grant", note: "Up to $200 a year. 2026 funds are used up" },
+  "sylvan-lake-link-card": { kind: "discount", note: "Business discounts that vary. Not money from the Town" },
+  "devon-resident-affordability": { kind: "discount", note: "Discounts on Town services and transit, amounts not published" },
+  "steinbach-accessible-transit": { kind: "access", note: "Accessible rides for mobility disabilities and seniors 55 and older" },
+  "riverview-access-transit": { kind: "access", note: "$4.00 subsidized door-to-door rides" },
+  "moncton-codiac-attendant-pass": { kind: "discount", note: "Free bus rides for your travel companion" },
+  "dieppe-pro-kids": { kind: "grant", note: "Helps pay for children's activities" },
+  "edmundston-pro-kids": { kind: "grant", note: "Helps children join recreation activities" },
+  "bathurst-flexgo-plus": { kind: "access", note: "Door-to-door adapted rides" },
+  "edmundston-flexgo-plus": { kind: "access", note: "Door-to-door adapted rides" },
+  "riverview-pro-kids": { kind: "grant", note: "Pays children's recreation fees directly to organizations" },
+  "sydney-cbrm-low-income-tax-exemption": { kind: "discount", note: "Up to $300 a year off property tax" },
+  "sydney-access-a-bus": { kind: "access", note: "Door-to-door style rides for people who cannot use buses" },
+  "kentville-property-tax-exemption": { kind: "discount", note: "$450 or $650 a year off property tax" },
+  "kentville-spike-fund": { kind: "grant", note: "Grant to join a recreation program" },
+  "truro-low-income-tax-exemption": { kind: "discount", note: "$350 a year off property tax" },
+  "truro-community-action-fund": { kind: "grant", note: "Up to $200 a year for recreation" },
+  "wolfville-low-income-tax-exemption": { kind: "discount", note: "Up to $1,083 off property tax" },
+  "wolfville-mudley-fund": { kind: "grant", note: "Helps children join activities" },
+  "yarmouth-low-income-tax-exemption": { kind: "discount", note: "Up to $750 off property tax" },
+  "amherst-low-income-tax-reduction": { kind: "discount", note: "$450 a year off property tax" },
+  "antigonish-low-income-tax-exemption": { kind: "discount", note: "Up to $750 off property tax" },
+  "lunenburg-property-tax-relief": { kind: "discount", note: "Up to $1,500 off property tax" },
+  "new-glasgow-low-income-tax-exemption": { kind: "discount", note: "$414 off property tax" },
+  "durham-region-transit-assistance": { kind: "discount", note: "$53.76 a month for unlimited Durham Region Transit" },
+  "durham-region-specialized-services": { kind: "access", note: "Specialized transit; support person rides free with a card" },
+  "ajax-recreation-financial-assistance": { kind: "discount", note: "34% or 50% off eligible recreation programs" },
+  "ajax-snow-removal-program": { kind: "access", note: "Paid snow removal for seniors and people with disabilities" },
+  "clarington-fee-assistance": { kind: "grant", note: "$300 or $200 per person a year, plus inclusion help" },
+  "oshawa-recreation-access-assistance": { kind: "discount", note: "Free basic membership and 35% to 50% off" },
+  "oshawa-snow-clearing-assistance": { kind: "access", note: "Sidewalk and driveway windrow clearing help" },
+  "oshawa-property-tax-grant": { kind: "grant", note: "Property tax grant; amount not published" },
+  "pickering-recreation-financial-assistance": { kind: "discount", note: "Recreation fee help; amount not published" },
+  "pickering-snow-clearing-program": { kind: "access", note: "Snow clearing; free with GAINS or GIS" },
+  "pickering-property-tax-grant": { kind: "grant", note: "Property tax grant ($620 in 2026) or deferral" },
+  "whitby-access-program": { kind: "discount", note: "100% or 50% of program fees, with per-session limits" },
+  "whitby-disability-tax-rebate": { kind: "grant", note: "Tax rebate (amount not published) and deferral" },
+  "barrie-recaccess": { kind: "grant", note: "recPASS, youth credit, and free support persons" },
+  "barrie-specialized-transit": { kind: "access", note: "Door-to-door shared rides; one attendant rides free" },
+  "barrie-cnib-free-transit": { kind: "discount", note: "Free rides with a valid CNIB card" },
+  "barrie-property-tax-deferral": { kind: "access", note: "Interest-free tax deferral, repaid on sale" },
+  "sudbury-gova-disability-fare": { kind: "discount", note: "31-day pass $56 or 6 rides $15" },
+  "sudbury-gova-plus": { kind: "access", note: "Shared specialized bus rides" },
+  "sudbury-property-tax-deferral": { kind: "access", note: "Defer property taxes at a reduced interest rate" },
+  "guelph-affordable-bus-pass": { kind: "discount", note: "Free, or reduced fares with a monthly cap" },
+  "guelph-fee-assistance-recreation": { kind: "discount", note: "Recreation fee help; amount not published" },
+  "guelph-pal-leisure-access-cards": { kind: "discount", note: "Free support person; seniors' rate for adults" },
+  "guelph-mobility-services": { kind: "access", note: "Specialized transit service" },
+  "guelph-property-tax-deferral": { kind: "access", note: "Defer a property tax increase of $200 or more" },
+  "north-bay-parabus": { kind: "access", note: "ParaBus rides at $3.25 each way" },
+  "north-bay-disability-transit-pass": { kind: "discount", note: "$66 monthly pass; CNIB rides free" },
+  "north-bay-property-tax-deferral": { kind: "access", note: "Defer all or part of a tax increase" },
+  "sault-ste-marie-parabus": { kind: "access", note: "Parabus $3.50; support person free with a card" },
+  "sault-ste-marie-property-tax-deferral": { kind: "access", note: "Defer a tax increase above $50, no interest" },
+  "thunder-bay-affordable-access": { kind: "grant", note: "$350 recreation credit and half-price bus pass" },
+  "thunder-bay-lift-plus": { kind: "access", note: "Door-to-door rides; approved support person free" },
+  "thunder-bay-discount-lift-pass": { kind: "discount", note: "$76.50 monthly pass; support person free" },
+  "thunder-bay-tax-water-credit": { kind: "grant", note: "$400 tax credit and $200 water credit" },
+  "timmins-paratransit": { kind: "access", note: "Door-to-door accessible rides" },
+  "timmins-reduced-transit-fare": { kind: "discount", note: "$62.25 monthly or $27.75 for 10 rides" },
+  "timmins-low-income-tax-utility-rebate": { kind: "grant", note: "$425 tax rebate plus a utility rebate" },
+  "delta-leisure-access-program": { kind: "discount", note: "Subsidized drop-ins; companions free" },
+  "north-vancouver-nvrc-financial-assistance": { kind: "discount", note: "Fee subsidy; support person not charged" },
+  "vernon-affordable-access": { kind: "discount", note: "Up to 75% off with benefits; up to 25% disability" },
+  "salmon-arm-access-pass": { kind: "discount", note: "50% off drop-in admission" },
+  "williams-lake-recreation-passes": { kind: "discount", note: "50% off drop-ins; escort free with Disability Pass" },
+  "parksville-rdn-recreation-assistance": { kind: "discount", note: "Fee help; private assistant free for swim or skate" },
+  "montreal-acces-loisirs": { kind: "access", note: "Des places gratuites dans des activités, en nombre limité" },
+  "saguenay-tarification-sociale": { kind: "discount", note: "Laissez-passer mensuel réduit à 54,50 $ ou 55,50 $ selon la page" },
+  "saguenay-transport-adapte": { kind: "access", note: "Accès au transport adapté porte à porte une fois admis" },
+  "saguenay-acces-loisirs": { kind: "access", note: "Une activité gratuite par personne et prêt d’équipement sportif" },
+  "saguenay-camp-jour-accompagnement": { kind: "access", note: "Un accompagnateur au camp de jour municipal, places limitées" },
+  "levis-transport-adapte": { kind: "access", note: "Transport adapté aux mêmes tarifs que le transport régulier" },
+  "levis-acces-transport": { kind: "grant", note: "Des passages d’autobus gratuits remis par des organismes" },
+  "levis-acces-loisirs": { kind: "access", note: "Activités gratuites selon les places restantes" },
+  "sherbrooke-solidarite-transport": { kind: "discount", note: "Laissez-passer mensuel à 46 $ en 2026, 48 $ en 2027" },
+  "sherbrooke-fonds-sport-loisir": { kind: "grant", note: "85 % de l’inscription, jusqu’à 350 $ par enfant dès 2027" },
+  "saint-jean-sur-richelieu-transport-adapte": { kind: "access", note: "Transport adapté, 5,50 $ le passage en 2027" },
+  "saint-jean-sur-richelieu-rabais-loisirs": { kind: "discount", note: "20 % sur les ateliers de la Ville pour les adultes handicapés" },
+  "drummondville-transport-adapte": { kind: "access", note: "Transport adapté porte à porte, 4,75 $ le passage" },
+  "granby-transport-adapte": { kind: "access", note: "Transport adapté porte à porte une fois admis" },
+  "granby-acces-loisirs": { kind: "access", note: "Places gratuites dans des cours, selon la disponibilité" },
+  "charlottetown-pat-and-the-elephant": { kind: "access", note: "Wheelchair van rides at flat fares" },
+  "paradise-low-income-tax-assistance": { kind: "discount", note: "25% off residential property tax" },
+  "torbay-property-tax-reductions": { kind: "discount", note: "20% off for low income, 25% with the GIS" },
+  "portugal-cove-st-philips-tax-reductions": { kind: "discount", note: "20% off the property tax part of your bill" },
+  "conception-bay-south-tax-reductions": { kind: "discount", note: "25% off property tax on your home" },
+  "mount-pearl-tax-relief": { kind: "discount", note: "25% off with the GIS; no interest under $40,000" },
+  "gander-property-tax-reduction": { kind: "discount", note: "15% to 55% off property and water and sewer tax" },
+  "clarenville-property-tax-reduction": { kind: "discount", note: "20% to 40% off residential property tax" },
+  "labrador-city-snow-clearing-assistance": { kind: "access", note: "Plow ridge cleared from the driveway, $80 plus HST" },
   "morden-handi-van": { kind: "access", note: "Rides for older adults and people with limited mobility; fares not published" },
   "halifax-recreation-access": { kind: "discount", note: "Discount of 25, 50 or 100 per cent, applied for one year" },
   "halifax-affordable-transit-pass": { kind: "discount", note: "Monthly adult pass at half price for one year" },
@@ -400,7 +509,7 @@ const BENEFIT_VALUES = {
   "nb-public-housing": { kind: "access", note: "Gives access to a Housing NB rental home for households with low-to-moderate incomes." },
   "nb-hearing-aid-program": { kind: "grant", note: "Pays toward basic hearing aids, repairs, ear molds and batteries for eligible Social Development clients." },
   "nb-drug-plan": { kind: "discount", note: "Pays part of the cost of listed prescription drugs. You pay a monthly premium and a share of each prescription." },
-  "saint-john-pro-kids": { kind: "grant", note: "Pays recreation registration, equipment and transport for low-income families" },
+  "saint-john-pro-kids": { kind: "grant", note: "Pays toward children's recreation fees" },
   "saint-john-accessible-transit": { kind: "access", note: "Accessible rides for people who cannot use regular transit" },
   "fredericton-para-transit": { kind: "discount", note: "Accessible rides for registered clients, $3 one way" },
   "dieppe-accessible-transit": { kind: "discount", note: "City-subsidized accessible rides, $3 one way in Dieppe" },
@@ -928,6 +1037,115 @@ const BENEFIT_RENEWALS = {
 };
 
 const BENEFIT_META = {
+  "beaumont-recreation-inclusion-subsidy": { difficulty: 1, effort: "Application form", wait: "Not published" },
+  "brooks-recreation-fee-assistance": { difficulty: 2, effort: "Form plus proof", wait: "Not published" },
+  "hinton-freedom-express": { difficulty: 2, effort: "Form and possible assessment", wait: "Contact within 5 business days" },
+  "hinton-low-income-recreation-access": { difficulty: 1, effort: "Apply at FCSS", wait: "Not published" },
+  "innisfail-fee-assistance": { difficulty: 1, effort: "Application form", wait: "Not published" },
+  "cold-lake-adaptive-transit": { difficulty: 2, effort: "Application and waiver", wait: "Not published" },
+  "peace-river-taxi-pass": { difficulty: 2, effort: "Application with proof", wait: "Not published" },
+  "peace-river-snow-angels": { difficulty: 1, effort: "Call for a sign", wait: "Not published" },
+  "peace-river-ron-campbell-sports-fund": { difficulty: 1, effort: "Short form", wait: "Not published" },
+  "ponoka-aish-recreation-discount": { difficulty: 1, effort: "Ask when buying a pass", wait: "Not published" },
+  "slave-lake-leap": { difficulty: 2, effort: "Form plus three proofs", wait: "About 2 weeks" },
+  "olds-sunshine-bus": { difficulty: 1, effort: "Phone booking", wait: "Not published" },
+  "olds-aish-pdd-aquatic-rate": { difficulty: 1, effort: "Ask at the desk", wait: "Not published" },
+  "stettler-handi-bus": { difficulty: 1, effort: "Phone booking", wait: "Not published" },
+  "vegreville-transportation-services": { difficulty: 2, effort: "Application with proof", wait: "Not published" },
+  "wetaskiwin-manluk-support-person": { difficulty: 1, effort: "Ask at the desk", wait: "Not published" },
+  "martensville-recreation-accessibility": { difficulty: 2, effort: "Application with documents", wait: "Not published" },
+  "warman-community-culture-arts-fund": { difficulty: 2, effort: "Form, income proof, endorser", wait: "Not published" },
+  "sylvan-lake-you-can-play-too": { difficulty: 1, effort: "Ask when it reopens", wait: "Not published" },
+  "sylvan-lake-link-card": { difficulty: 1, effort: "Online intake form", wait: "Not published" },
+  "devon-resident-affordability": { difficulty: 2, effort: "Form and appointment", wait: "Not published" },
+  "steinbach-accessible-transit": { difficulty: 1, effort: "Phone call", wait: "Not published" },
+  "riverview-access-transit": { difficulty: 3, effort: "Form, doctor, interview", wait: "Finalized within 30 days" },
+  "moncton-codiac-attendant-pass": { difficulty: 1, effort: "Visit the office", wait: "Not published" },
+  "dieppe-pro-kids": { difficulty: 2, effort: "Documents and season dates", wait: "Not published" },
+  "edmundston-pro-kids": { difficulty: 2, effort: "Request form with references", wait: "4 to 6 weeks" },
+  "bathurst-flexgo-plus": { difficulty: 2, effort: "Paratransit form", wait: "Not published" },
+  "edmundston-flexgo-plus": { difficulty: 2, effort: "Paratransit form", wait: "Not published" },
+  "riverview-pro-kids": { difficulty: 2, effort: "Application in a season window", wait: "Not published" },
+  "sydney-cbrm-low-income-tax-exemption": { difficulty: 2, effort: "Sworn form each year", wait: "Not published" },
+  "sydney-access-a-bus": { difficulty: 2, effort: "Call to register", wait: "Not published" },
+  "kentville-property-tax-exemption": { difficulty: 2, effort: "Form and tax papers", wait: "Not published" },
+  "kentville-spike-fund": { difficulty: 1, effort: "Short application", wait: "Not published" },
+  "truro-low-income-tax-exemption": { difficulty: 2, effort: "Form and tax papers", wait: "Not published" },
+  "truro-community-action-fund": { difficulty: 2, effort: "Application by a set date", wait: "Not published" },
+  "wolfville-low-income-tax-exemption": { difficulty: 2, effort: "Form and tax papers", wait: "Not published" },
+  "wolfville-mudley-fund": { difficulty: 1, effort: "Contact the Town", wait: "Not published" },
+  "yarmouth-low-income-tax-exemption": { difficulty: 2, effort: "Form and tax papers", wait: "Not published" },
+  "amherst-low-income-tax-reduction": { difficulty: 3, effort: "Sworn affidavit and tax paper", wait: "Not published" },
+  "antigonish-low-income-tax-exemption": { difficulty: 3, effort: "Signed form and tax paper", wait: "Not published" },
+  "lunenburg-property-tax-relief": { difficulty: 2, effort: "Form and tax papers", wait: "Not published" },
+  "new-glasgow-low-income-tax-exemption": { difficulty: 2, effort: "Call the tax office", wait: "Not published" },
+  "durham-region-transit-assistance": { difficulty: 1, effort: "Short visit", wait: "Not published" },
+  "durham-region-specialized-services": { difficulty: 2, effort: "Application form", wait: "Reviewed within 14 days" },
+  "ajax-recreation-financial-assistance": { difficulty: 2, effort: "Form and papers", wait: "Not published" },
+  "ajax-snow-removal-program": { difficulty: 2, effort: "Form and payment", wait: "Starts 7 days after processing" },
+  "clarington-fee-assistance": { difficulty: 2, effort: "Form and two papers", wait: "Allow 15 business days" },
+  "oshawa-recreation-access-assistance": { difficulty: 2, effort: "Form and proof", wait: "Up to 2 weeks" },
+  "oshawa-snow-clearing-assistance": { difficulty: 2, effort: "Online form and proof", wait: "Not published" },
+  "oshawa-property-tax-grant": { difficulty: 2, effort: "Online or in-person form", wait: "Not published" },
+  "pickering-recreation-financial-assistance": { difficulty: 2, effort: "Application and tax notice", wait: "Not published" },
+  "pickering-snow-clearing-program": { difficulty: 2, effort: "Form, papers and payment", wait: "Not published" },
+  "pickering-property-tax-grant": { difficulty: 2, effort: "Form and proof", wait: "Not published" },
+  "whitby-access-program": { difficulty: 2, effort: "Online form and papers", wait: "Not published" },
+  "whitby-disability-tax-rebate": { difficulty: 2, effort: "Form and ODSP statement", wait: "Not published" },
+  "barrie-recaccess": { difficulty: 2, effort: "Form and papers", wait: "Not published" },
+  "barrie-specialized-transit": { difficulty: 2, effort: "Online application", wait: "Not published" },
+  "barrie-cnib-free-transit": { difficulty: 1, effort: "Show your card", wait: "No application stated" },
+  "barrie-property-tax-deferral": { difficulty: 2, effort: "Yearly application", wait: "Not published" },
+  "sudbury-gova-disability-fare": { difficulty: 2, effort: "Certified form, in person", wait: "Not published" },
+  "sudbury-gova-plus": { difficulty: 2, effort: "Application form", wait: "Within 14 days" },
+  "sudbury-property-tax-deferral": { difficulty: 2, effort: "Application form", wait: "Not published" },
+  "guelph-affordable-bus-pass": { difficulty: 2, effort: "Application", wait: "About 2 weeks" },
+  "guelph-fee-assistance-recreation": { difficulty: 2, effort: "Application", wait: "Not published" },
+  "guelph-pal-leisure-access-cards": { difficulty: 2, effort: "Application and references", wait: "Not published" },
+  "guelph-mobility-services": { difficulty: 2, effort: "Form with health professional", wait: "Within 14 days" },
+  "guelph-property-tax-deferral": { difficulty: 2, effort: "Yearly application", wait: "Not published" },
+  "north-bay-parabus": { difficulty: 2, effort: "Application form", wait: "Within 14 days" },
+  "north-bay-disability-transit-pass": { difficulty: 2, effort: "Proof and photo ID card", wait: "Not published" },
+  "north-bay-property-tax-deferral": { difficulty: 2, effort: "Application form", wait: "Not published" },
+  "sault-ste-marie-parabus": { difficulty: 2, effort: "Form signed by doctor", wait: "Not published" },
+  "sault-ste-marie-property-tax-deferral": { difficulty: 2, effort: "Yearly application", wait: "Not published" },
+  "thunder-bay-affordable-access": { difficulty: 2, effort: "Form and income proof", wait: "Not published" },
+  "thunder-bay-lift-plus": { difficulty: 2, effort: "Application", wait: "Within 14 days" },
+  "thunder-bay-discount-lift-pass": { difficulty: 2, effort: "Proof and activation", wait: "Not published" },
+  "thunder-bay-tax-water-credit": { difficulty: 2, effort: "Form and tax notices", wait: "Not published" },
+  "timmins-paratransit": { difficulty: 2, effort: "Application and review", wait: "Not published" },
+  "timmins-reduced-transit-fare": { difficulty: 1, effort: "Show proof and ID", wait: "Not published" },
+  "timmins-low-income-tax-utility-rebate": { difficulty: 2, effort: "Yearly application", wait: "Not published" },
+  "delta-leisure-access-program": { difficulty: 2, effort: "Form and proof", wait: "Not published" },
+  "north-vancouver-nvrc-financial-assistance": { difficulty: 2, effort: "Form and proof", wait: "Up to 3 weeks" },
+  "vernon-affordable-access": { difficulty: 2, effort: "Proof of benefit", wait: "Not published" },
+  "salmon-arm-access-pass": { difficulty: 2, effort: "Form and tax notice", wait: "Not published" },
+  "williams-lake-recreation-passes": { difficulty: 2, effort: "Application form", wait: "Not published" },
+  "parksville-rdn-recreation-assistance": { difficulty: 2, effort: "Call before registering", wait: "Not published" },
+  "montreal-acces-loisirs": { difficulty: 2, effort: "S’inscrire en personne avec une preuve de revenu et d’adresse", wait: "Non précisé" },
+  "saguenay-tarification-sociale": { difficulty: 2, effort: "Remplir un formulaire avec un organisme partenaire", wait: "Non précisé" },
+  "saguenay-transport-adapte": { difficulty: 3, effort: "Formulaire en deux parties, dont une remplie par un professionnel de la santé", wait: "Décision dans un délai de 45 jours" },
+  "saguenay-acces-loisirs": { difficulty: 2, effort: "S’inscrire en personne avec une preuve de revenu", wait: "Non précisé" },
+  "saguenay-camp-jour-accompagnement": { difficulty: 2, effort: "Formulaire d’admissibilité puis demande au programme", wait: "Non précisé" },
+  "levis-transport-adapte": { difficulty: 3, effort: "Formulaire en deux parties, dont une remplie par un professionnel", wait: "Décision dans les 45 jours" },
+  "levis-acces-transport": { difficulty: 1, effort: "Demander à l’organisme communautaire que vous fréquentez", wait: "Non précisé" },
+  "levis-acces-loisirs": { difficulty: 2, effort: "S’inscrire en personne avec des preuves de résidence et de revenu", wait: "Non précisé" },
+  "sherbrooke-solidarite-transport": { difficulty: 2, effort: "Faire la demande auprès d’un organisme partenaire", wait: "Carte prête environ 24 h après l’admission" },
+  "sherbrooke-fonds-sport-loisir": { difficulty: 2, effort: "Formulaire et preuve de revenu remis à l’organisme", wait: "Non précisé" },
+  "saint-jean-sur-richelieu-transport-adapte": { difficulty: 3, effort: "Formulaire en deux parties envoyé à l’officier délégué", wait: "Carte remise dans un délai de 45 jours" },
+  "saint-jean-sur-richelieu-rabais-loisirs": { difficulty: 1, effort: "Mentionner vos besoins à la Ville au moment de l’inscription", wait: "Non précisé" },
+  "drummondville-transport-adapte": { difficulty: 3, effort: "Formulaire avec un professionnel de la santé ou scolaire", wait: "Décision dans un délai de 45 jours" },
+  "granby-transport-adapte": { difficulty: 3, effort: "Formulaire en deux parties, dont une remplie par un professionnel", wait: "Décision écrite dans les 45 jours" },
+  "granby-acces-loisirs": { difficulty: 2, effort: "S’inscrire sur place avec une preuve de revenu et la carte-loisirs", wait: "Non précisé" },
+  "charlottetown-pat-and-the-elephant": { difficulty: 1, effort: "Call to book a ride", wait: "Not published" },
+  "paradise-low-income-tax-assistance": { difficulty: 2, effort: "Send a form and Notice of Assessment each year", wait: "Not published" },
+  "torbay-property-tax-reductions": { difficulty: 2, effort: "Town application with proof, each year", wait: "Not published" },
+  "portugal-cove-st-philips-tax-reductions": { difficulty: 2, effort: "Application with proof, every year", wait: "Not published" },
+  "conception-bay-south-tax-reductions": { difficulty: 2, effort: "Application with tax assessments or GIS letter", wait: "Not published" },
+  "mount-pearl-tax-relief": { difficulty: 2, effort: "Town form with proof", wait: "Not published" },
+  "gander-property-tax-reduction": { difficulty: 2, effort: "Town form with last year's tax papers", wait: "Not published" },
+  "clarenville-property-tax-reduction": { difficulty: 2, effort: "Town application; income checked with tax assessment", wait: "Not published" },
+  "labrador-city-snow-clearing-assistance": { difficulty: 2, effort: "Form with proof and fee at Town Hall", wait: "Not published" },
   "morden-handi-van": { difficulty: 1, effort: "Phone or email to book", wait: "Not published" },
   "halifax-recreation-access": { difficulty: 2, effort: "Fill in a form with proof of need before registering", wait: "Not published" },
   "halifax-affordable-transit-pass": { difficulty: 3, effort: "Fill in a form with proof of income, apply from mid-May", wait: "Not published" },
@@ -1091,7 +1309,7 @@ const BENEFIT_META = {
   "nb-public-housing": { difficulty: 2, effort: "Phone call to apply", wait: "Not published" },
   "nb-hearing-aid-program": { difficulty: 4, effort: "Prior approval plus audiologist report, audiogram and estimate", wait: "Not published" },
   "nb-drug-plan": { difficulty: 3, effort: "Mail or fax paper forms; a private plan letter is needed if you have other coverage", wait: "Not published" },
-  "saint-john-pro-kids": { difficulty: 3, effort: "Not published", wait: "Not published" },
+  "saint-john-pro-kids": { difficulty: 2, effort: "Online form and tax paper", wait: "Reviewed within 14 days of closing" },
   "saint-john-accessible-transit": { difficulty: 2, effort: "Phone booking", wait: "Not published" },
   "fredericton-para-transit": { difficulty: 3, effort: "Registration form", wait: "Not published" },
   "dieppe-accessible-transit": { difficulty: 3, effort: "Application with proof of disability", wait: "Usually about four weeks" },
@@ -16663,45 +16881,5193 @@ const BENEFITS = [
     }
   },
   {
+    "id": "beaumont-recreation-inclusion-subsidy",
+    "name": "Recreation Inclusion Subsidy (Beaumont)",
+    "level": "Beaumont",
+    "category": "Recreation",
+    "amount": "$150 per person a year, or free access with AISH",
+    "summary": "Beaumont may help pay City recreation and culture fees if you cannot afford them. The general subsidy is $150 per person a year, and AISH (Assured Income for the Severely Handicapped) applicants get free access to applicable programs.",
+    "note": "The 2026 program is full. Applications reopen in January 2027. Money is first come, first served, depends on the City budget, and must be used by December 31 of that year.",
+    "requires": [
+      "ab",
+      "beaumont",
+      "beaumontRecreationInclusionSubsidyRoute"
+    ],
+    "eligibility": {
+      "mode": "all",
+      "items": [
+        "You live in Beaumont",
+        "You cannot afford the programs, or you apply as an AISH recipient"
+      ],
+      "note": "Apply again every year; the City decides, and the page gives no income limit."
+    },
+    "applyText": "View the subsidy",
+    "applyUrl": "https://www.beaumont.ab.ca/recreation-activities/subsidies/",
+    "source": "https://www.beaumont.ab.ca/recreation-activities/subsidies/",
+    "detail": {
+      "aboutList": {
+        "lead": "Help with fees for City-run recreation and culture programs.",
+        "items": [
+          "General application: $150 per person, per calendar year",
+          "AISH application: free access to applicable programs and services",
+          "Beaumont families can also borrow a recreation centre membership from the library for one week"
+        ]
+      },
+      "steps": [
+        "Wait until applications reopen in January 2027",
+        "Fill out the application form",
+        "Use the money by December 31 of the same year"
+      ],
+      "documents": [],
+      "tips": [
+        "Apply early in the year. Money is first come, first served."
+      ]
+    }
+  },
+  {
+    "id": "brooks-recreation-fee-assistance",
+    "name": "Recreation Fee Assistance (Brooks and County of Newell)",
+    "level": "Brooks",
+    "category": "Recreation",
+    "amount": "50% off an annual recreation membership",
+    "summary": "Residents of Brooks and the County of Newell with low income or certain benefits can get an annual City recreation membership at half price. It covers the JBS Canada Centre and Centennial Regional Arena.",
+    "note": "You still pay the discounted price. The 2026/2027 form lists $301.05 for an adult and $555.05 for a family. AISH is not named on the form. The Alberta Disability Assistance Program (ADAP) is.",
+    "requires": [
+      "ab",
+      "brooks",
+      "brooksRecreationFeeAssistanceRoute"
+    ],
+    "eligibility": {
+      "mode": "any",
+      "items": [
+        "You receive ADAP",
+        "You receive Alberta Income Support or another Alberta Works program",
+        "You receive the Guaranteed Income Supplement",
+        "Your household income is below the Low Income Cut Off (LICO)"
+      ],
+      "note": "You must also live in Brooks or the County of Newell (2025 limits: $24,988 for 1 person, $46,432 for 4)."
+    },
+    "applyText": "Get the application",
+    "applyUrl": "https://www.brooks.ca/DocumentCenter/View/5431",
+    "source": "https://www.brooks.ca/DocumentCenter/View/5431",
+    "detail": {
+      "aboutList": {
+        "lead": "Half price yearly membership for qualifying residents.",
+        "items": [
+          "Covers you, your partner and your children under 18 on one application",
+          "Other people in your home must apply on their own form",
+          "LICO limits by household size are listed on the form"
+        ]
+      },
+      "steps": [
+        "Fill out the whole form. Incomplete forms are not processed.",
+        "Attach proof of address, and proof of income or benefits",
+        "Mail, fax, email or deliver it to the JBS Canada Centre",
+        "If approved, register and pay at the front desk"
+      ],
+      "documents": [
+        "Proof of your address in Brooks or the County of Newell",
+        "Proof of the benefit you get, such as your ADAP Health Benefits Card",
+        "Or, for low income, Notices of Assessment or a tax benefit notice showing family net income"
+      ],
+      "tips": [
+        "The form lists email brooksrecreation@brooks.ca with the subject Recreation Fee Assistance."
+      ],
+      "phone": "403-362-3333"
+    }
+  },
+  {
+    "id": "hinton-freedom-express",
+    "name": "Freedom Express accessible bus (Hinton)",
+    "level": "Hinton",
+    "category": "Transit",
+    "amount": "10-ride punch card $30, 30-ride pass $70",
+    "summary": "Door-to-door shared rides on a lift and ramp bus for Hinton residents who cannot use regular transit because of a physical or cognitive disability. Children who qualify can ride too.",
+    "note": "Pickup and drop-off are Tuesday, Wednesday and Thursday, 9 a.m. to 4 p.m. Book 24 hours ahead. Same-day rides are not guaranteed. Companions and aides ride free.",
+    "requires": [
+      "ab",
+      "hinton",
+      "transitBarrier"
+    ],
+    "eligibility": {
+      "mode": "any",
+      "items": [
+        "You use a wheelchair or scooter",
+        "You need dialysis treatment",
+        "You cannot walk 175 metres outside",
+        "You have a cognitive disability, or dementia that affects using regular transit",
+        "You are legally blind (20/200 or less, or a visual field under 20 degrees)"
+      ],
+      "note": "You must also live in Hinton, and the Town will likely ask for a functional assessment."
+    },
+    "applyText": "View Freedom Express",
+    "applyUrl": "https://hinton.ca/transit",
+    "source": "https://hinton.ca/transit",
+    "detail": {
+      "aboutList": {
+        "lead": "An accessible door-to-door bus run by the Town of Hinton.",
+        "items": [
+          "Rides to school, work, therapy, medical visits, senior programs, shopping and social trips",
+          "Freedom Express punch cards also work on the public bus"
+        ]
+      },
+      "steps": [
+        "Send in the application form",
+        "The Town says it will contact you within 5 business days",
+        "Attend a functional assessment if asked",
+        "Call 780-817-0498 and leave a message to book or cancel a ride"
+      ],
+      "documents": [
+        "Completed application form"
+      ],
+      "tips": [
+        "Be ready 5 minutes before your pickup time."
+      ],
+      "phone": "780-817-0498"
+    }
+  },
+  {
+    "id": "hinton-low-income-recreation-access",
+    "name": "Low-Income Recreation Access Program (Hinton)",
+    "level": "Hinton",
+    "category": "Recreation",
+    "amount": "50% off punch passes and monthly passes",
+    "summary": "Hinton residents with low income or certain benefits may get half price punch passes and monthly passes at the Recreation Centre.",
+    "note": "This comes from a Town notice dated July 27, 2025. Call 780-865-4412 to check it still runs before you apply.",
+    "requires": [
+      "ab",
+      "hinton",
+      "hintonLowIncomeRecreationAccessRoute"
+    ],
+    "eligibility": {
+      "mode": "any",
+      "items": [
+        "Your income is below the Low Income Cut Off (LICO)",
+        "You receive AISH, CPP Disability, Alberta Income Support or EI",
+        "You are a new permanent resident or refugee",
+        "The child is under government care"
+      ],
+      "note": "For people and families in Hinton; the notice says you may be eligible."
+    },
+    "applyText": "Read the Town notice",
+    "applyUrl": "https://hinton.ca/CivicSend/ViewMessage/message/266337",
+    "source": "https://hinton.ca/CivicSend/ViewMessage/message/266337",
+    "detail": {
+      "aboutList": {
+        "lead": "Half price recreation passes for eligible Hinton residents.",
+        "items": [
+          "Applies to punch passes and monthly passes",
+          "Applications are processed at FCSS (Family and Community Support Services)"
+        ]
+      },
+      "steps": [
+        "Call to check the program still runs",
+        "Bring your papers to FCSS at 821 Switzer Drive"
+      ],
+      "documents": [
+        "Proof of yearly household income (Notice of Assessment or Reassessment)",
+        "Proof of your dependent children aged 17 and under"
+      ],
+      "tips": [
+        "The notice also lists recreation@hinton.ca for questions."
+      ],
+      "phone": "780-865-4412"
+    }
+  },
+  {
+    "id": "innisfail-fee-assistance",
+    "name": "Fee Assistance Program (Innisfail)",
+    "level": "Innisfail",
+    "category": "Recreation",
+    "amount": "Up to $200 per eligible resident a year",
+    "summary": "Innisfail residents facing money hardship can get up to $200 a year each for programs and memberships. It can pay for swimming, drop-in activities, classes and PACE bus passes.",
+    "note": "Who qualifies comes from a 2021 Town news story: people on unemployment benefits or AISH, or below the low income cut off. The current form sets the rules, so check it.",
+    "requires": [
+      "ab",
+      "innisfail",
+      "innisfailFeeAssistanceRoute"
+    ],
+    "eligibility": {
+      "mode": "any",
+      "items": [
+        "You receive unemployment benefits",
+        "You receive AISH (Assured Income for the Severely Handicapped)",
+        "Your income is below the federal low income cut off (LICO)"
+      ],
+      "note": "You must live in the Town of Innisfail, and all ages can apply at any time (2021 story)."
+    },
+    "applyText": "View the program",
+    "applyUrl": "https://innisfail.ca/grants-funding/",
+    "source": "https://innisfail.ca/grants-funding/",
+    "detail": {
+      "aboutList": {
+        "lead": "A yearly fee credit for Innisfail residents facing hardship.",
+        "items": [
+          "Swimming lessons, passes or memberships",
+          "Drop-in activities such as badminton, climbing or pickleball",
+          "PACE bus passes",
+          "Sports, dance, yoga, music, art and learning classes"
+        ]
+      },
+      "steps": [
+        "Download the application form from the Town page",
+        "Email or deliver it to the Town Office, 4943 53 Street"
+      ],
+      "documents": [],
+      "tips": [
+        "The form says what proof you need."
+      ],
+      "phone": "403-227-3376"
+    }
+  },
+  {
+    "id": "cold-lake-adaptive-transit",
+    "name": "Adaptive Transit Service (Cold Lake)",
+    "level": "Cold Lake",
+    "category": "Transit",
+    "amount": "$1.75 for each one-way trip",
+    "summary": "Shared rides in a wheelchair accessible van for permanent Cold Lake residents with a permanent, temporary or off-and-on disability. Rides stay inside the city.",
+    "note": "The City must approve you before you book. Pay with a punch card only, not cash. Book at least 24 hours ahead. No service on holidays.",
+    "requires": [
+      "ab",
+      "coldLake",
+      "coldLakeAdaptiveTransitRoute"
+    ],
+    "eligibility": {
+      "mode": "all",
+      "items": [
+        "You are a permanent Cold Lake resident",
+        "You have a permanent, temporary or intermittent disability"
+      ],
+      "note": "Medical and dental trips get first priority, then business trips, then recreation and social outings."
+    },
+    "applyText": "Apply for the service",
+    "applyUrl": "https://www.coldlake.com/live/family-and-community-support-services/senior-programs/adaptive-transit-service/",
+    "source": "https://www.coldlake.com/live/family-and-community-support-services/senior-programs/adaptive-transit-service/",
+    "detail": {
+      "aboutList": {
+        "lead": "The City of Cold Lake's accessible ride service, called CLATS.",
+        "items": [
+          "$1.75 is one punch for a one-way trip with no extra stops",
+          "Punch cards cost $21, $35 or $70",
+          "Volunteer helpers can ride free if there is space",
+          "Runs 8:30 a.m. to 4:30 p.m. daily, and until 9:30 p.m. Fridays"
+        ]
+      },
+      "steps": [
+        "Fill out the application and waiver, online or from Cold Lake and District FCSS",
+        "Wait for the City to approve you",
+        "Buy a punch card at City Hall or FCSS",
+        "Call 780-207-2568 at least 24 hours ahead"
+      ],
+      "documents": [
+        "Application form",
+        "Waiver and release form"
+      ],
+      "tips": [
+        "A trip left on voicemail is not confirmed until the operator calls you back."
+      ],
+      "phone": "780-594-4495"
+    }
+  },
+  {
+    "id": "peace-river-taxi-pass",
+    "name": "Taxi Pass Program (Peace River)",
+    "level": "Peace River",
+    "category": "Transit",
+    "amount": "$100 of taxi passes for $25 in 2026, $35 from January 1, 2027",
+    "summary": "Low-income Peace River residents, including people on AISH and seniors, can buy cheaper taxi passes. A book has 20 passes worth $5 each.",
+    "note": "A book costs $25 until December 31, 2026 and $35 from January 1, 2027. You can buy up to 3 books a month, or 4 with a doctor or nurse form for severe medical need. Unbought books do not carry over.",
+    "requires": [
+      "ab",
+      "peaceRiver",
+      "peaceRiverTaxiPassRoute"
+    ],
+    "eligibility": {
+      "mode": "any",
+      "items": [
+        "You receive AISH (Assured Income for the Severely Handicapped)",
+        "You are single with income below $15,000",
+        "Your family income is below $25,000",
+        "You are 65+ and single with $33,410 or less, or a couple below $54,640",
+        "You attend Northern Lakes College"
+      ],
+      "note": "You must live in Peace River and be 18 or older; some students and referred minors aged 16 or 17 can also apply."
+    },
+    "applyText": "View the Taxi Pass Program",
+    "applyUrl": "https://www.peaceriver.ca/taxi",
+    "source": "https://www.peaceriver.ca/taxi",
+    "detail": {
+      "aboutList": {
+        "lead": "Discounted taxi passes sold at the Town Office.",
+        "items": [
+          "From 2027 you pay $35 and the Town pays $65 of each $100 book",
+          "Passes do not expire",
+          "One other person can buy passes for you after you sign a form in person"
+        ]
+      },
+      "steps": [
+        "Apply online, or bring your papers to the Town Office at 9911 100 St",
+        "Once approved, buy passes at the Town Office and show ID",
+        "Give passes to a participating taxi like $5 bills"
+      ],
+      "documents": [
+        "AISH statement with the budget section, or Notice of Assessment or tax summary",
+        "For students, proof of enrolment",
+        "ID each time you buy passes"
+      ],
+      "tips": [
+        "If your income dropped since your last tax return, call Community Services before you apply."
+      ],
+      "phone": "780-624-1000"
+    }
+  },
+  {
+    "id": "peace-river-snow-angels",
+    "name": "Snow Angels sidewalk help (Peace River)",
+    "level": "Peace River",
+    "category": "Daily living supports",
+    "amount": "Volunteer sidewalk shovelling, help not guaranteed",
+    "summary": "Snow Angels asks volunteers to shovel sidewalks for people who cannot do it because of age 65+ or a physical disability. The Town puts a sign on your lawn.",
+    "note": "Help depends on volunteers. No one under 65 who is able-bodied can live in the home. Condos where the corporation clears all snow do not qualify.",
+    "requires": [
+      "ab",
+      "peaceRiver",
+      "peaceRiverSnowAngelsRoute"
+    ],
+    "eligibility": {
+      "mode": "all",
+      "items": [
+        "You are 65 or older, or a disability limits your mobility",
+        "You own or rent the home and live there",
+        "No able-bodied person under 65 lives there",
+        "Your condo corporation is not responsible for all snow removal"
+      ],
+      "note": "An application form is also needed, and other terms may apply."
+    },
+    "applyText": "View Snow Angels",
+    "applyUrl": "https://www.peaceriver.ca/fcss/snow-shoveling-assistance",
+    "source": "https://www.peaceriver.ca/fcss/snow-shoveling-assistance",
+    "detail": {
+      "aboutList": {
+        "lead": "A volunteer snow shovelling program run by Community Services.",
+        "items": [
+          "The Town delivers and sets up a lawn sign",
+          "Volunteers who see the sign can shovel your sidewalk",
+          "Help can be temporary if your need is temporary"
+        ]
+      },
+      "steps": [
+        "Call 780-624-1000 ext. 1030 for a sign",
+        "Complete the application form"
+      ],
+      "documents": [
+        "Application form"
+      ],
+      "tips": [],
+      "phone": "780-624-1000 ext. 1030"
+    }
+  },
+  {
+    "id": "peace-river-ron-campbell-sports-fund",
+    "name": "Ron Campbell Sports Fund (Peace River)",
+    "level": "Peace River",
+    "category": "Recreation",
+    "amount": "Up to $200 per child for minor sports",
+    "summary": "Money help for children up to 18 in minor sports in Peace River, based on financial need.",
+    "note": "The page does not publish an income limit, a deadline or how often you can apply. Call the Recreation Programmer to ask.",
+    "requires": [
+      "ab",
+      "peaceRiver",
+      "peaceRiverRonCampbellSportsFundRoute"
+    ],
+    "eligibility": {
+      "mode": "all",
+      "items": [
+        "The child is 18 or younger",
+        "The child plays minor sports in Peace River",
+        "The family has financial need"
+      ],
+      "note": "The page does not say how need is checked."
+    },
+    "applyText": "View youth recreation funding",
+    "applyUrl": "https://www.peaceriver.ca/playsports",
+    "source": "https://www.peaceriver.ca/playsports",
+    "detail": {
+      "aboutList": {
+        "lead": "A need-based fund for minor sports.",
+        "items": [
+          "Up to $200 is available per applicant",
+          "The same page lists other youth funding, including KidSport and Jumpstart"
+        ]
+      },
+      "steps": [
+        "Call 780-624-3204 and ask for the Recreation Programmer",
+        "Fill out the Ron Campbell Sports Fund form"
+      ],
+      "documents": [],
+      "tips": [],
+      "phone": "780-624-3204"
+    }
+  },
+  {
+    "id": "ponoka-aish-recreation-discount",
+    "name": "AISH discount on recreation passes (Ponoka)",
+    "level": "Ponoka",
+    "category": "Recreation",
+    "amount": "50% off recreation passes with AISH",
+    "summary": "People on AISH (Assured Income for the Severely Handicapped) pay half price for Town of Ponoka recreation, Aquaplex, arena and racquet passes.",
+    "note": "The page names AISH only. It does not mention the Alberta Disability Assistance Program (ADAP). The discount is listed for passes, not single admissions.",
+    "requires": [
+      "ab",
+      "ponoka",
+      "ponokaAishRecreationDiscountRoute"
+    ],
+    "eligibility": {
+      "mode": "all",
+      "items": [
+        "You receive AISH"
+      ],
+      "note": "The page does not say what proof to show or whether you must live in Ponoka."
+    },
+    "applyText": "View passes and prices",
+    "applyUrl": "https://ponoka.ca/recreation-passes",
+    "source": "https://ponoka.ca/recreation-passes",
+    "detail": {
+      "aboutList": {
+        "lead": "Half price passes for AISH recipients.",
+        "items": [
+          "Recreation passes for both the Aquaplex and Arena Complex",
+          "Aquaplex passes and Arena Complex passes",
+          "Racquetball, squash, wallyball and indoor pickleball passes"
+        ]
+      },
+      "steps": [
+        "Ask the Town for the AISH rate before you buy",
+        "Bring proof of AISH in case it is asked"
+      ],
+      "documents": [],
+      "tips": [
+        "Listed prices include GST."
+      ],
+      "phone": "403-783-0131"
+    }
+  },
+  {
+    "id": "slave-lake-leap",
+    "name": "Leisure Economic Assistance Program, LEAP (Slave Lake)",
+    "level": "Slave Lake",
+    "category": "Recreation",
+    "amount": "Free yearly multi-facility pass and up to $40 program credit",
+    "summary": "Low-income residents of Slave Lake and the MD of Lesser Slave River can get free admissions for a year and up to $40 toward programs.",
+    "note": "A pass lasts up to one year, then you apply again. Unused credit may expire when the Town's fiscal year ends. It does not cover rentals, birthday parties, merchandise or food. Money depends on the Town budget.",
+    "requires": [
+      "ab",
+      "slaveLake",
+      "slaveLakeLeapRoute"
+    ],
+    "eligibility": {
+      "mode": "all",
+      "items": [
+        "You live in the Town of Slave Lake or the MD of Lesser Slave River",
+        "You are in financial need under the low income cut off in Bylaw 10-2026"
+      ],
+      "note": "Proof can be a current income-tested benefit, such as AISH or Income Support."
+    },
+    "applyText": "Get the LEAP form",
+    "applyUrl": "https://www.slavelake.ca/DocumentCenter/View/11017",
+    "source": "https://www.slavelake.ca/2421/Facilities---MRC-and-NLAC",
+    "detail": {
+      "aboutList": {
+        "lead": "Recreation help for residents in financial need.",
+        "items": [
+          "Annual Multi Facility pass with free admissions",
+          "Up to $40 program credit",
+          "The bylaw allows other proof in exceptional cases, such as from a social worker"
+        ]
+      },
+      "steps": [
+        "Fill out the whole LEAP form",
+        "Attach photo ID, proof of income and proof of address",
+        "Drop it off at the Town Office, or email it to the address on the form",
+        "The form says processing takes 2 weeks"
+      ],
+      "documents": [
+        "Driver's licence or government photo ID",
+        "One proof of household income, such as a Notice of Assessment or AISH statement",
+        "Proof of where you live, such as a utility bill"
+      ],
+      "tips": [
+        "The bylaw says applications can be taken all year unless the Town pauses them."
+      ],
+      "phone": "780-849-8027"
+    }
+  },
+  {
+    "id": "olds-sunshine-bus",
+    "name": "Sunshine Bus accessible rides (Olds)",
+    "level": "Olds",
+    "category": "Transit",
+    "amount": "$5 one way, or $50 for 11 trips. Support person free",
+    "summary": "A bus with one wheelchair space serves Olds. Older adults and people with disabilities get priority booking, and a support person rides free.",
+    "note": "Priority needs booking at least 2 business days ahead. The public can also ride. Pay by cash or punch pass only. The bus runs Monday to Friday, 9 a.m. to 5 p.m.",
+    "requires": [
+      "ab",
+      "olds"
+    ],
+    "eligibility": {
+      "mode": "all",
+      "items": [
+        "Your trip is within the Town of Olds limits"
+      ],
+      "note": "Older adults and people with disabilities have priority; the page names no proof."
+    },
+    "applyText": "View the Sunshine Bus",
+    "applyUrl": "https://www.olds.ca/living-in-olds/accessible-transportation/",
+    "source": "https://www.olds.ca/living-in-olds/accessible-transportation/",
+    "detail": {
+      "aboutList": {
+        "lead": "A bookable bus for trips in the Town of Olds.",
+        "items": [
+          "$5 one way per person, or an 11-trip punch pass for $50",
+          "One wheelchair space and three passenger seats",
+          "A support person rides free with a paying passenger"
+        ]
+      },
+      "steps": [
+        "Call 403-556-8003 on a weekday to book",
+        "Book at least 2 business days ahead to get priority",
+        "Tell the dispatcher if you do not need a return trip"
+      ],
+      "documents": [],
+      "tips": [
+        "Be ready 10 minutes before pickup. Drivers can wait only 5 minutes.",
+        "The page lists different booking hours, so call in the morning."
+      ],
+      "phone": "403-556-8003"
+    }
+  },
+  {
+    "id": "olds-aish-pdd-aquatic-rate",
+    "name": "AISH and PDD swim rate (Olds Aquatic Centre)",
+    "level": "Olds",
+    "category": "Recreation",
+    "amount": "$4.50 drop-in instead of $6.50 for adults",
+    "summary": "The Olds Aquatic Centre rate sheet gives people with PDD (Persons with Developmental Disabilities) or AISH the same lower price as children aged 6 to 12.",
+    "note": "Rates come from a Town policy effective January 1, 2025. Prices may have changed since. Ask at the Aquatic Centre.",
+    "requires": [
+      "ab",
+      "olds",
+      "oldsAishPddAquaticRateRoute"
+    ],
+    "eligibility": {
+      "mode": "any",
+      "items": [
+        "You receive AISH",
+        "You are in the PDD program"
+      ],
+      "note": "The rate sheet does not say what proof to show or if you must live in Olds."
+    },
+    "applyText": "View the rate policy",
+    "applyUrl": "https://www.olds.ca/media/cukex1a2/233c_-_rates_policy_0.pdf",
+    "source": "https://www.olds.ca/media/cukex1a2/233c_-_rates_policy_0.pdf",
+    "detail": {
+      "aboutList": {
+        "lead": "A lower swim price for AISH and PDD.",
+        "items": [
+          "Drop-in $4.50 (adult $6.50)",
+          "10 visits $38, 20 visits $70",
+          "Monthly $42, 4 months $124, annual $160"
+        ]
+      },
+      "steps": [
+        "Ask for the PDD or AISH rate at the Aquatic Centre",
+        "Bring proof of AISH or PDD in case it is asked"
+      ],
+      "documents": [],
+      "tips": [],
+      "phone": "403-556-6981"
+    }
+  },
+  {
+    "id": "stettler-handi-bus",
+    "name": "Stettler and District Handi Bus",
+    "level": "Stettler",
+    "category": "Transit",
+    "amount": "$6 each way in town, $18 per person in the county",
+    "summary": "Rides for people with disabilities of any age and seniors 60 and over, in Stettler and the surrounding county.",
+    "note": "The $6 and $18 fares are Monday to Friday. Other days and out-of-town rates vary. 11 one-way tickets cost $60. Call to book.",
+    "requires": [
+      "ab",
+      "stettler",
+      "stettlerHandiBusRoute"
+    ],
+    "eligibility": {
+      "mode": "any",
+      "items": [
+        "You have a disability, at any age",
+        "You are 60 or older"
+      ],
+      "note": "The page does not say what proof is needed."
+    },
+    "applyText": "View the Handi Bus",
+    "applyUrl": "https://www.stettlerfcss.com/handi-bus",
+    "source": "https://www.stettlerfcss.com/handi-bus",
+    "detail": {
+      "aboutList": {
+        "lead": "A local handi bus, listed by Stettler and District FCSS.",
+        "items": [
+          "In town: $6 each way, Monday to Friday",
+          "Within the county: $18 per person each way, Monday to Friday",
+          "$60 buys 11 one-way tickets"
+        ]
+      },
+      "steps": [
+        "Call 403-742-5858 to make an appointment",
+        "Ask the price for weekends or trips out of town"
+      ],
+      "documents": [],
+      "tips": [
+        "You can also email info@stettlerhandibus.com."
+      ],
+      "phone": "403-742-5858"
+    }
+  },
+  {
+    "id": "vegreville-transportation-services",
+    "name": "Taxi vouchers and Handivan (Vegreville)",
+    "level": "Vegreville",
+    "category": "Transit",
+    "amount": "Booklet of 10 taxi vouchers every six weeks",
+    "summary": "A local charity helps Vegreville and area residents with taxi vouchers and a wheelchair accessible van. It is for people 65+, with a disability or in financial hardship.",
+    "note": "You must apply and may need documents. Out-of-town van travel costs $0.80 per km with no charge for waiting. The pages do not say what a voucher is worth.",
+    "requires": [
+      "ab",
+      "vegreville",
+      "vegrevilleTransportationServicesRoute"
+    ],
+    "eligibility": {
+      "mode": "any",
+      "items": [
+        "You are 65 or older",
+        "A temporary or permanent disability limits your use of standard transportation",
+        "Financial hardship limits your access to local transportation"
+      ],
+      "note": "The society asks people with a disability pension or AISH to show proof, and financial proof for hardship."
+    },
+    "applyText": "View the services",
+    "applyUrl": "https://minburncounty.ab.ca/transportation-services",
+    "source": "https://minburncounty.ab.ca/transportation-services",
+    "detail": {
+      "aboutList": {
+        "lead": "Vegreville Transportation Services Society, supported by the County of Minburn.",
+        "items": [
+          "Taxi vouchers: one booklet of 10 every six weeks",
+          "Handivan for trips such as specialist care in regional centres"
+        ]
+      },
+      "steps": [
+        "Call the office at 780-632-7363 to apply",
+        "Give the documents they ask for",
+        "Call 780-603-1188 for the Handivan"
+      ],
+      "documents": [
+        "Disability pension or AISH proof, if you have a permanent disability",
+        "Financial documents, if you apply for financial hardship"
+      ],
+      "tips": [
+        "You can also email vtss@telus.net."
+      ],
+      "phone": "780-632-7363"
+    }
+  },
+  {
+    "id": "wetaskiwin-manluk-support-person",
+    "name": "Free entry for a support person (Manluk Centre)",
+    "level": "Wetaskiwin",
+    "category": "Recreation",
+    "amount": "No charge for your support person",
+    "summary": "At the Manluk Centre pool and fitness centre, a support person who comes with a client with a disability is not charged.",
+    "note": "The City fee bylaw lists this under memberships and day passes. The person with the disability still pays their own fee.",
+    "requires": [
+      "ab",
+      "wetaskiwin",
+      "wetaskiwinManlukSupportPersonRoute"
+    ],
+    "eligibility": {
+      "mode": "all",
+      "items": [
+        "You are a support person with a client who has a disability"
+      ],
+      "note": "The bylaw does not say what proof is needed."
+    },
+    "applyText": "View the fee bylaw",
+    "applyUrl": "https://www.wetaskiwin.ca/media/fiekt1gh/2100-25-fees-charges-bylaw-consolidated-march-10-2026.pdf",
+    "source": "https://www.wetaskiwin.ca/media/fiekt1gh/2100-25-fees-charges-bylaw-consolidated-march-10-2026.pdf",
+    "detail": {
+      "aboutList": {
+        "lead": "Your helper gets in free at the Manluk Centre.",
+        "items": [
+          "Listed for the Manluk Centre: Wetaskiwin Regional Aquatics and Fitness",
+          "The free entry is for the support person"
+        ]
+      },
+      "steps": [
+        "Tell staff at the front desk that you are with a support person",
+        "Ask if they need any proof"
+      ],
+      "documents": [],
+      "tips": []
+    }
+  },
+  {
+    "id": "martensville-recreation-accessibility",
+    "name": "Recreation Membership and Program Accessibility (Martensville)",
+    "level": "Martensville",
+    "category": "Recreation",
+    "amount": "50% off MAP memberships, 80% off City leisure programs",
+    "summary": "Martensville residents with eligible household income can get half price yearly Martensville Athletic Pavilion (MAP) memberships and 80% off City leisure programs.",
+    "note": "The 80% discount is capped at $200 per family member a year. Income limits are not published in the 2026 Summer Guide, so ask before you apply.",
+    "requires": [
+      "sk",
+      "martensville",
+      "martensvilleRecreationAccessibilityRoute"
+    ],
+    "eligibility": {
+      "mode": "all",
+      "items": [
+        "You live in Martensville",
+        "Your household income meets the City's criteria"
+      ],
+      "note": "The guide does not give the income limits."
+    },
+    "applyText": "Read the 2026 Summer Guide",
+    "applyUrl": "https://www.martensville.ca/wp-content/uploads/2026/07/Final-2026-City-of-Martensville-Summer-Guide.pdf",
+    "source": "https://www.martensville.ca/wp-content/uploads/2026/07/Final-2026-City-of-Martensville-Summer-Guide.pdf",
+    "detail": {
+      "aboutList": {
+        "lead": "Lower recreation fees for Martensville households.",
+        "items": [
+          "50% off yearly memberships at the MAP",
+          "80% off City leisure program fees, up to $200 per family member per year"
+        ]
+      },
+      "steps": [
+        "Get an application at City Hall or the MAP",
+        "Ask what income limit and documents apply",
+        "Return the form with the required documents"
+      ],
+      "documents": [],
+      "tips": [
+        "Your information is kept confidential."
+      ]
+    }
+  },
+  {
+    "id": "warman-community-culture-arts-fund",
+    "name": "Community, Culture and Arts Fund (Warman area)",
+    "level": "Warman",
+    "category": "Recreation",
+    "amount": "Up to $750 per child a year",
+    "summary": "Helps children from low-income families in Warman, Martensville, Osler, Dalmeny, Langham and area join arts, culture and community programs. The money goes to the club.",
+    "note": "Funds are limited and help is not guaranteed. The web page says ages 18 and under, but the older form says under 18. No travel, food, camps or elite training.",
+    "requires": [
+      "sk",
+      "warmanArea",
+      "warmanCommunityCultureArtsFundRoute"
+    ],
+    "eligibility": {
+      "mode": "all",
+      "items": [
+        "The child lives in Warman, Martensville, Osler, Dalmeny, Langham or area",
+        "The family cannot afford the activity",
+        "The child is registered in the program",
+        "An adult who knows the family confirms the need"
+      ],
+      "note": "The form, from about 2022, asks for gross monthly income but gives no income limit."
+    },
+    "applyText": "Get the application",
+    "applyUrl": "https://warman.ca/DocumentCenter/View/3582",
+    "source": "https://warman.ca/DocumentCenter/View/3582",
+    "detail": {
+      "aboutList": {
+        "lead": "Funding for youth arts, culture and community programs.",
+        "items": [
+          "Up to $750 per participant a year, never more than the registration fee",
+          "Covers programs such as drama, dance, music and babysitting courses"
+        ]
+      },
+      "steps": [
+        "Register the child in the program",
+        "Fill out the form and add your income proof",
+        "Have an adult such as a teacher or social worker sign to confirm need",
+        "Send or drop it off at 701 Centennial Blvd, Warman"
+      ],
+      "documents": [
+        "For each income earner: latest Notice of Assessment, 3 pay stubs, or an assistance program document",
+        "Signature of an endorser"
+      ],
+      "tips": [
+        "The form gives two different lists of who can sign. Call 306-933-2129 to check."
+      ],
+      "phone": "306-933-2129"
+    }
+  },
+  {
+    "id": "sylvan-lake-you-can-play-too",
+    "name": "You Can Play Too! subsidy (Sylvan Lake)",
+    "level": "Sylvan Lake",
+    "category": "Recreation",
+    "amount": "Up to $200 per person a year. 2026 is closed",
+    "summary": "An income-based subsidy for Sylvan Lake residents to join programs such as camps, swimming lessons and fitness classes. Applications for 2026 are closed because all the money has been used.",
+    "note": "You cannot apply for 2026. The page does not say when 2027 applications open or what the income limit is. Call 403-887-2199 to ask.",
+    "requires": [
+      "ab",
+      "sylvanLake",
+      "sylvanLakeYouCanPlayTooRoute"
+    ],
+    "eligibility": {
+      "mode": "all",
+      "items": [
+        "You live in the Town of Sylvan Lake",
+        "You qualify based on income"
+      ],
+      "note": "The page does not publish the income limit."
+    },
+    "applyText": "View grant programs",
+    "applyUrl": "https://www.sylvanlake.ca/your-government/grant-programs",
+    "source": "https://www.sylvanlake.ca/your-government/grant-programs",
+    "detail": {
+      "aboutList": {
+        "lead": "Help with program fees, when funds are open.",
+        "items": [
+          "Up to $200 per person per year",
+          "Youth camps, after school and school's out programs",
+          "Swimming lessons, swim passes, fitness classes and NexSource Centre memberships"
+        ]
+      },
+      "steps": [
+        "Call 403-887-2199 to ask when applications reopen",
+        "Apply through the Town's grant programs page once open"
+      ],
+      "documents": [],
+      "tips": [
+        "The page does not list every eligible program."
+      ],
+      "phone": "403-887-2199"
+    }
+  },
+  {
+    "id": "sylvan-lake-link-card",
+    "name": "Sylvan Link Card (Sylvan Lake)",
+    "level": "Sylvan Lake",
+    "category": "Daily living supports",
+    "amount": "Discounts at participating local businesses, which vary",
+    "summary": "The Sylvan Link Card gets Sylvan Lake residents under an income limit discounts at participating local businesses. It is a discount card, not money or a government payment.",
+    "note": "The discounts come from businesses, not the Town or government, and they vary. This is not money. Renew the card every year. The Town can end access.",
+    "requires": [
+      "ab",
+      "sylvanLake",
+      "sylvanLakeLinkCardRoute"
+    ],
+    "eligibility": {
+      "mode": "all",
+      "items": [
+        "You live in Sylvan Lake",
+        "Your gross yearly income is at or below the limit for your household",
+        "Limits for 1 adult: $29,000, or with 1 to 4 children $34,000, $39,000, $44,000, $49,000",
+        "Limits for a couple: $46,000, or with 1 to 4 children $51,000, $56,000, $61,000, $66,000"
+      ],
+      "note": "Limits are gross yearly income, before tax."
+    },
+    "applyText": "Fill out the intake form",
+    "applyUrl": "https://www.sylvanlake.ca/public-services/wellness-community-connections/form-sylvan-link-card-intake",
+    "source": "https://www.sylvanlake.ca/public-services/wellness-community-connections/form-sylvan-link-card-intake",
+    "detail": {
+      "aboutList": {
+        "lead": "A discount card for residents with lower income.",
+        "items": [
+          "Show your card when you enter a participating business",
+          "Do not share your card",
+          "Renew it every year"
+        ]
+      },
+      "steps": [
+        "Check your income against the limits",
+        "Fill out the Sylvan Link intake form online",
+        "Show your card at participating businesses"
+      ],
+      "documents": [],
+      "tips": [
+        "Ask which businesses take part before you go."
+      ],
+      "phone": "403-887-1137 ext. 400"
+    }
+  },
+  {
+    "id": "devon-resident-affordability",
+    "name": "Resident Affordability Program (Devon)",
+    "level": "Devon",
+    "category": "Daily living supports",
+    "amount": "Town service and in-town transit discounts, amounts not published",
+    "summary": "One application gives lower-income Devon residents an ID card for discounts on Town services and in-town transit. Discounts vary by service and family.",
+    "note": "Discount amounts are not published. Local business offers are marked coming soon. The income limits are firm, and Devon Transit discounts apply only to in-town trips.",
+    "requires": [
+      "ab",
+      "devon",
+      "devonResidentAffordabilityRoute"
+    ],
+    "eligibility": {
+      "mode": "all",
+      "items": [
+        "You have lived in Devon for at least 4 months, or 9 if month-to-month or short-term",
+        "Your household income is $75,000 or less, or $100,000 or less with children"
+      ],
+      "note": "The page lists brackets under $25,000, $25,001 to $50,000, $50,001 to $75,000, and $75,001 to $100,000 with children."
+    },
+    "applyText": "View the program",
+    "applyUrl": "https://www.devon.ca/Community/Resources-and-Support/Grants-Funding/Resident-Affordability-Program",
+    "source": "https://www.devon.ca/Community/Resources-and-Support/Grants-Funding/Resident-Affordability-Program",
+    "detail": {
+      "aboutList": {
+        "lead": "One sign-up for several Devon supports and discounts.",
+        "items": [
+          "Brackets A and B may set different business discount levels",
+          "You get an identification card and can talk with FCSS staff about supports"
+        ]
+      },
+      "steps": [
+        "Fill out the application for you and your household",
+        "Gather proof of income and residency",
+        "Call FCSS at 780-987-8308 for an appointment"
+      ],
+      "documents": [
+        "Most recent Notice of Assessment showing total income",
+        "Proof of Devon residency, such as a licence, utility bill or lease",
+        "Citizenship or status proof is not required but may be asked for"
+      ],
+      "tips": [
+        "Digital copies of documents are accepted."
+      ],
+      "phone": "780-987-8308"
+    }
+  },
+  {
+    "id": "steinbach-accessible-transit",
+    "name": "Steinbach Accessible Transit",
+    "level": "Steinbach",
+    "category": "Transit",
+    "amount": "Accessible rides booked by phone. Fare not published",
+    "summary": "Rides in Steinbach for people with mobility disabilities and for seniors 55 and older. The Pat Porter Active Living Centre has run the service since February 1, 2022.",
+    "note": "The City's page does not publish the fare, hours, service area or booking notice. Ask when you call.",
+    "requires": [
+      "mb",
+      "steinbach",
+      "steinbachAccessibleTransitRoute"
+    ],
+    "eligibility": {
+      "mode": "any",
+      "items": [
+        "You have a mobility disability",
+        "Or you are a senior, age 55 or older"
+      ],
+      "note": "The page does not say what proof you need."
+    },
+    "applyText": "See Steinbach Accessible Transit",
+    "applyUrl": "https://www.steinbach.ca/home-property-community/accessible-transit/",
+    "source": "https://www.steinbach.ca/home-property-community/accessible-transit/",
+    "detail": {
+      "aboutList": {
+        "lead": "What the City's page says:",
+        "items": [
+          "The service is transportation for people with mobility disabilities and seniors 55 and older.",
+          "It is funded in part by the Manitoba government and the City of Steinbach."
+        ]
+      },
+      "steps": [
+        "Call 204-326-4055 to arrange a ride.",
+        "Ask about the fare, hours and how early to book."
+      ],
+      "documents": [],
+      "tips": [],
+      "phone": "204-326-4055"
+    }
+  },
+  {
+    "id": "riverview-access-transit",
+    "name": "Riverview Access Mobility Transit",
+    "level": "Riverview",
+    "category": "Transit",
+    "amount": "$4.00 per one-way trip; up to 50 subsidized trips a month",
+    "summary": "Door-to-door shared rides for Riverview residents who need a wheelchair or scooter, permanently or for a time. The Town subsidizes the service in the Greater Moncton area.",
+    "note": "Temporary users get 40 subsidized trips a month. Going over the limit means no subsidized trips until next month. The $4.00 fare and rules are from 2023 documents.",
+    "requires": [
+      "nb",
+      "riverview",
+      "transitBarrier"
+    ],
+    "eligibility": {
+      "mode": "all",
+      "items": [
+        "You are a Riverview resident",
+        "You permanently or temporarily need a wheelchair or scooter",
+        "A physician completes a statement for you",
+        "A committee member interviews you"
+      ],
+      "note": "No subsidy is paid for students in kindergarten to Grade 12."
+    },
+    "applyText": "Get the application form",
+    "applyUrl": "https://www.townofriverview.ca/sites/default/files/2024-05/Wheels%20on%20Wheels%20Application%20Form.pdf",
+    "source": "https://www.townofriverview.ca/sites/default/files/2024-05/Wheels%20on%20Wheels%20Transit%20User%20Guide.pdf",
+    "detail": {
+      "aboutList": {
+        "lead": "What you get:",
+        "items": [
+          "Shared door-to-door rides in the Greater Moncton area.",
+          "Monday to Wednesday 7 a.m. to 7 p.m., Thursday and Friday 7 a.m. to 11 p.m.",
+          "Saturday 8 a.m. to 7 p.m. Closed Sundays and statutory holidays.",
+          "One escort per person can ride free."
+        ]
+      },
+      "steps": [
+        "Fill in the application and have your physician complete their statement.",
+        "Send it to Town of Riverview, 30 Honour House Court, by email (info@townofriverview.ca) or fax 506-387-2033.",
+        "Complete an interview with a committee member.",
+        "The form says completed applications are reviewed and finalized within 30 days.",
+        "Once approved, call 506-384-0969 or 506-384-8974 to book, at least 24 hours ahead."
+      ],
+      "documents": [
+        "Access Mobility Transit application form",
+        "Physician statement"
+      ],
+      "tips": [
+        "Trips outside service hours are not subsidized. You pay the provider's full fare.",
+        "A booking 24 hours ahead can still be unavailable at busy times.",
+        "If you are refused, you can ask for a review."
+      ],
+      "phone": "506-387-2020"
+    }
+  },
+  {
+    "id": "moncton-codiac-attendant-pass",
+    "name": "Codiac Transpo attendant pass",
+    "level": "Moncton",
+    "category": "Transit",
+    "amount": "Your travel companion rides free",
+    "summary": "If you have a disability and need help to ride, your travel companion can ride Codiac Transpo buses free with an attendant pass. For riders in Moncton, Dieppe and Riverview.",
+    "note": "The free ride is for the companion. The page does not say the rider rides free, and does not say what proof you need. It does not name Dieppe or Riverview residents.",
+    "requires": [
+      "nb",
+      "monctonArea",
+      "monctonCodiacAttendantPassRoute"
+    ],
+    "eligibility": {
+      "mode": "all",
+      "items": [
+        "You have a disability",
+        "You need a companion's help to ride"
+      ],
+      "note": "The page does not say what proof is needed or if there is an age rule."
+    },
+    "applyText": "See Codiac Transpo accessibility",
+    "applyUrl": "https://www.codiactranspo.ca/moncton-transport/accessibility",
+    "source": "https://www.codiactranspo.ca/moncton-transport/accessibility",
+    "detail": {
+      "aboutList": {
+        "lead": "What the pass does:",
+        "items": [
+          "Your companion rides free when they travel with you.",
+          "All Codiac Transpo routes are wheelchair accessible."
+        ]
+      },
+      "steps": [
+        "Go to the Codiac Transpo main office, 140 Millennium Blvd, Moncton.",
+        "Ask for an attendant pass. Call 506-857-2008 first to ask what to bring."
+      ],
+      "documents": [],
+      "tips": [
+        "Office hours are Monday to Friday, 8:30 a.m. to 4:30 p.m.",
+        "Customers must board, pay and get off on their own, or travel with an attendant."
+      ],
+      "phone": "506-857-2008"
+    }
+  },
+  {
+    "id": "dieppe-pro-kids",
+    "name": "P.R.O. Kids (Dieppe and Memramcook)",
+    "level": "Dieppe",
+    "category": "Recreation",
+    "amount": "Helps children join activities. Amount not published",
+    "summary": "P.R.O. Kids helps children ages 2 to 18 from Dieppe and Memramcook whose families have money trouble. It helps them register for community, cultural and sports activities.",
+    "note": "You must apply within the season's dates. The page does not publish how much help you get.",
+    "requires": [
+      "nb",
+      "dieppe",
+      "dieppeProKidsRoute"
+    ],
+    "eligibility": {
+      "mode": "all",
+      "items": [
+        "Your child is 2 to 18 and lives in Dieppe or Memramcook",
+        "Your family has a real financial need",
+        "Income before taxes, 2 people: $46,000. 3: $53,000. 4: $60,000",
+        "5 people: $67,000. 6: $74,000. 7: $81,000"
+      ],
+      "note": "These are the page's low-income limits; it lists none for more than 7 people."
+    },
+    "applyText": "See Dieppe P.R.O. Kids",
+    "applyUrl": "https://www.dieppe.ca/en/explorer-et-s-amuser/organismes-et-benevolat/p-r-o-jeunesse/",
+    "source": "https://www.dieppe.ca/en/explorer-et-s-amuser/organismes-et-benevolat/p-r-o-jeunesse/",
+    "detail": {
+      "aboutList": {
+        "lead": "Application dates:",
+        "items": [
+          "Winter (January to March): October 1 to November 10.",
+          "Spring (April and May): February 1 to March 10.",
+          "Summer (June to August): April 1 to May 10.",
+          "Fall (September to December): July 1 to August 10."
+        ]
+      },
+      "steps": [
+        "Read the guidelines at projeunessekids.com.",
+        "Gather your proof of residence and of income or family situation.",
+        "Apply within the dates for your season."
+      ],
+      "documents": [
+        "Two proofs of residence (Dieppe or Memramcook)",
+        "Proof of income or proof of family situation",
+        "Newcomers (0 to 12 months): proof of status, or a copy of the Canada Child Benefit"
+      ],
+      "tips": [
+        "Email info@projeunessekids.com with questions."
+      ],
+      "phone": "506-875-2030"
+    }
+  },
+  {
+    "id": "edmundston-pro-kids",
+    "name": "P.R.O. Kids (Edmundston)",
+    "level": "Edmundston",
+    "category": "Recreation",
+    "amount": "Places in activities and financial or in-kind help. Amount not published",
+    "summary": "P.R.O. Kids matches children and teens up to 18 with organized recreation when there is a financial need. Supporters donate places, money, supplies, equipment or transportation.",
+    "note": "Help is first-come, first-served. Send your request at least 6 weeks before activity registration. The child cannot have another paid activity or other financial support.",
+    "requires": [
+      "nb",
+      "edmundston",
+      "child",
+      "edmundstonProKidsRoute"
+    ],
+    "eligibility": {
+      "mode": "all",
+      "items": [
+        "Your child is 18 or younger",
+        "You have lived in Edmundston for at least 90 days",
+        "There is a financial need, which can be temporary",
+        "Your child is not in another activity with a registration fee",
+        "No other person, group or aid program supports your child financially"
+      ],
+      "note": "Non-residents aged 4 to 18 can contact PRO Kids about help through other groups."
+    },
+    "applyText": "Apply to P.R.O. Kids",
+    "applyUrl": "https://projeunesseedmundston.ca/fr/demandes",
+    "source": "https://edmundston.ca/en/services/recreation-sports/pro-kids",
+    "detail": {
+      "aboutList": {
+        "lead": "What it can provide:",
+        "items": [
+          "A donated place in a program.",
+          "Financial or in-kind help.",
+          "Supplies, equipment or transportation."
+        ]
+      },
+      "steps": [
+        "Ask the activity organizer about the activity first.",
+        "Contact your references before naming them on the form.",
+        "Send the online or PDF form at least 6 weeks before registration opens.",
+        "Allow 4 to 6 weeks for review."
+      ],
+      "documents": [],
+      "tips": [
+        "Registration opens: spring activities in November, summer in February, fall in May, winter in September."
+      ],
+      "phone": "506-739-2104"
+    }
+  },
+  {
+    "id": "bathurst-flexgo-plus",
+    "name": "FlexGo Plus adapted transit (Bathurst)",
+    "level": "Bathurst",
+    "category": "Transit",
+    "amount": "Adult fare $5.00; 10 rides $45; monthly pass $100",
+    "summary": "Shared door-to-door rides in the Bathurst area for people whose disability stops them from using public transit. You must register and be approved first.",
+    "note": "The page gives two schedules: Monday to Saturday, and Monday to Friday 6 a.m. to 6 p.m. Confirm Saturday service. Book by 6 p.m. the day before.",
+    "requires": [
+      "nb",
+      "bathurst",
+      "transitBarrier"
+    ],
+    "eligibility": {
+      "mode": "all",
+      "items": [
+        "You have a lasting, significant physical, organic, visual, intellectual or psychological impairment",
+        "It limits you so much that you cannot use public transit"
+      ],
+      "note": "FlexGo reviews your application and tells you the decision."
+    },
+    "applyText": "Get the paratransit form",
+    "applyUrl": "https://flexgobus.com/en/bathurst/flexgo-plus-2/",
+    "source": "https://flexgobus.com/en/bathurst/flexgo-plus-2/",
+    "detail": {
+      "aboutList": {
+        "lead": "What you get:",
+        "items": [
+          "Rides from the accessible outside door where you leave to the accessible outside door where you arrive.",
+          "Students, children and people 65 or older pay $4.00 a ride; age 5 and under ride free."
+        ]
+      },
+      "steps": [
+        "Fill in the paratransit form.",
+        "Email it to info@flexgobus.com or mail it to 36 Court Street, Suite 102, Edmundston, E3V 1S3.",
+        "Wait for FlexGo to tell you the decision.",
+        "Book by 6 p.m. the day before: online, in the app or at 866-355-3539."
+      ],
+      "documents": [
+        "FlexGo Plus paratransit form"
+      ],
+      "tips": [
+        "Rides are usually shared, so times may vary.",
+        "Paying cash? Bring the exact amount. No change is given.",
+        "These are FlexGo's posted fares. The rates page does not list adapted rides separately."
+      ],
+      "phone": "866-355-3539"
+    }
+  },
+  {
+    "id": "edmundston-flexgo-plus",
+    "name": "FlexGo Plus adapted transit (Edmundston)",
+    "level": "Edmundston",
+    "category": "Transit",
+    "amount": "Adult fare $5.00; 10 rides $45; monthly pass $100",
+    "summary": "Shared door-to-door rides in the Edmundston area for people whose disability stops them from using public transit. You must register and be approved first.",
+    "note": "Rides run Monday to Friday, 6 a.m. to 6 p.m. Book at least 24 hours before you leave.",
+    "requires": [
+      "nb",
+      "edmundston",
+      "transitBarrier"
+    ],
+    "eligibility": {
+      "mode": "all",
+      "items": [
+        "You have a lasting, significant physical, organic, visual, intellectual or psychological impairment",
+        "It limits you so much that you cannot use public transit"
+      ],
+      "note": "FlexGo reviews your application and tells you the decision."
+    },
+    "applyText": "Get the paratransit form",
+    "applyUrl": "https://flexgobus.com/en/edmundston/flexgo-plus/",
+    "source": "https://flexgobus.com/en/edmundston/flexgo-plus/",
+    "detail": {
+      "aboutList": {
+        "lead": "What you get:",
+        "items": [
+          "Rides from the accessible outside door where you leave to the accessible outside door where you arrive.",
+          "Students, children and people 65 or older pay $4.00 a ride; age 5 and under ride free."
+        ]
+      },
+      "steps": [
+        "Fill in the paratransit form.",
+        "Email it to info@flexgobus.com or mail it to 36 Court Street, Edmundston, E3V 1S3. The page shows Suite 102 for mail.",
+        "Wait for FlexGo to tell you the decision.",
+        "Book at least 24 hours ahead: online, in the app or at 866-355-3539."
+      ],
+      "documents": [
+        "FlexGo Plus paratransit form"
+      ],
+      "tips": [
+        "Rides are usually shared, so times may vary.",
+        "Paying cash? Bring the exact amount. No change is given.",
+        "These are FlexGo's posted fares. The rates page does not list adapted rides separately."
+      ],
+      "phone": "866-355-3539"
+    }
+  },
+  {
+    "id": "riverview-pro-kids",
+    "name": "Riverview P.R.O. Kids",
+    "level": "Riverview",
+    "category": "Recreation",
+    "amount": "Pays organizations directly. Amount not published",
+    "summary": "A Town of Riverview program that helps children who live in Riverview take part in recreation. It pays the organization directly.",
+    "note": "It never pays you back for fees you already paid. The child cannot be in another paid program that season. The amount and ages are not published.",
+    "requires": [
+      "nb",
+      "riverview",
+      "child",
+      "riverviewProKidsRoute"
+    ],
+    "eligibility": {
+      "mode": "all",
+      "items": [
+        "Your child lives in Riverview",
+        "Your child is not in another paid program that season",
+        "You give 2 references who are not family, or your Canada Child Benefit notice"
+      ],
+      "note": "Call the Town about any other rules."
+    },
+    "applyText": "See Riverview P.R.O. Kids",
+    "applyUrl": "https://www.townofriverview.ca/parks-and-recreation/riverview-pro-kids",
+    "source": "https://www.townofriverview.ca/parks-and-recreation/riverview-pro-kids",
+    "detail": {
+      "aboutList": {
+        "lead": "Application windows:",
+        "items": [
+          "Spring: February.",
+          "Summer: April to May.",
+          "Fall: July to August.",
+          "Winter: October 15 to November."
+        ]
+      },
+      "steps": [
+        "Gather 2 non-family references or your Canada Child Benefit notice.",
+        "Apply during the window for your season."
+      ],
+      "documents": [
+        "2 references who are not family, or a Canada Child Benefit notice"
+      ],
+      "tips": [
+        "Ask about the program at 506-387-2028."
+      ],
+      "phone": "506-387-2028"
+    }
+  },
+  {
+    "id": "sydney-cbrm-low-income-tax-exemption",
+    "name": "CBRM low-income property tax exemption",
+    "level": "Sydney",
+    "category": "Tax",
+    "amount": "Up to $300 a year off municipal property tax",
+    "summary": "Cape Breton Regional Municipality homeowners in all its communities, including Sydney and Glace Bay, with household income under $41,664 can apply for a tax reduction.",
+    "note": "The 2026 form must be sworn or affirmed and sent in by December 31, 2026. Apply again each year. No back-dated exemptions. 2027 figures are not published.",
+    "requires": [
+      "ns",
+      "sydneyArea",
+      "sydneyCbrmLowIncomeTaxExemptionRoute"
+    ],
+    "eligibility": {
+      "mode": "all",
+      "items": [
+        "You are a permanent CBRM resident",
+        "You have legal title to the property",
+        "It is your primary residence and is assessed in your name",
+        "Total household income is under $41,664"
+      ],
+      "note": "Not eligible: seasonal, vacation or income property, open by-law infractions, or certain liens owed to the Municipality."
+    },
+    "applyText": "Get the application form",
+    "applyUrl": "https://cbrm.ns.ca/wp-content/uploads/2026/07/Low-Income-Municipal-Tax-Exemption-Application.pdf",
+    "source": "https://cbrm.ns.ca/wp-content/uploads/2026/07/Low-Income-Municipal-Tax-Exemption-Application.pdf",
+    "detail": {
+      "aboutList": {
+        "lead": "What to know:",
+        "items": [
+          "The maximum is $300 a year and never more than the year's taxes.",
+          "The form asks for each household member's taxable income (line 26000)."
+        ]
+      },
+      "steps": [
+        "Get the Notice of Assessment for every person living in the home.",
+        "Fill in the form and swear or affirm it.",
+        "Send it by December 31, 2026 to 320 Esplanade, Sydney, or taxbill@cbrm.ns.ca."
+      ],
+      "documents": [
+        "Last year's CRA Notice of Assessment for each household member"
+      ],
+      "tips": [
+        "Tax returns and T4 slips are not accepted.",
+        "A missing Notice of Assessment makes the application ineligible."
+      ],
+      "phone": "902-563-5025"
+    }
+  },
+  {
+    "id": "sydney-access-a-bus",
+    "name": "Transit Cape Breton Access-A-Bus",
+    "level": "Sydney",
+    "category": "Transit",
+    "amount": "$1.75 to $6.50 one way; monthly pass $66",
+    "summary": "Specialized transit for Cape Breton Regional Municipality residents who cannot use the regular buses, including in Sydney and Glace Bay. You must register.",
+    "note": "The page does not say what proof you need or how long registration takes. Ask when you call.",
+    "requires": [
+      "ns",
+      "sydneyArea",
+      "transitBarrier"
+    ],
+    "eligibility": {
+      "mode": "all",
+      "items": [
+        "You live in the CBRM",
+        "You are unable to use the regular transit system",
+        "You are registered for the service"
+      ],
+      "note": ""
+    },
+    "applyText": "See Access-A-Bus",
+    "applyUrl": "https://cbrm.ns.ca/transportation/transit-cape-breton/access-a-bus/",
+    "source": "https://cbrm.ns.ca/transportation/transit-cape-breton/access-a-bus/",
+    "detail": {
+      "aboutList": {
+        "lead": "Fares and hours:",
+        "items": [
+          "$1.75 under 15 km, $3.50 for 15 to 30 km, $5.25 for 30 to 45 km.",
+          "The most for a one-way trip is $6.50, and a monthly pass is $66.00.",
+          "Monday to Saturday 7 a.m. to 10 p.m., Sunday 9 a.m. to 7 p.m.",
+          "For medical visits, shopping, work, recreation and social outings."
+        ]
+      },
+      "steps": [
+        "Call or email the municipality's information line: 311CBRM@cbrm.ns.ca.",
+        "Ask how to register.",
+        "Book your rides once you are registered."
+      ],
+      "documents": [],
+      "tips": [],
+      "phone": "902-563-2276"
+    }
+  },
+  {
+    "id": "kentville-property-tax-exemption",
+    "name": "Kentville targeted income property tax exemption",
+    "level": "Kentville",
+    "category": "Tax",
+    "amount": "$650 or $450 a year off municipal property tax",
+    "summary": "Tax relief on your main home in Kentville if your total household income is $37,000 or less.",
+    "note": "Apply every year by July 31. The 2026 date has passed. Amounts and income limits are adjusted each year. It does not cover area rates, interest or other charges.",
+    "requires": [
+      "ns",
+      "kentville",
+      "kentvillePropertyTaxExemptionRoute"
+    ],
+    "eligibility": {
+      "mode": "all",
+      "items": [
+        "You are a permanent resident of Kentville",
+        "You own and live in the property as your main home",
+        "You are responsible for its property taxes",
+        "Household gross income is $37,000 or less",
+        "You are up to date on any Town payment plan"
+      ],
+      "note": "One exemption per household a year; seasonal, rental and commercial properties do not count."
+    },
+    "applyText": "See the policy",
+    "applyUrl": "https://kentville.ca/sites/default/files/town-files/2026-03/Policy%20110%20-%20Targeted%20Income%20Property%20Tax%20Exemption.pdf",
+    "source": "https://kentville.ca/sites/default/files/town-files/2026-03/Policy%20110%20-%20Targeted%20Income%20Property%20Tax%20Exemption.pdf",
+    "detail": {
+      "aboutList": {
+        "lead": "Amounts by last year's household income:",
+        "items": [
+          "$0 to $25,000: $650.",
+          "$25,001 to $37,000: $450.",
+          "The credit goes on your final tax bill and cannot be more than the taxes owing."
+        ]
+      },
+      "steps": [
+        "Get the Town's application form.",
+        "Attach a Notice of Assessment for every household member.",
+        "Submit it by July 31 of the tax year."
+      ],
+      "documents": [
+        "CRA Notice of Assessment for all household members"
+      ],
+      "tips": [
+        "Some veterans' allowances and pensions do not count as income."
+      ]
+    }
+  },
+  {
+    "id": "kentville-spike-fund",
+    "name": "The Spike Fund (Kentville)",
+    "level": "Kentville",
+    "category": "Recreation",
+    "amount": "Grant for a recreation program. Amount not published",
+    "summary": "The Town's Spike Fund gives grants to people in Kentville and the areas it serves who need financial help to join a recreation program.",
+    "note": "The page does not publish the amount, deadlines, income rules or documents.",
+    "requires": [
+      "ns",
+      "kentville",
+      "kentvilleSpikeFundRoute"
+    ],
+    "eligibility": {
+      "mode": "all",
+      "items": [
+        "You live in Kentville or an area Kentville serves",
+        "You need financial support to join a recreation program"
+      ],
+      "note": "The page does not set an income limit or age rule."
+    },
+    "applyText": "See The Spike Fund",
+    "applyUrl": "https://kentville.ca/spikefund",
+    "source": "https://kentville.ca/spikefund",
+    "detail": {
+      "aboutList": {
+        "lead": "About the fund:",
+        "items": [
+          "Recreation means any activity you do for enjoyment when you are not working.",
+          "The page also links to Jumpstart and KidSport applications for other funding."
+        ]
+      },
+      "steps": [
+        "Open the Spike Fund page.",
+        "Complete the application on the page, or email the Town from its contact link."
+      ],
+      "documents": [],
+      "tips": []
+    }
+  },
+  {
+    "id": "truro-low-income-tax-exemption",
+    "name": "Truro low-income property tax exemption",
+    "level": "Truro",
+    "category": "Tax",
+    "amount": "$350 credit on property tax for 2026-27",
+    "summary": "A $350 credit on the property tax account for Town of Truro homeowners with low household income.",
+    "note": "The two official pages disagree: the policy says income of $32,982 or less, the web page says $32,918. The 2026-27 deadline, November 30, has passed.",
+    "requires": [
+      "ns",
+      "truro",
+      "truroLowIncomeTaxExemptionRoute"
+    ],
+    "eligibility": {
+      "mode": "all",
+      "items": [
+        "The property in Truro is your main residence",
+        "You own the property",
+        "Total household income last year: $32,982 or less (policy) or $32,918 or less (web page)",
+        "You give proof of income"
+      ],
+      "note": "The credit cannot be more than the tax owed, and amounts are adjusted each year."
+    },
+    "applyText": "See the Truro tax exemption",
+    "applyUrl": "https://truro.ca/low-income-property-tax-exemption.html",
+    "source": "https://truro.ca/low-income-property-tax-exemption.html",
+    "detail": {
+      "aboutList": {
+        "lead": "How it works:",
+        "items": [
+          "The Town credits your tax account; it does not pay you directly.",
+          "The policy sets the deadline at November 30 of the fiscal year."
+        ]
+      },
+      "steps": [
+        "Get the form online, at Town Hall (695 Prince Street) or by mail from 902-895-4484.",
+        "Attach your most recent Notice of Assessment.",
+        "Email or hand in the form by November 30."
+      ],
+      "documents": [
+        "Most recent Notice of Assessment as proof of income"
+      ],
+      "tips": [
+        "The Town cannot process an application without proof of income."
+      ],
+      "phone": "902-895-4484"
+    }
+  },
+  {
+    "id": "truro-community-action-fund",
+    "name": "Community Action Fund (Truro and Colchester County)",
+    "level": "Truro",
+    "category": "Recreation",
+    "amount": "Up to $200 a year toward a recreation activity",
+    "summary": "Helps people of all ages in the Town of Truro and Colchester County who need financial help to join a recreation activity.",
+    "note": "Only if you do not qualify for other funding, such as KidSport or Jumpstart, because of the activity or your age. Deadlines: January 1, March 1, June 1, September 1 and November 1.",
+    "requires": [
+      "ns",
+      "truro",
+      "truroCommunityActionFundRoute"
+    ],
+    "eligibility": {
+      "mode": "all",
+      "items": [
+        "You live in the Town of Truro or Colchester County",
+        "You need financial help to take part",
+        "You do not qualify for other funding programs for this activity or age"
+      ],
+      "note": "One application per activity per person each calendar year."
+    },
+    "applyText": "See the Community Action Fund",
+    "applyUrl": "https://truro.ca/sport-and-recreation-grants.html",
+    "source": "https://truro.ca/sport-and-recreation-grants.html",
+    "detail": {
+      "aboutList": {
+        "lead": "What to know:",
+        "items": [
+          "You can ask for no more than $200 a year.",
+          "It is run with the United Way of Colchester, the Town and the County."
+        ]
+      },
+      "steps": [
+        "Check whether KidSport, Jumpstart or another fund covers you first.",
+        "Fill in the Community Action Fund application on the page.",
+        "Send it before the next deadline."
+      ],
+      "documents": [
+        "Community Action Fund application form"
+      ],
+      "tips": [
+        "The page links a 2026 application form. Check for a newer one in 2027."
+      ]
+    }
+  },
+  {
+    "id": "wolfville-low-income-tax-exemption",
+    "name": "Wolfville low-income property tax exemption",
+    "level": "Wolfville",
+    "category": "Tax",
+    "amount": "Up to $1,083 off your final property tax bill",
+    "summary": "Partial tax relief on your main home for Wolfville property owners with family household income of $48,750 or less.",
+    "note": "These figures are for April 1, 2026 to March 31, 2027. The application deadline, July 31, 2026, has passed. Forms come out in mid-April each year.",
+    "requires": [
+      "ns",
+      "wolfville",
+      "wolfvilleLowIncomeTaxExemptionRoute"
+    ],
+    "eligibility": {
+      "mode": "all",
+      "items": [
+        "You are the registered owner of the property",
+        "You live there as your primary residence",
+        "Family members living in the home have combined income of $48,750 or less"
+      ],
+      "note": ""
+    },
+    "applyText": "See the Wolfville exemption",
+    "applyUrl": "https://wolfville.ca/town-hall/rates-and-finances/low-income-property-tax-exemption",
+    "source": "https://wolfville.ca/town-hall/rates-and-finances/low-income-property-tax-exemption",
+    "detail": {
+      "aboutList": {
+        "lead": "What to know:",
+        "items": [
+          "The maximum is $1,083 per property.",
+          "It is taken off the final tax bill in September."
+        ]
+      },
+      "steps": [
+        "Get the form online or at Town Hall, 359 Main Street, from mid-April.",
+        "Attach proof of household income (2025 Notice of Assessment for 2026-27).",
+        "Hand it in to Town Hall by July 31."
+      ],
+      "documents": [
+        "Application form",
+        "Notice of Assessment from the Canada Revenue Agency"
+      ],
+      "tips": [],
+      "phone": "902-542-3294"
+    }
+  },
+  {
+    "id": "wolfville-mudley-fund",
+    "name": "The Mudley Fund (Wolfville)",
+    "level": "Wolfville",
+    "category": "Recreation",
+    "amount": "Help for children to join activities. Amount not published",
+    "summary": "The Mudley Fund helps children and youth from the Town of Wolfville join sport, recreation and cultural activities by removing money barriers.",
+    "note": "The page does not publish the amount, income rules, ages, deadlines or documents.",
+    "requires": [
+      "ns",
+      "wolfville",
+      "child",
+      "wolfvilleMudleyFundRoute"
+    ],
+    "eligibility": {
+      "mode": "all",
+      "items": [
+        "The child or youth is from the Town of Wolfville",
+        "You need financial help to take part"
+      ],
+      "note": ""
+    },
+    "applyText": "See recreation financial assistance",
+    "applyUrl": "https://wolfville.ca/parks-and-recreation/recreation-programs/financial-assistance",
+    "source": "https://wolfville.ca/parks-and-recreation/recreation-programs/financial-assistance",
+    "detail": {
+      "aboutList": {
+        "lead": "About the fund:",
+        "items": [
+          "It covers sport, recreational and cultural activities.",
+          "The page also describes Canadian Tire Jumpstart, a separate charity program."
+        ]
+      },
+      "steps": [
+        "Contact the Town's Recreation Department using the email link on the page.",
+        "Ask how to apply for the Mudley Fund."
+      ],
+      "documents": [],
+      "tips": []
+    }
+  },
+  {
+    "id": "yarmouth-low-income-tax-exemption",
+    "name": "Yarmouth low-income property tax exemption",
+    "level": "Yarmouth",
+    "category": "Tax",
+    "amount": "$750, $350 or $200 off property tax, by income",
+    "summary": "For Yarmouth owners who live in a single-family home and have low household income.",
+    "note": "The 2026/27 deadline, August 7, 2026, has passed. Last year's taxes must be paid in full when you apply.",
+    "requires": [
+      "ns",
+      "yarmouth",
+      "yarmouthLowIncomeTaxExemptionRoute"
+    ],
+    "eligibility": {
+      "mode": "all",
+      "items": [
+        "You own a single-family home and it is your primary residence",
+        "Last year's taxes are paid in full",
+        "Household income for 2025 is under $39,000"
+      ],
+      "note": "The page does not say which amount applies at exactly $25,000 or $29,000."
+    },
+    "applyText": "See the Yarmouth exemption",
+    "applyUrl": "https://townofyarmouth.ca/2026-low-income-tax-exemption.html",
+    "source": "https://townofyarmouth.ca/2026-low-income-tax-exemption.html",
+    "detail": {
+      "aboutList": {
+        "lead": "Amounts by 2025 household income (line 15000):",
+        "items": [
+          "Less than $25,000: $750.",
+          "More than $25,000 and less than $29,000: $350.",
+          "More than $29,000 and less than $39,000: $200."
+        ]
+      },
+      "steps": [
+        "Get the application at Town Hall or from the Town's page.",
+        "Attach 2025 Notices of Assessment for everyone in the home.",
+        "Sign it as the owner and send it to 400 Main Street, Yarmouth, by the deadline."
+      ],
+      "documents": [
+        "2025 Notice of Assessment for you and everyone living in the home"
+      ],
+      "tips": [
+        "War Veterans Allowance and Pension Act income is left out."
+      ],
+      "phone": "902-742-2521 ext. 226"
+    }
+  },
+  {
+    "id": "amherst-low-income-tax-reduction",
+    "name": "Amherst low-income property tax reduction",
+    "level": "Amherst",
+    "category": "Tax",
+    "amount": "$450 credit on property tax",
+    "summary": "A property tax credit for Amherst residents who own and live in their home year-round and have low household income.",
+    "note": "Send it by September 30. The policy says both 'less than $32,000' and '$32,000 or less', so ask if your income is exactly $32,000. The credit cannot be more than your tax bill.",
+    "requires": [
+      "ns",
+      "amherst",
+      "amherstLowIncomeTaxReductionRoute"
+    ],
+    "eligibility": {
+      "mode": "all",
+      "items": [
+        "You live in Amherst and are assessed for the property",
+        "It is your primary residence, year-round",
+        "Household income for the year before is $32,000 or less",
+        "Last year's rates and taxes are paid in full, or you have a payment plan"
+      ],
+      "note": "With taxes in arrears, you need a signed Payment Arrangement and at least 12 payments in a row made."
+    },
+    "applyText": "See the policy",
+    "applyUrl": "https://www.amherst.ca/government/policies/financial-management/6642-03800-02-tax-reduction-policy/file.html",
+    "source": "https://www.amherst.ca/government/policies/financial-management/6642-03800-02-tax-reduction-policy/file.html",
+    "detail": {
+      "aboutList": {
+        "lead": "What to know:",
+        "items": [
+          "The credit is $450.",
+          "If your tax bill is less than $450, the credit equals the bill."
+        ]
+      },
+      "steps": [
+        "Get your Notice of Assessment for last year.",
+        "Make an affidavit (sworn statement) about your income.",
+        "Return both to the Town Office by September 30."
+      ],
+      "documents": [
+        "Notice of Assessment for the prior year",
+        "Affidavit about your income"
+      ],
+      "tips": [
+        "War Veterans Allowance and Pension Act payments are not counted."
+      ]
+    }
+  },
+  {
+    "id": "antigonish-low-income-tax-exemption",
+    "name": "Antigonish low-income property tax exemption",
+    "level": "Antigonish",
+    "category": "Tax",
+    "amount": "Up to $750, $500 or $250 off, by income",
+    "summary": "A property tax exemption for people who live in a home they own in the Town of Antigonish and have household income of $35,000 or less.",
+    "note": "The deadline was May 31, 2026 and has passed. The application needs a signature from a Commissioner of Oaths, Town Councillor or Notary Public.",
+    "requires": [
+      "ns",
+      "antigonish",
+      "antigonishLowIncomeTaxExemptionRoute"
+    ],
+    "eligibility": {
+      "mode": "all",
+      "items": [
+        "You own your home in the Town of Antigonish",
+        "You currently live in it",
+        "Annual household income is $35,000 or less"
+      ],
+      "note": ""
+    },
+    "applyText": "See the Antigonish exemption",
+    "applyUrl": "https://www.townofantigonish.ca/low-income-property-tax-support.html",
+    "source": "https://www.townofantigonish.ca/low-income-property-tax-support.html",
+    "detail": {
+      "aboutList": {
+        "lead": "Amounts by household income:",
+        "items": [
+          "$0 to $19,999: up to $750.",
+          "$20,000 to $28,999: up to $500.",
+          "$29,000 to $35,000: up to $250."
+        ]
+      },
+      "steps": [
+        "Get the application online or at Town Hall.",
+        "Attach your 2025 Notice of Assessment (for the 2026 round).",
+        "Get the form signed by a commissioner, councillor or notary.",
+        "Hand it in at Town Hall or the drop box at the front door by the deadline."
+      ],
+      "documents": [
+        "2025 Notice of Assessment",
+        "Application signed by a Commissioner of Oaths, Town Councillor or Notary Public"
+      ],
+      "tips": [],
+      "phone": "902-863-2351"
+    }
+  },
+  {
+    "id": "lunenburg-property-tax-relief",
+    "name": "Lunenburg low-income property tax relief",
+    "level": "Lunenburg",
+    "category": "Tax",
+    "amount": "$1,500, $750 or $375 off property tax, by income",
+    "summary": "Property tax relief on the main home of Town of Lunenburg residents with household income of $49,210 or less.",
+    "note": "Apply by September 30 each year. Late applications are not considered. Income limits change each year with Nova Scotia inflation.",
+    "requires": [
+      "ns",
+      "lunenburg",
+      "lunenburgPropertyTaxReliefRoute"
+    ],
+    "eligibility": {
+      "mode": "all",
+      "items": [
+        "It is your principal residence in the Town of Lunenburg",
+        "You are an assessed owner",
+        "Total household income last calendar year is $49,210 or less"
+      ],
+      "note": "One property per year; if several people own it, each eligible owner gets only their share."
+    },
+    "applyText": "See the policy",
+    "applyUrl": "https://townoflunenburg.ca/754-low-income-property-tax-relief/file.html",
+    "source": "https://townoflunenburg.ca/754-low-income-property-tax-relief/file.html",
+    "detail": {
+      "aboutList": {
+        "lead": "Amounts by household income:",
+        "items": [
+          "$37,532 or less: $1,500.",
+          "$37,533 to $43,371: $750.",
+          "$43,372 to $49,210: $375."
+        ]
+      },
+      "steps": [
+        "Get an application from the Town.",
+        "Attach all current income tax notices of assessment for your household.",
+        "Make sure the Town receives it by September 30."
+      ],
+      "documents": [
+        "Application form",
+        "Income tax notices of assessment confirming household income"
+      ],
+      "tips": []
+    }
+  },
+  {
+    "id": "new-glasgow-low-income-tax-exemption",
+    "name": "New Glasgow low-income property tax exemption",
+    "level": "New Glasgow",
+    "category": "Tax",
+    "amount": "$414 off property tax for 2026-2027",
+    "summary": "Town Council approved a $414 property tax exemption for 2026-2027 for owner-occupiers in New Glasgow with 2025 household income of $24,855 or less.",
+    "note": "The council minutes do not say how to apply or give a deadline. Ask the Town's tax office.",
+    "requires": [
+      "ns",
+      "newGlasgow",
+      "newGlasgowLowIncomeTaxExemptionRoute"
+    ],
+    "eligibility": {
+      "mode": "all",
+      "items": [
+        "Your property is taxable in the Town of New Glasgow",
+        "You live in it as your principal residence",
+        "Total 2025 income of your household, from all sources, is $24,855 or less"
+      ],
+      "note": "Income includes a spouse, partner and family living there, but not War Veterans Allowance."
+    },
+    "applyText": "Read the council minutes",
+    "applyUrl": "https://newglasgow.ca/town-council-meeting-minutes/2026-town-council-meeting-minutes/1232-april-20-2026-council-meeting-minutes/file.html",
+    "source": "https://newglasgow.ca/town-council-meeting-minutes/2026-town-council-meeting-minutes/1232-april-20-2026-council-meeting-minutes/file.html",
+    "detail": {
+      "aboutList": {
+        "lead": "From the April 20, 2026 council motion:",
+        "items": [
+          "The exemption is $414 for the 2026-2027 tax year.",
+          "It applies to the home you live in as your principal residence."
+        ]
+      },
+      "steps": [
+        "Call the Town's tax office at 902-755-8354.",
+        "Ask for the application, the deadline and what proof of income to bring."
+      ],
+      "documents": [],
+      "tips": [],
+      "phone": "902-755-8354"
+    }
+  },
+  {
+    "id": "durham-region-transit-assistance",
+    "name": "Transit Assistance Program (Durham Region Transit)",
+    "level": "Durham Region",
+    "category": "Transit",
+    "amount": "Unlimited Durham Region Transit for $53.76 a month",
+    "summary": "Cheaper bus travel for people on social assistance in Durham Region, including Ajax, Clarington, Oshawa, Pickering and Whitby.",
+    "note": "Only for Durham Region Transit buses. GO and TTC trips cost the regular fare. Once set up, it is valid for six months, then you renew.",
+    "requires": [
+      "on",
+      "ajaxArea",
+      "durhamRegionTransitAssistanceRoute"
+    ],
+    "eligibility": {
+      "mode": "all",
+      "items": [
+        "You currently get social assistance in Durham Region.",
+        "The Region names Ontario Works and the Ontario Disability Support Program (ODSP)."
+      ],
+      "note": ""
+    },
+    "applyText": "See the Transit Assistance Program",
+    "applyUrl": "https://www.durhamregiontransit.com/media/ludf115m/tap_information_july-2026.pdf",
+    "source": "https://www.durhamregiontransit.com/media/ludf115m/tap_information_july-2026.pdf",
+    "detail": {
+      "aboutList": {
+        "lead": "Two ways to pay:",
+        "items": [
+          "Pay as you go: pay for trips up to $53.76 (14 trips), then ride free for the rest of the month.",
+          "Or pay $53.76 up front for a monthly pass."
+        ]
+      },
+      "steps": [
+        "Bring your monthly social assistance statement to a PRESTO sale location listed on the sheet.",
+        "Sales spots include Oshawa Centre Guest Services and DRT Customer Service in Ajax.",
+        "Use a PRESTO card to load money or the pass.",
+        "Renew every six months."
+      ],
+      "documents": [
+        "Monthly social assistance statement",
+        "PRESTO card"
+      ],
+      "tips": [
+        "The program concession replaces any other fare discount on your PRESTO card."
+      ],
+      "phone": "1-866-247-0055"
+    }
+  },
+  {
+    "id": "durham-region-specialized-services",
+    "name": "Durham Region Transit Specialized Services",
+    "level": "Durham Region",
+    "category": "Transit",
+    "amount": "Specialized transit; a support person rides free with a card",
+    "summary": "Transit for people in Durham Region (Ajax, Clarington, Oshawa, Pickering, Whitby) whose disability stops them using regular buses for all or part of a trip.",
+    "note": "The fare amount is not on these pages. Income, age or one certain disability do not decide eligibility. A Support Person Card is valid for three years.",
+    "requires": [
+      "on",
+      "ajaxArea",
+      "transitBarrier"
+    ],
+    "eligibility": {
+      "mode": "any",
+      "items": [
+        "Your disability stops you using scheduled buses (unconditional).",
+        "A temporary disability stops you using them.",
+        "Barriers limit when you can use scheduled buses (conditional)."
+      ],
+      "note": "DRT may ask you to attend an interview or assessment."
+    },
+    "applyText": "See how to register",
+    "applyUrl": "https://www.durhamregiontransit.com/en/routes-and-schedules/registration-and-forms.aspx",
+    "source": "https://www.durhamregiontransit.com/en/routes-and-schedules/registration-and-forms.aspx",
+    "detail": {
+      "aboutList": {
+        "lead": "What you can get:",
+        "items": [
+          "Specialized transit for trips you cannot make on regular buses.",
+          "A Support Person Card: you pay your fare and your support person rides free."
+        ]
+      },
+      "steps": [
+        "Check the eligibility rules.",
+        "Fill in the Specialized Services Application and Information Package.",
+        "Send it by mail or fax to Specialized Services, 110 Westney Road South, Ajax.",
+        "DRT reviews complete applications within 14 days and answers by mail."
+      ],
+      "documents": [
+        "Specialized Services Application and Information Package"
+      ],
+      "tips": [
+        "Incomplete applications are sent back.",
+        "You have 30 days to appeal a refusal."
+      ],
+      "phone": "1-866-247-0055"
+    }
+  },
+  {
+    "id": "ajax-recreation-financial-assistance",
+    "name": "Ajax Recreation Financial Assistance",
+    "level": "Ajax",
+    "category": "Recreation",
+    "amount": "34% off (income) or 50% off (Ontario Works or ODSP) eligible programs",
+    "summary": "Lower fees for Ajax recreation programs: 34% off based on household income, or 50% off if you get Ontario Works or ODSP. Approved residents can also get a free FAIR pass.",
+    "note": "The page says you may be eligible. It does not publish the income limit. Discounts cannot be combined; the highest one applies.",
+    "requires": [
+      "on",
+      "ajax",
+      "ajaxRecreationFinancialAssistanceRoute"
+    ],
+    "eligibility": {
+      "mode": "any",
+      "items": [
+        "Ajax resident with an annual household income that qualifies (limit not published).",
+        "Ajax resident getting Ontario Works or ODSP income support."
+      ],
+      "note": "Get approval before you register, so the discount applies."
+    },
+    "applyText": "See Ajax financial assistance",
+    "applyUrl": "https://www.ajax.ca/en/play-and-discover/recreation-financial-assistance.aspx",
+    "source": "https://www.ajax.ca/en/play-and-discover/recreation-financial-assistance.aspx",
+    "detail": {
+      "aboutList": {
+        "lead": "What the help includes:",
+        "items": [
+          "34% off eligible programs, based on household income.",
+          "50% off for people getting Ontario Works or ODSP.",
+          "FAIR pass: free set public skate, swim and drop-in sports, one week every quarter."
+        ]
+      },
+      "steps": [
+        "Fill in the Financial Assistance Application Form.",
+        "Income route: add a Notice of Assessment for each adult.",
+        "Social assistance route: add proof of residency and one proof of support.",
+        "Wait for approval before you register."
+      ],
+      "documents": [
+        "Proof of Ajax residency",
+        "Income route: Notice of Assessment for each adult",
+        "Income route: Canada Child Tax Benefit statement if listing children",
+        "Assistance route: one of Drug Benefit card, CRA screenshot, Region approval letter or CPP disability proof"
+      ],
+      "tips": [
+        "Each May 1, the previous year's tax and child benefit papers are needed."
+      ]
+    }
+  },
+  {
+    "id": "ajax-snow-removal-program",
+    "name": "Ajax Snow Removal Program for Seniors and Qualified Residents",
+    "level": "Ajax",
+    "category": "Daily living supports",
+    "amount": "Paid service: $360.70 or $41.13 with tax; price changes January 1, 2027",
+    "summary": "Town snow removal for Ajax homes where the person is over 65 or cannot clear snow because of a physical disability. You pay a fee.",
+    "note": "The 2026-27 form gives no closing date. It says the price changes on January 1, 2027; the new price is not published. No refunds after January 1, 2027. Not for rental tenants.",
+    "requires": [
+      "on",
+      "ajax",
+      "ajaxSnowRemovalProgramRoute"
+    ],
+    "eligibility": {
+      "mode": "any",
+      "items": [
+        "You are over 65 and no able-bodied person under 65 lives at the address.",
+        "A doctor's note shows a physical disability stops you clearing snow."
+      ],
+      "note": "A doctor's note is needed every year unless it shows a permanent disability or you are 65 or older."
+    },
+    "applyText": "Open the Ajax snow form",
+    "applyUrl": "https://ajax.ca/wp-content/uploads/2026/03/Senior-Snow-Application-Form-2026-2027.pdf",
+    "source": "https://ajax.ca/wp-content/uploads/2026/03/Senior-Snow-Application-Form-2026-2027.pdf",
+    "detail": {
+      "aboutList": {
+        "lead": "Choose a service level:",
+        "items": [
+          "$360.70: driveway, windrow, city sidewalk and path to one door.",
+          "$41.13: windrow and city sidewalk only.",
+          "Service starts after more than 5 cm of snow, 24 hours after it stops."
+        ]
+      },
+      "steps": [
+        "Fill in the 2026-2027 application and choose a level.",
+        "Add a doctor's note if you apply because of a disability.",
+        "Mail or drop it at 65 Harwood Avenue South, or email Operations@ajax.ca (credit card only).",
+        "Staff contact you to review the terms. Service begins seven days after processing."
+      ],
+      "documents": [
+        "Application form",
+        "Doctor's note, if applying because of a disability"
+      ],
+      "tips": [
+        "You must accept a liability waiver to join.",
+        "No service for freezing rain. The town does not sand or salt."
+      ],
+      "phone": "905-683-2951"
+    }
+  },
+  {
+    "id": "clarington-fee-assistance",
+    "name": "Clarington Fee Assistance and Inclusion Support",
+    "level": "Clarington",
+    "category": "Recreation",
+    "amount": "$300 per person, or $200 just over the income limit",
+    "summary": "Credit for Clarington recreation for low-income residents and people on Ontario Works or ODSP. Participants with support needs can also ask for inclusion staff at no extra cost.",
+    "note": "Apply at least 15 business days before you register. No help for registrations made before approval. The credit lasts one year. Inclusion support is not guaranteed.",
+    "requires": [
+      "on",
+      "clarington",
+      "claringtonFeeAssistanceRoute"
+    ],
+    "eligibility": {
+      "mode": "any",
+      "items": [
+        "You live in Clarington and get Ontario Works or ODSP.",
+        "Household after-tax income meets the cut-off: 1 person $22,361; 4 people $42,278.",
+        "Within 25% over the cut-off: $200 instead of $300.",
+        "You are in Canada under the Canada-Ukraine emergency travel program."
+      ],
+      "note": "Materials and supplies are not covered."
+    },
+    "applyText": "Apply for Clarington fee assistance",
+    "applyUrl": "https://www.clarington.net/parks-and-recreation/financial-assistance/",
+    "source": "https://www.clarington.net/parks-and-recreation/financial-assistance/",
+    "detail": {
+      "aboutList": {
+        "lead": "Two kinds of help:",
+        "items": [
+          "Fee Assistance: credit toward registered programs or memberships.",
+          "Inclusion Support: staff help in registered programs, if approved and available.",
+          "Drop-ins have no inclusion staff, but your own support person attends free."
+        ]
+      },
+      "steps": [
+        "Gather one proof of income and one proof of Clarington address.",
+        "Fill in the Fee Assistance Program application form.",
+        "Send it at least 15 business days before you want to register.",
+        "For inclusion support, register at www.clarington.net/InclusionSupport."
+      ],
+      "documents": [
+        "One proof of income or eligibility, such as GST credit notice, child benefit, Ontario Works or ODSP statement",
+        "One proof of address, such as driver's licence, utility bill or lease"
+      ],
+      "tips": [
+        "Documents must be from the current tax year. Ontario Works and ODSP statements must be from this month."
+      ],
+      "phone": "905-623-3379 ext. 2552"
+    }
+  },
+  {
+    "id": "oshawa-recreation-access-assistance",
+    "name": "Oshawa Recreation Access (R.A.M.P.) and Fee Assistance",
+    "level": "Oshawa",
+    "category": "Recreation",
+    "amount": "Free basic membership with R.A.M.P.; 35% or 50% off with fee help",
+    "summary": "Two Oshawa programs: R.A.M.P. for residents with a permanent disability, and fee assistance for families with lower income.",
+    "note": "Fee assistance: up to $150 off per person per program session, renewed yearly, and not combined with other discounts. A R.A.M.P. reference check can take two weeks.",
+    "requires": [
+      "on",
+      "oshawa",
+      "oshawaRecreationAccessAssistanceRoute"
+    ],
+    "eligibility": {
+      "mode": "any",
+      "items": [
+        "R.A.M.P.: Oshawa resident with a permanent disability.",
+        "Automatic R.A.M.P. proof: ODSP, CPP disability, CNIB, Access 2 or Disability Travel Card.",
+        "Without those, two professional references are needed.",
+        "Fee assistance: gross family income no more than 25% above the cut-off (1 person $34,348)."
+      ],
+      "note": "A caregiver who only supports the participant comes at no extra cost."
+    },
+    "applyText": "Apply for Oshawa recreation help",
+    "applyUrl": "https://www.oshawa.ca/explore-play/recreation/assistance-and-support",
+    "source": "https://www.oshawa.ca/explore-play/recreation/assistance-and-support",
+    "detail": {
+      "aboutList": {
+        "lead": "What you can get:",
+        "items": [
+          "RAMP: free annual Level 1 swim, skate and walk membership.",
+          "RAMP: 35% off fitness admission, Level 2 memberships and many programs.",
+          "Fee help: 50% off below the cut-off (1 person $27,478), 35% off up to 25% above.",
+          "RAMP through ODSP can also cover a spouse and children 17 and under."
+        ]
+      },
+      "steps": [
+        "Pick the program that fits you.",
+        "Fill in the online or paper application.",
+        "Add proof: disability proof or references, or proof of address and income.",
+        "Wait for a reply, then register and pay the rest."
+      ],
+      "documents": [
+        "R.A.M.P.: card or benefit proof, or two professional references",
+        "Fee help: proof of Oshawa address",
+        "Fee help: recent proof of family income, such as a Notice of Assessment"
+      ],
+      "tips": [
+        "Grade 5 students in Oshawa also get a free Action Pass."
+      ],
+      "phone": "905-436-3311"
+    }
+  },
+  {
+    "id": "oshawa-snow-clearing-assistance",
+    "name": "Oshawa Snow Clearing Assistance Program",
+    "level": "Oshawa",
+    "category": "Daily living supports",
+    "amount": "City sidewalk and driveway windrow clearing; fee not stated",
+    "summary": "Help clearing City sidewalks and the snow ridge at the end of the driveway for Oshawa residents 65+ or with a disability.",
+    "note": "The 2026 application period ended December 18, 2026. Later applications are reviewed case by case. Renew every year. The page does not state a fee.",
+    "requires": [
+      "on",
+      "oshawa",
+      "oshawaSnowClearingAssistanceRoute"
+    ],
+    "eligibility": {
+      "mode": "all",
+      "items": [
+        "You live in the single family home on the application.",
+        "No person without a disability under 65 lives there.",
+        "You are 65 or older, or have a disability, with proof."
+      ],
+      "note": ""
+    },
+    "applyText": "See Oshawa snow clearing help",
+    "applyUrl": "https://www.oshawa.ca/getting-around/snow-clearing/snow-clearing-help/",
+    "source": "https://www.oshawa.ca/getting-around/snow-clearing/snow-clearing-help/",
+    "detail": {
+      "aboutList": {
+        "lead": "What is covered:",
+        "items": [
+          "City sidewalks, including salting.",
+          "The driveway windrow only, when it is at least 20 cm high.",
+          "Not private walkways or the rest of the driveway."
+        ]
+      },
+      "steps": [
+        "Fill in the online application.",
+        "Attach proof of age or disability.",
+        "Call Service Oshawa if you apply after December 18.",
+        "Keep your house number lit and visible."
+      ],
+      "documents": [
+        "Proof of age or disability, such as ODSP receipt, CPP disability card, parking permit or doctor's note"
+      ],
+      "tips": [
+        "If you often need to leave home for appointments, also plan your own snow clearing."
+      ],
+      "phone": "905-436-3311"
+    }
+  },
+  {
+    "id": "oshawa-property-tax-grant",
+    "name": "Oshawa Low-Income Senior and Disability Property Tax Grant",
+    "level": "Oshawa",
+    "category": "Tax",
+    "amount": "A grant off your property taxes (amount not published)",
+    "summary": "Oshawa homeowners who get ODSP, or are 65+ and get the Guaranteed Income Supplement (GIS), can apply for a property tax grant.",
+    "note": "Apply between January 1 and April 30 each year. One grant per household. It comes off your tax bill, not as a cheque. The page does not give the amount.",
+    "requires": [
+      "on",
+      "oshawa",
+      "homeowner",
+      "oshawaPropertyTaxGrantRoute"
+    ],
+    "eligibility": {
+      "mode": "any",
+      "items": [
+        "You own your home and get ODSP.",
+        "You own your home, get GIS and were 65 before December 31. The page also names spouses."
+      ],
+      "note": "You must have lived in the property for at least one year before December 31."
+    },
+    "applyText": "See Oshawa tax rebates",
+    "applyUrl": "https://www.oshawa.ca/living-here/property-taxes/tax-rebates-and-reductions/",
+    "source": "https://www.oshawa.ca/living-here/property-taxes/tax-rebates-and-reductions/",
+    "detail": {
+      "aboutList": {
+        "lead": "About the grant:",
+        "items": [
+          "It reduces the property tax you owe.",
+          "Only applications that meet all rules are processed."
+        ]
+      },
+      "steps": [
+        "Wait for the application period, January 1 to April 30.",
+        "Fill in the Tax Grant Application online or at City Hall.",
+        "Contact Taxation Services with questions."
+      ],
+      "documents": [],
+      "tips": [],
+      "phone": "905-436-3311"
+    }
+  },
+  {
+    "id": "pickering-recreation-financial-assistance",
+    "name": "Pickering Recreation Financial Assistance",
+    "level": "Pickering",
+    "category": "Recreation",
+    "amount": "Help with program and membership fees (amount not published)",
+    "summary": "Financial help for low-income Pickering residents who want to join City recreation programs or buy memberships.",
+    "note": "The page does not publish the amount or an income limit. Help depends on financial need.",
+    "requires": [
+      "on",
+      "pickering",
+      "pickeringRecreationFinancialAssistanceRoute"
+    ],
+    "eligibility": {
+      "mode": "all",
+      "items": [
+        "You live in Pickering.",
+        "You have financial need. Residents on ODSP or Ontario Works can get help."
+      ],
+      "note": ""
+    },
+    "applyText": "See Pickering financial assistance",
+    "applyUrl": "https://www.pickering.ca/en/living/FinancialAssistance.aspx",
+    "source": "https://www.pickering.ca/en/living/FinancialAssistance.aspx",
+    "detail": {
+      "aboutList": {
+        "lead": "How it works:",
+        "items": [
+          "For City recreation programs and memberships.",
+          "ODSP and Ontario Works clients can bring their details to the Registration Desk."
+        ]
+      },
+      "steps": [
+        "Get your latest income tax notice or notice of assessment.",
+        "If you get ODSP or Ontario Works, bring details to the Registration Desk.",
+        "Or contact Registration by phone or email."
+      ],
+      "documents": [
+        "Most recent income tax notice or notice of assessment"
+      ],
+      "tips": [],
+      "phone": "905-420-4621"
+    }
+  },
+  {
+    "id": "pickering-snow-clearing-program",
+    "name": "Pickering Snow Clearing for Seniors and Persons with Disabilities",
+    "level": "Pickering",
+    "category": "Daily living supports",
+    "amount": "Free with GAINS or GIS; otherwise $128.82 to $240.69",
+    "summary": "Winter snow clearing for Pickering homeowners over 65, or with a permanent physical or cognitive disability. Fee depends on net income.",
+    "note": "Registration for 2026-27 closed October 16, 2026. Late applications are accepted only if there is still space. Net income over $199,900 is not eligible.",
+    "requires": [
+      "on",
+      "pickering",
+      "homeowner",
+      "pickeringSnowClearingProgramRoute"
+    ],
+    "eligibility": {
+      "mode": "all",
+      "items": [
+        "You live in urban Pickering, or Brougham, Claremont, Greenwood or Whitevale.",
+        "You are over 65, or have a permanent disability with medical proof.",
+        "No one aged 18 to 65 lives there, unless they have a permanent disability.",
+        "You are the registered owner, live there, and property taxes are in good standing."
+      ],
+      "note": "For a single dwelling on a municipal street, with no absence longer than two weeks in a row."
+    },
+    "applyText": "See Pickering snow clearing",
+    "applyUrl": "https://www.pickering.ca/property-roads-safety/parking-roads-and-driveways/snow-removal-and-clearing/seniors-and-persons-with-disabilities-snow-clearing/",
+    "source": "https://www.pickering.ca/property-roads-safety/parking-roads-and-driveways/snow-removal-and-clearing/seniors-and-persons-with-disabilities-snow-clearing/",
+    "detail": {
+      "aboutList": {
+        "lead": "Season and fees:",
+        "items": [
+          "Program runs November 1, 2026 to April 30, 2027.",
+          "Free with GAINS or GIS; income under $90,997: $128.82.",
+          "Income $90,997 to $148,065: $186.45; up to $199,900: $240.69.",
+          "Up to 750 households; disability applicants get priority."
+        ]
+      },
+      "steps": [
+        "Call the Customer Care Centre to ask if there is still space.",
+        "Fill in the application and gather the papers.",
+        "Mail it, drop it at City Hall or bring it in.",
+        "Refunds are not issued once you are confirmed."
+      ],
+      "documents": [
+        "Notice of Assessment for each owner and resident",
+        "Proof of age",
+        "2026 property tax bill",
+        "Medical documentation for disability",
+        "GAINS or GIS proof, for free service"
+      ],
+      "tips": [],
+      "phone": "905-683-7575"
+    }
+  },
+  {
+    "id": "pickering-property-tax-grant",
+    "name": "Pickering Property Tax Grant and Deferral",
+    "level": "Pickering",
+    "category": "Tax",
+    "amount": "$620 grant for 2026, or defer part of a tax increase",
+    "summary": "Pickering homeowners with low income who are 65+ with GIS, or disabled with ODSP, can get a yearly tax grant and may defer part of a tax increase.",
+    "note": "The 2026 grant was due August 19; the 2027 amount is not published. Reapply every year. Deferred tax is a lien, repaid when the home is sold or changes owner.",
+    "requires": [
+      "on",
+      "pickering",
+      "homeowner",
+      "pickeringPropertyTaxGrantRoute"
+    ],
+    "eligibility": {
+      "mode": "any",
+      "items": [
+        "Grant: 65 and getting or qualifying for GIS.",
+        "Grant: disabled and getting or qualifying for ODSP.",
+        "Deferral: 65+ with GIS or GAINS, or disabled and eligible for ODSP or GAINS."
+      ],
+      "note": "Grant: own and live in the home at least one year; other co-owners may also need to qualify."
+    },
+    "applyText": "See Pickering grants and deferrals",
+    "applyUrl": "https://www.pickering.ca/en/city-hall/grants-and-deferrals.aspx",
+    "source": "https://www.pickering.ca/en/city-hall/grants-and-deferrals.aspx",
+    "detail": {
+      "aboutList": {
+        "lead": "Two kinds of help:",
+        "items": [
+          "Grant: applied to your final tax instalment in late September.",
+          "Deferral: tax increase from reassessment above the first 5% or $100, whichever is greater.",
+          "Only one grant application per household each year."
+        ]
+      },
+      "steps": [
+        "Fill in the grant or deferral application, online or printed.",
+        "Attach the proof the form asks for.",
+        "Email it, drop it at City Hall or mail it.",
+        "For the grant, apply by August 19."
+      ],
+      "documents": [],
+      "tips": [],
+      "phone": "905-420-4614"
+    }
+  },
+  {
+    "id": "whitby-access-program",
+    "name": "Whitby Access Program (recreation fees)",
+    "level": "Whitby",
+    "category": "Recreation",
+    "amount": "100% or 50% of fees, up to $125 to $225 per session",
+    "summary": "Recreation fee help for low-income Whitby residents. You get full or half coverage, depending on household income.",
+    "note": "One program or membership per person per session. Up to $125 (ages 0 to 14; $225 in summer) or $150 (14 and up). Income limits are updated each February.",
+    "requires": [
+      "on",
+      "whitby",
+      "whitbyAccessProgramRoute"
+    ],
+    "eligibility": {
+      "mode": "all",
+      "items": [
+        "You live in Whitby.",
+        "100% coverage: income up to $27,478 (1 person) or $51,058 (4 people), before tax.",
+        "50% coverage: up to $34,348 (1 person) or $63,823 (4 people)."
+      ],
+      "note": "Ontario Works clients can instead ask their caseworker for a Recreation Program Card."
+    },
+    "applyText": "Apply to the Whitby Access Program",
+    "applyUrl": "https://www.whitby.ca/subsidy",
+    "source": "https://www.whitby.ca/subsidy",
+    "detail": {
+      "aboutList": {
+        "lead": "What you get:",
+        "items": [
+          "Coverage of program fees at 100% or 50%.",
+          "Approved people 55+ also get the 55+ Recreation Services Membership."
+        ]
+      },
+      "steps": [
+        "Gather proof of family income and two proofs of Whitby address.",
+        "Add the Canada Child Benefit statement if you list children.",
+        "Fill in the online Access Program Application.",
+        "Email or call with questions."
+      ],
+      "documents": [
+        "Notice of Assessment, or Ontario Works or ODSP statement",
+        "Two proofs of Whitby address",
+        "Canada Child Benefit statement, if listing children"
+      ],
+      "tips": [],
+      "phone": "905-668-7765"
+    }
+  },
+  {
+    "id": "whitby-disability-tax-rebate",
+    "name": "Whitby tax rebate and deferral for homeowners on ODSP",
+    "level": "Whitby",
+    "category": "Tax",
+    "amount": "Property tax rebate (amount not published) and tax deferral",
+    "summary": "Whitby homeowners on ODSP can apply for a property tax rebate, and can defer part of a reassessment increase.",
+    "note": "Rebate applications are due December 31 for that year. Those received after November 15 are processed in January. One rebate per property a year. A deferral is a lien.",
+    "requires": [
+      "on",
+      "whitby",
+      "homeowner",
+      "whitbyDisabilityTaxRebateRoute"
+    ],
+    "eligibility": {
+      "mode": "all",
+      "items": [
+        "You currently get ODSP.",
+        "You own and live in a Whitby home as your principal residence."
+      ],
+      "note": ""
+    },
+    "applyText": "See Whitby tax help",
+    "applyUrl": "https://www.whitby.ca/services-and-payments/property-taxes/tax-rebate-and-relief-programs/low-income-homeowner-with-disabilities/",
+    "source": "https://www.whitby.ca/services-and-payments/property-taxes/tax-rebate-and-relief-programs/low-income-homeowner-with-disabilities/",
+    "detail": {
+      "aboutList": {
+        "lead": "Two programs:",
+        "items": [
+          "Rebate: a reduction in your property tax (amount not on the page).",
+          "Deferral: the part of a reassessment increase over $100, repaid when you sell or transfer."
+        ]
+      },
+      "steps": [
+        "Get the rebate or deferral application from the page or the Town.",
+        "Attach a current ODSP statement.",
+        "Email it, or send it to the Tax Department, 575 Rossland Rd E."
+      ],
+      "documents": [
+        "Application form",
+        "Current ODSP statement"
+      ],
+      "tips": [],
+      "phone": "905-430-4300"
+    }
+  },
+  {
+    "id": "barrie-recaccess",
+    "name": "Barrie recACCESS and free support persons",
+    "level": "Barrie",
+    "category": "Recreation",
+    "amount": "recPASS, up to $250 youth credit; support persons at no extra cost",
+    "summary": "Barrie recreation help: recACCESS for low-income residents, and support persons who attend City programs at no extra cost. Inclusion one-to-one staff cost extra.",
+    "note": "recACCESS credit cannot pay for drop-ins, private lessons, equipment or one-to-one support. A support person must be 16+ and be enrolled with their own account.",
+    "requires": [
+      "on",
+      "barrie",
+      "barrieRecaccessRoute"
+    ],
+    "eligibility": {
+      "mode": "any",
+      "items": [
+        "recACCESS: permanent full-time Barrie residents.",
+        "Full help: household net income under $26,290 (1 person) or $48,550 (4).",
+        "Partial help: under $32,862.50 (1 person) or $60,687.50 (4).",
+        "Support person: a parent, friend or worker helping you take part."
+      ],
+      "note": "Income limits are subject to change."
+    },
+    "applyText": "See recACCESS",
+    "applyUrl": "https://www.barrie.ca/services-payments/permits-licences-applications/recaccess-program",
+    "source": "https://www.barrie.ca/services-payments/permits-licences-applications/recaccess-program",
+    "detail": {
+      "aboutList": {
+        "lead": "What you can get:",
+        "items": [
+          "Full: recPASS membership and $250 credit for each youth under 18.",
+          "Partial: recPASS membership and $125 credit for each youth.",
+          "Adults 18+ get a recPASS membership."
+        ]
+      },
+      "steps": [
+        "Apply for recACCESS online, or on paper at a listed community centre.",
+        "For a support person, register the participant on play.barrie.ca.",
+        "Register the support person in Partners in Recreation for the same session.",
+        "Give the support person's name to Inclusion Services."
+      ],
+      "documents": [],
+      "tips": [
+        "Inclusion Services can help with forms and planning: Inclusion.Services@barrie.ca."
+      ],
+      "phone": "705-739-4223"
+    }
+  },
+  {
+    "id": "barrie-specialized-transit",
+    "name": "Barrie Transit Specialized Transit",
+    "level": "Barrie",
+    "category": "Transit",
+    "amount": "Door-to-door shared rides; one required attendant rides free",
+    "summary": "Door-to-door accessible rides in Barrie for people whose disability stops them using Barrie Transit's regular buses.",
+    "note": "A companion pays their own fare. If your application says you need an attendant, one must come on every trip and you provide them. Late cancellations and no-shows cost $3.",
+    "requires": [
+      "on",
+      "barrie",
+      "transitBarrier"
+    ],
+    "eligibility": {
+      "mode": "any",
+      "items": [
+        "Your disability stops you using regular buses (unconditional).",
+        "Temporary eligibility.",
+        "Conditional eligibility."
+      ],
+      "note": "Trips are within Barrie city limits."
+    },
+    "applyText": "Apply for Specialized Transit",
+    "applyUrl": "https://www.barrie.ca/services-payments/transportation-parking/barrie-transit/specialized-transit",
+    "source": "https://www.barrie.ca/services-payments/transportation-parking/barrie-transit/specialized-transit",
+    "detail": {
+      "aboutList": {
+        "lead": "About the service:",
+        "items": [
+          "Shared rides, door to door.",
+          "Book by phone up to 7 days ahead, or online once registered.",
+          "One required attendant travels free."
+        ]
+      },
+      "steps": [
+        "Apply online through Service Barrie.",
+        "Wait to be registered.",
+        "Book a trip online or call 705-792-5033, press 1."
+      ],
+      "documents": [],
+      "tips": [
+        "Be ready 15 minutes before your pick-up time."
+      ],
+      "phone": "705-792-5033"
+    }
+  },
+  {
+    "id": "barrie-cnib-free-transit",
+    "name": "Free Barrie Transit rides with a CNIB card",
+    "level": "Barrie",
+    "category": "Transit",
+    "amount": "Free rides with a valid CNIB card",
+    "summary": "People with vision loss who hold a valid CNIB card ride Barrie Transit free. Show the card with photo ID when you board.",
+    "note": "The page says to show valid photo ID when boarding.",
+    "requires": [
+      "on",
+      "barrie",
+      "barrieCnibFreeTransitRoute"
+    ],
+    "eligibility": {
+      "mode": "all",
+      "items": [
+        "You have a valid CNIB card."
+      ],
+      "note": ""
+    },
+    "applyText": "See Barrie fares",
+    "applyUrl": "https://www.barrie.ca/services-payments/transportation-parking/barrie-transit/fares-passes",
+    "source": "https://www.barrie.ca/services-payments/transportation-parking/barrie-transit/fares-passes",
+    "detail": {
+      "aboutList": {
+        "lead": "What is free:",
+        "items": [
+          "Free rides for people with a visual impairment and a valid CNIB card.",
+          "The fare table covers fixed routes, Transit ON Demand and Specialized Transit."
+        ]
+      },
+      "steps": [
+        "Get a CNIB card if you do not have one.",
+        "Show your CNIB card and photo ID when you board."
+      ],
+      "documents": [
+        "Valid CNIB card",
+        "Photo ID"
+      ],
+      "tips": []
+    }
+  },
+  {
+    "id": "barrie-property-tax-deferral",
+    "name": "Barrie Property Tax Deferral Program",
+    "level": "Barrie",
+    "category": "Tax",
+    "amount": "Taxes frozen at the base year amount, with no interest",
+    "summary": "Barrie property owners 65+ or getting ODSP can freeze their property tax at the year before they apply and defer the rest.",
+    "note": "This is a deferral, not a discount. The deferred total must be repaid in full when the property is sold. Apply again each year by August 31. Taxes must be paid up first.",
+    "requires": [
+      "on",
+      "barrie",
+      "homeowner",
+      "barriePropertyTaxDeferralRoute"
+    ],
+    "eligibility": {
+      "mode": "all",
+      "items": [
+        "You own the property.",
+        "You are 65 or older, or currently get ODSP.",
+        "All property taxes are paid up to date."
+      ],
+      "note": ""
+    },
+    "applyText": "See Barrie tax deferral",
+    "applyUrl": "https://www.barrie.ca/node/9540",
+    "source": "https://www.barrie.ca/node/9540",
+    "detail": {
+      "aboutList": {
+        "lead": "How it works:",
+        "items": [
+          "Taxes are frozen at the amount billed the year before you apply.",
+          "The deferred amount has no interest."
+        ]
+      },
+      "steps": [
+        "Pay all taxes up to date.",
+        "Apply for the deferral.",
+        "Apply again each year by August 31."
+      ],
+      "documents": [],
+      "tips": [],
+      "phone": "705-726-4242"
+    }
+  },
+  {
+    "id": "sudbury-gova-disability-fare",
+    "name": "GOVA Transit reduced fare for persons with disabilities",
+    "level": "Greater Sudbury",
+    "category": "Transit",
+    "amount": "31-day pass $56.00, or a 6-ride card $15.00",
+    "summary": "Lower GOVA conventional bus fares for Greater Sudbury residents with certain disability benefits or CNIB registration.",
+    "note": "Apply in person at the Transit Kiosk, 9 Elm St. Mail and email are not accepted. A GOVA Pass smart card costs $5.25.",
+    "requires": [
+      "on",
+      "greaterSudbury",
+      "sudburyGovaDisabilityFareRoute"
+    ],
+    "eligibility": {
+      "mode": "any",
+      "items": [
+        "You get ODSP or Assistance for Children with Severe Disabilities (ACSD).",
+        "You get a CPP disability benefit.",
+        "You get a Veterans Affairs Canada disability pension.",
+        "You are registered with CNIB."
+      ],
+      "note": "You must live in Greater Sudbury."
+    },
+    "applyText": "Open the reduced fare form",
+    "applyUrl": "https://www.greatersudbury.ca/live/transit/fares-and-passes/fare-pdfs/2024-gova-transit-and-gova-plus-disability-pensioners-form/",
+    "source": "https://www.greatersudbury.ca/live/transit/fares-and-passes/fare-pdfs/2024-gova-transit-and-gova-plus-disability-pensioners-form/",
+    "detail": {
+      "aboutList": {
+        "lead": "What you pay:",
+        "items": [
+          "31-day pass: $56.00.",
+          "6-ride card: $15.00."
+        ]
+      },
+      "steps": [
+        "Fill in the form.",
+        "Get it certified (ODSP office, Veterans Affairs or CNIB). CPP disability: bring a T4, pay stub and photo ID.",
+        "Bring it in person to the Transit Kiosk for ID and a photo."
+      ],
+      "documents": [
+        "Application form",
+        "Photo ID"
+      ],
+      "tips": [
+        "Call the City with questions."
+      ],
+      "phone": "311"
+    }
+  },
+  {
+    "id": "sudbury-gova-plus",
+    "name": "GOVA Plus Specialized Transit",
+    "level": "Greater Sudbury",
+    "category": "Transit",
+    "amount": "Shared specialized bus rides (fare not on these pages)",
+    "summary": "Specialized transit in Greater Sudbury for people whose disability stops them using regular GOVA buses on a regular basis.",
+    "note": "These pages do not state the fare. Complete applications are processed within 14 days. Missing information restarts the 14 days.",
+    "requires": [
+      "on",
+      "greaterSudbury",
+      "transitBarrier"
+    ],
+    "eligibility": {
+      "mode": "any",
+      "items": [
+        "You can never use regular GOVA buses (unconditional).",
+        "You can only sometimes, because of barriers (conditional).",
+        "A temporary disability, such as recovery from surgery."
+      ],
+      "note": ""
+    },
+    "applyText": "Apply for GOVA Plus",
+    "applyUrl": "https://www.greatersudbury.ca/live/transit/gova-plus-specialized-transit/applying-for-gova-plus1/",
+    "source": "https://www.greatersudbury.ca/live/transit/gova-plus-specialized-transit/applying-for-gova-plus1/",
+    "detail": {
+      "aboutList": {
+        "lead": "About GOVA Plus:",
+        "items": [
+          "Shared rides on specialized buses.",
+          "Someone you authorize can apply for you."
+        ]
+      },
+      "steps": [
+        "Fill in the online form, or print it and mail it.",
+        "Wait up to 14 days for a decision."
+      ],
+      "documents": [
+        "GOVA Plus application form"
+      ],
+      "tips": []
+    }
+  },
+  {
+    "id": "sudbury-property-tax-deferral",
+    "name": "Greater Sudbury Enhanced Property Tax Deferral",
+    "level": "Greater Sudbury",
+    "category": "Tax",
+    "amount": "Defer part or all of yearly property taxes, at reduced interest",
+    "summary": "Low-income older adults and homeowners with disabilities who need financial help may defer part or all of their annual property taxes.",
+    "note": "Interest is charged at a reduced rate; the rate is not on the page. The education part of property tax cannot be deferred and must be paid each year.",
+    "requires": [
+      "on",
+      "greaterSudbury",
+      "homeowner",
+      "sudburyPropertyTaxDeferralRoute"
+    ],
+    "eligibility": {
+      "mode": "all",
+      "items": [
+        "You own your home.",
+        "You are a low-income older adult or have a disability.",
+        "You need financial help."
+      ],
+      "note": "Income limits and other rules are not on the page."
+    },
+    "applyText": "See the deferral program",
+    "applyUrl": "https://www.greatersudbury.ca/city-hall/tax-services/enhanced-property-tax-deferral-program/",
+    "source": "https://www.greatersudbury.ca/city-hall/tax-services/enhanced-property-tax-deferral-program/",
+    "detail": {
+      "aboutList": {
+        "lead": "Good to know:",
+        "items": [
+          "The program is set by Bylaw 2026-77.",
+          "You may defer part or all of the yearly taxes."
+        ]
+      },
+      "steps": [
+        "Read the page and open the application.",
+        "Contact Revenue Services with questions.",
+        "Send in the application."
+      ],
+      "documents": [],
+      "tips": [],
+      "phone": "311"
+    }
+  },
+  {
+    "id": "guelph-affordable-bus-pass",
+    "name": "Guelph Affordable Bus Pass",
+    "level": "Guelph",
+    "category": "Transit",
+    "amount": "Free (Tier A and B), or $1.10 a ride up to $37.40 a month (adult)",
+    "summary": "A one-year bus pass for low-income adults, youth and seniors in Guelph. Lower incomes ride free, and others get a lower fare with a monthly cap.",
+    "note": "Renew every year, even if free. Youth Tier C: $0.95, cap $32.30. Seniors: $0.90, cap $30.60. Full-time university and Conestoga students use the U-Pass instead.",
+    "requires": [
+      "on",
+      "guelph",
+      "guelphAffordableBusPassRoute"
+    ],
+    "eligibility": {
+      "mode": "all",
+      "items": [
+        "Free tiers: up to $20,608 (1 person) or $38,293 (4 people).",
+        "Tier C: up to $27,478 (1 person) or $51,058 (4 people)."
+      ],
+      "note": "Fees are effective January 1, 2026."
+    },
+    "applyText": "Apply for the Affordable Bus Pass",
+    "applyUrl": "https://guelph.ca/living/getting-around/bus/fares-and-passes/affordable-bus-pass/",
+    "source": "https://guelph.ca/living/getting-around/bus/fares-and-passes/affordable-bus-pass/",
+    "detail": {
+      "aboutList": {
+        "lead": "Also:",
+        "items": [
+          "Works on regular and mobility buses.",
+          "Tier C: after 34 single rides in a month, ride free."
+        ]
+      },
+      "steps": [
+        "Apply online, or on paper at ServiceGuelph and other listed places.",
+        "Wait about two weeks.",
+        "Use your approval letter to get a fare card, then tap on each ride."
+      ],
+      "documents": [],
+      "tips": [],
+      "phone": "519-822-1811"
+    }
+  },
+  {
+    "id": "guelph-fee-assistance-recreation",
+    "name": "Guelph Fee Assistance in Recreation (FAIR)",
+    "level": "Guelph",
+    "category": "Recreation",
+    "amount": "Discount on recreation fees (amount not published)",
+    "summary": "Guelph helps adults and seniors on limited income with recreation fees through FAIR. Children and youth get funding through the Children's Foundation.",
+    "note": "The current page does not publish the discount amount or income limit. For children, get the funding confirmed before you register.",
+    "requires": [
+      "on",
+      "guelph",
+      "guelphFeeAssistanceRecreationRoute"
+    ],
+    "eligibility": {
+      "mode": "any",
+      "items": [
+        "Adults and seniors on a limited income (FAIR).",
+        "Children and youth: fee assistance through the Children's Foundation of Guelph and Wellington."
+      ],
+      "note": ""
+    },
+    "applyText": "See Guelph fee assistance",
+    "applyUrl": "https://guelph.ca/living/recreation/support-services/",
+    "source": "https://guelph.ca/living/recreation/support-services/",
+    "detail": {
+      "aboutList": {
+        "lead": "What it helps with:",
+        "items": [
+          "FAIR: recreation programs, swim passes and other memberships.",
+          "Children's Foundation: registered programs, swimming lessons and camps."
+        ]
+      },
+      "steps": [
+        "Adults: use the application linked on the page, or ask the City.",
+        "Children: get an application at a City community centre, or contact the Children's Foundation.",
+        "Wait for confirmation before registering."
+      ],
+      "documents": [],
+      "tips": [
+        "Children's Foundation of Guelph and Wellington: 519-826-9551 extension 123."
+      ]
+    }
+  },
+  {
+    "id": "guelph-pal-leisure-access-cards",
+    "name": "Guelph PAL Card and Leisure Access Card",
+    "level": "Guelph",
+    "category": "Recreation",
+    "amount": "Support person at no extra cost; seniors' rate for adults 18+",
+    "summary": "Guelph cards for people with a disability: the PAL card lets a support person come free to programs and buses. The Leisure Access Card gives adults the seniors' rate.",
+    "note": "Support person tickets still apply at River Run Centre and Sleeman Centre. The seniors' rate applies where offered. Temporary disabilities can also get these cards.",
+    "requires": [
+      "on",
+      "guelph",
+      "guelphPalLeisureAccessCardsRoute"
+    ],
+    "eligibility": {
+      "mode": "any",
+      "items": [
+        "PAL: a disability that means you need help to attend recreation programs or ride the bus.",
+        "Leisure Access Card: 18 or older with a disability."
+      ],
+      "note": "The PAL form asks for two references; a medical certificate is not required."
+    },
+    "applyText": "See Guelph support services",
+    "applyUrl": "https://guelph.ca/living/recreation/support-services/",
+    "source": "https://guelph.ca/living/recreation/support-services/",
+    "detail": {
+      "aboutList": {
+        "lead": "What each card does:",
+        "items": [
+          "PAL: your support person comes to City recreation and rides Guelph Transit at no extra cost.",
+          "Leisure Access: seniors' rate on many programs, public swim and skate, and fitness passes."
+        ]
+      },
+      "steps": [
+        "Get the application from the page or Community Investment.",
+        "For PAL, give two references who can confirm your disability.",
+        "Submit it in person, by mail or fax to Community Investment.",
+        "Show your card."
+      ],
+      "documents": [
+        "PAL or Leisure Access Card application",
+        "PAL: names and phone numbers of two references"
+      ],
+      "tips": [],
+      "phone": "519-837-5618"
+    }
+  },
+  {
+    "id": "guelph-mobility-services",
+    "name": "Guelph Transit Mobility Services",
+    "level": "Guelph",
+    "category": "Transit",
+    "amount": "Specialized transit (fare not on this page)",
+    "summary": "Accessible transit for people in Guelph who cannot use regular buses for all or part of their trip.",
+    "note": "A healthcare professional must certify your form. If no decision in 14 days, you get temporary eligibility until there is one. You have 30 days to appeal.",
+    "requires": [
+      "on",
+      "guelph",
+      "transitBarrier"
+    ],
+    "eligibility": {
+      "mode": "any",
+      "items": [
+        "A permanent condition stops you using regular buses (unconditional).",
+        "Barriers like snow, ice or cold limit you (conditional).",
+        "A temporary condition stops you for a time."
+      ],
+      "note": "Eligibility is based on your ability to use regular transit."
+    },
+    "applyText": "Apply for Mobility Services",
+    "applyUrl": "https://guelph.ca/living/getting-around/bus/mobility-service/eligibility-and-application/",
+    "source": "https://guelph.ca/living/getting-around/bus/mobility-service/eligibility-and-application/",
+    "detail": {
+      "aboutList": {
+        "lead": "Also:",
+        "items": [
+          "Visitors eligible elsewhere can use it for up to four months.",
+          "The Affordable Bus Pass can be used on mobility buses."
+        ]
+      },
+      "steps": [
+        "Fill in the form with the healthcare professional section.",
+        "Email it, mail it or bring it to Guelph Transit or Service Guelph.",
+        "Wait for a written decision."
+      ],
+      "documents": [
+        "Application form with healthcare professional certification"
+      ],
+      "tips": [],
+      "phone": "519-822-1811 ext. 2801"
+    }
+  },
+  {
+    "id": "guelph-property-tax-deferral",
+    "name": "Guelph Property Tax Deferral",
+    "level": "Guelph",
+    "category": "Tax",
+    "amount": "Defer a yearly property tax increase of at least $200",
+    "summary": "Low-income seniors and people with disabilities who own a home in Guelph can put off paying a property tax increase.",
+    "note": "This is not a reduction. Deferred tax is a lien, paid when the home is sold, changes owner or you stop qualifying. Apply every year. Pay current and past taxes first.",
+    "requires": [
+      "on",
+      "guelph",
+      "homeowner",
+      "guelphPropertyTaxDeferralRoute"
+    ],
+    "eligibility": {
+      "mode": "any",
+      "items": [
+        "65 or older and getting GIS or GAINS.",
+        "Eligible for the disability amount under the Income Tax Act and getting ODSP, Family Benefits or GAINS."
+      ],
+      "note": "The owner or spouse must have owned and lived in the home one year or more."
+    },
+    "applyText": "See Guelph tax deferrals",
+    "applyUrl": "https://guelph.ca/city-government/budget-and-finance/property-taxes/tax-rebates-programs-deferrals/",
+    "source": "https://guelph.ca/city-government/budget-and-finance/property-taxes/tax-rebates-programs-deferrals/",
+    "detail": {
+      "aboutList": {
+        "lead": "Rules:",
+        "items": [
+          "Your tax increase must be at least $200 for the year.",
+          "One principal residence only; non-spouse co-owners must all qualify."
+        ]
+      },
+      "steps": [
+        "Check that the increase is at least $200.",
+        "Fill in the application with proof for you and the property.",
+        "Apply again every year."
+      ],
+      "documents": [
+        "Application and documents showing you and the property qualify"
+      ],
+      "tips": [],
+      "phone": "519-822-1260 ext. 5605"
+    }
+  },
+  {
+    "id": "north-bay-parabus",
+    "name": "North Bay ParaBus",
+    "level": "North Bay",
+    "category": "Transit",
+    "amount": "$3.25 per one-way trip",
+    "summary": "Curb-to-curb rides for North Bay residents who cannot board regular buses because of a disability.",
+    "note": "The same $3.25 fare applies to registered riders and their attendants. Exact cash only. Book by noon two business days ahead.",
+    "requires": [
+      "on",
+      "northBay",
+      "transitBarrier"
+    ],
+    "eligibility": {
+      "mode": "all",
+      "items": [
+        "You live in North Bay.",
+        "A disability stops you boarding regular buses."
+      ],
+      "note": "Approval can be unconditional, temporary or conditional."
+    },
+    "applyText": "Apply for ParaBus",
+    "applyUrl": "https://www.northbay.ca/services-payments/north-bay-transit/parabus-service/",
+    "source": "https://www.northbay.ca/services-payments/north-bay-transit/parabus-service/",
+    "detail": {
+      "aboutList": {
+        "lead": "How it works:",
+        "items": [
+          "Rides can be booked up to 30 days ahead.",
+          "A companion can travel if there is room, and pays the same fare.",
+          "Drivers give only limited help at the door."
+        ]
+      },
+      "steps": [
+        "Get an application at 190 Wyld Street or print it.",
+        "Send the complete form. Staff reply within 14 days.",
+        "Call 705-476-5530 to book once approved."
+      ],
+      "documents": [
+        "ParaBus application form"
+      ],
+      "tips": [
+        "If you are refused, you can ask for travel training."
+      ],
+      "phone": "705-476-5530"
+    }
+  },
+  {
+    "id": "north-bay-disability-transit-pass",
+    "name": "North Bay Transit disability pensioner pass",
+    "level": "North Bay",
+    "category": "Transit",
+    "amount": "$66.00 a month (adult pass is $93.00)",
+    "summary": "Cheaper monthly bus pass for people on ODSP or CPP disability in North Bay. CNIB cardholders ride free.",
+    "note": "A monthly pass needs a $10.00 Transit Photo ID Card. A person who needs an attendant can buy a $10.00 Attendant Photo ID Card so the attendant rides free.",
+    "requires": [
+      "on",
+      "northBay",
+      "northBayDisabilityTransitPassRoute"
+    ],
+    "eligibility": {
+      "mode": "any",
+      "items": [
+        "You have current ODSP or CPP disability registration.",
+        "You have a valid CNIB card (free rides)."
+      ],
+      "note": ""
+    },
+    "applyText": "See North Bay fares",
+    "applyUrl": "https://www.northbay.ca/services-payments/north-bay-transit/transit-fares/",
+    "source": "https://www.northbay.ca/services-payments/north-bay-transit/transit-fares/",
+    "detail": {
+      "aboutList": {
+        "lead": "Also:",
+        "items": [
+          "Regular single fare is $3.25.",
+          "Attendant card holders' attendants ride free."
+        ]
+      },
+      "steps": [
+        "Bring proof of ODSP or CPP disability.",
+        "Get a Transit Photo ID Card at City Hall or the Transit Terminal.",
+        "Buy the monthly pass and show your card when boarding."
+      ],
+      "documents": [
+        "Current ODSP or CPP disability registration"
+      ],
+      "tips": [
+        "The Transit Terminal is at 190 Wyld Street."
+      ]
+    }
+  },
+  {
+    "id": "north-bay-property-tax-deferral",
+    "name": "North Bay Property Tax Deferral",
+    "level": "North Bay",
+    "category": "Tax",
+    "amount": "Defer all or part of an assessment-related tax increase",
+    "summary": "North Bay homeowners (or their spouses) who are low-income seniors on GIS, or people on ODSP, can defer a property tax increase.",
+    "note": "The increase must be at least $100 in the year. Deferred tax is a lien, due on the owner's death, a change of owner or if you move out.",
+    "requires": [
+      "on",
+      "northBay",
+      "homeowner",
+      "northBayPropertyTaxDeferralRoute"
+    ],
+    "eligibility": {
+      "mode": "any",
+      "items": [
+        "You or your spouse get ODSP.",
+        "You or your spouse are 65+ and get the Guaranteed Income Supplement."
+      ],
+      "note": "For residential property, and only for a tax increase caused by reassessment."
+    },
+    "applyText": "See North Bay tax deferrals",
+    "applyUrl": "https://northbay.ca/services-payments/property-taxes/property-tax-deferral-and-rebate-programs/property-tax-deferrals/",
+    "source": "https://northbay.ca/services-payments/property-taxes/property-tax-deferral-and-rebate-programs/property-tax-deferrals/",
+    "detail": {
+      "aboutList": {
+        "lead": "About:",
+        "items": [
+          "You still owe the deferred tax later.",
+          "It covers only the increase, not the whole bill."
+        ]
+      },
+      "steps": [
+        "Check that the increase is at least $100.",
+        "Download the application or call 705-474-0400.",
+        "Send it to the City."
+      ],
+      "documents": [
+        "Application form"
+      ],
+      "tips": [],
+      "phone": "705-474-0400"
+    }
+  },
+  {
+    "id": "sault-ste-marie-parabus",
+    "name": "Sault Ste. Marie Parabus",
+    "level": "Sault Ste. Marie",
+    "category": "Transit",
+    "amount": "$3.50 a ride, or $97.00 for 40 rides",
+    "summary": "Curb-to-curb transit for people with physical disabilities or vision loss who cannot use regular buses.",
+    "note": "A doctor must sign the form. Exact cash only. Book up to 2 weeks ahead, first come first served. A support person rides free with a Support Person Card.",
+    "requires": [
+      "on",
+      "saultSteMarie",
+      "transitBarrier"
+    ],
+    "eligibility": {
+      "mode": "any",
+      "items": [
+        "You use a mobility device or aid.",
+        "You have vision loss.",
+        "You get hemodialysis treatments.",
+        "You cannot walk 175 meters."
+      ],
+      "note": "For people who physically cannot use regular transit; the brochure says you may be eligible."
+    },
+    "applyText": "Read the Parabus brochure",
+    "applyUrl": "https://saultstemarie.ca/wp-content/uploads/2026/02/Brochure-2026.pdf",
+    "source": "https://saultstemarie.ca/wp-content/uploads/2026/02/Brochure-2026.pdf",
+    "detail": {
+      "aboutList": {
+        "lead": "Fares and hours:",
+        "items": [
+          "$3.50 each way; 40 rides $97.00.",
+          "Seniors 60+: 6 rides $12.25, 12 rides $24.75.",
+          "Monday to Saturday 6:00 am to 11:59 pm; Sunday 7:00 am to 11:59 pm."
+        ]
+      },
+      "steps": [
+        "Get a form at 111 Huron Street or online.",
+        "Fill it in with your doctor, who signs it.",
+        "Ask for a Support Person Card on the form if you always need one.",
+        "Send it to Sault Ste. Marie Transit Services, then book at 705-942-1404."
+      ],
+      "documents": [
+        "Parabus application form signed by your doctor"
+      ],
+      "tips": [
+        "Cancel at least 1 hour ahead or you may be charged a no-show penalty."
+      ],
+      "phone": "705-942-1404"
+    }
+  },
+  {
+    "id": "sault-ste-marie-property-tax-deferral",
+    "name": "Sault Ste. Marie Property Tax Deferral",
+    "level": "Sault Ste. Marie",
+    "category": "Tax",
+    "amount": "Defer the tax increase above the first $50, with no interest",
+    "summary": "Low-income seniors on GIS and people on ODSP (or their spouses) can defer part of a property tax increase. You still pay the first $50 of any increase.",
+    "note": "Apply every year. It is a lien, repaid before the home changes owner or if you stop qualifying. The page still names 2019 dates for age and ownership; ask the Tax Office.",
+    "requires": [
+      "on",
+      "saultSteMarie",
+      "homeowner",
+      "saultSteMariePropertyTaxDeferralRoute"
+    ],
+    "eligibility": {
+      "mode": "all",
+      "items": [
+        "Low-income senior (65+ with GIS) or person getting ODSP, or their spouse.",
+        "The page says you must have owned or occupied the property since January 1, 2019.",
+        "The property is residential or farm (tax class RT)."
+      ],
+      "note": "One property a year."
+    },
+    "applyText": "See Sault tax help",
+    "applyUrl": "https://saultstemarie.ca/Government/City-Departments/Corporate-Services/Finance/Property-Tax/Financial-Assistance.aspx",
+    "source": "https://saultstemarie.ca/Government/City-Departments/Corporate-Services/Finance/Property-Tax/Financial-Assistance.aspx",
+    "detail": {
+      "aboutList": {
+        "lead": "Good to know:",
+        "items": [
+          "The deferral is part of an increase; your tax bill is not removed.",
+          "No interest on the deferred balance."
+        ]
+      },
+      "steps": [
+        "Get the application online.",
+        "Apply each year.",
+        "Call the Tax Office at 705-759-5290 with questions."
+      ],
+      "documents": [
+        "Application form"
+      ],
+      "tips": [],
+      "phone": "705-759-5290"
+    }
+  },
+  {
+    "id": "thunder-bay-affordable-access",
+    "name": "Thunder Bay Affordable Access to Recreation and Transit",
+    "level": "Thunder Bay",
+    "category": "Recreation",
+    "amount": "$350 recreation credit and/or a half-price adult bus pass",
+    "summary": "A pilot for low-income Thunder Bay residents: a recreation credit for adults 18+, and a half-price monthly bus pass for ages 25 to 59.",
+    "note": "Limited places, first come first served (up to 125 in 2026), no waitlist. The older form shows lower income limits than the web page: ask the administrator.",
+    "requires": [
+      "on",
+      "thunderBay",
+      "thunderBayAffordableAccessRoute"
+    ],
+    "eligibility": {
+      "mode": "all",
+      "items": [
+        "You live in Thunder Bay.",
+        "Income at or below: 1 person $24,708; 4 people $46,716 (web page).",
+        "Recreation credit: 18+. Bus pass: ages 25 to 59.",
+        "Bus pass: not getting transit help from Ontario Works, ODSP or Passport."
+      ],
+      "note": "You agree to take surveys; people on OW, ODSP or Passport may still get the recreation credit."
+    },
+    "applyText": "See recreation subsidies",
+    "applyUrl": "https://www.thunderbay.ca/city-hall/grants-incentives-and-funding-programs/recreation-subsidies/",
+    "source": "https://www.thunderbay.ca/city-hall/grants-incentives-and-funding-programs/recreation-subsidies/",
+    "detail": {
+      "aboutList": {
+        "lead": "Key points:",
+        "items": [
+          "Credit expires December 31 and does not carry over.",
+          "Children and youth programs are covered by PRO Kids instead.",
+          "You can reapply from November 1 for the next year."
+        ]
+      },
+      "steps": [
+        "Apply through Lakehead Social Planning Council (LSPC), online or in person.",
+        "Add proof of income and address for each adult.",
+        "Email trintake@office.lspc.ca, or bring it to 125 Syndicate Avenue South, Unit 38.",
+        "Wait for an approval letter."
+      ],
+      "documents": [
+        "Proof of income for each adult, such as Notice of Assessment or benefit statement",
+        "Proof of Thunder Bay address for each adult"
+      ],
+      "tips": [
+        "The older form lists 1 person $19,283; the web page lists $24,708."
+      ],
+      "phone": "807-624-1726"
+    }
+  },
+  {
+    "id": "thunder-bay-lift-plus",
+    "name": "Lift+ Specialized Transit (Thunder Bay)",
+    "level": "Thunder Bay",
+    "category": "Transit",
+    "amount": "Door-to-door paratransit; taxi scrip saves 30%",
+    "summary": "Door-to-door transit for people whose disability stops them using Thunder Bay Transit for all or part of a trip. Visitors can use it too.",
+    "note": "A medical professional must confirm a support person, who then rides free and must come on every trip. Other companions pay. Late cancel fee $3.25, no-show $6.30.",
+    "requires": [
+      "on",
+      "thunderBay",
+      "transitBarrier"
+    ],
+    "eligibility": {
+      "mode": "any",
+      "items": [
+        "You can never ride Thunder Bay Transit (unconditional).",
+        "You can only sometimes (conditional).",
+        "A temporary disability stops you (temporary)."
+      ],
+      "note": "Eligibility is reviewed at least every three years."
+    },
+    "applyText": "Apply for Lift+",
+    "applyUrl": "https://www.thunderbay.ca/city-services/transit/liftplus-specialized-transit/",
+    "source": "https://www.thunderbay.ca/city-services/transit/liftplus-specialized-transit/",
+    "detail": {
+      "aboutList": {
+        "lead": "What you get:",
+        "items": [
+          "Rides to most places in the city, booked up to 7 days ahead.",
+          "Taxi scrip: $50 of coupons for $35, up to three booklets a month."
+        ]
+      },
+      "steps": [
+        "Apply online or at Transit Services, 570 Fort William Road.",
+        "Send it by mail, in person or email liftplus@thunderbay.ca.",
+        "Get a decision within 14 days, or temporary eligibility.",
+        "Book at 807-345-0777 or online."
+      ],
+      "documents": [
+        "Lift+ application form"
+      ],
+      "tips": [
+        "Children under 12 need a travel companion."
+      ],
+      "phone": "807-684-3744"
+    }
+  },
+  {
+    "id": "thunder-bay-discount-lift-pass",
+    "name": "Thunder Bay Transit Discount Lift Pass and support person",
+    "level": "Thunder Bay",
+    "category": "Transit",
+    "amount": "$76.50 a month (adult pass $92.65); support person free",
+    "summary": "A lower-priced monthly pass for people with a disability, and free travel for a needed support person on buses and Lift+.",
+    "note": "Fares as of April 1, 2026. Activate the pass at the Transit Office; it is valid three years. A support person needs an approved ID card from Transit Services.",
+    "requires": [
+      "on",
+      "thunderBay",
+      "thunderBayDiscountLiftPassRoute"
+    ],
+    "eligibility": {
+      "mode": "any",
+      "items": [
+        "Discount pass: proof of disability (doctor's letter, ODSP statement or Disability Tax Credit statement).",
+        "Support person: a completed support person application."
+      ],
+      "note": ""
+    },
+    "applyText": "See Thunder Bay fares",
+    "applyUrl": "https://www.thunderbay.ca/city-services/transit/fares-and-passes/",
+    "source": "https://www.thunderbay.ca/city-services/transit/fares-and-passes/",
+    "detail": {
+      "aboutList": {
+        "lead": "Also:",
+        "items": [
+          "Discount passes can also be bought with a Transit Accessibility or Lift+ ID card.",
+          "Cash fare is $3.25."
+        ]
+      },
+      "steps": [
+        "Bring proof of disability to 570 Fort William Road.",
+        "Get the Discount Lift Pass activated.",
+        "For a support person, hand in the application form at Transit Services.",
+        "Reload online or at select outlets."
+      ],
+      "documents": [
+        "Doctor's letter, ODSP statement or CRA disability tax credit statement"
+      ],
+      "tips": [],
+      "phone": "807-684-3744"
+    }
+  },
+  {
+    "id": "thunder-bay-tax-water-credit",
+    "name": "Thunder Bay Low-Income Tax and Water Credits",
+    "level": "Thunder Bay",
+    "category": "Tax",
+    "amount": "$400 property tax credit and $200 water credit",
+    "summary": "Yearly credits for low-income seniors and people with disabilities who own their home in Thunder Bay.",
+    "note": "Apply every year by July 31. The sheet lists a $49,325 household income limit; it is unclear if it also applies to ODSP. Each owner and spouse must qualify.",
+    "requires": [
+      "on",
+      "thunderBay",
+      "homeowner",
+      "thunderBayTaxWaterCreditRoute"
+    ],
+    "eligibility": {
+      "mode": "any",
+      "items": [
+        "Person with a disability: getting ODSP, or a CPP disability amount.",
+        "Senior 65+: getting the Guaranteed Income Supplement."
+      ],
+      "note": "Own and live in the home at least one year; the sheet also lists income of $49,325 or less."
+    },
+    "applyText": "Open the credit form",
+    "applyUrl": "https://www.thunderbay.ca/media/ydmfk2nq/tb4189-low-income-seniors-and-persons-w-disabilities-2026-acc.pdf",
+    "source": "https://www.thunderbay.ca/media/ydmfk2nq/tb4189-low-income-seniors-and-persons-w-disabilities-2026-acc.pdf",
+    "detail": {
+      "aboutList": {
+        "lead": "What you get:",
+        "items": [
+          "$400 applied to your tax account.",
+          "$200 applied to your water account."
+        ]
+      },
+      "steps": [
+        "Get the form online, at 501-34 Cumberland St. N. or listed centres.",
+        "Attach proof and last year's Notice of Assessment for each owner and spouse.",
+        "Mail or email taxandwater@thunderbay.ca by July 31."
+      ],
+      "documents": [
+        "Proof of ODSP, CPP disability or GIS",
+        "Previous year's Notice of Assessment for each owner and spouse"
+      ],
+      "tips": [],
+      "phone": "807-625-2255"
+    }
+  },
+  {
+    "id": "timmins-paratransit",
+    "name": "Timmins Transit On-Demand paratransit",
+    "level": "Timmins",
+    "category": "Transit",
+    "amount": "Door-to-door rides (fare not on this page)",
+    "summary": "Accessible door-to-door rides in Timmins for people with permanent or short-term disabilities that stop them using regular buses.",
+    "note": "For people who cannot climb steps or walk 175 meters. You must be registered first. No service on statutory holidays.",
+    "requires": [
+      "on",
+      "timmins",
+      "transitBarrier"
+    ],
+    "eligibility": {
+      "mode": "any",
+      "items": [
+        "You cannot climb or go down steps.",
+        "You cannot walk 175 meters."
+      ],
+      "note": "The disability can be permanent or short-term; an Eligibility Committee reviews applications."
+    },
+    "applyText": "Apply for Timmins paratransit",
+    "applyUrl": "https://www.timmins.ca/our_services/timmins_transit/paratransit_service",
+    "source": "https://www.timmins.ca/our_services/timmins_transit/paratransit_service",
+    "detail": {
+      "aboutList": {
+        "lead": "Booking:",
+        "items": [
+          "Book in the app or web version, or by phone.",
+          "Trips can be booked up to two weeks ahead."
+        ]
+      },
+      "steps": [
+        "Apply online, or print the form.",
+        "Return it to 220 Algonquin Blvd. E. or the terminal.",
+        "Wait for written approval.",
+        "Book at 705-360-2600 ext. 3504."
+      ],
+      "documents": [
+        "Paratransit application form"
+      ],
+      "tips": [],
+      "phone": "705-360-2600 ext. 3504"
+    }
+  },
+  {
+    "id": "timmins-reduced-transit-fare",
+    "name": "Timmins Transit reduced fare for persons with disabilities",
+    "level": "Timmins",
+    "category": "Transit",
+    "amount": "$62.25 a month, or $27.75 for 10 rides (adult: $87.50 and $35.50)",
+    "summary": "Lower bus fares for people in Timmins who show they get ODSP.",
+    "note": "These are 2026 fares. The page does not say what 2027 fares will be.",
+    "requires": [
+      "on",
+      "timmins",
+      "timminsReducedTransitFareRoute"
+    ],
+    "eligibility": {
+      "mode": "all",
+      "items": [
+        "You get Ontario Disability Support Program (ODSP) benefits.",
+        "You show valid identification."
+      ],
+      "note": ""
+    },
+    "applyText": "See Timmins fares",
+    "applyUrl": "https://www.timmins.ca/our_services/timmins_transit/fares",
+    "source": "https://www.timmins.ca/our_services/timmins_transit/fares",
+    "detail": {
+      "aboutList": {
+        "lead": "Reduced prices:",
+        "items": [
+          "Monthly pass: $62.25.",
+          "10 rides: $27.75."
+        ]
+      },
+      "steps": [
+        "Bring proof of ODSP and valid ID.",
+        "Buy at the Transit Terminal, 54 Spruce Street South, or another listed outlet."
+      ],
+      "documents": [
+        "Proof of ODSP benefits",
+        "Valid identification"
+      ],
+      "tips": []
+    }
+  },
+  {
+    "id": "timmins-low-income-tax-utility-rebate",
+    "name": "Timmins Low-Income Tax and Utility Rebate",
+    "level": "Timmins",
+    "category": "Tax",
+    "amount": "$425 off property tax over $500, plus a utility rebate",
+    "summary": "A yearly credit on tax and utility accounts for Timmins homeowners who get GIS, Ontario Works, ODSP or CPP disability.",
+    "note": "Apply each year between January 1 and December 31 of that year. The utility rebate depends on your meter and rooms: $300 for a 5-room home on a flat rate.",
+    "requires": [
+      "on",
+      "timmins",
+      "homeowner",
+      "timminsLowIncomeTaxUtilityRebateRoute"
+    ],
+    "eligibility": {
+      "mode": "all",
+      "items": [
+        "You or your spouse get GIS, Ontario Works, ODSP or CPP disability in that year.",
+        "You own a residential home for the whole year and live in it."
+      ],
+      "note": "The City sends your application to the government office to confirm the benefit."
+    },
+    "applyText": "See the Timmins rebate",
+    "applyUrl": "https://www.timmins.ca/doing_business/taxes_and_assessments/tax_and_water_collections_faq/rebate_programs/low-_income_tax___utility_rebate",
+    "source": "https://www.timmins.ca/doing_business/taxes_and_assessments/tax_and_water_collections_faq/rebate_programs/low-_income_tax___utility_rebate",
+    "detail": {
+      "aboutList": {
+        "lead": "What you get:",
+        "items": [
+          "$425 against annual property taxes over $500.",
+          "A utility credit that depends on the property."
+        ]
+      },
+      "steps": [
+        "Fill in the form online or get it at City Hall.",
+        "Email it, mail it or drop it at Service Timmins.",
+        "Apply again every year; the City does not send forms."
+      ],
+      "documents": [
+        "Application form"
+      ],
+      "tips": []
+    }
+  },
+  {
+    "id": "delta-leisure-access-program",
+    "name": "Delta Leisure Access Assistance Program",
+    "level": "Delta",
+    "category": "Recreation",
+    "amount": "Subsidized drop-in recreation; $10 yearly fee",
+    "summary": "Subsidized access to drop-in swim, skate, fitness, weights and gym for low-income Delta residents and people on disability or income assistance.",
+    "note": "$10 yearly fee per approved person. The page does not give the discount amount. A companion helping a patron with special needs gets in free.",
+    "requires": [
+      "bc",
+      "delta",
+      "deltaLeisureAccessProgramRoute"
+    ],
+    "eligibility": {
+      "mode": "any",
+      "items": [
+        "Household net income within the cut-off: 1 person $22,361; 4 people $42,278.",
+        "You get disability payments (BC assistance or CPP disability).",
+        "You get BC income assistance."
+      ],
+      "note": "All applicants must show they live in Delta."
+    },
+    "applyText": "Apply for Delta LAAP",
+    "applyUrl": "https://www.delta.ca/node/2515",
+    "source": "https://www.delta.ca/node/2515",
+    "detail": {
+      "aboutList": {
+        "lead": "What it covers:",
+        "items": [
+          "Drop-in land and water fitness, weight rooms, public swim and skate, open gym.",
+          "Free admission for a companion who helps you in drop-in or registered programs."
+        ]
+      },
+      "steps": [
+        "Apply online, or ask Customer Service at a recreation centre for paper.",
+        "Add proof of address.",
+        "Add income or benefit proof.",
+        "Email LAAP@delta.ca with questions."
+      ],
+      "documents": [
+        "Proof of Delta address",
+        "Income route: current Notice of Assessment for each adult",
+        "Benefit route: assistance deposit notice, Form 0095, CPP disability statement or 2025 Notice of Assessment"
+      ],
+      "tips": []
+    }
+  },
+  {
+    "id": "north-vancouver-nvrc-financial-assistance",
+    "name": "North Vancouver Recreation financial assistance and support persons",
+    "level": "North Vancouver",
+    "category": "Recreation",
+    "amount": "Subsidy on programs and passes; no charge for a support person",
+    "summary": "North Vancouver (City and District) recreation help for residents in financial hardship, and no admission charge for a support person who only assists.",
+    "note": "Amount is not published. Valid one year from approval. Not covered: private lessons, training and rented leagues. People with temporary status are not eligible.",
+    "requires": [
+      "bc",
+      "northVancouver",
+      "northVancouverNvrcFinancialAssistanceRoute"
+    ],
+    "eligibility": {
+      "mode": "any",
+      "items": [
+        "Financial hardship, with family net income between $12,720 and $29,323 (1 person).",
+        "4 people: $22,740 to $58,646.",
+        "Or proof of GIS, disability or income assistance, or an agency referral letter.",
+        "Support person: 14+ for general programs, 16+ for aquatics."
+      ],
+      "note": "These limits are from the 2025 application package."
+    },
+    "applyText": "See NVRC access and inclusion",
+    "applyUrl": "https://www.nvrc.ca/about-us/access-inclusion",
+    "source": "https://www.nvrc.ca/about-us/access-inclusion",
+    "detail": {
+      "aboutList": {
+        "lead": "What you can get:",
+        "items": [
+          "A subsidy toward registered programs and passes.",
+          "A support person does not book or pay unless they also take part."
+        ]
+      },
+      "steps": [
+        "Fill in the application and attach proof of address.",
+        "Attach benefit proof, a referral letter or CRA income statements.",
+        "Email financialassistance@nvrc.ca or drop it at a centre.",
+        "Support person: tell staff when you arrive."
+      ],
+      "documents": [
+        "Proof of North Vancouver address",
+        "Benefit confirmation, referral letter, or CRA Proof of Income Statement"
+      ],
+      "tips": [
+        "Renew each year; start about three weeks before it ends."
+      ],
+      "phone": "604-987-7529"
+    }
+  },
+  {
+    "id": "vernon-affordable-access",
+    "name": "Vernon recreation Affordable Access and disability discounts",
+    "level": "Vernon",
+    "category": "Recreation",
+    "amount": "Up to 75% off (with benefits) or up to 25% off (disability)",
+    "summary": "Vernon discounts for people on certain government benefits, and a smaller one for people with a permanent disability.",
+    "note": "The disability discount is up to 25% off public swim, drop-in skate and fitness gym. Benefit proof is renewed every year.",
+    "requires": [
+      "bc",
+      "vernon",
+      "vernonAffordableAccessRoute"
+    ],
+    "eligibility": {
+      "mode": "any",
+      "items": [
+        "Income, disability (PWD) or PPMB assistance from BC.",
+        "CPP disability or Guaranteed Income Supplement.",
+        "A child under 19 with autism, developmental disability or At Home eligibility.",
+        "Disability discount: a permanent disability that limits using the facility without help."
+      ],
+      "note": "Affordable Access also needs proof of ID for Vernon, Coldstream or areas B and C."
+    },
+    "applyText": "See Vernon discounts",
+    "applyUrl": "https://www.vernon.ca/parks-recreation/registration-rentals/discounts",
+    "source": "https://www.vernon.ca/parks-recreation/registration-rentals/discounts",
+    "detail": {
+      "aboutList": {
+        "lead": "What you get:",
+        "items": [
+          "Affordable Access Pass: up to 75% off admissions and memberships.",
+          "Covers public swim, fitness gym, skating, shinny and drop-in sports."
+        ]
+      },
+      "steps": [
+        "Get your benefit proof (Form HR0095, assistance confirmation or Service Canada letter).",
+        "Add proof of ID and address.",
+        "Ask at the recreation desk."
+      ],
+      "documents": [
+        "Benefit proof",
+        "Proof of identification"
+      ],
+      "tips": []
+    }
+  },
+  {
+    "id": "salmon-arm-access-pass",
+    "name": "Salmon Arm Recreation Access Pass",
+    "level": "Salmon Arm",
+    "category": "Recreation",
+    "amount": "50% off drop-in swim, weight room, skating and sports",
+    "summary": "Half-price drop-in recreation for low-income people and families in Salmon Arm and some nearby areas.",
+    "note": "Valid one year, apply again each year. Discount Dip, Aquafit, Cheap Skate and Stick and Puck are not included. Single admissions only.",
+    "requires": [
+      "bc",
+      "salmonArm",
+      "salmonArmAccessPassRoute"
+    ],
+    "eligibility": {
+      "mode": "all",
+      "items": [
+        "You live in Salmon Arm (some surrounding areas included).",
+        "Low income by the Low Income Cut-Off for communities under 30,000."
+      ],
+      "note": "The dollar limits are not on the page."
+    },
+    "applyText": "See the Access Pass",
+    "applyUrl": "https://www.salmonarmrecreation.ca/admission-rates/access-pass/",
+    "source": "https://www.salmonarmrecreation.ca/admission-rates/access-pass/",
+    "detail": {
+      "aboutList": {
+        "lead": "Also:",
+        "items": [
+          "Each adult completes a form.",
+          "Not transferable and has no cash value."
+        ]
+      },
+      "steps": [
+        "Download the form, or ask for it at the pool front desk, 550 10th Ave NE.",
+        "Add a driver's licence and a CRA Notice of Assessment for each adult.",
+        "Hand it in at the SASCU Recreation Centre or email it.",
+        "Staff notify you."
+      ],
+      "documents": [
+        "Proof of address (driver's licence)",
+        "Current CRA Notice of Assessment for each adult"
+      ],
+      "tips": [],
+      "phone": "250-832-4044 ext 202"
+    }
+  },
+  {
+    "id": "williams-lake-recreation-passes",
+    "name": "Cariboo Memorial Complex recreation card and Disability Pass",
+    "level": "Williams Lake",
+    "category": "Recreation",
+    "amount": "50% off drop-ins; free escort with the Disability Pass",
+    "summary": "Two passes at the Cariboo Memorial Recreation Complex: an Affordable Recreation Card for limited incomes and a Disability Pass for permanent disabilities.",
+    "note": "The Affordable card needs you to live in the Central Cariboo Recreation Taxation Area; no income figure is published. Disability Pass excludes monthly passes; valid 2 years.",
+    "requires": [
+      "bc",
+      "williamsLake",
+      "williamsLakeRecreationPassesRoute"
+    ],
+    "eligibility": {
+      "mode": "any",
+      "items": [
+        "Affordable card: resident of the area with limited financial resources.",
+        "Disability Pass: permanent physical or mental disability, with a document or disability payment listing."
+      ],
+      "note": ""
+    },
+    "applyText": "See the Affordable Recreation Card",
+    "applyUrl": "https://www.williamslake.ca/409/Affordable-Recreation-Card",
+    "source": "https://www.williamslake.ca/409/Affordable-Recreation-Card",
+    "detail": {
+      "aboutList": {
+        "lead": "What you get:",
+        "items": [
+          "Card: 50% off drop-ins and monthly fitness passes, and 1 free swim a month.",
+          "Card: half off one set of swim lessons a season and 1 free program (exceptions apply).",
+          "Disability Pass: 50% off drop-in or 10-ticket rates; escort free."
+        ]
+      },
+      "steps": [
+        "Get the application at the complex, or download it.",
+        "For the Disability Pass, attach one supporting document.",
+        "Hand it in at the complex, 525 Proctor Street."
+      ],
+      "documents": [
+        "Application form",
+        "Disability Pass: document confirming your permanent condition or disability payment listing"
+      ],
+      "tips": [
+        "If you do not qualify for the Disability Pass, look at the Affordable card."
+      ],
+      "phone": "250-398-7665"
+    }
+  },
+  {
+    "id": "parksville-rdn-recreation-assistance",
+    "name": "Oceanside recreation financial assistance (RDN)",
+    "level": "Parksville",
+    "category": "Recreation",
+    "amount": "Fee help (amount not published); assistant free for swim or skate",
+    "summary": "Help with Regional District of Nanaimo recreation fees for low-income Oceanside residents, including Parksville. A private assistant for a swimmer or skater gets in free.",
+    "note": "Arrange help before you register. The page does not publish amounts or income limits. The assistant must stay with the participant for the whole activity.",
+    "requires": [
+      "bc",
+      "parksville",
+      "parksvilleRdnRecreationAssistanceRoute"
+    ],
+    "eligibility": {
+      "mode": "any",
+      "items": [
+        "Low-income resident of the Oceanside area.",
+        "You privately arrange a helper for your disability during a swim or skate session."
+      ],
+      "note": ""
+    },
+    "applyText": "See RDN recreation assistance",
+    "applyUrl": "https://www.rdn.ca/recreation-programs-registration",
+    "source": "https://www.rdn.ca/recreation-programs-registration",
+    "detail": {
+      "aboutList": {
+        "lead": "Who to call:",
+        "items": [
+          "Ages 0 to 18: Society of Organized Services, 250-248-2093.",
+          "Ages 0 to 5 and 15+: RDN, 250-248-3252."
+        ]
+      },
+      "steps": [
+        "Call the number for your age group.",
+        "Do this before you register.",
+        "Ask about inclusive support through the Inclusion Coordinator."
+      ],
+      "documents": [],
+      "tips": [],
+      "phone": "250-248-3252"
+    }
+  },
+  {
+    "id": "montreal-acces-loisirs",
+    "name": "Accès-Loisirs (Montréal)",
+    "level": "Montréal",
+    "lang": "fr",
+    "category": "Recreation",
+    "amount": "Activités sportives ou culturelles gratuites, places limitées",
+    "summary": "Accès-Loisirs permet aux résidents de Montréal à faible revenu de s’inscrire gratuitement à des activités. Seuls certains arrondissements participent.",
+    "note": "Places limitées, premier arrivé, premier servi. Certains arrondissements n’offrent pas le programme. Les dates et les modalités changent d’un arrondissement à l’autre.",
+    "requires": [
+      "qc",
+      "montrAl",
+      "montrealAccesLoisirsRoute"
+    ],
+    "eligibility": {
+      "mode": "all",
+      "items": [
+        "Vous habitez à Montréal.",
+        "Votre revenu familial avant impôt est sous le seuil de faible revenu de Statistique Canada."
+      ],
+      "note": "Vérifiez les modalités de votre arrondissement sur la page."
+    },
+    "applyText": "Trouver votre arrondissement et les dates d’inscription",
+    "applyUrl": "https://montreal.ca/demarches/sinscrire-gratuitement-une-activite-acces-loisirs",
+    "source": "https://montreal.ca/demarches/sinscrire-gratuitement-une-activite-acces-loisirs",
+    "detail": {
+      "aboutList": {
+        "lead": "Seuils de revenu familial avant impôt (moins de) :",
+        "items": [
+          "1 personne : 31 906 $; 2 personnes : 39 721 $.",
+          "3 personnes : 48 832 $; 4 personnes : 59 288 $.",
+          "5 personnes : 67 244 $; 6 personnes : 75 839 $.",
+          "7 personnes ou plus : 84 436 $."
+        ]
+      },
+      "steps": [
+        "Trouvez votre arrondissement sur la page et vérifiez qu’il participe.",
+        "Notez la date d’inscription de votre secteur (hiver 2027 : en janvier).",
+        "Présentez-vous en personne avec vos preuves."
+      ],
+      "documents": [
+        "Preuve de revenu annuel, par exemple un avis de cotisation",
+        "Preuve d’adresse à Montréal"
+      ],
+      "tips": [
+        "Selon l’arrondissement, les talons de paie ne sont pas acceptés.",
+        "Arrivez tôt : les places partent selon l’ordre d’arrivée."
+      ]
+    }
+  },
+  {
+    "id": "saguenay-tarification-sociale",
+    "name": "Tarification sociale de la STS",
+    "level": "Saguenay",
+    "lang": "fr",
+    "category": "Transit",
+    "amount": "Laissez-passer mensuel réduit : 54,50 $ ou 55,50 $ selon la page",
+    "summary": "Un titre mensuel à prix réduit pour le transport en commun et adapté, pour des adultes en situation de précarité qui ne sont pas aux études. La demande passe par un organisme communautaire partenaire.",
+    "note": "Les pages de la STS ne s’accordent pas : la page d’information indique 54,50 $ par mois, la page des tarifs indique 55,50 $. Confirmez le prix. Le titre est valide 12 mois.",
+    "requires": [
+      "qc",
+      "saguenay",
+      "saguenayTarificationSocialeRoute"
+    ],
+    "eligibility": {
+      "mode": "all",
+      "items": [
+        "Vous avez 18 ans ou plus et vous n’êtes pas aux études (sauf preuve d’émancipation par le tribunal).",
+        "Et une de ces situations : aide sociale ou solidarité sociale.",
+        "Ou nouvel arrivant depuis moins de 12 mois et sans emploi.",
+        "Ou revenu familial sous le seuil de faible revenu avant impôt."
+      ],
+      "note": "Le tableau des documents parle d’un seuil après impôt : confirmez avec l’organisme partenaire."
+    },
+    "applyText": "Voir comment faire une demande",
+    "applyUrl": "https://sts.saguenay.ca/infos-pratiques/tarification-sociale/fonctionnement",
+    "source": "https://sts.saguenay.ca/infos-pratiques/tarification-sociale/fonctionnement",
+    "detail": {
+      "aboutList": {
+        "lead": "Seuils de revenu maximaux avant impôt (données 2023) :",
+        "items": [
+          "1 personne : 26 290 $; 2 personnes : 32 727 $.",
+          "3 personnes : 40 234 $; 4 personnes : 48 851 $.",
+          "5 personnes : 55 404 $; 6 personnes : 62 488 $.",
+          "7 personnes : 69 571 $."
+        ]
+      },
+      "steps": [
+        "Contactez un organisme communautaire partenaire de la liste de la STS.",
+        "Remplissez avec lui le formulaire d’admissibilité.",
+        "Rechargez votre titre chaque mois.",
+        "Après 12 mois, faites valider de nouveau votre situation."
+      ],
+      "documents": [
+        "Avis de cotisation ou rapport d’impôt de la dernière année (selon votre revenu)",
+        "Carnet de réclamation (aide sociale)",
+        "Document d’arrivée ou carte de résident permanent (nouveaux arrivants)"
+      ],
+      "tips": [
+        "Le titre se recharge chez les distributeurs de la STS ou en ligne."
+      ],
+      "phone": "418 545-2487"
+    }
+  },
+  {
+    "id": "saguenay-transport-adapte",
+    "name": "Transport adapté de la STS (Saguenay)",
+    "level": "Saguenay",
+    "lang": "fr",
+    "category": "Daily living supports",
+    "amount": "Service de transport collectif porte à porte, sur admission",
+    "summary": "Le transport adapté de la STS s’adresse aux personnes handicapées qui ne peuvent pas utiliser le transport en commun régulier. Vous devez habiter à Saguenay en permanence.",
+    "note": "Il faut être admis avant d’utiliser le service. Les pages consultées ne donnent pas le tarif. Certains motifs de déplacement couverts par d’autres organismes sont exclus.",
+    "requires": [
+      "qc",
+      "saguenay",
+      "transitBarrier"
+    ],
+    "eligibility": {
+      "mode": "all",
+      "items": [
+        "Vous habitez en permanence sur le territoire de la ville de Saguenay.",
+        "Vous avez une déficience significative et persistante.",
+        "Vous avez au moins une des incapacités nommées par la STS."
+      ],
+      "note": "Un comité d’admissibilité étudie chaque demande."
+    },
+    "applyText": "Voir l’admission au transport adapté",
+    "applyUrl": "https://sts.saguenay.ca/transport-adapte/admissibilite",
+    "source": "https://sts.saguenay.ca/transport-adapte/admissibilite",
+    "detail": {
+      "aboutList": {
+        "lead": "Incapacités nommées par la STS (une suffit) :",
+        "items": [
+          "Ne pas pouvoir marcher 400 mètres, monter une marche de 35 cm avec appui ou en descendre une sans appui.",
+          "Ne pas pouvoir faire tout un déplacement en transport en commun.",
+          "Ne pas pouvoir s’orienter dans le temps ou l’espace, ou communiquer de façon verbale ou gestuelle.",
+          "Ne pas pouvoir maîtriser des situations ou des comportements dangereux pour vous ou les autres."
+        ]
+      },
+      "steps": [
+        "Téléchargez le formulaire et remplissez la partie 1.",
+        "Faites remplir l’attestation des incapacités par un professionnel de la santé.",
+        "Envoyez au 1330, rue Bersimis, Chicoutimi G7K 1A5, ou à admissiontransportadapte@stsaguenay.com.",
+        "Attendez la décision par courrier (45 jours)."
+      ],
+      "documents": [
+        "Formulaire d’admission, incluant l’attestation des incapacités"
+      ],
+      "tips": [
+        "Une demande incomplète retarde le traitement.",
+        "Signalez à la STS tout changement d’adresse ou de téléphone."
+      ],
+      "phone": "418 545-2487"
+    }
+  },
+  {
+    "id": "saguenay-acces-loisirs",
+    "name": "Accès-Loisirs Saguenay",
+    "level": "Saguenay",
+    "lang": "fr",
+    "category": "Recreation",
+    "amount": "Activités gratuites et équipement sportif gratuit",
+    "summary": "Accès-Loisirs donne des places libres gratuites dans des activités récréatives, culturelles et sportives, pour les personnes à faible revenu de tous âges.",
+    "note": "Une activité par personne, selon les places libres offertes par les organismes. Inscription en personne, deux fois par an. Hiver 2027 : samedi 9 janvier, de 10 h à 12 h.",
+    "requires": [
+      "qc",
+      "saguenay",
+      "saguenayAccesLoisirsRoute"
+    ],
+    "eligibility": {
+      "mode": "all",
+      "items": [
+        "Vous habitez à Saguenay (certains étudiants sont aussi inclus).",
+        "Votre revenu familial brut (avant impôt) est sous le seuil."
+      ],
+      "note": "Les étudiants étrangers et ceux qui habitent à Saguenay pendant leurs études sont inclus."
+    },
+    "applyText": "Voir les lieux et les dates d’inscription",
+    "applyUrl": "https://ville.saguenay.ca/activites-et-loisirs/activites-recreatives-et-communautaires/programme-acces-loisirs",
+    "source": "https://ville.saguenay.ca/activites-et-loisirs/activites-recreatives-et-communautaires/programme-acces-loisirs",
+    "detail": {
+      "aboutList": {
+        "lead": "Seuils de revenu familial brut (moins de) :",
+        "items": [
+          "1 personne : 31 906 $; 2 personnes : 39 721 $.",
+          "3 personnes : 48 832 $; 4 personnes : 59 288 $.",
+          "5 personnes : 67 244 $; 6 personnes : 75 839 $.",
+          "7 personnes ou plus : 84 436 $."
+        ]
+      },
+      "steps": [
+        "Choisissez un lieu d’inscription : Chicoutimi, Jonquière ou La Baie.",
+        "Présentez-vous en personne avec une preuve de revenu familial.",
+        "Choisissez une activité."
+      ],
+      "documents": [
+        "Preuve de revenu familial (obligatoire)"
+      ],
+      "tips": [
+        "Une autre personne peut vous remplacer avec une procuration signée et votre preuve de revenu.",
+        "Du matériel du Coffre aux sports est gratuit pour les personnes admissibles."
+      ],
+      "phone": "418 698-3057 (Chicoutimi), 418 542-7536 (Jonquière), 418 544-5611 (La Baie)"
+    }
+  },
+  {
+    "id": "saguenay-camp-jour-accompagnement",
+    "name": "Accompagnement en camp de jour (Saguenay)",
+    "level": "Saguenay",
+    "lang": "fr",
+    "category": "Recreation",
+    "amount": "Un accompagnateur au camp de jour, places limitées",
+    "summary": "La Ville jumelle des enfants handicapés ou ayant des besoins particuliers à un accompagnateur dans ses camps de jour municipaux. L’accompagnateur peut être partagé avec un ou deux autres enfants.",
+    "note": "La page porte sur la saison 2026 (âge au 30 septembre 2026). Les dates 2027 et le coût ne sont pas précisés. Ce n’est pas un accompagnement spécialisé et la demande ne garantit pas une place au camp.",
+    "requires": [
+      "qc",
+      "saguenay",
+      "child",
+      "saguenayCampJourAccompagnementRoute"
+    ],
+    "eligibility": {
+      "mode": "all",
+      "items": [
+        "Vous habitez à Saguenay et avez une Carte Accès Saguenay valide.",
+        "Votre enfant avait de 5 à 10 ans au 30 septembre 2026.",
+        "Il a besoin d’un accompagnateur à cause d’un handicap ou d’un besoin particulier."
+      ],
+      "note": "Les places sont distribuées selon la date de la demande, le ratio demandé et les ressources disponibles."
+    },
+    "applyText": "Voir le programme d’accompagnement",
+    "applyUrl": "https://loisirs.saguenay.ca/camps-de-jour/camps-de-jour-municipaux/personnes-en-situation-de-handicap",
+    "source": "https://loisirs.saguenay.ca/camps-de-jour/camps-de-jour-municipaux/personnes-en-situation-de-handicap",
+    "detail": {
+      "aboutList": {
+        "lead": "Ce que dit la page :",
+        "items": [
+          "Exemples de besoins : TDAH, trouble du spectre de l’autisme, dysphasie, déficience physique ou intellectuelle.",
+          "Une rencontre parent, enfant et accompagnateur est obligatoire.",
+          "Le personnel du camp ne donne aucun médicament."
+        ]
+      },
+      "steps": [
+        "Remplissez le formulaire d’admissibilité sur votre enfant.",
+        "Remplissez la demande au programme à partir du 11 mars (date de 2026).",
+        "Inscrivez aussi votre enfant au camp de la façon habituelle."
+      ],
+      "documents": [],
+      "tips": [
+        "Une demande reçue en retard peut être refusée.",
+        "Le transport adapté pour se rendre au camp doit être organisé par le parent."
+      ],
+      "phone": "418 698-3200, poste 4167"
+    }
+  },
+  {
+    "id": "levis-transport-adapte",
+    "name": "Transport adapté de la STLévis",
+    "level": "Lévis",
+    "lang": "fr",
+    "category": "Daily living supports",
+    "amount": "Transport adapté au même tarif que le transport régulier",
+    "summary": "Le transport adapté de la STLévis dessert Lévis et Saint-Lambert-de-Lauzon. Il faut être admis par un comité.",
+    "note": "Tarifs au 1er juillet 2026 : comptant 4,00 $ en semaine et 3,00 $ la fin de semaine; mensuel 102,50 $ (77,00 $ aux 23 ans et moins, étudiants à temps plein et 65 ans et plus). Un diagnostic seul ne suffit pas.",
+    "requires": [
+      "qc",
+      "levis",
+      "transitBarrier"
+    ],
+    "eligibility": {
+      "mode": "all",
+      "items": [
+        "Vous habitez sur le territoire desservi (Lévis ou Saint-Lambert-de-Lauzon).",
+        "Vous avez une déficience significative et persistante.",
+        "Vos limitations de mobilité justifient le transport adapté."
+      ],
+      "note": "L’incapacité de communiquer ne suffit pas à elle seule."
+    },
+    "applyText": "Voir l’admission au transport adapté",
+    "applyUrl": "https://www.stlevis.ca/transport-adapte/admission",
+    "source": "https://www.stlevis.ca/transport-adapte/admission",
+    "detail": {
+      "aboutList": {
+        "lead": "Limitations de mobilité retenues :",
+        "items": [
+          "Ne pas pouvoir marcher 400 mètres sur un terrain plat.",
+          "Ne pas pouvoir monter une marche de 35 cm avec appui, ou en descendre une sans appui.",
+          "Ne pas pouvoir faire tout un déplacement en transport en commun régulier.",
+          "Ne pas pouvoir communiquer (critère jamais suffisant seul)."
+        ]
+      },
+      "steps": [
+        "Remplissez la partie 1 du formulaire de demande d’admission.",
+        "Faites remplir la partie 2 par un médecin ou un professionnel de la santé.",
+        "Envoyez par la poste au 1100, rue Saint-Omer, Lévis G6V 6N4, ou par télécopieur au 581-500-9858."
+      ],
+      "documents": [
+        "Formulaire de demande d’admission et ses annexes"
+      ],
+      "tips": [
+        "Les cartes de passages OPUS électroniques ne sont pas acceptées : utilisez les cartes à poinçons.",
+        "Un formulaire incomplet est retourné."
+      ],
+      "phone": "418 837-9552"
+    }
+  },
+  {
+    "id": "levis-acces-transport",
+    "name": "Programme Accès-Transport Lévis",
+    "level": "Lévis",
+    "lang": "fr",
+    "category": "Transit",
+    "amount": "Cartes Accès-Bus gratuites de 4 ou 12 passages",
+    "summary": "Des organismes communautaires remettent gratuitement des cartes d’autobus aux personnes à faible revenu ou rendues vulnérables économiquement par une situation inhabituelle.",
+    "note": "Chaque organisme sert seulement sa propre clientèle et peut refuser les autres. La page ne donne aucun seuil de revenu en dollars et ne dit pas combien de cartes on peut avoir.",
+    "requires": [
+      "qc",
+      "levis",
+      "levisAccesTransportRoute"
+    ],
+    "eligibility": {
+      "mode": "all",
+      "items": [
+        "Vous vivez sous le seuil de faible revenu, ou une situation personnelle inhabituelle vous rend vulnérable.",
+        "Vous faites partie de la clientèle d’un organisme distributeur."
+      ],
+      "note": "L’organisme décide de la distribution."
+    },
+    "applyText": "Voir le programme et les organismes distributeurs",
+    "applyUrl": "https://www.benevoleenaction.com/programme-acces-transport",
+    "source": "https://www.benevoleenaction.com/programme-acces-transport",
+    "detail": {
+      "aboutList": {
+        "lead": "Ce que dit la page :",
+        "items": [
+          "Les cartes Accès-Bus contiennent 4 ou 12 passages.",
+          "Une carte en ligne montre les organismes participants.",
+          "Exemple : une maison des jeunes ne donne pas de passes aux adultes."
+        ]
+      },
+      "steps": [
+        "Contactez l’organisme auprès duquel vous vous approvisionnez habituellement.",
+        "Sinon, écrivez à soutien@benevoleenaction.com pour trouver un organisme près de chez vous."
+      ],
+      "documents": [],
+      "tips": [
+        "La page ne nomme aucun document à fournir."
+      ],
+      "phone": "418 838-4094 ou 1 877 747-4094"
+    }
+  },
+  {
+    "id": "levis-acces-loisirs",
+    "name": "Accès-Loisirs Lévis",
+    "level": "Lévis",
+    "lang": "fr",
+    "category": "Recreation",
+    "amount": "Activités de loisirs gratuites, selon les places restantes",
+    "summary": "Accès-Loisirs offre gratuitement certaines activités de la Ville ou d’organismes partenaires aux personnes et familles à faible revenu de Lévis.",
+    "note": "Seulement les places restantes, premier arrivé, premier servi. Le camp de jour est exclu. Prochaines inscriptions : 7 janvier 2027 (15 h à 19 h) et 8 janvier 2027 (10 h à 12 h).",
+    "requires": [
+      "qc",
+      "levis",
+      "levisAccesLoisirsRoute"
+    ],
+    "eligibility": {
+      "mode": "all",
+      "items": [
+        "Vous habitez à Lévis.",
+        "Votre revenu familial avant impôt est sous le seuil de faible revenu de Statistique Canada."
+      ],
+      "note": "Les inscriptions ont lieu en personne en septembre et en janvier."
+    },
+    "applyText": "Voir les inscriptions Accès-Loisirs",
+    "applyUrl": "https://levis.ca/fr/loisirs-et-communaute/sports-et-plein-air/guide-des-loisirs",
+    "source": "https://levis.ca/fr/loisirs-et-communaute/sports-et-plein-air/guide-des-loisirs",
+    "detail": {
+      "aboutList": {
+        "lead": "Seuils de revenu familial avant impôt (moins de) :",
+        "items": [
+          "1 personne : 31 906 $; 2 personnes : 39 721 $.",
+          "3 personnes : 48 832 $; 4 personnes : 59 288 $.",
+          "5 personnes : 67 244 $; 6 personnes : 75 839 $.",
+          "7 personnes ou plus : 84 436 $."
+        ]
+      },
+      "steps": [
+        "Préparez vos preuves de résidence et de revenu.",
+        "Présentez-vous en personne à un lieu d’inscription, par exemple le Patro de Lévis, 6150, rue Saint-Georges.",
+        "Choisissez une activité sur place."
+      ],
+      "documents": [
+        "Preuve de résidence (par exemple un permis de conduire valide)",
+        "Preuve de revenu : rapport d’impôt, avis de cotisation, carnet de réclamation ou autre document"
+      ],
+      "tips": [
+        "La liste des activités se découvre seulement sur place.",
+        "Pour le camp de jour, des organismes peuvent aider : voyez la page Camp de jour de la Ville."
+      ]
+    }
+  },
+  {
+    "id": "sherbrooke-solidarite-transport",
+    "name": "Solidarité transport (STS)",
+    "level": "Sherbrooke",
+    "lang": "fr",
+    "category": "Transit",
+    "amount": "46 $ par mois en 2026, 48 $ en 2027 (environ la moitié du prix)",
+    "summary": "Solidarité transport réduit le prix du laissez-passer mensuel pour les résidents de Sherbrooke à faible revenu suivis par un organisme partenaire. Il vaut pour le transport urbain et adapté.",
+    "note": "Régulier : 46,00 $ en 2026 et 48,00 $ en 2027. Familial : 52,30 $ en 2026 et 54,50 $ en 2027. Sans organisme partenaire, la STS peut aider pour un renouvellement. La page ne donne aucun seuil en dollars.",
+    "requires": [
+      "qc",
+      "sherbrooke",
+      "sherbrookeSolidariteTransportRoute"
+    ],
+    "eligibility": {
+      "mode": "all",
+      "items": [
+        "Vous habitez à Sherbrooke.",
+        "Votre revenu familial net est sous le seuil de faible revenu.",
+        "Vous recevez des services réguliers d’un organisme communautaire partenaire."
+      ],
+      "note": "Les 65 ans et plus ont déjà le même tarif avec le titre 65 ans et plus."
+    },
+    "applyText": "Voir le programme Solidarité transport",
+    "applyUrl": "https://www.sts.qc.ca/partenariats/solidarite-transport/",
+    "source": "https://www.sts.qc.ca/partenariats/solidarite-transport/",
+    "detail": {
+      "aboutList": {
+        "lead": "Bon à savoir :",
+        "items": [
+          "L’admission dure 2 ans, puis il faut refaire la demande.",
+          "Vous avez 3 mois après l’inscription pour aller chercher la carte.",
+          "Une carte perdue coûte 15 $."
+        ]
+      },
+      "steps": [
+        "Faites une demande d’admission à votre organisme communautaire partenaire.",
+        "Après 24 h, allez à la STS ou chez Limocar avec une pièce d’identité avec photo.",
+        "Payez le mois et rechargez la carte chaque mois."
+      ],
+      "documents": [
+        "Pièce d’identité avec photo"
+      ],
+      "tips": [
+        "Vérifiez que votre nom et votre date de naissance sont bien écrits pour éviter un refus."
+      ],
+      "phone": "819 564-2687, option 2"
+    }
+  },
+  {
+    "id": "sherbrooke-fonds-sport-loisir",
+    "name": "Fonds du sport et du loisir sherbrookois",
+    "level": "Sherbrooke",
+    "lang": "fr",
+    "category": "Recreation",
+    "amount": "Dès 2027 : 85 % de l’inscription, maximum 350 $ par enfant",
+    "summary": "Le Fonds aide les jeunes de moins de 18 ans de familles à faible revenu de Sherbrooke à payer une activité de sport ou de loisir.",
+    "note": "Le taux de 85 % et le maximum de 350 $ valent à compter du 1er janvier 2027. Une seule demande par année. Les montants dépendent des besoins, du revenu et du budget. La page ne donne aucun seuil de revenu.",
+    "requires": [
+      "qc",
+      "sherbrooke",
+      "sherbrookeFondsSportLoisirRoute"
+    ],
+    "eligibility": {
+      "mode": "all",
+      "items": [
+        "Votre enfant a moins de 18 ans et habite à Sherbrooke.",
+        "Votre famille a un faible revenu.",
+        "L’activité est offerte par un organisme admis par la Ville.",
+        "Aucune autre subvention ne paie cette activité."
+      ],
+      "note": "Un comité étudie chaque dossier de façon confidentielle."
+    },
+    "applyText": "Voir le Fonds du sport et du loisir",
+    "applyUrl": "https://www.sherbrooke.ca/fr/services-a-la-population/subventions-et-aide-financiere/fonds-du-sport-et-du-loisir-sherbrookois",
+    "source": "https://www.sherbrooke.ca/fr/services-a-la-population/subventions-et-aide-financiere/fonds-du-sport-et-du-loisir-sherbrookois",
+    "detail": {
+      "aboutList": {
+        "lead": "Preuve de revenu familial, par exemple :",
+        "items": [
+          "Avis de cotisation (Canada ou Québec).",
+          "Carnet de réclamation (Emploi Québec).",
+          "Crédit pour la taxe sur les produits (Agence du revenu du Canada)."
+        ]
+      },
+      "steps": [
+        "Inscrivez votre enfant auprès d’un organisme admis par la Ville.",
+        "Remplissez le formulaire et joignez la preuve de revenu.",
+        "Retournez le formulaire à l’organisme."
+      ],
+      "documents": [
+        "Preuve du revenu familial, par exemple un avis de cotisation",
+        "Formulaire rempli"
+      ],
+      "tips": [
+        "Le formulaire est aussi offert chez les organismes admis et au bureau d’arrondissement."
+      ],
+      "phone": "819 823-8000, poste 5161"
+    }
+  },
+  {
+    "id": "saint-jean-sur-richelieu-transport-adapte",
+    "name": "Transport adapté de Saint-Jean-sur-Richelieu",
+    "level": "Saint-Jean-sur-Richelieu",
+    "lang": "fr",
+    "category": "Daily living supports",
+    "amount": "Passage : 5,25 $ en 2026, 5,50 $ dès le 1er janvier 2027",
+    "summary": "La Ville offre le transport adapté aux personnes ayant une déficience significative et persistante et des limitations de mobilité. Il faut être admis.",
+    "note": "Mensuel à Saint-Jean : 80,50 $ (réduit 44,00 $) en 2026; 83,00 $ (réduit 45,25 $) en 2027. Réduit : étudiants à temps plein et 60 ans et plus. Des pénalités s’appliquent aux voyages manqués.",
+    "requires": [
+      "qc",
+      "saintJeanSurRichelieu",
+      "transitBarrier"
+    ],
+    "eligibility": {
+      "mode": "all",
+      "items": [
+        "Vous avez une déficience qui cause une incapacité significative et persistante.",
+        "Vos limitations de mobilité justifient le transport adapté.",
+        "Un comité d’admission accepte votre demande."
+      ],
+      "note": "Si un organisme finance déjà vos déplacements, adressez-vous à cet organisme."
+    },
+    "applyText": "Voir l’admission au transport adapté",
+    "applyUrl": "https://sjsr.ca/transport-collectif/transport-adapte/admission/",
+    "source": "https://sjsr.ca/transport-collectif/transport-adapte/titres-tarifs/",
+    "detail": {
+      "aboutList": {
+        "lead": "Ce que disent les pages :",
+        "items": [
+          "Un accompagnateur est admis lorsque nécessaire.",
+          "Les tarifs des autres municipalités desservies sont plus élevés.",
+          "La carte d’identité de tarif réduit pour les 60 ans et plus coûte 6,25 $."
+        ]
+      },
+      "steps": [
+        "Remplissez le formulaire de demande d’admission (partie 1).",
+        "Faites remplir la partie 2 par un professionnel de la santé.",
+        "Envoyez-le par courriel ou par la poste à l’officier délégué avec les documents demandés."
+      ],
+      "documents": [
+        "Formulaire de demande d’admission et les documents qu’il demande"
+      ],
+      "tips": [
+        "Une décision peut être révisée par le Bureau de révision.",
+        "Signalez tout déménagement."
+      ],
+      "phone": "450 359-2010"
+    }
+  },
+  {
+    "id": "saint-jean-sur-richelieu-rabais-loisirs",
+    "name": "Rabais loisirs pour adultes handicapés",
+    "level": "Saint-Jean-sur-Richelieu",
+    "lang": "fr",
+    "category": "Recreation",
+    "amount": "20 % de rabais sur les ateliers de la Ville",
+    "summary": "La Ville de Saint-Jean-sur-Richelieu accorde 20 % de rabais aux adultes handicapés sur le prix régulier des ateliers qu’elle offre.",
+    "note": "Un seul rabais par inscription : ils ne se cumulent pas. La page ne dit pas quelle preuve de handicap est demandée.",
+    "requires": [
+      "qc",
+      "saintJeanSurRichelieu",
+      "age18plus",
+      "saintJeanSurRichelieuRabaisLoisirsRoute"
+    ],
+    "eligibility": {
+      "mode": "all",
+      "items": [
+        "Vous êtes un adulte handicapé.",
+        "L’atelier est offert par la municipalité."
+      ],
+      "note": "La page ne précise pas d’autre condition."
+    },
+    "applyText": "Voir la page des loisirs accessibles",
+    "applyUrl": "https://sjsr.ca/loisirs/loisirs-accessibles/",
+    "source": "https://sjsr.ca/loisirs/loisirs-accessibles/",
+    "detail": {
+      "aboutList": {
+        "lead": "La page mentionne aussi :",
+        "items": [
+          "La vignette d’accompagnement : entrée gratuite pour l’accompagnateur dans les lieux participants.",
+          "La Ville invite à lui dire vos besoins pour participer aux loisirs réguliers."
+        ]
+      },
+      "steps": [
+        "Communiquez vos besoins à la Ville.",
+        "Demandez le rabais de 20 % à l’inscription à un atelier."
+      ],
+      "documents": [],
+      "tips": [
+        "Confirmez avec la Ville comment appliquer le rabais à une inscription en ligne."
+      ],
+      "phone": "450 357-2157, poste 2157"
+    }
+  },
+  {
+    "id": "drummondville-transport-adapte",
+    "name": "Transport adapté de Drummondville",
+    "level": "Drummondville",
+    "lang": "fr",
+    "category": "Daily living supports",
+    "amount": "4,75 $ le passage ou 47,50 $ le livret de 10",
+    "summary": "Transport Diligence offre le transport adapté à Drummondville et Saint-Cyrille-de-Wendover aux personnes dont l’incapacité compromet grandement la mobilité.",
+    "note": "Il faut être admis. L’accompagnateur exigé par le transporteur ne paie pas; un accompagnateur facultatif paie et dépend des places. Une absence non annulée à temps peut entraîner une pénalité.",
+    "requires": [
+      "qc",
+      "drummondville",
+      "transitBarrier"
+    ],
+    "eligibility": {
+      "mode": "all",
+      "items": [
+        "Vous avez une déficience significative et persistante.",
+        "Vous avez au moins une incapacité retenue, par exemple ne pas pouvoir marcher 400 mètres.",
+        "Un comité d’admission accepte votre demande."
+      ],
+      "note": "La politique d’admissibilité est celle du ministère des Transports du Québec."
+    },
+    "applyText": "Voir le transport adapté de Drummondville",
+    "applyUrl": "https://www.drummondville.ca/mobilite/transport-adapte/",
+    "source": "https://www.drummondville.ca/mobilite/transport-adapte/",
+    "detail": {
+      "aboutList": {
+        "lead": "Heures du service, 7 jours sur 7 :",
+        "items": [
+          "Lundi au mercredi : 7 h à 18 h.",
+          "Jeudi et vendredi : 7 h à 22 h.",
+          "Samedi et dimanche : 10 h à 20 h."
+        ]
+      },
+      "steps": [
+        "Imprimez et remplissez le formulaire d’admission.",
+        "Faites attester vos incapacités par un professionnel de la santé ou du réseau scolaire.",
+        "Envoyez au 168, rue Dunkin, Drummondville J2B 5V1, ou par courriel à direction@transportdiligence.com.",
+        "Attendez la décision écrite."
+      ],
+      "documents": [
+        "Formulaire de demande d’admission rempli avec un professionnel"
+      ],
+      "tips": [
+        "Le guide de l’usager explique les réservations et l’accompagnement."
+      ],
+      "phone": "819 472-7014, poste 3"
+    }
+  },
+  {
+    "id": "granby-transport-adapte",
+    "name": "Transport adapté Ami-Bus",
+    "level": "Granby",
+    "lang": "fr",
+    "category": "Daily living supports",
+    "amount": "Transport porte à porte. Prix à confirmer (grille de 2014)",
+    "summary": "Ami-Bus offre le transport adapté aux personnes dont l’incapacité compromet grandement la mobilité, à Granby et dans les municipalités voisines nommées dans sa grille de tarifs.",
+    "note": "La grille de prix en ligne date du 1er août 2014 : 3,25 $ le passage à Granby, 3,00 $ à 60 ans et plus, gratuit avant 12 ans (résidents de Granby). Confirmez le prix actuel avant de voyager.",
+    "requires": [
+      "qc",
+      "granby",
+      "transitBarrier"
+    ],
+    "eligibility": {
+      "mode": "all",
+      "items": [
+        "Vous avez une déficience qui cause une incapacité significative et persistante.",
+        "Vos limitations de mobilité justifient le transport adapté."
+      ],
+      "note": "La grille nomme Granby, Roxton Pond, Saint-Alphonse, Sainte-Cécile-de-Milton et Saint-Paul-d’Abbotsford."
+    },
+    "applyText": "Voir la demande d’admission d’Ami-Bus",
+    "applyUrl": "https://amibus.org/transport-adapte/admission/demande-dadmission/",
+    "source": "https://amibus.org/transport-adapte/admission/criteres-dadmission/",
+    "detail": {
+      "aboutList": {
+        "lead": "Incapacités retenues, par exemple :",
+        "items": [
+          "Ne pas pouvoir marcher 400 mètres sur un terrain uni.",
+          "Ne pas pouvoir monter une marche de 35 cm avec appui, ou en descendre une sans appui.",
+          "Ne pas pouvoir faire tout un déplacement en transport en commun régulier.",
+          "La difficulté à communiquer ne suffit pas à elle seule."
+        ]
+      },
+      "steps": [
+        "Imprimez et remplissez la partie 1 du formulaire.",
+        "Faites remplir la partie 2 par un professionnel de la santé ou du réseau scolaire.",
+        "Envoyez la demande à Ami-Bus (65, rue Saint-Jude Sud, local 4, Granby).",
+        "Attendez la décision écrite."
+      ],
+      "documents": [
+        "Formulaire d’admission (parties 1 et 2)"
+      ],
+      "tips": [
+        "Payez avec le montant exact : le chauffeur ne rend pas la monnaie."
+      ],
+      "phone": "450 375-2069"
+    }
+  },
+  {
+    "id": "granby-acces-loisirs",
+    "name": "Programme Accès-loisirs (Granby)",
+    "level": "Granby",
+    "lang": "fr",
+    "category": "Recreation",
+    "amount": "Places gratuites dans certains cours de loisirs",
+    "summary": "Accès-loisirs offre gratuitement des places disponibles dans certains cours de la Ville de Granby et de ses partenaires aux familles et personnes à faible revenu.",
+    "note": "Selon les places disponibles. Carte-loisirs valide obligatoire. Inscription sur place les 7, 8 et 11 janvier (la page n’écrit pas l’année). Confirmez les dates.",
+    "requires": [
+      "qc",
+      "granby",
+      "granbyAccesLoisirsRoute"
+    ],
+    "eligibility": {
+      "mode": "all",
+      "items": [
+        "Vous habitez à Granby (tous les âges).",
+        "Vous avez une carte-loisirs valide.",
+        "Votre revenu familial ne dépasse pas le maximum du tableau."
+      ],
+      "note": "Le programme est réservé aux résidents de Granby."
+    },
+    "applyText": "Voir le programme Accès-loisirs",
+    "applyUrl": "https://www.granby.ca/fr/acces-loisirs",
+    "source": "https://www.granby.ca/fr/acces-loisirs",
+    "detail": {
+      "aboutList": {
+        "lead": "Revenu familial annuel maximal :",
+        "items": [
+          "1 personne : 31 264 $; 2 personnes : 38 922 $.",
+          "3 personnes : 47 851 $; 4 personnes : 58 096 $.",
+          "5 personnes : 65 892 $; 6 personnes : 74 315 $.",
+          "7 personnes ou plus : 82 739 $."
+        ]
+      },
+      "steps": [
+        "Obtenez une carte-loisirs valide.",
+        "Préparez un document de preuve de revenu.",
+        "Allez au bureau de l’organisation les 7, 8 et 11 janvier."
+      ],
+      "documents": [
+        "Un document parmi : avis de crédit TPS/TVQ, avis du crédit d’impôt pour solidarité, avis annuel Soutien aux enfants ou avis de prestation pour enfants"
+      ],
+      "tips": [
+        "Renseignements : Service des loisirs de la Ville, au numéro ci-dessous."
+      ],
+      "phone": "450 776-8352"
+    }
+  },
+  {
+    "id": "charlottetown-pat-and-the-elephant",
+    "name": "Pat and the Elephant accessible transportation",
+    "level": "Charlottetown",
+    "category": "Transit",
+    "amount": "$17.50 one way, plus a $2.50 fuel charge per trip",
+    "summary": "Pat and the Elephant runs wheelchair-accessible vans in Charlottetown, Cornwall, Stratford and across PEI. Trips outside Greater Charlottetown cost more.",
+    "note": "You pay for each ride. In Greater Charlottetown, Cornwall and Stratford: $17.50 one way or $35 return, plus $2.50 fuel surcharge per trip. Outside that area: $2.30 per km. The page does not say if tax is extra.",
+    "requires": [
+      "pe",
+      "charlottetownArea",
+      "transitBarrier"
+    ],
+    "eligibility": {
+      "mode": "all",
+      "items": [
+        "You need accessible transportation because of a mobility challenge.",
+        "The page does not publish a formal eligibility rule or an application."
+      ],
+      "note": "Ask the service if it can meet your needs."
+    },
+    "applyText": "See rates and contact the service",
+    "applyUrl": "https://patandtheelephant.org/rates/",
+    "source": "https://patandtheelephant.org/rates/",
+    "detail": {
+      "aboutList": {
+        "lead": "Other fares on the page:",
+        "items": [
+          "Hospital or nursing home transfer, one way: $40.",
+          "Airport, one way: $40.",
+          "Driver waiting time: $35 per hour, per driver.",
+          "Prepaid card for 20 trips: $325."
+        ]
+      },
+      "steps": [
+        "Call 902-894-3339 or email info@patandtheelephant.org.",
+        "Say what you need, such as a wheelchair or stretcher.",
+        "Ask for the total price before you book."
+      ],
+      "documents": [],
+      "tips": [
+        "One van takes up to 3 wheelchairs and 4 walkers.",
+        "After hours, the page lists 902-388-8211."
+      ],
+      "phone": "902-894-3339"
+    }
+  },
+  {
+    "id": "paradise-low-income-tax-assistance",
+    "name": "Low-income Tax Assistance Program (Paradise)",
+    "level": "Paradise",
+    "category": "Tax",
+    "amount": "25% off residential property tax",
+    "summary": "Paradise gives low-income households a 25% property tax reduction on their main property. It replaces the town's old seniors discount.",
+    "note": "Apply within the tax year, before December 31, and again each year. It is not retroactive. Your tax account must be in good standing. For 2026, income limits are $22,488 for an individual and $53,904 for a family.",
+    "requires": [
+      "nl",
+      "paradise",
+      "paradiseLowIncomeTaxAssistanceRoute"
+    ],
+    "eligibility": {
+      "mode": "all",
+      "items": [
+        "Your household income is within $22,488 (individual) or $53,904 (family).",
+        "The property is your primary property.",
+        "Your tax account is in good standing with the Town."
+      ],
+      "note": "The page does not say whether the limit amounts themselves qualify."
+    },
+    "applyText": "Read about the program",
+    "applyUrl": "https://www.paradise.ca/en/permits-licences-and-taxes/paying-your-taxes.aspx",
+    "source": "https://www.paradise.ca/en/permits-licences-and-taxes/paying-your-taxes.aspx",
+    "detail": {
+      "aboutList": {
+        "lead": "Good to know:",
+        "items": [
+          "It does not renew by itself.",
+          "Spouses and other property owners must send their own Notice of Assessment.",
+          "There is no age requirement."
+        ]
+      },
+      "steps": [
+        "Get the Low-income Tax Assistance Program Form from the Town.",
+        "Attach last year's Notice of Assessment for you, your spouse and other owners.",
+        "Return it before December 31 of the tax year."
+      ],
+      "documents": [
+        "Program form",
+        "Previous year's Notice of Assessment from the Canada Revenue Agency"
+      ],
+      "tips": [
+        "Email taxes@paradise.ca with questions."
+      ],
+      "phone": "709-782-1400"
+    }
+  },
+  {
+    "id": "torbay-property-tax-reductions",
+    "name": "Torbay property tax reductions",
+    "level": "Torbay",
+    "category": "Tax",
+    "amount": "25% with the GIS, or 20% for low income",
+    "summary": "Torbay reduces property tax on your primary residence if you get the Guaranteed Income Supplement (GIS) or have a low income.",
+    "note": "The 2026 deadline was June 30, 2026, and has passed. 2027 dates and limits are not posted. Low income means under $22,440 single or $53,808 family. Apply each tax year.",
+    "requires": [
+      "nl",
+      "torbay",
+      "homeowner",
+      "torbayPropertyTaxReductionsRoute"
+    ],
+    "eligibility": {
+      "mode": "any",
+      "items": [
+        "You receive the Guaranteed Income Supplement: 25% reduction.",
+        "Or your income is under $22,440 (single) or $53,808 (family): 20% reduction."
+      ],
+      "note": "Both are for your primary place of residence only."
+    },
+    "applyText": "Read about Torbay tax reductions",
+    "applyUrl": "https://www.torbay.ca/town-hall/property-tax-assessment/",
+    "source": "https://www.torbay.ca/town-hall/property-tax-assessment/",
+    "detail": {
+      "aboutList": {
+        "lead": "What to send with the town application:",
+        "items": [
+          "GIS: your GIS entitlement letter.",
+          "Low income: your 2025 Notice of Assessment (for a 2026 application)."
+        ]
+      },
+      "steps": [
+        "Call the Town about the 2027 application.",
+        "Download the Town application.",
+        "Send it with your proof before the deadline."
+      ],
+      "documents": [
+        "Town application",
+        "2025 Notice of Assessment (low income) or GIS entitlement letter"
+      ],
+      "tips": [
+        "The page does not say if you can get both reductions."
+      ],
+      "phone": "709-437-6532"
+    }
+  },
+  {
+    "id": "portugal-cove-st-philips-tax-reductions",
+    "name": "Portugal Cove-St. Philip's property tax reductions",
+    "level": "Portugal Cove-St. Philip's",
+    "category": "Tax",
+    "amount": "20% off the property tax on your home",
+    "summary": "For 2027, the town offers 20% off property tax to owners who get the Guaranteed Income Supplement (GIS) or have a low net income.",
+    "note": "Only the property tax part of the bill is reduced, on your principal residence. You can get only one of the two discounts. Apply every year. The schedule does not give a deadline.",
+    "requires": [
+      "nl",
+      "portugalCoveStPhilips",
+      "homeowner",
+      "portugalCoveStPhilipsTaxReductionsRoute"
+    ],
+    "eligibility": {
+      "mode": "any",
+      "items": [
+        "You own the home and receive the Guaranteed Income Supplement.",
+        "Or you own it and your single net income is under $30,000.",
+        "Or your combined family net income is under $52,484."
+      ],
+      "note": "Family income counts all household members over 18."
+    },
+    "applyText": "Read the 2027 tax and fee schedule",
+    "applyUrl": "https://pcsp.ca/site/uploads/2026/11/2027-Tax-Structure-Schedule-of-Fees.pdf",
+    "source": "https://pcsp.ca/site/uploads/2026/11/2027-Tax-Structure-Schedule-of-Fees.pdf",
+    "detail": {
+      "aboutList": {
+        "lead": "What the 2027 schedule says:",
+        "items": [
+          "GIS owners may be eligible for 20% off.",
+          "Low-income owners may be eligible for 20% off.",
+          "The proof must be acceptable to the town."
+        ]
+      },
+      "steps": [
+        "Ask the Town for the discount application.",
+        "Complete it and attach proof of income or of the GIS.",
+        "Submit it again each year."
+      ],
+      "documents": [
+        "Completed application with proof acceptable to the town"
+      ],
+      "tips": [],
+      "phone": "709-895-8000"
+    }
+  },
+  {
+    "id": "conception-bay-south-tax-reductions",
+    "name": "Conception Bay South property tax reductions",
+    "level": "Conception Bay South",
+    "category": "Tax",
+    "amount": "25% off property tax",
+    "summary": "The town offers 25% off property tax to low-income families, and to people 65 or older who get the Guaranteed Income Supplement (GIS).",
+    "note": "Only your own main home counts, not rentals or vacant land. The low-income reduction cannot be added to another town tax reduction. The town uses Statistics Canada low-income limits but publishes no figure.",
+    "requires": [
+      "nl",
+      "conceptionBaySouth",
+      "homeowner",
+      "conceptionBaySouthTaxReductionsRoute"
+    ],
+    "eligibility": {
+      "mode": "any",
+      "items": [
+        "Low income: your family's gross income is within Statistics Canada's low-income limits.",
+        "Or you are 65 or older and receive the Guaranteed Income Supplement."
+      ],
+      "note": "Ask the town for the current income limit."
+    },
+    "applyText": "Read about CBS tax reductions",
+    "applyUrl": "https://www.conceptionbaysouth.ca/services/taxes/",
+    "source": "https://www.conceptionbaysouth.ca/services/taxes/",
+    "detail": {
+      "aboutList": {
+        "lead": "Good to know:",
+        "items": [
+          "The reduction is on the property tax bill only.",
+          "The GIS application is made every year.",
+          "Assets and debts are not counted for the low-income reduction."
+        ]
+      },
+      "steps": [
+        "Get the application from the Tax Forms on the town's page.",
+        "Attach last year's Notices of Assessment for all household members, or your GIS letter.",
+        "Submit it to the town."
+      ],
+      "documents": [
+        "Previous year's Notices of Assessment for all household members (low income)",
+        "GIS entitlement letter and application (seniors)"
+      ],
+      "tips": [
+        "Email finance@conceptionbaysouth.ca with questions."
+      ],
+      "phone": "709-834-6500, ext. 201"
+    }
+  },
+  {
+    "id": "mount-pearl-tax-relief",
+    "name": "Mount Pearl property tax relief",
+    "level": "Mount Pearl",
+    "category": "Tax",
+    "amount": "25% off with the GIS; interest relief under $40,000",
+    "summary": "Mount Pearl offers a 25% property tax discount to seniors who get the Guaranteed Income Supplement (GIS). Families under $40,000 can be exempt from interest and may defer some tax.",
+    "note": "Deferred tax is still owed and is due when the home is sold or transferred. You must pay water and sewer tax and part of the property tax. The policy file is labelled 2013, so confirm it with the city.",
+    "requires": [
+      "nl",
+      "mountPearl",
+      "homeowner",
+      "mountPearlTaxReliefRoute"
+    ],
+    "eligibility": {
+      "mode": "any",
+      "items": [
+        "GIS discount: you are a senior who receives the Guaranteed Income Supplement.",
+        "Interest relief and deferral: your combined family income is under $40,000, on your principal residence."
+      ],
+      "note": "Eligibility for interest relief and deferral is reviewed every year."
+    },
+    "applyText": "Read about Mount Pearl tax relief",
+    "applyUrl": "https://www.mountpearl.ca/residents/taxes-assessments/",
+    "source": "https://www.mountpearl.ca/residents/taxes-assessments/",
+    "detail": {
+      "aboutList": {
+        "lead": "How deferral works:",
+        "items": [
+          "Interest stops from when you are first found eligible.",
+          "The part you can defer drops by 10% for each $1,000 of income over $30,000, up to $40,000.",
+          "If you do not pay the required part, interest and collection start again."
+        ]
+      },
+      "steps": [
+        "GIS: complete the Seniors Discount Form and add a Service Canada letter.",
+        "Low income: send the Request for Tax Exemption/Deferral Form.",
+        "Attach last year's tax assessment from the Canada Revenue Agency."
+      ],
+      "documents": [
+        "Seniors Discount Form and Service Canada GIS confirmation letter",
+        "Previous year's Canada Revenue Agency tax assessment (interest relief)"
+      ],
+      "tips": [
+        "Call Service Canada at 1-800-277-9914 for the GIS letter."
+      ],
+      "phone": "709-748-1000"
+    }
+  },
+  {
+    "id": "gander-property-tax-reduction",
+    "name": "Gander property tax reduction",
+    "level": "Gander",
+    "category": "Tax",
+    "amount": "15% to 55% off, for household income up to $27,000",
+    "summary": "Gander reduces residential property tax and water and sewer tax by 15% to 55% for households with low income.",
+    "note": "Income of everyone living in the home counts, including rent from a basement apartment and interest. It is based on last year's income and covers the current year only. These are 2026 rates.",
+    "requires": [
+      "nl",
+      "gander",
+      "ganderPropertyTaxReductionRoute"
+    ],
+    "eligibility": {
+      "mode": "all",
+      "items": [
+        "You pay residential property tax in Gander.",
+        "Your total household income is $27,000 or less."
+      ],
+      "note": "Income is from all sources and all occupants."
+    },
+    "applyText": "Get the application form",
+    "applyUrl": "https://www.gander.ca/media/1pbmks3y/property-tax-reduction-form.pdf",
+    "source": "https://www.gander.ca/media/5kpd4fgs/schedule-of-rates-and-fees-2026-updated.pdf",
+    "detail": {
+      "aboutList": {
+        "lead": "2026 reductions by annual household income:",
+        "items": [
+          "$0 to $20,750: 55%.",
+          "$20,751 to $22,500: 45%.",
+          "$22,501 to $24,500: 25%.",
+          "$24,501 to $27,000: 15%."
+        ]
+      },
+      "steps": [
+        "Get the form online or at Town Hall.",
+        "List the other adults in the home and all income.",
+        "Attach your Notice of Assessment and last year's tax return with slips."
+      ],
+      "documents": [
+        "Notice of Assessment from the Canada Revenue Agency",
+        "Prior year's income tax return with all information slips"
+      ],
+      "tips": [
+        "Email accountsreceivable@gandercanada.com with questions."
+      ],
+      "phone": "709-651-2930"
+    }
+  },
+  {
+    "id": "clarenville-property-tax-reduction",
+    "name": "Clarenville low-income property tax reduction",
+    "level": "Clarenville",
+    "category": "Tax",
+    "amount": "20% to 40% off, for household income up to $30,000",
+    "summary": "Clarenville reduces residential property tax on your primary residence by 20% to 40% if household income is $30,000 or less.",
+    "note": "Income from all sources counts, including basement rent, interest and both spouses' income. First-time applicants get a provisional credit from estimated income, adjusted once the tax assessment is in.",
+    "requires": [
+      "nl",
+      "clarenville",
+      "clarenvillePropertyTaxReductionRoute"
+    ],
+    "eligibility": {
+      "mode": "all",
+      "items": [
+        "The property is your primary residence.",
+        "Your total household income is $30,000 or less."
+      ],
+      "note": "The town publishes these tiers with its 2026 tax structure."
+    },
+    "applyText": "Read about the reduction",
+    "applyUrl": "https://clarenville.ca/town-hall/tax-structure/",
+    "source": "https://clarenville.ca/town-hall/tax-structure/",
+    "detail": {
+      "aboutList": {
+        "lead": "Reductions by annual household income:",
+        "items": [
+          "$0 to $25,000: 40%.",
+          "$25,001 to $28,000: 30%.",
+          "$28,001 to $30,000: 20%."
+        ]
+      },
+      "steps": [
+        "Get the Application for Reduction of Property Tax from the page.",
+        "First time: estimate your household income for this year.",
+        "Later, send your Canada Revenue Agency assessment notices to confirm it."
+      ],
+      "documents": [
+        "Canada Revenue Agency Assessment Notices"
+      ],
+      "tips": [
+        "The town also lists an interest exemption for seniors, pensioners and low-income families, on request and with criteria."
+      ],
+      "phone": "709-466-7937"
+    }
+  },
+  {
+    "id": "labrador-city-snow-clearing-assistance",
+    "name": "Snow Clearing Assistance for Seniors and Persons with Disabilities",
+    "level": "Labrador City",
+    "category": "Daily living supports",
+    "amount": "Clears the plow ridge at your driveway; fee $80 plus HST",
+    "summary": "For people 65 or older or with a disability, Labrador City removes the windrow the plow leaves at the driveway, from October 15 to April 15.",
+    "note": "Windrow only, not the driveway, steps or walkways. First come, first served, up to 60 driveways, so it may be full. The $80 plus HST fee is not refunded. No able-bodied person under 65 may live with you.",
+    "requires": [
+      "nl",
+      "labradorCity",
+      "labradorCitySnowClearingAssistanceRoute"
+    ],
+    "eligibility": {
+      "mode": "all",
+      "items": [
+        "You are 65 or older, or you have a disability.",
+        "You own or rent a single dwelling in Labrador City.",
+        "No other able-bodied person under 65 lives in your home."
+      ],
+      "note": "The form asks you to swear to the living arrangement before a Commissioner of Oaths."
+    },
+    "applyText": "Read the fact sheet and form",
+    "applyUrl": "https://labradorwest.com/labrador-city/wp-content/uploads/sites/2/2026/10/Snowclearing-Assistance-Program-2026-2027.pdf",
+    "source": "https://labradorwest.com/labrador-city/wp-content/uploads/sites/2/2026/10/Snowclearing-Assistance-Program-2026-2027.pdf",
+    "detail": {
+      "aboutList": {
+        "lead": "How the service works:",
+        "items": [
+          "It starts after the snow stops and at least 5 cm has fallen.",
+          "Snow is left on your property, not trucked away.",
+          "The aim is 24 hours, but timing is not guaranteed."
+        ]
+      },
+      "steps": [
+        "Call Town Hall to ask if a place is left.",
+        "Fill in the form and pay the fee.",
+        "Sign the declaration before a Commissioner of Oaths.",
+        "Submit the form with your proof."
+      ],
+      "documents": [
+        "Proof of age (birth certificate or driver's licence), or medical certificate or mobility impaired parking permit",
+        "Property tax account (owner) or lease (tenant)",
+        "Fee receipt"
+      ],
+      "tips": [
+        "Urgent requests: Town Hall 709-944-2621, or Fire Hall after hours 709-944-7832."
+      ],
+      "phone": "709-944-2621"
+    }
+  },
+  {
     "id": "saint-john-pro-kids",
     "name": "P.R.O. Kids recreation fee help",
     "level": "Saint John",
     "category": "Recreation",
-    "amount": "Pays registration, equipment and transportation costs",
-    "summary": "P.R.O. Kids is a charitable program run by the City of Saint John for low-income families. It pays costs of organized, registered recreation.",
-    "note": "The page gives no age rule or income limit. Ask the City about both.",
+    "amount": "Funding toward recreation registration fees. Amount not published",
+    "summary": "For children 2 to 18 in Saint John, Grand Bay-Westfield, Rothesay or Quispamsis. It funds registration fees for recognized programs, based on family income.",
+    "note": "One paid program at a time, first-come, first-served, and you re-apply each season. Winter 2026/27 is closed. The City's assistance page also lists equipment and transportation costs.",
     "requires": [
       "nb",
-      "saintJohn",
+      "saintJohnArea",
       "saintJohnProKidsRoute"
     ],
     "eligibility": {
       "mode": "all",
       "items": [
-        "You are in a low-income family.",
-        "You need help paying for organized, registered recreation."
+        "Your child is 2 to 18 and lives in one of the four communities",
+        "Family income limit: 2 people $53,500; 3: $65,500; 4: $76,000",
+        "5 people: $85,000; 6: $93,000; 7: $100,500",
+        "8 people: $107,000; 9: $113,500; 10 or more: $120,000"
       ],
-      "note": "The page does not state an income limit or an age rule."
+      "note": "Family size is parents plus children 18 or younger; income is line 15000 or your Canada Child Benefit."
     },
-    "applyText": "See City of Saint John financial assistance",
-    "applyUrl": "https://saintjohn.ca/en/parks-and-recreation/recreation/financial-assistance",
-    "source": "https://saintjohn.ca/en/parks-and-recreation/recreation/financial-assistance",
+    "applyText": "See how to apply for P.R.O. Kids",
+    "applyUrl": "https://saintjohn.ca/en/parks-and-recreation/pro-kids/application-and-eligibility",
+    "source": "https://saintjohn.ca/en/parks-and-recreation/pro-kids/application-and-eligibility",
     "detail": {
       "aboutList": {
-        "lead": "This program pays for:",
+        "lead": "Application periods:",
         "items": [
-          "Registration fees.",
-          "Equipment costs.",
-          "Transportation costs related to the activity."
+          "Winter (January to March): November 1 to December 15.",
+          "Spring (April and May): January 1 to February 15.",
+          "Summer (June to August): April 1 to May 15.",
+          "Fall (September to December): July 1 to August 15."
         ]
       },
       "steps": [
-        "Read the Financial Assistance page.",
-        "Contact the City of Saint John Parks and Recreation to ask how to apply."
+        "Choose the activity and check its cost and registration deadline.",
+        "Get each adult's latest Notice of Assessment, or your latest Canada Child Benefit statement.",
+        "Apply online during the season's application period.",
+        "Applications are reviewed within 14 days after the closing date."
       ],
-      "documents": [],
+      "documents": [
+        "Latest Notice of Assessment for every adult in the home, or latest Canada Child Benefit statement"
+      ],
       "tips": [
-        "The page lists online forms but does not name the P.R.O. Kids form."
+        "The next application period, for spring, runs January 1 to February 15, 2027."
       ]
     }
   },
@@ -23953,7 +29319,7 @@ const BENEFITS = [
     "note": "Vérifiez votre admissibilité sur la page d’exo, puis faites votre demande d’admission.",
     "requires": [
       "qc",
-      "terrebonne",
+      "terrebonneArea",
       "transitBarrier"
     ],
     "eligibility": {
@@ -25436,6 +30802,115 @@ const BENEFIT_STATUS = {
 };
 
 const BENEFIT_VERIFIED = {
+  "beaumont-recreation-inclusion-subsidy": "2026-12", // read 2026-12-30 on the official page (research/2026-12-communities)
+  "brooks-recreation-fee-assistance": "2026-12", // read 2026-12-30 on the official page (research/2026-12-communities)
+  "hinton-freedom-express": "2026-12", // read 2026-12-30 on the official page (research/2026-12-communities)
+  "hinton-low-income-recreation-access": "2026-12", // read 2026-12-30 on the official page (research/2026-12-communities)
+  "innisfail-fee-assistance": "2026-12", // read 2026-12-30 on the official page (research/2026-12-communities)
+  "cold-lake-adaptive-transit": "2026-12", // read 2026-12-30 on the official page (research/2026-12-communities)
+  "peace-river-taxi-pass": "2026-12", // read 2026-12-30 on the official page (research/2026-12-communities)
+  "peace-river-snow-angels": "2026-12", // read 2026-12-30 on the official page (research/2026-12-communities)
+  "peace-river-ron-campbell-sports-fund": "2026-12", // read 2026-12-30 on the official page (research/2026-12-communities)
+  "ponoka-aish-recreation-discount": "2026-12", // read 2026-12-30 on the official page (research/2026-12-communities)
+  "slave-lake-leap": "2026-12", // read 2026-12-30 on the official page (research/2026-12-communities)
+  "olds-sunshine-bus": "2026-12", // read 2026-12-30 on the official page (research/2026-12-communities)
+  "olds-aish-pdd-aquatic-rate": "2026-12", // read 2026-12-30 on the official page (research/2026-12-communities)
+  "stettler-handi-bus": "2026-12", // read 2026-12-30 on the official page (research/2026-12-communities)
+  "vegreville-transportation-services": "2026-12", // read 2026-12-30 on the official page (research/2026-12-communities)
+  "wetaskiwin-manluk-support-person": "2026-12", // read 2026-12-30 on the official page (research/2026-12-communities)
+  "martensville-recreation-accessibility": "2026-12", // read 2026-12-30 on the official page (research/2026-12-communities)
+  "warman-community-culture-arts-fund": "2026-12", // read 2026-12-30 on the official page (research/2026-12-communities)
+  "sylvan-lake-you-can-play-too": "2026-12", // read 2026-12-30 on the official page (research/2026-12-communities)
+  "sylvan-lake-link-card": "2026-12", // read 2026-12-30 on the official page (research/2026-12-communities)
+  "devon-resident-affordability": "2026-12", // read 2026-12-30 on the official page (research/2026-12-communities)
+  "steinbach-accessible-transit": "2026-12", // read 2026-12-30 on the official page (research/2026-12-communities)
+  "riverview-access-transit": "2026-12", // read 2026-12-30 on the official page (research/2026-12-communities)
+  "moncton-codiac-attendant-pass": "2026-12", // read 2026-12-30 on the official page (research/2026-12-communities)
+  "dieppe-pro-kids": "2026-12", // read 2026-12-30 on the official page (research/2026-12-communities)
+  "edmundston-pro-kids": "2026-12", // read 2026-12-30 on the official page (research/2026-12-communities)
+  "bathurst-flexgo-plus": "2026-12", // read 2026-12-30 on the official page (research/2026-12-communities)
+  "edmundston-flexgo-plus": "2026-12", // read 2026-12-30 on the official page (research/2026-12-communities)
+  "riverview-pro-kids": "2026-12", // read 2026-12-30 on the official page (research/2026-12-communities)
+  "sydney-cbrm-low-income-tax-exemption": "2026-12", // read 2026-12-30 on the official page (research/2026-12-communities)
+  "sydney-access-a-bus": "2026-12", // read 2026-12-30 on the official page (research/2026-12-communities)
+  "kentville-property-tax-exemption": "2026-12", // read 2026-12-30 on the official page (research/2026-12-communities)
+  "kentville-spike-fund": "2026-12", // read 2026-12-30 on the official page (research/2026-12-communities)
+  "truro-low-income-tax-exemption": "2026-12", // read 2026-12-30 on the official page (research/2026-12-communities)
+  "truro-community-action-fund": "2026-12", // read 2026-12-30 on the official page (research/2026-12-communities)
+  "wolfville-low-income-tax-exemption": "2026-12", // read 2026-12-30 on the official page (research/2026-12-communities)
+  "wolfville-mudley-fund": "2026-12", // read 2026-12-30 on the official page (research/2026-12-communities)
+  "yarmouth-low-income-tax-exemption": "2026-12", // read 2026-12-30 on the official page (research/2026-12-communities)
+  "amherst-low-income-tax-reduction": "2026-12", // read 2026-12-30 on the official page (research/2026-12-communities)
+  "antigonish-low-income-tax-exemption": "2026-12", // read 2026-12-30 on the official page (research/2026-12-communities)
+  "lunenburg-property-tax-relief": "2026-12", // read 2026-12-30 on the official page (research/2026-12-communities)
+  "new-glasgow-low-income-tax-exemption": "2026-12", // read 2026-12-30 on the official page (research/2026-12-communities)
+  "durham-region-transit-assistance": "2026-12", // read 2026-12-30 on the official page (research/2026-12-communities)
+  "durham-region-specialized-services": "2026-12", // read 2026-12-30 on the official page (research/2026-12-communities)
+  "ajax-recreation-financial-assistance": "2026-12", // read 2026-12-30 on the official page (research/2026-12-communities)
+  "ajax-snow-removal-program": "2026-12", // read 2026-12-30 on the official page (research/2026-12-communities)
+  "clarington-fee-assistance": "2026-12", // read 2026-12-30 on the official page (research/2026-12-communities)
+  "oshawa-recreation-access-assistance": "2026-12", // read 2026-12-30 on the official page (research/2026-12-communities)
+  "oshawa-snow-clearing-assistance": "2026-12", // read 2026-12-30 on the official page (research/2026-12-communities)
+  "oshawa-property-tax-grant": "2026-12", // read 2026-12-30 on the official page (research/2026-12-communities)
+  "pickering-recreation-financial-assistance": "2026-12", // read 2026-12-30 on the official page (research/2026-12-communities)
+  "pickering-snow-clearing-program": "2026-12", // read 2026-12-30 on the official page (research/2026-12-communities)
+  "pickering-property-tax-grant": "2026-12", // read 2026-12-30 on the official page (research/2026-12-communities)
+  "whitby-access-program": "2026-12", // read 2026-12-30 on the official page (research/2026-12-communities)
+  "whitby-disability-tax-rebate": "2026-12", // read 2026-12-30 on the official page (research/2026-12-communities)
+  "barrie-recaccess": "2026-12", // read 2026-12-30 on the official page (research/2026-12-communities)
+  "barrie-specialized-transit": "2026-12", // read 2026-12-30 on the official page (research/2026-12-communities)
+  "barrie-cnib-free-transit": "2026-12", // read 2026-12-30 on the official page (research/2026-12-communities)
+  "barrie-property-tax-deferral": "2026-12", // read 2026-12-30 on the official page (research/2026-12-communities)
+  "sudbury-gova-disability-fare": "2026-12", // read 2026-12-30 on the official page (research/2026-12-communities)
+  "sudbury-gova-plus": "2026-12", // read 2026-12-30 on the official page (research/2026-12-communities)
+  "sudbury-property-tax-deferral": "2026-12", // read 2026-12-30 on the official page (research/2026-12-communities)
+  "guelph-affordable-bus-pass": "2026-12", // read 2026-12-30 on the official page (research/2026-12-communities)
+  "guelph-fee-assistance-recreation": "2026-12", // read 2026-12-30 on the official page (research/2026-12-communities)
+  "guelph-pal-leisure-access-cards": "2026-12", // read 2026-12-30 on the official page (research/2026-12-communities)
+  "guelph-mobility-services": "2026-12", // read 2026-12-30 on the official page (research/2026-12-communities)
+  "guelph-property-tax-deferral": "2026-12", // read 2026-12-30 on the official page (research/2026-12-communities)
+  "north-bay-parabus": "2026-12", // read 2026-12-30 on the official page (research/2026-12-communities)
+  "north-bay-disability-transit-pass": "2026-12", // read 2026-12-30 on the official page (research/2026-12-communities)
+  "north-bay-property-tax-deferral": "2026-12", // read 2026-12-30 on the official page (research/2026-12-communities)
+  "sault-ste-marie-parabus": "2026-12", // read 2026-12-30 on the official page (research/2026-12-communities)
+  "sault-ste-marie-property-tax-deferral": "2026-12", // read 2026-12-30 on the official page (research/2026-12-communities)
+  "thunder-bay-affordable-access": "2026-12", // read 2026-12-30 on the official page (research/2026-12-communities)
+  "thunder-bay-lift-plus": "2026-12", // read 2026-12-30 on the official page (research/2026-12-communities)
+  "thunder-bay-discount-lift-pass": "2026-12", // read 2026-12-30 on the official page (research/2026-12-communities)
+  "thunder-bay-tax-water-credit": "2026-12", // read 2026-12-30 on the official page (research/2026-12-communities)
+  "timmins-paratransit": "2026-12", // read 2026-12-30 on the official page (research/2026-12-communities)
+  "timmins-reduced-transit-fare": "2026-12", // read 2026-12-30 on the official page (research/2026-12-communities)
+  "timmins-low-income-tax-utility-rebate": "2026-12", // read 2026-12-30 on the official page (research/2026-12-communities)
+  "delta-leisure-access-program": "2026-12", // read 2026-12-30 on the official page (research/2026-12-communities)
+  "north-vancouver-nvrc-financial-assistance": "2026-12", // read 2026-12-30 on the official page (research/2026-12-communities)
+  "vernon-affordable-access": "2026-12", // read 2026-12-30 on the official page (research/2026-12-communities)
+  "salmon-arm-access-pass": "2026-12", // read 2026-12-30 on the official page (research/2026-12-communities)
+  "williams-lake-recreation-passes": "2026-12", // read 2026-12-30 on the official page (research/2026-12-communities)
+  "parksville-rdn-recreation-assistance": "2026-12", // read 2026-12-30 on the official page (research/2026-12-communities)
+  "montreal-acces-loisirs": "2026-12", // read 2026-12-30 on the official page (research/2026-12-communities)
+  "saguenay-tarification-sociale": "2026-12", // read 2026-12-30 on the official page (research/2026-12-communities)
+  "saguenay-transport-adapte": "2026-12", // read 2026-12-30 on the official page (research/2026-12-communities)
+  "saguenay-acces-loisirs": "2026-12", // read 2026-12-30 on the official page (research/2026-12-communities)
+  "saguenay-camp-jour-accompagnement": "2026-12", // read 2026-12-30 on the official page (research/2026-12-communities)
+  "levis-transport-adapte": "2026-12", // read 2026-12-30 on the official page (research/2026-12-communities)
+  "levis-acces-transport": "2026-12", // read 2026-12-30 on the official page (research/2026-12-communities)
+  "levis-acces-loisirs": "2026-12", // read 2026-12-30 on the official page (research/2026-12-communities)
+  "sherbrooke-solidarite-transport": "2026-12", // read 2026-12-30 on the official page (research/2026-12-communities)
+  "sherbrooke-fonds-sport-loisir": "2026-12", // read 2026-12-30 on the official page (research/2026-12-communities)
+  "saint-jean-sur-richelieu-transport-adapte": "2026-12", // read 2026-12-30 on the official page (research/2026-12-communities)
+  "saint-jean-sur-richelieu-rabais-loisirs": "2026-12", // read 2026-12-30 on the official page (research/2026-12-communities)
+  "drummondville-transport-adapte": "2026-12", // read 2026-12-30 on the official page (research/2026-12-communities)
+  "granby-transport-adapte": "2026-12", // read 2026-12-30 on the official page (research/2026-12-communities)
+  "granby-acces-loisirs": "2026-12", // read 2026-12-30 on the official page (research/2026-12-communities)
+  "charlottetown-pat-and-the-elephant": "2026-12", // read 2026-12-30 on the official page (research/2026-12-communities)
+  "paradise-low-income-tax-assistance": "2026-12", // read 2026-12-30 on the official page (research/2026-12-communities)
+  "torbay-property-tax-reductions": "2026-12", // read 2026-12-30 on the official page (research/2026-12-communities)
+  "portugal-cove-st-philips-tax-reductions": "2026-12", // read 2026-12-30 on the official page (research/2026-12-communities)
+  "conception-bay-south-tax-reductions": "2026-12", // read 2026-12-30 on the official page (research/2026-12-communities)
+  "mount-pearl-tax-relief": "2026-12", // read 2026-12-30 on the official page (research/2026-12-communities)
+  "gander-property-tax-reduction": "2026-12", // read 2026-12-30 on the official page (research/2026-12-communities)
+  "clarenville-property-tax-reduction": "2026-12", // read 2026-12-30 on the official page (research/2026-12-communities)
+  "labrador-city-snow-clearing-assistance": "2026-12", // read 2026-12-30 on the official page (research/2026-12-communities)
   "vancouver-leisure-access": "2026-12", // official page read 2026-12-28
   "morden-handi-van": "2026-10", // new 2026-10-17 from the official page (research/2026-10-manitoba/city-snapshots)
   "halifax-recreation-access": "2026-10", // new 2026-10-17 from the official page (research/2026-10-nova-scotia/city-snapshots)
@@ -25600,7 +31075,7 @@ const BENEFIT_VERIFIED = {
   "nb-public-housing": "2026-10", // new 2026-10-17 from the official page (research/2026-10-prov-sweep/snapshots)
   "nb-hearing-aid-program": "2026-10", // new 2026-10-17 from the official page (research/2026-10-prov-sweep/snapshots)
   "nb-drug-plan": "2026-10", // new 2026-10-17 from the official page (research/2026-10-prov-sweep/snapshots)
-  "saint-john-pro-kids": "2026-10", // new 2026-10-17 from the official page (research/2026-10-new-brunswick/city-snapshots)
+  "saint-john-pro-kids": "2026-12", // read 2026-12-30 on the official page (research/2026-12-communities)
   "saint-john-accessible-transit": "2026-10", // new 2026-10-17 from the official page (research/2026-10-new-brunswick/city-snapshots)
   "fredericton-para-transit": "2026-10", // new 2026-10-17 from the official page (research/2026-10-new-brunswick/city-snapshots)
   "dieppe-accessible-transit": "2026-10", // new 2026-10-17 from the official page (research/2026-10-new-brunswick/city-snapshots)

@@ -1,5 +1,12 @@
 /* Public record of material catalog and guide changes. Keep newest entries first. */
 const DATA_CHANGELOG = [
+  { date: "2026-12-30", text: "Added 109 local programs in 68 communities, read from official pages: recreation fee help, bus passes, accessible transit, property tax relief and snow clearing.",
+    revision: 31,
+    changes: [
+      { recordId: "saint-john-pro-kids", kind: "rule", summary: "Added the income limits, ages and nearby communities it covers." },
+      { recordId: "exo-transport-adapte", kind: "rule", summary: "Added the other communities the service covers." },
+    ],
+  },
   { date: "2026-12-30", text: "Tribunal papers are here: reasons, letters and hearing notes for the second stage of an appeal. We also corrected some appeal details.",
     revision: 30,
     changes: [

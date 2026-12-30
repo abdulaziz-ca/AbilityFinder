@@ -42,6 +42,8 @@ function objectLiteral(source) {
   return source.slice(start, balanced(start));
 }
 
+// A dot inside a number, a time or a short name does not end a sentence: "$4.50", "7 a.m.", "St. John's".
+const sentenceText = (text) => text.replace(/(\d)\.(?=\d)/g, '$1').replace(/\b([ap])\.m\./gi, '$1m').replace(/\b(St|Ste|ext|Rd|Ave|No)\.(?= )/g, '$1');
 const SURFACES = ['gate.unmet', 'eligibility.note', 'detail.about', 'detail.aboutList.items', 'summary', 'note'];
 const BULLETS = new Set(['gate.unmet', 'eligibility.note', 'detail.aboutList.items']);
 function isFlagged(item) {
@@ -54,7 +56,7 @@ function collectDenseSurfaces(rootDir) {
   function add(surface, id, text) {
     if (typeof text !== 'string') return;
     results.push({ surface, id, text, chars: text.length,
-      sentences: text.split(/[.!?]+/).map(s => s.trim()).filter(Boolean).length });
+      sentences: sentenceText(text).split(/[.!?]+/).map(s => s.trim()).filter(Boolean).length });
   }
   const gates = extractReqs(rootDir);
   function walk(value, keys) {

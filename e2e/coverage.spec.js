@@ -8,10 +8,12 @@ test("the coverage page lists only communities with no local program", async ({ 
   await page.evaluate(() => setState("coverage"));
   const cities = page.locator(".legal-block").nth(1);
   await expect(cities).toContainText("Communities with no local program");
-  for (const none of ["Wetaskiwin", "Williams Lake", "Timmins"]) await expect(cities).toContainText(none);
+  for (const none of ["Camrose", "Chilliwack", "Thompson"]) await expect(cities).toContainText(none);
   const text = await cities.innerText();
   const listed = new Set(text.split(/[:,.\n]/).map((s) => s.trim()).filter(Boolean));
-  for (const covered of ["Calgary", "Vancouver", "Toronto", "Nanaimo", "Kingston"]) {
+  for (const covered of ["Calgary", "Vancouver", "Toronto", "Nanaimo", "Kingston", "Timmins", "Wetaskiwin",
+    // Only accessible transit or property tax help: these need the third person the page checks.
+    "Prince Albert", "Fredericton", "Bathurst", "Torbay", "Amherst"]) {
     expect(listed.has(covered), covered).toBe(false);
   }
 });

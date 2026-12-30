@@ -24,16 +24,22 @@ test("every city with a listed local program skips the generic 2-1-1 card; unlis
   expect(report.areas).toBeGreaterThan(46);
 });
 
-test("PEI's city question says honestly that no city programs are listed yet", async ({ page }) => {
+test("the city question says honestly when a province has no city programs listed yet", async ({ page }) => {
   await gotoReady(page);
   const help = await page.evaluate(() => {
     answers = { ...BLANK(), province: "PE" };
     const step = STEPS.find((s) => s.id === "city");
     const pe = stepText(step).help;
+    // PEI gained its first local program on 2026-12-30: check the honest line without it.
+    const local = CATALOGUE_INDEX.filter(([, level, pack]) => pack === "PE" && benefitIsLocal({ level }));
+    local.forEach((row) => CATALOGUE_INDEX.splice(CATALOGUE_INDEX.indexOf(row), 1));
+    const empty = stepText(step).help;
     answers.province = "AB";
-    return { pe, ab: stepText(step).help };
+    return { pe, empty, removed: local.length, ab: stepText(step).help };
   });
-  expect(help.pe).toMatch(/don't list city programs for Prince Edward Island yet/);
+  expect(help.removed).toBeGreaterThan(0);
+  expect(help.pe).toMatch(/Unlocks local transit/);
+  expect(help.empty).toMatch(/don't list city programs for Prince Edward Island yet/);
   expect(help.ab).toMatch(/Unlocks local transit/);
 });
 

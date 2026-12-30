@@ -1,18 +1,18 @@
 {
   "generated": "2026-10-15T08:19:46.021Z",
   "counts": {
-    "gate.unmet": 115,
+    "gate.unmet": 114,
     "eligibility.note": 44,
     "detail.about": 95,
-    "detail.aboutList.items": 150,
+    "detail.aboutList.items": 129,
     "summary": 26,
     "note": 67
   },
   "maxChars": {
-    "gate.unmet": 626,
+    "gate.unmet": 114,
     "eligibility.note": 684,
     "detail.about": 1697,
-    "detail.aboutList.items": 636,
+    "detail.aboutList.items": 129,
     "summary": 361,
     "note": 694
   },

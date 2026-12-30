@@ -3,7 +3,7 @@
 // Sources of truth: public/data.js (BENEFITS.applyUrl/.source, HELP_ORGS),
 // public/grants-data.js (GRANTS_DIRECTORY), public/orgs-data.js (ORGS_DIRECTORY)
 //
-// 636 links. The monitor checks a bounded rotating batch every
+// 749 links. The monitor checks a bounded rotating batch every
 // three hours, so this catalog can grow past the Workers FREE plan's 50
 // external-subrequest per-invocation limit without dropping coverage.
 // 4 dynamic (function) URLs are skipped — they depend on the
@@ -1651,7 +1651,572 @@ export const LINKS = [
     "kind": "apply"
   },
   {
-    "url": "https://saintjohn.ca/en/parks-and-recreation/recreation/financial-assistance",
+    "url": "https://www.beaumont.ab.ca/recreation-activities/subsidies/",
+    "label": "Recreation Inclusion Subsidy (Beaumont) — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://www.brooks.ca/DocumentCenter/View/5431",
+    "label": "Recreation Fee Assistance (Brooks and County of Newell) — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://hinton.ca/transit",
+    "label": "Freedom Express accessible bus (Hinton) — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://hinton.ca/CivicSend/ViewMessage/message/266337",
+    "label": "Low-Income Recreation Access Program (Hinton) — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://innisfail.ca/grants-funding/",
+    "label": "Fee Assistance Program (Innisfail) — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://www.coldlake.com/live/family-and-community-support-services/senior-programs/adaptive-transit-service/",
+    "label": "Adaptive Transit Service (Cold Lake) — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://www.peaceriver.ca/taxi",
+    "label": "Taxi Pass Program (Peace River) — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://www.peaceriver.ca/fcss/snow-shoveling-assistance",
+    "label": "Snow Angels sidewalk help (Peace River) — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://www.peaceriver.ca/playsports",
+    "label": "Ron Campbell Sports Fund (Peace River) — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://ponoka.ca/recreation-passes",
+    "label": "AISH discount on recreation passes (Ponoka) — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://www.slavelake.ca/DocumentCenter/View/11017",
+    "label": "Leisure Economic Assistance Program, LEAP (Slave Lake) — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://www.slavelake.ca/2421/Facilities---MRC-and-NLAC",
+    "label": "Leisure Economic Assistance Program, LEAP (Slave Lake) — official source",
+    "kind": "source"
+  },
+  {
+    "url": "https://www.olds.ca/living-in-olds/accessible-transportation/",
+    "label": "Sunshine Bus accessible rides (Olds) — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://www.olds.ca/media/cukex1a2/233c_-_rates_policy_0.pdf",
+    "label": "AISH and PDD swim rate (Olds Aquatic Centre) — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://www.stettlerfcss.com/handi-bus",
+    "label": "Stettler and District Handi Bus — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://minburncounty.ab.ca/transportation-services",
+    "label": "Taxi vouchers and Handivan (Vegreville) — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://www.wetaskiwin.ca/media/fiekt1gh/2100-25-fees-charges-bylaw-consolidated-march-10-2026.pdf",
+    "label": "Free entry for a support person (Manluk Centre) — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://www.martensville.ca/wp-content/uploads/2026/07/Final-2026-City-of-Martensville-Summer-Guide.pdf",
+    "label": "Recreation Membership and Program Accessibility (Martensville) — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://warman.ca/DocumentCenter/View/3582",
+    "label": "Community, Culture and Arts Fund (Warman area) — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://www.sylvanlake.ca/your-government/grant-programs",
+    "label": "You Can Play Too! subsidy (Sylvan Lake) — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://www.sylvanlake.ca/public-services/wellness-community-connections/form-sylvan-link-card-intake",
+    "label": "Sylvan Link Card (Sylvan Lake) — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://www.devon.ca/Community/Resources-and-Support/Grants-Funding/Resident-Affordability-Program",
+    "label": "Resident Affordability Program (Devon) — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://www.steinbach.ca/home-property-community/accessible-transit/",
+    "label": "Steinbach Accessible Transit — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://www.townofriverview.ca/sites/default/files/2024-05/Wheels%20on%20Wheels%20Application%20Form.pdf",
+    "label": "Riverview Access Mobility Transit — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://www.townofriverview.ca/sites/default/files/2024-05/Wheels%20on%20Wheels%20Transit%20User%20Guide.pdf",
+    "label": "Riverview Access Mobility Transit — official source",
+    "kind": "source"
+  },
+  {
+    "url": "https://www.dieppe.ca/en/explorer-et-s-amuser/organismes-et-benevolat/p-r-o-jeunesse/",
+    "label": "P.R.O. Kids (Dieppe and Memramcook) — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://projeunesseedmundston.ca/fr/demandes",
+    "label": "P.R.O. Kids (Edmundston) — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://edmundston.ca/en/services/recreation-sports/pro-kids",
+    "label": "P.R.O. Kids (Edmundston) — official source",
+    "kind": "source"
+  },
+  {
+    "url": "https://flexgobus.com/en/bathurst/flexgo-plus-2/",
+    "label": "FlexGo Plus adapted transit (Bathurst) — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://flexgobus.com/en/edmundston/flexgo-plus/",
+    "label": "FlexGo Plus adapted transit (Edmundston) — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://www.townofriverview.ca/parks-and-recreation/riverview-pro-kids",
+    "label": "Riverview P.R.O. Kids — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://cbrm.ns.ca/wp-content/uploads/2026/07/Low-Income-Municipal-Tax-Exemption-Application.pdf",
+    "label": "CBRM low-income property tax exemption — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://cbrm.ns.ca/transportation/transit-cape-breton/access-a-bus/",
+    "label": "Transit Cape Breton Access-A-Bus — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://kentville.ca/sites/default/files/town-files/2026-03/Policy%20110%20-%20Targeted%20Income%20Property%20Tax%20Exemption.pdf",
+    "label": "Kentville targeted income property tax exemption — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://kentville.ca/spikefund",
+    "label": "The Spike Fund (Kentville) — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://truro.ca/low-income-property-tax-exemption.html",
+    "label": "Truro low-income property tax exemption — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://truro.ca/sport-and-recreation-grants.html",
+    "label": "Community Action Fund (Truro and Colchester County) — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://wolfville.ca/town-hall/rates-and-finances/low-income-property-tax-exemption",
+    "label": "Wolfville low-income property tax exemption — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://wolfville.ca/parks-and-recreation/recreation-programs/financial-assistance",
+    "label": "The Mudley Fund (Wolfville) — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://townofyarmouth.ca/2026-low-income-tax-exemption.html",
+    "label": "Yarmouth low-income property tax exemption — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://www.amherst.ca/government/policies/financial-management/6642-03800-02-tax-reduction-policy/file.html",
+    "label": "Amherst low-income property tax reduction — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://www.townofantigonish.ca/low-income-property-tax-support.html",
+    "label": "Antigonish low-income property tax exemption — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://townoflunenburg.ca/754-low-income-property-tax-relief/file.html",
+    "label": "Lunenburg low-income property tax relief — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://newglasgow.ca/town-council-meeting-minutes/2026-town-council-meeting-minutes/1232-april-20-2026-council-meeting-minutes/file.html",
+    "label": "New Glasgow low-income property tax exemption — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://www.durhamregiontransit.com/media/ludf115m/tap_information_july-2026.pdf",
+    "label": "Transit Assistance Program (Durham Region Transit) — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://www.durhamregiontransit.com/en/routes-and-schedules/registration-and-forms.aspx",
+    "label": "Durham Region Transit Specialized Services — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://www.ajax.ca/en/play-and-discover/recreation-financial-assistance.aspx",
+    "label": "Ajax Recreation Financial Assistance — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://ajax.ca/wp-content/uploads/2026/03/Senior-Snow-Application-Form-2026-2027.pdf",
+    "label": "Ajax Snow Removal Program for Seniors and Qualified Residents — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://www.clarington.net/parks-and-recreation/financial-assistance/",
+    "label": "Clarington Fee Assistance and Inclusion Support — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://www.oshawa.ca/explore-play/recreation/assistance-and-support",
+    "label": "Oshawa Recreation Access (R.A.M.P.) and Fee Assistance — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://www.oshawa.ca/getting-around/snow-clearing/snow-clearing-help/",
+    "label": "Oshawa Snow Clearing Assistance Program — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://www.oshawa.ca/living-here/property-taxes/tax-rebates-and-reductions/",
+    "label": "Oshawa Low-Income Senior and Disability Property Tax Grant — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://www.pickering.ca/en/living/FinancialAssistance.aspx",
+    "label": "Pickering Recreation Financial Assistance — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://www.pickering.ca/property-roads-safety/parking-roads-and-driveways/snow-removal-and-clearing/seniors-and-persons-with-disabilities-snow-clearing/",
+    "label": "Pickering Snow Clearing for Seniors and Persons with Disabilities — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://www.pickering.ca/en/city-hall/grants-and-deferrals.aspx",
+    "label": "Pickering Property Tax Grant and Deferral — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://www.whitby.ca/subsidy",
+    "label": "Whitby Access Program (recreation fees) — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://www.whitby.ca/services-and-payments/property-taxes/tax-rebate-and-relief-programs/low-income-homeowner-with-disabilities/",
+    "label": "Whitby tax rebate and deferral for homeowners on ODSP — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://www.barrie.ca/services-payments/permits-licences-applications/recaccess-program",
+    "label": "Barrie recACCESS and free support persons — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://www.barrie.ca/services-payments/transportation-parking/barrie-transit/specialized-transit",
+    "label": "Barrie Transit Specialized Transit — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://www.barrie.ca/services-payments/transportation-parking/barrie-transit/fares-passes",
+    "label": "Free Barrie Transit rides with a CNIB card — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://www.barrie.ca/node/9540",
+    "label": "Barrie Property Tax Deferral Program — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://www.greatersudbury.ca/live/transit/fares-and-passes/fare-pdfs/2024-gova-transit-and-gova-plus-disability-pensioners-form/",
+    "label": "GOVA Transit reduced fare for persons with disabilities — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://www.greatersudbury.ca/live/transit/gova-plus-specialized-transit/applying-for-gova-plus1/",
+    "label": "GOVA Plus Specialized Transit — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://www.greatersudbury.ca/city-hall/tax-services/enhanced-property-tax-deferral-program/",
+    "label": "Greater Sudbury Enhanced Property Tax Deferral — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://guelph.ca/living/getting-around/bus/fares-and-passes/affordable-bus-pass/",
+    "label": "Guelph Affordable Bus Pass — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://guelph.ca/living/recreation/support-services/",
+    "label": "Guelph Fee Assistance in Recreation (FAIR) — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://guelph.ca/living/getting-around/bus/mobility-service/eligibility-and-application/",
+    "label": "Guelph Transit Mobility Services — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://guelph.ca/city-government/budget-and-finance/property-taxes/tax-rebates-programs-deferrals/",
+    "label": "Guelph Property Tax Deferral — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://www.northbay.ca/services-payments/north-bay-transit/parabus-service/",
+    "label": "North Bay ParaBus — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://www.northbay.ca/services-payments/north-bay-transit/transit-fares/",
+    "label": "North Bay Transit disability pensioner pass — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://northbay.ca/services-payments/property-taxes/property-tax-deferral-and-rebate-programs/property-tax-deferrals/",
+    "label": "North Bay Property Tax Deferral — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://saultstemarie.ca/wp-content/uploads/2026/02/Brochure-2026.pdf",
+    "label": "Sault Ste. Marie Parabus — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://saultstemarie.ca/Government/City-Departments/Corporate-Services/Finance/Property-Tax/Financial-Assistance.aspx",
+    "label": "Sault Ste. Marie Property Tax Deferral — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://www.thunderbay.ca/city-hall/grants-incentives-and-funding-programs/recreation-subsidies/",
+    "label": "Thunder Bay Affordable Access to Recreation and Transit — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://www.thunderbay.ca/city-services/transit/liftplus-specialized-transit/",
+    "label": "Lift+ Specialized Transit (Thunder Bay) — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://www.thunderbay.ca/city-services/transit/fares-and-passes/",
+    "label": "Thunder Bay Transit Discount Lift Pass and support person — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://www.thunderbay.ca/media/ydmfk2nq/tb4189-low-income-seniors-and-persons-w-disabilities-2026-acc.pdf",
+    "label": "Thunder Bay Low-Income Tax and Water Credits — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://www.timmins.ca/our_services/timmins_transit/paratransit_service",
+    "label": "Timmins Transit On-Demand paratransit — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://www.timmins.ca/our_services/timmins_transit/fares",
+    "label": "Timmins Transit reduced fare for persons with disabilities — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://www.timmins.ca/doing_business/taxes_and_assessments/tax_and_water_collections_faq/rebate_programs/low-_income_tax___utility_rebate",
+    "label": "Timmins Low-Income Tax and Utility Rebate — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://www.delta.ca/node/2515",
+    "label": "Delta Leisure Access Assistance Program — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://www.nvrc.ca/about-us/access-inclusion",
+    "label": "North Vancouver Recreation financial assistance and support persons — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://www.vernon.ca/parks-recreation/registration-rentals/discounts",
+    "label": "Vernon recreation Affordable Access and disability discounts — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://www.salmonarmrecreation.ca/admission-rates/access-pass/",
+    "label": "Salmon Arm Recreation Access Pass — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://www.williamslake.ca/409/Affordable-Recreation-Card",
+    "label": "Cariboo Memorial Complex recreation card and Disability Pass — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://www.rdn.ca/recreation-programs-registration",
+    "label": "Oceanside recreation financial assistance (RDN) — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://montreal.ca/demarches/sinscrire-gratuitement-une-activite-acces-loisirs",
+    "label": "Accès-Loisirs (Montréal) — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://sts.saguenay.ca/infos-pratiques/tarification-sociale/fonctionnement",
+    "label": "Tarification sociale de la STS — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://sts.saguenay.ca/transport-adapte/admissibilite",
+    "label": "Transport adapté de la STS (Saguenay) — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://ville.saguenay.ca/activites-et-loisirs/activites-recreatives-et-communautaires/programme-acces-loisirs",
+    "label": "Accès-Loisirs Saguenay — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://loisirs.saguenay.ca/camps-de-jour/camps-de-jour-municipaux/personnes-en-situation-de-handicap",
+    "label": "Accompagnement en camp de jour (Saguenay) — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://www.stlevis.ca/transport-adapte/admission",
+    "label": "Transport adapté de la STLévis — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://www.benevoleenaction.com/programme-acces-transport",
+    "label": "Programme Accès-Transport Lévis — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://levis.ca/fr/loisirs-et-communaute/sports-et-plein-air/guide-des-loisirs",
+    "label": "Accès-Loisirs Lévis — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://www.sts.qc.ca/partenariats/solidarite-transport/",
+    "label": "Solidarité transport (STS) — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://www.sherbrooke.ca/fr/services-a-la-population/subventions-et-aide-financiere/fonds-du-sport-et-du-loisir-sherbrookois",
+    "label": "Fonds du sport et du loisir sherbrookois — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://sjsr.ca/transport-collectif/transport-adapte/admission/",
+    "label": "Transport adapté de Saint-Jean-sur-Richelieu — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://sjsr.ca/transport-collectif/transport-adapte/titres-tarifs/",
+    "label": "Transport adapté de Saint-Jean-sur-Richelieu — official source",
+    "kind": "source"
+  },
+  {
+    "url": "https://sjsr.ca/loisirs/loisirs-accessibles/",
+    "label": "Rabais loisirs pour adultes handicapés — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://www.drummondville.ca/mobilite/transport-adapte/",
+    "label": "Transport adapté de Drummondville — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://amibus.org/transport-adapte/admission/demande-dadmission/",
+    "label": "Transport adapté Ami-Bus — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://amibus.org/transport-adapte/admission/criteres-dadmission/",
+    "label": "Transport adapté Ami-Bus — official source",
+    "kind": "source"
+  },
+  {
+    "url": "https://www.granby.ca/fr/acces-loisirs",
+    "label": "Programme Accès-loisirs (Granby) — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://patandtheelephant.org/rates/",
+    "label": "Pat and the Elephant accessible transportation — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://www.paradise.ca/en/permits-licences-and-taxes/paying-your-taxes.aspx",
+    "label": "Low-income Tax Assistance Program (Paradise) — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://www.torbay.ca/town-hall/property-tax-assessment/",
+    "label": "Torbay property tax reductions — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://pcsp.ca/site/uploads/2026/11/2027-Tax-Structure-Schedule-of-Fees.pdf",
+    "label": "Portugal Cove-St. Philip's property tax reductions — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://www.conceptionbaysouth.ca/services/taxes/",
+    "label": "Conception Bay South property tax reductions — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://www.mountpearl.ca/residents/taxes-assessments/",
+    "label": "Mount Pearl property tax relief — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://www.gander.ca/media/1pbmks3y/property-tax-reduction-form.pdf",
+    "label": "Gander property tax reduction — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://www.gander.ca/media/5kpd4fgs/schedule-of-rates-and-fees-2026-updated.pdf",
+    "label": "Gander property tax reduction — official source",
+    "kind": "source"
+  },
+  {
+    "url": "https://clarenville.ca/town-hall/tax-structure/",
+    "label": "Clarenville low-income property tax reduction — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://labradorwest.com/labrador-city/wp-content/uploads/sites/2/2026/10/Snowclearing-Assistance-Program-2026-2027.pdf",
+    "label": "Snow Clearing Assistance for Seniors and Persons with Disabilities — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://saintjohn.ca/en/parks-and-recreation/pro-kids/application-and-eligibility",
     "label": "P.R.O. Kids recreation fee help — apply",
     "kind": "apply"
   },

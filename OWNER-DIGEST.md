@@ -6,6 +6,15 @@ Each entry: **Shipped** (commit + live version) · **Verified how** · **Decisio
 
 > Dates corrected 2026-10-16: earlier headings counted work sessions as days and ran ahead of the calendar. They now follow the real commit dates.
 
+## 2026-12-30 — 109 local programs in 68 communities (`?v=277`)
+
+- Checked all 110 communities on the "no local program" list. 29 still have none.
+- Added recreation fee help, bus passes, accessible transit, property tax relief and a few snow programs. The catalogue now has 573 records.
+- Fixed that list: it missed communities where the only local help was accessible transit or property tax relief.
+- Corrected Saint John P.R.O. Kids (income limits, ages, nearby towns) and the exo adapted transit area.
+- The long-line counter no longer reads the dot in "$4.50" as a sentence end. Its limits were lowered to match (150 to 129, 115 to 114).
+- Sources, what was left out and what to re-check in January: research/2026-12-communities/FINDINGS.md. Codex review owed.
+
 ## 2026-12-30 — Calmer pages and real home demos (`?v=276`)
 
 - Home page: the right side of the comparison now plays a real session like the left. The tabs under "How it works" and "Everything you need to apply" play their own scenes. The catalog explorer shows where programs come from.

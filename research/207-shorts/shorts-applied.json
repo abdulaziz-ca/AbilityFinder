@@ -2325,5 +2325,450 @@
     "short": "Check Kelowna's immigration status rules",
     "who": ["you"],
     "reason": "Kelowna also takes refugees and recent immigrants, so a no to citizen or permanent resident never refuses (2026-12-28)"
+  },
+  "beaumontRecreationInclusionSubsidyRoute": {
+    "short": "Check that you cannot afford the fees, or have AISH",
+    "who": ["you"],
+    "reason": "Beaumont local record beaumont-recreation-inclusion-subsidy (2026-12-30)"
+  },
+  "brooksRecreationFeeAssistanceRoute": {
+    "short": "Check your income or benefits",
+    "who": ["you"],
+    "reason": "Brooks local record brooks-recreation-fee-assistance (2026-12-30)"
+  },
+  "hintonLowIncomeRecreationAccessRoute": {
+    "short": "Check your income or benefits",
+    "who": ["you"],
+    "reason": "Hinton local record hinton-low-income-recreation-access (2026-12-30)"
+  },
+  "innisfailFeeAssistanceRoute": {
+    "short": "Check your income or benefits",
+    "who": ["you"],
+    "reason": "Innisfail local record innisfail-fee-assistance (2026-12-30)"
+  },
+  "coldLakeAdaptiveTransitRoute": {
+    "short": "Check that you have a disability",
+    "who": ["you"],
+    "reason": "Cold Lake local record cold-lake-adaptive-transit (2026-12-30)"
+  },
+  "peaceRiverTaxiPassRoute": {
+    "short": "Check your income or AISH",
+    "who": ["you"],
+    "reason": "Peace River local record peace-river-taxi-pass (2026-12-30)"
+  },
+  "peaceRiverSnowAngelsRoute": {
+    "short": "Check that you are a senior or have a mobility limit",
+    "who": ["you"],
+    "reason": "Peace River local record peace-river-snow-angels (2026-12-30)"
+  },
+  "peaceRiverRonCampbellSportsFundRoute": {
+    "short": "Check that the family needs help with sports fees",
+    "who": ["you"],
+    "reason": "Peace River local record peace-river-ron-campbell-sports-fund (2026-12-30)"
+  },
+  "ponokaAishRecreationDiscountRoute": {
+    "short": "Check that you receive AISH",
+    "who": ["you"],
+    "reason": "Ponoka local record ponoka-aish-recreation-discount (2026-12-30)"
+  },
+  "slaveLakeLeapRoute": {
+    "short": "Check your income or benefits",
+    "who": ["you"],
+    "reason": "Slave Lake local record slave-lake-leap (2026-12-30)"
+  },
+  "oldsAishPddAquaticRateRoute": {
+    "short": "Check that you have AISH or PDD",
+    "who": ["you"],
+    "reason": "Olds local record olds-aish-pdd-aquatic-rate (2026-12-30)"
+  },
+  "stettlerHandiBusRoute": {
+    "short": "Check that you have a disability or are a senior",
+    "who": ["you"],
+    "reason": "Stettler local record stettler-handi-bus (2026-12-30)"
+  },
+  "vegrevilleTransportationServicesRoute": {
+    "short": "Check your age, disability or financial hardship",
+    "who": ["you"],
+    "reason": "Vegreville local record vegreville-transportation-services (2026-12-30)"
+  },
+  "wetaskiwinManlukSupportPersonRoute": {
+    "short": "Check that you bring a support person",
+    "who": ["you"],
+    "reason": "Wetaskiwin local record wetaskiwin-manluk-support-person (2026-12-30)"
+  },
+  "martensvilleRecreationAccessibilityRoute": {
+    "short": "Check your household income with the City",
+    "who": ["you"],
+    "reason": "Martensville local record martensville-recreation-accessibility (2026-12-30)"
+  },
+  "warmanCommunityCultureArtsFundRoute": {
+    "short": "Check that the family cannot afford the activity",
+    "who": ["you"],
+    "reason": "Warman local record warman-community-culture-arts-fund (2026-12-30)"
+  },
+  "sylvanLakeYouCanPlayTooRoute": {
+    "short": "Check your income with the Town",
+    "who": ["you"],
+    "reason": "Sylvan Lake local record sylvan-lake-you-can-play-too (2026-12-30)"
+  },
+  "sylvanLakeLinkCardRoute": {
+    "short": "Check your household income",
+    "who": ["you", "program"],
+    "reason": "Sylvan Lake local record sylvan-lake-link-card (2026-12-30)"
+  },
+  "devonResidentAffordabilityRoute": {
+    "short": "Check your household income",
+    "who": ["you"],
+    "reason": "Devon local record devon-resident-affordability (2026-12-30)"
+  },
+  "steinbachAccessibleTransitRoute": {
+    "short": "Check for a mobility disability or your age",
+    "who": ["you"],
+    "reason": "Steinbach local record steinbach-accessible-transit (2026-12-30)"
+  },
+  "monctonCodiacAttendantPassRoute": {
+    "short": "Check that you need a companion to ride the bus",
+    "who": ["you"],
+    "reason": "Moncton local record moncton-codiac-attendant-pass (2026-12-30)"
+  },
+  "dieppeProKidsRoute": {
+    "short": "Check your family income and your child's age",
+    "who": ["you", "program"],
+    "reason": "Dieppe local record dieppe-pro-kids (2026-12-30)"
+  },
+  "edmundstonProKidsRoute": {
+    "short": "Check that your child needs help paying",
+    "who": ["you"],
+    "reason": "Edmundston local record edmundston-pro-kids (2026-12-30)"
+  },
+  "riverviewProKidsRoute": {
+    "short": "Check the rules with the Town for your child",
+    "who": ["you"],
+    "reason": "Riverview local record riverview-pro-kids (2026-12-30)"
+  },
+  "sydneyCbrmLowIncomeTaxExemptionRoute": {
+    "short": "Check your household income and that you own your home",
+    "who": ["you", "program"],
+    "reason": "Sydney local record sydney-cbrm-low-income-tax-exemption (2026-12-30)"
+  },
+  "kentvillePropertyTaxExemptionRoute": {
+    "short": "Check your household income and that you own your home",
+    "who": ["you", "program"],
+    "reason": "Kentville local record kentville-property-tax-exemption (2026-12-30)"
+  },
+  "kentvilleSpikeFundRoute": {
+    "short": "Check that you need help paying for recreation",
+    "who": ["you"],
+    "reason": "Kentville local record kentville-spike-fund (2026-12-30)"
+  },
+  "truroLowIncomeTaxExemptionRoute": {
+    "short": "Check your household income and that you own your home",
+    "who": ["you", "program"],
+    "reason": "Truro local record truro-low-income-tax-exemption (2026-12-30)"
+  },
+  "truroCommunityActionFundRoute": {
+    "short": "Check that you need help and no other fund covers you",
+    "who": ["you"],
+    "reason": "Truro local record truro-community-action-fund (2026-12-30)"
+  },
+  "wolfvilleLowIncomeTaxExemptionRoute": {
+    "short": "Check your household income and that you own your home",
+    "who": ["you", "program"],
+    "reason": "Wolfville local record wolfville-low-income-tax-exemption (2026-12-30)"
+  },
+  "wolfvilleMudleyFundRoute": {
+    "short": "Check with the Town that your child needs help",
+    "who": ["you"],
+    "reason": "Wolfville local record wolfville-mudley-fund (2026-12-30)"
+  },
+  "yarmouthLowIncomeTaxExemptionRoute": {
+    "short": "Check your household income and that you own your home",
+    "who": ["you", "program"],
+    "reason": "Yarmouth local record yarmouth-low-income-tax-exemption (2026-12-30)"
+  },
+  "amherstLowIncomeTaxReductionRoute": {
+    "short": "Check your household income and that you own your home",
+    "who": ["you", "program"],
+    "reason": "Amherst local record amherst-low-income-tax-reduction (2026-12-30)"
+  },
+  "antigonishLowIncomeTaxExemptionRoute": {
+    "short": "Check your household income and that you own your home",
+    "who": ["you", "program"],
+    "reason": "Antigonish local record antigonish-low-income-tax-exemption (2026-12-30)"
+  },
+  "lunenburgPropertyTaxReliefRoute": {
+    "short": "Check your household income and that you own your home",
+    "who": ["you", "program"],
+    "reason": "Lunenburg local record lunenburg-property-tax-relief (2026-12-30)"
+  },
+  "newGlasgowLowIncomeTaxExemptionRoute": {
+    "short": "Check your household income and that you own your home",
+    "who": ["you", "program"],
+    "reason": "New Glasgow local record new-glasgow-low-income-tax-exemption (2026-12-30)"
+  },
+  "durhamRegionTransitAssistanceRoute": {
+    "short": "Check you get Ontario Works or ODSP",
+    "who": ["you"],
+    "reason": "Durham Region local record durham-region-transit-assistance (2026-12-30)"
+  },
+  "ajaxRecreationFinancialAssistanceRoute": {
+    "short": "Check the Ajax income or social assistance rules",
+    "who": ["you"],
+    "reason": "Ajax local record ajax-recreation-financial-assistance (2026-12-30)"
+  },
+  "ajaxSnowRemovalProgramRoute": {
+    "short": "Check you are a senior or cannot clear snow",
+    "who": ["you"],
+    "reason": "Ajax local record ajax-snow-removal-program (2026-12-30)"
+  },
+  "claringtonFeeAssistanceRoute": {
+    "short": "Check Clarington fee help or inclusion rules",
+    "who": ["you"],
+    "reason": "Clarington local record clarington-fee-assistance (2026-12-30)"
+  },
+  "oshawaRecreationAccessAssistanceRoute": {
+    "short": "Check the Oshawa disability or income rules",
+    "who": ["you"],
+    "reason": "Oshawa local record oshawa-recreation-access-assistance (2026-12-30)"
+  },
+  "oshawaSnowClearingAssistanceRoute": {
+    "short": "Check the Oshawa snow help rules",
+    "who": ["you"],
+    "reason": "Oshawa local record oshawa-snow-clearing-assistance (2026-12-30)"
+  },
+  "oshawaPropertyTaxGrantRoute": {
+    "short": "Check you get ODSP, or GIS as a senior",
+    "who": ["you"],
+    "reason": "Oshawa local record oshawa-property-tax-grant (2026-12-30)"
+  },
+  "pickeringRecreationFinancialAssistanceRoute": {
+    "short": "Check the Pickering financial need rule",
+    "who": ["you"],
+    "reason": "Pickering local record pickering-recreation-financial-assistance (2026-12-30)"
+  },
+  "pickeringSnowClearingProgramRoute": {
+    "short": "Check the Pickering snow program rules",
+    "who": ["you"],
+    "reason": "Pickering local record pickering-snow-clearing-program (2026-12-30)"
+  },
+  "pickeringPropertyTaxGrantRoute": {
+    "short": "Check you get or qualify for ODSP or GIS",
+    "who": ["you"],
+    "reason": "Pickering local record pickering-property-tax-grant (2026-12-30)"
+  },
+  "whitbyAccessProgramRoute": {
+    "short": "Check Whitby's household income limits",
+    "who": ["you", "program"],
+    "reason": "Whitby local record whitby-access-program (2026-12-30)"
+  },
+  "whitbyDisabilityTaxRebateRoute": {
+    "short": "Check you currently get ODSP",
+    "who": ["you"],
+    "reason": "Whitby local record whitby-disability-tax-rebate (2026-12-30)"
+  },
+  "barrieRecaccessRoute": {
+    "short": "Check Barrie income or support person rules",
+    "who": ["you"],
+    "reason": "Barrie local record barrie-recaccess (2026-12-30)"
+  },
+  "barrieCnibFreeTransitRoute": {
+    "short": "Check you have a CNIB card",
+    "who": ["you"],
+    "reason": "Barrie local record barrie-cnib-free-transit (2026-12-30)"
+  },
+  "barriePropertyTaxDeferralRoute": {
+    "short": "Check you are a senior or get ODSP",
+    "who": ["you"],
+    "reason": "Barrie local record barrie-property-tax-deferral (2026-12-30)"
+  },
+  "sudburyGovaDisabilityFareRoute": {
+    "short": "Check the GOVA disability fare rules",
+    "who": ["you"],
+    "reason": "Greater Sudbury local record sudbury-gova-disability-fare (2026-12-30)"
+  },
+  "sudburyPropertyTaxDeferralRoute": {
+    "short": "Check the low-income senior or disability rule",
+    "who": ["you"],
+    "reason": "Greater Sudbury local record sudbury-property-tax-deferral (2026-12-30)"
+  },
+  "guelphAffordableBusPassRoute": {
+    "short": "Check Guelph's low-income bus pass limits",
+    "who": ["you", "program"],
+    "reason": "Guelph local record guelph-affordable-bus-pass (2026-12-30)"
+  },
+  "guelphFeeAssistanceRecreationRoute": {
+    "short": "Check Guelph's recreation fee help rules",
+    "who": ["you"],
+    "reason": "Guelph local record guelph-fee-assistance-recreation (2026-12-30)"
+  },
+  "guelphPalLeisureAccessCardsRoute": {
+    "short": "Check the Guelph PAL or Leisure Access rules",
+    "who": ["you"],
+    "reason": "Guelph local record guelph-pal-leisure-access-cards (2026-12-30)"
+  },
+  "guelphPropertyTaxDeferralRoute": {
+    "short": "Check the Guelph tax deferral rules",
+    "who": ["you"],
+    "reason": "Guelph local record guelph-property-tax-deferral (2026-12-30)"
+  },
+  "northBayDisabilityTransitPassRoute": {
+    "short": "Check the North Bay disability fare rules",
+    "who": ["you"],
+    "reason": "North Bay local record north-bay-disability-transit-pass (2026-12-30)"
+  },
+  "northBayPropertyTaxDeferralRoute": {
+    "short": "Check you get ODSP, or GIS as a senior",
+    "who": ["you"],
+    "reason": "North Bay local record north-bay-property-tax-deferral (2026-12-30)"
+  },
+  "saultSteMariePropertyTaxDeferralRoute": {
+    "short": "Check you get ODSP, or GIS as a senior",
+    "who": ["you"],
+    "reason": "Sault Ste. Marie local record sault-ste-marie-property-tax-deferral (2026-12-30)"
+  },
+  "thunderBayAffordableAccessRoute": {
+    "short": "Check Thunder Bay's income limits",
+    "who": ["you", "program"],
+    "reason": "Thunder Bay local record thunder-bay-affordable-access (2026-12-30)"
+  },
+  "thunderBayDiscountLiftPassRoute": {
+    "short": "Check you have proof of disability",
+    "who": ["you"],
+    "reason": "Thunder Bay local record thunder-bay-discount-lift-pass (2026-12-30)"
+  },
+  "thunderBayTaxWaterCreditRoute": {
+    "short": "Check the Thunder Bay tax credit rules",
+    "who": ["you"],
+    "reason": "Thunder Bay local record thunder-bay-tax-water-credit (2026-12-30)"
+  },
+  "timminsReducedTransitFareRoute": {
+    "short": "Check you get ODSP",
+    "who": ["you"],
+    "reason": "Timmins local record timmins-reduced-transit-fare (2026-12-30)"
+  },
+  "timminsLowIncomeTaxUtilityRebateRoute": {
+    "short": "Check you get GIS, OW, ODSP or CPP-D",
+    "who": ["you"],
+    "reason": "Timmins local record timmins-low-income-tax-utility-rebate (2026-12-30)"
+  },
+  "deltaLeisureAccessProgramRoute": {
+    "short": "Check Delta income or disability benefit rules",
+    "who": ["you"],
+    "reason": "Delta local record delta-leisure-access-program (2026-12-30)"
+  },
+  "northVancouverNvrcFinancialAssistanceRoute": {
+    "short": "Check NVRC hardship or support person rules",
+    "who": ["you"],
+    "reason": "North Vancouver local record north-vancouver-nvrc-financial-assistance (2026-12-30)"
+  },
+  "vernonAffordableAccessRoute": {
+    "short": "Check Vernon benefit or disability rules",
+    "who": ["you"],
+    "reason": "Vernon local record vernon-affordable-access (2026-12-30)"
+  },
+  "salmonArmAccessPassRoute": {
+    "short": "Check the low income rule",
+    "who": ["you", "program"],
+    "reason": "Salmon Arm local record salmon-arm-access-pass (2026-12-30)"
+  },
+  "williamsLakeRecreationPassesRoute": {
+    "short": "Check Williams Lake card or disability rules",
+    "who": ["you"],
+    "reason": "Williams Lake local record williams-lake-recreation-passes (2026-12-30)"
+  },
+  "parksvilleRdnRecreationAssistanceRoute": {
+    "short": "Check the Oceanside fee help rules",
+    "who": ["you"],
+    "reason": "Parksville local record parksville-rdn-recreation-assistance (2026-12-30)"
+  },
+  "montrealAccesLoisirsRoute": {
+    "short": "Vérifiez le seuil de revenu d’Accès-Loisirs",
+    "who": ["you", "program"],
+    "reason": "Montréal local record montreal-acces-loisirs (2026-12-30)"
+  },
+  "saguenayTarificationSocialeRoute": {
+    "short": "Vérifiez les critères de la tarification sociale",
+    "who": ["you"],
+    "reason": "Saguenay local record saguenay-tarification-sociale (2026-12-30)"
+  },
+  "saguenayAccesLoisirsRoute": {
+    "short": "Vérifiez le seuil de revenu d’Accès-Loisirs",
+    "who": ["you", "program"],
+    "reason": "Saguenay local record saguenay-acces-loisirs (2026-12-30)"
+  },
+  "saguenayCampJourAccompagnementRoute": {
+    "short": "Vérifiez l’âge et les besoins de votre enfant",
+    "who": ["you"],
+    "reason": "Saguenay local record saguenay-camp-jour-accompagnement (2026-12-30)"
+  },
+  "levisAccesTransportRoute": {
+    "short": "Demandez à votre organisme communautaire",
+    "who": ["you"],
+    "reason": "Lévis local record levis-acces-transport (2026-12-30)"
+  },
+  "levisAccesLoisirsRoute": {
+    "short": "Vérifiez le seuil de revenu d’Accès-Loisirs",
+    "who": ["you", "program"],
+    "reason": "Lévis local record levis-acces-loisirs (2026-12-30)"
+  },
+  "sherbrookeSolidariteTransportRoute": {
+    "short": "Vérifiez avec un organisme partenaire de la STS",
+    "who": ["you"],
+    "reason": "Sherbrooke local record sherbrooke-solidarite-transport (2026-12-30)"
+  },
+  "sherbrookeFondsSportLoisirRoute": {
+    "short": "Vérifiez le revenu et l’âge pour le Fonds",
+    "who": ["you", "program"],
+    "reason": "Sherbrooke local record sherbrooke-fonds-sport-loisir (2026-12-30)"
+  },
+  "saintJeanSurRichelieuRabaisLoisirsRoute": {
+    "short": "Vérifiez avec la Ville la preuve demandée",
+    "who": ["you"],
+    "reason": "Saint-Jean-sur-Richelieu local record saint-jean-sur-richelieu-rabais-loisirs (2026-12-30)"
+  },
+  "granbyAccesLoisirsRoute": {
+    "short": "Vérifiez le revenu maximal d’Accès-loisirs",
+    "who": ["you", "program"],
+    "reason": "Granby local record granby-acces-loisirs (2026-12-30)"
+  },
+  "paradiseLowIncomeTaxAssistanceRoute": {
+    "short": "Check the income limit for Paradise tax help",
+    "who": ["you", "program"],
+    "reason": "Paradise local record paradise-low-income-tax-assistance (2026-12-30)"
+  },
+  "torbayPropertyTaxReductionsRoute": {
+    "short": "Check: GIS or low income for Torbay tax relief",
+    "who": ["you"],
+    "reason": "Torbay local record torbay-property-tax-reductions (2026-12-30)"
+  },
+  "portugalCoveStPhilipsTaxReductionsRoute": {
+    "short": "Check: GIS or low income for PCSP tax relief",
+    "who": ["you"],
+    "reason": "Portugal Cove-St. Philip's local record portugal-cove-st-philips-tax-reductions (2026-12-30)"
+  },
+  "conceptionBaySouthTaxReductionsRoute": {
+    "short": "Check: GIS as a senior or low income for CBS tax relief",
+    "who": ["you"],
+    "reason": "Conception Bay South local record conception-bay-south-tax-reductions (2026-12-30)"
+  },
+  "mountPearlTaxReliefRoute": {
+    "short": "Check: GIS or low family income",
+    "who": ["you"],
+    "reason": "Mount Pearl local record mount-pearl-tax-relief (2026-12-30)"
+  },
+  "ganderPropertyTaxReductionRoute": {
+    "short": "Check the household income limit for Gander",
+    "who": ["you", "program"],
+    "reason": "Gander local record gander-property-tax-reduction (2026-12-30)"
+  },
+  "clarenvillePropertyTaxReductionRoute": {
+    "short": "Check the household income limit for Clarenville",
+    "who": ["you", "program"],
+    "reason": "Clarenville local record clarenville-property-tax-reduction (2026-12-30)"
+  },
+  "labradorCitySnowClearingAssistanceRoute": {
+    "short": "Check that you are a senior or have a disability",
+    "who": ["you"],
+    "reason": "Labrador City local record labrador-city-snow-clearing-assistance (2026-12-30)"
   }
 }

@@ -36,7 +36,7 @@ test("every content field of every record appears in its static guide", () => {
     ];
     for (const field of fields) if (field) assert.ok(page.includes(words(field)), `${b.id}: ${String(field).slice(0, 80)}`);
   }
-  assert.equal(pages, 463);
+  assert.equal(pages, 572);
 });
 
 test("rows are closed, and a long list shows five and counts the rest", () => {

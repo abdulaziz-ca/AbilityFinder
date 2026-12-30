@@ -39,7 +39,7 @@ test('every live guide amount equals the qualified catalogue amount and generate
     assert.equal(staticHtml.match(/<p class="detail-amount">([^]*?)<\/p>/)?.[1], answer, `${b.id}: static amount`);
     compared++;
   }
-  assert.equal(compared, 463);
+  assert.equal(compared, 572);
 });
 test('privacy copy describes local saving, including the French wizard', () => {
   assert.doesNotMatch(translations, /never saved|jamais enregistrées|ne conservons ni n'envoyons/);
@@ -75,12 +75,13 @@ test('changelog is newest-first, has no future dates, and October review count m
   vm.runInContext(fs.readFileSync('public/changelog.js', 'utf8') + '\nglobalThis.entries = DATA_CHANGELOG;', ctx);
   assert.equal(ctx.entries[0].date, '2026-12-30');
   assert.equal(ctx.entries[1].date, '2026-12-30');
-  for (let i = 2; i <= 11; i++) assert.equal(ctx.entries[i].date, '2026-12-29');
-  for (let i = 12; i <= 26; i++) assert.equal(ctx.entries[i].date, '2026-12-28');
-  assert.equal(ctx.entries[27].date, '2026-10-22');
+  assert.equal(ctx.entries[2].date, '2026-12-30');
+  for (let i = 3; i <= 12; i++) assert.equal(ctx.entries[i].date, '2026-12-29');
+  for (let i = 13; i <= 27; i++) assert.equal(ctx.entries[i].date, '2026-12-28');
+  assert.equal(ctx.entries[28].date, '2026-10-22');
   // New-page notes have no record revision.
-  assert.deepEqual(Array.from(ctx.entries.slice(0, 24), e => e.revision), [
-    30, 29, 28, undefined, 27, 26, undefined, undefined, 25, 24, 23, undefined, 22, 21, 20, 19, undefined, undefined, undefined, 18, undefined, 17, undefined, 16,
+  assert.deepEqual(Array.from(ctx.entries.slice(0, 25), e => e.revision), [
+    31, 30, 29, 28, undefined, 27, 26, undefined, undefined, 25, 24, 23, undefined, 22, 21, 20, 19, undefined, undefined, undefined, 18, undefined, 17, undefined, 16,
   ]);
   for (let i = 0; i < ctx.entries.length; i++) {
     assert.ok(ctx.entries[i].date <= '2026-12-30');
