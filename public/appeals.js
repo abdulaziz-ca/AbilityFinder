@@ -481,7 +481,7 @@
     const r = byId[id];
     if (!r) return "";
     const all = kit().action({ href: `/guides/appeals#topic-${r.key}`, title: t(r.published ? "appeals.steps" : "appeals.general", lang), attrs: `data-open-topic="appeals" data-topic-section="${r.key}"` });
-    return `<div class="appeal-body"><div lang="${r.region === "QC" ? "fr" : "en"}">${stepsHtml(r)}${(r.keep || []).map(line => `<p class="detail-about">${esc(line)}</p>`).join("")}</div>${kit().actions([letterLink(r, id, lang, t), tribunalLink(r, id, lang, t), all].filter(Boolean))}</div>`;
+    return `<div class="appeal-body"><div lang="${r.region === "QC" ? "fr" : "en"}">${stepsHtml(r)}${r.keep?.length ? `<h3 class="appeal-more-h">${r.region === "QC" ? "Bon à savoir" : "Good to know"}</h3><ul class="appeal-list">${r.keep.map(line => `<li>${esc(line)}</li>`).join("")}</ul>` : ""}</div>${kit().actions([letterLink(r, id, lang, t), tribunalLink(r, id, lang, t), all].filter(Boolean))}</div>`;
   }
   function guideHtml(id, lang, t) {
     const body = guideBody(id, lang, t);

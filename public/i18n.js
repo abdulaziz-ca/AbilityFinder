@@ -558,9 +558,7 @@ const I18N = {
     "topic.kicker": "Side by side",
     "topic.kickerChecklist": "Checklist",
     "topic.kickerGuide": "Guide",
-    "topic.provinces": "Jump to a province",
     "topic.showAll": "Show all provinces",
-    "topic.showRegion": "Details: {name}",
     "apps.taxTime": "Filing your 2026 taxes? Open the tax-time checklist",
     "topic.updated": "Checked {month}",
     "topic.print": "Print this page",
@@ -1106,6 +1104,7 @@ const I18N = {
     "a11y.motion": "Reduce motion",
     "a11y.reset": "Reset accessibility",
     "h2.more": "Show {n} more",
+    "t2.showMore": "Show {n} more",
   },
 
   fr: {
@@ -1645,9 +1644,7 @@ const I18N = {
     "topic.kicker": "Comparaison",
     "topic.kickerChecklist": "Liste à cocher",
     "topic.kickerGuide": "Guide",
-    "topic.provinces": "Aller à une province",
     "topic.showAll": "Afficher toutes les provinces",
-    "topic.showRegion": "Détails : {name}",
     "apps.taxTime": "Impôts de 2026 : voir la liste à cocher (en anglais)",
     "topic.updated": "Vérifié en {month}",
     "topic.print": "Imprimer cette page",
@@ -2173,6 +2170,7 @@ const I18N = {
     "a11y.motion": "Réduire les animations",
     "a11y.reset": "Réinitialiser l'accessibilité",
     "h2.more": "Afficher {n} de plus",
+    "t2.showMore": "Afficher {n} de plus",
   },
 };
 

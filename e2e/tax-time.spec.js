@@ -38,6 +38,7 @@ test("works and prints with nothing ticked", async ({ page }) => {
 
 test("a provincial credit opens its guide", async ({ page }) => {
   await open(page);
+  await page.locator("#topic-provincial summary").first().click();
   await page.locator('[data-topic-guide="bc-sales-tax-credit"]').click();
   await expect(page.locator("h1.detail-title")).toContainText("Sales Tax Credit");
 });

@@ -737,7 +737,7 @@
     related: ["aish", "adap"],
     sections: [
       {
-        id: "short-answer", heading: "Short answer", kind: "text",
+        id: "short-answer", heading: "Short answer", lead: true, kind: "text",
         body: [
           "AISH is for a severe disability that permanently prevents employment.",
           "ADAP is for a severe disability that makes employment much harder, all the time or on and off. It does not prevent employment.",
@@ -751,7 +751,7 @@
         sources: [PROGRAMS, CRITERIA],
       },
       {
-        id: "side-by-side", heading: "Side by side", kind: "table",
+        id: "side-by-side", lead: true, heading: "Side by side", kind: "table",
         columns: ["AISH", "ADAP"],
         rows: [
           { label: "Who the program is for", cells: ["A severe disability that permanently prevents employment.", "A severe disability that makes employment much harder but does not prevent it."] },
@@ -919,6 +919,38 @@
     related: ["dtc", "medical-expense-tax-credit", "canada-caregiver-credit", "cdb-adult", "child-disability-benefit", "rdsp"],
     sections: [
       {
+        id: "gather", lead: true, heading: "What to gather", kind: "checklist", tick: true,
+        body: ["Gather what applies to you. Box numbers come from 2025 return pages."],
+        items: [
+          { id: "t4a-p", text: "T4A(P): CPP or QPP payments, including disability (box 16)." },
+          { id: "t4a-oas", text: "T4A(OAS): Old Age Security. The GIS supplement is in box 21." },
+          { id: "t4a", text: "T4A: pensions and other income. RDSP income is in box 131." },
+          { id: "t5007", text: "T5007: social assistance or workers’ compensation. For social assistance, if you lived with your spouse or common-law partner, the one with the higher net income reports all the payments. If your net incomes are the same, the person named on the slip reports them. This rule does not apply to workers’ compensation." },
+          { id: "t4e", text: "T4E: Employment Insurance." },
+          { id: "medical-receipts", text: "Medical receipts and prescriptions." },
+          { id: "support-receipts", text: "Receipts for disability supports and home accessibility work." },
+          { id: "dtc-notice", text: "Disability Tax Credit (DTC) notice of determination. It shows which years are approved." },
+          { id: "last-assessment", text: "Your last notice of assessment." },
+        ],
+        more: { summary: "No slip for the Canada Disability Benefit", lines: [
+          "No tax slip is issued for Canada Disability Benefit payments. They are not taxable.",
+          "Social assistance and workers’ compensation are usually not taxed, but generally must be reported.",
+        ] },
+        sources: [
+          ret("CRA: CPP and QPP benefits", "personal-income/line-114-cpp-qpp-benefits"),
+          ret("CRA: GIS on your return", "personal-income/line-14600-net-federal-supplements"),
+          ret("CRA: T4A slip", "tax-slips/understand-your-tax-slips/t4-slips/t4a-slip"),
+          ret("CRA: T5007 slip", "tax-slips/statement-benefits-t5007"),
+          ret("CRA: social assistance", "personal-income/line-145-social-assistance-payments"),
+          ret("CRA: workers’ compensation", "personal-income/line-144-workers-compensation-benefits"),
+          ret("CRA: Employment Insurance", "personal-income/line-11900-employment-insurance-other-benefits"),
+          ret("CRA: medical expenses", "deductions-credits-expenses/lines-33099-33199-eligible-medical-expenses-you-claim-on-your-tax-return"),
+          ret("CRA: home accessibility expenses", "deductions-credits-expenses/line-31285-home-accessibility-expenses"),
+          ind("CRA: your DTC decision", `${DTC_PAGES}/cra-decision-dtc.html`),
+          CDB_PAY, CLINICS,
+        ],
+      },
+      {
         id: "why-file", heading: "Why file, even with no income", kind: "list",
         body: ["Some payments depend on your tax return."],
         items: [
@@ -956,38 +988,6 @@
           ind("CRA: important dates", "topics/important-dates-individuals.html"),
           cra("CRA: when employers send slips", "revenue-agency/services/tax/businesses/topics/payroll/file-information-returns-slip-summaries/distribute-slips.html"),
           cra("CRA: NETFILE", "revenue-agency/services/e-services/digital-services-individuals/netfile-overview.html"),
-        ],
-      },
-      {
-        id: "gather", heading: "What to gather", kind: "checklist", tick: true,
-        body: ["Gather what applies to you. Box numbers come from 2025 return pages."],
-        items: [
-          { id: "t4a-p", text: "T4A(P): CPP or QPP payments, including disability (box 16)." },
-          { id: "t4a-oas", text: "T4A(OAS): Old Age Security. The GIS supplement is in box 21." },
-          { id: "t4a", text: "T4A: pensions and other income. RDSP income is in box 131." },
-          { id: "t5007", text: "T5007: social assistance or workers’ compensation. For social assistance, if you lived with your spouse or common-law partner, the one with the higher net income reports all the payments. If your net incomes are the same, the person named on the slip reports them. This rule does not apply to workers’ compensation." },
-          { id: "t4e", text: "T4E: Employment Insurance." },
-          { id: "medical-receipts", text: "Medical receipts and prescriptions." },
-          { id: "support-receipts", text: "Receipts for disability supports and home accessibility work." },
-          { id: "dtc-notice", text: "Disability Tax Credit (DTC) notice of determination. It shows which years are approved." },
-          { id: "last-assessment", text: "Your last notice of assessment." },
-        ],
-        more: { summary: "No slip for the Canada Disability Benefit", lines: [
-          "No tax slip is issued for Canada Disability Benefit payments. They are not taxable.",
-          "Social assistance and workers’ compensation are usually not taxed, but generally must be reported.",
-        ] },
-        sources: [
-          ret("CRA: CPP and QPP benefits", "personal-income/line-114-cpp-qpp-benefits"),
-          ret("CRA: GIS on your return", "personal-income/line-14600-net-federal-supplements"),
-          ret("CRA: T4A slip", "tax-slips/understand-your-tax-slips/t4-slips/t4a-slip"),
-          ret("CRA: T5007 slip", "tax-slips/statement-benefits-t5007"),
-          ret("CRA: social assistance", "personal-income/line-145-social-assistance-payments"),
-          ret("CRA: workers’ compensation", "personal-income/line-144-workers-compensation-benefits"),
-          ret("CRA: Employment Insurance", "personal-income/line-11900-employment-insurance-other-benefits"),
-          ret("CRA: medical expenses", "deductions-credits-expenses/lines-33099-33199-eligible-medical-expenses-you-claim-on-your-tax-return"),
-          ret("CRA: home accessibility expenses", "deductions-credits-expenses/line-31285-home-accessibility-expenses"),
-          ind("CRA: your DTC decision", `${DTC_PAGES}/cra-decision-dtc.html`),
-          CDB_PAY, CLINICS,
         ],
       },
       {
@@ -1145,7 +1145,7 @@
     related: ["dtc"],
     sections: [
       {
-        id: "short", heading: "The short answer", kind: "list",
+        id: "short", heading: "The short answer", lead: true, kind: "list",
         body: ["This is not law yet."],
         items: [
           "A bill in Parliament would make it simpler to apply with 44 listed conditions.",
@@ -1237,7 +1237,7 @@
         ],
       },
       {
-        id: "now", heading: "What you can do now", kind: "steps",
+        id: "now", heading: "What you can do now", lead: true, kind: "steps",
         items: [
           "Check today’s rules in our Disability Tax Credit guide.",
           "Apply with the digital form, online or by phone (1-800-959-8281), or mail the paper form.",
@@ -1275,27 +1275,46 @@
   const escapeHtml = value => String(value).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
   /* opts: { sourcesLabel, linkAttrs (for https links), contentAttrs (e.g. ' lang="en"'),
-     linkClass, ticks (ticked item ids; given only by the app, the static page
-     prints plain boxes), lang ("en"/"fr", for province names), province (the
-     visitor's known province code), labels: { provinces, showAll, showRegion } }
+     ticks (ticked item ids; given only by the app, the static page prints
+     plain boxes), lang ("en"/"fr", for province names), province (the
+     visitor's known province code),
+     labels: { showAll, showMore } }
 
-     Sections with a `region` are collapsed under their headings. A known
-     province comes first and open. topic.advice is our own guidance, shown
-     first without official sources. */
+     A page with more than four entries shows each entry as a closed card. Sections marked `lead` (the short
+     answer, the next step) stay open. A known province comes first and open.
+     topic.advice is our own guidance, shown first without official sources. */
   function renderSections(topic, opts = {}) {
     const e = escapeHtml;
+    const ui = INDEX.ui;
     const content = opts.contentAttrs || "";
-    const labels = { provinces: "Jump to a province", showAll: "Show all provinces", showRegion: "Details: {name}", ...opts.labels };
-    const linkClass = opts.linkClass ? ` class="${opts.linkClass}"` : "";
-    const link = (text, url) => `<a${linkClass} href="${e(url)}"${url.startsWith("https:") ? opts.linkAttrs || ' rel="noopener"' : ""}>${e(text)}</a>`;
-    const anyLink = x => x.guide ? `<a${linkClass} href="/guides/${e(x.guide)}" data-topic-guide="${e(x.guide)}">${e(x.text)}</a>`
-      : x.topic ? `<a${linkClass} href="/guides/${e(x.topic)}" data-topic-open="${e(x.topic)}">${e(x.text)}</a>` : link(x.text, x.url);
-    const linkList = list => list && list.length ? `<ul class="topic-links">${list.map(x => `<li>${anyLink(x)}</li>`).join("")}</ul>` : "";
-    const lines = list => list.map(line => `<p class="detail-about">${e(line)}</p>`).join("");
+    const labels = { showAll: "Show all provinces", showMore: "Show {n} more", ...opts.labels };
+    const linkAttrs = url => (url.startsWith("https:") ? opts.linkAttrs || ' rel="noopener"' : "").trim();
+    const link = (text, url) => `<a href="${e(url)}" ${linkAttrs(url)}>${e(text)}</a>`;
+    // A phone number never breaks across two lines.
+    const phones = text => e(text).replace(/\+?\d[\d-]{6,}\d/g, '<span class="t2-num">$&</span>');
+    const row = x => x.guide ? ui.action({ href: `/guides/${e(x.guide)}`, title: e(x.text), attrs: `data-topic-guide="${e(x.guide)}"` })
+      : x.topic ? ui.action({ href: `/guides/${e(x.topic)}`, title: e(x.text), attrs: `data-topic-open="${e(x.topic)}"` })
+      : ui.action({ href: e(x.url), title: phones(x.text), icon: x.url.startsWith("tel:") ? "phone" : "list", attrs: linkAttrs(x.url) });
+    const linkList = list => list && list.length ? ui.actions(list.map(row)) : "";
+    // "Label: rest" is easier to scan with the label on its own line. The words do not change.
+    const labelled = text => /^((?:B\.C\.|[^:.?!“"]){2,48}): (?![“"])(.+)$/.exec(text);
+    const scan = text => { const m = labelled(text); return m ? `<strong class="t2-label">${e(m[1])}:</strong> <span class="t2-rest">${e(m[2])}</span>` : e(text); };
+    const lines = list => list.map(line => `<p class="detail-about">${scan(line)}</p>`).join("");
+    const listHtml = (items, listClass, tag = "ul") => {
+      const full = list => `<${tag} class="${listClass}">${list.map(line => `<li>${scan(line)}</li>`).join("")}</${tag}>`;
+      return items.length > 7 && tag === "ul" && listClass === "eligibility-list"
+        ? `${full(items.slice(0, 5))}<details class="topic-more"><summary>${e(labels.showMore.replace("{n}", items.length - 5))}</summary>${full(items.slice(5))}</details>`
+        : full(items);
+    };
+    // A list made only of "Label: rule" lines reads as two columns.
+    const bullets = list => list.length > 1 && list.every(labelled)
+      ? ui.pairs(list.map(line => labelled(line).slice(1).map(e)))
+      : listHtml(list, "eligibility-list");
     const table = s => `<table class="topic-table" role="table" aria-labelledby="topic-h-${e(s.id)}"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader"><span class="topic-vh">${e(s.rowHead || "Question")}</span></th>${s.columns.map(c => `<th scope="col" role="columnheader">${e(c)}</th>`).join("")}</tr></thead><tbody role="rowgroup">${s.rows.map(row => `<tr role="row"><th scope="row" role="rowheader">${e(row.label)}</th>${row.cells.map((cell, i) => `<td role="cell" data-col="${e(s.columns[i])}">${e(cell)}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
     const provinceNames = { AB: "Alberta", BC: "British Columbia", SK: "Saskatchewan", MB: "Manitoba", ON: "Ontario", QC: "Quebec", NB: "New Brunswick", NS: "Nova Scotia", PE: "Prince Edward Island", NL: "Newfoundland and Labrador" };
-    /* kind "doc": what it is, how to get it, cost and time, what to do without it,
-       and one line per province. A known province is open; the rest share an expander. */
+    /* kind "doc": what it is (the card's one-line description), how to get it,
+       one line per province, cost and time, and what to do without it. A known
+       province is open; the rest share an expander. */
     const provinceBlock = s => {
       if (!s.provinces) return "";
       const facts = list => `<dl class="topic-facts">${list.map(p => `<div><dt>${e(provinceNames[p.region])}</dt><dd>${lines(p.lines)}</dd></div>`).join("")}</dl>`;
@@ -1303,13 +1322,12 @@
       const rest = s.provinces.filter(p => p !== own);
       return `<h3 class="topic-sub">${e(s.provinceHeading || "By province")}</h3>${own ? `<details class="topic-more topic-prov topic-prov-own" open><summary>${e(provinceNames[own.region])}</summary>${lines(own.lines)}</details>` : ""}<details class="topic-more topic-prov"><summary>${e(own ? "Other provinces" : "Choose your province")}</summary>${facts(rest)}</details>`;
     };
-    const docBody = s => {
+    const docBody = (s, carded) => {
       const sub = (title, html) => `<h3 class="topic-sub">${title}</h3>${html}`;
-      const bullets = list => `<ul class="eligibility-list">${list.map(line => `<li>${e(line)}</li>`).join("")}</ul>`;
-      return `${lines([s.what])}${sub("How to get it", `<ol class="guide-list">${s.get.map(line => `<li>${e(line)}</li>`).join("")}</ol>`)}${s.cost ? sub("Cost and time", bullets(s.cost)) : ""}${provinceBlock(s)}${sub("If you do not have it", bullets(s.without))}`;
+      return `${carded ? "" : lines([s.what])}${sub("How to get it", listHtml(s.get, "guide-list", "ol"))}${provinceBlock(s)}${s.cost ? sub("Cost and time", bullets(s.cost)) : ""}${sub("If you do not have it", bullets(s.without))}`;
     };
     /* kind "map": a start box, then a real list of branches. The connectors are CSS borders. */
-    const mapList = s => `<div class="topic-map"><p class="topic-map-start">${e(s.start)}</p><ul class="topic-map-list" role="list">${s.cards.map(c => `<li><div class="topic-map-card"><h3 class="topic-sub">${anyLink({ guide: c.guide, text: c.name })}</h3><p>${e(c.what)}</p><p class="topic-map-need">${e(s.needLabel)}</p><ul>${c.needs.map(line => `<li>${e(line)}</li>`).join("")}</ul></div></li>`).join("")}</ul></div>`;
+    const mapList = s => `<div class="topic-map"><p class="topic-map-start">${e(s.start)}</p><ul class="topic-map-list" role="list">${s.cards.map(c => `<li><div class="topic-map-card"><h3 class="topic-sub"><a href="/guides/${e(c.guide)}" data-topic-guide="${e(c.guide)}">${e(c.name)}</a></h3><p>${e(c.what)}</p><p class="topic-map-need">${e(s.needLabel)}</p><ul>${c.needs.map(line => `<li>${e(line)}</li>`).join("")}</ul></div></li>`).join("")}</ul></div>`;
     const factList = s => `<dl class="topic-facts">${s.rows.map(row => `<div><dt>${e(row.label)}</dt><dd>${lines(row.lines)}</dd></div>`).join("")}</dl>`;
     const known = topic.sections.find(s => s.region && s.region === opts.province);
     const regions = topic.sections.filter(s => s.region);
@@ -1318,27 +1336,34 @@
       ordered.splice(ordered.indexOf(known), 1);
       ordered.splice(ordered.indexOf(regions.find(s => s !== known)), 0, known);
     }
+    const entries = [...(topic.advice ? [{ ...topic.advice, kind: "list", lead: true }] : []), ...(topic.introduction || []), ...ordered];
+    const many = entries.length > 4;
+    // Move and helper sections are already lists of their own rows.
+    const isCard = s => !!s.region || (many && !s.lead && s.id !== "start" && !["moving", "helping", "appeals", "payments"].includes(s.kind));
     const regionName = s => s.regionName[opts.lang === "fr" ? "fr" : "en"];
-    const jump = !regions.length ? "" : known
-      ? `<p class="topic-jump"><button class="tool-btn" type="button" data-topic-show-all>${e(labels.showAll)}</button></p>`
-      : `<nav class="topic-jump" aria-label="${e(labels.provinces)}"><ul class="topic-links">${regions.map(s => `<li><a${linkClass} href="#topic-${e(s.id)}" data-topic-jump="topic-${e(s.id)}">${e(regionName(s))}</a></li>`).join("")}</ul></nav>`;
+    const langAttrs = s => s.lang ? ` lang="${e(s.lang)}"` : content;
     const render = s => {
-      const attrs = s.lang ? ` lang="${e(s.lang)}"` : content;
+      const attrs = langAttrs(s);
+      const carded = isCard(s);
       const tag = s.kind === "steps" ? "ol" : "ul";
       const listClass = s.kind === "steps" ? "guide-list" : s.kind === "checklist" ? "guide-list doc-list" : "eligibility-list";
       const itemText = item => typeof item === "string" ? item : item.text;
       const items = !s.items ? "" : s.tick && opts.ticks
-        ? `<ul class="topic-ticks">${s.items.map(item => `<li><label><input type="checkbox" data-topic-tick="${e(item.id)}"${opts.ticks.includes(item.id) ? " checked" : ""}> <span>${e(item.text)}</span></label></li>`).join("")}</ul>`
-        : `<${tag} class="${listClass}">${s.items.map(item => `<li>${e(itemText(item))}</li>`).join("")}</${tag}>`;
+        ? `<ul class="topic-ticks">${s.items.map(item => `<li><label><input type="checkbox" data-topic-tick="${e(item.id)}"${opts.ticks.includes(item.id) ? " checked" : ""}> <span>${scan(item.text)}</span></label></li>`).join("")}</ul>`
+        : listHtml(s.items.map(itemText), listClass, tag);
+      const sources = s.sources ? `<details class="topic-more topic-sources"><summary>${e(opts.sourcesLabel || "Official sources")}</summary><ul class="topic-links"${attrs}>${s.sources.map(x => `<li>${link(x.label, x.url)}</li>`).join("")}</ul></details>` : "";
+      const more = s.more ? `<details class="topic-more"><summary>${e(s.more.summary)}</summary>${s.more.items ? listHtml(s.more.items, "eligibility-list t2-all") : ""}${lines(s.more.lines)}${linkList(s.more.links)}</details>` : "";
       // Moving sections carry their own sources, one list per card.
-      const inner = s.kind === "moving" ? `<div${content}>${moving().sectionHtml(s, link, opts.lang)}</div>` : s.kind === "helping" ? `<div${content}>${helping().sectionHtml(s, link, opts.lang)}</div>` : s.kind === "appeals" || s.kind === "payments" ? `<div${attrs}>${(s.kind === "appeals" ? appeals() : payments()).cardsHtml(s, link, opts.lang)}</div>` : `<div${attrs}>${lines(s.body || [])}${items}${s.kind === "table" ? table(s) : s.kind === "facts" ? factList(s) : s.kind === "doc" ? docBody(s) : s.kind === "map" ? mapList(s) : ""}${s.after ? lines([s.after]) : ""}${s.own ? lines([s.own]) : ""}${s.status ? `<p class="detail-about topic-status">${e(s.status)}</p>` : ""}${linkList(s.links)}${s.more ? `<details class="topic-more"><summary>${e(s.more.summary)}</summary>${s.more.items ? `<ul class="eligibility-list">${s.more.items.map(line => `<li>${e(line)}</li>`).join("")}</ul>` : ""}${lines(s.more.lines)}${linkList(s.more.links)}</details>` : ""}</div>${s.sources ? `<details class="topic-more topic-sources"><summary>${e(opts.sourcesLabel || "Official sources")}</summary><ul class="topic-links"${attrs}>${s.sources.map(x => `<li>${link(x.label, x.url)}</li>`).join("")}</ul></details>` : ""}`;
-      const heading = `<h2 class="guide-h" id="topic-h-${e(s.id)}"${attrs}>${e(s.heading)}</h2>`;
-      if (!s.region) return `<section class="guide-block topic-section" id="topic-${e(s.id)}">${heading}${inner}</section>`;
-      return `<section class="guide-block topic-section topic-region" id="topic-${e(s.id)}">${heading}${s.note ? `<p class="detail-about" lang="en">${e(s.note)}</p>` : ""}<details class="topic-region-body"${s === known ? " open" : ""}><summary>${e(labels.showRegion.replace("{name}", regionName(s)))}</summary>${inner}</details></section>`;
+      const inner = s.kind === "moving" ? `<div${content}>${moving().sectionHtml(s, link, opts.lang)}</div>` : s.kind === "helping" ? `<div${content}>${helping().sectionHtml(s, link, opts.lang)}</div>` : s.kind === "appeals" || s.kind === "payments" ? `<div${attrs}>${(s.kind === "appeals" ? appeals() : payments()).cardsHtml(s, link, opts.lang)}</div>` : `<div${attrs}>${lines(s.body || [])}${items}${s.kind === "table" ? table(s) : s.kind === "facts" ? factList(s) : s.kind === "doc" ? docBody(s, carded) : s.kind === "map" ? mapList(s) : ""}${s.after ? lines([s.after]) : ""}${s.own ? lines([s.own]) : ""}${s.status ? `<p class="detail-about topic-status">${e(s.status)}</p>` : ""}${linkList(s.links)}${more}</div>${sources}`;
+      const headingAttrs = ` id="topic-h-${e(s.id)}"${attrs}`;
+      const cls = `topic-section${carded ? " t2-card" : " guide-block"}${s.region ? " topic-region" : ""}`;
+      if (!carded) return `<section class="${cls}" id="topic-${e(s.id)}"><h2 class="guide-h"${headingAttrs}>${e(s.heading)}</h2>${inner}</section>`;
+      const hint = s.kind === "doc" ? `<span${attrs}>${e(s.what)}</span>` : s.note ? `<span lang="en">${e(s.note)}</span>` : "";
+      // guide-prefs.js and showTopicSection open .topic-region-body for links, #anchors and print.
+      return `<section class="${cls}" id="topic-${e(s.id)}">${ui.more({ title: e(s.heading), heading: 2, headingAttrs, hint, body: inner, cls: "topic-region-body", open: s === known })}</section>`;
     };
-    const html = ordered.map(s => (s.region && s === ordered.find(x => x.region) ? `${jump}\n` : "") + render(s));
-    if (topic.introduction) html.unshift(...topic.introduction.map(render));
-    if (topic.advice) html.unshift(render({ ...topic.advice, kind: "list" }));
+    const showAll = known ? `<p class="topic-jump"><button class="tool-btn" type="button" data-topic-show-all>${e(labels.showAll)}</button></p>\n` : "";
+    const html = entries.map(s => (s === ordered.find(x => x.region) ? showAll : "") + render(s));
     if (topic.tool) html.unshift(topic.tool(content));
     return html.join("\n");
   }

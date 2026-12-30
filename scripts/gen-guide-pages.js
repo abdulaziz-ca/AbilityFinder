@@ -6,7 +6,7 @@ const vm = require("vm");
 const { programStatus } = require("../public/programStatus.js");
 const { t } = require("../public/i18n.js");
 const { TOPICS, renderSections } = require("../public/topics.js");
-const { docHelpHtml } = require("../public/topicIndex.js");
+const { docHelpHtml, ui } = require("../public/topicIndex.js");
 const appeals = require("../public/appeals.js");
 const payments = require("../public/payments.js");
 const moving = require("../public/moving.js");
@@ -479,8 +479,8 @@ ${header()}
           <p class="topic-updated">${esc(t("topic.updated", "en").replace("{month}", updated))}</p>
         </header>
         <div class="detail-main">
-${renderSections(topic, { sourcesLabel: t("topic.sources", "en"), linkClass: "guide-link" })}
-          ${related.length ? `<section class="guide-block topic-section"><h2 class="guide-h">${esc(t("topic.related", "en"))}</h2><ul class="topic-links">${related.map((b) => `<li><a class="guide-link" href="/guides/${slugify(b.id)}">${esc(b.name)}</a></li>`).join("")}</ul></section>` : ""}
+${renderSections(topic, { sourcesLabel: t("topic.sources", "en"), labels: { showMore: t("t2.showMore", "en") } })}
+          ${related.length ? `<section class="guide-block topic-section"><h2 class="guide-h">${esc(t("topic.related", "en"))}</h2>${ui.actions(related.map((b) => ui.action({ href: `/guides/${slugify(b.id)}`, title: esc(b.name) })))}</section>` : ""}
         </div>
       </main>
 ${footer()}

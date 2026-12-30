@@ -228,7 +228,7 @@
     button: ({ href, text, icon = "arrow", main = false, attrs = "" }) => `<a class="k-btn${main ? " main" : ""}" href="${href}"${attrs ? ` ${attrs}` : ""}>${ui.icon(icon)}<span>${text}</span></a>`,
     tag: text => `<span class="k-tag">${text}</span>`,
     // A closed row in a list of rows. `heading` is the level of its title.
-    more: ({ title, hint = "", body, heading = 3, id = "", cls = "", open = false }) => `<details class="k-more${cls ? ` ${cls}` : ""}"${id ? ` id="${id}"` : ""}${open ? " open" : ""}><summary><h${heading} class="k-more-t">${title}</h${heading}>${hint ? `<span class="k-more-h">${hint}</span>` : ""}</summary><div class="k-more-b">${body}</div></details>`,
+    more: ({ title, hint = "", body, heading = 3, headingAttrs = "", id = "", cls = "", open = false }) => `<details class="k-more${cls ? ` ${cls}` : ""}"${id ? ` id="${id}"` : ""}${open ? " open" : ""}><summary><h${heading} class="k-more-t"${headingAttrs}>${title}</h${heading}>${hint ? `<span class="k-more-h">${hint}</span>` : ""}</summary><div class="k-more-b">${body}</div></details>`,
     // Label and value pairs, e.g. program: rule.
     pairs: rows => `<dl class="k-pairs">${rows.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("")}</dl>`,
   };

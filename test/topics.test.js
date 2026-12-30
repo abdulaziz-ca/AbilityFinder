@@ -152,11 +152,11 @@ test("the Quebec section is French and says so in English", () => {
   const qc = html.slice(html.indexOf('id="topic-qc"'), html.indexOf('id="topic-nb"'));
   assert.match(qc, /<h2[^>]* lang="fr"/);
   assert.match(qc, /<div lang="fr">/);
-  assert.match(qc, /<p class="detail-about" lang="en">This section is in French, like our Quebec guides\.<\/p>/);
+  assert.match(qc, /<span lang="en">This section is in French, like our Quebec guides\.<\/span>/);
   assert.match(qc, /2027/);
 });
 
-test("a known province comes first and open, and an unknown one gets a jump list", () => {
+test("a known province comes first and open, and no list repeats the row titles", () => {
   const first = (html) => html.match(/topic-region" id="topic-([a-z]+)"/)[1];
   const known = renderSections(working, { province: "SK" });
   assert.equal(first(known), "sk");
@@ -166,8 +166,7 @@ test("a known province comes first and open, and an unknown one gets a jump list
   for (const province of [undefined, "other", "YT"]) {
     const html = renderSections(working, { province });
     assert.equal(first(html), "ab");
-    assert.doesNotMatch(html, /topic-region-body" open|data-topic-show-all/);
-    assert.equal((html.match(/data-topic-jump=/g) || []).length, 10);
+    assert.doesNotMatch(html, /topic-region-body" open|data-topic-show-all|data-topic-jump/);
   }
 });
 
