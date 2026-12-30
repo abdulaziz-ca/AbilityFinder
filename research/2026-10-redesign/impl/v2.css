@@ -1450,3 +1450,51 @@ html.v2 .moving-card h4 { margin: 18px 0 0; }
   html.v2 .moving-card { border: 0; padding: 0; }
   html.v2 .moving-rows li { break-inside: avoid; }
 }
+
+
+/* ── Kit: shared pieces for guides and topic pages (markup: `ui` in topicIndex.js). ── */
+html.v2 .k-ic { width: 20px; height: 20px; flex: 0 0 auto; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+html.v2 .k-acts { list-style: none; margin: 20px 0 0; padding: 0; display: grid; gap: 10px; }
+html.v2 .k-acts > li { margin: 0; padding: 0; }
+html.v2 .k-acts > li::before { display: none; }
+html.v2 .k-act { display: flex; align-items: center; gap: 14px; min-height: 56px; padding: 12px 18px; box-sizing: border-box; border-radius: 14px; border: 1px solid var(--hair-2); background: var(--panel); color: var(--text); text-decoration: none; }
+html.v2 .k-act .k-ic { color: var(--accent); }
+html.v2 .k-act .k-ic:last-child { margin-left: auto; width: 18px; height: 18px; color: var(--text-dim); }
+html.v2 .k-act-t { display: grid; gap: 2px; font-weight: 560; line-height: 1.4; }
+html.v2 .k-act-t small { font-size: 0.88rem; font-weight: 400; color: var(--text-dim); }
+html.v2 .k-act:hover { border-color: var(--accent-line); background: var(--panel-2); }
+html.v2 .k-act.main { border-color: var(--accent-line); background: var(--accent-soft); }
+html.v2 .k-act:focus-visible, html.v2 .k-btn:focus-visible, html.v2 .k-more > summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 14px; }
+html.v2 .k-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 32px; }
+html.v2 .k-step { margin: 0; padding: 0; display: grid; gap: 10px; }
+html.v2 .k-step::before { display: none; }
+html.v2 .k-step p { margin: 0; line-height: 1.65; }
+html.v2 .k-step-n { font-size: 0.88rem; color: var(--text-dim); }
+html.v2 .k-step-t { font-size: 1.12rem; font-weight: 600; letter-spacing: -0.01em; }
+html.v2 .k-due { display: flex; gap: 12px; padding: 14px 16px; border-radius: 14px; background: var(--warn-soft); }
+html.v2 .k-due .k-ic { color: var(--warn); margin-top: 3px; }
+html.v2 .k-due-l { display: block; font-size: 0.88rem; color: var(--text-dim); }
+html.v2 .k-btn { display: inline-flex; align-items: center; gap: 9px; min-height: 44px; padding: 8px 16px; box-sizing: border-box; border-radius: 999px; border: 1px solid var(--hair-2); color: var(--text); font-weight: 560; text-decoration: none; }
+html.v2 .k-btn .k-ic { width: 17px; height: 17px; }
+html.v2 .k-btn:hover { border-color: var(--accent-line); }
+html.v2 .k-btn.main { background: var(--btn); color: var(--btn-ink); border-color: transparent; }
+html.v2 a[href^="tel:"] { white-space: nowrap; }
+html.v2 .k-tag { display: inline-block; padding: 3px 11px; border-radius: 999px; background: var(--accent-soft); color: var(--accent-hi); font-size: 0.82rem; font-weight: 560; }
+html.v2 .k-more { border-top: 1px solid var(--hair-2); }
+html.v2 .k-more:last-of-type { border-bottom: 1px solid var(--hair-2); }
+html.v2 .k-more > summary { display: grid; grid-template-columns: 1fr 20px; align-items: center; column-gap: 16px; min-height: 60px; padding: 14px 2px; box-sizing: border-box; cursor: pointer; list-style: none; }
+html.v2 .k-more > summary::-webkit-details-marker { display: none; }
+html.v2 .k-more > summary::after { content: ""; grid-column: 2; grid-row: 1 / span 2; width: 9px; height: 9px; justify-self: center; border-right: 2px solid var(--text-dim); border-bottom: 2px solid var(--text-dim); transform: rotate(45deg); }
+html.v2 .k-more[open] > summary::after { transform: rotate(-135deg); }
+html.v2.motion .k-more > summary::after { transition: transform 0.2s; }
+html.v2 .k-more > summary:hover .k-more-t { color: var(--accent-hi); }
+html.v2 .k-more-t { grid-column: 1; margin: 0; font-size: 1.08rem; font-weight: 580; letter-spacing: -0.01em; line-height: 1.4; }
+html.v2 .k-more-h { grid-column: 1; font-size: 0.9rem; color: var(--text-dim); }
+html.v2 .k-more-b { padding: 6px 0 30px; }
+html.v2 .k-more-b > :first-child { margin-top: 0; }
+html.v2 .k-pairs { margin: 0; display: grid; gap: 16px; }
+html.v2 .k-pairs > div { display: grid; grid-template-columns: minmax(140px, 0.4fr) 1fr; gap: 20px; }
+html.v2 .k-pairs dt { font-weight: 580; }
+html.v2 .k-pairs dd { margin: 0; color: var(--text-dim); line-height: 1.65; }
+@media (max-width: 600px) { html.v2 .k-pairs > div { grid-template-columns: 1fr; gap: 3px; } }
+@media print { html.v2 .k-act, html.v2 .k-due { border: 1px solid #999; background: none; } }

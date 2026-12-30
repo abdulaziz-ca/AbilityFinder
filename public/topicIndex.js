@@ -209,7 +209,32 @@
     return `<details class="topic-more doc-help"><summary>${DOC_HELP_TITLE[l]}</summary><ul class="topic-links">${types.map(x => `<li><a${cls} href="/guides/documents#topic-${x.section}"${data(x.section)}>${x[l]}</a></li>`).join("")}</ul></details>`;
   }
 
+  /* Shared building blocks for guides and topic pages (styles: "Kit" in v2.css). Callers
+     pass text that is already escaped. `attrs` is a ready attribute string. */
+  const uiIcons = {
+    arrow: "M5 12h14M13 6l6 6-6 6", out: "M14 4h6v6M20 4l-9 9M18 14v5H5V6h5", clock: "M12 7v5l3 2M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18",
+    phone: "M6 3h3l2 5-2.500 1.500a11 11 0 0 0 6 6L16 13l5 2v3a3 3 0 0 1-3 3A15 15 0 0 1 3 6a3 3 0 0 1 3-3", mail: "M4 5h16v14H4zM4 7l8 6 8-6",
+    pen: "M4 20h4L19 9l-4-4L4 16zM13 7l4 4", scale: "M12 4v16M7 20h10M5 7h14M5 7l-3 7h6zM19 7l-3 7h6z", list: "M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01",
+    move: "M4 12h16M14 6l6 6-6 6M4 5v14", person: "M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8M4 21a8 8 0 0 1 16 0", money: "M3 6h18v12H3zM12 9.500a2.500 2.500 0 1 0 0 5 2.500 2.500 0 0 0 0-5",
+  };
+  const ui = {
+    icon: name => `<svg class="k-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="${uiIcons[name] || uiIcons.arrow}"/></svg>`,
+    // A next step: the whole row is the link.
+    action: ({ href, title, hint = "", icon = "list", attrs = "", main = false }) => `<li><a class="k-act${main ? " main" : ""}" href="${href}"${attrs ? ` ${attrs}` : ""}>${ui.icon(icon)}<span class="k-act-t"><span>${title}</span>${hint ? `<small>${hint}</small>` : ""}</span>${ui.icon(/^https?:/.test(href) ? "out" : "arrow")}</a></li>`,
+    actions: rows => rows.length ? `<ul class="k-acts">${rows.join("")}</ul>` : "",
+    // One numbered card. `due` is the deadline: the fact people need first.
+    step: ({ label, title, due = "", dueLabel = "", body = "" }) => `<li class="k-step"><p class="k-step-n">${label}</p><p class="k-step-t">${title}</p>${due ? `<p class="k-due">${ui.icon("clock")}<span><span class="k-due-l">${dueLabel}</span> <strong>${due}</strong></span></p>` : ""}${body}</li>`,
+    steps: rows => `<ol class="k-steps">${rows.join("")}</ol>`,
+    // Tap-size buttons for phone, email and web.
+    button: ({ href, text, icon = "arrow", main = false, attrs = "" }) => `<a class="k-btn${main ? " main" : ""}" href="${href}"${attrs ? ` ${attrs}` : ""}>${ui.icon(icon)}<span>${text}</span></a>`,
+    tag: text => `<span class="k-tag">${text}</span>`,
+    // A closed row in a list of rows. `heading` is the level of its title.
+    more: ({ title, hint = "", body, heading = 3, id = "", cls = "", open = false }) => `<details class="k-more${cls ? ` ${cls}` : ""}"${id ? ` id="${id}"` : ""}${open ? " open" : ""}><summary><h${heading} class="k-more-t">${title}</h${heading}>${hint ? `<span class="k-more-h">${hint}</span>` : ""}</summary><div class="k-more-b">${body}</div></details>`,
+    // Label and value pairs, e.g. program: rule.
+    pairs: rows => `<dl class="k-pairs">${rows.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("")}</dl>`,
+  };
+
   const IDS = Object.keys(META);
   const inSeason = (season, isoDay) => !!season && isoDay >= season.from && isoDay <= season.to;
-  return { META, IDS, APPEAL_KEYS, PAYMENT_KEYS, MOVING_IDS, movingLinkHtml, HELPING_IDS, helpingLinkHtml, TICK_IDS, DOC_IDS, DOC_TYPES, DOC_HELP_TITLE, docTypesFor, docHelpHtml, inSeason };
+  return { ui, META, IDS, APPEAL_KEYS, PAYMENT_KEYS, MOVING_IDS, movingLinkHtml, HELPING_IDS, helpingLinkHtml, TICK_IDS, DOC_IDS, DOC_TYPES, DOC_HELP_TITLE, docTypesFor, docHelpHtml, inSeason };
 });
