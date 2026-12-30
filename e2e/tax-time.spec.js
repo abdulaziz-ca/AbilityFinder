@@ -28,6 +28,8 @@ test("ticks stay after a reload and Start over clears them", async ({ page }) =>
 
 test("works and prints with nothing ticked", async ({ page }) => {
   await open(page);
+  // A real print fires beforeprint, which opens the closed rows; emulating print media does not.
+  await page.evaluate(() => window.dispatchEvent(new Event("beforeprint")));
   await page.emulateMedia({ media: "print" });
   await expect(page.locator(".topic-ticks li")).toHaveCount(9);
   await expect(box(page, "t4a")).toBeVisible();
