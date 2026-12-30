@@ -6,6 +6,15 @@ Each entry: **Shipped** (commit + live version) · **Verified how** · **Decisio
 
 > Dates corrected 2026-10-16: earlier headings counted work sessions as days and ran ahead of the calendar. They now follow the real commit dates.
 
+## 2026-12-30 — Calmer pages and real home demos (`?v=276`)
+
+- Home page: the right side of the comparison now plays a real session like the left. The tabs under "How it works" and "Everything you need to apply" play their own scenes. The catalog explorer shows where programs come from.
+- Program guides: amount, timing and effort come first, with one side card. Extra sections are closed rows.
+- Appeals, payments, moving, helping, documents, tax time and the other topic pages: grouped facts, highlighted deadlines, full-width links and tap-to-call buttons.
+- My applications, the letters and the help directory use the same style.
+- No facts, sources or program rules changed. A comparison with v275 found no lost external links or facts, only old headings and labels.
+- Built by four Claude agents side by side. Codex review owed.
+
 ## 2026-12-30 — Tribunal papers (`?v=275`)
 
 - New page "Tribunal papers" for the second stage: reasons, more documents, late appeal, moving a hearing, support at the hearing, naming a helper, and private hearing notes.
