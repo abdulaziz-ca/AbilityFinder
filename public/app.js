@@ -7447,14 +7447,19 @@ function appsStepText({ b, step }) {
       : step.key === "urgent" ? wait : String(wait || "").replace(/\.$/, "")));
   return [sentence, cutoff && appsRecordText(b, cutoff), checkInNotes(rule)].filter(Boolean).join(" ");
 }
+// The time limit, on its own highlighted line. "Not published" stays plain text.
+function appsDue(deadline, lang) {
+  if (/^Not published/.test(deadline)) return `<p class="k-nodue" lang="${lang}">${reqEscape(deadline)}</p>`;
+  return `<p class="k-due">${AbilityFinderTopicIndex.ui.icon("clock")}<span><span class="k-due-l">${t("tribunal.deadline")}</span> <strong lang="${lang}">${reqEscape(deadline)}</strong></span></p>`;
+}
 function appsStepDetail({ b, step, appeal }) {
   if (step.key === "deniedAppeal" || step.key === "deniedLetter") {
     const first = appeal?.first;
     const target = first ? `#topic-${appeal.key}` : "";
-    // Only a real time limit is bold; "not published" is plain text.
-    const due = first && (/^Not published/.test(first.deadline) ? reqEscape(first.deadline) : `<strong>${reqEscape(first.deadline)}</strong>`);
-    const summary = first ? `<p class="apps-quote" lang="${appeal.region === "QC" ? "fr" : "en"}">${reqEscape(first.what)} ${due}</p>` : "";
-    return `${summary}<a class="apps-link" href="/guides/appeals${target}" data-apps-topic="appeals" data-topic-section="${first ? appeal.key : ""}">${t(first ? "appeals.steps" : "appeals.general")}<span class="sr-only">: ${reqEscape(b.name)}</span></a> ${appeal ? AbilityFinderAppeals.letterLink(appeal, b.id, LANG, t, b.name) : ""}`;
+    const source = first && appeal.region === "QC" ? "fr" : "en";
+    const summary = first ? `<div class="apps-quote"><p lang="${source}">${reqEscape(first.what)}</p>${appsDue(first.deadline, source)}</div>` : "";
+    const steps = AbilityFinderTopicIndex.ui.action({ href: `/guides/appeals${target}`, title: `${t(first ? "appeals.steps" : "appeals.general")}<span class="sr-only">: ${reqEscape(b.name)}</span>`, attrs: `data-apps-topic="appeals" data-topic-section="${first ? appeal.key : ""}"` });
+    return `${summary}${AbilityFinderTopicIndex.ui.actions([appeal ? AbilityFinderAppeals.letterLink(appeal, b.id, LANG, t, b.name) : "", steps].filter(Boolean))}`;
   }
   if (step.params.dates && step.params.dates.length) {
     return `<ul class="apps-dates">${step.params.dates.map((e) =>
@@ -7463,9 +7468,13 @@ function appsStepDetail({ b, step, appeal }) {
   return "";
 }
 
+// Next steps as action rows: the whole row is the link, and the guide leads.
+function appsAction(b, { href, title, attrs, icon: name, main }) {
+  return AbilityFinderTopicIndex.ui.action({ href, title: `${title}<span class="sr-only">: ${reqEscape(b.name)}</span>`, attrs, icon: name, main });
+}
 function appsGuideLink(b, key) {
   const checklist = key === "collect" && b.detail && b.detail.documents && b.detail.documents.length;
-  return `<a class="apps-link" href="/guides/${guideSlug(b)}" data-apps-guide="${b.id}"${checklist ? " data-checklist" : ""}>${t(checklist ? "apps.checklist" : "apps.guide")}<span class="sr-only">: ${reqEscape(b.name)}</span></a>`;
+  return appsAction(b, { href: `/guides/${guideSlug(b)}`, title: t(checklist ? "apps.checklist" : "apps.guide"), attrs: `data-apps-guide="${b.id}"${checklist ? " data-checklist" : ""}`, main: !key.startsWith("denied") });
 }
 function appsPhone({ b, phone, phoneText }) {
   if (!phoneText) return "";
@@ -7477,15 +7486,18 @@ function appsPhone({ b, phone, phoneText }) {
 function appsLinks(item) {
   // The official page is offered wherever the step is to check or contact someone.
   const official = ["closed", "passed", "applyExpected", "applyConflict", "callPhone", "callPage", "contact", "cutoff", "unpublished", "timing", "urgent", "renewPassed"].includes(item.step.key);
-  const help = progress[item.id] === "gathering" && AbilityFinderTopicIndex.docTypesFor(item.id).length;
-  const want = progress[item.id] === "gathering" ? "forms" : progress[item.id] === "denied" ? "appeals" : "";
-  const person = want && AbilityFinderFreeHelp.forGuide(item.b, benefitProvince(item.b) || answers.province || null, HELP_ORGS).groups.some((g) => g.key === want);
-  return `<p class="apps-links">${appsGuideLink(item.b, item.step.key)}
-    ${help ? `<a class="apps-link" href="/guides/${guideSlug(item.b)}" data-apps-help="${item.id}">${AbilityFinderTopicIndex.DOC_HELP_TITLE[LANG === "fr" ? "fr" : "en"]}<span class="sr-only">: ${reqEscape(item.b.name)}</span></a>` : ""}
-    ${person ? `<a class="apps-link" href="/guides/${guideSlug(item.b)}" data-apps-free="${want}" data-apps-id="${item.id}">${t(`fh.apps.${want}`)}<span class="sr-only">: ${reqEscape(item.b.name)}</span></a>` : ""}
-    ${progress[item.id] === "approved" && AbilityFinderTopicIndex.PAYMENT_KEYS[item.id] ? `<a class="apps-link" href="/guides/payments#topic-${AbilityFinderTopicIndex.PAYMENT_KEYS[item.id]}" data-apps-topic="payments" data-topic-section="${AbilityFinderTopicIndex.PAYMENT_KEYS[item.id]}">${t("payments.link")}<span class="sr-only">: ${reqEscape(item.b.name)}</span></a>` : ""}
-    ${official ? `<a class="apps-link" href="${reqEscape(appsOfficial(item.b))}" target="_blank" rel="noopener noreferrer" data-ext>${t("apps.official")} ${icon("external")}<span class="sr-only">: ${reqEscape(item.b.name)}</span></a>` : ""}
-    ${appsPhone(item)}</p>`;
+  const { b, id } = item;
+  const help = progress[id] === "gathering" && AbilityFinderTopicIndex.docTypesFor(id).length;
+  const want = progress[id] === "gathering" ? "forms" : progress[id] === "denied" ? "appeals" : "";
+  const person = want && AbilityFinderFreeHelp.forGuide(b, benefitProvince(b) || answers.province || null, HELP_ORGS).groups.some((g) => g.key === want);
+  const pay = progress[id] === "approved" && AbilityFinderTopicIndex.PAYMENT_KEYS[id];
+  const guide = `/guides/${guideSlug(b)}`;
+  const rows = [appsGuideLink(b, item.step.key)];
+  if (help) rows.push(appsAction(b, { href: guide, title: AbilityFinderTopicIndex.DOC_HELP_TITLE[LANG === "fr" ? "fr" : "en"], attrs: `data-apps-help="${id}"` }));
+  if (person) rows.push(appsAction(b, { href: guide, title: t(`fh.apps.${want}`), attrs: `data-apps-free="${want}" data-apps-id="${id}"`, icon: "person" }));
+  if (pay) rows.push(appsAction(b, { href: `/guides/payments#topic-${pay}`, title: t("payments.link"), attrs: `data-apps-topic="payments" data-topic-section="${pay}"`, icon: "money" }));
+  if (official) rows.push(appsAction(b, { href: reqEscape(appsOfficial(b)), title: t("apps.official"), attrs: 'target="_blank" rel="noopener noreferrer" data-ext' }));
+  return `<div class="apps-links">${AbilityFinderTopicIndex.ui.actions(rows)}${item.phoneText ? `<p class="apps-call">${appsPhone(item)}</p>` : ""}</div>`;
 }
 
 function appsNextCard(cases) {
@@ -7653,17 +7665,19 @@ function renderLetter() {
   const radio = (k, choices) => `<fieldset><legend>${label(k)}</legend>${choices.map(choice =>
     `<label><input type="radio" name="letter-${k}" data-field="${k}" value="${choice}">${label(k === "self" && choice === "no" ? "someone" : choice)}</label>`).join("")}</fieldset>`;
   const button = k => `<button type="button" class="tool-btn" id="letter-${k}">${label(k)}</button>`;
-  const due = first && reqEscape(first.deadline);
+  const kit = AbilityFinderTopicIndex.ui;
+  const rows = [];
+  if (AbilityFinderAppeals.tribunalKeys.includes(key)) rows.push(kit.action({ href: `/?view=tribunal&amp;for=${detailId}`, title: t("tribunal.fromLetter"), icon: "scale", attrs: `data-tribunal="${detailId}"` }));
+  rows.push(kit.action({ href: `/guides/appeals#topic-${key}`, title: t(first ? "appeals.steps" : "appeals.general"), attrs: 'id="letter-steps"' }));
   return `<div class="apps letter" id="letterRoot">
     <div class="apps-head"><h1 tabindex="-1">${label(kind)}: ${program(detailId)}</h1><p>${label("privacy")}</p></div>
     ${route.ids.length > 1 ? `<label for="letter-program">${label("program")}</label><select id="letter-program">${route.ids.map(id => `<option value="${id}"${id === detailId ? " selected" : ""}>${program(id)}</option>`).join("")}</select>` : ""}
     <section class="apps-next"><h2>${label("before")}</h2>
-      ${first ? `<p lang="${sourceLang}">${reqEscape(first.what)} ${first.deadline === AbilityFinderAppeals.unknown ? due : `<strong>${due}</strong>`}</p>` : ""}
+      ${first ? `<p lang="${sourceLang}">${reqEscape(first.what)}</p>${appsDue(first.deadline, sourceLang)}` : ""}
       ${cfg.form ? `<p>${label("form")} ${reqEscape(cfg.form)}</p>` : ""}
       ${kind === "ask" ? `<p>${label("warning")}</p>` : ""}
       ${key === "aadl" ? `<p>${label("aadl")}</p>` : ""}
-      ${AbilityFinderAppeals.tribunalKeys.includes(key) ? `<p><a class="apps-link letter-link" href="/?view=tribunal&amp;for=${detailId}" data-tribunal="${detailId}">${t("tribunal.fromLetter")}</a></p>` : ""}
-      <a class="apps-link" id="letter-steps" href="/guides/appeals#topic-${key}">${t(first ? "appeals.steps" : "appeals.general")}</a>
+      ${kit.actions(rows)}
     </section>
     <section><h2>${label("about")}</h2>
       ${radio("self", ["yes", "no"])}
@@ -7692,9 +7706,9 @@ function renderLetter() {
     <p role="status" id="letter-status"></p>
     <section><h2>${label("send")}</h2>
       <div lang="${sourceLang}">${first ? `<p>${reqEscape(first.how)}</p>` : AbilityFinderAppeals.stepsHtml(route)}
-      <details><summary>${sourceLang === "fr" ? "Formulaires, pages et téléphones" : "Forms, pages and phone numbers"}</summary><ul>${route.links.map(link => `<li><a class="apps-link" href="${reqEscape(link.url)}" rel="noopener noreferrer" target="_blank">${reqEscape(link.label)}</a></li>`).join("")}</ul></details></div>
+      ${kit.more({ title: sourceLang === "fr" ? "Formulaires, pages et téléphones" : "Forms, pages and phone numbers", body: kit.actions(route.links.map(link => kit.action({ href: reqEscape(link.url), title: reqEscape(link.label), icon: link.url.startsWith("tel:") ? "phone" : "list", attrs: 'rel="noopener noreferrer" target="_blank"' }))) })}</div>
       <p>${label("keep")}</p><p>${label("help")}</p>
-      <a class="apps-link" id="letter-help" href="${helpUrl}"${hasHelp ? "" : ` data-province="${province}"`}>${t("fh.apps.appeals")}</a>
+      ${kit.actions([kit.action({ href: helpUrl, title: t("fh.apps.appeals"), icon: "person", attrs: `id="letter-help"${hasHelp ? "" : ` data-province="${province}"`}` })])}
     </section>
   </div>`;
 }
@@ -7794,6 +7808,7 @@ function renderTribunal() {
   const sourceLang = route.region === "QC" ? "fr" : "en";
   const note = T.notes(id, doc, LANG);
   const list = lines => `<ul>${lines.map(n => `<li>${reqEscape(n)}</li>`).join("")}</ul>`;
+  const kit = AbilityFinderTopicIndex.ui;
   const select = (name, title, options, chosen) => `<div class="renew-field"><label for="trib-${name}">${title}</label><select id="trib-${name}">${options.map(([value, text]) => `<option value="${value}"${value === chosen ? " selected" : ""}>${text}</option>`).join("")}</select></div>`;
   const attrs = k => `id="trib-${k}" data-field="${k}"`;
   const areas = ["address", "decided", "facts", "r1", "r2", "r3", "r4", "r5", "daily", "asking", "sending", "docs", "shows", "delay", "stopped", "grounds", "why", "dates", "told", "repContact", "repCan", "badDay", "missed", "questions"];
@@ -7827,11 +7842,11 @@ function renderTribunal() {
     ${select("doc", label("what"), T.docsFor(id).map(d => [d, T.docName(d, LANG)]), doc)}
     <section class="apps-next"><h2>${label("know")}</h2>
       ${note.first ? `<p><strong>${reqEscape(note.first)}</strong></p>` : ""}
-      ${note.deadline ? `<p>${label("deadline")} <strong lang="${sourceLang}">${reqEscape(note.deadline)}</strong></p>` : ""}
+      ${note.deadline ? appsDue(note.deadline, sourceLang) : ""}
       ${note.lines.length ? list(note.lines) : ""}
       ${note.refused.length ? `<p>${label("not")}</p><ul>${note.refused.map(r => `<li>${reqEscape(r.name)}. ${reqEscape(r.why)}</li>`).join("")}</ul>` : ""}
-      <details><summary>${label("sources")}</summary>${note.more.length ? list(note.more) : ""}<ul>${T.sources(id).map(s => `<li><a class="apps-link" href="${reqEscape(s.url)}" rel="noopener noreferrer" target="_blank">${reqEscape(s.label)}</a></li>`).join("")}</ul></details>
-      <a class="apps-link" id="trib-steps" href="/guides/appeals#topic-${route.key}">${t("appeals.steps")}</a>
+      ${kit.more({ title: label("sources"), body: `${note.more.length ? list(note.more) : ""}${kit.actions(T.sources(id).map(s => kit.action({ href: reqEscape(s.url), title: reqEscape(s.label), attrs: 'rel="noopener noreferrer" target="_blank"' })))}` })}
+      ${kit.actions([kit.action({ href: `/guides/appeals#topic-${route.key}`, title: t("appeals.steps"), attrs: 'id="trib-steps"' })])}
     </section>
     <section><h2>${label("fill")}</h2>${form}</section>
     <fieldset><legend>${shared("lang")}</legend>${["en", "fr"].map(c => `<label><input type="radio" name="trib-lang" data-field="lang" value="${c}">${shared(c)}</label>`).join("")}</fieldset>
@@ -7842,7 +7857,7 @@ function renderTribunal() {
     <p role="status" id="trib-status"></p>
     <section>${to ? `<h2>${shared("send")}</h2>${formName ? `<p>${label("form")} ${reqEscape(formName)}</p>` : ""}<p>${reqEscape(to)}</p><p>${label("keep")}</p>` : ""}
       <p>${shared("help")}</p>
-      <a class="apps-link" id="trib-help" href="${helpUrl}"${hasHelp ? "" : ` data-province="${province}"`}>${t("fh.apps.appeals")}</a>
+      ${kit.actions([kit.action({ href: helpUrl, title: t("fh.apps.appeals"), icon: "person", attrs: `id="trib-help"${hasHelp ? "" : ` data-province="${province}"`}` })])}
     </section>
   </div>`;
 }

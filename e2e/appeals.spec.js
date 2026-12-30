@@ -18,9 +18,12 @@ test("menu loads appeals on demand, puts the province first, and reflows open de
   await expect(page.locator(".topic-region-body[open]")).toHaveCount(1);
   const card = page.locator("#topic-ns-review");
   await expect(card).toBeVisible();
-  await expect(card.locator("details")).not.toHaveAttribute("open");
-  await card.locator("summary").press("Enter");
-  await expect(card.locator("details a").first()).toBeVisible();
+  // The card opens first, then its help and forms.
+  await expect(card.locator(":scope > details")).not.toHaveAttribute("open");
+  await card.locator(":scope > details > summary").press("Enter");
+  await expect(card.locator(".topic-more")).not.toHaveAttribute("open");
+  await card.locator(".topic-more > summary").press("Enter");
+  await expect(card.locator(".topic-more a").first()).toBeVisible();
   await noOverflow(page);
   await page.locator(".topic-page details").evaluateAll(ds => ds.forEach(d => { d.open = true; }));
   await noOverflow(page);
@@ -35,7 +38,7 @@ for (const [id, key, text] of [
   test(`${id} guide and static guide link to the same open province`, async ({ page }) => {
     await gotoReady(page);
     await page.evaluate(detailId => setState("detail", { detailId }), id);
-    const block = page.locator(".appeal-guide");
+    const block = page.locator(".appeal-body");
     await expect(block).toContainText(text);
     const copy = await block.innerText();
     await block.locator("[data-open-topic]").click();

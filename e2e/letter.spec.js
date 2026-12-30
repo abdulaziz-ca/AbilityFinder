@@ -15,6 +15,8 @@ test("guide, denied application and topic card open the builder with working his
   await page.locator("[data-open-applications]").click();
   await page.locator('[data-app="dtc"] [data-letter]').click();
   await page.locator("#letter-steps").click();
+  // The program card starts closed.
+  await page.locator("#topic-cdb > details").evaluate(card => { card.open = true; });
   await page.locator("#topic-cdb [data-letter]").click();
   await expect(page.locator("#letterRoot")).toContainText("The program needs its own form");
   await expect(page.locator(preview)).toContainText("Attached to: CDB0006");

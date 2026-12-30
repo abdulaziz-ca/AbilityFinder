@@ -16,10 +16,12 @@ test("menu loads payment help on demand, puts the province first, and reflows op
   await expect(page.locator(".topic-region").first()).toHaveId("topic-ab");
   await expect(page.locator(".topic-region-body[open]")).toHaveCount(1);
   const card = page.locator("#topic-aish-adap");
+  await expect(card.locator(":scope > details")).not.toHaveAttribute("open");
+  await card.locator(":scope > details > summary").press("Enter");
   await expect(card.locator('a[href="tel:18776449992"]').first()).toBeVisible();
-  await expect(card.locator("details")).not.toHaveAttribute("open");
-  await card.locator("summary").press("Enter");
-  await expect(card.locator("details a").first()).toBeVisible();
+  await expect(card.locator(".topic-more")).not.toHaveAttribute("open");
+  await card.locator(".topic-more > summary").press("Enter");
+  await expect(card.locator(".topic-more a").first()).toBeVisible();
   await noOverflow(page);
   await page.locator(".topic-page details").evaluateAll(ds => ds.forEach(d => { d.open = true; }));
   await noOverflow(page);
@@ -34,14 +36,14 @@ for (const [id, key, text] of [
   test(`${id} guide and static guide link to the program's payment steps`, async ({ page }) => {
     await gotoReady(page);
     await page.evaluate(detailId => setState("detail", { detailId }), id);
-    const block = page.locator(".pay-guide");
+    const block = page.locator(".pay-body");
     await expect(block).toContainText(text);
     const copy = await block.innerText();
-    await block.locator(".topic-cta a").click();
+    await block.locator("[data-open-topic]").click();
     await expect(page.locator(`#topic-${key} h3`)).toBeFocused();
     await page.goto(`/guides/${id}.html`);
     await expect(block).toHaveText(copy, { useInnerText: true });
-    await expect(block.locator(".topic-cta a")).toHaveAttribute("href", `/guides/payments#topic-${key}`);
+    await expect(block.locator("[data-open-topic]")).toHaveAttribute("href", `/guides/payments#topic-${key}`);
     await page.goto(`/guides/payments.html#topic-${key}`);
     await expect(page.locator(`#topic-${key}`)).toBeVisible();
   });
