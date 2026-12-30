@@ -216,7 +216,57 @@
     pen: "M4 20h4L19 9l-4-4L4 16zM13 7l4 4", scale: "M12 4v16M7 20h10M5 7h14M5 7l-3 7h6zM19 7l-3 7h6z", list: "M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01",
     move: "M4 12h16M14 6l6 6-6 6M4 5v14", person: "M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8M4 21a8 8 0 0 1 16 0", money: "M3 6h18v12H3zM12 9.500a2.500 2.500 0 1 0 0 5 2.500 2.500 0 0 0 0-5",
   };
+  /* Long guide text. Sentences come back exactly as written (sentences(x).join("") === x), and
+     it only splits where it is sure: not after an abbreviation, a single letter or a list number,
+     and not inside brackets or a link. */
+  const ABBREVIATION = /(?<![\p{L}\p{N}])(?:\p{L}|(?:\p{L}{1,3}\.)+\p{L}{1,3}|Nos?|Dr|Ste?|Mrs?|Ms|Mt|Jr|Sr|Mme|Prof|Rev|Gov|vs|arts?|etc|approx|apt|ave|blvd|inc|ltd|corp|co|par|al|ex|env|av|boul|tél|sec|ss|pp)\.$/iu;
+  // A sentence with a number or one of these may limit who can get something, or by when.
+  // It is never hidden.
+  const LIMIT = /\d|(?<!\p{L})(?:eligib\p{L}*|qualif\p{L}*|residents?|income|cut[- ]?off|need(?:ed|s)?|available (?:to|for)|who|aged?|ages|approv\p{L}*|admissib\p{L}*|résident\p{L}*|revenu\p{L}*|âgée?s?|ans|not|no|never|none|nor|neither|cannot|must|only|except|unless|before|after|within|until|deadlines?|limit(?:s|ed)?|exclud\p{L}*|ineligible|require[sd]?|needs? to|at least|at most|maximum|minimum|under|over|up to|if|expires?|ne|pas|jamais|aucune?|sauf|seulement|uniquement|doit|doivent|devez|avant|après|délais?|jusqu|au moins|au plus|moins de|plus de|limite|exclu\p{L}*|inadmissible|si)(?!\p{L})|n['’]t(?!\p{L})|(?<!\p{L})(?:n['’]|s['’]il)/iu;
+  const plain = text => String(text).replace(/<[^>]+>/g, "");
+  function sentences(text) {
+    const out = [], breaks = /[.!?]["”’»)]*\s+(?=["“‘«(]?\s?[\p{Lu}\p{N}$])/gu;
+    let start = 0, m;
+    while ((m = breaks.exec(text))) {
+      const end = m.index + m[0].length, upTo = text.slice(0, end), head = upTo.trimEnd(), count = re => (upTo.match(re) || []).length;
+      if (ABBREVIATION.test(head) || /^\s*\d+\.$/.test(text.slice(start, end).trimEnd())) continue;
+      if (count(/\(/g) > count(/\)/g) || count(/<a[\s>]/g) > count(/<\/a>/g) || upTo.lastIndexOf("<") > upTo.lastIndexOf(">")) continue;
+      out.push(text.slice(start, end));
+      start = end;
+    }
+    out.push(text.slice(start));
+    return out;
+  }
+  /* Text over 260 characters. A purely explanatory remainder goes behind "Read the rest"; anything
+     with a limit or a deadline stays visible as short paragraphs. `inline` is for inside an <li>:
+     short text comes back bare. `row` + `state` remember an opened remainder across re-renders. */
+  function prose(text, { cls = "", attrs = "", esc = x => x, more = "Read the rest", inline = false, hide = true, over = 260, row = "", state = null } = {}) {
+    const p = part => `<p${cls ? ` class="${cls}"` : ""}${attrs}>${esc(part.trim())}</p>`;
+    const parts = plain(text).length > over ? sentences(String(text)) : [];
+    if (parts.length < 2) return inline ? esc(text) : `<p${cls ? ` class="${cls}"` : ""}${attrs}>${esc(text)}</p>`;
+    const size = list => plain(list.join("")).trim().length;
+    let n = 1;
+    while (n < parts.length && size(parts.slice(0, n + 1)) <= 200) n++;
+    const rest = parts.slice(n);
+    if (hide && rest.length && size(rest) > 60 && !rest.some(part => LIMIT.test(plain(part)))) {
+      const lead = parts.slice(0, n).join("");
+      const hash = [...String(text)].reduce((h, c) => (h * 31 + c.codePointAt(0)) >>> 0, 7).toString(36);
+      const key = row ? `${row}:rest-${hash}` : "";
+      const about = plain(lead).split(/\s+/).slice(0, 6).join(" ");
+      return `${p(lead)}\n<details class="k-rest"${key ? ` data-row="${key}"` : ""}${key && state && state.get(key) ? " open" : ""}><summary>${more}<span class="sr-only">: ${esc(about)}…</span></summary>${p(rest.join(""))}</details>`;
+    }
+    const groups = [];
+    for (const part of parts) {
+      const last = groups[groups.length - 1];
+      if (last && last.length < 2 && size([...last, part]) <= 220) last.push(part);
+      else groups.push([part]);
+    }
+    return groups.map(group => p(group.join(""))).join("\n");
+  }
+
   const ui = {
+    sentences,
+    prose,
     icon: name => `<svg class="k-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="${uiIcons[name] || uiIcons.arrow}"/></svg>`,
     // A next step: the whole row is the link.
     action: ({ href, title, hint = "", icon = "list", attrs = "", main = false }) => `<li><a class="k-act${main ? " main" : ""}" href="${href}"${attrs ? ` ${attrs}` : ""}>${ui.icon(icon)}<span class="k-act-t"><span>${title}</span>${hint ? `<small>${hint}</small>` : ""}</span>${ui.icon(/^https?:/.test(href) ? "out" : "arrow")}</a></li>`,

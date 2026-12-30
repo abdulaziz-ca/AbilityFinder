@@ -121,7 +121,7 @@ window.addEventListener("beforeprint", function () {
 
 // Guide rows and "Show more" lists print open, then close again.
 window.addEventListener("beforeprint", function () {
-  Array.prototype.forEach.call(document.querySelectorAll("details.k-more:not([open]), details.g-show:not([open])"), function (d) { d.open = true; d.setAttribute("data-print-opened", ""); });
+  Array.prototype.forEach.call(document.querySelectorAll("details.k-more:not([open]), details.g-show:not([open]), details.k-rest:not([open])"), function (d) { d.open = true; d.setAttribute("data-print-opened", ""); });
 });
 window.addEventListener("afterprint", function () {
   Array.prototype.forEach.call(document.querySelectorAll("[data-print-opened]"), function (d) { d.open = false; d.removeAttribute("data-print-opened"); });

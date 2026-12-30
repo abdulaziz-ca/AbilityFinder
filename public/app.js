@@ -4808,7 +4808,9 @@ function buildTtsUnits() {
   ttsUnits = [];
   const sel = "#app h1, #app h2, #app h3, #app p, #app li, #app .amount, #app .step-kicker, #app .eyebrow, #app .group-title";
   const shut = (el) => { const box = el.closest("details:not([open])"); return !!box && !el.closest("summary"); };
-  const els = [...document.querySelectorAll(sel)].filter((el) => el.offsetParent !== null && !shut(el) && !el.closest('[aria-hidden="true"]') && el.textContent.trim());
+  // A list item written as paragraphs is read paragraph by paragraph.
+  const parted = (el) => el.tagName === "LI" && !!el.querySelector(":scope > p");
+  const els = [...document.querySelectorAll(sel)].filter((el) => el.offsetParent !== null && !shut(el) && !parted(el) && !el.closest('[aria-hidden="true"]') && el.textContent.trim());
   els.forEach((el) => {
     // wrap plain-text blocks into sentence spans so each can be highlighted
     if (el.children.length === 0) {
@@ -10918,15 +10920,19 @@ function recAttr(b) {
 const guideRowState = new Map(); // "program:row" -> open, for rows the person opened or closed
 
 /* A "Label: text" item shows its label on its own line. The words do not change. */
-function guideItem(item, esc = (x) => x) {
+function guideItem(item, esc = (x) => x, split = esc) {
   const m = /^([^:<>.!?]{2,42}?[ \u00a0]?:) (?=\S)/.exec(item);
-  return m && m[1].trim().split(/\s+/).length <= 6
-    ? `<li><strong class="g-lab">${esc(m[1])}</strong> ${esc(item.slice(m[0].length))}</li>`
-    : `<li>${esc(item)}</li>`;
+  if (!m || m[1].trim().split(/\s+/).length > 6) {
+    return `<li>${split(item)}</li>`;
+  }
+  const body = split(item.slice(m[0].length), 260 - m[0].length);
+  const label = `<strong class="g-lab">${esc(m[1])}</strong>`;
+  // A body in paragraphs gets its label in one too, so Read Aloud reads every part once.
+  return body.startsWith("<p") ? `<li><p>${label}</p>${body}</li>` : `<li>${label} ${body}</li>`;
 }
 /* Long lists lead with five; the rest sit under a counted "Show N more". */
-function guideList(items, { cls = "", attr = "", esc, more = "", row = "", open = false } = {}) {
-  const ul = (rows, c) => `<ul class="g-list${c ? ` ${c}` : ""}"${attr}>${rows.map((it) => guideItem(it, esc)).join("")}</ul>`;
+function guideList(items, { cls = "", attr = "", esc, more = "", row = "", open = false, split } = {}) {
+  const ul = (rows, c) => `<ul class="g-list${c ? ` ${c}` : ""}"${attr}>${rows.map((it) => guideItem(it, esc, split)).join("")}</ul>`;
   if (items.length <= 6) return ul(items, cls);
   return `${ul(items.slice(0, 5), cls)}<details class="g-show"${row ? ` data-row="${row}"` : ""}${open ? " open" : ""}><summary>${more.replace("{n}", items.length - 5)}</summary>${ul(items.slice(5), cls === "doc-list" ? "doc-more" : cls)}</details>`;
 }
@@ -10943,17 +10949,17 @@ if (typeof document !== "undefined" && document.addEventListener && typeof windo
     const box = event.target.closest?.("summary")?.parentElement;
     if (box?.dataset.row) queueMicrotask(() => setTimeout(() => guideRowState.set(box.dataset.row, box.open)));
   });
-  window.addEventListener("beforeprint", () => document.querySelectorAll("details.k-more:not([open]), details.g-show:not([open])").forEach((d) => { d.open = true; d.dataset.printOpened = ""; }));
-  window.addEventListener("afterprint", () => document.querySelectorAll("details.k-more[data-print-opened], details.g-show[data-print-opened]").forEach((d) => { d.open = false; delete d.dataset.printOpened; }));
+  window.addEventListener("beforeprint", () => document.querySelectorAll("details.k-more:not([open]), details.g-show:not([open]), details.k-rest:not([open])").forEach((d) => { d.open = true; d.dataset.printOpened = ""; }));
+  window.addEventListener("afterprint", () => document.querySelectorAll("details.k-more[data-print-opened], details.g-show[data-print-opened], details.k-rest[data-print-opened]").forEach((d) => { d.open = false; delete d.dataset.printOpened; }));
 }
 
-function listBlock(title, ic, items, ordered, attr = "") {
+function listBlock(title, ic, items, ordered, attr = "", split = (x) => x) {
   if (!items || !items.length) return "";
   const tag = ordered ? "ol" : "ul";
   return `
   <section class="guide-block">
     <h2 class="guide-h">${title}</h2>
-    <${tag} class="${ordered ? "g-steps" : "g-list"}"${attr}>${items.map((i) => `<li>${i}</li>`).join("")}</${tag}>
+    <${tag} class="${ordered ? "g-steps" : "g-list"}"${attr}>${items.map((i) => `<li>${split(i)}</li>`).join("")}</${tag}>
   </section>`;
 }
 
@@ -11044,8 +11050,13 @@ function renderGuideBody(b, r = evaluate(b), options = {}) {
   const enNote = LANG !== "en" && recLang(b) === "en" ? `<div class="note">${t("det.enNote")}</div>` : "";
   const guideLimit = `<p class="detail-about guide-limit"><strong>${t("guide.limitLead")}</strong> ${t("guide.limitBody")}</p>`;
   const ui = typeof AbilityFinderTopicIndex === "undefined" ? null : AbilityFinderTopicIndex.ui;
+  // Long text in short parts (kit: ui.prose). `split` is the same for inside a list item.
+  const prose = (text, cls = "", opts = {}) => ui ? ui.prose(text, { cls, attrs: A, more: t("g2.rest"), row: b.id, state: guideRowState, ...opts }) : `<p${cls ? ` class="${cls}"` : ""}${A}>${text}</p>`;
+  const split = (text, over) => ui ? prose(text, "", { inline: true, over }) : text;
   const section = (title, html, cls = "") => html ? `<section class="guide-block${cls ? ` ${cls}` : ""}"><h2 class="guide-h">${title}</h2>${html}</section>` : "";
-  const list = (key, items, cls = "", more = "g2.showMore") => guideList(items, { cls, attr: A, more: t(more), row: `${b.id}:${key}`, open: guideRowState.get(`${b.id}:${key}`) });
+  const list = (key, items, cls = "", more = "g2.showMore", part = split) => guideList(items, { cls, attr: A, more: t(more), row: `${b.id}:${key}`, open: guideRowState.get(`${b.id}:${key}`), split: part });
+  // Who can get it: every word of it stays in view.
+  const shown = (text, over) => ui ? prose(text, "", { inline: true, over, hide: false }) : text;
 
   // The facts strip: how much, how long, how hard. Said once, here.
   const v = valueParts(b);
@@ -11064,16 +11075,20 @@ function renderGuideBody(b, r = evaluate(b), options = {}) {
   // What it is. About text that only repeats the summary is not shown twice.
   const aboutText = d.about && d.about !== b.summary ? d.about : "";
   const aboutData = d.aboutList && d.aboutList.items && d.aboutList.items.length ? d.aboutList : null;
+  // The DTC's three routes are one closed row each, under the sentence that names them.
+  const routes = b.id === "dtc" && aboutData
+    ? ["Marked", "Cumulative", "Therapy"].map((name, i) => guideRow(b, `route-${i + 1}`, t(`g2.route${name}`), prose(aboutData.items[i], "", { hide: false }), { hint: t(`g2.route${name}Hint`) })).join("")
+    : "";
   const what = aboutData
-    ? `${aboutData.lead ? `<p class="detail-about"${A}>${aboutData.lead}</p>` : ""}${list("about", aboutData.items)}`
-    : aboutText ? `<p class="detail-about"${A}>${aboutText}</p>` : "";
+    ? `${aboutData.lead ? prose(aboutData.lead, "detail-about") : ""}${routes ? `<div class="g-routes">${routes}</div>` : ""}${list("about", aboutData.items.slice(routes ? 3 : 0))}`
+    : aboutText ? prose(aboutText, "detail-about") : "";
 
   // Who can get it.
   const rules = b.eligibility && b.eligibility.items && b.eligibility.items.length ? b.eligibility : null;
   const note = rules && rules.note;
   const who = rules
-    ? `<p class="eligibility-lead">${rules.mode === "any" ? t("guide.mustMeetAny") : t("guide.mustMeetAll")}</p>${list("must", rules.items, "", "g2.moreConditions")}${note ? (note.items ? `<p class="eligibility-lead"${A}>${note.lead}</p>${list("must-note", note.items, "", "g2.moreConditions")}<p class="detail-about eligibility-note"${A}>${note.after}</p>` : `<p class="detail-about eligibility-note"${A}>${note}</p>`) : ""}${guideLimit}`
-    : b.requiresNote ? `<p class="detail-about"${A}>${b.requiresNote}</p>${guideLimit}` : "";
+    ? `<p class="eligibility-lead">${rules.mode === "any" ? t("guide.mustMeetAny") : t("guide.mustMeetAll")}</p>${list("must", rules.items, "", "g2.moreConditions", shown)}${note ? (note.items ? `${prose(note.lead, "eligibility-lead")}${list("must-note", note.items, "", "g2.moreConditions", shown)}${prose(note.after, "detail-about eligibility-note", { hide: false })}` : prose(note, "detail-about eligibility-note", { hide: false })) : ""}${guideLimit}`
+    : b.requiresNote ? `${prose(b.requiresNote, "detail-about", { hide: false })}${guideLimit}` : "";
 
   // Optional structured amount breakdown (bands, tiers, rates) as a small table.
   // The headline amount stays in the facts strip. Cells are authored catalogue
@@ -11085,7 +11100,7 @@ function renderGuideBody(b, r = evaluate(b), options = {}) {
   // "What it covers": covered services as a list (detail.coversList), with the
   // record's own lead line ("CLBC funds and coordinates:").
   const covers = d.coversList && d.coversList.items && d.coversList.items.length ? d.coversList : null;
-  const coversSection = covers ? section(t("guide.covers"), `${covers.lead ? `<p class="eligibility-lead"${A}>${covers.lead}</p>` : ""}${list("covers", covers.items)}`) : "";
+  const coversSection = covers ? section(t("guide.covers"), `${covers.lead ? prose(covers.lead, "eligibility-lead") : ""}${list("covers", covers.items)}`) : "";
 
   const docs = d.documents && d.documents.length
     ? section(t("guide.need"), `${list("docs", d.documents, "doc-list")}${typeof AbilityFinderTopicIndex !== "undefined" ? AbilityFinderTopicIndex.docHelpHtml(b.id, { lang: LANG, app: true }) : ""}`)
@@ -11155,7 +11170,7 @@ function renderGuideBody(b, r = evaluate(b), options = {}) {
         <span class="tag lvl">${b.level}</span>
       </div>
       <h1 class="detail-title"${A}>${b.name}</h1>
-      ${statusBadge(b)}<p class="detail-lede"${A}>${b.summary}</p>
+      ${statusBadge(b)}${prose(b.summary, "detail-lede", { hide: false })}
     </header>`}
 
     <div class="detail-body g2${inline ? " inline-guide-body" : ""}">
@@ -11164,14 +11179,14 @@ function renderGuideBody(b, r = evaluate(b), options = {}) {
         <div class="g-phone">${matchBlock}${primary}${unmet.length ? `<button class="source-link g-tocheck" type="button" data-guide-focus="req-${inline ? "inline" : "detail"}-${b.id}">${t("g2.toCheck")}</button>` : ""}</div>
         ${inline || typeof provinceNoticeHtml !== "function" ? "" : provinceNoticeHtml(benefitProvince(b))}
         ${enNote}
-        ${b.note ? `<div class="g-note"><p class="g-note-t">${t("guide.goodToKnow")}</p><p${A}>${b.note}</p></div>` : ""}
+        ${b.note ? `<div class="g-note"><p class="g-note-t">${t("guide.goodToKnow")}</p>${prose(b.note)}</div>` : ""}
         ${section(t("g2.what"), what)}
         ${who ? section(t("g2.who"), who) : guideLimit}
         ${b.id === "dtc" ? `<div class="dtc-prep-guide-cta"><button class="k-act" type="button" data-open-dtc-prep>${icon("print")}<span class="k-act-t"><span>${t("dtcPrep.guideButton")}</span></span></button></div>` : ""}
         ${tiersSection}
         ${coversSection}
         ${renderBenefitDates([b], { headingId: `dates-to-know-${reqEscape(b.id)}`, inGuide: true })}
-        ${listBlock(t("guide.how"), "compass", guideSteps, true, d.steps && d.steps.length ? A : "")}
+        ${listBlock(t("guide.how"), "compass", guideSteps, true, d.steps && d.steps.length ? A : "", split)}
         ${docs}
         ${more ? `<section class="g-more"><h2 class="guide-h">${t("g2.details")}</h2>${more}</section>` : ""}
         ${inline ? `<div class="inline-guide-full"><button class="inline-guide-full-link" type="button" data-open-full-guide="${b.id}">${t("guide.openFull")} ${icon("arrowRight")}</button></div>` : ""}

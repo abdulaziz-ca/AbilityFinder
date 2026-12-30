@@ -53,7 +53,8 @@ test("both Autism Funding records keep the 50% rule, stay open and show no old c
   for (const id of ["bc-autism-funding-under-6", "bc-autism-funding-6-18"]) {
     const entry = await catalogEntry(page, id);
     const copy = [entry.benefit.note, entry.benefit.detail.about, entry.benefit.detail.time, ...entry.benefit.detail.tips].join(" ");
-    const guide = await (await page.request.get(`/guides/${id}.html`)).text();
+    // Long text comes in paragraphs; read them as one run.
+    const guide = (await (await page.request.get(`/guides/${id}.html`)).text()).replace(/<\/p>\s*(?:<details class="k-rest"><summary>(?:(?!<\/summary>)[\s\S])*<\/summary>)?\s*<p[^>]*>/g, " ");
     for (const text of [copy, guide]) {
       expect(text).toMatch(/must not exceed 50%.*first 12 months being available at 20%/i);
       expect(text).toMatch(/until further notice/i);

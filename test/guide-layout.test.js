@@ -20,7 +20,8 @@ test("every content field of every record appears in its static guide", () => {
     const file = `public/guides/${b.id}.html`;
     if (!fs.existsSync(file)) continue;
     pages++;
-    const page = words(fs.readFileSync(file, "utf8").split("<body>")[1]);
+    // The "Read the rest" control sits between the two halves of a long text.
+    const page = words(fs.readFileSync(file, "utf8").split("<body>")[1].replace(/<summary>(?:(?!<\/summary>)[\s\S])*<span class="sr-only">(?:(?!<\/summary>)[\s\S])*<\/summary>/g, ""));
     const d = b.detail || {};
     const about = d.aboutList && d.aboutList.items && d.aboutList.items.length ? [d.aboutList.lead, ...d.aboutList.items] : [d.about];
     const note = b.eligibility && b.eligibility.note;
