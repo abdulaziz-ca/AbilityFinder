@@ -99,7 +99,7 @@ test("the topic page and static guides show the same entries", () => {
   const { t } = require("../public/i18n.js");
   assert.equal(payments.guideHtml("no-such-record", "en", t), "");
   for (const id of ["aish", "nl-income-support", "cpp-disability"]) {
-    assert.ok(fs.readFileSync(`public/guides/${id}.html`, "utf8").includes(payments.guideHtml(id, "en", t)), id);
+    assert.ok(fs.readFileSync(`public/guides/${id}.html`, "utf8").includes(payments.guideBody(id, "en", t)), id);
   }
 });
 

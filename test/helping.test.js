@@ -54,7 +54,7 @@ test("every province and task gives one complete answer", () => {
 
 test("Quebec rows are French, with a note in the English site only", () => {
   const html = helping.resultHtml("QC", "sign", "en");
-  assert.match(html, /<ul class="moving-rows" lang="fr">/);
+  assert.match(html, /<dl class="k-pairs moving-rows" lang="fr">/);
   assert.match(html, /Quebec’s rules are in French\./);
   assert.doesNotMatch(helping.resultHtml("QC", "sign", "fr"), /rules are in French/);
   assert.doesNotMatch(helping.resultHtml("AB", "sign", "en"), /lang="fr"|rules are in French/);
@@ -64,7 +64,7 @@ test("the topic page and the static page carry the same guide", () => {
   const html = renderSections(topicById("helping"));
   const page = fs.readFileSync("public/guides/helping.html", "utf8");
   for (const p of helping.provinces) {
-    for (const source of [html, page]) assert.ok(source.includes(`<summary><h3>${p.name}</h3></summary>`), p.name);
+    for (const source of [html, page]) assert.ok(source.includes(`<summary><h3 class="k-more-t">${p.name}</h3></summary>`), p.name);
   }
   const order = ["data-helping-tool", "topic-start", "topic-federal", "topic-provinces", "topic-unclear"].map(x => page.indexOf(x));
   assert.ok(order.every((at, i) => at > (order[i - 1] ?? -1)), order.join());

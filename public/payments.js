@@ -642,18 +642,21 @@
   // Every number written in a line can be tapped.
   const PHONE = /\b1[- ]\d{3}[- ]\d{3}-\d{4}\b|\b\d{3}[- ]\d{3}-\d{4}\b/g;
   const line = text => bold(text).replace(PHONE, n => `<a class="pay-tel" href="${telHref(n)}">${n}</a>`);
-  const phoneHtml = (p, fr) => `<p class="pay-phone">${esc(p.label)}${fr ? " :" : ":"} <a class="pay-tel" href="${telHref(p.number)}">${esc(p.number)}</a></p>`;
+  // The shared page kit (topicIndex.js). Looked up at call time: this file loads later.
+  const kit = () => (typeof module === "object" && module.exports ? require("./topicIndex.js") : globalThis.AbilityFinderTopicIndex).ui;
+  // Who the number is, then a large button that dials it.
+  const phoneHtml = (p, fr) => `<div class="pay-phone"><span>${esc(p.label)}${fr ? " :" : ":"}</span> <a class="k-btn main pay-tel" href="${telHref(p.number)}">${kit().icon("phone")}${esc(p.number)}</a></div>`;
   const paras = lines => lines.map(x => `<p>${line(x)}</p>`).join("");
   const lang = r => r.region === "QC" ? "fr" : "en";
   const waitHtml = r => r.late.wait ? bold(r.late.wait) : esc(NOT_PUBLISHED[lang(r)]);
 
   const L = {
-    en: { late: "If it is late", over: "If you were overpaid", more: "More about your payments", ready: "Have ready",
+    en: { late: "If it is late", when: "When to call", who: "Who to call", over: "If you were overpaid", more: "More about your payments", ready: "Have ready",
       paid: "When it is paid", dates: "Official payment dates", wrong: "Why it can change", disagree: "If you disagree",
       bank: "Bank or address changes", report: "What to report", emergency: "If you cannot pay rent or buy food",
       links: "Official pages", limit: "Time limit listed for appeals:", appeal: "See the appeal steps",
       steps: "See the steps and help" },
-    fr: { late: "Si le paiement est en retard", over: "Si on dit que vous avez trop reçu", more: "Plus sur vos paiements", ready: "À avoir sous la main",
+    fr: { late: "Si le paiement est en retard", when: "Quand appeler", who: "Qui appeler", over: "Si on dit que vous avez trop reçu", more: "Plus sur vos paiements", ready: "À avoir sous la main",
       paid: "Quand c’est versé", dates: "Dates officielles de paiement", wrong: "Pourquoi le montant peut changer", disagree: "Si vous n’êtes pas d’accord",
       bank: "Changement de compte ou d’adresse", report: "Ce qu’il faut déclarer", emergency: "Si vous ne pouvez pas payer le loyer ou la nourriture",
       links: "Pages officielles", limit: "Délai indiqué pour contester :", appeal: "Voir les démarches pour contester",
@@ -667,7 +670,8 @@
     if (d.ask) return `<p>${esc(ASK[fr ? "fr" : "en"])}</p>`;
     const route = appeals.routes.find(x => x.key === d.appeal);
     const limit = !route.first ? "" : `<p>${d.limit || words.limit} ${esc(route.first.deadline)}</p>`;
-    return `${d.text ? `<p>${esc(d.text)}</p>` : ""}${limit}<p><a class="guide-link" href="/guides/appeals#topic-${d.appeal}" data-topic-open="appeals" data-topic-section="${d.appeal}">${words.appeal}<span class="sr-only">: ${esc(r.name)}</span></a></p>`;
+    const see = kit().action({ href: `/guides/appeals#topic-${d.appeal}`, title: `${words.appeal}<span class="sr-only">: ${esc(r.name)}</span>`, icon: "scale", attrs: `data-topic-open="appeals" data-topic-section="${d.appeal}"` });
+    return `${d.text ? `<p>${esc(d.text)}</p>` : ""}${limit}${kit().actions([see])}`;
   }
 
   function cardHtml(r, link) {
@@ -678,22 +682,28 @@
     const dates = r.paid.datesUrl ? `<p>${link(w.dates, r.paid.datesUrl)}</p>` : "";
     const ready = r.late.ready.length ? `<ul class="appeal-list">${r.late.ready.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : "";
     const links = [...r.links, ...r.sources].map(x => `<li>${link(x.label, x.url)}</li>`).join("");
-    return `<section class="appeal-card pay-card" id="topic-${r.key}"><h3 class="topic-sub" tabindex="-1">${esc(r.name)}</h3>
+    return `<section class="appeal-card pay-card" id="topic-${r.key}"><details class="k-more k-card"><summary><h3 class="k-more-t topic-sub" tabindex="-1">${esc(r.name)}</h3></summary><div class="k-more-b">
 <div class="appeal-steps"><h4 class="appeal-more-h">${w.late}</h4><p>${waitHtml(r)}</p>${paras(r.late.how)}${r.phones.map(p => phoneHtml(p, fr)).join("")}
 <div class="appeal-next"><h4 class="appeal-more-h">${w.over}</h4>${over}${paras(r.overpaid.smaller)}</div></div>
-<details class="topic-more"><summary>${w.more}<span class="sr-only">: ${esc(r.name)}</span></summary><div class="appeal-steps">${part(w.disagree, disagreeHtml(r, fr))}${part(w.paid, paras(r.paid.text) + dates)}${part(w.wrong, r.wrong ? paras(r.wrong.text) : "")}${part(w.bank, r.bank ? paras(r.bank.text) : "")}${part(w.report, r.report ? paras(r.report.text) : "")}${part(w.emergency, r.emergency ? paras(r.emergency.text) : "")}${part(w.ready, ready)}</div>${part(w.links, `<ul class="topic-links">${links}</ul>`)}</details></section>`;
+<details class="topic-more"><summary>${w.more}<span class="sr-only">: ${esc(r.name)}</span></summary><div class="appeal-steps">${part(w.disagree, disagreeHtml(r, fr))}${part(w.paid, paras(r.paid.text) + dates)}${part(w.wrong, r.wrong ? paras(r.wrong.text) : "")}${part(w.bank, r.bank ? paras(r.bank.text) : "")}${part(w.report, r.report ? paras(r.report.text) : "")}${part(w.emergency, r.emergency ? paras(r.emergency.text) : "")}${part(w.ready, ready)}</div>${part(w.links, `<ul class="topic-links">${links}</ul>`)}</details></div></details></section>`;
   }
   const cardsHtml = (section, link) => section.cards.map(r => cardHtml(r, link)).join("");
 
-  function guideHtml(id, uiLang, t) {
+  // The inside of a guide's "late or wrong payment" row: no heading, no wrapper section.
+  function guideBody(id, uiLang, t) {
     const r = byId[id];
     if (!r) return "";
     const fr = r.region === "QC";
+    const w = L[lang(r)];
     const p = r.phones[0];
-    // Who to call comes first: some published numbers are only application or intake lines.
-    const call = `<p>${line(r.late.how[0])}</p>${p ? phoneHtml(p, fr) : ""}`;
-    return `<section class="guide-block pay-guide"><h2 class="guide-h">${t("guide.payments", uiLang)}</h2><div lang="${lang(r)}"><p>${waitHtml(r)}</p>${call}</div><p class="topic-cta"><a class="guide-link" href="/guides/payments#topic-${r.key}" data-open-topic="payments" data-topic-section="${r.key}">${t("payments.steps", uiLang)}</a></p></section>`;
+    // Who to call comes before the button: some numbers are only application or intake lines.
+    const steps = kit().action({ href: `/guides/payments#topic-${r.key}`, title: t("payments.steps", uiLang), icon: "money", attrs: `data-open-topic="payments" data-topic-section="${r.key}"` });
+    return `<div class="pay-body"><div lang="${lang(r)}"><h4 class="pay-h">${w.when}</h4><p>${waitHtml(r)}</p><h4 class="pay-h">${w.who}</h4><p>${line(r.late.how[0])}</p>${p ? phoneHtml(p, fr) : ""}</div>${kit().actions([steps])}</div>`;
+  }
+  function guideHtml(id, uiLang, t) {
+    const body = guideBody(id, uiLang, t);
+    return body && `<section class="guide-block pay-guide"><h2 class="guide-h">${t("guide.payments", uiLang)}</h2>${body}</section>`;
   }
 
-  return { routes, byId, topic, cardsHtml, guideHtml, NOT_PUBLISHED, ASK };
+  return { routes, byId, topic, cardsHtml, guideBody, guideHtml, NOT_PUBLISHED, ASK };
 });
