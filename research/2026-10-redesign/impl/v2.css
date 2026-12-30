@@ -1471,7 +1471,9 @@ html.v2 .g2 .g-faq p { color: var(--text-dim); }
 html.v2 .g2 .finder { margin: 0; padding: 0; background: none; border-radius: 0; }
 html.v2 .g2 .finder .apply, html.v2 .g2 .finder .btn, html.v2 .g2 .finder .fs-chip { min-height: 44px; }
 html.v2 .g2 .k-more-b .glossary-list > div { padding: 8px 0; }
-html.v2 .g2 .k-more-b .k-acts { margin-top: 0; }
+html.v2 .g2 .k-more-b > .k-acts:first-child { margin-top: 0; }
+html.v2 .g2 .detail-main .k-step p { margin: 0; }
+html.v2 .g2 .detail-main .topic-cta a.k-act { display: flex; width: 100%; }
 html.v2 .g2 .k-more-b .plaintest .pt-item { opacity: 1; transform: none; }
 html.v2.motion .g2 .k-more[open] > :not(summary), html.v2.motion .g2 .g-show[open] > :not(summary) { animation: v2g2open 0.18s ease both; }
 @keyframes v2g2open { from { opacity: 0; transform: translateY(-4px); } }
