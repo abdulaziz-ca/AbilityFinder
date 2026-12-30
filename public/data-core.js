@@ -99,7 +99,7 @@ const ON_REGIONS = ["York Region", "Region of Waterloo", "Niagara Region", "Halt
 const ON_CITIES = [
   "Ajax", "Aurora", "Barrie", "Belleville", "Brampton", "Brantford", "Burlington",
   "Cambridge", "Chatham-Kent", "Clarington", "Cornwall", "Greater Sudbury", "Guelph",
-  "Hamilton", "Kingston", "Kitchener", "London", "Markham", "Milton", "Mississauga",
+  "Halton Hills", "Hamilton", "Kingston", "Kitchener", "London", "Markham", "Milton", "Mississauga",
   "Newmarket", "Niagara Falls", "North Bay", "North Dumfries", "Oakville", "Oshawa", "Ottawa",
   "Peterborough", "Pickering", "Richmond Hill", "Sarnia", "Sault Ste. Marie",
   "St. Catharines", "Stratford", "Thunder Bay", "Timmins", "Toronto", "Vaughan",
@@ -2635,9 +2635,9 @@ const BENEFIT_STATUS = {
     source: "https://www2.gov.bc.ca/gov/content/health/managing-your-health/child-behaviour-development/support-needs/complex-health-needs/at-home-program", verified: "2026-07", // Inherited DATA_VERIFIED_MONTH; no individual review recorded.
   },
   "bc-at-home-saet": {
-    kind: "info", text: "One BC guide says SAET ends March 31, 2027. A December 2026 update says it will continue.", until: "2027-03-31",
-    after: { kind: "info", text: "BC pages gave different answers about when SAET ends. Ask Medical Benefits if it is still open." },
-    source: "https://www2.gov.bc.ca/gov/content/health/managing-your-health/child-behaviour-development/support-needs/faq-families-eligible-for-autism-funding", verified: "2026-12",
+    kind: "info", text: "BC had said SAET ends March 31, 2027. Its December 2026 update says it will continue.", until: "2027-03-31",
+    after: { kind: "info", text: "BC changed its wording about when SAET ends. Ask Medical Benefits if it is still open." },
+    source: "https://www2.gov.bc.ca/gov/content/health/managing-your-health/child-behaviour-development/support-needs", verified: "2026-12",
   },
   "bc-cy-disability-supplement": {
     kind: "info", text: "First payments begin July 2027", until: "2027-07",

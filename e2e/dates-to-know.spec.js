@@ -22,7 +22,7 @@ test.describe('Dates to know', () => {
     await expect(block.getByRole('heading',{name:'Dates to know'})).toBeVisible();
     await expect(block).toContainText('Applications close');
     await expect(block).toContainText('Ontario Renovates home repair and accessibility funding (London)');
-    const button=block.getByRole('button',{name:/Add Ontario Renovates.*London.*applications close to calendar/i});
+    const button=block.getByRole('button',{name:/^Add to calendar: Ontario Renovates.*London.*applications close/i});
     const downloadPromise=page.waitForEvent('download');
     await button.click();
     const download=await downloadPromise;

@@ -218,6 +218,25 @@ test("a later edit from another tab wins and the person is told to keep the file
   expect(db.progress).toEqual(live.progress);
 });
 
+// Appeal steps download only when a program is denied. That late redraw used to wipe
+// out the message saying the file was restored, or that it could not be saved.
+for (const fails of [false, true]) test(`a restored denied program keeps the ${fails ? "not saved" : "restored"} message`, async ({ page }) => {
+  await page.route("**/appeals.js*", async route => { await new Promise(done => setTimeout(done, 400)); await route.continue(); });
+  await seed(page);
+  const backup = JSON.parse(await download(page, false));
+  backup.data.progress = { dtc: "denied" };
+  await page.setInputFiles("#backupFile", file(Buffer.from(JSON.stringify(backup))));
+  if (fails) await page.evaluate(() => { saveState = async () => false; });
+  await page.click("#replaceFile");
+  const message = page.locator(".backup-confirm");
+  await expect(message).toBeVisible();
+  const text = await message.textContent();
+  await page.waitForTimeout(700);
+  await expect(page.locator("#appsRoot .apps-quote").first()).toContainText("90 days");
+  await expect(message).toHaveText(text);
+  await expect(message).toBeFocused();
+});
+
 test("missing crypto requires a deliberate opt-out; size checked before reading", async ({ page }) => {
   await page.addInitScript(() => Object.defineProperty(crypto, "subtle", { value: undefined }));
   await seed(page);

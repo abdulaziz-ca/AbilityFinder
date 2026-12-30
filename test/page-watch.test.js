@@ -224,6 +224,7 @@ test('binds each definition and simple row to its label, not list order', async 
   for (const pair of [
     (k,v) => `<dt>${k}</dt><dd><p>${v}</p></dd>`,
     (k,v) => `<tr><th>${k}</th><td><p>${v}</p></td></tr>`,
+    (k,v) => `<tr><td>${k}</td><td><p>${v}</p></td></tr>`,
   ]) {
     const w = world(t);
     const rates = body => fixture.replace('</main>', `<h2>Rates</h2>${body}</main>`);

@@ -81,11 +81,12 @@ test('changelog is newest-first, has no future dates, and October review count m
   assert.equal(ctx.entries[6].date, '2026-12-29');
   assert.equal(ctx.entries[7].date, '2026-12-29');
   assert.equal(ctx.entries[8].date, '2026-12-29');
-  for (let i = 9; i <= 23; i++) assert.equal(ctx.entries[i].date, '2026-12-28');
-  assert.equal(ctx.entries[24].date, '2026-10-22');
+  assert.equal(ctx.entries[9].date, '2026-12-29');
+  for (let i = 10; i <= 24; i++) assert.equal(ctx.entries[i].date, '2026-12-28');
+  assert.equal(ctx.entries[25].date, '2026-10-22');
   // New-page notes have no record revision.
-  assert.deepEqual(Array.from(ctx.entries.slice(0, 21), e => e.revision), [
-    undefined, 27, 26, undefined, undefined, 25, 24, 23, undefined, 22, 21, 20, 19, undefined, undefined, undefined, 18, undefined, 17, undefined, 16,
+  assert.deepEqual(Array.from(ctx.entries.slice(0, 22), e => e.revision), [
+    28, undefined, 27, 26, undefined, undefined, 25, 24, 23, undefined, 22, 21, 20, 19, undefined, undefined, undefined, 18, undefined, 17, undefined, 16,
   ]);
   for (let i = 0; i < ctx.entries.length; i++) {
     assert.ok(ctx.entries[i].date <= '2026-12-29');

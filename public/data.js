@@ -97,7 +97,7 @@ const ON_REGIONS = ["York Region", "Region of Waterloo", "Niagara Region", "Halt
 const ON_CITIES = [
   "Ajax", "Aurora", "Barrie", "Belleville", "Brampton", "Brantford", "Burlington",
   "Cambridge", "Chatham-Kent", "Clarington", "Cornwall", "Greater Sudbury", "Guelph",
-  "Hamilton", "Kingston", "Kitchener", "London", "Markham", "Milton", "Mississauga",
+  "Halton Hills", "Hamilton", "Kingston", "Kitchener", "London", "Markham", "Milton", "Mississauga",
   "Newmarket", "Niagara Falls", "North Bay", "North Dumfries", "Oakville", "Oshawa", "Ottawa",
   "Peterborough", "Pickering", "Richmond Hill", "Sarnia", "Sault Ste. Marie",
   "St. Catharines", "Stratford", "Thunder Bay", "Timmins", "Toronto", "Vaughan",
@@ -6889,7 +6889,7 @@ const BENEFITS = [
       ],
     },
     "requiresNote": "Your child is approved for the federal Disability Tax Credit, your family income is within the limits, and you file your tax return every year.",
-    "note": "There is no separate application. If your child does not have the Disability Tax Credit yet, apply for it now. Payments will not be backdated for a child approved after July 2027. BC said in December 2026 that its new disability programs are under review, so check the official page.",
+    "note": "There is no separate application. If your child does not have the Disability Tax Credit yet, apply for it now. BC says payments will not be backdated if your child becomes eligible for the tax credit after July 2027. If the CRA approves it late, ask them about earlier months. BC said in December 2026 that its new disability programs are under review, so check the official page.",
     "applyText": "Read how the supplement works",
     "applyUrl": "https://www2.gov.bc.ca/gov/content/health/managing-your-health/child-behaviour-development/support-needs/financial-supports/disability-supplement",
     "source": "https://www2.gov.bc.ca/gov/content/health/managing-your-health/child-behaviour-development/support-needs/financial-supports/disability-supplement",
@@ -6988,12 +6988,11 @@ const BENEFITS = [
     "summary": "May help families with the cost of out-of-school occupational therapy, physiotherapy and speech-language pathology for school-aged children enrolled in the At Home Program.",
     "requires": [
       "bc",
-      "schoolAge",
-      "childThreeAdls",
+      "bcSaetAge",
       "atHomeProgram"
     ],
-    "requiresNote": "School-aged children and youth enrolled in the At Home Program",
-    "note": "Children enrolled in and still eligible for the At Home Program transition first to the new B.C. Children and Youth Disability Benefit during the April 2026–March 2027 phase. Therapies remain an approved use of the new benefit. BC's guide says SAET ends March 31, 2027, or earlier if your child moves to the new benefit. BC's December 2026 update says SAET will continue to be available. New families can keep using the current pathways for now. Ask AHP Medical Benefits which stream applies to your child.",
+    "requiresNote": "Children from age five, or from the start of the school year they enter school, who are eligible for At Home Program Medical Benefits",
+    "note": "Children enrolled in and still eligible for the At Home Program transition first to the new B.C. Children and Youth Disability Benefit during the April 2026–March 2027 phase. Therapies remain an approved use of the new benefit. In October 2026 BC's page said SAET would end March 31, 2027, or earlier if your child moves to the new benefit. Its December 2026 update says SAET will continue to be available, with no new end date. New families can keep using the current pathways for now. Ask AHP Medical Benefits which stream applies to your child.",
     "applyText": "Request through AHP Medical Benefits",
     "applyUrl": "https://www2.gov.bc.ca/gov/content/health/managing-your-health/child-behaviour-development/support-needs/complex-health-needs/at-home-program/medical-benefits",
     "source": "https://www2.gov.bc.ca/assets/gov/family-and-social-supports/children-teens-with-support-needs/at_home_program_guide.pdf",
@@ -7012,6 +7011,8 @@ const BENEFITS = [
         "Ensure the child is enrolled in the At Home Program",
         "Have the treating OT, PT, SLP, chiropractor or massage therapist complete the At Home Program Request for School-Aged Extended Therapies form, including intended functional outcomes",
         "Submit the request to AHP Medical Benefits for review",
+        "Wait for approval before therapy starts. Every service must be approved first",
+        "Make sure AHP gets the therapist's invoice within 6 months of each service. Later invoices are not accepted",
         "Approved therapists invoice AHP Medical Benefits directly"
       ],
       "documents": [
@@ -8250,7 +8251,7 @@ const BENEFITS = [
   },
   {
     "id": "halton-split",
-    "name": "Halton SPLIT transit subsidy (Burlington, Oakville, Milton)",
+    "name": "Halton SPLIT transit subsidy (Burlington, Oakville, Milton, Halton Hills)",
     "level": "Halton Region",
     "category": "Transit",
     "amount": "Covers part of the cost of bus tickets or monthly passes",
@@ -8266,7 +8267,7 @@ const BENEFITS = [
         "You live in Halton",
         "You are a student, adult or senior with a low income, or you get Ontario Works or ODSP"
       ],
-      "note": "In Halton Hills the subsidy is for ActiVan or the Taxi Scrip Program instead of buses."
+      "note": "In Halton Hills the subsidy is for registered ActiVan or Taxi Scrip users with a low income, instead of buses."
     },
     "applyText": "Apply for SPLIT",
     "applyUrl": "https://www.halton.ca/For-Residents/Employment-and-Financial-Assistance/Subsidized-Passes-for-Low-Income-Transit-(SPLIT)",
@@ -25408,9 +25409,9 @@ const BENEFIT_STATUS = {
     source: "https://www2.gov.bc.ca/gov/content/health/managing-your-health/child-behaviour-development/support-needs/complex-health-needs/at-home-program", verified: "2026-07", // Inherited DATA_VERIFIED_MONTH; no individual review recorded.
   },
   "bc-at-home-saet": {
-    kind: "info", text: "One BC guide says SAET ends March 31, 2027. A December 2026 update says it will continue.", until: "2027-03-31",
-    after: { kind: "info", text: "BC pages gave different answers about when SAET ends. Ask Medical Benefits if it is still open." },
-    source: "https://www2.gov.bc.ca/gov/content/health/managing-your-health/child-behaviour-development/support-needs/faq-families-eligible-for-autism-funding", verified: "2026-12",
+    kind: "info", text: "BC had said SAET ends March 31, 2027. Its December 2026 update says it will continue.", until: "2027-03-31",
+    after: { kind: "info", text: "BC changed its wording about when SAET ends. Ask Medical Benefits if it is still open." },
+    source: "https://www2.gov.bc.ca/gov/content/health/managing-your-health/child-behaviour-development/support-needs", verified: "2026-12",
   },
   "bc-cy-disability-supplement": {
     kind: "info", text: "First payments begin July 2027", until: "2027-07",

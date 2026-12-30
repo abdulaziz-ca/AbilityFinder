@@ -102,3 +102,19 @@ test("the topic page and static guides show the same entries", () => {
     assert.ok(fs.readFileSync(`public/guides/${id}.html`, "utf8").includes(payments.guideHtml(id, "en", t)), id);
   }
 });
+
+// Corrected 2026-12-29 after a second review against the saved official pages.
+test("payment entries keep the conditions that change what someone should do", () => {
+  const { t } = require("../public/i18n.js");
+  const text = id => blocks(payments.byId[id]).map(b => b.text).join(" ");
+  assert.match(text("aish"), /another 30 days to ask, starting when you are told the panel’s decision/);
+  assert.match(text("bc-income-assistance"), /report every month, even if nothing changed/);
+  assert.match(text("cpp-childrens-benefit"), /start of every school year/);
+  assert.match(text("odsp"), /5% of your “budgetary requirements”/);
+  assert.match(text("child-disability-benefit"), /less than \$240, it comes as one payment in July/);
+  assert.match(text("nl-income-support"), /dated the day before/);
+  assert.match(renderSections(topicById("payments")), /reconsider the debt.*Time limit listed to ask the ministry: 20 business days/);
+  // A number published only for applications or intake never stands alone.
+  assert.match(payments.guideHtml("odsp", "en", t), /Call your local ODSP office/);
+  assert.match(payments.guideHtml("ns-disability-support-program", "en", t), /Call your Care Coordinator/);
+});

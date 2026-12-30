@@ -911,7 +911,7 @@ const I18N = {
     "det.almostSub": "Requirements to check:",
     "dates.heading": "Dates to know",
     "dates.add": "Add to calendar",
-    "dates.addLabel": "Add {name} {date} to calendar",
+    "dates.addLabel": "Add to calendar: {name} — {date}",
     "dates.expected": "(expected)",
     "dates.notFinal": "Check the official page; this date is not final.",
     "dates.static": "Dates as of the last review ({month}). Check the official page.",

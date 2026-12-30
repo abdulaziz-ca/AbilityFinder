@@ -817,7 +817,7 @@ export const LINKS = [
   },
   {
     "url": "https://www.halton.ca/For-Residents/Employment-and-Financial-Assistance/Subsidized-Passes-for-Low-Income-Transit-(SPLIT)",
-    "label": "Halton SPLIT transit subsidy (Burlington, Oakville, Milton) — apply",
+    "label": "Halton SPLIT transit subsidy (Burlington, Oakville, Milton, Halton Hills) — apply",
     "kind": "apply"
   },
   {

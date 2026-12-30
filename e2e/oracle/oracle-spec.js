@@ -417,7 +417,15 @@ const GATES = {
   under6: ageGate("under6", "19to59"),
   under19: ageGate("16to17", "19to59"),
   bcCydbAge: ageGate("16to17", "19to59"),
-  schoolAge: ageGate("6to11", "19to59"),
+  // Starts at five or on school entry, which "under 6" cannot settle.
+  bcSaetAge: {
+    evidence: "answers",
+    satisfy: { set: { ageBand: "6to11" } },
+    violations: [
+      { name: "age under6", fragment: { set: { ageBand: "under6" } }, expect: "almost" },
+      { name: "age 19to59", fragment: { set: { ageBand: "19to59" } }, expect: "no" },
+    ],
+  },
   age6to18: ageGate("6to11", "19to59"),
   age12plus: ageGate("19to59", "under6"),
   age16plus: ageGate("19to59", "under6"),
@@ -1765,8 +1773,12 @@ const GATES = {
   burnabyFairPlayRoute: external("FAIR Play requires an established application route; the PWD designation-or-assistance answer does not establish receiving government income assistance."),
   bcAtHomeMedicalRoute: external("Requires assessed ADL dependence, Nursing Support Services direct nursing care eligibility, or a palliative condition with physician- or nurse-practitioner-indicated life expectancy of up to six months; self-reported dependence establishes none of these."),
   homeAccessNeed: needGate("homeAccess"),
-  childHighNeeds: needGate("childHighNeeds"),
-  childThreeAdls: needGate("childThreeAdls"),
+  // Never a refusal since 2026-12-29: some diagnoses are admitted directly.
+  childHighNeeds: {
+    evidence: "answers",
+    satisfy: { add: { functionalNeeds: ["childHighNeeds"] } },
+    violations: ["none", "unsure"].map(need => ({ name: `need ${need}`, fragment: { set: { functionalNeeds: [need] } }, expect: "almost" })),
+  },
 
   /* ---------------------------------------------------------- circumstance */
   // Batch two: HATC permits expected residence and family claimants. Missing

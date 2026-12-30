@@ -538,6 +538,11 @@
     "who": ["you"],
     "reason": "Batch five isolates the age boundary; full wording preserves the last day of the nineteenth birthday month"
   },
+  "bcSaetAge": {
+    "short": "Check that your child is five or has started school",
+    "who": ["you"],
+    "reason": "New 2026-12-29; the under-six answer cannot tell five or school entry"
+  },
   "bcDisabilitySupplement": {
     "short": "Check family income limits and yearly tax filing",
     "who": ["you"],

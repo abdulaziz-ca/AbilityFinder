@@ -108,3 +108,19 @@ test("the page opens with our guidance, the checklist and the words, then federa
   assert.ok(order.every((at, i) => at >= 0 && (!i || at > order[i - 1])), order.join());
   assert.doesNotMatch(html.slice(order[3], order[4]), /topic-region-body/);
 });
+
+// Corrected 2026-12-29 after a second review against the saved official pages.
+test("steps keep the conditions that change what someone should do", () => {
+  const html = key => stepsHtml(routes.find(r => r.key === key));
+  for (const key of ["cpp", "cdb", "oas"]) {
+    assert.match(html(key), /tribunal must receive it within 90 days/, key);
+    assert.match(html(key), /Saturday, it must arrive by then.*Sunday or holiday, it must arrive by the next business day/, key);
+  }
+  assert.match(byId.aish.first.what, /new evidence first.*then appeal/i);
+  assert.match(JSON.stringify(topic.advice.items), /AISH, ADAP and Alberta Income Support.*before you appeal/);
+  assert.match(byId.aadl.first.what, /20 business days/);
+  assert.match(routes.find(r => r.key === "aadl-quantity").first.deadline, /20 business days from the program manager/);
+  assert.match(byId["nl-income-support"].late, /from when you were told/);
+  assert.match(byId["on-ontario-works"].help.join(" "), /after 5 p\.m\./);
+  assert.match(byId["qc-solidarite-sociale"].payments, /10 jours ouvrables, elle est rétablie/);
+});

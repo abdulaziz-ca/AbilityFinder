@@ -155,9 +155,9 @@
       help: ["Ask what was missing. For a second look, use Submit documents with your case number or mail the tax centre that handled it.", "An authorized representative can file an objection for you.", "You can also go to the Tax Court if the CRA gives no decision within 90 days of the day you filed your objection."],
     });
   const sst = source => step("Appeal to the Social Security Tribunal.",
-    "90 days after you get the reconsideration decision. Count weekends and holidays.", "Send a Notice of Appeal to the General Division. My SST Portal is one way.", source);
+    "The tribunal must receive it within 90 days. Day 1 is the day after you get the reconsideration decision.", "Send a Notice of Appeal to the General Division. My SST Portal is one way. Weekends and holidays count. If the last day is a Saturday, it must arrive by then. If it is a Sunday or holiday, it must arrive by the next business day.", source);
   const sstLate = "At the tribunal, explain why you are late. It cannot accept an appeal more than a year after you got the reconsideration decision.";
-  const sstNext = "If the General Division says no, you have 90 days after you get its decision to appeal to the Appeal Division.";
+  const sstNext = "If the General Division says no, the Appeal Division must receive your appeal within 90 days after you get that decision. The same weekend and holiday rule applies.";
   const reconsider = "Ask Service Canada for reconsideration.";
   const received = "90 days after you receive the decision letter.";
   route("FED", "cpp", "CPP disability and CPP children’s benefit", "cpp-disability cpp-childrens-benefit", "cpp-recon isp1145 sst-cpp-gd-when sst-cpp-gd-how sst-cpp-ad-when sst-help",
@@ -182,15 +182,15 @@
   const secretariat = phone("Appeals Secretariat in Edmonton", "780-427-2709");
   route("AB", "aish-adap", "AISH and ADAP", "aish adap",
     "ab-adap-appeal ab-aish-appeal ab-notice ab-aishm-appealing ab-aishm-limits ab-after-hearing ab-contacts ab-duties ab-admin-review ab-advocate ab-over",
-    step("Appeal in writing. You cannot appeal an AISH medical refusal. You can appeal an ADAP medical refusal and many money or eligibility decisions.", abTime,
-      "Give new evidence to the program first. Then send Notice of Appeal form AAS13358 or a signed letter to the Appeals Secretariat at ALSS.Appeals@gov.ab.ca.", "ab-aishm-appealing"), panel("ab-after-hearing"), {
+    step("Give the program any new evidence first. Once you appeal, it does not look at new evidence. Then appeal in writing before the deadline. You cannot appeal an AISH medical refusal. You can appeal an ADAP medical refusal and many money or eligibility decisions.", abTime,
+      "Send Notice of Appeal form AAS13358 or a signed letter to the Appeals Secretariat at ALSS.Appeals@gov.ab.ca. Say when you got the decision and when you were told you could appeal.", "ab-aishm-appealing"), panel("ab-after-hearing"), {
       late: extension, keep: ["If you miss the 30 days, you can ask for more time to appeal.", "If your application was denied, you have 12 months from notice of the first decision to send more information. You cannot do this while an appeal is underway."], phones: [secretariat, phone("Appeals Secretariat in Calgary", "403-297-5636"), phone("Appeals Secretariat in Red Deer", "403-340-5531"), phone("Appeals Secretariat in Lethbridge", "403-381-5681"), phone("Advocate for Persons with Disabilities", "1-800-272-8841")],
       cannot: ["You cannot appeal a move from AISH to ADAP or decisions about work duties."],
       timing: "After you file, another worker reviews the decision first. This is usually done in 14 to 21 calendar days, sometimes longer.",
-      help: ["If your application was denied, you have 12 months from notice of the first decision to send more information. You cannot do this while an appeal is underway.", "You can also appeal not being sent to the AISH medical panel.", "For a toll-free call to the Appeals Secretariat, dial 310-0000 first.", "The Advocate’s office helps you find supports. It cannot represent you at a hearing.", "For an overpayment, you can also ask in writing not to repay it, within 30 days of the notice."],
+      help: ["If your application was denied, you have 12 months from notice of the first decision to send more information. You cannot do this while an appeal is underway.", "You can also appeal not being sent to the AISH medical panel.", "For a toll-free call to the Appeals Secretariat, dial 310-0000 first.", "The Advocate’s office helps you find supports. It cannot represent you at a hearing.", "For an overpayment, you can also ask in writing not to repay it, within 30 days of the notice, or within 30 days of being told the panel’s decision."],
     });
   route("AB", "income-support", "Income Support", "ab-income-support", "ab-ies-appeal ab-notice ab-is-brochure ab-ies-hearing ab-contacts",
-    step("Appeal in writing. Give the program any new information first.", "30 days from when you get notice of the decision.", "Send Notice of Appeal form AAS13358 or a letter to the Appeals Secretariat.", "ab-is-brochure"), panel("ab-ies-hearing"), {
+    step("Appeal in writing. Give the program any new information first.", abTime, "Send Notice of Appeal form AAS13358 or a letter to the Appeals Secretariat. Say when you got the decision and when you were told you could appeal.", "ab-is-brochure"), panel("ab-ies-hearing"), {
       late: extension, phones: [secretariat], cannot: ["The panel cannot review start or end dates for income support."], help: ["You can ask for an interpreter or bring a support person."],
     });
   const fortyFive = "45 days from when you got the decision and were told of your right to appeal.";
@@ -205,13 +205,13 @@
       help: ["You can ask your worker for a review or mediation within 30 days of being told the decision.", "Ask for an interpreter if needed."], phones: [secretariat], timing: "A program review is done within 15 working days.",
     });
   route("AB", "aadl", "Alberta Aids to Daily Living: cost-share exemption", "aadl", "ab-aadl-cost ab-aadl-manual-pdf ab-aadl-form",
-    step("If AADL refuses to waive your share of the cost, ask the director for a review.", unknown, "Send form AADL0993 to AADL.", "ab-aadl-manual-pdf"),
+    step("Refused more items, or items more often? Ask your authorizer right away: they have 20 business days from the refusal to send it to a committee. If AADL refuses to waive your share of the cost, ask the director for a review.", unknown, "For your share of the cost, send form AADL0993 to AADL.", "ab-aadl-manual-pdf"),
     step("Ask for the Citizen’s Appeal Panel.", "Use the date AADL gives you after review.", "Write to AADL to have it forwarded.", "ab-aadl-manual-pdf"), {
       help: ["For a refusal about how much or how often, use the separate process below."],
     });
   route("AB", "aadl-quantity", "Alberta Aids to Daily Living: quantity or frequency", "", "ab-aadl-cost ab-aadl-manual-pdf",
-    step("Ask the program manager to look again.", unknown, "Contact AADL about the amount or frequency refused.", "ab-aadl-cost"),
-    step("Ask for committee review.", unknown, "A final appeal goes to the director.", "ab-aadl-cost"), { help: ["You, your authorizer or your specialty supplier can make the final appeal.", "Your authorizer may also send a new request within 20 working days of the committee’s decision date. The AADL director may allow more time."] });
+    step("Ask your authorizer or specialty supplier to send the refusal to the Quantity and Frequency Review Committee.", "20 business days from the program manager’s refusal.", "They send it through Alberta Blue Cross. You cannot send this one yourself, so ask them right away.", "ab-aadl-manual-pdf"),
+    step("Appeal to the AADL director.", "20 working days from the committee’s decision date, for a request your authorizer sends online. The director may allow more time.", "You, your authorizer or your supplier can do this. You can mail or fax the director appeal form to Alberta Blue Cross.", "ab-aadl-manual-pdf"), { help: ["The first request for a larger amount goes to the program manager. Your authorizer sends it within 20 days of your assessment."] });
   route("AB", "health", "Adult and Child Health Benefits: refused applications", "adult-health-benefit child-health-benefit", "ab-achb ab-aahb");
 
   route("BC", "assistance", "PWD designation, disability or income assistance and supplements",
@@ -266,12 +266,12 @@
     route("ON", key, disability ? "Ontario Disability Support Program (ODSP) and Assistance for Children with Severe Disabilities" : "Ontario Works",
       disability ? "odsp acsd" : "on-ontario-works", `on-appeals ${policy} ${key}-reg ${key}a sbt-form1 sbt-rules sbt-brochure ${key}-over`,
       step("Ask for an internal review in writing.", "30 calendar days from receipt or assumed receipt of the decision. Ordinary mail counts as received on the third day after mailing.",
-        "Send the Request for Internal Review or a letter to the office that sent the decision." + (disability ? " For a disability refusal, write to the Disability Adjudication Unit." : " You can use MyBenefits."), `${key}-reg`),
+        "Send the Request for Internal Review or a letter with your date of birth to the office that sent the decision." + (disability ? " For a disability refusal, write to the Disability Adjudication Unit." : " You can use MyBenefits."), `${key}-reg`),
       step("Appeal to the Social Benefits Tribunal.", "30 calendar days from receipt or assumed receipt of the review result, or from when it was due, whichever comes first.", "File Form 1. Do not wait for a late reply. Review is due 30 calendar days after the office gets your request.", policy), {
         late: "In your review request, explain what was beyond your control. Ask the tribunal about extra time for a late appeal. No appeal can start more than one year after the review decision.",
         payments: "Current recipients facing hardship can ask the tribunal for temporary help. You may have to repay it. This does not apply to refused applications.",
         cannot: [disability ? "The tribunal cannot hear employment support or discretionary benefit appeals." : "The tribunal cannot hear appeals about emergency or discretionary benefits.", "You cannot appeal a refusal of extra time for review.", "If you cancel your review request, you cannot appeal that decision later."],
-        help: ["If you miss your hearing without a good reason, the appeal is denied. You may not appeal the same issue for two years.", "Filing is free. A friend, relative or paralegal can represent you. Interpreters are free if you ask.", "Community legal clinics can help. Legal Aid Ontario: 1-800-668-8258.", "For an overpayment, you can appeal the repayment rate as well as the amount. Hardship can lower the rate.", ...(disability ? ["For a disability refusal, send new medical evidence to the Disability Adjudication Unit and the tribunal at least 30 days before the hearing, with Form 5."] : [])],
+        help: ["Email or fax that reaches the tribunal after 5 p.m. counts as the next open day. If the last day is a weekend or a day the tribunal is closed, you have until the next open day. This is a tribunal rule, not a rule for the internal review.", "If you miss your hearing without a good reason, the appeal is denied. You may not appeal the same issue for two years.", "Filing is free. A friend, relative or paralegal can represent you. Interpreters are free if you ask.", "Community legal clinics can help. Legal Aid Ontario: 1-800-668-8258.", "For an overpayment, you can appeal the repayment rate as well as the amount. Hardship can lower the rate.", ...(disability ? ["For a disability refusal, send new medical evidence to the Disability Adjudication Unit and the tribunal at least 30 days before the hearing, with Form 5."] : [])],
         timing: "A tribunal hearing is generally several months away.",
         phones: [phone("Tribunal", "1-800-753-3895"), phone("Legal Aid Ontario", "1-800-668-8258")],
       });
@@ -279,7 +279,7 @@
   route("ON", "devices", "Assistive Devices Program", "on-adp", "adp-manual-gen adp-mob",
     step("Appeal directly to the program.", unknown, "Write to adp@ontario.ca with your contact details, health card number, decision, reasons and evidence.", "adp-manual-gen"), null, {
       cannot: ["You cannot challenge the approved price or a provider’s assessment this way. The seller cannot prepare or send your appeal."], timing: "The program aims to finish reviews within 30 business days.",
-      help: ["Ask the person who authorized the device for help. If a physical disability prevents writing, you can appeal verbally. You can also complain to the program."], phones: [phone("Program", "1-800-268-6021")],
+      help: ["Ask the person who authorized the device for help. If a physical disability prevents writing, ask the program to accept a verbal appeal, and check that it did. You can also complain to the program."], phones: [phone("Program", "1-800-268-6021")],
     });
   route("ON", "ssah", "Special Services at Home", "ssah", "ssah",
     step("Ask for a first review if the program applied its rules unfairly.", "20 business days after getting the decision letter.", "Write to the regional office director or their delegate.", "ssah"),
@@ -307,11 +307,11 @@
   route("QC", "aide", "Aide sociale, solidarité sociale, revenu de base et Objectif emploi", "qc-aide-sociale qc-solidarite-sociale qc-revenu-base qc-objectif-emploi qc-prestations-speciales", `qc-rev-form lsrq ${qcForms}`,
     step("Demandez une révision par écrit.", "90 jours à partir du moment où on vous avise de la décision.", "Envoyez le formulaire 0023 au bureau de Services Québec qui a pris la décision.", "lsrq"), taq("lsrq"), {
       ...tribunal, late: "Montrez pourquoi vous ne pouviez pas agir plus tôt. Si on refuse pour retard, vous avez 15 jours après l’avis du refus pour le contester au Tribunal.",
-      cannot: ["Certaines décisions laissées au choix du ministre sont exclues."], payments: "La demande ne suspend pas la décision. Si l’aide est annulée ou réduite de plus de la moitié, signalez-le : la demande est traitée en priorité.",
+      cannot: ["Certaines décisions laissées au choix du ministre sont exclues."], payments: "La demande ne suspend pas la décision. Si l’aide est annulée ou réduite de plus de la moitié, signalez-le : la demande est traitée en priorité. Aide sociale et solidarité sociale : si l’aide (sauf une prestation spéciale) est réduite de plus de la moitié et que la révision n’est pas rendue dans les 10 jours ouvrables, elle est rétablie jusqu’à la décision. Les 10 jours comptent à partir de la réception de votre demande ou de l’entrée en vigueur de la réduction, selon la plus tardive. Si vous avez demandé du temps pour vos documents, ils comptent à partir du jour où vous êtes prêt.",
       phones: [phone("Ministère", "1-877-767-8773"), ...tribunal.phones],
     });
   route("QC", "enfant", "Allocation famille et supplément pour enfant handicapé", "qc-allocation-famille qc-supplement-enfant-handicape qc-sehnse", `rq-af rq-seh-form i3-seh ${qcForms}`,
-    step(retraite, sent, "Envoyez le formulaire LPF-006-2A ou une lettre motivée en ligne ou par la poste.", "i3-seh"), taq("i3-seh", true), {
+    step(retraite, sent, "Écrivez une lettre avec vos raisons, ou envoyez le formulaire de demande de révision, en ligne ou par la poste. Le formulaire LPF-006-2A sert seulement au supplément pour enfant handicapé.", "i3-seh"), taq("i3-seh", true), {
       ...tribunal, late: "Retraite Québec peut accorder plus de temps.",
     });
   route("QC", "rente", "Rente d’invalidité du Régime de rentes du Québec", "qc-rente-invalidite", `rq-recours r9 ${qcForms}`,
@@ -337,10 +337,10 @@
     });
   route("NB", "nb-dsp", "Disability Support Program", "nb-disability-support-program", "nb-dsp");
   route("NS", "ns-review", "Income Assistance and Disability Support Program", "ns-income-assistance ns-disability-support-program", "ns-ia-appeal ns-dsp-howto ns-dsp-new ns-esia-manual ns-dsp-policy ns-appeal-regs",
-    step("Ask for a decision review in writing.", "30 business days from the date on the letter.", "Sign the form or a letter stating the decision and your reasons. Send to your local office or DecisionReview@novascotia.ca.", "ns-ia-appeal"),
+    step("Ask for a decision review in writing.", "30 business days from the date on the letter.", "Use the form or a letter. Include the decision, your reasons, your date of birth, address and contact details. Sign and date it. Send it to your local office or DecisionReview@novascotia.ca.", "ns-ia-appeal"),
     step("Ask for an appeal hearing.", "10 business days after you get the review letter.", "Tick “Yes, I want an appeal hearing”, sign and return the letter. After the deadline the case is closed and cannot be reopened.", "ns-dsp-howto"), {
-      cannot: ["This process cannot change the rules or forgive an overpayment. It excludes Direct and Enhanced Family Support for Children and adult day programs."], timing: "The review answer is due within 10 business days. A hearing is scheduled within 45 days of your request.", phones: [phone("Help", "1-833-424-5124")],
-      help: ["Income Assistance overpayments keep coming off your payments while you appeal. Asking to have one waived is a separate request."],
+      cannot: ["This process cannot change the rules or forgive an overpayment. It excludes Direct and Enhanced Family Support for Children and adult day programs."], timing: "The review answer is due within 10 business days. The board aims to hold the hearing and decide within 45 business days of the department getting your request. It can be postponed.", phones: [phone("Help", "1-833-424-5124")],
+      help: ["If the letter came by mail, policy starts the 30 days 5 business days after the letter date. To be safe, count from the letter date. If you are close to the limit, send it now.", "Income Assistance overpayments keep coming off your payments while you appeal. Asking to have one waived is a separate request."],
     });
   route("PE", "pe-board", "Social Assistance and AccessAbility Supports", "pe-social-assistance pe-accessability-supports", "pe-sa-regs pe-ch35 pe-social-programs-booklet",
     step("Appeal directly to the Social Programs Appeal Board.", "30 days from the date of the decision.", "Send the board a notice of appeal with your reasons. Ask your worker or coordinator for the form and where to send it.", "pe-sa-regs"),
@@ -351,7 +351,7 @@
   route("NL", "nl-income", "Income Support", "nl-income-support", "nl-appeal nl-appform nl-appform-2025 nl-act nl-over",
     step("Speak with a manager, then request an internal review in writing. Do not wait to file.", "60 days from the date of the initial decision.", "Send form 14-859 to incomesupport@gov.nl.ca.", "nl-appeal"),
     step("Appeal to the Income and Employment Support Appeal Board.", "60 days from the date of the review decision.", "Send form 14-858 to IESABAppeal@gov.nl.ca.", "nl-appeal"), {
-      late: "Late requests and appeals are not accepted.", help: ["For an overpayment, the office can set the repayment rate to zero while you appeal. Ask."], cannot: ["Only decisions confirmed by internal review can go to the board."], timing: "The internal review is done within 15 days. A board hearing is held within 30 days of your request.", phones: [phone("Manager", "1-877-729-7888"), phone("Board", "709-729-2479")],
+      late: "The office says late requests are not accepted, so go by the date on your letter. The law counts the 60 days from when you were told of the decision. For the board, it counts from when you received the review result, taken as 7 business days after it was decided. If the letter date has passed, send your request right away and say when you got the letter.", help: ["For an overpayment, the office can set the repayment rate to zero while you appeal. Ask."], cannot: ["Only decisions confirmed by internal review can go to the board."], timing: "The internal review is done within 15 days. A board hearing is held within 30 days of your request.", phones: [phone("Manager", "1-877-729-7888"), phone("Board", "709-729-2479")],
     });
   route("NL", "nl-home", "Provincial Home Support Program", "nl-home-support", "nl-hs-handbook",
     step("Ask for a review of your home support assessment.", unknown, "Contact the health professional who assessed you.", "nl-hs-handbook"));
@@ -380,14 +380,15 @@
       id: "start", heading: "Start with the letter", body: ["Our guidance"], items: [
         "Read the reason, the deadline and where to send your request.",
         "If time is short, send a short dated request now. Say more papers will follow. Use the required form if there is one.",
+        "AISH, ADAP and Alberta Income Support are different: give the program new evidence before you appeal.",
         "Ask the office what was missing.",
-        "Keep a copy and proof of the date you sent it.",
+        "Check if it must arrive by the deadline or only be sent by then. Keep a copy and proof of the date.",
         "Get free help early.",
       ], links: [{ text: "Find free help in the organizations directory", url: "/?view=help" }, { text: "If a payment is late or wrong", topic: "payments" }],
     },
     introduction: [{
       id: "request", heading: "What to put in your request", kind: "checklist", body: ["Our guidance"], items: [
-        "Your name and file number", "The date of the decision", "What you disagree with and why",
+        "Your name, contact details and file number", "The date of the decision", "What you disagree with and why",
         "Papers that support your request. Add new medical details if that was the reason.", "Your signature and the date",
       ],
     }, {

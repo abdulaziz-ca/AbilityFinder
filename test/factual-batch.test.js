@@ -496,7 +496,9 @@ test("At Home Medical routes retain assessment and nursing or palliative alterna
     assert.match(text, /[Nn]o eligibility assessment|without an eligibility assessment/);
   }
   assert.equal(snapshotReqs.bcAtHomeMedicalRoute.met(), false);
-  assert.ok(benefitById("bc-at-home-saet").requires.includes("childThreeAdls"));
+  // Any At Home medical route opens SAET, so three daily activities is not its own rule.
+  assert.deepEqual(Array.from(benefitById("bc-at-home-saet").requires), ["bc", "bcSaetAge", "atHomeProgram"]);
+  assert.match(JSON.stringify(benefitById("bc-at-home-saet").detail.steps), /approval before therapy starts.*within 6 months/);
 });
 
 test("home owner grant health-professional certification is specific to Option B", () => {

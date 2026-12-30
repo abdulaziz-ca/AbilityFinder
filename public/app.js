@@ -360,8 +360,12 @@ const REQS = {
   child: { met: isUnder18, fixed: true, unmet: "This is for children under 18." },
   under6: { met: () => ageIn("under6"), fixed: true, unmet: "This program is only for children younger than 6." },
   age6to18: { met: () => ageIn("6to11", "12to15", "16to17", "18"), fixed: true, unmet: "This program is for children and youth aged 6–18." },
-  schoolAge: { met: () => ageIn("6to11", "12to15", "16to17"), fixed: true, unmet: "This is for school-aged children and youth." },
   under19: { met: () => isUnder18() || ageIn("18"), fixed: true, unmet: "This is for children and youth younger than 19." },
+  // Starts at five or on school entry, and the "under 6" answer cannot tell which.
+  bcSaetAge: { met: () => ageIn("6to11", "12to15", "16to17"), fixed: () => !ageIn("under6"),
+    short: "Check that your child is five or has started school",
+    who: ["you"],
+    unmet: "Your child must be at least five, or have started school." },
   // The age bands cannot express the last day of the nineteenth birthday month.
   bcCydbAge: { met: () => isUnder18() || ageIn("18"), fixed: true,
     short: "Check the age range",
@@ -567,7 +571,7 @@ const REQS = {
     who: ["you", "program"],
     met: () => lowIncome(),
     fixed: false,
-    unmet: "You must have a low income, or get Ontario Works or ODSP; Halton Region decides.",
+    unmet: "Low income, Ontario Works or ODSP (the Region decides), plus ActiVan or Taxi Scrip in Halton Hills.",
   },
   abbotsfordPrcIncome: {
     short: "Check your income against the City's low-income chart",
@@ -3359,15 +3363,11 @@ const REQS = {
     fixed: () => !functionalNeedUnknown(),
     unmet: "PWD requires significant restrictions in daily living plus an assistive device, the significant help or supervision of another person, or the services of an assistance animal.",
   },
+  // Never a refusal: some diagnoses are admitted directly, and the question is not asked at 18.
   childHighNeeds: {
     met: () => hasFunctionalNeed("childHighNeeds"),
-    fixed: () => !functionalNeedUnknown(),
-    unmet: "This benefit is for children and youth with the highest functional support needs.",
-  },
-  childThreeAdls: {
-    met: () => hasFunctionalNeed("childThreeAdls"),
-    fixed: () => !functionalNeedUnknown(),
-    unmet: "The At Home Program requires dependence in at least 3 of eating, dressing, toileting and washing.",
+    fixed: false,
+    unmet: "For children with significant and complex support needs, or a diagnosis that qualifies directly.",
   },
   transitBarrier: {
     met: () => hasFunctionalNeed("transitBarrier"),
@@ -3486,8 +3486,8 @@ const REQS = {
   // Niagara Region members in ON_CITIES; other Niagara municipalities are not listed in the wizard.
   niagaraRegion: { met: () => ["St. Catharines", "Welland", "Niagara Falls"].includes(answers.city), fixed: true, unmet: "This is a Niagara Region program for Niagara residents." },
   kingston: { met: () => answers.city === "Kingston", fixed: true, unmet: "This is a City of Kingston program." },
-  // Halton Region members in ON_CITIES; Halton Hills is not listed in the wizard.
-  haltonRegion: { met: () => ["Burlington", "Oakville", "Milton"].includes(answers.city), fixed: true, unmet: "This is a Halton Region program for Halton residents." },
+  // Halton Region members in ON_CITIES.
+  haltonRegion: { met: () => ["Burlington", "Oakville", "Milton", "Halton Hills"].includes(answers.city), fixed: true, unmet: "This is a Halton Region program for Halton residents." },
   windsor: { met: () => answers.city === "Windsor", fixed: true, unmet: "This is a City of Windsor program." },
   yorkRegion: {
     met: () => ["Aurora", "Markham", "Newmarket", "Richmond Hill", "Vaughan"].includes(answers.city),
@@ -7737,7 +7737,10 @@ function wireBackup() {
     const ids = Object.keys(next.progress);
     el("replaceFile").disabled = true;
     try {
-      await ensurePacks(packsForIds(ids));
+      // A denied program also needs the appeal steps. Without them the page redraws later
+      // and wipes out the message that says whether the file was saved.
+      const denied = ids.some(id => next.progress[id] === "denied" && AbilityFinderTopicIndex.APPEAL_KEYS[id]);
+      await Promise.all([ensurePacks(packsForIds(ids)), denied ? ensureAppeals() : null]);
     } catch {
       if (pending?.restored === next && root.isConnected) error("openError", "retry");
       return;
@@ -7875,6 +7878,7 @@ function appsAnnounceStep(id) {
   appsAnnounce(`${item.b.name}. ${t("apps.nextStep")}: ${holder.textContent}`);
 }
 
+let appsChange = 0;
 function wireApplications() {
   const root = document.getElementById("appsRoot");
   if (!root) return;
@@ -7890,14 +7894,22 @@ function wireApplications() {
       const id = select.dataset.track;
       const name = browseCatalog().find((b) => b.id === id)?.name || "";
       setStage(id, select.value);
-      render();
-      const again = document.querySelector(`#appsRoot [data-track="${id}"]`);
-      if (again) { again.focus(); appsAnnounceStep(id); }
-      else {
-        const heading = document.querySelector("#appsRoot h1");
-        if (heading) { heading.tabIndex = -1; heading.focus(); }
-        appsAnnounce(t("apps.removed").replace("{name}", name));
-      }
+      const finish = () => {
+        render();
+        const again = document.querySelector(`#appsRoot [data-track="${id}"]`);
+        if (again) { again.focus(); appsAnnounceStep(id); }
+        else {
+          const heading = document.querySelector("#appsRoot h1");
+          if (heading) { heading.tabIndex = -1; heading.focus(); }
+          appsAnnounce(t("apps.removed").replace("{name}", name));
+        }
+      };
+      // The first "denied" downloads the appeal steps. Focus and the spoken step
+      // wait for them, or the redraw would drop focus and read out the wrong step.
+      const change = ++appsChange;
+      if (needsAppealsForView()) {
+        ensureAppeals().catch(() => {}).then(() => { if (change === appsChange && view === "applications") finish(); });
+      } else finish();
       return;
     }
     const box = event.target.closest("[data-renewal]");

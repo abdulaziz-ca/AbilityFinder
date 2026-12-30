@@ -30,13 +30,14 @@ test('annotated changelog batches have known ids, allowed kinds, neutral short s
     }
     count++;
   }
-  assert.equal(count, 27);
+  assert.equal(count, 28);
   assert.equal(watermark, previous);
 });
 
 test('initial batches and Kelowna follow release order and only applied fixes are annotated', () => {
   const released = [...entries].reverse().filter(entry => entry.revision);
-  assert.deepEqual(Array.from(released, entry => entry.revision), Array.from({length: 27}, (_, i) => i + 1));
+  assert.deepEqual(Array.from(released, entry => entry.revision), Array.from({length: 28}, (_, i) => i + 1));
+  assert.equal(new Set(released[27].changes.map(change => change.recordId)).size, 11);
   assert.deepEqual(Array.from(released[26].changes, change => change.recordId).sort(), ['bc-at-home-medical', 'bc-at-home-saet']);
   assert.deepEqual(Array.from(released[25].changes, change => change.recordId).sort(), ['bc-autism-funding-6-18', 'bc-autism-funding-under-6', 'bc-cy-disability-benefit']);
   assert.deepEqual(Array.from(released[24].changes, change => change.recordId).sort(), [

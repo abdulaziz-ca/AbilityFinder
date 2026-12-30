@@ -67,3 +67,21 @@ for (const lang of ["en", "fr"]) {
     await expect(page.locator("#topic-dtc h3")).toBeFocused();
   });
 }
+
+// The first "denied" downloads the appeal steps. The redraw used to drop keyboard focus
+// and read out the general step instead of the program's own.
+test("the first denied keeps focus and announces the program's own step", async ({ page }) => {
+  await page.route("**/appeals.js*", async route => { await new Promise(done => setTimeout(done, 400)); await route.continue(); });
+  await gotoReady(page);
+  await page.evaluate(() => { progress = { dtc: "submitted" }; setState("applications"); });
+  expect(await page.evaluate(() => typeof AbilityFinderAppeals)).toBe("undefined");
+  const select = page.locator('#appsRoot [data-track="dtc"]');
+  await select.focus();
+  await select.selectOption("denied");
+  await expect(page.locator("#appsRoot .apps-quote").first()).toContainText("90 days");
+  await expect(page.locator('#appsRoot [data-track="dtc"]')).toBeFocused();
+  const spoken = await page.locator("#routeLive").textContent();
+  const words = await page.evaluate(() => { const s = document.createElement("span"); s.innerHTML = appsStepText(applicationCases()[0]); return [s.textContent, applicationCases()[0].step.key]; });
+  expect(words[1]).toBe("deniedAppeal");
+  expect(spoken).toContain(words[0]);
+});

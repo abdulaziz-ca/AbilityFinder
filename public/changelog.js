@@ -1,5 +1,22 @@
 /* Public record of material catalog and guide changes. Keep newest entries first. */
 const DATA_CHANGELOG = [
+  { date: "2026-12-29", text: "A second review corrected appeal, payment and eligibility details in several guides.",
+    revision: 28,
+    changes: [
+      { recordId: "bc-at-home-saet", kind: "rule", summary: "Opened to children under six who have started school and to every medical benefits route." },
+      { recordId: "bc-at-home-saet", kind: "application", summary: "Added that therapy must be approved first and that invoices have a time limit." },
+      { recordId: "bc-cy-disability-benefit", kind: "rule", summary: "No longer ruled out by one daily-life answer, because some diagnoses qualify directly." },
+      { recordId: "halton-split", kind: "rule", summary: "Added Halton Hills and its registration rule." },
+      { recordId: "aish", kind: "application", summary: "Put giving new evidence before the appeal, and added a second chance to ask not to repay." },
+      { recordId: "adap", kind: "application", summary: "Put giving new evidence before the appeal, and added a second chance to ask not to repay." },
+      { recordId: "aadl", kind: "application", summary: "Added the committee time limit when a request for more items is refused." },
+      { recordId: "cpp-disability", kind: "application", summary: "Explained that the tribunal must receive an appeal by the deadline." },
+      { recordId: "cdb-adult", kind: "application", summary: "Explained that the tribunal must receive an appeal by the deadline." },
+      { recordId: "bc-income-assistance", kind: "application", summary: "Added monthly reporting duties and the right to have a debt reconsidered." },
+      { recordId: "bc-disability-assistance-pwd", kind: "application", summary: "Added monthly reporting duties and the right to have a debt reconsidered." },
+      { recordId: "nl-income-support", kind: "application", summary: "Explained how the law counts the time to ask for a review." },
+    ],
+  },
   { date: "2026-12-29", text: "New guide: B.C. Children and Youth Disability Supplement. Families can get ready now for payments that start in July 2027." },
   { date: "2026-12-29", text: "British Columbia's pages disagree about when extended therapy funding ends, so our guide now shows both.",
     revision: 27,

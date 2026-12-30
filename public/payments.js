@@ -49,6 +49,7 @@
     "cra-dd": ["CRA direct deposit", `${cra}about-canada-revenue-agency-cra/direct-deposit/individuals.html`],
     "cra-moving": ["Change your address with the CRA", `${cra}tax/individuals/topics/about-your-tax-return/change-your-address.html`],
     "cra-cheque": ["Uncashed or lost CRA cheques", `${cra}uncashed-cheque.html`],
+    "cra-remis": ["CRA remission reviews", `${cra}about-canada-revenue-agency-cra/complaints-disputes/remission/when-request-remission-review.html`],
     "cra-relief": ["CRA relief from penalties and interest", `${cra}about-canada-revenue-agency-cra/complaints-disputes/cancel-waive-penalties-interest/who-can-apply.html`],
     "cra-scam": ["CRA: recognize a scam", `${gov}revenue-agency/corporate/scams-fraud/recognize-scam.html`],
     "cra-verify": ["CRA: check a caller", `${gov}revenue-agency/corporate/scams-fraud/verify-cra-contact.html`],
@@ -137,6 +138,7 @@
 
     "nl-faq": ["Income Support questions", `${nl}income-support/faq/incomesupportfaq/`],
     "nl-replace": ["Replacement cheques policy", `${nl}policymanual/files/policymanual-pdf-is-admin-replacement-cheques.pdf`],
+    "nl-paym": ["Payment methods policy", `${nl}policymanual/files/policymanual-pdf-is-admin-paymentmethods.pdf`],
     "nl-over": ["Overpayments policy", `${nl}policymanual/files/policymanual-pdf-is-uor-overpayments.pdf`],
     "nl-regs": ["Income Support regulations", "https://www.assembly.nl.ca/legislation/sr/regulations/rc040144.htm"],
     "nl-db": ["NL Disability Benefit (CRA)", `${cra}child-family-benefits/provincial-territorial-programs/province-newfoundland-labrador.html`],
@@ -190,9 +192,10 @@
         ["You get a monthly statement. It is due in full when it arrives, unless you have a payment arrangement."],
         ["For a payment arrangement on CPP, call the Canada Revenue Agency at 1-866-864-5823."]),
       report: block("cppd cpp-child",
-        "Tell Service Canada if you go back to work and earn over $7,600 before tax in 2027.",
-        "Also if school or volunteering together is more than 15 hours a week for 4 months or longer.",
-        "Children aged 18 to 25 declare school attendance on form ISP-1402."),
+        "If you get CPP disability, tell Service Canada if you go back to work and earn over $7,600 before tax in 2027.",
+        "Also tell them if you finish a school, training or rehabilitation program, or if school and volunteering together are more than 15 hours a week for 4 months or longer.",
+        "Students aged 18 to 25 send form ISP-1402 when they first apply, at the start of every school year, and when they return after a break. Some are asked each semester.",
+        "Students also report leaving school or a change between full-time and part-time."),
       bank: block("cppd", "Contact Service Canada to sign up for or update direct deposit."),
     });
 
@@ -239,26 +242,26 @@
     "Change direct deposit online or through your bank, not by phone.",
     "Keep your old account open until the first payment reaches the new one.",
     "Update your address with the CRA. It does not share it with other departments.");
-  const craOwed = how => owed("cra-balance cra-relief", how,
+  const craOwed = how => owed("cra-balance cra-relief cra-remis", how,
     ["To set up payments or talk about hardship, call 1-888-863-8662.",
-      "Relief covers penalties and interest, not the amount itself."]);
+      "You can ask for relief from penalties and interest. Cancelling the amount itself is a separate, rare step called remission, for exceptional cases."]);
 
   route("FED", "ccb", "Canada child benefit and child disability benefit", "child-disability-benefit",
-    "ccb-dates ccb-keep cra-dates cra-balance cra-dd cra-moving cra-cheque cra-relief", {
+    "ccb-dates ccb-keep cra-dates cra-balance cra-dd cra-moving cra-cheque cra-relief cra-remis", {
       dates: "cra-dates",
       late: late("ccb-dates cra-cheque", "If it has not come, wait **5 business days** after the payment date, then call.",
         ["Call the CRA benefits line.", craCheque]),
       phones: craPhones,
-      paid: block("cra-dates", "Paid monthly."),
-      wrong: block("ccb-keep", "Payments stop if you do not do your taxes.",
+      paid: block("cra-dates ccb-dates", "Paid monthly.", "If your total for the year is less than $240, it comes as one payment in July."),
+      wrong: block("ccb-keep", "Payments stop if you do not do your taxes. File by April 30 every year, even with no income. A spouse or partner must file too.",
         "The amount can change with income, custody, marital status or your children’s ages."),
       overpaid: craOwed(["The CRA sends a notice. It may keep all or part of future child benefit payments, and other refunds and benefits."]),
-      report: block("ccb-keep", "Tell the CRA about changes to custody and your personal information."),
+      report: block("ccb-keep", "Tell the CRA right away if custody changes. Each parent has to tell them.", "Also tell them about changes to your personal information."),
       bank: craBank,
     });
 
   route("FED", "cgeb", "Canada Groceries and Essentials Benefit and workers benefit advance", "cwb-disability",
-    "cgeb-dates cra-dates cra-balance cra-dd cra-moving cra-cheque cra-relief", {
+    "cgeb-dates cra-dates cra-balance cra-dd cra-moving cra-cheque cra-relief cra-remis", {
       dates: "cra-dates",
       late: late("cgeb-dates cra-dates cra-cheque",
         "For these payments, wait **10 business days** after the payment date, then call.",
@@ -279,7 +282,7 @@
   route("AB", "aish-adap", "AISH and ADAP", "aish adap",
     "ab-dates ab-holiday ab-contact ab-is ab-over ab-report ab-guide ab-emerg", {
       dates: "ab-dates",
-      late: late("ab-contact ab-is ab-holiday", null, ["January 2027 money was paid early, on December 18, 2026.", "Call your AISH or ADAP worker, or Alberta Supports."], abReady),
+      late: late("ab-contact ab-is ab-holiday", null, ["Call your AISH or ADAP worker, or Alberta Supports.", "January 2027 money was paid early, on December 18, 2026."], abReady),
       phones: abSupports,
       paid: block("ab-dates ab-holiday",
         "Direct deposit: 4 business days before the first of the month. Cheques are mailed 6 business days before."),
@@ -288,6 +291,7 @@
         ["You get a Notice of Overpayment. The amount taken each month is usually 10% of the maximum or modified living allowance."],
         ["Ask for a lower amount if you are struggling to meet basic needs.",
           "You can ask in writing not to repay it, within 30 days of getting the notice. This is separate from an appeal.",
+          "If you challenge it first, you get another 30 days to ask, starting when you are told the panel’s decision. The same applies if you missed a hearing and are asked in writing to rebook it.",
           "It is not waived if it came from a back payment from another program, such as CPP."],
         { appeal: "aish-adap" }),
       report: block("ab-report", "Report changes to your worker as soon as possible. This includes moving, a hospital stay or leaving Alberta for more than 30 days."),
@@ -298,7 +302,7 @@
   route("AB", "ab-is", "Alberta Income Support", "ab-income-support",
     "ab-dates ab-holiday ab-is ab-contact ab-is-over ab-is-report ab-is-notice ab-emerg", {
       dates: "ab-dates",
-      late: late("ab-is ab-holiday", null, ["January 2027 money was paid early: direct deposit on December 22, 2026, cheques mailed on December 21.", "Call Alberta Supports or your worker."], abReady),
+      late: late("ab-is ab-holiday", null, ["Call Alberta Supports or your worker.", "January 2027 money was paid early: direct deposit on December 22, 2026, cheques mailed on December 21."], abReady),
       phones: abSupports,
       paid: block("ab-dates ab-holiday",
         "Direct deposit: 4 business days before the first of the month. Cheques are mailed 6 business days before."),
@@ -324,7 +328,7 @@
     "bc-dates bc-lost bc-access bc-recover bc-crisis bc-bank bc-report", {
       dates: "bc-dates",
       late: late("bc-lost bc-access",
-        "A lost or stolen cheque is not normally replaced until **2 business days** after cheque issue day. This can be waived if you would face hardship.",
+        "A lost or stolen cheque is not normally replaced until **2 business days** after cheque issue day, or after the day it should have reached you by mail. This can be waived if you would face hardship.",
         ["Call the ministry. Report a stolen cheque to police."],
         ["A police file number, if the cheque was stolen"]),
       phones: [tel("Ministry, Monday to Friday, 9 to 4 Pacific time", "1-866-866-0800", "bc-access")],
@@ -333,8 +337,12 @@
       overpaid: owed("bc-recover",
         ["Every overpayment is a debt, even if the ministry made the mistake. Usually $10 a month is taken back. It is $100 a month for an offence."],
         ["The ministry cannot take more than the set amount unless you ask."],
-        { appeal: "assistance", text: "The amount you owe cannot be appealed.", noDeadline: true }),
-      report: block("bc-report", "If you have changes to report, send the monthly report by the 5th of the next month."),
+        { appeal: "assistance", text: "You can ask the ministry to reconsider the debt. Ask right away. After that, the tribunal cannot change the amount.", limit: "Time limit listed to ask the ministry:" }),
+      report: block("bc-report", "Reports are due by the 5th of the next month.",
+        "Income assistance: report every month, even if nothing changed.",
+        "Disability assistance: report job income, WorkSafeBC and ICBC benefits every month, even if the amount is the same.",
+        "Persistent multiple barriers, or living in a special care facility: report job income every month.",
+        "Everyone: report other new or changed income, and any change in your situation."),
       bank: block("bc-bank", "Send a Direct Deposit Request form with a cheque marked VOID.", "Tell the ministry right away if your account changes."),
       emergency: block("bc-crisis", "A crisis supplement is a one-time payment for an unexpected need, to prevent imminent danger to health."),
     });
@@ -371,7 +379,7 @@
     "mb-eia mb-lost mb-resp mb-over mb-emerg mb-bank", {
       dates: "mb-eia",
       late: late("mb-eia mb-lost", null, ["Call the EIA Service Centre.",
-        "Report a lost or stolen cheque to police. A replacement needs a sworn statement. It can be held up to two weeks, with weekly food help."],
+        "Report a lost or stolen cheque to police. A replacement needs a sworn statement. It can be held up to two weeks. Food help, paid weekly, comes after that and needs the sworn statement."],
         ["A police report, if the cheque was lost or stolen"]),
       phones: [tel("EIA Service Centre", "204-948-2888", "mb-eia"), tel("Toll free", "1-855-944-8111", "mb-eia")],
       paid: block("mb-eia", "Benefits are not due until the 1st of the month. Missing documents can delay them."),
@@ -398,7 +406,8 @@
 
   const onPhones = source => [tel("Social Assistance Support Line (published for applications)", "1-888-999-1142", source), tel("Teletypewriter (TTY)", "1-800-387-5559", source)];
   const onOwed = (source, key) => owed(source,
-    ["You get a written notice. Usually 5% is taken from your payments. It can go up to 10%.",
+    ["You get a written notice. The amount taken is usually 5% of your “budgetary requirements”, and can go up to 10%.",
+      "That is the program’s figure for your monthly needs, before other income is taken off. So it can be more than 5% of what you receive.",
       "Back pay owed to you can all go to the debt."],
     ["Ask for a lower rate and show how it causes hardship."],
     { appeal: key, text: "You can appeal the amount owed and the repayment rate." });
@@ -489,9 +498,10 @@
   route("NB", "nb-assistance", "New Brunswick social assistance", "nb-social-assistance",
     "nb-pay nb-lost nb-over nb-bank nb-reg", {
       late: late("nb-bank nb-lost", null, ["Call your case manager or Social Development.",
-        "Report a lost or stolen cheque to police and get a file number.",
+        "Report a lost or stolen cheque to police and ask for a file number. If they refuse, you can still fill in the form without it.",
+        "The replacement form is filled in from the 5th working day after the cheque date. Everyone named on the cheque signs.",
         "Ask about an emergency voucher while you wait. It comes off the new cheque."],
-        ["A police file number, if a cheque was lost or stolen"]),
+        ["The police file number, if you were given one"]),
       phones: [tel("Social Development", "1-833-733-7835", "nb-bank")],
       paid: block("nb-pay", "Deposited on the 1st of the month, or the last working day before if that is a weekend or holiday."),
       wrong: block("nb-pay", "If monthly pay stubs are not in by the 21st, the case is held until they arrive."),
@@ -550,13 +560,14 @@
     report: block("pe-aas", "Tell your coordinator about any change."),
   });
 
-  route("NL", "nl-is", "Newfoundland and Labrador Income Support", "nl-income-support", "nl-faq nl-replace nl-over nl-regs", {
+  route("NL", "nl-is", "Newfoundland and Labrador Income Support", "nl-income-support", "nl-faq nl-replace nl-over nl-regs nl-paym", {
     late: late("nl-faq nl-replace",
-      "A missing cheque is not replaced until **5 days** after the cheque date. If it was paid to a landlord or another third party, **30 days**.",
-      ["Call, or email incomesupport@gov.nl.ca.", "You sign a form for the new cheque and move to direct deposit."],
+      "Tell them as soon as a cheque is missing. It is normally replaced **5 days** after the cheque date. If it was paid to a landlord or another third party, **30 days**.",
+      ["Call, or email incomesupport@gov.nl.ca.", "You sign a form for the new cheque and move to direct deposit.",
+        "If day 5 falls on a weekend, ask if a manager can approve it sooner."],
       ["The date and amount you expected"]),
     phones: [tel("Income Support", "1-877-729-7888", "nl-faq")],
-    paid: block("nl-faq", "Paid on the 1st and 16th of the month."),
+    paid: block("nl-faq nl-paym", "Normally paid on the 1st and 16th of the month.", "Regular cheques are dated the day before if that is a weekend or holiday."),
     wrong: block("nl-faq", "Amounts change when your needs or income change. Call for an explanation."),
     overpaid: owed("nl-over nl-faq",
       ["Usually 5% is taken from payments. An error by staff still has to be repaid.",
@@ -567,9 +578,9 @@
     bank: block("nl-replace", "Fill in the Request for Payment by Direct Deposit form."),
   });
 
-  route("NL", "nl-db", "Newfoundland and Labrador Disability Benefit", "nl-disability-benefit", "nl-db cra-dates cra-balance cra-dd cra-moving cra-cheque cra-relief", {
+  route("NL", "nl-db", "Newfoundland and Labrador Disability Benefit", "nl-disability-benefit", "nl-db cra-dates cra-balance cra-dd cra-moving cra-cheque cra-relief cra-remis", {
     dates: "cra-dates",
-    late: late("cra-dates cra-cheque", "Wait **10 working days** after the payment date, then call the CRA.", [craCheque]),
+    late: late("cra-dates cra-cheque", "Wait **10 working days** after the payment date, then call.", ["Call the CRA benefits line.", craCheque]),
     phones: craPhones,
     paid: block("nl-db", "Normally paid on the 25th of each month."),
     wrong: block("nl-db", "It can stop if you did not file your taxes, or filed late."),
@@ -640,12 +651,12 @@
     en: { late: "If it is late", over: "If you were overpaid", more: "More about your payments", ready: "Have ready",
       paid: "When it is paid", dates: "Official payment dates", wrong: "Why it can change", disagree: "If you disagree",
       bank: "Bank or address changes", report: "What to report", emergency: "If you cannot pay rent or buy food",
-      links: "Official pages", limit: "Time limit listed for appeals:", appeal: "See the appeal steps", cannot: "See what can be appealed",
+      links: "Official pages", limit: "Time limit listed for appeals:", appeal: "See the appeal steps",
       steps: "See the steps and help" },
     fr: { late: "Si le paiement est en retard", over: "Si on dit que vous avez trop reçu", more: "Plus sur vos paiements", ready: "À avoir sous la main",
       paid: "Quand c’est versé", dates: "Dates officielles de paiement", wrong: "Pourquoi le montant peut changer", disagree: "Si vous n’êtes pas d’accord",
       bank: "Changement de compte ou d’adresse", report: "Ce qu’il faut déclarer", emergency: "Si vous ne pouvez pas payer le loyer ou la nourriture",
-      links: "Pages officielles", limit: "Délai indiqué pour contester :", appeal: "Voir les démarches pour contester", cannot: "Voir ce qui peut être contesté",
+      links: "Pages officielles", limit: "Délai indiqué pour contester :", appeal: "Voir les démarches pour contester",
       steps: "Voir les démarches et l’aide" },
   };
 
@@ -655,8 +666,8 @@
     const d = r.overpaid.disagree;
     if (d.ask) return `<p>${esc(ASK[fr ? "fr" : "en"])}</p>`;
     const route = appeals.routes.find(x => x.key === d.appeal);
-    const limit = d.noDeadline || !route.first ? "" : `<p>${words.limit} ${esc(route.first.deadline)}</p>`;
-    return `${d.text ? `<p>${esc(d.text)}</p>` : ""}${limit}<p><a class="guide-link" href="/guides/appeals#topic-${d.appeal}" data-topic-open="appeals" data-topic-section="${d.appeal}">${d.noDeadline ? words.cannot : words.appeal}<span class="sr-only">: ${esc(r.name)}</span></a></p>`;
+    const limit = !route.first ? "" : `<p>${d.limit || words.limit} ${esc(route.first.deadline)}</p>`;
+    return `${d.text ? `<p>${esc(d.text)}</p>` : ""}${limit}<p><a class="guide-link" href="/guides/appeals#topic-${d.appeal}" data-topic-open="appeals" data-topic-section="${d.appeal}">${words.appeal}<span class="sr-only">: ${esc(r.name)}</span></a></p>`;
   }
 
   function cardHtml(r, link) {
@@ -679,7 +690,8 @@
     if (!r) return "";
     const fr = r.region === "QC";
     const p = r.phones[0];
-    const call = p ? phoneHtml(p, fr) : `<p>${esc(r.late.how[0])}</p>`;
+    // Who to call comes first: some published numbers are only application or intake lines.
+    const call = `<p>${line(r.late.how[0])}</p>${p ? phoneHtml(p, fr) : ""}`;
     return `<section class="guide-block pay-guide"><h2 class="guide-h">${t("guide.payments", uiLang)}</h2><div lang="${lang(r)}"><p>${waitHtml(r)}</p>${call}</div><p class="topic-cta"><a class="guide-link" href="/guides/payments#topic-${r.key}" data-open-topic="payments" data-topic-section="${r.key}">${t("payments.steps", uiLang)}</a></p></section>`;
   }
 

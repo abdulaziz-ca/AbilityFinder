@@ -6,6 +6,23 @@ Each entry: **Shipped** (commit + live version) · **Verified how** · **Decisio
 
 > Dates corrected 2026-10-16: earlier headings counted work sessions as days and ran ahead of the calendar. They now follow the real commit dates.
 
+## 2026-12-29 — Codex review of v264 to v268: 35 findings (`?v=269`)
+
+### Fixed
+- Appeals: the federal tribunal must receive an appeal within 90 days. AISH and ADAP need new evidence before you appeal. Added the
+  20-business-day limit for refused extra items (AADL), and how Newfoundland and Labrador law counts the 60 days.
+- Payments: the second window to ask not to repay AISH or ADAP, B.C.'s right to have a debt reconsidered, B.C. monthly reports, CPP student
+  forms, and what Ontario's 5% is based on. Guides now say who to call before showing an application or intake number.
+- B.C.: SAET no longer rules out children under six who have started school. The Disability Benefit no longer rules out children because
+  one answer was not ticked. SAET now names the right source for its old end date; v268 had credited the wrong B.C. document.
+- Halton Hills is now a town choice.
+- My applications and backup restore: focus and messages no longer get lost while appeal steps load.
+- Page change checks catch amounts swapped between rows in plain tables.
+
+### Not changed, on purpose
+- The B.C. Disability Benefit runs to the end of the month a youth turns 19. We still show it up to 18 only, because the next answer is
+  "19 to 59" and it would show a children's benefit to every B.C. adult. The guide states the full rule.
+
 ## 2026-12-29 — New guide: BC Children and Youth Disability Supplement (`?v=268`)
 
 ### Added
@@ -14,7 +31,7 @@ Each entry: **Shipped** (commit + live version) · **Verified how** · **Decisio
 - It shows as "almost" for BC families, because payments have not started. It is not counted in any money total.
 
 ### Fixed
-- Therapy funding (SAET): BC's March 2026 guide says it ends March 31, 2027, and its December 23 page says it will continue. We now show
+- Therapy funding (SAET): BC's October page said it would end March 31, 2027, and its December 23 page says it will continue. We now show
   both, and no longer mark it as ended on that date.
 - At Home medical: added that access to equipment and supplies will not change.
 

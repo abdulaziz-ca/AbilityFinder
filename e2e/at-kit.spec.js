@@ -27,8 +27,9 @@ for (const persona of personas) {
       // 2026-10-17 provincial sweep: income-tested provincial benefits added (kit reviewed).
       // 2026-12-29: Vancouver Leisure Access moved from ready to check. Its income limit
       // depends on family size and the Disability Tax Credit, which nobody is asked here.
-      // bc-child is 27 since 2026-12-29: the B.C. disability supplement was added.
-      'ab-self': [3, 23], 'bc-child': [5, 27], 'on-family': [6, 22],
+      // bc-child is 28 since 2026-12-29: the B.C. disability supplement was added, and SAET
+      // is no longer ruled out under six, because it can start at five or on school entry.
+      'ab-self': [3, 23], 'bc-child': [5, 28], 'on-family': [6, 22],
       'bc-self': [11, 24], 'no-matches': [0, 11], returning: [3, 23],
     };
     const [ready, almost] = counts[persona.id];

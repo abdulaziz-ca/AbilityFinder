@@ -204,7 +204,11 @@ function render(node, out, legacy = false, inHeading = false) {
     }
     if (!legacy && child.name === 'tr') {
       const cells = child.children.filter(c => c.name === 'td' || c.name === 'th');
-      if (cells.length > 1 && cells[0].name === 'th' && cells.slice(1).every(c => c.name === 'td')) {
+      // Many pages label rows with plain cells. Tables used for page layout are left alone:
+      // they hold headings, lists or other tables, or a long first cell.
+      const plain = cells.length > 1 && cells.every(c => c.name === 'td') && inline(cells[0]) && inline(cells[0]).length <= 120
+        && !findAll(child, n => /^(table|ul|ol|dl|h[1-6])$/.test(n.name)).length;
+      if (plain || cells.length > 1 && cells[0].name === 'th' && cells.slice(1).every(c => c.name === 'td')) {
         // Preserve column order and flatten nested paragraphs within each cell.
         out.push('\n', cells.map(inline).join(' '), '\n');
         continue;
