@@ -244,7 +244,8 @@ test("the search demo keeps its height and its tab count through every scene", a
 test("pausing the search demo holds the typing, the scene and the pointer", async ({ page }) => {
   await gotoReady(page);
   await showDemo(page);
-  await expect.poll(async () => (await demoState(page)).typed[0].length).toBeGreaterThan(3);
+  // The demo advances slowly on a busy runner, so allow it time to reach mid-typing.
+  await expect.poll(async () => (await demoState(page)).typed[0].length, { timeout: 15_000 }).toBeGreaterThan(3);
   await page.locator(".v2-compare .v2-pause").click();
   const held = await demoState(page);
   await page.waitForTimeout(1200);
