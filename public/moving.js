@@ -161,8 +161,12 @@
     ["qcpark", "SAAQ : vignette de stationnement (PDF)", "saaq.gouv.qc.ca/blob/saaq/documents/publications/vignette-stationnement-handicapees.pdf", "fr"],
     ["qclic", "SAAQ : permis d’ailleurs", "saaq.gouv.qc.ca/permis-conduire/permis-canadien-etranger", "fr"],
     ["qchlm", "OMHM : critères d’admissibilité", "www.omhm.qc.ca/fr/soumettre-une-demande/criteres-dadmissibilite", "fr"],
-    ["qcassist", "Québec : aide sociale (page not read)", "www.quebec.ca/famille-et-soutien-aux-personnes/programmes-assistance-sociale-aide-financiere/presentation-programmes-aide-financiere/programme-aide-sociale-programme-solidarite-sociale"],
-    ["qcramq", "RAMQ: health insurance (page not read)", "www.ramq.gouv.qc.ca/fr/citoyens/assurance-maladie/inscrire"],
+    ["qcassist", "Québec : aide sociale et solidarité sociale", "www.quebec.ca/famille-et-soutien-aux-personnes/programmes-assistance-sociale-aide-financiere/presentation-programmes-aide-financiere/programme-aide-sociale-programme-solidarite-sociale", "fr"],
+    ["qcbase", "Québec : revenu de base", "www.quebec.ca/famille-et-soutien-aux-personnes/programmes-assistance-sociale-aide-financiere/presentation-programmes-aide-financiere/programme-revenu-base", "fr"],
+    ["qclaw", "Québec : règlement sur l’aide aux personnes, article 20", "www.legisquebec.gouv.qc.ca/fr/document/rc/A-13.1.1%2C%20r.%201", "fr"],
+    ["qcramq", "RAMQ : conditions d’admissibilité", "www.ramq.gouv.qc.ca/fr/citoyens/assurance-maladie/connaitre-conditions-admissibilite", "fr"],
+    ["qcinscr", "RAMQ : s’inscrire à l’assurance maladie", "www.ramq.gouv.qc.ca/fr/citoyens/assurance-maladie/informations-inscription", "fr"],
+    ["qcmed", "RAMQ : assurance médicaments", "www.ramq.gouv.qc.ca/fr/citoyens/assurance-medicaments", "fr"],
   ]);
 
   const nbsd = "https://www2.gnb.ca/content/gnb/en/departments/";
@@ -200,12 +204,12 @@
   ]);
   add(peInfo, [
     ["pesa", "PEI Social Assistance", "social-development-and-seniors/social-assistance-program"],
-    ["peaas", "PEI AccessAbility Supports (page not read)", "social-development-and-seniors/accessability-supports"],
-    ["pecard", "PEI health card (page not read)", "health-pei/pei-health-card"],
-    ["pelic", "PEI driver’s licence exchange (page not read)", "transportation-and-infrastructure/exchanging-a-drivers-licence-from-another-jurisdiction"],
-    ["pehouse", "PEI Family Housing (page not read)", "housing-land-and-communities/family-housing-program"],
-    ["peautism", "PEI autism funding (page not read)", "education-and-early-years/autism-funding"],
+    ["peaas", "PEI AccessAbility Supports", "social-development-and-seniors/accessability-supports"],
+    ["pecard", "PEI: health card", "health-pei/pei-health-card"],
+    ["pelic", "PEI: driving with an out-of-province licence", "transportation-and-infrastructure/driving-with-an-out-of-province-license"],
+    ["peautism", "PEI: autism funding", "education-and-early-years/autism-funding"],
   ]);
+  add("https://www.princeedwardisland.ca/en/service/", [["pecardnew", "PEI: apply for a health card", "apply-for-pei-health-card"]]);
 
   const nl = "https://www.gov.nl.ca/";
   add(nl, [
@@ -302,9 +306,12 @@
       row("Allocation famille", "qcfam", ["Elle prend fin si vous quittez le Québec pour de bon.", "Appelez Retraite Québec dès que possible."]),
       row("Assurance maladie", "cha", "Jusqu’à trois mois après votre départ."),
       row("Assurance médicaments publique", "cha", "Elle prend fin le jour du départ."),
-      row("Aide sociale et solidarité sociale", "qcassist", ["Nous n’avons pas pu lire la page officielle.", "Demandez la date du dernier versement."]),
+      row("Aide sociale et solidarité sociale", "qcassist qclaw", ["Il faut habiter au Québec.", "La date du dernier versement n’est pas publiée. Demandez-la."], "Même sans déménager, une absence de plus de 7 jours de suite ou de plus de 15 jours dans un mois compte comme ne plus résider au Québec, sauf exceptions."),
     ], arrive: [
-      row("Assurance maladie", "cha", ["Inscrivez-vous à la RAMQ.", "Elle commence quand celle de votre ancienne province prend fin."]),
+      row("Aide sociale et solidarité sociale", "qcassist", ["Il faut habiter au Québec. Appelez le 1 877 767-8773.", "Pour la solidarité sociale, il faut un rapport médical."]),
+      row("Assurance maladie", "qcramq qcinscr", ["Inscrivez-vous à la RAMQ dès votre arrivée.", "Elle commence après un délai de 3 mois maximum.", "Votre ancienne province vous couvre pendant ce temps."]),
+      row("Assurance médicaments", "qcmed", ["Elle est obligatoire si vous vous établissez au Québec.", "Le régime public est pour les personnes sans accès à un régime privé."]),
+      onlyMore("Revenu de base", "qcbase", "Il faut en général 66 mois de solidarité sociale au cours des 72 derniers mois. Les mois de rente d’invalidité reçue en résidant au Québec comptent aussi."),
       row("Supplément pour enfant handicapé", "qcseh", "Il faut d’abord recevoir l’Allocation famille."),
       row("Rente d’invalidité", "qcrente", "La décision d’un autre organisme ne donne pas droit automatiquement à la rente du RRQ."),
       onlyMore("Vignette de stationnement", "qcpark", "Celle d’une autre province est reconnue pour les visiteurs si elle porte le symbole du fauteuil roulant."),
@@ -337,11 +344,13 @@
     ] },
     { code: "PE", name: "Prince Edward Island", leave: [
       row("Social Assistance", "pehand pereg", ["Report the move right away.", "It may be paid for the month you stop qualifying."]),
-      row("Pages not read", "peaas pecard", ["We could not read PEI’s pages on AccessAbility Supports and the health card.", "Ask when each one ends."]),
+      row("Health card", "pecard", ["You stay covered until your new province’s coverage starts, on the first day of the third month.", "Register in your new province within 30 days."]),
     ], arrive: [
       row("Social Assistance", "pesa pereg", ["Call 1-877-569-0546.", "Bring proof you live in PEI.", "Emergency help for up to one month is possible before approval."]),
-      row("Health card", "cha", "It starts on the first day of the third month after the month you arrive."),
-      row("Pages not read", "peaas pecard pelic pehouse peautism", ["We could not read PEI’s pages on AccessAbility Supports, the health card, driver’s licences, housing and autism.", "Ask them directly."]),
+      row("Health card", "pecardnew", ["Apply as soon as you arrive.", "It starts on the first day of the third month.", "Example: arrive July 4, covered October 1."], "Moving from another province? An Access PEI office can approve it the same day."),
+      row("AccessAbility Supports", "peaas", ["You need a PEI health number, so apply for the health card first.", "PEI does its own assessment.", "You must be under 65 when you apply."]),
+      onlyMore("Autism funding", "peautism", "School-age funding goes through AccessAbility Supports. Preschool funding starts with the Early Years Autism Service."),
+      licence("pelic", ["Your old licence works for up to four months after you become a resident.", "No written or road test if you come from another province."]),
     ] },
     { code: "NL", name: "Newfoundland and Labrador", leave: [
       row("Income Support", "nlres", ["It stops at the end of the pay period when you leave.", "Anything after that must be repaid."], "Leaving for a confirmed job: 30 more days may be paid."),
@@ -429,7 +438,6 @@
     "If funding for care or children’s programs moves with you.",
     "If a new province will replace equipment from the old one.",
     "How long you can use your old parking permit after a move, except Manitoba.",
-    "Quebec’s assistance and health insurance pages and several PEI pages could not be read. Ask them directly.",
   ];
 
   const topic = {
@@ -450,7 +458,7 @@
       { id: "federal", kind: "moving", heading: "What carries on across Canada", sources: sourcesFor(federal) },
       ...provinces.map(p => ({ id: p.code.toLowerCase(), kind: "moving", province: p.code, heading: p.name, sources: sourcesFor([...p.leave, ...p.arrive]) })),
       { id: "unclear", kind: "list", heading: "Not clear or not published", items: unclear,
-        sources: ["mbleave", "nlres", "mbpark", "qcassist", "qcramq", "peaas", "pecard"].map(id => pages[id]) },
+        sources: ["mbleave", "nlres", "mbpark"].map(id => pages[id]) },
     ],
   };
 

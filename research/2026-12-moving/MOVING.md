@@ -2,7 +2,7 @@
 
 One data source: `public/moving.js`. Each line below is a fact behind that page, with a short quote from the official page it was read on. `L` is leaving, `A` is arriving. Advice under "Before any move" is our own guidance, not an official rule.
 
-Not read: PEI's pages on AccessAbility Supports, the health card, driver's licences, housing and autism, and Quebec's assistance and health insurance pages. Automated visits were blocked; we did not work around that.
+The Quebec assistance, RAMQ, Quebec regulation and PEI pages were read in the owner's Chrome on December 29, 2026, because they block automated visits.
 
 ## Federal
 
@@ -111,6 +111,13 @@ Not read: PEI's pages on AccessAbility Supports, the health card, driver's licen
 
 ## Quebec
 
+- **L and A assistance** (residence): "résider au Québec" <https://www.quebec.ca/famille-et-soutien-aux-personnes/programmes-assistance-sociale-aide-financiere/presentation-programmes-aide-financiere/programme-aide-sociale-programme-solidarite-sociale>
+- **A solidarity** (medical): "doivent être constatés par un médecin dans un rapport médical" (same page)
+- **L assistance** (absence): "plus de 15 jours cumulatifs dans un mois de calendrier ou plus de 7 jours consécutifs dans ce mois n'est pas considéré résider" <https://www.legisquebec.gouv.qc.ca/fr/document/rc/A-13.1.1%2C%20r.%201> (section 20; exceptions in 21 and 22)
+- **A health** (start): "votre couverture commence après un délai de 3 mois maximum" <https://www.ramq.gouv.qc.ca/fr/citoyens/assurance-maladie/connaitre-conditions-admissibilite>
+- **A health** (apply): "Dès votre arrivée au Québec, vous pouvez vous inscrire" <https://www.ramq.gouv.qc.ca/fr/citoyens/assurance-maladie/informations-inscription>
+- **A drugs** (duty): "Toute personne établie au Québec de façon permanente doit être couverte par une assurance médicaments." <https://www.ramq.gouv.qc.ca/fr/citoyens/assurance-medicaments>
+- **A basic income** (months): "pendant au moins 66 mois (5 ans et demi) au cours des 72 derniers mois" <https://www.quebec.ca/famille-et-soutien-aux-personnes/programmes-assistance-sociale-aide-financiere/presentation-programmes-aide-financiere/programme-revenu-base>
 - **L Allocation famille** (end): "Si vous quittez définitivement le Québec" <https://www.retraitequebec.gouv.qc.ca/fr/citoyens/enfants/allocation-famille/famille-quitte-quebec>
 - **L health and drugs** (end): "their eligibility for the Quebec drug plan ends on the day of their departure." <https://www.canada.ca/en/health-canada/services/publications/health-system-services/canada-health-act-annual-report-2024-2025.html>
 - **A health** (start): "when they cease to be entitled to benefits from their province of origin" <https://www.canada.ca/en/health-canada/services/publications/health-system-services/canada-health-act-annual-report-2024-2025.html>
@@ -145,6 +152,12 @@ Not read: PEI's pages on AccessAbility Supports, the health card, driver's licen
 
 ## Prince Edward Island
 
+- **L health** (end): "until the first day of the third month when you become eligible for coverage in your new province" <https://www.princeedwardisland.ca/en/information/health-pei/pei-health-card>
+- **L health** (register): "register in your new province of residence within 30 days of moving" (same page)
+- **A health** (start): "if you arrive on July 4, coverage will begin on October 1" <https://www.princeedwardisland.ca/en/service/apply-for-pei-health-card>
+- **A AccessAbility** (who): "A PEI resident with a provincial health number." and "Under the age of 65 at the time of application." <https://www.princeedwardisland.ca/en/information/social-development-and-seniors/accessability-supports>
+- **A autism** (school age): "available through the AccessAbility Supports program" <https://www.princeedwardisland.ca/en/information/education-and-early-years/autism-funding>
+- **A licence** (time): "for up to four months after they become a resident of the Province" <https://www.princeedwardisland.ca/en/information/transportation-and-infrastructure/driving-with-an-out-of-province-license>
 - **L assistance** (report): "Report all changes in your finances or living situation right away." <https://www.princeedwardisland.ca/sites/default/files/publications/dpcec-3265_social_assistance_handbook_2022_-_5.5x8.5_-_digital.pdf>
 - **L assistance** (last month): "be paid for the month in which an applicant ceased to be eligible" <https://www.princeedwardisland.ca/sites/default/files/legislation/s04-3g-social_assistance_act_regulations.pdf>
 - **A assistance** (phone): "call the social assistance screening line toll-free at 1-877-569-0546." <https://www.princeedwardisland.ca/en/information/social-development-and-seniors/social-assistance-program>

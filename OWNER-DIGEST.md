@@ -6,6 +6,13 @@ Each entry: **Shipped** (commit + live version) · **Verified how** · **Decisio
 
 > Dates corrected 2026-10-16: earlier headings counted work sessions as days and ran ahead of the calendar. They now follow the real commit dates.
 
+## 2026-12-29 — Quebec and PEI added to the moving guide (`?v=272`)
+
+- The Quebec and PEI pages that blocked automated visits were read in your Chrome. No page asked for a check.
+- Quebec now covers assistance, health insurance, drug insurance and basic income. PEI now covers the health card both ways, AccessAbility Supports, autism funding and the driver's licence.
+- Still not published: the last assistance payment date in both provinces.
+- Codex review still owed for v271 and v272.
+
 ## 2026-12-29 — Moving to another province (`?v=271`)
 
 - New guide at `/guides/moving`: pick the province you are leaving and the one you are moving to, and get one short plan (before you leave, when you get there, what carries on). All ten provinces are also listed in full.
