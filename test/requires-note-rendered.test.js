@@ -49,8 +49,9 @@ test("requiresNote stays populated, rendered, searchable, and present in generat
     assert.ok(fs.existsSync(guidePath), `Missing guide for ${benefit.id}: ${guidePath}`);
 
     const guideHtml = fs.readFileSync(guidePath, "utf8");
-    if (guideHtml.includes("What you must meet")) foundHeading = true;
-    const normalizedGuide = clean(unescapeGuideHtml(guideHtml));
+    if (guideHtml.includes("Who can get it")) foundHeading = true;
+    // A "Label: text" item shows its label in bold; the words are what count.
+    const normalizedGuide = clean(unescapeGuideHtml(guideHtml.replace(/<strong class="g-lab">([^<]*)<\/strong>/g, "$1")));
 
     // A record may express its eligibility either as prose (`requiresNote`) or as
     // a structured list (`eligibility.items`). Whichever form it uses, the
@@ -90,5 +91,5 @@ test("requiresNote stays populated, rendered, searchable, and present in generat
     }
   }
 
-  assert.ok(foundHeading, 'Expected "What you must meet" in at least one generated guide page');
+  assert.ok(foundHeading, 'Expected "Who can get it" in at least one generated guide page');
 });

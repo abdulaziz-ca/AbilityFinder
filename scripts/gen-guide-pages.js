@@ -6,7 +6,7 @@ const vm = require("vm");
 const { programStatus } = require("../public/programStatus.js");
 const { t } = require("../public/i18n.js");
 const { TOPICS, renderSections } = require("../public/topics.js");
-const { docHelpHtml } = require("../public/topicIndex.js");
+const { docHelpHtml, ui, movingLinkHtml, helpingLinkHtml } = require("../public/topicIndex.js");
 const appeals = require("../public/appeals.js");
 const payments = require("../public/payments.js");
 const moving = require("../public/moving.js");
@@ -71,6 +71,12 @@ const freshnessConstants = ["DATA_VERIFIED_MONTH", "STALE_MONTHS", "MONTHS_EN"]
 const freshnessFunction = appSource.match(/function verifiedFor\(b\) \{[\s\S]*?\n\}/)?.[0];
 if (freshnessConstants.some(x => !x) || !freshnessFunction) throw new Error("Missing app freshness helper");
 vm.runInContext(freshnessConstants.join("\n") + "\n" + freshnessFunction + "\nglobalThis.guideFreshness = verifiedFor;", ctx);
+// The app's own list, row and link helpers, so both surfaces split a list the same way.
+for (const name of ["guideItem", "guideList", "guideInside", "guideAction"]) {
+  const source = appSource.match(new RegExp(`^function ${name}\\([^]*?\\n\\}`, "m"))?.[0];
+  if (!source) throw new Error(`Missing app guide helper ${name}`);
+  vm.runInContext(`${source}\nglobalThis.${name} = ${name};`, ctx);
+}
 const bcEnabledMatch = /^const BC_ENABLED = (true|false);\s*$/m.exec(appSource);
 if (!bcEnabledMatch) {
   throw new Error("gen:guides — could not find literal const BC_ENABLED = true/false in public/app.js");
@@ -287,19 +293,13 @@ const renewing = (b, L) => {
   const lang = L.html.slice(0, 2);
   const [year, month] = rule.verified.split("-").map(Number);
   const checked = new Intl.DateTimeFormat(L.html === "en" ? "en-CA" : L.html, { month: "long", year: "numeric" }).format(new Date(year, month - 1, 1));
-  return `<section class="guide-block renew-guide"><h2 class="guide-h">${t("renew.guideTitle", lang)}</h2><ul class="guide-list">${rule.steps.map((line) => `<li>${esc(line)}</li>`).join("")}</ul>${rule.official ? `<p class="detail-about">${esc(rule.official)}</p>` : ""}<p class="detail-about"><a class="guide-link" href="${esc(rule.source)}" rel="noopener">${t("renew.source", lang)}</a> · ${esc(t("renew.checked", lang).replace("{month}", checked))}</p></section>`;
+  return `<div class="renew-guide"><ul class="guide-list">${rule.steps.map((line) => `<li>${esc(line)}</li>`).join("")}</ul>${rule.official ? `<p class="detail-about">${esc(rule.official)}</p>` : ""}<p class="detail-about"><a class="guide-link" href="${esc(rule.source)}" rel="noopener">${t("renew.source", lang)}</a> · ${esc(t("renew.checked", lang).replace("{month}", checked))}</p></div>`;
 };
 
-const list = (title, items, ordered = false, cls = "") => {
-  if (!Array.isArray(items) || !items.length) return "";
-  const tag = ordered ? "ol" : "ul";
-  return `<section class="guide-block">
+const section = (title, html, cls = "") => html ? `<section class="guide-block${cls ? ` ${cls}` : ""}">
 <h2 class="guide-h">${esc(title)}</h2>
-<${tag} class="guide-list${cls ? ` ${cls}` : ""}">
-${items.map((x) => `  <li>${esc(x)}</li>`).join("\n")}
-</${tag}>
-</section>`;
-};
+${html}
+</section>` : "";
 
 function head({ title, desc, canonical }) {
   return `  <head>
@@ -392,10 +392,64 @@ function benefitPage(b) {
   const detail = b.detail || {};
   const meta = benefitMeta[b.id] || {};
   const L = labelsFor(b);
+  const lang = L.html.slice(0, 2);
+  const tr = (key) => t(key, lang);
   const guideLimit = `<p class="detail-about guide-limit"><strong>${L.limitLead}</strong> ${L.limitBody}</p>`;
   const difficulty = meta.difficulty <= 2 ? L.easy : meta.difficulty === 3 ? L.medium : meta.difficulty ? L.hard : "";
+  const level = meta.difficulty <= 2 ? "easy" : meta.difficulty === 3 ? "med" : "hard";
   const steps = Array.isArray(detail.steps) && detail.steps.length ? detail.steps : L.steps;
   const links = officialLinks(b);
+  const has = (items) => Array.isArray(items) && items.length;
+  const list = (items, cls = "", more = "g2.showMore", escape = esc) => ctx.guideList(items, { cls, esc: escape, more: tr(more) });
+
+  const facts = [
+    b.amount ? [tr("g2.howMuch"), `<p class="detail-amount">${esc(b.amount)}</p>`] : null,
+    detail.time || meta.wait ? [tr("g2.howLong"), `<p>${esc(detail.time || meta.wait)}</p>`] : null,
+    difficulty || meta.effort ? [tr("g2.effort"), `${difficulty ? `<p class="fact-diff ${level}">${esc(difficulty)}</p>` : ""}${meta.effort ? `<p>${esc(meta.effort)}</p>` : ""}`] : null,
+  ].filter(Boolean);
+
+  const what = has(detail.aboutList && detail.aboutList.items)
+    ? `${detail.aboutList.lead ? `<p class="detail-about">${esc(detail.aboutList.lead)}</p>` : ""}${list(detail.aboutList.items, "", "g2.showMore", escWithLinks)}`
+    : detail.about ? `<p class="detail-about">${esc(detail.about)}</p>` : "";
+  const rules = has(b.eligibility && b.eligibility.items) ? b.eligibility : null;
+  const note = rules && rules.note;
+  const who = rules
+    ? `<p class="eligibility-lead">${rules.mode === "any" ? L.mustAny : L.mustAll}</p>${list(rules.items, "", "g2.moreConditions")}${note ? (note.items ? `<p class="eligibility-lead">${esc(note.lead)}</p>${list(note.items, "", "g2.moreConditions")}<p class="detail-about eligibility-note">${esc(note.after)}</p>` : `<p class="detail-about eligibility-note">${esc(note)}</p>`) : ""}${guideLimit}`
+    : b.requiresNote ? `<p class="detail-about">${esc(b.requiresNote)}</p>${guideLimit}` : "";
+  const tiers = has(b.amountTiers && b.amountTiers.rows)
+    ? section(b.amountTiers.caption || L.tiers, `<div class="tier-scroll"><table class="amount-tiers"><thead><tr>${b.amountTiers.headers.map((h) => `<th scope="col">${esc(h)}</th>`).join("")}</tr></thead><tbody>${b.amountTiers.rows.map((row) => `<tr>${row.map((cell) => `<td>${esc(cell)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`, "guide-tiers")
+    : "";
+  const covers = has(detail.coversList && detail.coversList.items)
+    ? section(L.covers, `${detail.coversList.lead ? `<p class="eligibility-lead">${esc(detail.coversList.lead)}</p>` : ""}${list(detail.coversList.items)}`)
+    : "";
+  const docs = has(detail.documents)
+    ? section(L.need, `${list(detail.documents, "doc-list")}\n${docHelpHtml(b.id, { lang: b.lang, linkClass: "guide-link" })}`)
+    : "";
+
+  const row = (key, title, body, { hint = "", cls = "" } = {}) => body ? ui.more({ title: esc(title), hint: esc(hint), body, cls: `g-row g-${key}${cls ? ` ${cls}` : ""}` }) : "";
+  const appeal = appeals.byId[b.id] ? `<div class="appeal-guide">${ctx.guideInside(appeals, b.id, lang, t)}</div>` : "";
+  const payment = payments.byId[b.id] ? `<div class="pay-guide">${ctx.guideInside(payments, b.id, lang, t)}</div>` : "";
+  const helpOptions = { province: helpProvinceOf(b), orgs: ctx.__HELP, t, lang, today: buildDay, linkClass: "guide-link" };
+  const help = freeHelp.guideBody ? freeHelp.guideBody(b, helpOptions)
+    : freeHelp.sectionHtml(b, helpOptions).replace(/^<details[^>]*><summary>[^<]*<\/summary>/, "").replace(/<\/details>$/, "");
+  const topicRows = [
+    ...TOPICS.filter((topic) => topic.guideLinks.includes(b.id)).map((topic) => ui.action({ href: `/guides/${topic.id}${topic.anchors?.[b.id] ? `#topic-${topic.anchors[b.id]}` : ""}`, title: esc(topic.linkText[b.lang === "fr" ? "fr" : "en"]) }).replace("<li>", '<li class="topic-cta">')),
+    ctx.guideAction(movingLinkHtml(b.id, lang, t), "move", ui),
+    ctx.guideAction(helpingLinkHtml(b.id, lang, t), "person", ui),
+  ].filter(Boolean);
+  const terms = glossaryTermsFor(b);
+  const more = [
+    has(detail.tips) ? row("tips", tr("g2.tips"), list(detail.tips, "tip-list"), { hint: tr("g2.nTips").replace("{n}", detail.tips.length) }) : "",
+    benefitRenewals[b.id] ? row("renew", tr("g2.renew"), renewing(b, L)) : "",
+    row("denied", tr("g2.denied"), appeal),
+    row("pay", tr("g2.pay"), payment),
+    row("help", tr("g2.freeHelp"), help, { cls: "free-help" }),
+    topicRows.length ? row("related", tr("g2.related"), ui.actions(topicRows), { hint: tr(topicRows.length === 1 ? "g2.nLink" : "g2.nLinks").replace("{n}", topicRows.length) }) : "",
+    terms.length ? row("abbr", L.abbr, `<dl class="glossary-list">${terms.map(([a, e]) => `<div><dt><abbr title="${esc(e)}">${esc(a)}</abbr></dt><dd>${esc(e)}</dd></div>`).join("")}</dl>`, { cls: "guide-glossary" }) : "",
+    detail.phone ? row("phone", L.phone, `<p>${esc(detail.phone)}</p>`) : "",
+  ].filter(Boolean).join("\n");
+
+  const primary = links[0];
   return `<!DOCTYPE html>
 <html lang="${L.html}">
 ${head({ title: `${b.name} — AbilityFinder`, desc, canonical })}
@@ -406,49 +460,36 @@ ${header(L)}
         <header class="detail-hero">
           <p class="eyebrow">${esc(L.level(b.level))} · ${esc(L.category(b.category))}</p>
           <h1 class="detail-title">${esc(b.name)}</h1>
-          ${guideStatus(b, L.html.slice(0, 2))}
+          ${guideStatus(b, lang)}
           <p class="detail-lede">${esc(b.summary)}</p>
         </header>
         ${(() => { const N = ctx.__NOTICES || {}; const n = benefitIsManitoba(b) ? N.MB : benefitIsQuebec(b) && N.QC ? (N.QC.fr || N.QC) : null; return n ? `<div class="callout province-notice" role="note"><div><b>${esc(n.title)}</b><p>${esc(n.lede)}</p><ul>${n.items.map((it) => `<li>${esc(it)}</li>`).join("")}</ul></div></div>` : ""; })()}
-        <div class="detail-body">
+        <div class="detail-body g2">
           <div class="detail-main">
-            ${detail.aboutList && detail.aboutList.items && detail.aboutList.items.length
-              ? `<section class="guide-block"><h2 class="guide-h">${L.whatItIs}</h2>${detail.aboutList.lead ? `<p class="detail-about">${esc(detail.aboutList.lead)}</p>` : ""}<ul class="eligibility-list">${detail.aboutList.items.map((it) => `<li>${escWithLinks(it)}</li>`).join("")}</ul></section>`
-              : detail.about ? `<section class="guide-block"><h2 class="guide-h">${L.whatItIs}</h2><p class="detail-about">${esc(detail.about)}</p></section>` : ""}
-            ${b.note ? `<section class="guide-block"><h2 class="guide-h">${L.goodToKnow}</h2><p class="detail-about">${esc(b.note)}</p></section>` : ""}
-            ${b.eligibility && b.eligibility.items && b.eligibility.items.length
-              ? `<section class="guide-block"><h2 class="guide-h">${L.mustMeet}</h2><p class="eligibility-lead">${b.eligibility.mode === "any" ? L.mustAny : L.mustAll}</p><ul class="eligibility-list">${b.eligibility.items.map((it) => `<li>${esc(it)}</li>`).join("")}</ul>${b.eligibility.note ? (b.eligibility.note.items ? `<p class="eligibility-lead">${esc(b.eligibility.note.lead)}</p><ul class="eligibility-list">${b.eligibility.note.items.map((it) => `<li>${esc(it)}</li>`).join("")}</ul><p class="detail-about eligibility-note">${esc(b.eligibility.note.after)}</p>` : `<p class="detail-about eligibility-note">${esc(b.eligibility.note)}</p>`) : ""}${guideLimit}</section>`
-              : b.requiresNote ? `<section class="guide-block"><h2 class="guide-h">${L.mustMeet}</h2><p class="detail-about">${esc(b.requiresNote)}</p>${guideLimit}</section>` : guideLimit}
-${TOPICS.filter((topic) => topic.guideLinks.includes(b.id)).map((topic) => `            <p class="topic-cta"><a class="guide-link" href="/guides/${topic.id}${topic.anchors?.[b.id] ? `#topic-${topic.anchors[b.id]}` : ""}">${esc(topic.linkText[b.lang === "fr" ? "fr" : "en"])}</a></p>\n`).join("")}            ${b.amount ? `<section class="guide-block"><h2 class="guide-h">${L.amount}</h2><p class="detail-amount">${esc(b.amount)}</p></section>` : ""}
-            ${b.amountTiers && b.amountTiers.rows && b.amountTiers.rows.length ? `<section class="guide-block"><h2 class="guide-h">${esc(b.amountTiers.caption || L.tiers)}</h2><div class="tier-scroll"><table class="amount-tiers"><thead><tr>${b.amountTiers.headers.map((h) => `<th scope="col">${esc(h)}</th>`).join("")}</tr></thead><tbody>${b.amountTiers.rows.map((row) => `<tr>${row.map((cell) => `<td>${esc(cell)}</td>`).join("")}</tr>`).join("")}</tbody></table></div></section>` : ""}
-            ${difficulty || meta.effort || (meta.wait && !detail.time) ? `<section class="guide-block"><h2 class="guide-h">${L.glance}</h2><dl class="guide-list">${difficulty ? `<div><dt>${L.difficulty}</dt><dd>${esc(difficulty)}</dd></div>` : ""}${meta.effort ? `<div><dt>${L.application}</dt><dd>${esc(meta.effort)}</dd></div>` : ""}${meta.wait && !detail.time ? `<div><dt>${L.howLong}</dt><dd>${esc(meta.wait)}</dd></div>` : ""}</dl></section>` : ""}
-            ${detail.coversList && detail.coversList.items && detail.coversList.items.length ? `<section class="guide-block"><h2 class="guide-h">${L.covers}</h2>${detail.coversList.lead ? `<p class="eligibility-lead">${esc(detail.coversList.lead)}</p>` : ""}<ul class="eligibility-list">${detail.coversList.items.map((it) => `<li>${esc(it)}</li>`).join("")}</ul></section>` : ""}
+            ${facts.length ? `<dl class="g-facts">${facts.map(([k, val]) => `<div><dt>${esc(k)}</dt><dd>${val}</dd></div>`).join("")}</dl>` : ""}
+            <div class="g-phone"><a class="apply g-primary" href="${esc(primary.url)}">${esc(primary.label)}</a></div>
+            ${b.note ? `<div class="g-note"><p class="g-note-t">${L.goodToKnow}</p><p>${esc(b.note)}</p></div>` : ""}
+            ${section(tr("g2.what"), what)}
+            ${who ? section(tr("g2.who"), who) : guideLimit}
+            ${tiers}
+            ${covers}
             ${staticDates(b, L)}
-            ${renewing(b, L)}
-            ${list(L.how, steps, true)}
-            ${list(L.need, detail.documents, false, "doc-list")}
-            ${detail.documents && detail.documents.length ? docHelpHtml(b.id, { lang: b.lang, linkClass: "guide-link" }) : ""}
-            ${list(L.tips, detail.tips, false, "tip-list")}
-            ${appeals.guideHtml(b.id, L.html.slice(0, 2), t)}
-            ${payments.guideHtml(b.id, L.html.slice(0, 2), t)}
-            ${moving.guideHtml(b.id, L.html.slice(0, 2), t)}
-            ${helping.guideHtml(b.id, L.html.slice(0, 2), t)}
-            ${freeHelp.sectionHtml(b, { province: helpProvinceOf(b), orgs: ctx.__HELP, t, lang: L.html.slice(0, 2), today: buildDay, linkClass: "guide-link" })}
-            ${detail.time ? `<section class="guide-block"><h2 class="guide-h">${L.timing}</h2><p class="detail-about">${esc(detail.time)}</p></section>` : ""}
-            ${(() => { const terms = glossaryTermsFor(b); return terms.length ? `<section class="guide-block"><h2 class="guide-h">${L.abbr}</h2><dl class="guide-list">${terms.map(([a, e]) => `<div><dt><abbr title="${esc(e)}">${esc(a)}</abbr></dt><dd>${esc(e)}</dd></div>`).join("")}</dl></section>` : ""; })()}
-            ${detail.phone ? `<section class="guide-block"><h2 class="guide-h">${L.phone}</h2><p class="detail-about">${esc(detail.phone)}</p></section>` : ""}
+            ${section(L.how, `<ol class="g-steps">${steps.map((x) => `<li>${esc(x)}</li>`).join("\n")}</ol>`)}
+            ${docs}
+            ${more ? `<section class="g-more"><h2 class="guide-h">${esc(tr("g2.details"))}</h2>\n${more}\n</section>` : ""}
           </div>
           <aside class="detail-side">
             <div class="side-card">
             <span class="side-status maybe">${L.confirm}</span>
+            <a class="apply g-primary guide-link" href="${esc(primary.url)}">${esc(primary.label)}</a>
             <div class="side-next"><h2>${L.nextH}</h2><p>${L.nextP}</p></div>
-            <ul class="guide-list">
-${links.map((x) => `              <li><a class="guide-link" href="${esc(x.url)}">${esc(x.label)}</a></li>`).join("\n")}
+            <ul class="g-links">
+${links.slice(1).map((x) => `              <li><a class="source-link guide-link" href="${esc(x.url)}">${esc(x.label)}</a></li>`).join("\n")}
+              <li><a class="source-link guide-fix-link" href="https://abilityfinder.ca/?fix=${esc(b.id)}">${L.suggestFix}</a></li>
             </ul>
             <p class="side-foot"><span class="verified">${esc(L.verified(ctx.guideFreshness(b).wording))}</span></p>
             <p class="detail-foot">${L.foot}</p>
-            <p class="guide-fix"><a class="guide-fix-link" href="https://abilityfinder.ca/?fix=${esc(b.id)}">${L.suggestFix}</a></p>
-            <p><a class="btn btn-primary" href="https://abilityfinder.ca/">${L.cta}</a></p>
+            <p class="g-start"><a class="k-btn" href="https://abilityfinder.ca/">${L.cta}</a></p>
             </div>
           </aside>
         </div>

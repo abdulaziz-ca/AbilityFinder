@@ -4089,7 +4089,7 @@ function applyLabel(b) {
 function glossaryBlock(b) {
   const terms = typeof glossaryTermsFor === "function" ? glossaryTermsFor(b) : [];
   if (!terms.length) return "";
-  return `<details class="guide-block guide-glossary" lang="en"><summary><h2 class="guide-h">Abbreviations on this page</h2></summary><dl class="glossary-list">${terms.map(([a, e]) => `<div><dt><abbr title="${reqEscape(e)}">${reqEscape(a)}</abbr></dt><dd>${reqEscape(e)}</dd></div>`).join("")}</dl></details>`;
+  return guideRow(b, "abbr", "Abbreviations on this page", `<dl class="glossary-list">${terms.map(([a, e]) => `<div><dt><abbr title="${reqEscape(e)}">${reqEscape(a)}</abbr></dt><dd>${reqEscape(e)}</dd></div>`).join("")}</dl>`, { cls: "guide-glossary" }).replace("<details ", '<details lang="en" ');
 }
 
 function statusFor(id, now = new Date()) {
@@ -4807,7 +4807,8 @@ function splitSentences(text) {
 function buildTtsUnits() {
   ttsUnits = [];
   const sel = "#app h1, #app h2, #app h3, #app p, #app li, #app .amount, #app .step-kicker, #app .eyebrow, #app .group-title";
-  const els = [...document.querySelectorAll(sel)].filter((el) => el.offsetParent !== null && !el.closest('[aria-hidden="true"]') && el.textContent.trim());
+  const shut = (el) => { const box = el.closest("details:not([open])"); return !!box && !el.closest("summary"); };
+  const els = [...document.querySelectorAll(sel)].filter((el) => el.offsetParent !== null && !shut(el) && !el.closest('[aria-hidden="true"]') && el.textContent.trim());
   els.forEach((el) => {
     // wrap plain-text blocks into sentence spans so each can be highlighted
     if (el.children.length === 0) {
@@ -5230,8 +5231,10 @@ function focusGuideSection(section) {
     : section === "help" ? document.querySelector(".detail .doc-help summary")
     : document.querySelector(`.detail .free-help [data-fh="${section}"] h3`);
   if (!target) return;
-  const box = target.closest("details");
-  if (box) box.open = true;
+  for (let box = target.closest("details"); box; box = box.parentElement.closest("details")) {
+    box.open = true;
+    if (box.dataset.row) guideRowState.set(box.dataset.row, true);
+  }
   if (!target.matches("summary")) target.tabIndex = -1;
   target.focus({ preventScroll: true });
   target.scrollIntoView({ block: section === "help" ? "center" : "start" });
@@ -5294,23 +5297,23 @@ let v2TocCleanup = null;
 function v2GuideToc(app) {
   const main = app.querySelector(".detail-main"), side = app.querySelector(".detail-side");
   if (!main || !side || side.querySelector(".v2-toc")) return;
-  const heads = [...main.querySelectorAll(":scope > .guide-block > .guide-h, :scope > section > .guide-h")];
-  v2BuildToc(heads, side, side.querySelector(".side-actions .apply"));
+  const heads = [...main.querySelectorAll(":scope > section > .guide-h, :scope > .dates-to-know h2")];
+  v2BuildToc(heads, side);
 }
 /* Info pages (about, privacy, coverage…): the same "On this page" list beside the sections. */
 function v2InfoToc(app) {
   const page = app.querySelector("section.legal");
   if (!page || page.querySelector(".v2-toc")) return;
   const heads = [...page.querySelectorAll(":scope > .legal-block > h2")];
-  if (v2BuildToc(heads, page, null)) page.classList.add("has-toc");
+  if (v2BuildToc(heads, page)) page.classList.add("has-toc");
 }
-function v2BuildToc(heads, side, apply) {
+function v2BuildToc(heads, side) {
   if (heads.length < 3) return false;
   const nav = document.createElement("nav");
   nav.className = "v2-toc"; nav.setAttribute("aria-label", t("l2g.toc"));
   // Unique ids (another element may already use a short one); links resolve through `heads`, not by id lookup.
   heads.forEach((h, i) => { if (!h.id) { let id = `af-guide-sec-${i + 1}`, n = 1; while (document.getElementById(id)) id = `af-guide-sec-${i + 1}-${++n}`; h.id = id; } });
-  nav.innerHTML = `<p>${t("l2g.toc")}</p><ol>${heads.map((h) => `<li><a href="#${h.id}">${reqEscape(h.textContent.trim())}</a></li>`).join("")}</ol>${apply ? `<a class="v2-toc-apply" href="${reqEscape(apply.href)}" target="_blank" rel="noopener noreferrer" data-ext>${reqEscape(apply.textContent.trim())} ${icon("external")}</a>` : ""}`;
+  nav.innerHTML = `<p>${t("l2g.toc")}</p><ol>${heads.map((h) => `<li><a href="#${h.id}">${reqEscape(h.textContent.trim())}</a></li>`).join("")}</ol>`;
   side.appendChild(nav);
   const links = [...nav.querySelectorAll("ol a")];
   links.forEach((a, i) => a.addEventListener("click", (e) => {
@@ -8990,7 +8993,7 @@ function renderBenefitDates(benefits, options = {}) {
       const action = benefitDateCalendarEligible(entry) && !options.noCalendar
         ? `<button class="tool-btn date-calendar" type="button" data-date-program="${reqEscape(b.id)}" data-date-index="${index}" aria-label="${reqEscape(t("dates.addLabel").replace("{name}", b.name).replace("{date}", LANG === "fr" ? appsDay(entry.date) : entry.label.toLowerCase()))}">${icon("clock")}${t("dates.add")}</button>`
         : `<p class="date-not-final">${t("dates.notFinal")}</p>`;
-      return `<li><p class="date-when">${reqEscape(formatBenefitDate(entry))}</p><h3${A}>${reqEscape(entry.label)}${expected}</h3><p><span${A}>${reqEscape(b.name)}</span> — ${guideLink(b)}</p><p${A}>${reqEscape(entry.text)}</p>${action}</li>`;
+      return `<li><p class="date-when">${reqEscape(formatBenefitDate(entry))}</p><h3${A}>${reqEscape(entry.label)}${expected}</h3>${options.inGuide ? "" : `<p><span${A}>${reqEscape(b.name)}</span> — ${guideLink(b)}</p>`}<p${A}>${reqEscape(entry.text)}</p>${action}</li>`;
     }).join("")}</ul></div>
   </section>`;
 }
@@ -9315,12 +9318,12 @@ if (typeof document !== "undefined" && document.addEventListener) {
 }
 
 /* The compact "Help with this" expander under a guide. */
-function freeHelpSection(b) {
+/* The inside of the guide's "Free help near you" row. */
+function freeHelpBody(b) {
   if (typeof AbilityFinderFreeHelp === "undefined" || typeof HELP_ORGS === "undefined") return "";
-  return AbilityFinderFreeHelp.sectionHtml(b, {
-    province: benefitProvince(b) || answers.province || null, orgs: HELP_ORGS, t, lang: LANG, today: isoToday(),
-    open: ["gathering", "denied"].includes(progress[b.id]), app: true,
-  });
+  const options = { province: benefitProvince(b) || answers.province || null, orgs: HELP_ORGS, t, lang: LANG, today: isoToday(), app: true };
+  if (AbilityFinderFreeHelp.guideBody) return AbilityFinderFreeHelp.guideBody(b, options);
+  return AbilityFinderFreeHelp.sectionHtml(b, options).replace(/^<details[^>]*><summary>[^<]*<\/summary>/, "").replace(/<\/details>$/, "");
 }
 
 /* Charitable funding is not a government entitlement. These matches use only
@@ -9968,8 +9971,7 @@ function practitionerFinder(b) {
       </ul>
     </div>`;
   return `
-  <div class="guide-block finder">
-    <div class="guide-h">${icon("compass")} ${t("finder.title")}</div>
+  <div class="finder">
     <p class="finder-lead">${t("finder.lead")}</p>
     ${formFlag}
     <div class="finder-row">
@@ -10759,14 +10761,60 @@ function recAttr(b) {
   return b && b.lang && b.lang !== LANG ? ` lang="${b.lang}"` : "";
 }
 
+/* ---------- guide building blocks (scripts/gen-guide-pages.js reuses these) ---------- */
+const guideRowState = new Map(); // "program:row" -> open, for rows the person opened or closed
+
+/* A "Label: text" item shows its label on its own line. The words do not change. */
+function guideItem(item, esc = (x) => x) {
+  const m = /^([^:<>.!?]{2,42}?[ \u00a0]?:) (?=\S)/.exec(item);
+  return m && m[1].trim().split(/\s+/).length <= 6
+    ? `<li><strong class="g-lab">${esc(m[1])}</strong> ${esc(item.slice(m[0].length))}</li>`
+    : `<li>${esc(item)}</li>`;
+}
+/* Long lists lead with five; the rest sit under a counted "Show N more". */
+function guideList(items, { cls = "", attr = "", esc, more = "", row = "", open = false } = {}) {
+  const ul = (rows, c) => `<ul class="g-list${c ? ` ${c}` : ""}"${attr}>${rows.map((it) => guideItem(it, esc)).join("")}</ul>`;
+  if (items.length <= 6) return ul(items, cls);
+  return `${ul(items.slice(0, 5), cls)}<details class="g-show"${row ? ` data-row="${row}"` : ""}${open ? " open" : ""}><summary>${more.replace("{n}", items.length - 5)}</summary>${ul(items.slice(5), cls === "doc-list" ? "doc-more" : cls)}</details>`;
+}
+/* Until a helper module offers its row's inside, take its section without the heading. */
+function guideInside(module, id, lang, tr) {
+  if (module.guideBody) return module.guideBody(id, lang, tr);
+  return module.guideHtml(id, lang, tr).replace(/^<section[^>]*>\s*<h2[^>]*>[\s\S]*?<\/h2>/, "").replace(/<\/section>$/, "");
+}
+/* A topic link (a paragraph with one link) as a full-width action row. */
+function guideAction(html, icon, ui) {
+  if (!html || /^\s*<li/.test(html)) return html || "";
+  const cls = /<p class="topic-cta ?([^"]*)"(?: lang="(\w+)")?/.exec(html);
+  const a = /<a class="[^"]*" href="([^"]*)"([^>]*)>([\s\S]*?)<\/a>/.exec(html);
+  if (!a) return "";
+  return ui.action({ href: a[1], attrs: a[2].trim(), title: a[3], icon }).replace("<li>", `<li class="${cls?.[1] || "topic-cta"}"${cls?.[2] ? ` lang="${cls[2]}"` : ""}>`);
+}
+/* One closed row under "More details". It remembers what the person did with it. */
+function guideRow(b, key, title, body, { hint = "", cls = "", open = false } = {}) {
+  if (!body) return "";
+  const id = `${b.id}:${key}`;
+  return AbilityFinderTopicIndex.ui.more({ title, hint, body, cls: `g-row g-${key}${cls ? ` ${cls}` : ""}`, open: guideRowState.has(id) ? guideRowState.get(id) : open })
+    .replace("<details ", `<details data-row="${id}" `);
+}
+/* Remember a row or "Show more" the person toggles, and open every one for printing. */
+if (typeof document !== "undefined" && document.addEventListener && typeof window !== "undefined" && window.addEventListener) {
+  document.addEventListener("click", (event) => {
+    const box = event.target.closest?.("summary")?.parentElement;
+    if (box?.dataset.row) queueMicrotask(() => setTimeout(() => guideRowState.set(box.dataset.row, box.open)));
+  });
+  window.addEventListener("beforeprint", () => document.querySelectorAll("details.k-more:not([open]), details.g-show:not([open])").forEach((d) => { d.open = true; d.dataset.printOpened = ""; }));
+  window.addEventListener("afterprint", () => document.querySelectorAll("details.k-more[data-print-opened], details.g-show[data-print-opened]").forEach((d) => { d.open = false; delete d.dataset.printOpened; }));
+}
+
 function listBlock(title, ic, items, ordered, attr = "") {
   if (!items || !items.length) return "";
   const tag = ordered ? "ol" : "ul";
   return `
-  <div class="guide-block">
-    <div class="guide-h">${icon(ic)} ${title}</div>
-    <${tag} class="guide-list"${attr}>${items.map((i) => `<li>${i}</li>`).join("")}</${tag}>
-  </div>`;
+  <section class="guide-block">
+    <h2 class="guide-h">${title}</h2>
+    <${tag} class="${ordered ? "g-steps" : "g-list"}"${attr}>${items.map((i) => `<li>${i}</li>`).join("")}</${tag}>
+  </section>`;
 }
 
 const DATA_VERIFIED = "July 2026";
@@ -10807,22 +10855,19 @@ function verifiedFor(b) {
   return { label, inherited, wording: inherited ? `Part of the ${label} catalogue review` : `Info verified ${label}`, months: Math.max(0, months), stale: months >= STALE_MONTHS };
 }
 
-/* Phase-2 detail sections: tax warning, denial reasons, FAQs, related */
+/* Phase-2 detail: tax note, FAQs, related programs and the DTC plain-words test */
 function p2Sections(b) {
   const x = BENEFIT_EXTRA[b.id];
-  if (!x) return { tax: "", denials: "", faqs: "", related: "", plainTest: "" };
+  if (!x) return { tax: "", faqs: "", related: [], plainTest: "" };
   /* "What 'severe and prolonged' actually means."
-     Deliberately NOT collapsed: the six headings are the lesson. Skim them in
-     fifteen seconds and you've got it; read the paragraphs if you want the why.
-     That's how we add substance without adding load. */
+     It sits in its own row under "More details"; the six headings are the lesson. */
   const plainTest = x.plainTest
-    ? `<div class="guide-block plaintest">
-        <div class="guide-h">${icon("key")} What “severe and prolonged” actually means</div>
+    ? `<div class="plaintest">
         <p class="pt-lead">${x.plainTest.lead}</p>
         <ol class="pt-list">
           ${x.plainTest.points
             .map(
-              (pt, i) => `<li class="pt-item reveal" style="--i:${i}">
+              (pt, i) => `<li class="pt-item">
                 <span class="pt-num" aria-hidden="true">${i + 1}</span>
                 <div><h4>${pt.h}</h4><p>${pt.p}</p></div>
               </li>`
@@ -10832,25 +10877,12 @@ function p2Sections(b) {
         <p class="pt-foot">${icon("info")} <span>${x.plainTest.foot}</span></p>
       </div>`
     : "";
-  const tax = x.taxNote
-    ? `<div class="callout"><span class="co-ic">${icon("info")}</span><div><b>Money and other benefits</b><p>${x.taxNote}</p></div></div>`
-    : "";
-  const denials = x.denials && x.denials.length
-    ? `<div class="guide-block"><div class="guide-h">${icon("info")} Common reasons people get denied</div>
-       <ul class="guide-list warn-list">${x.denials.map((d) => `<li>${d}</li>`).join("")}</ul></div>`
-    : "";
+  const tax = x.taxNote ? `<p>${x.taxNote}</p>` : "";
   const faqs = x.faqs && x.faqs.length
-    ? `<div class="guide-block"><div class="guide-h">${icon("info")} Questions people ask</div>
-       <div class="faqs">${x.faqs.map((f) => `<details class="faq"><summary>${f.q}</summary><p>${f.a}</p></details>`).join("")}</div></div>`
+    ? x.faqs.map((f) => `<div class="g-faq"><h4>${f.q}</h4><p>${f.a}</p></div>`).join("")
     : "";
-  let related = "";
-  if (x.related && x.related.length) {
-    const chips = x.related
-      .map((rid) => { const rb = browseCatalog().find((z) => z.id === rid); return rb ? `<button class="related-chip" data-related-id="${rid}">${rb.name} ${icon("arrowRight")}</button>` : ""; })
-      .join("");
-    if (chips) related = `<div class="guide-block"><div class="guide-h">${icon("key")} Works well with</div><div class="related-chips">${chips}</div></div>`;
-  }
-  return { tax, denials, faqs, related, plainTest };
+  const related = (x.related || []).map((rid) => browseCatalog().find((z) => z.id === rid)).filter(Boolean);
+  return { tax, faqs, related, plainTest };
 }
 
 function renderGuideBody(b, r = evaluate(b), options = {}) {
@@ -10865,113 +10897,114 @@ function renderGuideBody(b, r = evaluate(b), options = {}) {
   const vFresh = verifiedFor(b); // Per-benefit freshness.
 
   const x = BENEFIT_EXTRA[b.id] || {};
-  // The old top status-banner is replaced by the answer-first summary card
-  // (ticket #197), built below once sideStatus and the value are known.
   const p2 = p2Sections(b);
 
   const nextAction = wizardDone() ? r.needs.find((n) => n.action) : null;
-  const meta = [];
-  if (d.time) meta.push(`<div class="meta-item"><span>${t("meta.time")}</span>${d.time}</div>`);
-  if (d.phone) meta.push(`<div class="meta-item"><span>${t("meta.contact")}</span>${d.phone}</div>`);
   const A = recAttr(b);
   const enNote = LANG !== "en" && recLang(b) === "en" ? `<div class="note">${t("det.enNote")}</div>` : "";
   const guideLimit = `<p class="detail-about guide-limit"><strong>${t("guide.limitLead")}</strong> ${t("guide.limitBody")}</p>`;
+  const ui = typeof AbilityFinderTopicIndex === "undefined" ? null : AbilityFinderTopicIndex.ui;
+  const section = (title, html, cls = "") => html ? `<section class="guide-block${cls ? ` ${cls}` : ""}"><h2 class="guide-h">${title}</h2>${html}</section>` : "";
+  const list = (key, items, cls = "", more = "g2.showMore") => guideList(items, { cls, attr: A, more: t(more), row: `${b.id}:${key}`, open: guideRowState.get(`${b.id}:${key}`) });
 
+  // The facts strip: how much, how long, how hard. Said once, here.
   const v = valueParts(b);
-  const valueHead = `<div class="detail-amount"${A}>${reqEscape(b.amount)}</div>${v.sub ? `<div class="detail-amount-sub"${A}>${v.sub}</div>` : ""}`;
-  const valueSection = b.amount ? `<section class="guide-block guide-value"><h2 class="guide-h">${icon("info")} What it can provide</h2>${valueHead}</section>` : "";
-
-  // Optional structured amount breakdown. When a benefit's value has bands or
-  // tiers (income thresholds, coverage rates), `amountTiers` renders them as a
-  // small table so a user can find their row at a glance instead of parsing a
-  // run-on sentence. The prose `amount` string above stays as the headline; the
-  // table only appears when the structured field is present. Cells are authored
-  // catalogue content (not model output), interpolated like every other benefit
-  // field here; the guide generator escapes the same cells for the static pages.
-  const tiersSection = b.amountTiers && b.amountTiers.rows && b.amountTiers.rows.length
-    ? `<section class="guide-block guide-tiers"><h2 class="guide-h">${icon("info")} ${b.amountTiers.caption || "How the amount is worked out"}</h2><div class="tier-scroll"><table class="amount-tiers"${A}><thead><tr>${b.amountTiers.headers.map((h) => `<th scope="col">${h}</th>`).join("")}</tr></thead><tbody>${b.amountTiers.rows.map((row) => `<tr>${row.map((cell) => `<td>${cell}</td>`).join("")}</tr>`).join("")}</tbody></table></div></section>`
-    : "";
-
-  // "What it covers" — a benefit's list of covered services/items, held as a
-  // structured list (detail.coversList) instead of a comma run-on buried in the
-  // description prose, so users can scan what's covered. Optional lead line
-  // keeps the record's own framing ("CLBC funds and coordinates:").
-  const coversList = d.coversList && d.coversList.items && d.coversList.items.length ? d.coversList : null;
-  const coversSection = coversList
-    ? `<section class="guide-block"><h2 class="guide-h">${icon("info")} ${t("guide.covers")}</h2>${coversList.lead ? `<p class="eligibility-lead"${A}>${coversList.lead}</p>` : ""}<ul class="eligibility-list"${A}>${coversList.items.map((it) => `<li>${it}</li>`).join("")}</ul></section>`
-    : "";
-
-  // Progressive disclosure (#201): secondary content sits inside labelled native
-  // <details> so the page leads with the essentials instead of a wall of text —
-  // but nothing is removed, and each expander is keyboard-operable and fully
-  // readable without JS. Proportionate: a SHORT description stays visible (we do
-  // not add a click to reach a one-liner); only a long one collapses. A benefit
-  // with little content therefore shows it all directly, with no expanders.
-  const aboutText = d.about && d.about !== b.summary ? d.about : "";
-  const aboutLong = aboutText.length > 240;
-  const aboutListData = d.aboutList && d.aboutList.items && d.aboutList.items.length ? d.aboutList : null;
-  const aboutVisible = aboutText && !aboutLong && !aboutListData ? `<p class="detail-about"${A}>${aboutText}</p>` : "";
-  const moreList = (summary, items, extraCls) => (items && items.length)
-    ? `<section class="guide-block"><h2 class="guide-h">${summary}</h2><ul class="guide-list${extraCls ? " " + extraCls : ""}"${A}>${items.map((it) => `<li>${it}</li>`).join("")}</ul></section>`
-    : "";
-  const aboutMore = (aboutListData || aboutLong || p2.plainTest)
-    ? `<section class="guide-block"><h2 class="guide-h">${t("guide.moreAbout")}</h2>${aboutListData ? `${aboutListData.lead ? `<p class="detail-about"${A}>${aboutListData.lead}</p>` : ""}<ul class="eligibility-list"${A}>${aboutListData.items.map((it) => `<li>${it}</li>`).join("")}</ul>` : (aboutLong ? `<p class="detail-about"${A}>${aboutText}</p>` : "")}${p2.plainTest}</section>`
-    : "";
-  const documentsMore = moreList(t("guide.need"), d.documents, "doc-list");
-  const tipsMore = moreList(t("guide.tips"), d.tips, "tip-list");
-  const denialsMore = moreList(t("guide.denials"), x.denials, "warn-list");
-  const routeKey = typeof AbilityFinderTopicIndex !== "undefined" && AbilityFinderTopicIndex.APPEAL_KEYS[b.id];
-  const appealMore = !routeKey ? "" : typeof AbilityFinderAppeals !== "undefined"
-    ? AbilityFinderAppeals.guideHtml(b.id, LANG, t)
-    : `<p class="topic-cta" data-appeal-slot="${b.id}"><a href="/guides/appeals#topic-${routeKey}">${t("appeals.steps")}</a></p>`;
-  const paymentKey = typeof AbilityFinderTopicIndex !== "undefined" && AbilityFinderTopicIndex.PAYMENT_KEYS[b.id];
-  const paymentMore = !paymentKey ? "" : typeof AbilityFinderPayments !== "undefined"
-    ? AbilityFinderPayments.guideHtml(b.id, LANG, t)
-    : `<p class="topic-cta" data-payment-slot="${b.id}"><a href="/guides/payments#topic-${paymentKey}">${t("payments.steps")}</a></p>`;
-  const movingMore = typeof AbilityFinderTopicIndex === "undefined" ? "" : AbilityFinderTopicIndex.movingLinkHtml(b.id, LANG, t);
-  const helpingMore = typeof AbilityFinderTopicIndex === "undefined" ? "" : AbilityFinderTopicIndex.helpingLinkHtml(b.id, LANG, t);
-  const faqsMore = (x.faqs && x.faqs.length)
-    ? `<section class="guide-block"><h2 class="guide-h">${t("guide.faqs")}</h2><div class="faqs">${x.faqs.map((f) => `<div class="faq-item"><p class="faq-q">${f.q}</p><p class="faq-a">${f.a}</p></div>`).join("")}</div></section>`
-    : "";
-
-  // "At a glance" facts for the sticky sidebar
   const mm = BENEFIT_META[b.id] || {};
   const di = difficultyInfo(mm.difficulty);
-  const facts = [];
-  if (mm.difficulty) facts.push(["Difficulty", `<span class="fact-diff ${di.cls}"><span class="dots">${di.dots}</span> ${di.label}</span>`]);
-  if (mm.effort) facts.push(["Application", `<span${A}>${mm.effort}</span>`]);
   // One row for one fact: the record's own timing text when it has one, else
   // the short meta wait. Two rows ("Wait for a decision" and "Processing") often
   // disagreed (site audit 2026-10, C-CONTENT-TRUST P1-09/P2-07).
-  if (d.time || mm.wait) facts.push(["How long", `<span${A}>${d.time || mm.wait}</span>`]);
-  if (d.phone) facts.push(["Phone", d.phone]);
-  facts.push(["Level", b.level]);
-  const factsHtml = facts.map(([k, val]) => `<div class="fact"><dt>${k}</dt><dd>${val}</dd></div>`).join("");
+  const facts = [
+    b.amount ? [t("g2.howMuch"), `<p class="detail-amount"${A}>${reqEscape(b.amount)}</p>${v.sub ? `<p class="detail-amount-sub"${A}>${v.sub}</p>` : ""}`] : null,
+    d.time || mm.wait ? [t("g2.howLong"), `<p${A}>${d.time || mm.wait}</p>`] : null,
+    mm.difficulty || mm.effort ? [t("g2.effort"), `${mm.difficulty ? `<p class="fact-diff ${di.cls}">${di.label}</p>` : ""}${mm.effort ? `<p${A}>${mm.effort}</p>` : ""}`] : null,
+  ].filter(Boolean);
+  const factsStrip = facts.length ? `<dl class="g-facts">${facts.map(([k, val]) => `<div><dt>${k}</dt><dd>${val}</dd></div>`).join("")}</dl>` : "";
+
+  // What it is. About text that only repeats the summary is not shown twice.
+  const aboutText = d.about && d.about !== b.summary ? d.about : "";
+  const aboutData = d.aboutList && d.aboutList.items && d.aboutList.items.length ? d.aboutList : null;
+  const what = aboutData
+    ? `${aboutData.lead ? `<p class="detail-about"${A}>${aboutData.lead}</p>` : ""}${list("about", aboutData.items)}`
+    : aboutText ? `<p class="detail-about"${A}>${aboutText}</p>` : "";
+
+  // Who can get it.
+  const rules = b.eligibility && b.eligibility.items && b.eligibility.items.length ? b.eligibility : null;
+  const note = rules && rules.note;
+  const who = rules
+    ? `<p class="eligibility-lead">${rules.mode === "any" ? t("guide.mustMeetAny") : t("guide.mustMeetAll")}</p>${list("must", rules.items, "", "g2.moreConditions")}${note ? (note.items ? `<p class="eligibility-lead"${A}>${note.lead}</p>${list("must-note", note.items, "", "g2.moreConditions")}<p class="detail-about eligibility-note"${A}>${note.after}</p>` : `<p class="detail-about eligibility-note"${A}>${note}</p>`) : ""}${guideLimit}`
+    : b.requiresNote ? `<p class="detail-about"${A}>${b.requiresNote}</p>${guideLimit}` : "";
+
+  // Optional structured amount breakdown (bands, tiers, rates) as a small table.
+  // The headline amount stays in the facts strip. Cells are authored catalogue
+  // content, interpolated like every other benefit field here; the guide
+  // generator escapes the same cells for the static pages.
+  const tiersSection = b.amountTiers && b.amountTiers.rows && b.amountTiers.rows.length
+    ? section(b.amountTiers.caption || "How the amount is worked out", `<div class="tier-scroll"><table class="amount-tiers"${A}><thead><tr>${b.amountTiers.headers.map((h) => `<th scope="col">${h}</th>`).join("")}</tr></thead><tbody>${b.amountTiers.rows.map((row) => `<tr>${row.map((cell) => `<td>${cell}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`, "guide-tiers")
+    : "";
+  // "What it covers": covered services as a list (detail.coversList), with the
+  // record's own lead line ("CLBC funds and coordinates:").
+  const covers = d.coversList && d.coversList.items && d.coversList.items.length ? d.coversList : null;
+  const coversSection = covers ? section(t("guide.covers"), `${covers.lead ? `<p class="eligibility-lead"${A}>${covers.lead}</p>` : ""}${list("covers", covers.items)}`) : "";
+
+  const docs = d.documents && d.documents.length
+    ? section(t("guide.need"), `${list("docs", d.documents, "doc-list")}${typeof AbilityFinderTopicIndex !== "undefined" ? AbilityFinderTopicIndex.docHelpHtml(b.id, { lang: LANG, app: true }) : ""}`)
+    : "";
+
+  // Everything else is one closed row each under "More details".
+  const row = (key, title, html, opts) => guideRow(b, key, title, html, opts);
+  const count = (key, n) => t(key).replace("{n}", n);
+  const routeKey = typeof AbilityFinderTopicIndex !== "undefined" && AbilityFinderTopicIndex.APPEAL_KEYS[b.id];
+  const appeal = !routeKey ? "" : `<div class="appeal-guide">${typeof AbilityFinderAppeals !== "undefined"
+    ? guideInside(AbilityFinderAppeals, b.id, LANG, t)
+    : `<p class="topic-cta" data-appeal-slot="${b.id}"><a href="/guides/appeals#topic-${routeKey}">${t("appeals.steps")}</a></p>`}</div>`;
+  const reasons = x.denials && x.denials.length ? `<h4>${t("guide.denials")}</h4>${list("reasons", x.denials)}` : "";
+  const paymentKey = typeof AbilityFinderTopicIndex !== "undefined" && AbilityFinderTopicIndex.PAYMENT_KEYS[b.id];
+  const payment = !paymentKey ? "" : `<div class="pay-guide">${typeof AbilityFinderPayments !== "undefined"
+    ? guideInside(AbilityFinderPayments, b.id, LANG, t)
+    : `<p class="topic-cta" data-payment-slot="${b.id}"><a href="/guides/payments#topic-${paymentKey}">${t("payments.steps")}</a></p>`}</div>`;
+  const topicRows = typeof AbilityFinderTopicIndex === "undefined" ? [] : [
+    ...Object.entries(AbilityFinderTopicIndex.META).filter(([, topic]) => topic.guideLinks.includes(b.id)).map(([id, topic]) => {
+      const anchor = topic.anchors?.[b.id] || "";
+      return ui.action({ href: `/guides/${id}${anchor ? `#topic-${anchor}` : ""}`, title: topic.linkText[LANG === "fr" ? "fr" : "en"], attrs: `data-open-topic="${id}" data-topic-section="${anchor}"` }).replace("<li>", '<li class="topic-cta">');
+    }),
+    guideAction(AbilityFinderTopicIndex.movingLinkHtml(b.id, LANG, t), "move", ui),
+    guideAction(AbilityFinderTopicIndex.helpingLinkHtml(b.id, LANG, t), "person", ui),
+  ].filter(Boolean);
+  const more = [
+    b.needsPractitioner && !inline ? row("finder", t("g2.finder"), practitionerFinder(b)) : "",
+    p2.plainTest ? row("plain", t("g2.plainTest"), p2.plainTest) : "",
+    d.tips && d.tips.length ? row("tips", t("g2.tips"), list("tips-more", d.tips, "tip-list"), { hint: count("g2.nTips", d.tips.length) }) : "",
+    row("money", t("g2.money"), p2.tax),
+    typeof renewalFacts === "function" && BENEFIT_RENEWALS[b.id] ? row("renew", t("g2.renew"), `<div class="renew-guide">${renewalFacts(b, BENEFIT_RENEWALS[b.id])}</div>`) : "",
+    appeal || reasons ? row("denied", t("g2.denied"), `${appeal}${reasons}`, { open: typeof progress !== "undefined" && progress[b.id] === "denied" }) : "",
+    row("pay", t("g2.pay"), payment),
+    row("help", t("g2.freeHelp"), typeof freeHelpBody === "function" ? freeHelpBody(b) : "", { cls: "free-help" }),
+    topicRows.length ? row("related", t("g2.related"), ui.actions(topicRows), { hint: count(topicRows.length === 1 ? "g2.nLink" : "g2.nLinks", topicRows.length) }) : "",
+    p2.related && p2.related.length ? row("works", t("g2.works"), ui.actions(p2.related.map((rb) => ui.action({ href: `/guides/${guideSlug(rb)}`, title: rb.name, attrs: `data-related-id="${rb.id}"` })))) : "",
+    row("faqs", t("guide.faqs"), p2.faqs),
+    glossaryBlock(b),
+    d.phone ? row("phone", t("g2.phone"), `<p${A}>${d.phone}</p>`) : "",
+  ].filter(Boolean).join("");
 
   const sideStatus = !wizardDone()
-    ? { cls: "maybe", txt: t("af.check") }
+    ? { cls: "maybe", txt: t("g2.fit") }
     : { cls: r.status, txt: matchStatusLabel(r.status) };
   const unmet = r.status === "almost" ? r.needs : [];
   const sidePrompt = !wizardDone()
-    ? `<div class="side-next"><h2>See if it fits you</h2><p>Answer the questionnaire for a personalized match.</p></div>`
+    ? ""
     : (unmet.length || (r.status !== "no" && AbilityFinderState.FACT_REGISTRY[b.id]))
       ? renderRequirements(b, unmet, inline ? "inline" : "detail", nextAction)
-      : `<div class="side-next"><h2>Next step</h2><p>Confirm the current rules, then use the official application.</p></div>`;
-
-  // Answer-first summary (ticket #197): the three questions a benefit user
-  // arrives with — am I eligible? / how much? / how do I apply? — surfaced above
-  // the prose so they are scannable in seconds without reading the page. SPA
-  // only; the static guide pages remain the no-JS/SEO fallback and already
-  // front-load these facts. The eligibility cell keeps the [data-guide-check]
-  // wizard trigger (wired in wireGuideInteractions) when the wizard isn't done.
-  const afEligible = !wizardDone()
-    ? `<span class="af-a">${t("af.eligiblePrompt")}</span><button class="linklike af-check" data-guide-check>${t("af.check")} ${icon("arrowRight")}</button>`
-    : `<span data-fact-status="${b.id}" class="af-a af-status ${sideStatus.cls}">${sideStatus.txt}</span>${matchStatusNote(r.status)}${r.checkedFacts ? '<p class="checked-facts-note" lang="en">Includes facts you checked on this device.</p>' : ""}`;
-  const answerFirst = inline ? "" : `<section class="answer-first" aria-label="${t("af.aria")}">
-        <div class="af-cell"><span class="af-q">${t("af.eligible")}</span>${afEligible}</div>
-        ${b.amount ? `<div class="af-cell"><span class="af-q">${t("af.howMuch")}</span><span class="af-a"${A}>${reqEscape(b.amount)}</span></div>` : ""}
-        <div class="af-cell"><span class="af-q">${t("af.howApply")}</span>${b.applyUrl ? `<a class="af-apply-link" href="${resolveUrl(b.applyUrl)}" target="_blank" rel="noopener noreferrer" data-ext><span${A}>${applyLabel(b)}</span> ${icon("external")}</a>` : `<span class="af-a"${A}>${applyLabel(b)}</span>`}${d.time ? `<span class="af-meta">${t("meta.time")}: <span${A}>${d.time}</span></span>` : ""}</div>
-      </section>`;
+      : `<div class="side-next"><h2>${t("g2.nextStep")}</h2><p>${t("g2.nextStepBody")}</p></div>`;
+  // The match result, or the one way into the questionnaire. Shown in the side
+  // card, and again above the guide on a phone (CSS shows only one of the two).
+  const matchBlock = wizardDone()
+    ? `<div class="g-match"><span data-fact-status="${b.id}" class="side-status ${sideStatus.cls}">${sideStatus.txt}</span>${matchStatusNote(r.status)}${r.checkedFacts ? '<p class="checked-facts-note" lang="en">Includes facts you checked on this device.</p>' : ""}</div>`
+    : `<div class="g-fit"><h2>${t("g2.fit")}</h2><p>${t("g2.fitBody")}</p><button class="k-btn" type="button" data-guide-check>${t("af.check")}</button></div>`;
+  const primary = b.applyUrl
+    ? `<a class="apply g-primary" href="${resolveUrl(b.applyUrl)}" target="_blank" rel="noopener noreferrer" data-ext><span${A}>${applyLabel(b)}</span> ${icon("external")}</a>`
+    : `<p class="g-primary-text"${A}>${applyLabel(b)}</p>`;
+  const link = (href, label) => `<li><a class="source-link" href="${resolveUrl(href)}" target="_blank" rel="noopener noreferrer" data-ext>${label} ${icon("external")}</a></li>`;
 
   return `
   ${inline ? "" : `<div class="detail">
@@ -10985,60 +11018,38 @@ function renderGuideBody(b, r = evaluate(b), options = {}) {
       ${statusBadge(b)}<p class="detail-lede"${A}>${b.summary}</p>
     </header>`}
 
-    <div class="detail-body${inline ? " inline-guide-body" : ""}">
+    <div class="detail-body g2${inline ? " inline-guide-body" : ""}">
       <div class="detail-main">
-        ${answerFirst}
+        ${factsStrip}
+        <div class="g-phone">${matchBlock}${primary}${unmet.length ? `<button class="source-link g-tocheck" type="button" data-guide-focus="req-${inline ? "inline" : "detail"}-${b.id}">${t("g2.toCheck")}</button>` : ""}</div>
         ${inline || typeof provinceNoticeHtml !== "function" ? "" : provinceNoticeHtml(benefitProvince(b))}
         ${enNote}
-
-        ${/* Essentials stay visible; secondary detail moves into the labelled
-              "More …" expanders below so the page isn't a wall of text (#201). */ ""}
-        ${aboutVisible}
-        ${b.note ? `<section class="guide-block"><h2 class="guide-h">${t("guide.goodToKnow")}</h2><div class="note"${A}>${b.note}</div></section>` : ""}
-        ${Object.entries(typeof AbilityFinderTopicIndex === "undefined" ? {} : AbilityFinderTopicIndex.META).filter(([, topic]) => topic.guideLinks.includes(b.id)).map(([id, topic]) => `<p class="topic-cta"><button class="linklike" type="button" data-open-topic="${id}" data-topic-section="${topic.anchors?.[b.id] || ""}">${topic.linkText[LANG === "fr" ? "fr" : "en"]} ${icon("arrowRight")}</button></p>`).join("")}
-        ${b.eligibility && b.eligibility.items && b.eligibility.items.length
-          ? `<section class="guide-block"><h2 class="guide-h">${t("guide.mustMeet")}</h2><p class="eligibility-lead">${b.eligibility.mode === "any" ? t("guide.mustMeetAny") : t("guide.mustMeetAll")}</p><ul class="eligibility-list"${A}>${b.eligibility.items.map((it) => `<li>${it}</li>`).join("")}</ul>${b.eligibility.note ? (b.eligibility.note.items ? `<p class="eligibility-lead"${A}>${b.eligibility.note.lead}</p><ul class="eligibility-list"${A}>${b.eligibility.note.items.map((it) => `<li>${it}</li>`).join("")}</ul><p class="detail-about eligibility-note"${A}>${b.eligibility.note.after}</p>` : `<p class="detail-about eligibility-note"${A}>${b.eligibility.note}</p>`) : ""}${guideLimit}</section>`
-          : b.requiresNote ? `<section class="guide-block"><h2 class="guide-h">${t("guide.mustMeet")}</h2><p class="detail-about"${A}>${b.requiresNote}</p>${guideLimit}</section>` : guideLimit}
-        ${valueSection}
+        ${b.note ? `<div class="g-note"><p class="g-note-t">${t("guide.goodToKnow")}</p><p${A}>${b.note}</p></div>` : ""}
+        ${section(t("g2.what"), what)}
+        ${who ? section(t("g2.who"), who) : guideLimit}
+        ${b.id === "dtc" ? `<div class="dtc-prep-guide-cta"><button class="k-act" type="button" data-open-dtc-prep>${icon("print")}<span class="k-act-t"><span>${t("dtcPrep.guideButton")}</span></span></button></div>` : ""}
         ${tiersSection}
         ${coversSection}
-        ${b.id === "dtc" ? `<div class="dtc-prep-guide-cta"><button class="apply" type="button" data-open-dtc-prep>${icon("print")}${t("dtcPrep.guideButton")}</button></div>` : ""}
-        ${p2.tax}
-        ${renderBenefitDates([b], { headingId: `dates-to-know-${reqEscape(b.id)}` })}
-        ${typeof renewalFacts === "function" && BENEFIT_RENEWALS[b.id] ? `<section class="guide-block renew-guide"><h2 class="guide-h">${t("renew.guideTitle")}</h2>${renewalFacts(b, BENEFIT_RENEWALS[b.id])}</section>` : ""}
+        ${renderBenefitDates([b], { headingId: `dates-to-know-${reqEscape(b.id)}`, inGuide: true })}
         ${listBlock(t("guide.how"), "compass", guideSteps, true, d.steps && d.steps.length ? A : "")}
-        ${b.needsPractitioner && !inline ? practitionerFinder(b) : ""}
-        ${typeof freeHelpSection === "function" ? freeHelpSection(b) : ""}
-        ${p2.related}
-        ${aboutMore}
-        ${documentsMore}
-        ${documentsMore && typeof AbilityFinderTopicIndex !== "undefined" && AbilityFinderTopicIndex.docHelpHtml(b.id, { lang: LANG, app: true })}
-        ${tipsMore}
-        ${denialsMore}
-        ${appealMore}
-        ${paymentMore}
-        ${movingMore}
-        ${helpingMore}
-        ${faqsMore}
-        ${glossaryBlock(b)}
+        ${docs}
+        ${more ? `<section class="g-more"><h2 class="guide-h">${t("g2.details")}</h2>${more}</section>` : ""}
         ${inline ? `<div class="inline-guide-full"><button class="inline-guide-full-link" type="button" data-open-full-guide="${b.id}">${t("guide.openFull")} ${icon("arrowRight")}</button></div>` : ""}
       </div>
 
       <aside class="detail-side">
         <div class="side-card">
-          <span data-fact-status="${b.id}" class="side-status ${sideStatus.cls}">${sideStatus.txt}</span>
-          ${wizardDone() && inline ? matchStatusNote(r.status) : ""}
+          ${matchBlock}
+          ${primary}
           ${sidePrompt}
-          ${nextAction ? `<a class="apply side-next-action" href="${nextAction.action.url}" target="_blank" rel="noopener noreferrer" data-ext>${nextAction.action.text} ${icon("external")}</a>` : ""}
-          <dl class="side-facts">${factsHtml}</dl>
-          ${inline || typeof statusControl !== "function" ? "" : `<div class="side-track">${statusControl(b)}${progress[b.id] ? `<button class="source-link" type="button" data-open-applications>${t("apps.open")}</button>` : ""}</div>`}
-          <div class="side-actions">
-            ${b.applyUrl ? `<a class="apply" href="${resolveUrl(b.applyUrl)}" target="_blank" rel="noopener noreferrer" data-ext><span${A}>${applyLabel(b)}</span> ${icon("external")}</a>` : ""}
-            ${b.declarationUrl ? `<a class="source-link" href="${resolveUrl(b.declarationUrl)}" target="_blank" rel="noopener noreferrer" data-ext>${b.declarationText || "Required dependent declaration"} ${icon("external")}</a>` : ""}
-            <a class="source-link" href="${resolveUrl(b.source)}" target="_blank" rel="noopener noreferrer" data-ext>${t("det.official")} ${icon("external")}</a>
-            ${inline ? "" : `<button class="source-link copy-link" type="button" data-copy-guide-link="${b.id}">Copy link to this guide</button>`}
-            ${typeof suggestFixButton === "function" ? suggestFixButton(b.id) : ""}
-          </div>
+          ${nextAction ? `<a class="k-btn side-next-action" href="${nextAction.action.url}" target="_blank" rel="noopener noreferrer" data-ext>${nextAction.action.text} ${icon("external")}</a>` : ""}
+          ${inline || typeof statusControl !== "function" ? "" : `<div class="side-track"><p class="g-label">${t("g2.progress")}</p>${statusControl(b)}${progress[b.id] ? `<button class="source-link" type="button" data-open-applications>${t("apps.open")}</button>` : ""}</div>`}
+          <ul class="g-links">
+            ${b.declarationUrl ? link(b.declarationUrl, b.declarationText || "Required dependent declaration") : ""}
+            ${link(b.source, t("det.official"))}
+            ${inline ? "" : `<li><button class="source-link copy-link" type="button" data-copy-guide-link="${b.id}">${t("g2.copy")}</button></li>`}
+            ${typeof suggestFixButton === "function" ? `<li>${suggestFixButton(b.id)}</li>` : ""}
+          </ul>
           <p class="side-foot"><span class="verified${vFresh.stale ? " stale" : ""}">${icon(vFresh.stale ? "info" : "check")} ${vFresh.wording}</span></p>
           ${vFresh.stale ? `<p class="side-stale">${icon("info")} <span>That was about ${vFresh.months} months ago. Amounts and income rules usually change each year, so <b>check the official page above</b> before you count on a number here.</span></p>` : ""}
         </div>
@@ -11117,7 +11128,7 @@ function wireGuideInteractions(root) {
     void ensureAppeals().then(() => {
       if (!slot.isConnected) return;
       const block = document.createElement("div");
-      block.innerHTML = AbilityFinderAppeals.guideHtml(slot.dataset.appealSlot, LANG, t);
+      block.innerHTML = guideInside(AbilityFinderAppeals, slot.dataset.appealSlot, LANG, t);
       slot.replaceWith(block);
       wireTopicLinks(block);
     }).catch(() => { /* The static link remains usable offline from the app. */ });
@@ -11127,7 +11138,7 @@ function wireGuideInteractions(root) {
     void ensurePayments().then(() => {
       if (!paymentSlot.isConnected) return;
       const block = document.createElement("div");
-      block.innerHTML = AbilityFinderPayments.guideHtml(paymentSlot.dataset.paymentSlot, LANG, t);
+      block.innerHTML = guideInside(AbilityFinderPayments, paymentSlot.dataset.paymentSlot, LANG, t);
       paymentSlot.replaceWith(block);
       wireTopicLinks(block);
     }).catch(() => { /* The static link remains usable offline from the app. */ });
@@ -11154,9 +11165,18 @@ function wireGuideInteractions(root) {
   );
 
   // Related benefits keep their existing deep-link route.
-  root.querySelectorAll(".related-chip[data-related-id]").forEach((btn) =>
-    btn.addEventListener("click", () => setState("detail", { detailId: btn.dataset.relatedId }))
+  root.querySelectorAll("[data-related-id]").forEach((link) =>
+    link.addEventListener("click", (event) => {
+      if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      setState("detail", { detailId: link.dataset.relatedId });
+    })
   );
+  root.querySelectorAll("[data-guide-focus]").forEach((btn) => btn.addEventListener("click", () => {
+    const target = document.getElementById(btn.dataset.guideFocus);
+    target?.focus({ preventScroll: true });
+    target?.scrollIntoView({ block: "start" });
+  }));
 
   // The DTC guide links to the printable practitioner-visit preparation sheet.
   wireTopicLinks(root);
