@@ -39,12 +39,15 @@ for (const [id, key, text] of [
     await gotoReady(page);
     await page.evaluate(detailId => setState("detail", { detailId }), id);
     const block = page.locator(".appeal-body");
+    const openDenied = () => page.locator("details.g-denied > summary").click();
+    await openDenied();
     await expect(block).toContainText(text);
     const copy = await block.innerText();
     await block.locator("[data-open-topic]").click();
     await expect(page.locator(`#topic-${key}`)).toBeVisible();
     await expect(page.locator(`#topic-${key} h3, #topic-${key}[tabindex]`)).toBeFocused();
     await page.goto(`/guides/${id}.html`);
+    await openDenied();
     await expect(block).toHaveText(copy, { useInnerText: true });
     await expect(block.locator("[data-letter]")).toHaveAttribute("href", `/?view=letter&for=${id}`);
     await expect(block.locator("[data-open-topic]")).toHaveAttribute("href", `/guides/appeals#topic-${key}`);

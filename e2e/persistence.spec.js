@@ -378,6 +378,7 @@ test("browse filters, UI flags and consent recover while free text stays out of 
   // Open a guide that is guaranteed to include the practitioner finder. Browse
   // ordering is editorial and may change without affecting this privacy boundary.
   await page.locator('.js-detail[data-id="dtc"]').click();
+  await page.locator(".detail .k-more.g-finder > summary").click();
   await page.locator("#finderPostal").fill("T2P 1J9");
   await page.locator("#d-back").click();
   await expect.poll(async () => JSON.stringify(await storedState(page))).not.toContain("T2P 1J9");

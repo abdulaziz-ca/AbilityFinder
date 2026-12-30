@@ -90,7 +90,9 @@ test("guide links: listed records exist and only they link", () => {
     assert.ok(known.has(id), id);
     const link = moving.guideHtml(id, "en", t);
     assert.ok(link.includes('href="/guides/moving"'), id);
-    assert.ok(fs.readFileSync(`public/guides/${id}.html`, "utf8").includes(link), id);
+    // The guide shows the same link as a full-width row.
+    const page = fs.readFileSync(`public/guides/${id}.html`, "utf8");
+    assert.ok(page.includes('href="/guides/moving"') && page.includes(t("moving.link", id.startsWith("qc-") ? "fr" : "en")), id);
   }
   assert.match(moving.guideHtml("qc-aide-sociale", "en", t), /lang="fr".*Vous déménagez/);
   assert.equal(moving.guideHtml("dtc", "en", t), "");

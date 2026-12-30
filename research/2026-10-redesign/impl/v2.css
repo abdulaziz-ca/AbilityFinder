@@ -241,7 +241,6 @@ html.v2 .detail-hero { position: relative; padding: 32px 0 28px; }
 html.v2 .detail-hero::before { content: ""; position: absolute; z-index: -1; top: -60px; right: -40px; width: min(720px, 70%); height: 360px; background: radial-gradient(closest-side, rgba(109, 94, 245, 0.22), transparent); pointer-events: none; }
 html.v2 .detail-title { font-family: var(--font-sans); font-size: clamp(2.2rem, 5vw, 3.8rem); letter-spacing: -0.045em; line-height: 1.02; font-weight: 580; }
 html.v2 .detail-lede { font-size: 1.12rem; color: var(--text-dim); }
-html.v2 .af-cell { border-radius: 16px; border: 1px solid var(--hair-2); background: var(--v2-glass); backdrop-filter: blur(10px); }
 html.v2 .guide-block { border-radius: 18px; }
 html.v2 .guide-h { font-family: var(--font-sans); letter-spacing: -0.025em; font-weight: 580; }
 html.v2 .side-card { position: sticky; top: 92px; border-color: var(--accent-line); box-shadow: 0 30px 70px -30px rgba(109, 94, 245, 0.45); }
@@ -911,9 +910,6 @@ html.v2 .v2-toc ol a { display: block; margin-left: -1px; padding: 5px 0 5px 14p
 html.v2 .v2-toc ol a:hover { color: var(--text); }
 html.v2 .v2-toc ol a[aria-current="true"] { color: var(--text); border-left-color: var(--accent); }
 html.v2 .v2-toc ol a:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
-html.v2 .v2-toc-apply { display: inline-flex; align-items: center; justify-content: center; gap: 8px; margin-top: 6px; min-height: 40px; padding: 8px 14px; border-radius: 999px; background: var(--btn); color: var(--btn-ink); font-weight: 560; font-size: 0.88rem; text-align: center; text-decoration: none; }
-html.v2 .v2-toc-apply .ic { width: 14px; height: 14px; }
-html.v2 .v2-toc-apply:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
 
 /* Static guide pages (/guides/…): page column, header and side card links */
 html.v2[data-view="guide"] .wrap > main, html.v2[data-view="guide"] .wrap > .site-footer { max-width: 1152px; margin-left: auto; margin-right: auto; padding-left: 24px; padding-right: 24px; box-sizing: content-box; }
@@ -1537,6 +1533,143 @@ html.v2 .k-pairs dd { margin: 0; color: var(--text-dim); line-height: 1.65; }
 @media (max-width: 600px) { html.v2 .k-pairs > div { grid-template-columns: 1fr; gap: 3px; } }
 @media print { html.v2 .k-act, html.v2 .k-due { border: 1px solid #999; background: none; } }
 
+
+/* ── guides: calmer benefit guides (.g2 = the guide body, app and /guides/) ── */
+html.v2 .g2 .detail-main { max-width: 68ch; font-size: 1.0625rem; line-height: 1.7; overflow-wrap: break-word; }
+html.v2 .g2 .detail-main p { margin: 0 0 14px; line-height: 1.7; }
+html.v2 .g2 .detail-main > section.guide-block, html.v2 .g2 .detail-main > section.g-more, html.v2 .g2 .detail-main > .dates-to-know { margin: 68px 0 0; padding: 0; border: 0; background: none; box-shadow: none; }
+html.v2 .g2 .detail-main .guide-h, html.v2 .g2 .detail-main .dates-to-know h2 { display: block; margin: 0 0 20px; font-size: 1.4rem; font-weight: 600; letter-spacing: -0.02em; line-height: 1.3; color: var(--text); scroll-margin-top: 96px; }
+html.v2 .g2 .detail-main .guide-h:focus, html.v2 .g2 .detail-main .dates-to-know h2:focus { outline: none; }
+html.v2 .g2 .detail-main .guide-h:focus-visible, html.v2 .g2 .detail-main .dates-to-know h2:focus-visible { outline: 3px solid var(--accent); outline-offset: 6px; border-radius: 8px; }
+
+/* facts strip: label beside value, thin rules, no boxes */
+html.v2 .g2 .g-facts { margin: 0; border-bottom: 1px solid var(--hair-2); }
+html.v2 .g2 .g-facts > div { display: grid; grid-template-columns: 8.5rem minmax(0, 1fr); gap: 4px 20px; padding: 16px 0; border-top: 1px solid var(--hair-2); }
+html.v2 .g2 .g-facts dt { color: var(--text-dim); font-size: 0.95rem; }
+html.v2 .g2 .g-facts dd { margin: 0; line-height: 1.6; }
+html.v2 .g2 .g-facts dd p { margin: 0; line-height: 1.6; }
+html.v2 .g2 .g-facts .detail-amount { margin: 0; padding: 0; border: 0; border-radius: 0; background: none; font-size: 1.15rem; font-weight: 600; letter-spacing: -0.01em; color: var(--text); }
+html.v2 .g2 .g-facts .detail-amount-sub { margin-top: 4px; font-size: 0.95rem; color: var(--text-dim); }
+html.v2 .g2 .g-facts .fact-diff { font-weight: 600; }
+html.v2 .g2 .g-facts .fact-diff + p { color: var(--text-dim); }
+
+html.v2 .g2 .g-note { margin: 32px 0 0; padding: 18px 22px; border-radius: 16px; background: var(--accent-soft); }
+html.v2 .g2 .g-note p { margin: 0; }
+html.v2 .g2 .g-note .g-note-t { font-weight: 600; margin-bottom: 4px; }
+html.v2 .g2 .detail-main > .province-notice, html.v2 .g2 .detail-main > .note { margin-top: 28px; }
+
+/* plain lists with air between items */
+html.v2 .g2 .g-list { list-style: disc; margin: 0 0 14px; padding: 0 0 0 1.2em; border: 0; background: none; box-shadow: none; }
+html.v2 .g2 .g-list > li { margin: 0; padding: 0 0 0 4px; border: 0; }
+html.v2 .g2 .g-list > li + li { margin-top: 13px; }
+html.v2 .g2 .g-list > li::marker { color: var(--accent); }
+html.v2 .g2 .g-list > li::before { display: none; }
+html.v2 .g2 .doc-list, html.v2 .g2 .doc-more { list-style: none; padding-left: 0; }
+html.v2 .g2 .doc-list > li, html.v2 .g2 .doc-more > li { position: relative; padding-left: 32px; }
+html.v2 .g2 .detail-main .doc-list > li::before, html.v2 .g2 .detail-main .doc-more > li::before { display: block; content: ""; position: absolute; left: 0; top: 0.35em; width: 16px; height: 16px; border-radius: 5px; border: 1.5px solid var(--accent-line); background: none; }
+html.v2 .g2 .g-lab { display: block; font-weight: 600; color: var(--text); }
+html.v2 .g2 .g-show { margin: 0 0 14px; }
+html.v2 .g2 .g-show > summary { display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border: 1px solid var(--hair-2); border-radius: 999px; font-weight: 560; cursor: pointer; list-style: none; }
+html.v2 .g2 .g-show > summary::-webkit-details-marker { display: none; }
+html.v2 .g2 .g-show > summary::after { content: "+"; margin-left: 10px; color: var(--accent); }
+html.v2 .g2 .g-show[open] > summary::after { content: "\2212"; }
+html.v2 .g2 .g-show[open] > summary { margin-bottom: 16px; }
+html.v2 .g2 summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+html.v2 .g2 .eligibility-lead { margin: 0 0 14px; color: var(--text-dim); }
+html.v2 .g2 .detail-main .guide-limit { margin-top: 24px; font-size: 0.92rem; color: var(--text-dim); }
+
+html.v2 .g2 .g-steps { list-style: none; counter-reset: gstep; margin: 0; padding: 0; }
+html.v2 .g2 .g-steps > li { counter-increment: gstep; position: relative; min-height: 32px; margin: 0; padding: 2px 0 0 52px; }
+html.v2 .g2 .g-steps > li + li { margin-top: 26px; }
+html.v2 .g2 .g-steps > li::before { content: counter(gstep); position: absolute; left: 0; top: 0; width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; border: 1px solid var(--accent-line); font-size: 0.9rem; font-weight: 600; }
+
+html.v2 .g2 .dtc-prep-guide-cta { margin-top: 28px; }
+html.v2 .g2 .dtc-prep-guide-cta .k-act { width: 100%; font: inherit; text-align: left; cursor: pointer; }
+html.v2 .g2 .dtc-prep-guide-cta .ic { width: 20px; height: 20px; flex: 0 0 auto; color: var(--accent); }
+html.v2 .g2 .doc-help { margin-top: 18px; }
+html.v2 .g2 .doc-help > summary { min-height: 44px; }
+
+/* dates: a plain list, not a panel */
+html.v2 .g2 .dates-to-know > div > p { color: var(--text-dim); font-size: 0.95rem; }
+html.v2 .g2 .dates-list > li { grid-template-columns: minmax(0, 1fr); gap: 6px; padding: 18px 0; }
+html.v2 .g2 .dates-list > li > * { grid-column: 1; grid-row: auto; justify-self: start; }
+html.v2 .g2 .dates-list > li > p { margin: 0; font-size: 1rem; }
+html.v2 .g2 .dates-list .date-when { font-weight: 600; color: var(--text); }
+html.v2 .g2 .dates-list .date-calendar { min-height: 44px; max-width: 100%; }
+
+/* "More details": closed rows */
+html.v2 .g2 .detail-main > .g-more > .guide-h { margin-bottom: 12px; }
+html.v2 .g2 details.k-more.g-row { margin: 0; padding: 0; border: 0; border-top: 1px solid var(--hair-2); border-radius: 0; background: none; }
+html.v2 .g2 details.k-more.g-row:last-child { border-bottom: 1px solid var(--hair-2); }
+html.v2 .g2 details.k-more.g-row > summary { display: grid; min-height: 60px; scroll-margin-top: 96px; }
+html.v2 .g2 .k-more.guide-glossary > summary::before { content: none; }
+html.v2 .g2 .k-more-t { display: block; color: var(--text); }
+html.v2 .g2 .k-more-b h4 { margin: 24px 0 8px; font-size: 1.02rem; font-weight: 600; }
+html.v2 .g2 .k-more-b > :first-child > h4:first-child, html.v2 .g2 .k-more-b > h4:first-child, html.v2 .g2 .g-faq:first-child h4 { margin-top: 0; }
+html.v2 .g2 .g-faq p { color: var(--text-dim); }
+html.v2 .g2 .finder { margin: 0; padding: 0; background: none; border-radius: 0; }
+html.v2 .g2 .finder .apply, html.v2 .g2 .finder .btn, html.v2 .g2 .finder .fs-chip { min-height: 44px; }
+html.v2 .g2 .k-more-b .glossary-list > div { padding: 8px 0; }
+html.v2 .g2 .k-more-b > .k-acts:first-child { margin-top: 0; }
+html.v2 .g2 .detail-main .k-step p { margin: 0; }
+html.v2 .g2 .detail-main .topic-cta a.k-act { display: flex; width: 100%; }
+html.v2 .g2 .k-more-b .plaintest .pt-item { opacity: 1; transform: none; }
+html.v2.motion .g2 .k-more[open] > :not(summary), html.v2.motion .g2 .g-show[open] > :not(summary) { animation: v2g2open 0.18s ease both; }
+@keyframes v2g2open { from { opacity: 0; transform: translateY(-4px); } }
+
+/* side column: one card */
+html.v2 .g2 .detail-side { gap: 24px; }
+html.v2 .g2 .side-card { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; padding: 22px; box-shadow: none; }
+html.v2 .g2 .side-card > * { margin: 0; min-width: 0; }
+html.v2 .g2 .side-status { justify-self: start; margin: 0; }
+html.v2 .g2 .g-match p { margin: 8px 0 0; font-size: 0.92rem; color: var(--text-dim); }
+html.v2 .g2 .g-fit h2 { margin: 0 0 4px; font-size: 1.1rem; }
+html.v2 .g2 .g-fit p { margin: 0 0 12px; font-size: 0.95rem; color: var(--text-dim); line-height: 1.6; }
+html.v2 .g2 .g-fit .k-btn { background: none; font: inherit; font-weight: 560; cursor: pointer; }
+html.v2 .g2 .apply.g-primary { display: flex; justify-content: center; align-items: center; gap: 8px; width: 100%; min-height: 52px; padding: 12px 20px; box-sizing: border-box; border-radius: 999px; text-align: center; text-decoration: none; line-height: 1.35; white-space: normal; }
+html.v2 .g2 .apply.g-primary.guide-link, html.v2 .g2 .apply.g-primary.guide-link:visited, html.v2 .g2 .apply.g-primary.guide-link:hover, html.v2 .g2 .apply.g-primary.guide-link:focus-visible { color: var(--btn-ink); text-decoration: none; }
+html.v2 .g2 .g-primary-text { font-weight: 600; }
+html.v2 .g2 .side-next h2 { margin: 0 0 6px; font-size: 1.1rem; font-weight: 600; letter-spacing: -0.01em; line-height: 1.35; }
+html.v2 .g2 .side-card .verified { justify-content: flex-start; }
+html.v2 .g2 .side-card .side-foot { text-align: left; }
+html.v2 .g2 .side-next-action { justify-content: center; text-align: center; }
+html.v2 .g2 .side-track { display: grid; justify-items: stretch; gap: 8px; margin: 0; }
+html.v2 .g2 .g-label { margin: 0; font-size: 0.92rem; color: var(--text-dim); }
+html.v2 .g2 .side-track .track { display: flex; width: 100%; box-sizing: border-box; }
+html.v2 .g2 .side-track .track-sel { flex: 1; }
+html.v2 .side-track .track .track-sel:focus-visible, html.v2 .apps-control .track .track-sel:focus-visible { outline: none; box-shadow: none; }
+html.v2 .g2 .g-links { list-style: none; margin: 0; padding: 6px 0 0; border-top: 1px solid var(--hair-2); }
+html.v2 .g2 .g-links li { margin: 0; padding: 0; }
+html.v2 .g2 .g-links li::before { display: none; }
+html.v2 .g2 .g-links a, html.v2 .g2 .g-links button, html.v2 .g2 .side-track button.source-link, html.v2 .g2 .g-tocheck { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 44px; margin: 0; padding: 6px 0; border: 0; background: none; color: var(--text); font: inherit; font-size: 0.95rem; text-align: left; text-decoration: none; cursor: pointer; }
+html.v2 .g2 .g-links a:hover, html.v2 .g2 .g-links button:hover, html.v2 .g2 .g-tocheck:hover { text-decoration: underline; text-underline-offset: 3px; }
+html.v2 .g2 .g-links .ic { width: 15px; height: 15px; color: var(--text-dim); }
+html.v2 .g2 .side-card .side-foot, html.v2 .g2 .side-card .detail-foot { font-size: 0.88rem; color: var(--text-dim); border: 0; padding: 0; }
+html.v2 .g2 .g-start .k-btn { width: 100%; justify-content: center; text-align: center; border-radius: 16px; }
+html.v2 .g2 .v2-toc { margin: 0; padding: 0 22px; border: 0; background: none; }
+html.v2 .g2 .v2-toc ol a { padding-top: 8px; padding-bottom: 8px; font-size: 0.95rem; }
+html.v2 .g2 .g-phone { display: none; }
+
+@media (max-width: 960px) {
+  html.v2 .g2 .detail-side { position: static; order: 0; }
+  html.v2 .g2 .g-phone { display: grid; gap: 14px; margin-top: 24px; }
+  html.v2 .g2 .side-card > .g-match, html.v2 .g2 .side-card > .g-fit, html.v2 .g2 .side-card > .g-primary, html.v2 .g2 .side-card > .g-primary-text { display: none; }
+}
+@media (max-width: 600px) {
+  html.v2 .g2 .detail-main > section.guide-block, html.v2 .g2 .detail-main > section.g-more, html.v2 .g2 .detail-main > .dates-to-know { margin-top: 46px; }
+  html.v2 .g2 .g-facts > div { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  html.v2 .g2 .side-card { padding: 18px; }
+  html.v2 .g2 .v2-toc { display: none; }
+}
+@media print {
+  html.v2 .g2 .g-phone, html.v2 .g2 .g-show > summary { display: none; }
+  html.v2 .g2 .detail-side { position: static; }
+  html.v2 .g2 .g-note { background: none; border: 1px solid #999; }
+}
+html.v2 .g2 .inline-guide-full { margin-top: 24px; }
+html.v2 .g2 .inline-guide-full-link { display: inline-flex; align-items: center; gap: 9px; min-height: 44px; padding: 8px 18px; border: 1px solid var(--hair-2); border-radius: 999px; background: none; color: var(--text); font: inherit; font-weight: 560; cursor: pointer; }
+html.v2 .g2 .inline-guide-full-link .ic { width: 16px; height: 16px; }
+
 /* ── help: appeals, payments, moving, helping, free help, letter, tribunal, My applications. ── */
 /* Topic pages colour every link; action rows and buttons keep their own. */
 html.v2 .topic-page a.k-act, html.v2 .topic-page a.k-btn { color: var(--text); }
@@ -1703,3 +1836,6 @@ html.v2 .dtc-prep-sources a { display: flex; align-items: center; min-height: 44
 @media print {
   html.v2:has(.topic-page) .topic-page a.k-act { color: #000; }
 }
+
+/* guides: the French header links are wider than a 320px screen */
+@media (max-width: 360px) { html.v2[data-view="guide"] .nav-inner, html.v2[data-view="guide"] .nav-right { flex-wrap: wrap; } }

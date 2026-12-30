@@ -21,7 +21,7 @@ const noOverflow = async (page) => expect(await page.evaluate(() => document.doc
 test("AISH shows the form helper, a clinic for each region and the cost on every line", async ({ page }) => {
   await gotoReady(page);
   await openGuide(page, "aish", "AB", "AB");
-  await expect(section(page).locator(":scope > summary")).toHaveText("Help with this");
+  await expect(section(page).locator(":scope > summary")).toHaveText("Free help near you");
   await expect(section(page)).not.toHaveAttribute("open", "");
   await open(page);
   expect(await ids(helpers(page, "forms"))).toEqual(["vad"]);
@@ -119,9 +119,9 @@ test("320px has no overflow and every target is at least 44px", async ({ page })
 test("French chrome is French and Quebec helpers are marked as French", async ({ page }) => {
   await gotoReady(page);
   await openGuide(page, "qc-aide-sociale", "QC", "QC", "fr");
-  await expect(section(page).locator(":scope > summary")).toHaveText("De l’aide pour cette démarche");
+  await expect(section(page).locator(":scope > summary")).toHaveText("De l’aide près de chez vous");
   await open(page);
-  await expect(section(page).locator("h3")).toHaveText("En cas de refus");
+  await expect(section(page).locator("[data-fh] h3")).toHaveText("En cas de refus");
   await expect(section(page).locator('[data-helper="qc-aide-juridique"] .fh-cost')).toContainText("Gratuit ou avec contribution");
   await openGuide(page, "aish", "AB", "AB", "fr");
   await open(page);

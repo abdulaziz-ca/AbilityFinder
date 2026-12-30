@@ -120,7 +120,7 @@ test("a helper the guide already names is not repeated, and municipal guides get
 
 test("the static AISH guide carries the section and no free label on a paid clinic", () => {
   const page = read("public", "guides", "aish.html");
-  assert.match(page, /<details class="free-help"><summary>Help with this<\/summary>/);
+  assert.match(page, /<details class="k-more g-row g-help free-help"><summary><h3 class="k-more-t">Free help near you<\/h3><\/summary>/);
   assert.match(page, /data-helper="student-legal-assistance-calgary"[\s\S]{0,400}One-time \$50 fee\. Low income\./);
   assert.match(read("public", "guides", "sk-said.html"), /We found no published free help with SAID forms\. Start with 211 Saskatchewan\./);
 });

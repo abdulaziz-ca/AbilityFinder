@@ -37,11 +37,14 @@ for (const [id, key, text] of [
     await gotoReady(page);
     await page.evaluate(detailId => setState("detail", { detailId }), id);
     const block = page.locator(".pay-body");
+    const openPay = () => page.locator("details.g-pay > summary").click();
+    await openPay();
     await expect(block).toContainText(text);
     const copy = await block.innerText();
     await block.locator("[data-open-topic]").click();
     await expect(page.locator(`#topic-${key} h3`)).toBeFocused();
     await page.goto(`/guides/${id}.html`);
+    await openPay();
     await expect(block).toHaveText(copy, { useInnerText: true });
     await expect(block.locator("[data-open-topic]")).toHaveAttribute("href", `/guides/payments#topic-${key}`);
     await page.goto(`/guides/payments.html#topic-${key}`);

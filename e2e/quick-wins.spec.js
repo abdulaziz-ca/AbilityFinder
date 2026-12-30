@@ -80,6 +80,7 @@ test('SEC-05 "postal text cannot inject markup into the input attribute"', async
   const hostilePostal = '\"><img src=x onerror=alert(1)>';
   await page.locator(".js-browse").first().click();
   await page.locator('.js-detail[data-id="dtc"]').click();
+  await page.locator(".detail .k-more.g-finder > summary").click();
   await page.locator("#finderPostal").fill(hostilePostal);
   await page.locator("#d-back").click();
   await page.locator('.js-detail[data-id="dtc"]').click();

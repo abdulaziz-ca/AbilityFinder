@@ -7,11 +7,15 @@ const openAishGuide = (page) => page.evaluate(async () => {
   detailFrom = "results";
   setState("detail", { detailId: "aish" });
 });
-const link = (page) => page.getByRole("button", { name: "AISH or ADAP? See the differences" });
+const openAishLinks = async (page) => {
+  await openAishGuide(page);
+  await page.locator(".detail .g-related > summary").click(); // topic links sit in "Related help"
+};
+const link = (page) => page.getByRole("link", { name: "AISH or ADAP? See the differences" });
 
 test("opens from the AISH guide, keeps the page on reload, and goes back", async ({ page }) => {
   await gotoReady(page);
-  await openAishGuide(page);
+  await openAishLinks(page);
   await link(page).click();
   await expect(page.locator(".topic-page h1")).toHaveText("AISH or ADAP?");
   await expect.poll(() => page.evaluate(async () => (await AbilityFinderDB.loadState({})).topicId)).toBe("aish-or-adap");
@@ -19,7 +23,7 @@ test("opens from the AISH guide, keeps the page on reload, and goes back", async
   await expect(page.locator(".topic-page h1")).toHaveText("AISH or ADAP?");
   await page.locator("[data-topic-back]").first().click();
   await expect(page.locator("h1.detail-title")).toContainText("AISH");
-  await expect(link(page)).toBeVisible();
+  await expect(page.locator(".detail .g-related a", { hasText: "AISH or ADAP? See the differences" })).toHaveCount(1);
 });
 
 test("the comparison is a real table with row and column headers", async ({ page }) => {
@@ -78,7 +82,7 @@ test("French chrome marks the English content", async ({ page }) => {
 
 test("Back returns to a topic restored by a reload", async ({ page }) => {
   await gotoReady(page);
-  await openAishGuide(page);
+  await openAishLinks(page);
   await link(page).click();
   await expect.poll(() => page.evaluate(async () => (await AbilityFinderDB.loadState({})).topicId)).toBe("aish-or-adap");
   await page.reload();

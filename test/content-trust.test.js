@@ -13,9 +13,10 @@ function context() {
     AbilityFinderProgramStatus: require('../public/programStatus'), icon: () => '', wizardDone: () => false,
     verifiedFor: () => ({ wording: 'test', stale: false }),
     p2Sections: () => ({}), listBlock: () => '', practitionerFinder: () => '', renderBenefitDates: () => '',
+    AbilityFinderTopicIndex: require('../public/topicIndex'), guideRowState: new Map(), progress: {}, guideSlug: b => b.id,
     resolveUrl: s => s,
   });
-  vm.runInContext(data + '\n' + translations + '\n' + fn('reqEscape') + '\n' + fn('recLang') + '\n' + fn('recAttr') + '\n' + fn('glossaryBlock') + '\n' + fn('applyLabel') + '\n' + fn('statusFor') + '\n' + fn('statusBadge') + '\n' + fn('valueParts') + '\n' + fn('difficultyInfo') + '\n' + fn('renderGuideBody') + '\n' + fn('resultsBlurb') + '\nglobalThis.benefits = BENEFITS; globalThis.render = renderGuideBody;', ctx);
+  vm.runInContext(data + '\n' + translations + '\n' + fn('reqEscape') + '\n' + fn('recLang') + '\n' + fn('recAttr') + '\n' + fn('glossaryBlock') + '\n' + fn('applyLabel') + '\n' + fn('statusFor') + '\n' + fn('statusBadge') + '\n' + fn('valueParts') + '\n' + fn('difficultyInfo') + '\n' + ['guideItem', 'guideList', 'guideRow'].map(fn).join('\n') + '\n' + fn('renderGuideBody') + '\n' + fn('resultsBlurb') + '\nglobalThis.benefits = BENEFITS; globalThis.render = renderGuideBody;', ctx);
   return ctx;
 }
 test('every live guide amount equals the qualified catalogue amount and generated static guide', () => {
@@ -24,10 +25,10 @@ test('every live guide amount equals the qualified catalogue amount and generate
   for (const b of ctx.benefits) {
     const live = ctx.render(b, { status: 'almost', needs: [] });
     if (!b.amount) continue;
-    const answer = live.match(/How much\?<\/span><span class="af-a"(?: lang="fr")?>([^]*?)<\/span>/)?.[1];
-    const amount = live.match(/<div class="detail-amount"(?: lang="fr")?>([^]*?)<\/div>/)?.[1];
+    const answer = live.match(/<dt>How much<\/dt><dd><p class="detail-amount"(?: lang="fr")?>([^]*?)<\/p>/)?.[1];
     assert.equal(answer, escape(b.amount), `${b.id}: live answer`);
-    assert.equal(amount, answer, `${b.id}: live amount section`);
+    // Said once, in the facts strip: no second amount box anywhere in the guide.
+    assert.equal(live.split('class="detail-amount"').length - 1, 1, `${b.id}: live amount appears once`);
     // This routing placeholder has no official source URL and intentionally has no static guide.
     if (b.id === 'local-supports' || (b.level === 'Saskatchewan' && !/^const SK_ENABLED = true;/m.test(app)) || (/^(Manitoba|Winnipeg|Brandon)$/.test(b.level) && !/^const MB_ENABLED = true;/m.test(app)) || (/^(New Brunswick|Dieppe|Fredericton|Saint John|Moncton|Riverview|Bathurst|Campbellton|Edmundston|Miramichi|Oromocto|Quispamsis|Rothesay)$/.test(b.level) && !/^const NB_ENABLED = true;/m.test(app)) || (/^(Nova\ Scotia|Amherst|Antigonish|Bridgewater|Dartmouth|Glace\ Bay|Halifax|Kentville|Lunenburg|New\ Glasgow|Sydney|Truro|Wolfville|Yarmouth)$/.test(b.level) && !/^const NS_ENABLED = true;/m.test(app)) || (/^(Prince Edward Island|Charlottetown|Cornwall, PEI|Kensington|Montague|Souris|Stratford, PEI|Summerside|Alberton|Tignish)$/.test(b.level) && !/^const PE_ENABLED = true;/m.test(app)) || (/^(Newfoundland\ and\ Labrador|St\.\ John's|Conception\ Bay\ South|Paradise|Mount\ Pearl|Corner\ Brook|Grand\ Falls\-Windsor|Gander|Portugal\ Cove\-St\.\ Philip's|Happy\ Valley\-Goose\ Bay|Torbay|Labrador\ City|Clarenville|Stephenville)$/.test(b.level) && !/^const NL_ENABLED = true;/m.test(app)) || (/^(Quebec|Montréal|Ville\ de\ Québec|Laval|Gatineau|Longueuil|Sherbrooke|Saguenay|Lévis|Trois\-Rivières|Terrebonne|Saint\-Jean\-sur\-Richelieu|Repentigny|Brossard|Drummondville|Saint\-Jérôme|Granby)$/.test(b.level) && !/^const QC_ENABLED = true;/m.test(app))) {
       // The routing placeholder and dark-province records have no static guide.

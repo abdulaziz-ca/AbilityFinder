@@ -118,7 +118,8 @@ test("guides show the renewal block and its source, and the card fits 320px with
   expect(small).toEqual([]);
   await card(page, "dtc").locator("[data-apps-guide]").click();
   const block = page.locator(".detail .renew-guide");
-  await expect(block.locator("h2")).toHaveText("Renewing or keeping it");
+  await expect(page.locator(".detail .g-renew .k-more-t")).toHaveText("Renewing or keeping it");
+  await page.locator(".detail .g-renew > summary").click();
   await expect(block).toContainText("Checked December 2026");
   await expect(block.locator("a")).toHaveAttribute("href", /cra-decision-dtc/);
   await page.goto("/guides/parking-placard.html");

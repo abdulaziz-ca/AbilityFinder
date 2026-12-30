@@ -61,7 +61,7 @@ var DESIGN_V2 = true;
   function build() {
     var main = document.querySelector(".detail-main"), side = document.querySelector(".detail-side");
     if (!main || !side || side.querySelector(".v2-toc")) return;
-    var heads = Array.prototype.slice.call(main.querySelectorAll(".guide-block > .guide-h"));
+    var heads = Array.prototype.slice.call(main.querySelectorAll(":scope > section > .guide-h"));
     if (heads.length < 3) return;
     var fr = (document.documentElement.lang || "").indexOf("fr") === 0;
     var nav = document.createElement("nav");
@@ -73,12 +73,6 @@ var DESIGN_V2 = true;
       html += '<li><a href="#' + h.id + '">' + h.textContent.trim().replace(/[<>&]/g, "") + "</a></li>";
     });
     nav.innerHTML = html + "</ol>";
-    var apply = side.querySelector(".side-card .guide-list a");
-    if (apply) {
-      var a = document.createElement("a");
-      a.className = "v2-toc-apply"; a.href = apply.href; a.textContent = apply.textContent;
-      nav.appendChild(a);
-    }
     side.appendChild(nav);
     // Current section = the last heading above the reading line.
     var links = nav.querySelectorAll("ol a"), queued = false;
@@ -124,6 +118,32 @@ document.addEventListener("DOMContentLoaded", function () {
 window.addEventListener("beforeprint", function () {
   Array.prototype.forEach.call(document.querySelectorAll("details.topic-more, details.topic-region-body"), function (d) { d.open = true; });
 });
+
+// Guide rows and "Show more" lists print open, then close again.
+window.addEventListener("beforeprint", function () {
+  Array.prototype.forEach.call(document.querySelectorAll("details.k-more:not([open]), details.g-show:not([open])"), function (d) { d.open = true; d.setAttribute("data-print-opened", ""); });
+});
+window.addEventListener("afterprint", function () {
+  Array.prototype.forEach.call(document.querySelectorAll("[data-print-opened]"), function (d) { d.open = false; d.removeAttribute("data-print-opened"); });
+});
+
+// A link into a closed row opens it: the target's own row and every row around it.
+(function () {
+  function openTarget() {
+    var target = location.hash && document.getElementById(location.hash.slice(1));
+    if (!target) return;
+    var boxes = Array.prototype.slice.call(target.querySelectorAll(":scope > details"));
+    for (var el = target; el; el = el.parentElement) if (el.matches("details")) boxes.push(el);
+    var closed = boxes.filter(function (d) { return !d.open; });
+    if (!closed.length) return;
+    closed.forEach(function (d) { d.open = true; });
+    target.scrollIntoView();
+    if (!target.matches("a, button, summary, input, select")) target.setAttribute("tabindex", "-1");
+    target.focus({ preventScroll: true });
+  }
+  document.addEventListener("DOMContentLoaded", openTarget);
+  window.addEventListener("hashchange", openTarget);
+})();
 
 // Topic pages: a link to a collapsed province section opens it.
 (function () {

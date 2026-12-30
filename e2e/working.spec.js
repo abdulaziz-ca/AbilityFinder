@@ -9,7 +9,7 @@ const openGuide = (page, id, pack, lang = "en") => page.evaluate(async ([id, pac
   if (lang !== "en") { LANG = lang; applyA11y(); }
   detailFrom = "results";
   setState("detail", { detailId: id });
-}, [id, pack, lang]);
+}, [id, pack, lang]).then(() => page.locator(".detail .g-related > summary").click()); // topic links sit in "Related help"
 const regions = (page) => page.locator(".topic-region");
 const openBodies = (page) => page.locator(".topic-region-body[open]");
 
@@ -38,7 +38,7 @@ test("with no province, every section is a closed row that opens", async ({ page
 test("a guide link lands on its own section, and Back returns to the guide", async ({ page }) => {
   await gotoReady(page);
   await openGuide(page, "sk-said", "SK");
-  await page.getByRole("button", { name: LINK }).click();
+  await page.getByRole("link", { name: LINK }).click();
   await expect(page.locator("#topic-sk .topic-region-body")).toHaveAttribute("open", "");
   await expect(page.locator("#topic-h-sk")).toBeFocused();
   await expect(page.locator("#topic-h-sk")).toBeInViewport();
@@ -55,7 +55,7 @@ test("the Alberta section links to the comparison page", async ({ page }) => {
 
 test("the static page has every section, and a fragment link opens it", async ({ page }) => {
   await page.goto("/guides/sk-said.html");
-  await expect(page.getByRole("link", { name: LINK })).toHaveAttribute("href", "/guides/working-on-assistance#topic-sk");
+  await expect(page.locator(".g-related a", { hasText: LINK })).toHaveAttribute("href", "/guides/working-on-assistance#topic-sk");
   // The test server has no extensionless URLs; production does.
   await page.goto("/guides/working-on-assistance.html#topic-sk");
   await expect(page.locator("#topic-sk .topic-facts")).toBeVisible();
@@ -67,7 +67,7 @@ test("the static page has every section, and a fragment link opens it", async ({
   await expect(page.locator("link[rel=canonical]")).toHaveAttribute("href", "https://abilityfinder.ca/guides/working-on-assistance");
   expect(await (await page.request.get("/sitemap.xml")).text()).toContain("/guides/working-on-assistance<");
   const qc = await (await page.request.get("/guides/qc-solidarite-sociale.html")).text();
-  expect(qc).toContain('href="/guides/working-on-assistance#topic-qc">Travailler en recevant une aide : voir les règles</a>');
+  expect(qc).toMatch(/href="\/guides\/working-on-assistance#topic-qc">(?:(?!<\/a>)[\s\S])*Travailler en recevant une aide : voir les règles/);
 });
 
 test("print shows every section of the static page and the app", async ({ page }) => {
@@ -115,7 +115,7 @@ test("fits 320px with full-size targets", async ({ page }) => {
 test("French UI translates the chrome and marks each language", async ({ page }) => {
   await gotoReady(page);
   await openGuide(page, "qc-solidarite-sociale", "QC", "fr");
-  await page.getByRole("button", { name: "Travailler en recevant une aide : voir les règles" }).click();
+  await page.getByRole("link", { name: "Travailler en recevant une aide : voir les règles" }).click();
   await expect(page.locator(".topic-page h1")).toHaveAttribute("lang", "en");
   await expect(page.locator("#topic-h-qc")).toHaveAttribute("lang", "fr");
   await expect(page.locator("#topic-qc .topic-region-body > summary .k-more-h > span")).toHaveAttribute("lang", "en");

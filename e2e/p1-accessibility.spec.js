@@ -37,6 +37,7 @@ test('results have h1 and practitioner postal field has a persistent label', asy
   await page.evaluate(() => { answers = { ...BLANK(), province: 'AB', city: 'Calgary', forWho: 'self' }; view = 'results'; render(); });
   await expect(page.locator('.results-head h1')).toHaveCount(1);
   await page.evaluate(() => { detailId = 'aish'; view = 'detail'; render(); });
+  await page.locator('.detail .k-more.g-finder > summary').click();
   await expect(page.getByLabel('Postal code (optional)', {exact:true})).toBeVisible();
 });
 for (const forWho of ['self','child','family']) test(`all shared routes render for ${forWho}`, async ({page}) => {

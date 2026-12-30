@@ -22,6 +22,7 @@ test("guide, denied application and topic card open the builder with working his
   await expect(page.locator(preview)).toContainText("Attached to: CDB0006");
   await expect(page.locator(preview)).not.toContainText("Sincerely");
   await page.goto("/guides/nl-disability-benefit.html");
+  await page.locator("details.g-denied > summary").click();
   await page.locator("[data-letter]").click();
   await expect(page.locator(preview)).toContainText("Please tell me in writing");
   await expect(page.locator("#letterRoot")).toContainText("This letter may not stop a time limit");

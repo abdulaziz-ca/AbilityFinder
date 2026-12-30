@@ -34,6 +34,7 @@ test("menu opens the guide; a pick shows one plan and saves nothing", async ({ p
 test("an AISH guide links to the moving page", async ({ page }) => {
   await gotoReady(page);
   await page.evaluate(() => setState("detail", { detailId: "aish" }));
+  await page.locator(".detail .k-more.g-related > summary").click();
   await page.getByRole("link", { name: "Moving to another province? See what to do." }).click();
   await expect(page.locator(".topic-page h1")).toHaveText("Moving to another province");
   await page.goto("/guides/aish.html");
