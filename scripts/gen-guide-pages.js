@@ -479,7 +479,7 @@ ${header()}
           <p class="topic-updated">${esc(t("topic.updated", "en").replace("{month}", updated))}</p>
         </header>
         <div class="detail-main">
-${renderSections(topic, { sourcesLabel: t("topic.sources", "en"), labels: { find: t("t2.find", "en"), showMore: t("t2.showMore", "en") } })}
+${renderSections(topic, { sourcesLabel: t("topic.sources", "en"), labels: { showMore: t("t2.showMore", "en") } })}
           ${related.length ? `<section class="guide-block topic-section"><h2 class="guide-h">${esc(t("topic.related", "en"))}</h2>${ui.actions(related.map((b) => ui.action({ href: `/guides/${slugify(b.id)}`, title: esc(b.name) })))}</section>` : ""}
         </div>
       </main>

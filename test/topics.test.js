@@ -156,19 +156,17 @@ test("the Quebec section is French and says so in English", () => {
   assert.match(qc, /2027/);
 });
 
-test("a known province comes first and open, and every province can be jumped to", () => {
-  const picker = (html) => [...html.slice(html.indexOf('class="topic-jump"'), html.indexOf("</nav>")).matchAll(/data-topic-jump="topic-([a-z]+)"/g)].map(m => m[1]);
+test("a known province comes first and open, and no list repeats the row titles", () => {
   const first = (html) => html.match(/topic-region" id="topic-([a-z]+)"/)[1];
   const known = renderSections(working, { province: "SK" });
   assert.equal(first(known), "sk");
   assert.equal((known.match(/topic-region-body" open/g) || []).length, 1);
   assert.match(known, /data-topic-show-all/);
-  assert.equal(picker(known)[0], "sk");
+  assert.doesNotMatch(known, /data-topic-jump/);
   for (const province of [undefined, "other", "YT"]) {
     const html = renderSections(working, { province });
     assert.equal(first(html), "ab");
-    assert.doesNotMatch(html, /topic-region-body" open|data-topic-show-all/);
-    assert.equal(picker(html).length, 10);
+    assert.doesNotMatch(html, /topic-region-body" open|data-topic-show-all|data-topic-jump/);
   }
 });
 

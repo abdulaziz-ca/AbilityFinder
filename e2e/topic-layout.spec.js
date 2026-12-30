@@ -1,5 +1,5 @@
 "use strict";
-// Calmer topic pages: a "Find what you need" list, then one closed card per entry.
+// Calmer topic pages: one closed card per entry, the main answer open.
 const { test, expect } = require("@playwright/test");
 const { gotoReady } = require("./app-ready");
 
@@ -11,11 +11,11 @@ const open = async (page, id) => {
 };
 const openCards = (page) => page.locator(".t2-card > details[open]");
 
-test("cards start closed, and the list, an anchor and print open them", async ({ page }) => {
+test("cards start closed, and a link, an anchor and print open them", async ({ page }) => {
   await open(page, "documents");
   await expect(page.locator(".t2-card")).toHaveCount(11);
   await expect(openCards(page)).toHaveCount(0);
-  await page.locator(".t2-find").getByRole("link", { name: "Medical form" }).click();
+  await page.evaluate(() => showTopicSection("topic-medical-form"));
   await expect(openCards(page)).toHaveCount(1);
   await expect(page.locator("#topic-h-medical-form")).toBeFocused();
   await expect(page.locator("#topic-medical-form .k-pairs dt").first()).toHaveText("Disability Tax Credit (DTC)");
@@ -30,6 +30,16 @@ test("a card opens from the keyboard", async ({ page }) => {
   await page.goto("/guides/tax-time.html");
   await page.locator("#topic-dates > details > summary").press("Enter");
   await expect(page.locator("#topic-dates .eligibility-list")).toBeVisible();
+});
+
+test("open sections come first, then the closed rows in one list", async ({ page }) => {
+  for (const id of ["aish-or-adap", "tax-time"]) {
+    await page.goto(`/guides/${id}.html`);
+    const cards = await page.locator(".topic-section[id]").evaluateAll((all) => all.map((s) => s.classList.contains("t2-card")));
+    expect(cards.slice(cards.indexOf(true), cards.lastIndexOf(true) + 1)).not.toContain(false);
+    expect(cards[0]).toBe(false);
+    expect(cards.at(-1)).toBe(true);
+  }
 });
 
 test("the short answer and the next step stay open", async ({ page }) => {

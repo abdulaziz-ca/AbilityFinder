@@ -6939,7 +6939,7 @@ function renderTopic() {
       <button class="tool-btn topic-print" type="button" data-topic-print>${icon("print")}${t("topic.print")}</button>
     </header>
     <div class="detail-main">
-      ${AbilityFinderTopics.renderSections(topic, { sourcesLabel: t("topic.sources"), lang: LANG, province: answers.province, labels: { find: t("t2.find"), provinces: t("topic.provinces"), showAll: t("topic.showAll"), showMore: t("t2.showMore") }, contentAttrs: en, linkAttrs: ' target="_blank" rel="noopener noreferrer" data-ext', ticks: topicTicks })}
+      ${AbilityFinderTopics.renderSections(topic, { sourcesLabel: t("topic.sources"), lang: LANG, province: answers.province, labels: { showAll: t("topic.showAll"), showMore: t("t2.showMore") }, contentAttrs: en, linkAttrs: ' target="_blank" rel="noopener noreferrer" data-ext', ticks: topicTicks })}
       ${related.length ? `<section class="guide-block topic-section"><h2 class="guide-h">${t("topic.related")}</h2>${AbilityFinderTopicIndex.ui.actions(related.map((b) => AbilityFinderTopicIndex.ui.action({ href: `/guides/${b.id}`, title: `<span${en}>${b.name}</span>`, attrs: `data-topic-related="${b.id}"` })))}</section>` : ""}
     </div>
     ${back}
@@ -6969,10 +6969,6 @@ function wireTopic() {
   document.querySelectorAll("[data-topic-open]").forEach((el) => el.addEventListener("click", (event) => {
     event.preventDefault();
     navigateTopic(el.dataset.topicOpen, null, el.dataset.topicSection);
-  }));
-  document.querySelectorAll("[data-topic-jump]").forEach((el) => el.addEventListener("click", (event) => {
-    event.preventDefault();
-    showTopicSection(el.dataset.topicJump);
   }));
   if (topic.id === "moving") AbilityFinderMoving.wire(document, { province: answers.province, lang: LANG });
   if (topic.id === "helping") AbilityFinderHelping.wire(document, { province: answers.province, lang: LANG });

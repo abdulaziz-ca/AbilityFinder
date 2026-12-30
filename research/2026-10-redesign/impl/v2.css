@@ -1507,16 +1507,7 @@ html.v2 .topic-page .detail-about { margin: 0 0 14px; }
 html.v2 .topic-page a.k-act { color: var(--text); overflow-wrap: anywhere; }
 html.v2 .topic-page a.k-act[href^="tel:"] { white-space: normal; }
 html.v2 .t2-num { white-space: nowrap; }
-html.v2 .t2-find { margin: 40px 0 56px; }
-html.v2 .t2-find > .guide-h { margin: 0 0 14px; }
-html.v2 .t2-find .k-acts { margin: 0; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 8px; }
-html.v2 .t2-find .k-acts > li { display: grid; }
-html.v2 .t2-find .k-act > .k-ic:first-child { display: none; }
-html.v2 .t2-find .k-act { padding: 10px 16px; }
-html.v2 .t2-find .topic-jump { margin: 28px 0 0; }
-html.v2 .t2-find .topic-jump ul { display: flex; flex-wrap: wrap; gap: 8px; }
-html.v2 .t2-find .topic-jump .topic-sub { margin: 0 0 10px; }
-html.v2 .t2-find .topic-jump .tool-btn { margin-top: 14px; min-height: 44px; }
+html.v2 .topic-page .topic-jump .tool-btn { min-height: 44px; }
 /* Cards are hairline rows, one after another: no box, one line between two. */
 html.v2 .t2-card > .k-more { border-bottom: 0; }
 html.v2 .t2-card:not(:has(+ .t2-card)) > .k-more { border-bottom: 1px solid var(--hair-2); }
@@ -1557,6 +1548,5 @@ html.v2 .topic-page .topic-table th, html.v2 .topic-page .topic-table td { paddi
 html.v2 .dtc-prep .k-act { color: var(--text); }
 html.v2 .dtc-prep-sources a { display: flex; align-items: center; min-height: 44px; overflow-wrap: anywhere; }
 @media print {
-  html.v2 .t2-find { display: none !important; }
   html.v2:has(.topic-page) .topic-page a.k-act { color: #000; }
 }

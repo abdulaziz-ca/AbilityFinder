@@ -919,6 +919,38 @@
     related: ["dtc", "medical-expense-tax-credit", "canada-caregiver-credit", "cdb-adult", "child-disability-benefit", "rdsp"],
     sections: [
       {
+        id: "gather", lead: true, heading: "What to gather", kind: "checklist", tick: true,
+        body: ["Gather what applies to you. Box numbers come from 2025 return pages."],
+        items: [
+          { id: "t4a-p", text: "T4A(P): CPP or QPP payments, including disability (box 16)." },
+          { id: "t4a-oas", text: "T4A(OAS): Old Age Security. The GIS supplement is in box 21." },
+          { id: "t4a", text: "T4A: pensions and other income. RDSP income is in box 131." },
+          { id: "t5007", text: "T5007: social assistance or workers’ compensation. For social assistance, if you lived with your spouse or common-law partner, the one with the higher net income reports all the payments. If your net incomes are the same, the person named on the slip reports them. This rule does not apply to workers’ compensation." },
+          { id: "t4e", text: "T4E: Employment Insurance." },
+          { id: "medical-receipts", text: "Medical receipts and prescriptions." },
+          { id: "support-receipts", text: "Receipts for disability supports and home accessibility work." },
+          { id: "dtc-notice", text: "Disability Tax Credit (DTC) notice of determination. It shows which years are approved." },
+          { id: "last-assessment", text: "Your last notice of assessment." },
+        ],
+        more: { summary: "No slip for the Canada Disability Benefit", lines: [
+          "No tax slip is issued for Canada Disability Benefit payments. They are not taxable.",
+          "Social assistance and workers’ compensation are usually not taxed, but generally must be reported.",
+        ] },
+        sources: [
+          ret("CRA: CPP and QPP benefits", "personal-income/line-114-cpp-qpp-benefits"),
+          ret("CRA: GIS on your return", "personal-income/line-14600-net-federal-supplements"),
+          ret("CRA: T4A slip", "tax-slips/understand-your-tax-slips/t4-slips/t4a-slip"),
+          ret("CRA: T5007 slip", "tax-slips/statement-benefits-t5007"),
+          ret("CRA: social assistance", "personal-income/line-145-social-assistance-payments"),
+          ret("CRA: workers’ compensation", "personal-income/line-144-workers-compensation-benefits"),
+          ret("CRA: Employment Insurance", "personal-income/line-11900-employment-insurance-other-benefits"),
+          ret("CRA: medical expenses", "deductions-credits-expenses/lines-33099-33199-eligible-medical-expenses-you-claim-on-your-tax-return"),
+          ret("CRA: home accessibility expenses", "deductions-credits-expenses/line-31285-home-accessibility-expenses"),
+          ind("CRA: your DTC decision", `${DTC_PAGES}/cra-decision-dtc.html`),
+          CDB_PAY, CLINICS,
+        ],
+      },
+      {
         id: "why-file", heading: "Why file, even with no income", kind: "list",
         body: ["Some payments depend on your tax return."],
         items: [
@@ -956,38 +988,6 @@
           ind("CRA: important dates", "topics/important-dates-individuals.html"),
           cra("CRA: when employers send slips", "revenue-agency/services/tax/businesses/topics/payroll/file-information-returns-slip-summaries/distribute-slips.html"),
           cra("CRA: NETFILE", "revenue-agency/services/e-services/digital-services-individuals/netfile-overview.html"),
-        ],
-      },
-      {
-        id: "gather", lead: true, heading: "What to gather", kind: "checklist", tick: true,
-        body: ["Gather what applies to you. Box numbers come from 2025 return pages."],
-        items: [
-          { id: "t4a-p", text: "T4A(P): CPP or QPP payments, including disability (box 16)." },
-          { id: "t4a-oas", text: "T4A(OAS): Old Age Security. The GIS supplement is in box 21." },
-          { id: "t4a", text: "T4A: pensions and other income. RDSP income is in box 131." },
-          { id: "t5007", text: "T5007: social assistance or workers’ compensation. For social assistance, if you lived with your spouse or common-law partner, the one with the higher net income reports all the payments. If your net incomes are the same, the person named on the slip reports them. This rule does not apply to workers’ compensation." },
-          { id: "t4e", text: "T4E: Employment Insurance." },
-          { id: "medical-receipts", text: "Medical receipts and prescriptions." },
-          { id: "support-receipts", text: "Receipts for disability supports and home accessibility work." },
-          { id: "dtc-notice", text: "Disability Tax Credit (DTC) notice of determination. It shows which years are approved." },
-          { id: "last-assessment", text: "Your last notice of assessment." },
-        ],
-        more: { summary: "No slip for the Canada Disability Benefit", lines: [
-          "No tax slip is issued for Canada Disability Benefit payments. They are not taxable.",
-          "Social assistance and workers’ compensation are usually not taxed, but generally must be reported.",
-        ] },
-        sources: [
-          ret("CRA: CPP and QPP benefits", "personal-income/line-114-cpp-qpp-benefits"),
-          ret("CRA: GIS on your return", "personal-income/line-14600-net-federal-supplements"),
-          ret("CRA: T4A slip", "tax-slips/understand-your-tax-slips/t4-slips/t4a-slip"),
-          ret("CRA: T5007 slip", "tax-slips/statement-benefits-t5007"),
-          ret("CRA: social assistance", "personal-income/line-145-social-assistance-payments"),
-          ret("CRA: workers’ compensation", "personal-income/line-144-workers-compensation-benefits"),
-          ret("CRA: Employment Insurance", "personal-income/line-11900-employment-insurance-other-benefits"),
-          ret("CRA: medical expenses", "deductions-credits-expenses/lines-33099-33199-eligible-medical-expenses-you-claim-on-your-tax-return"),
-          ret("CRA: home accessibility expenses", "deductions-credits-expenses/line-31285-home-accessibility-expenses"),
-          ind("CRA: your DTC decision", `${DTC_PAGES}/cra-decision-dtc.html`),
-          CDB_PAY, CLINICS,
         ],
       },
       {
@@ -1278,17 +1278,16 @@
      ticks (ticked item ids; given only by the app, the static page prints
      plain boxes), lang ("en"/"fr", for province names), province (the
      visitor's known province code),
-     labels: { find, provinces, showAll, showMore } }
+     labels: { showAll, showMore } }
 
-     A page with more than four entries starts with "Find what you need" and
-     shows each entry as a closed card. Sections marked `lead` (the short
+     A page with more than four entries shows each entry as a closed card. Sections marked `lead` (the short
      answer, the next step) stay open. A known province comes first and open.
      topic.advice is our own guidance, shown first without official sources. */
   function renderSections(topic, opts = {}) {
     const e = escapeHtml;
     const ui = INDEX.ui;
     const content = opts.contentAttrs || "";
-    const labels = { find: "Find what you need", provinces: "Jump to a province", showAll: "Show all provinces", showMore: "Show {n} more", ...opts.labels };
+    const labels = { showAll: "Show all provinces", showMore: "Show {n} more", ...opts.labels };
     const linkAttrs = url => (url.startsWith("https:") ? opts.linkAttrs || ' rel="noopener"' : "").trim();
     const link = (text, url) => `<a href="${e(url)}" ${linkAttrs(url)}>${e(text)}</a>`;
     // A phone number never breaks across two lines.
@@ -1343,9 +1342,6 @@
     const isCard = s => !!s.region || (many && !s.lead && s.id !== "start" && !["moving", "helping", "appeals", "payments"].includes(s.kind));
     const regionName = s => s.regionName[opts.lang === "fr" ? "fr" : "en"];
     const langAttrs = s => s.lang ? ` lang="${e(s.lang)}"` : content;
-    const findRow = s => ui.action({ href: `#topic-${e(s.id)}`, attrs: `data-topic-jump="topic-${e(s.id)}"`, title: s.region ? e(regionName(s)) : `<span${langAttrs(s)}>${e(s.heading)}</span>` });
-    const picker = !regions.length ? "" : `<div class="topic-jump"><h3 class="topic-sub">${e(labels.provinces)}</h3>${ui.actions(ordered.filter(s => s.region).map(findRow))}${known ? `<button class="tool-btn" type="button" data-topic-show-all>${e(labels.showAll)}</button>` : ""}</div>`;
-    const find = !many ? "" : `<nav class="t2-find" aria-labelledby="t2-find-h"><h2 class="guide-h" id="t2-find-h">${e(labels.find)}</h2>${ui.actions(entries.filter(s => !s.region).map(findRow))}${picker}</nav>`;
     const render = s => {
       const attrs = langAttrs(s);
       const carded = isCard(s);
@@ -1366,7 +1362,8 @@
       // guide-prefs.js and showTopicSection open .topic-region-body for links, #anchors and print.
       return `<section class="${cls}" id="topic-${e(s.id)}">${ui.more({ title: e(s.heading), heading: 2, headingAttrs, hint, body: inner, cls: "topic-region-body", open: s === known })}</section>`;
     };
-    const html = [find, ...entries.map(render)].filter(Boolean);
+    const showAll = known ? `<p class="topic-jump"><button class="tool-btn" type="button" data-topic-show-all>${e(labels.showAll)}</button></p>\n` : "";
+    const html = entries.map(s => (s === ordered.find(x => x.region) ? showAll : "") + render(s));
     if (topic.tool) html.unshift(topic.tool(content));
     return html.join("\n");
   }

@@ -27,14 +27,12 @@ test("a known province is first and open, the rest are collapsed, and all can be
   await expect(openBodies(page)).toHaveCount(10);
 });
 
-test("with no province, a jump list opens the chosen section and focuses its heading", async ({ page }) => {
+test("with no province, every section is a closed row that opens", async ({ page }) => {
   await gotoReady(page);
   await open(page, null);
   await expect(openBodies(page)).toHaveCount(0);
-  await page.locator(".topic-jump").getByRole("link", { name: "Ontario" }).click();
+  await page.locator("#topic-on > details > summary").click();
   await expect(page.locator("#topic-on .topic-facts")).toBeVisible();
-  await expect(page.locator("#topic-h-on")).toBeFocused();
-  await expect(page.locator(".topic-page h1")).toBeVisible();
 });
 
 test("a guide link lands on its own section, and Back returns to the guide", async ({ page }) => {
@@ -64,8 +62,7 @@ test("the static page has every section, and a fragment link opens it", async ({
   await expect(page.locator("#topic-bc .topic-facts")).toBeHidden();
   await expect(regions(page)).toHaveCount(10);
   await expect(page.locator(".topic-facts > div")).toHaveCount(50);
-  await expect(page.locator(".topic-jump a")).toHaveCount(10);
-  await page.locator(".topic-jump").getByRole("link", { name: "Nova Scotia" }).click();
+  await page.goto("/guides/working-on-assistance.html#topic-ns");
   await expect(page.locator("#topic-ns .topic-facts")).toBeVisible();
   await expect(page.locator("link[rel=canonical]")).toHaveAttribute("href", "https://abilityfinder.ca/guides/working-on-assistance");
   expect(await (await page.request.get("/sitemap.xml")).text()).toContain("/guides/working-on-assistance<");
