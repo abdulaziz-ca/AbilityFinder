@@ -119,3 +119,62 @@ test("no side scrolling at 320px, app and static, with every row open", async ({
     await noOverflow(page);
   }
 });
+
+test("the DTC's three routes are closed rows under the sentence that names them", async ({ page }) => {
+  await gotoReady(page);
+  await openGuide(page, "dtc", "AB", "AB");
+  const record = await page.evaluate(() => BENEFITS.find((x) => x.id === "dtc").detail.aboutList);
+  await expect(page.locator(".detail .g-main, .detail .detail-main").getByText(record.lead, { exact: true })).toBeVisible();
+  const routes = page.locator(".detail .g-routes > details");
+  await expect(routes).toHaveCount(3);
+  await expect(routes.locator(":scope > summary h3")).toHaveText(["Marked restriction", "Cumulative effect", "Life-sustaining therapy"]);
+  await expect(routes.locator(":scope > summary .k-more-h").first()).toHaveText("Unable to do an activity, or three times slower");
+  for (let i = 0; i < 3; i++) {
+    const route = routes.nth(i);
+    await expect(route).not.toHaveAttribute("open", "");
+    expect((await route.locator(".k-more-b").textContent()).replace(/\s+/g, "")).toBe(record.items[i].replace(/\s+/g, ""));
+    expect((await route.locator(":scope > summary").boundingBox()).height).toBeGreaterThanOrEqual(44);
+  }
+  await routes.nth(1).locator(":scope > summary").focus();
+  await page.keyboard.press("Enter");
+  await expect(routes.nth(1)).toHaveAttribute("open", "");
+  await page.evaluate(() => render());
+  await expect(routes.nth(1)).toHaveAttribute("open", "");
+  await page.evaluate(() => dispatchEvent(new Event("beforeprint")));
+  await expect(page.locator(".detail .g-routes > details[open]")).toHaveCount(3);
+  await page.evaluate(() => dispatchEvent(new Event("afterprint")));
+  await expect(page.locator(".detail .g-routes > details[open]")).toHaveCount(1);
+});
+
+test("the static DTC page has the same rows and they work without JavaScript", async ({ browser, baseURL }) => {
+  const context = await browser.newContext({ javaScriptEnabled: false, baseURL });
+  const page = await context.newPage();
+  await page.goto("/guides/dtc.html");
+  const routes = page.locator(".g-routes > details");
+  await expect(routes).toHaveCount(3);
+  await routes.first().locator(":scope > summary").click();
+  await expect(routes.first().locator(".k-more-b p").first()).toBeVisible();
+  await context.close();
+});
+
+test("an explanation behind Read the rest stays closed, then stays open after a re-render", async ({ page }) => {
+  await gotoReady(page);
+  const id = await page.evaluate(async () => {
+    await ensurePacks(["AB", "BC", "ON"]);
+    return BENEFITS.find((b) => b.note && AbilityFinderTopicIndex.ui.prose(b.note).includes("k-rest"))?.id
+      || BENEFITS.find((b) => b.detail?.about && b.detail.about !== b.summary && !b.detail.aboutList && AbilityFinderTopicIndex.ui.prose(b.detail.about).includes("k-rest"))?.id;
+  });
+  expect(id).toBeTruthy();
+  await page.evaluate((id) => { detailFrom = "browse"; setState("detail", { detailId: id }); }, id);
+  const rest = page.locator(".detail .k-rest").first();
+  const summary = rest.locator(":scope > summary");
+  await expect(summary).toContainText("Read the rest");
+  expect((await summary.boundingBox()).height).toBeGreaterThanOrEqual(44);
+  await expect(rest.locator(":scope > p")).toBeHidden();
+  await summary.click();
+  await expect(rest.locator(":scope > p")).toBeVisible();
+  await page.waitForFunction(() => [...guideRowState].some(([key, open]) => key.includes(":rest-") && open));
+  await page.evaluate(() => render());
+  await expect(page.locator(".detail .k-rest").first()).toHaveAttribute("open", "");
+  await noOverflow(page);
+});

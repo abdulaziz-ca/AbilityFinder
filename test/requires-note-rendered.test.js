@@ -50,8 +50,12 @@ test("requiresNote stays populated, rendered, searchable, and present in generat
 
     const guideHtml = fs.readFileSync(guidePath, "utf8");
     if (guideHtml.includes("Who can get it")) foundHeading = true;
-    // A "Label: text" item shows its label in bold; the words are what count.
-    const normalizedGuide = clean(unescapeGuideHtml(guideHtml.replace(/<strong class="g-lab">([^<]*)<\/strong>/g, "$1")));
+    // A "Label: text" item shows its label in bold, and long text comes in paragraphs with a
+    // "Read the rest" control; the words are what count.
+    const normalizedGuide = clean(unescapeGuideHtml(guideHtml
+      .replace(/<summary>(?:(?!<\/summary>)[\s\S])*<span class="sr-only">(?:(?!<\/summary>)[\s\S])*<\/summary>/g, " ")
+      .replace(/<strong class="g-lab">([^<]*)<\/strong>/g, "$1")
+      .replace(/<\/p>\s*(?:<details class="k-rest"[^>]*>)?\s*<p[^>]*>/g, " ")));
 
     // A record may express its eligibility either as prose (`requiresNote`) or as
     // a structured list (`eligibility.items`). Whichever form it uses, the

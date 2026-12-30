@@ -1568,6 +1568,16 @@ html.v2 .g2 .doc-list, html.v2 .g2 .doc-more { list-style: none; padding-left: 0
 html.v2 .g2 .doc-list > li, html.v2 .g2 .doc-more > li { position: relative; padding-left: 32px; }
 html.v2 .g2 .detail-main .doc-list > li::before, html.v2 .g2 .detail-main .doc-more > li::before { display: block; content: ""; position: absolute; left: 0; top: 0.35em; width: 16px; height: 16px; border-radius: 5px; border: 1.5px solid var(--accent-line); background: none; }
 html.v2 .g2 .g-lab { display: block; font-weight: 600; color: var(--text); }
+html.v2 .g2 li > p { margin: 0; }
+html.v2 .g2 li > p + p, html.v2 .g2 li > details.k-rest + p { margin-top: 10px; }
+html.v2 .g2 .g-note > p + p { margin-top: 10px; }
+html.v2 .k-rest > summary { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; cursor: pointer; list-style: none; font-weight: 560; color: var(--accent-hi); }
+html.v2 .k-rest > summary::-webkit-details-marker { display: none; }
+html.v2 .k-rest > summary::after { content: ""; width: 7px; height: 7px; margin-top: -3px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg); }
+html.v2 .k-rest[open] > summary::after { margin-top: 3px; transform: rotate(-135deg); }
+html.v2 .k-rest > summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 8px; }
+html.v2 .g2 .g-routes { margin: 8px 0 22px; }
+@media print { html.v2 .k-rest > summary { display: none; } }
 html.v2 .g2 .g-show { margin: 0 0 14px; }
 html.v2 .g2 .g-show > summary { display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border: 1px solid var(--hair-2); border-radius: 999px; font-weight: 560; cursor: pointer; list-style: none; }
 html.v2 .g2 .g-show > summary::-webkit-details-marker { display: none; }

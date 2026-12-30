@@ -400,7 +400,8 @@ function benefitPage(b) {
   const steps = Array.isArray(detail.steps) && detail.steps.length ? detail.steps : L.steps;
   const links = officialLinks(b);
   const has = (items) => Array.isArray(items) && items.length;
-  const list = (items, cls = "", more = "g2.showMore", escape = esc) => ctx.guideList(items, { cls, esc: escape, more: tr(more) });
+  const prose = (text, cls = "", opts = {}) => ui.prose(text, { cls, esc, more: tr("g2.rest"), ...opts });
+  const list = (items, cls = "", more = "g2.showMore", escape = esc, hide = true) => ctx.guideList(items, { cls, esc: escape, more: tr(more), split: (text, over) => prose(text, "", { inline: true, over, hide, esc: escape }) });
 
   const facts = [
     b.amount ? [tr("g2.howMuch"), `<p class="detail-amount">${esc(b.amount)}</p>`] : null,
@@ -408,19 +409,22 @@ function benefitPage(b) {
     difficulty || meta.effort ? [tr("g2.effort"), `${difficulty ? `<p class="fact-diff ${level}">${esc(difficulty)}</p>` : ""}${meta.effort ? `<p>${esc(meta.effort)}</p>` : ""}`] : null,
   ].filter(Boolean);
 
+  const routes = b.id === "dtc" && has(detail.aboutList && detail.aboutList.items)
+    ? ["Marked", "Cumulative", "Therapy"].map((name, i) => ui.more({ title: esc(tr(`g2.route${name}`)), hint: esc(tr(`g2.route${name}Hint`)), body: prose(detail.aboutList.items[i], "", { hide: false, esc: escWithLinks }), cls: `g-row g-route-${i + 1}` })).join("")
+    : "";
   const what = has(detail.aboutList && detail.aboutList.items)
-    ? `${detail.aboutList.lead ? `<p class="detail-about">${esc(detail.aboutList.lead)}</p>` : ""}${list(detail.aboutList.items, "", "g2.showMore", escWithLinks)}`
-    : detail.about ? `<p class="detail-about">${esc(detail.about)}</p>` : "";
+    ? `${detail.aboutList.lead ? prose(detail.aboutList.lead, "detail-about") : ""}${routes ? `<div class="g-routes">${routes}</div>` : ""}${list(detail.aboutList.items.slice(routes ? 3 : 0), "", "g2.showMore", escWithLinks)}`
+    : detail.about ? prose(detail.about, "detail-about") : "";
   const rules = has(b.eligibility && b.eligibility.items) ? b.eligibility : null;
   const note = rules && rules.note;
   const who = rules
-    ? `<p class="eligibility-lead">${rules.mode === "any" ? L.mustAny : L.mustAll}</p>${list(rules.items, "", "g2.moreConditions")}${note ? (note.items ? `<p class="eligibility-lead">${esc(note.lead)}</p>${list(note.items, "", "g2.moreConditions")}<p class="detail-about eligibility-note">${esc(note.after)}</p>` : `<p class="detail-about eligibility-note">${esc(note)}</p>`) : ""}${guideLimit}`
-    : b.requiresNote ? `<p class="detail-about">${esc(b.requiresNote)}</p>${guideLimit}` : "";
+    ? `<p class="eligibility-lead">${rules.mode === "any" ? L.mustAny : L.mustAll}</p>${list(rules.items, "", "g2.moreConditions", esc, false)}${note ? (note.items ? `${prose(note.lead, "eligibility-lead")}${list(note.items, "", "g2.moreConditions", esc, false)}${prose(note.after, "detail-about eligibility-note", { hide: false })}` : prose(note, "detail-about eligibility-note", { hide: false })) : ""}${guideLimit}`
+    : b.requiresNote ? `${prose(b.requiresNote, "detail-about", { hide: false })}${guideLimit}` : "";
   const tiers = has(b.amountTiers && b.amountTiers.rows)
     ? section(b.amountTiers.caption || L.tiers, `<div class="tier-scroll"><table class="amount-tiers"><thead><tr>${b.amountTiers.headers.map((h) => `<th scope="col">${esc(h)}</th>`).join("")}</tr></thead><tbody>${b.amountTiers.rows.map((row) => `<tr>${row.map((cell) => `<td>${esc(cell)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`, "guide-tiers")
     : "";
   const covers = has(detail.coversList && detail.coversList.items)
-    ? section(L.covers, `${detail.coversList.lead ? `<p class="eligibility-lead">${esc(detail.coversList.lead)}</p>` : ""}${list(detail.coversList.items)}`)
+    ? section(L.covers, `${detail.coversList.lead ? prose(detail.coversList.lead, "eligibility-lead") : ""}${list(detail.coversList.items)}`)
     : "";
   const docs = has(detail.documents)
     ? section(L.need, `${list(detail.documents, "doc-list")}\n${docHelpHtml(b.id, { lang: b.lang })}`)
@@ -460,20 +464,20 @@ ${header(L)}
           <p class="eyebrow">${esc(L.level(b.level))} · ${esc(L.category(b.category))}</p>
           <h1 class="detail-title">${esc(b.name)}</h1>
           ${guideStatus(b, lang)}
-          <p class="detail-lede">${esc(b.summary)}</p>
+          ${prose(b.summary, "detail-lede", { hide: false })}
         </header>
         ${(() => { const N = ctx.__NOTICES || {}; const n = benefitIsManitoba(b) ? N.MB : benefitIsQuebec(b) && N.QC ? (N.QC.fr || N.QC) : null; return n ? `<div class="callout province-notice" role="note"><div><b>${esc(n.title)}</b><p>${esc(n.lede)}</p><ul>${n.items.map((it) => `<li>${esc(it)}</li>`).join("")}</ul></div></div>` : ""; })()}
         <div class="detail-body g2">
           <div class="detail-main">
             ${facts.length ? `<dl class="g-facts">${facts.map(([k, val]) => `<div><dt>${esc(k)}</dt><dd>${val}</dd></div>`).join("")}</dl>` : ""}
             <div class="g-phone"><a class="apply g-primary" href="${esc(primary.url)}">${esc(primary.label)}</a></div>
-            ${b.note ? `<div class="g-note"><p class="g-note-t">${L.goodToKnow}</p><p>${esc(b.note)}</p></div>` : ""}
+            ${b.note ? `<div class="g-note"><p class="g-note-t">${L.goodToKnow}</p>${prose(b.note)}</div>` : ""}
             ${section(tr("g2.what"), what)}
             ${who ? section(tr("g2.who"), who) : guideLimit}
             ${tiers}
             ${covers}
             ${staticDates(b, L)}
-            ${section(L.how, `<ol class="g-steps">${steps.map((x) => `<li>${esc(x)}</li>`).join("\n")}</ol>`)}
+            ${section(L.how, `<ol class="g-steps">${steps.map((x) => `<li>${prose(x, "", { inline: true })}</li>`).join("\n")}</ol>`)}
             ${docs}
             ${more ? `<section class="g-more"><h2 class="guide-h">${esc(tr("g2.details"))}</h2>\n${more}\n</section>` : ""}
           </div>
