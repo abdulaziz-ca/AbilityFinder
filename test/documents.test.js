@@ -78,12 +78,12 @@ test("the page leaves out what the report says not to publish, and promises noth
 
 test("guide help lists each section once, in UI language, and only links", () => {
   const html = INDEX.docHelpHtml("ssah", { lang: "fr" });
-  assert.match(html, /<summary>Aide pour obtenir ces documents<\/summary>/);
+  assert.match(html, /<summary><h3 class="k-more-t">Aide pour obtenir ces documents<\/h3><\/summary>/);
   const hrefs = [...html.matchAll(/href="([^"]+)"/g)].map(m => m[1]);
   assert.ok(hrefs.length >= 5);
   assert.equal(new Set(hrefs).size, hrefs.length);
-  assert.doesNotMatch(html, /<p|\$/);
+  assert.doesNotMatch(html, /<p[ >]|\$/);
   assert.equal(INDEX.docHelpHtml("not-a-record"), "");
   assert.deepEqual(INDEX.docTypesFor("waterloo-homemaking-support"), []);
-  assert.match(INDEX.docHelpHtml("odsp"), /#topic-tax-notice">Notice of assessment \(one option\)</);
+  assert.match(INDEX.docHelpHtml("odsp"), /#topic-tax-notice"(?:(?!<\/a>)[\s\S])*>Notice of assessment \(one option\)</);
 });

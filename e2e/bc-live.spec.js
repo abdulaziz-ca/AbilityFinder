@@ -444,7 +444,7 @@ test("one-step-away guide uses a compact direct-action card without clipping", a
   await card.locator('.req-full summary').click();
   await expect(card.getByText("Confirm B.C. Medical Services Plan enrolment first.", { exact: true })).toBeVisible();
   await expect(card.getByRole("link", { name: /Check or apply for MSP/ })).toHaveAttribute("href", /eligibility-and-enrolment/);
-  await expect(page.getByRole("heading", { name: "What it can provide", exact: true })).toBeVisible();
+  await expect(page.locator(".detail .g-facts dt").first()).toHaveText("How much");
 
   for (const width of [1280, 320]) {
     await page.setViewportSize({ width, height: 800 });

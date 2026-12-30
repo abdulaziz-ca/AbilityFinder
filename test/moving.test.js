@@ -64,7 +64,7 @@ test("all 90 moves give one complete plan", () => {
 
 test("Quebec rows are French, with a note in the English site only", () => {
   const plan = moving.planHtml("QC", "BC", "en");
-  assert.match(plan, /<ul class="moving-rows" lang="fr">/);
+  assert.match(plan, /<dl class="k-pairs moving-rows" lang="fr">/);
   assert.match(plan, /Quebec’s rules are in French\./);
   assert.doesNotMatch(moving.planHtml("QC", "BC", "fr"), /rules are in French/);
   assert.doesNotMatch(moving.planHtml("AB", "ON", "en"), /lang="fr"|rules are in French/);
@@ -75,7 +75,7 @@ test("the topic page and the static page carry the same guide", () => {
   const page = fs.readFileSync("public/guides/moving.html", "utf8");
   for (const p of moving.provinces) {
     for (const source of [html, page]) {
-      assert.ok(source.includes(`<h3>Leaving ${p.name}</h3>`) && source.includes(`<h3>Moving to ${p.name}</h3>`), p.name);
+      assert.ok(source.includes(`<h3 class="k-more-t">Leaving ${p.name}</h3>`) && source.includes(`<h3 class="k-more-t">Moving to ${p.name}</h3>`), p.name);
     }
   }
   const order = ["data-moving-tool", "topic-start", "topic-federal", "topic-ab", "topic-nl", "topic-unclear"].map(x => page.indexOf(x));

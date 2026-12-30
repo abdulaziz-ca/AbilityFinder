@@ -71,6 +71,7 @@ test("the static page and the four guides link together", async ({ page }) => {
 test("a guide shows both topic links in the app", async ({ page }) => {
   await gotoReady(page);
   await page.evaluate(() => setState("detail", { detailId: "cdb-adult" }));
+  await page.locator(".detail .k-more.g-related > summary").click();
   for (const id of ["tax-time", "dtc-changes"]) await expect(page.locator(`.topic-cta [data-open-topic="${id}"]`)).toBeVisible();
   await page.locator('[data-open-topic="dtc-changes"]').click();
   await expect(page.locator(".topic-page h1")).toHaveText("Proposed changes to the disability tax credit");

@@ -42,9 +42,9 @@ test("detail and printed plan keep match copy separate from recorded application
       const host = document.createElement('div');
       host.innerHTML = renderGuideBody(b, evaluate(b));
       return {
-        answer: host.querySelector('.af-status').textContent,
+        answer: host.querySelector('.detail-side .side-status').textContent,
         side: host.querySelector('.side-status').textContent,
-        note: host.querySelector('.af-cell .match-note')?.textContent || '',
+        note: host.querySelector('.detail-side .match-note')?.textContent || '',
       };
     });
     progress[selected[0].id] = 'approved';
@@ -135,7 +135,7 @@ test("mixed pilot detail keeps every need, fallback prose and print wording", as
   // #216 moved grant/bond context off the checklist; both real checks remain.
   expect(texts.length).toBe(2);
   for (const text of texts) expect(await section.textContent()).toContain(text);
-  await expect(page.locator(".side-status")).toHaveText('More to check');
+  await expect(page.locator('.detail-side .side-status')).toHaveText('More to check');
   await page.emulateMedia({ media: "print" });
   const printed = page.locator(".print-action-plan");
   await expect(printed).toBeVisible();

@@ -84,10 +84,12 @@ test("static guide has an On this page list that follows the reader", async ({ p
   const toc = page.locator(".v2-toc");
   await expect(toc).toBeVisible();
   await expect(toc.locator("ol a").first()).toHaveAttribute("aria-current", "true");
-  const tips = toc.locator("ol a", { hasText: "Practical tips" });
-  await tips.click();
-  await expect(tips).toHaveAttribute("aria-current", "true");
-  await expect(toc.locator(".v2-toc-apply")).toHaveAttribute("href", /alberta\.ca/);
+  const details = toc.locator("ol a", { hasText: "More details" });
+  await details.click();
+  await expect(page.locator(".detail-main .guide-h", { hasText: "More details" })).toBeFocused();
+  // One apply button in the side column, not a second one under the list.
+  await expect(toc.locator(".v2-toc-apply")).toHaveCount(0);
+  await expect(page.locator(".side-card .g-primary")).toHaveAttribute("href", /alberta\.ca/);
 });
 
 test("guides index shows each program as a card with its level", async ({ page }) => {

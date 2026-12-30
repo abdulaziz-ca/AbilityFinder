@@ -1109,6 +1109,7 @@ const I18N = {
     "g2.toCheck": "See what to check",
     "g2.copy": "Copy link to this guide",
     "g2.finder": "Find someone to sign your form",
+    "h2.more": "Show {n} more",
   },
 
   fr: {
@@ -2179,6 +2180,7 @@ const I18N = {
     "g2.toCheck": "Voir ce qu’il reste à vérifier",
     "g2.copy": "Copier le lien vers ce guide",
     "g2.finder": "Trouver une personne pour signer votre formulaire",
+    "h2.more": "Afficher {n} de plus",
   },
 };
 

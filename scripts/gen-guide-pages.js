@@ -71,8 +71,8 @@ const freshnessConstants = ["DATA_VERIFIED_MONTH", "STALE_MONTHS", "MONTHS_EN"]
 const freshnessFunction = appSource.match(/function verifiedFor\(b\) \{[\s\S]*?\n\}/)?.[0];
 if (freshnessConstants.some(x => !x) || !freshnessFunction) throw new Error("Missing app freshness helper");
 vm.runInContext(freshnessConstants.join("\n") + "\n" + freshnessFunction + "\nglobalThis.guideFreshness = verifiedFor;", ctx);
-// The app's own list, row and link helpers, so both surfaces split a list the same way.
-for (const name of ["guideItem", "guideList", "guideInside", "guideAction"]) {
+// The app's own list helpers, so both surfaces split a list the same way.
+for (const name of ["guideItem", "guideList"]) {
   const source = appSource.match(new RegExp(`^function ${name}\\([^]*?\\n\\}`, "m"))?.[0];
   if (!source) throw new Error(`Missing app guide helper ${name}`);
   vm.runInContext(`${source}\nglobalThis.${name} = ${name};`, ctx);
@@ -423,19 +423,18 @@ function benefitPage(b) {
     ? section(L.covers, `${detail.coversList.lead ? `<p class="eligibility-lead">${esc(detail.coversList.lead)}</p>` : ""}${list(detail.coversList.items)}`)
     : "";
   const docs = has(detail.documents)
-    ? section(L.need, `${list(detail.documents, "doc-list")}\n${docHelpHtml(b.id, { lang: b.lang, linkClass: "guide-link" })}`)
+    ? section(L.need, `${list(detail.documents, "doc-list")}\n${docHelpHtml(b.id, { lang: b.lang })}`)
     : "";
 
   const row = (key, title, body, { hint = "", cls = "" } = {}) => body ? ui.more({ title: esc(title), hint: esc(hint), body, cls: `g-row g-${key}${cls ? ` ${cls}` : ""}` }) : "";
-  const appeal = appeals.byId[b.id] ? `<div class="appeal-guide">${ctx.guideInside(appeals, b.id, lang, t)}</div>` : "";
-  const payment = payments.byId[b.id] ? `<div class="pay-guide">${ctx.guideInside(payments, b.id, lang, t)}</div>` : "";
+  const appeal = appeals.guideBody(b.id, lang, t);
+  const payment = payments.guideBody(b.id, lang, t);
   const helpOptions = { province: helpProvinceOf(b), orgs: ctx.__HELP, t, lang, today: buildDay, linkClass: "guide-link" };
-  const help = freeHelp.guideBody ? freeHelp.guideBody(b, helpOptions)
-    : freeHelp.sectionHtml(b, helpOptions).replace(/^<details[^>]*><summary>[^<]*<\/summary>/, "").replace(/<\/details>$/, "");
+  const help = freeHelp.guideBody(b, helpOptions);
   const topicRows = [
     ...TOPICS.filter((topic) => topic.guideLinks.includes(b.id)).map((topic) => ui.action({ href: `/guides/${topic.id}${topic.anchors?.[b.id] ? `#topic-${topic.anchors[b.id]}` : ""}`, title: esc(topic.linkText[b.lang === "fr" ? "fr" : "en"]) }).replace("<li>", '<li class="topic-cta">')),
-    ctx.guideAction(movingLinkHtml(b.id, lang, t), "move", ui),
-    ctx.guideAction(helpingLinkHtml(b.id, lang, t), "person", ui),
+    movingLinkHtml(b.id, lang, t),
+    helpingLinkHtml(b.id, lang, t),
   ].filter(Boolean);
   const terms = glossaryTermsFor(b);
   const more = [

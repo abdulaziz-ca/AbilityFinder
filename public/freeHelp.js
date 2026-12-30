@@ -90,7 +90,15 @@
   function contactLinks(org, t, lang, linkClass = "") {
     const c = org.channels || {};
     const name = org.name;
-    const link = (href, label, extra = "") => `<a class="fh-link${linkClass ? ` ${linkClass}` : ""}" href="${escHtml(href)}"${extra} aria-label="${escHtml(`${label}: ${name}`)}">${escHtml(label)}</a>`;
+    // A phone number never breaks across lines; the words around it may.
+    const words = (label) => escHtml(label).replace(/\+?\d[\d ()-]{5,}\d/g, '<span class="fh-n">$&</span>');
+    // The first way to reach them is the main button.
+    let first = true;
+    const link = (href, label, extra = "") => {
+      const main = first ? " main" : "";
+      first = false;
+      return `<a class="fh-link k-btn${main}${linkClass ? ` ${linkClass}` : ""}" href="${escHtml(href)}"${extra} aria-label="${escHtml(`${label}: ${name}`)}">${words(label)}</a>`;
+    };
     const plain = (label) => `<span class="fh-fact">${escHtml(label)}</span>`;
     const label = (key, value) => t(`fh.way.${key}`, lang).replace("{n}", value);
     const numbers = (key, value, scheme) => list(value).map((n) => {
@@ -128,23 +136,34 @@
     const named = (org.helps?.appeals || []).length && !(org.helps?.issues || []).length;
     const A = langAttr(org, lang);
     return `<li class="fh-row" data-helper="${escHtml(org.id)}"><p class="fh-name"${A}>${escHtml(org.name)}</p>
-<p class="fh-serves"${A}>${escHtml(org.serves || "")}</p><p class="fh-cost"${org.costText ? A : ""}>${escHtml(costLine(org, t, lang))}</p>${named ? "" : issueLine(org, t, lang, labels)}${notice ? `<p class="fh-notice"${A}>${escHtml(notice)}</p>` : ""}
+<p class="fh-serves"${A}>${escHtml(org.serves || "")}</p><p class="fh-cost k-tag"${org.costText ? A : ""}>${escHtml(costLine(org, t, lang))}</p>${named ? "" : issueLine(org, t, lang, labels)}${notice ? `<p class="fh-notice"${A}>${escHtml(notice)}</p>` : ""}
 <p class="fh-links">${contactLinks(org, t, lang, linkClass)}</p></li>`;
   }
 
-  /* The compact expander under a guide. `moreHref` opens the full help list. */
-  function sectionHtml(b, { province, orgs, t, lang = "en", today, open = false, linkClass = "", app = false }) {
+  /* The inside of a guide's "Free help near you" row: groups by need, first three open. */
+  function guideBody(b, { province, orgs, t, lang = "en", today, linkClass = "", app = false }) {
     const found = forGuide(b, province, orgs);
     const ctx = { t, lang, today, programId: b.id, linkClass };
     const two11 = () => (found.two11
       ? `<ul class="fh-list">${rowHtml(found.two11, ctx)}</ul>`
-      : `<p class="fh-links"><a class="fh-link${linkClass ? ` ${linkClass}` : ""}" href="https://211.ca/" target="_blank" rel="noopener noreferrer">${escHtml(t("fh.211", lang))}</a></p>`);
-    const groups = found.groups.map((g) => `<div class="fh-group" data-fh="${g.key}"><h3 tabindex="-1">${escHtml(t(`fh.group.${g.key}`, lang))}</h3>${g.gap ? `<p class="fh-gap">${escHtml(t(`fh.gap.${g.gap}`, lang))}</p>` : ""}${g.note ? `<p class="fh-gap">${escHtml(t(`fh.note.${g.note}`, lang))}</p>` : ""}${g.orgs.length ? `<ul class="fh-list">${g.orgs.map((o) => rowHtml(o, ctx)).join("")}</ul>` : ""}</div>`).join("");
+      : `<p class="fh-links"><a class="fh-link k-btn main${linkClass ? ` ${linkClass}` : ""}" href="https://211.ca/" target="_blank" rel="noopener noreferrer">${escHtml(t("fh.211", lang))}</a></p>`);
+    const rows = (orgsShown) => `<ul class="fh-list">${orgsShown.map((o) => rowHtml(o, ctx)).join("")}</ul>`;
+    const list = (all) => (all.length > 3
+      ? `${rows(all.slice(0, 3))}<details class="fh-rest"><summary>${escHtml(t("h2.more", lang).replace("{n}", all.length - 3))}</summary>${rows(all.slice(3))}</details>`
+      : rows(all));
+    const groups = found.groups.map((g) => `<div class="fh-group" data-fh="${g.key}"><h3 tabindex="-1">${escHtml(t(`fh.group.${g.key}`, lang))}</h3>${g.gap ? `<p class="fh-gap">${escHtml(t(`fh.gap.${g.gap}`, lang))}</p>` : ""}${g.note ? `<p class="fh-gap">${escHtml(t(`fh.note.${g.note}`, lang))}</p>` : ""}${g.orgs.length ? list(g.orgs) : ""}</div>`).join("");
     // One 211 block for the whole section: after a gap, or when nothing matched.
     const fallback = !found.groups.length || found.groups.some((g) => !g.orgs.length) ? two11() : "";
     const moreUrl = `/?view=help${province ? `&in=${province}` : ""}`;
-    const more = `<p class="fh-more"><a class="fh-link${linkClass ? ` ${linkClass}` : ""}" href="${moreUrl}"${app ? ` data-more-help="${province || ""}"` : ""}>${escHtml(t("fh.more", lang))}</a></p>`;
-    return `<details class="free-help"${open && !found.municipal ? " open" : ""}><summary>${escHtml(t("fh.title", lang))}</summary>${groups}${fallback}${more}</details>`;
+    const more = `<p class="fh-more"><a class="fh-link k-btn${linkClass ? ` ${linkClass}` : ""}" href="${moreUrl}"${app ? ` data-more-help="${province || ""}"` : ""}>${escHtml(t("fh.more", lang))}</a></p>`;
+    return `<div class="free-help-body">${groups}${fallback}${more}</div>`;
+  }
+
+  /* The same thing as its own expander, "Help with this". */
+  function sectionHtml(b, opts) {
+    const { open = false, t, lang = "en" } = opts;
+    const found = forGuide(b, opts.province, opts.orgs);
+    return `<details class="free-help"${open && !found.municipal ? " open" : ""}><summary>${escHtml(t("fh.title", lang))}</summary>${guideBody(b, opts)}</details>`;
   }
 
   const KINDS = ["forms", "appeals", "local"];
@@ -161,9 +180,9 @@
     const A = langAttr(org, lang);
     const fact = (key, value) => (value ? `<p class="fh-fact-line">${escHtml(t(`fh.${key}`, lang))} <span${A}>${escHtml(value)}</span></p>` : "");
     return `<div class="help-card" data-helper="${escHtml(org.id)}" data-kinds="${kindsOf(org).join(" ")}" data-ways="${waysOf(org).join(" ")}">
-<h3${A}>${escHtml(org.name)}</h3><p class="summary"${A}>${escHtml(org.summary)}</p>${issueLine(org, t, lang)}${fact("serves", org.serves)}<p class="fh-cost"${org.costText ? A : ""}>${escHtml(costLine(org, t, lang))}</p>${notice ? `<p class="fh-notice"${A}>${escHtml(notice)}</p>` : ""}${fact("languages", org.languages)}${fact("hours", org.hours)}
+<h3${A}>${escHtml(org.name)}</h3><p class="summary"${A}>${escHtml(org.summary)}</p>${issueLine(org, t, lang)}${fact("serves", org.serves)}<p class="fh-cost k-tag"${org.costText ? A : ""}>${escHtml(costLine(org, t, lang))}</p>${notice ? `<p class="fh-notice"${A}>${escHtml(notice)}</p>` : ""}${fact("languages", org.languages)}${fact("hours", org.hours)}
 <div class="help-actions">${contactLinks(org, t, lang)}</div></div>`;
   }
 
-  return { PROGRAM_HELP, TWO_ELEVEN_IDS, PROVINCES, KINDS, WAYS, forGuide, sectionHtml, cardHtml, rowHtml, contactLinks, kindsOf, waysOf, activeNotice, alreadyNamed };
+  return { PROGRAM_HELP, TWO_ELEVEN_IDS, PROVINCES, KINDS, WAYS, forGuide, guideBody, sectionHtml, cardHtml, rowHtml, contactLinks, kindsOf, waysOf, activeNotice, alreadyNamed };
 });

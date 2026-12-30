@@ -79,7 +79,7 @@ for (const subject of ['self','child','family']) test(`detail checks: ${subject}
     await page.reload(); await waitForAppReady(page);
     await checks.locator('summary').focus(); await page.keyboard.press('Enter');
     await checks.getByRole('radio',{name:'Yes',exact:true}).focus(); await page.keyboard.press('Space');
-    await expect(page.locator('.side-status')).toHaveText('Matches your answers');
+    await expect(page.locator('.detail-side .side-status')).toHaveText('Matches your answers');
     await expect(page.locator('.detail-side .checked-facts-note')).toHaveText('Includes facts you checked on this device.');
     await checks.getByRole('button',{name:'Clear these checks'}).click();
   }
@@ -111,7 +111,7 @@ test('scenario preserves checked facts and does not falsely remove readiness', a
 test('non-pilot fixed refusal guide has no Requirements block', async ({page}) => {
   await seed(page, 'grt-mobilityplus', 'self', 'detail');
   await page.evaluate(() => { answers.city = 'Toronto'; render(); });
-  await expect(page.locator('.side-status')).toHaveText('Does not match these answers');
+  await expect(page.locator('.detail-side .side-status')).toHaveText('Does not match these answers');
   await expect(page.locator('.detail-side .needs')).toHaveCount(0);
   await expect(page.locator('.detail-side')).toContainText('Next step');
 });
@@ -138,10 +138,10 @@ test('a checked fact cannot override a fixed refusal; failed storage keeps sessi
   await page.evaluate(() => { AbilityFinderDB.saveState = async () => false; });
   await checks.getByRole('radio', {name:'Yes',exact:true}).check();
   await expect(checks.getByRole('status')).toHaveText('Not saved on this device.');
-  await expect(page.locator('.side-status')).toHaveText('Matches your answers');
+  await expect(page.locator('.detail-side .side-status')).toHaveText('Matches your answers');
   expect(await page.evaluate(() => confirmedFacts['grt-cnib-pass'].cnibCustomer.components.customer)).toBe('yes');
   await page.evaluate(() => { answers.city = 'Toronto'; render(); });
-  await expect(page.locator('.side-status')).toHaveText('Does not match these answers');
+  await expect(page.locator('.detail-side .side-status')).toHaveText('Does not match these answers');
   await expect(page.locator('.fact-checks')).toHaveCount(0);
   await page.evaluate(() => { view = 'results'; render(); });
   await expect(page.locator('[data-fact-program="grt-cnib-pass"] .fact-checks')).toHaveCount(0);

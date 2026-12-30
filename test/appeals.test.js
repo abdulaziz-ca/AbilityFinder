@@ -7,7 +7,7 @@ const vm = require("node:vm");
 
 const ROOT = path.join(__dirname, "..");
 const read = (...parts) => fs.readFileSync(path.join(ROOT, ...parts), "utf8");
-const { routes, byId, topic, stepsHtml, guideHtml } = require("../public/appeals.js");
+const { routes, byId, topic, stepsHtml, guideBody } = require("../public/appeals.js");
 const { APPEAL_KEYS } = require("../public/topicIndex.js");
 const { TOPICS, renderSections } = require("../public/topics.js");
 const { t } = require("../public/i18n.js");
@@ -82,8 +82,6 @@ test("the AISH or ADAP page gives no time limit that the Alberta entry does not"
   for (const limit of page) assert.ok(route.has(limit), limit);
 });
 
-// The guide shows the helper's section inside its own row, so without the section's heading.
-const inside = (html) => html.replace(/^<section[^>]*>\s*<h2[^>]*>[\s\S]*?<\/h2>/, "").replace(/<\/section>$/, "");
 test("the static appeals page and covered guides show the same text as the app", () => {
   const page = read("public/guides/appeals.html");
   for (const r of routes) assert.ok(page.includes(`id="topic-${r.key}"`), r.key);
@@ -92,7 +90,7 @@ test("the static appeals page and covered guides show the same text as the app",
     const file = path.join(ROOT, "public/guides", `${id}.html`);
     if (!fs.existsSync(file)) continue;
     const html = fs.readFileSync(file, "utf8");
-    assert.ok(html.includes(inside(guideHtml(id, records.get(id).lang === "fr" ? "fr" : "en", t))), `${id} (${r.key})`);
+    assert.ok(html.includes(guideBody(id, records.get(id).lang === "fr" ? "fr" : "en", t)), `${id} (${r.key})`);
   }
 });
 

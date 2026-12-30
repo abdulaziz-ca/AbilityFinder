@@ -398,7 +398,7 @@
     const lang = fr ? ' lang="fr"' : "";
     const list = (items, key) => {
       const shown = items.filter(r => r[key].length);
-      return shown.length ? `<ul class="moving-rows"${lang}>${shown.map(r => `<li><strong>${esc(r.label)}</strong>${paras(r[key])}</li>`).join("")}</ul>` : "";
+      return shown.length ? `<dl class="k-pairs moving-rows"${lang}>${shown.map(r => `<div><dt>${esc(r.label)}</dt><dd>${paras(r[key])}</dd></div>`).join("")}</dl>` : "";
     };
     const sources = sourcesFor(rows).map(s => `<li${s.lang ? ` lang="${s.lang}"` : ""}>${link(s.label, s.url)}</li>`).join("");
     const note = fr ? '<p class="detail-about moving-note">Quebec’s rules are in French.</p>' : "";
@@ -425,7 +425,7 @@
     const p = byCode[section.province];
     const fr = p.code === "QC";
     return forLang([[`Leaving ${p.name}`, p.leave], [`Moving to ${p.name}`, p.arrive]].map(([title, rows]) =>
-      `<details class="moving-card"><summary><h3>${esc(title)}</h3></summary>${rowsHtml(rows, title, link, fr)}</details>`).join(""), uiLang);
+      `<details class="k-more moving-card"><summary><h3 class="k-more-t">${esc(title)}</h3></summary><div class="k-more-b">${rowsHtml(rows, title, link, fr)}</div></details>`).join(""), uiLang);
   }
 
   const options = () => `<option value="">Choose a province</option>${provinces.map(p => `<option value="${p.code}">${esc(p.name)}</option>`).join("")}`;

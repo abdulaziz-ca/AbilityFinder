@@ -17,6 +17,8 @@ test("opens from the letter page and an appeals card, and the reasons carry over
   await page.goForward();
   await expect(page.locator("#tribunalRoot")).toBeVisible();
   await page.locator("#trib-steps").click();
+  // The program card starts closed.
+  await page.locator("#topic-cdb > details").evaluate(card => { card.open = true; });
   await page.locator('#topic-cdb [data-tribunal]').click();
   await expect(page.locator("#trib-name")).toHaveValue("Alex");
   await open(page, "constructor");
