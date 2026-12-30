@@ -1323,10 +1323,6 @@ html.v2 .pay-tel:focus-visible, html.v2 .pay-guide a:focus-visible { outline: 3p
   html.v2 .appeal-steps, html.v2 .appeal-card li { break-inside: avoid; }
   html.v2 .appeal-card h3 { break-after: avoid; }
 }
-html.v2 .topic-region-body > summary { min-height: 44px; padding: 10px 0; cursor: pointer; color: var(--accent-hi); }
-html.v2 .topic-jump { margin: 0 0 8px; }
-html.v2 .topic-jump ul { display: flex; flex-wrap: wrap; gap: 0 20px; }
-html.v2 .topic-jump button { min-height: 44px; }
 /* "What approval can open up": a start box, branch cards and border connectors. */
 html.v2 .topic-status { margin-top: 12px; padding: 10px 14px; border: 1px solid var(--hair-2); border-radius: 14px; }
 html.v2 .topic-map { margin: 12px 0; }
@@ -1498,3 +1494,69 @@ html.v2 .k-pairs dt { font-weight: 580; }
 html.v2 .k-pairs dd { margin: 0; color: var(--text-dim); line-height: 1.65; }
 @media (max-width: 600px) { html.v2 .k-pairs > div { grid-template-columns: 1fr; gap: 3px; } }
 @media print { html.v2 .k-act, html.v2 .k-due { border: 1px solid #999; background: none; } }
+
+/* ── topics: calmer topic pages (topics.js) and the DTC preparation sheet. ── */
+/* One reading column, centred: there is no side card here. */
+html.v2 .topic-page > .detail-hero, html.v2 .topic-page > .detail-main, html.v2 .topic-page > .back-link { max-width: 740px; margin-inline: auto; }
+html.v2 .topic-page > .back-link { display: flex; }
+html.v2 .topic-page .detail-main { display: block; font-size: 1.0625rem; line-height: 1.7; }
+html.v2 .topic-page .topic-section { margin: 0; scroll-margin-top: 84px; }
+html.v2 .topic-page .topic-section.guide-block { margin: 56px 0; padding: 0; border: 0; background: none; box-shadow: none; }
+html.v2 .topic-page .topic-section > .guide-h { margin: 0 0 18px; }
+html.v2 .topic-page .detail-about { margin: 0 0 14px; }
+html.v2 .topic-page a.k-act { color: var(--text); overflow-wrap: anywhere; }
+html.v2 .topic-page a.k-act[href^="tel:"] { white-space: normal; }
+html.v2 .t2-num { white-space: nowrap; }
+html.v2 .t2-find { margin: 40px 0 56px; }
+html.v2 .t2-find > .guide-h { margin: 0 0 14px; }
+html.v2 .t2-find .k-acts { margin: 0; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 8px; }
+html.v2 .t2-find .k-acts > li { display: grid; }
+html.v2 .t2-find .k-act > .k-ic:first-child { display: none; }
+html.v2 .t2-find .k-act { padding: 10px 16px; }
+html.v2 .t2-find .topic-jump { margin: 28px 0 0; }
+html.v2 .t2-find .topic-jump ul { display: flex; flex-wrap: wrap; gap: 8px; }
+html.v2 .t2-find .topic-jump .topic-sub { margin: 0 0 10px; }
+html.v2 .t2-find .topic-jump .tool-btn { margin-top: 14px; min-height: 44px; }
+/* Cards are hairline rows, one after another: no box, one line between two. */
+html.v2 .t2-card > .k-more { border-bottom: 0; }
+html.v2 .t2-card:not(:has(+ .t2-card)) > .k-more { border-bottom: 1px solid var(--hair-2); }
+html.v2 .t2-card:not(:has(+ .t2-card)) { margin-bottom: 56px; }
+html.v2 .t2-card > .k-more > summary { min-height: 68px; padding: 16px 2px; }
+html.v2 .t2-card .k-more-t { font-size: 1.14rem; }
+html.v2 .t2-card .k-more-h { margin-top: 4px; font-size: 0.95rem; line-height: 1.55; }
+html.v2 .t2-card .k-more-b { padding: 10px 0 44px; }
+html.v2 .topic-page .topic-sub { margin: 34px 0 12px; font-size: 1.05rem; }
+html.v2 .topic-page .k-more-b > div:first-child > .topic-sub:first-child { margin-top: 0; }
+/* Plain lists with air: no box, no row lines. Steps keep their numbers, papers their squares. */
+html.v2 .topic-page .detail-main ul.eligibility-list, html.v2 .topic-page .detail-main ul.guide-list { margin: 0 0 14px; padding: 0; border: 0; background: none; border-radius: 0; }
+html.v2 .topic-page .detail-main ul.eligibility-list > li, html.v2 .topic-page .detail-main ul.guide-list > li { margin: 0 0 14px; padding-top: 0; padding-bottom: 0; border: 0; line-height: 1.65; }
+html.v2 .topic-page .detail-main ul.eligibility-list > li::before { top: 11px; width: 6px; height: 6px; }
+html.v2 .topic-page .detail-main ul.doc-list > li::before { top: 4px; width: 16px; height: 16px; }
+html.v2 .topic-page .detail-main ol.guide-list { margin: 0 0 14px; }
+html.v2 .t2-label, html.v2 .t2-rest { display: block; color: var(--text); }
+html.v2 .t2-rest { color: inherit; }
+html.v2 .t2-rest::first-letter { text-transform: uppercase; }
+html.v2 .topic-ticks .t2-label, html.v2 .topic-ticks .t2-rest { display: block; }
+html.v2 .topic-page .k-pairs { margin: 0 0 14px; }
+html.v2 .topic-page .k-pairs dd::first-letter { text-transform: uppercase; }
+html.v2 .topic-page .topic-facts > div { padding: 18px 0; }
+html.v2 .topic-page .topic-facts dd p { margin: 0 0 10px; }
+html.v2 .topic-page .topic-facts dd p:last-child { margin: 0; }
+html.v2 .topic-page .topic-more { margin-top: 14px; }
+html.v2 .topic-page .topic-more > summary { display: flex; align-items: center; gap: 8px; padding: 8px 0; font-weight: 560; list-style: none; }
+html.v2 .topic-page .topic-more > summary::-webkit-details-marker { display: none; }
+html.v2 .topic-page .topic-more > summary::before { content: ""; width: 7px; height: 7px; margin: 0 4px; flex: none; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(-45deg); }
+html.v2 .topic-page .topic-more[open] > summary::before { transform: rotate(45deg); }
+html.v2 .topic-page .topic-sources { margin-top: 28px; }
+html.v2 .topic-page .topic-sources > summary { font-weight: 400; }
+html.v2 .topic-page .topic-table th, html.v2 .topic-page .topic-table td { padding: 16px 12px; }
+@media (min-width: 641px) {
+  html.v2 .topic-page ul.t2-all { columns: 2; column-gap: 40px; }
+  html.v2 .topic-page ul.t2-all > li { break-inside: avoid; }
+}
+html.v2 .dtc-prep .k-act { color: var(--text); }
+html.v2 .dtc-prep-sources a { display: flex; align-items: center; min-height: 44px; overflow-wrap: anywhere; }
+@media print {
+  html.v2 .t2-find { display: none !important; }
+  html.v2:has(.topic-page) .topic-page a.k-act { color: #000; }
+}

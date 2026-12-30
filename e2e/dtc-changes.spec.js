@@ -20,6 +20,7 @@ test("says it is not law and shows the map and the 44 conditions", async ({ page
   await open(page);
   await expect(page.locator(".topic-page .detail-lede")).toContainText("Not law yet.");
   await expect(page.locator(".topic-status")).toContainText("royal assent");
+  await openAll(page);
   await expect(page.getByRole("list").filter({ has: page.locator(".topic-map-card") }).locator(".topic-map-card h3"))
     .toHaveText(["Canada Disability Benefit", "Registered Disability Savings Plan", "Child Disability Benefit", "Canada Workers Benefit disability supplement"]);
   await openAll(page);
@@ -28,6 +29,7 @@ test("says it is not law and shows the map and the 44 conditions", async ({ page
 
 test("a map card opens its guide", async ({ page }) => {
   await open(page);
+  await page.locator("#topic-opens summary").first().click();
   await page.locator('.topic-map [data-topic-guide="cwb-disability"]').click();
   await expect(page.locator("h1.detail-title")).toContainText("Canada Workers Benefit");
 });

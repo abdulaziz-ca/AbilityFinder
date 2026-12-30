@@ -152,22 +152,23 @@ test("the Quebec section is French and says so in English", () => {
   const qc = html.slice(html.indexOf('id="topic-qc"'), html.indexOf('id="topic-nb"'));
   assert.match(qc, /<h2[^>]* lang="fr"/);
   assert.match(qc, /<div lang="fr">/);
-  assert.match(qc, /<p class="detail-about" lang="en">This section is in French, like our Quebec guides\.<\/p>/);
+  assert.match(qc, /<span lang="en">This section is in French, like our Quebec guides\.<\/span>/);
   assert.match(qc, /2027/);
 });
 
-test("a known province comes first and open, and an unknown one gets a jump list", () => {
+test("a known province comes first and open, and every province can be jumped to", () => {
+  const picker = (html) => [...html.slice(html.indexOf('class="topic-jump"'), html.indexOf("</nav>")).matchAll(/data-topic-jump="topic-([a-z]+)"/g)].map(m => m[1]);
   const first = (html) => html.match(/topic-region" id="topic-([a-z]+)"/)[1];
   const known = renderSections(working, { province: "SK" });
   assert.equal(first(known), "sk");
   assert.equal((known.match(/topic-region-body" open/g) || []).length, 1);
   assert.match(known, /data-topic-show-all/);
-  assert.doesNotMatch(known, /data-topic-jump/);
+  assert.equal(picker(known)[0], "sk");
   for (const province of [undefined, "other", "YT"]) {
     const html = renderSections(working, { province });
     assert.equal(first(html), "ab");
     assert.doesNotMatch(html, /topic-region-body" open|data-topic-show-all/);
-    assert.equal((html.match(/data-topic-jump=/g) || []).length, 10);
+    assert.equal(picker(html).length, 10);
   }
 });
 

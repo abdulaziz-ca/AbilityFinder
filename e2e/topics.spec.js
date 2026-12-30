@@ -57,7 +57,7 @@ test("the static page has the same content, sources and links", async ({ page })
   await expect(page.locator("link[rel=canonical]")).toHaveAttribute("href", "https://abilityfinder.ca/guides/aish-or-adap");
   await expect(page.getByRole("table").getByRole("rowheader")).toHaveCount(9);
   await expect(page.locator(".topic-section")).toHaveCount(10);
-  await expect(page.locator('.topic-links a[href="/guides/adap"]')).toBeVisible();
+  await expect(page.locator('.topic-section a[href="/guides/adap"]').last()).toBeVisible();
   for (const id of ["aish", "adap"]) {
     const guide = await (await page.request.get(`/guides/${id}.html`)).text();
     expect(guide).toContain('href="/guides/aish-or-adap"');
@@ -73,7 +73,7 @@ test("French chrome marks the English content", async ({ page }) => {
   await expect(page.locator(".topic-page h1")).toHaveAttribute("lang", "en");
   await expect(page.locator(".topic-sources summary").first()).toHaveText("Sources officielles");
   await expect(page.getByRole("table")).toBeVisible();
-  expect(await page.locator(".topic-section > div[lang=en]").count()).toBe(9);
+  expect(await page.locator(".topic-section > div[lang=en], .t2-card .k-more-b > div[lang=en]").count()).toBe(9);
 });
 
 test("Back returns to a topic restored by a reload", async ({ page }) => {

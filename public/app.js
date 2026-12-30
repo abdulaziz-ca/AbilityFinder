@@ -6939,8 +6939,8 @@ function renderTopic() {
       <button class="tool-btn topic-print" type="button" data-topic-print>${icon("print")}${t("topic.print")}</button>
     </header>
     <div class="detail-main">
-      ${AbilityFinderTopics.renderSections(topic, { sourcesLabel: t("topic.sources"), lang: LANG, province: answers.province, labels: { provinces: t("topic.provinces"), showAll: t("topic.showAll"), showRegion: t("topic.showRegion") }, contentAttrs: en, linkAttrs: ' target="_blank" rel="noopener noreferrer" data-ext', ticks: topicTicks })}
-      ${related.length ? `<section class="guide-block topic-section"><h2 class="guide-h">${t("topic.related")}</h2><ul class="topic-links">${related.map((b) => `<li><button class="linklike" type="button" data-topic-related="${b.id}"${en}>${b.name}</button></li>`).join("")}</ul></section>` : ""}
+      ${AbilityFinderTopics.renderSections(topic, { sourcesLabel: t("topic.sources"), lang: LANG, province: answers.province, labels: { find: t("t2.find"), provinces: t("topic.provinces"), showAll: t("topic.showAll"), showMore: t("t2.showMore") }, contentAttrs: en, linkAttrs: ' target="_blank" rel="noopener noreferrer" data-ext', ticks: topicTicks })}
+      ${related.length ? `<section class="guide-block topic-section"><h2 class="guide-h">${t("topic.related")}</h2>${AbilityFinderTopicIndex.ui.actions(related.map((b) => AbilityFinderTopicIndex.ui.action({ href: `/guides/${b.id}`, title: `<span${en}>${b.name}</span>`, attrs: `data-topic-related="${b.id}"` })))}</section>` : ""}
     </div>
     ${back}
   </article>`;
@@ -6977,12 +6977,13 @@ function wireTopic() {
   if (topic.id === "moving") AbilityFinderMoving.wire(document, { province: answers.province, lang: LANG });
   if (topic.id === "helping") AbilityFinderHelping.wire(document, { province: answers.province, lang: LANG });
   document.querySelector("[data-topic-show-all]")?.addEventListener("click", () =>
-    document.querySelectorAll(".topic-region-body").forEach((el) => { el.open = true; }));
+    document.querySelectorAll(".topic-region .topic-region-body").forEach((el) => { el.open = true; }));
   document.querySelector("[data-topic-print]")?.addEventListener("click", () => {
     document.querySelectorAll(".topic-page details").forEach((el) => { el.open = true; });
     window.print();
   });
-  document.querySelectorAll("[data-topic-related]").forEach((el) => el.addEventListener("click", () => {
+  document.querySelectorAll("[data-topic-related]").forEach((el) => el.addEventListener("click", (event) => {
+    event.preventDefault();
     detailFrom = "results";
     setState("detail", { detailId: el.dataset.topicRelated });
   }));
@@ -7032,8 +7033,8 @@ function renderDtcPrep() {
       <ul class="dtc-prep-facts">
         <li>${t("dtcPrep.practitioner.partB")}</li>
         <li>${t("dtcPrep.practitioner.digital")}</li>
-        <li><a href="${sourceUrl}" target="_blank" rel="noopener noreferrer" data-ext>${t("dtcPrep.practitioner.list")} ${icon("external")}</a></li>
       </ul>
+      ${AbilityFinderTopicIndex.ui.actions([AbilityFinderTopicIndex.ui.action({ href: sourceUrl, title: t("dtcPrep.practitioner.list"), attrs: 'target="_blank" rel="noopener noreferrer" data-ext' })])}
     </section>
 
     <section class="dtc-prep-section dtc-prep-sources">

@@ -63,6 +63,7 @@ test("a known province is open first, the others are one tap away", async ({ pag
   await gotoReady(page);
   await openPage(page, "BC");
   const photo = page.locator("#topic-photo-id");
+  await photo.locator("summary").first().click();
   await expect(photo.locator(".topic-prov-own > summary")).toHaveText("British Columbia");
   await expect(photo.getByText("$35 new.", { exact: false })).toBeVisible();
   await expect(page.locator(".topic-prov-own[open]")).toHaveCount(4);

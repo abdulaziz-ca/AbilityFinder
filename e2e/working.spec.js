@@ -121,9 +121,8 @@ test("French UI translates the chrome and marks each language", async ({ page })
   await page.getByRole("button", { name: "Travailler en recevant une aide : voir les règles" }).click();
   await expect(page.locator(".topic-page h1")).toHaveAttribute("lang", "en");
   await expect(page.locator("#topic-h-qc")).toHaveAttribute("lang", "fr");
-  await expect(page.locator("#topic-qc > .detail-about")).toHaveAttribute("lang", "en");
-  await expect(page.locator("#topic-qc .topic-region-body > summary")).toHaveText("Détails : Québec");
+  await expect(page.locator("#topic-qc .topic-region-body > summary .k-more-h > span")).toHaveAttribute("lang", "en");
   await open(page, "NB");
   await expect(page.getByRole("button", { name: "Afficher toutes les provinces" })).toBeVisible();
-  await expect(page.locator("#topic-nb .topic-region-body > summary")).toHaveText("Détails : Nouveau-Brunswick");
+  await expect(page.locator("#topic-nb .topic-region-body > summary h2")).toHaveText("New Brunswick: Social Assistance and Extended Benefits");
 });
