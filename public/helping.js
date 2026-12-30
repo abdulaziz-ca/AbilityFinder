@@ -341,7 +341,7 @@
 
   const list = (rows, key, lang) => {
     const shown = rows.filter(r => r[key].length);
-    return shown.length ? `<ul class="moving-rows"${lang}>${shown.map(r => `<li><strong>${esc(r.label)}</strong>${paras(r[key])}</li>`).join("")}</ul>` : "";
+    return shown.length ? `<dl class="k-pairs moving-rows"${lang}>${shown.map(r => `<div><dt>${esc(r.label)}</dt><dd>${paras(r[key])}</dd></div>`).join("")}</dl>` : "";
   };
   const moreHtml = (rows, name, link, lang) => {
     const sources = sourcesFor(rows).map(s => `<li${s.lang ? ` lang="${s.lang}"` : ""}>${link(s.label, s.url)}</li>`).join("");
@@ -365,7 +365,7 @@
       + part("Canada-wide programs", federal.filter(r => r.task === task), false), uiLang);
   }
 
-  const card = (title, body) => `<details class="moving-card"><summary><h3>${esc(title)}</h3></summary>${body}</details>`;
+  const card = (title, body) => `<details class="k-more moving-card"><summary><h3 class="k-more-t">${esc(title)}</h3></summary><div class="k-more-b">${body}</div></details>`;
 
   /* The Canada-wide or by-province section of the topic page. */
   function sectionHtml(section, link, uiLang = "en") {

@@ -141,7 +141,7 @@
   function movingLinkHtml(id, uiLang, t) {
     if (!MOVING_IDS.includes(id)) return "";
     const lang = id.startsWith("qc-") || uiLang === "fr" ? "fr" : "en";
-    return `<p class="topic-cta moving-link" lang="${lang}"><a class="guide-link" href="/guides/moving" data-open-topic="moving">${t("moving.link", lang)}</a></p>`;
+    return ui.action({ href: "/guides/moving", title: t("moving.link", lang), icon: "move", attrs: `lang="${lang}" data-open-topic="moving"` }).replace("<li>", '<li class="moving-link">');
   }
 
   // Guides that link to the page about helping someone apply.
@@ -149,7 +149,7 @@
   function helpingLinkHtml(id, uiLang, t) {
     if (!HELPING_IDS.includes(id)) return "";
     const lang = id.startsWith("qc-") || uiLang === "fr" ? "fr" : "en";
-    return `<p class="topic-cta helping-link" lang="${lang}"><a class="guide-link" href="/guides/helping" data-open-topic="helping">${t("helping.link", lang)}</a></p>`;
+    return ui.action({ href: "/guides/helping", title: t("helping.link", lang), icon: "person", attrs: `lang="${lang}" data-open-topic="helping"` }).replace("<li>", '<li class="helping-link">');
   }
 
   const DOC_IDS = {
@@ -200,13 +200,12 @@
   };
 
   /* The compact expander under a guide's documents list: links only. */
-  function docHelpHtml(id, { lang = "en", linkClass = "", app = false } = {}) {
+  function docHelpHtml(id, { lang = "en", app = false } = {}) {
     const types = docTypesFor(id);
     if (!types.length) return "";
     const l = lang === "fr" ? "fr" : "en";
-    const cls = linkClass ? ` class="${linkClass}"` : "";
-    const data = section => app ? ` data-open-topic="documents" data-topic-section="${section}"` : "";
-    return `<details class="topic-more doc-help"><summary>${DOC_HELP_TITLE[l]}</summary><ul class="topic-links">${types.map(x => `<li><a${cls} href="/guides/documents#topic-${x.section}"${data(x.section)}>${x[l]}</a></li>`).join("")}</ul></details>`;
+    const rows = types.map(x => ui.action({ href: `/guides/documents#topic-${x.section}`, title: x[l], attrs: app ? `data-open-topic="documents" data-topic-section="${x.section}"` : "" }));
+    return ui.more({ title: DOC_HELP_TITLE[l], body: ui.actions(rows), cls: "doc-help" });
   }
 
   /* Shared building blocks for guides and topic pages (styles: "Kit" in v2.css). Callers

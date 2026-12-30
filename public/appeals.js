@@ -408,14 +408,32 @@
   const unpublished = fr => fr
     ? "Les pages consultées ne donnent pas les étapes d’appel. Demandez comment et quand contester la décision en utilisant les coordonnées sur votre lettre."
     : "No appeal steps published on the pages we read. Ask how to challenge the decision, and by when, using the contact on your letter.";
+  // The shared page kit (topicIndex.js). Looked up at call time: this file loads later.
+  const kit = () => (typeof module === "object" && module.exports ? require("./topicIndex.js") : globalThis.AbilityFinderTopicIndex).ui;
+  // A long instruction leads with its first sentence; the rest reads as normal text.
+  const lead = text => {
+    const cut = text.length > 80 && /^(.{20,}?[.!?])\s+(?=[A-ZÀ-Ü“«])/.exec(text);
+    return cut ? [cut[1], text.slice(cut[0].length)] : [text, ""];
+  };
+  // Two cards: what to do, the time limit (the fact people need first), then how to ask.
   function stepsHtml(r) {
     const fr = r.region === "QC";
     if (!r.first) return `<p class="detail-about">${unpublished(fr)}</p>`;
     const { first, next } = r;
-    const deadline = s => s.deadline === unknown ? esc(unknown) : `<strong>${esc(s.deadline)}</strong>`;
-    const row = (label, value) => `<p>${fr ? label + " :" : label + ":"} ${value}</p>`;
-    const due = s => row(fr ? "Délai" : "Deadline", deadline(s));
-    return `<div class="appeal-steps">${row(fr ? "Première étape" : "First step", esc(first.what))}${due(first)}${row(fr ? "Comment faire" : "How to ask", esc(first.how))}${next ? `<div class="appeal-next">${row(fr ? "Si vous êtes toujours en désaccord" : "If you still disagree", `${esc(next.what)} ${esc(next.how)}`)}${due(next)}</div>` : ""}</div>`;
+    const colon = fr ? " :" : ":";
+    const card = (s, label) => {
+      const [title, rest] = lead(s.what);
+      // A time limit that was not published is plain text, never highlighted.
+      const none = s.deadline === unknown;
+      const how = `<p class="k-how"><span class="k-how-l">${fr ? "Comment faire" : "How to ask"}</span> ${esc(s.how)}</p>`;
+      return kit().step({
+        label, title: esc(title), due: none ? "" : esc(s.deadline), dueLabel: `${fr ? "Délai" : "Deadline"}${colon}`,
+        body: `${none ? `<p class="k-nodue">${fr ? "Délai" : "Deadline"}${colon} ${esc(unknown)}</p>` : ""}${rest ? `<p>${esc(rest)}</p>` : ""}${how}`,
+      });
+    };
+    const rows = [card(first, next ? (fr ? "Étape 1" : "Step 1") : (fr ? "Ce qu’il faut faire" : "What to do"))];
+    if (next) rows.push(card(next, fr ? "Étape 2 : si vous êtes toujours en désaccord" : "Step 2: if you still disagree"));
+    return `<div class="appeal-steps">${kit().steps(rows)}</div>`;
   }
   function moreHtml(r, fr) {
     const groups = [
@@ -430,16 +448,19 @@
       return items.length ? `<h4 class="appeal-more-h">${title}</h4><ul class="appeal-list">${items.map(n => `<li>${esc(n)}</li>`).join("")}</ul>` : "";
     }).join("");
   }
+  // letterLink and tribunalLink are action rows: put them inside ui.actions().
   function letterLink(r, id, lang, translate, name = r.name) {
     if (!id || !translate) return "";
-    return `<a class="apps-link letter-link" lang="${lang}" href="/?view=letter&amp;for=${id}" data-letter="${id}">${translate(`letter.${r.kind}`, lang)}<span class="sr-only">: ${esc(name)}</span></a>`;
+    return kit().action({ href: `/?view=letter&amp;for=${id}`, title: `${translate(`letter.${r.kind}`, lang)}<span class="sr-only">: ${esc(name)}</span>`, icon: "pen", attrs: `lang="${lang}" data-letter="${id}"`, main: true });
   }
   // Routes with tribunal papers. test/tribunal.test.js keeps this matched to tribunal.js.
   const tribunalKeys = ["cpp", "cdb", "dtc", "assistance", "aish-adap", "income-support", "fscd", "pdd", "said", "sis", "ssab", "mb-home", "odsp", "ow", "aide", "enfant", "rente", "ramq", "nb-assistance", "ns-review", "pe-board", "nl-income"];
   function tribunalLink(r, id, lang, translate, name = r.name) {
     if (!tribunalKeys.includes(r.key) || !translate) return "";
-    return `<a class="apps-link letter-link" lang="${lang}" href="/?view=tribunal&amp;for=${id}" data-tribunal="${id}">${translate("tribunal.link", lang)}<span class="sr-only">: ${esc(name)}</span></a>`;
+    return kit().action({ href: `/?view=tribunal&amp;for=${id}`, title: `${translate("tribunal.link", lang)}<span class="sr-only">: ${esc(name)}</span>`, icon: "scale", attrs: `lang="${lang}" data-tribunal="${id}"` });
   }
+  // One closed card per program. The anchor id stays on the section around it.
+  const cardShell = (title, body) => `<details class="k-more k-card"><summary><h3 class="k-more-t topic-sub" tabindex="-1">${title}</h3></summary><div class="k-more-b">${body}</div></details>`;
   function cardsHtml(section, link, lang = "en") {
     const translate = typeof module === "object" && module.exports ? require("./i18n.js").t : t;
     const fr = section.lang === "fr";
@@ -447,17 +468,24 @@
     const papers = r => tribunalLink(r, r.ids[0], fr ? "fr" : lang, translate);
     const cards = section.cards.filter(r => r.published).map(r => {
       const links = r.links.map(l => `<li>${link(l.label, l.url)}</li>`);
-      if (r.key === "aish-adap") links.unshift('<li><a class="guide-link" href="/guides/aish-or-adap#topic-disagree" data-topic-open="aish-or-adap" data-topic-section="disagree">AISH or ADAP: if you disagree</a></li>');
-      return `<section class="appeal-card" id="topic-${r.key}"><h3 class="topic-sub" tabindex="-1">${esc(r.name)}</h3>${stepsHtml(r)}${write(r)} ${papers(r)}<details class="topic-more"><summary>${fr ? "Aide, formulaires et détails" : "Help, forms and details"}</summary>${moreHtml(r, fr)}<h4 class="appeal-more-h">${fr ? "Formulaires, pages et téléphones" : "Forms, pages and phone numbers"}</h4><ul class="topic-links">${links.join("")}</ul></details></section>`;
+      const actions = [write(r), papers(r)];
+      if (r.key === "aish-adap") actions.push(kit().action({ href: "/guides/aish-or-adap#topic-disagree", title: "AISH or ADAP: if you disagree", attrs: 'data-topic-open="aish-or-adap" data-topic-section="disagree"' }));
+      return `<section class="appeal-card" id="topic-${r.key}">${cardShell(esc(r.name), `${stepsHtml(r)}${kit().actions(actions.filter(Boolean))}<details class="topic-more"><summary>${fr ? "Aide, formulaires et détails" : "Help, forms and details"}</summary>${moreHtml(r, fr)}<h4 class="appeal-more-h">${fr ? "Formulaires, pages et téléphones" : "Forms, pages and phone numbers"}</h4><ul class="topic-links">${links.join("")}</ul></details>`)}</section>`;
     });
     const missing = section.cards.filter(r => !r.published);
-    if (missing.length) cards.push(`<section class="appeal-card"><h3 class="topic-sub" tabindex="-1">${fr ? "Étapes non publiées" : "Steps not published"}</h3><ul class="topic-links">${missing.map(r => `<li id="topic-${r.key}" tabindex="-1">${link(r.name, r.sources[0].url)} ${write(r)}</li>`).join("")}</ul>${stepsHtml(missing[0])}</section>`);
+    if (missing.length) cards.push(`<section class="appeal-card">${cardShell(fr ? "Étapes non publiées" : "Steps not published", `${stepsHtml(missing[0])}<ul class="appeal-missing">${missing.map(r => `<li id="topic-${r.key}" tabindex="-1"><ul class="topic-links"><li>${link(r.name, r.sources[0].url)}</li></ul>${kit().actions([write(r)].filter(Boolean))}</li>`).join("")}</ul>`)}</section>`);
     return cards.join("");
   }
-  function guideHtml(id, lang, t) {
+  // The inside of a guide's "If you're denied" row: no heading, no wrapper section.
+  function guideBody(id, lang, t) {
     const r = byId[id];
     if (!r) return "";
-    return `<section class="guide-block appeal-guide"><h2 class="guide-h">${t("guide.appeal", lang)}</h2><div lang="${r.region === "QC" ? "fr" : "en"}">${stepsHtml(r)}${(r.keep || []).map(line => `<p class="detail-about">${esc(line)}</p>`).join("")}</div><p class="topic-cta">${letterLink(r, id, lang, t)} ${tribunalLink(r, id, lang, t)}</p><p class="topic-cta"><a class="guide-link" href="/guides/appeals#topic-${r.key}" data-open-topic="appeals" data-topic-section="${r.key}">${t(r.published ? "appeals.steps" : "appeals.general", lang)}</a></p></section>`;
+    const all = kit().action({ href: `/guides/appeals#topic-${r.key}`, title: t(r.published ? "appeals.steps" : "appeals.general", lang), attrs: `data-open-topic="appeals" data-topic-section="${r.key}"` });
+    return `<div class="appeal-body"><div lang="${r.region === "QC" ? "fr" : "en"}">${stepsHtml(r)}${(r.keep || []).map(line => `<p class="detail-about">${esc(line)}</p>`).join("")}</div>${kit().actions([letterLink(r, id, lang, t), tribunalLink(r, id, lang, t), all].filter(Boolean))}</div>`;
   }
-  return { letterLink, tribunalLink, tribunalKeys, pages, unknown, routes, byId, topic, stepsHtml, cardsHtml, guideHtml, esc, regionSections };
+  function guideHtml(id, lang, t) {
+    const body = guideBody(id, lang, t);
+    return body && `<section class="guide-block appeal-guide"><h2 class="guide-h">${t("guide.appeal", lang)}</h2>${body}</section>`;
+  }
+  return { letterLink, tribunalLink, tribunalKeys, pages, unknown, routes, byId, topic, stepsHtml, cardsHtml, guideBody, guideHtml, esc, regionSections };
 });

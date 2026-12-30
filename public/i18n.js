@@ -1089,6 +1089,7 @@ const I18N = {
     "a11y.guide": "Reading guide",
     "a11y.motion": "Reduce motion",
     "a11y.reset": "Reset accessibility",
+    "h2.more": "Show {n} more",
   },
 
   fr: {
@@ -2139,6 +2140,7 @@ const I18N = {
     "a11y.guide": "Guide de lecture",
     "a11y.motion": "Réduire les animations",
     "a11y.reset": "Réinitialiser l'accessibilité",
+    "h2.more": "Afficher {n} de plus",
   },
 };
 
