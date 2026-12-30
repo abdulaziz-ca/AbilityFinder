@@ -210,15 +210,16 @@ test("help topic and partner overview render with the v2 layout", async ({ page 
 });
 
 // The browser session in the comparison: a fictional search played on one clock.
-const demoState = (page) => page.locator(".v2-cmp").evaluate((demo) => ({
-  scene: demo.dataset.scene,
-  step: demo.dataset.step,
+// The left window only: the AbilityFinder window beside it is read by goodState.
+const demoState = (page) => page.locator(".v2-cmp").evaluate((cmp) => { const demo = cmp.querySelector(".v2-cmp-pane.bad"); return {
+  scene: cmp.dataset.scene,
+  step: cmp.dataset.step,
   typed: [...demo.querySelectorAll(".js-type")].map((el) => el.textContent),
   badge: Number(demo.querySelector(".js-tabs").textContent),
   drawn: [...demo.querySelectorAll(".bx-tab")].filter((el) => el.getClientRects().length).length,
-  height: Math.round(demo.querySelector(".v2-cmp-pane.bad").getBoundingClientRect().height),
+  height: Math.round(demo.getBoundingClientRect().height),
   pointer: demo.querySelector(".bx-ptr").style.transform,
-}));
+}; });
 const showDemo = (page) => page.locator(".v2-cmp").evaluate((el) => el.scrollIntoView({ block: "center", behavior: "instant" }));
 
 test("the search demo keeps its height and its tab count through every scene", async ({ page }) => {
@@ -326,4 +327,142 @@ test("print holds the transition pointer, search presses a visible suggestion an
   expect(frames.visible).toBe(true);
   expect(frames.tabs).toEqual([[false, "5", "pile-manual"], [false, "7", "pile-results"], [false, "9", "pile-forum"], [false, "11", "stuck"]]);
   expect(frames.stable).toBe(true);
+});
+
+// The AbilityFinder window beside it, and one window per tab in the two sections below.
+const windowState = (loc) => loc.evaluate((root) => { const win = root.matches(".bx-win") ? root : root.querySelector(".bx-win"); return {
+  scene: win.dataset.scene,
+  tabs: [...win.querySelectorAll(".bx-tab")].filter((el) => el.getClientRects().length).length,
+  height: Math.round(win.getBoundingClientRect().height),
+  pointer: win.querySelector(".bx-ptr").style.transform,
+  classes: [...win.querySelectorAll(".bx-body *")].map((el) => el.getAttribute("class")).join(),
+}; });
+const goodState = (page) => windowState(page.locator(".v2-cmp-pane.good"));
+const STAGES = [["v2how", 3], ["v2feat", 4]];
+
+test("the AbilityFinder window keeps one tab and its height, opens the guide and ends on the list", async ({ page }) => {
+  test.slow();
+  await page.clock.install();
+  await gotoReady(page);
+  await showDemo(page);
+  const seen = [];
+  await expect.poll(async () => {
+    await page.clock.runFor(450);
+    seen.push(await goodState(page));
+    return (await demoState(page)).step;
+  }, { timeout: 90_000, intervals: [20] }).toBe("4");
+  expect([...new Set(seen.map((s) => s.scene))]).toEqual(["af-home", "af-where", "af-age", "af-work", "af-list", "af-guide", "af-back"]);
+  expect(new Set(seen.map((s) => s.tabs))).toEqual(new Set([1]));
+  expect(new Set(seen.map((s) => s.height)).size).toBe(1);
+});
+
+test("one Pause holds both sides of the comparison", async ({ page }) => {
+  await gotoReady(page);
+  await showDemo(page);
+  await expect.poll(async () => (await goodState(page)).scene, { timeout: 20_000 }).toBe("af-where");
+  await page.locator(".v2-compare .v2-pause").click();
+  const held = [await demoState(page), await goodState(page)];
+  await page.waitForTimeout(1000);
+  expect([await demoState(page), await goodState(page)]).toEqual(held);
+});
+
+for (const [id, count] of STAGES) {
+  test(`${id}: every tab plays its scene, Pause holds it, and the page never moves`, async ({ page }) => {
+    test.slow();
+    await gotoReady(page);
+    const section = page.locator(".v2-feat", { has: page.locator(`#${id}tab0`) });
+    await section.locator(".v2-stage").evaluate((el) => el.scrollIntoView({ block: "center", behavior: "instant" }));
+    const pause = section.locator(".v2-pause"), heights = new Set();
+    for (let i = 0; i < count; i++) {
+      await section.locator(`#${id}tab${i}`).click();
+      const panel = section.locator(`#${id}panel${i}`);
+      await expect(panel).toBeVisible();
+      const start = await windowState(panel);
+      await expect.poll(async () => (await windowState(panel)).classes, { timeout: 15_000 }).not.toBe(start.classes);
+      await pause.click();
+      const bar = () => section.locator(`#${id}tab${i} .bar`).evaluate((el) => el.style.transform);
+      const held = [await windowState(panel), await bar()];
+      await page.waitForTimeout(500);
+      expect([await windowState(panel), await bar()]).toEqual(held);
+      await pause.click();
+      await expect.poll(async () => JSON.stringify([await windowState(panel), await bar()])).not.toBe(JSON.stringify(held));
+      await page.waitForTimeout(600); // the tab descriptions finish opening
+      heights.add(await section.evaluate((el) => `${el.offsetHeight} ${el.querySelector(".v2-stage").offsetHeight}`));
+    }
+    expect([...heights]).toHaveLength(1);
+  });
+}
+
+test("the next tab opens only after the scene is over, and waits while the section is hovered", async ({ page }) => {
+  await page.clock.install();
+  await gotoReady(page);
+  const section = page.locator(".v2-how"), tab = (i) => section.locator(`#v2howtab${i}`);
+  await section.locator(".v2-stage").evaluate((el) => el.scrollIntoView({ block: "center", behavior: "instant" }));
+  await tab(1).click();
+  await page.clock.runFor(12_000);
+  await expect(tab(1)).toHaveAttribute("aria-selected", "true");
+  await page.evaluate(() => document.activeElement.blur());
+  await page.mouse.move(1, 1);
+  await page.clock.runFor(1000);
+  await expect(tab(2)).toHaveAttribute("aria-selected", "true");
+});
+
+test("without motion every tab shows its finished frame and nothing runs", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await gotoReady(page);
+  expect((await goodState(page)).scene).toBe("af-back");
+  await expect(page.locator(".v2-cmp-pane.good .bx-row.in")).toHaveCount(3);
+  const done = { v2how: [".bx-prog.on", ".bx-row.open", ".bx-tab.on >> text=Official page"], v2feat: [".bx-row.open", ".bx-toast.on", ".js-ready >> text=5 of 5 ready", ".bx-row.open"] };
+  for (const [id, count] of STAGES) {
+    await expect(page.locator(".v2-feat", { has: page.locator(`#${id}tab0`) }).locator(".v2-pause")).toBeHidden();
+    for (let i = 0; i < count; i++) {
+      await page.locator(`#${id}tab${i}`).click();
+      const panel = page.locator(`#${id}panel${i}`);
+      await expect(panel.locator(done[id][i]).last()).toBeVisible();
+      const still = await windowState(panel);
+      await page.waitForTimeout(200);
+      expect(await windowState(panel)).toEqual(still);
+    }
+  }
+});
+
+test("the demos hold nothing focusable, each panel says what it shows, and Read Aloud skips the windows", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await gotoReady(page);
+  await expect(page.locator(".bx-win")).toHaveCount(9);
+  await expect(page.locator(".bx-win:not([aria-hidden='true'])")).toHaveCount(0);
+  await expect(page.locator(".bx-win :is(a, button, input, select, textarea, summary, [href], [tabindex], [contenteditable])")).toHaveCount(0);
+  const said = await page.locator('.v2-stage [role="tabpanel"] > .sr-only').allTextContents();
+  expect(said).toHaveLength(7);
+  expect(said.every((s) => s.startsWith("Example:"))).toBe(true);
+  expect(await page.evaluate(() => { buildTtsUnits(); return ttsUnits.some((el) => el.closest(".bx-win")); })).toBe(false);
+});
+
+test("at 320px the page and every demo fit, in English and French", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.setViewportSize({ width: 320, height: 700 });
+  await gotoReady(page);
+  for (const lang of ["en", "fr"]) {
+    if (lang === "fr") await page.evaluate(() => toggleLang());
+    for (const [id, count] of STAGES) for (let i = 0; i < count; i++) {
+      await page.locator(`#${id}tab${i}`).click();
+      expect(await page.evaluate(() => document.documentElement.scrollWidth), `${lang} ${id} ${i}`).toBeLessThanOrEqual(320);
+      const wide = await page.locator(".bx-win").evaluateAll((wins) => wins.filter((w) => w.offsetParent).flatMap((w) => [
+        w.getBoundingClientRect().right > w.parentElement.getBoundingClientRect().right + 1 && w.dataset.scene,
+        ...[...w.querySelectorAll(".bx-body")].map((b) => b.scrollWidth > b.clientWidth + 1 && b.parentElement.dataset.page)].filter(Boolean)));
+      expect(wide, `${lang} ${id} ${i}`).toEqual([]);
+    }
+  }
+});
+
+test("the catalog explorer's bars follow the filters and rows show one line of summary", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await gotoReady(page);
+  await expect(page.locator(".v2-mix-row.p b")).toHaveText("Pick a province");
+  await page.selectOption("#v2ex-prov", "ON");
+  await expect.poll(async () => (await page.locator(".v2-mix-row b").allTextContents()).reduce((a, b) => a + Number(b), 0))
+    .toBe(await page.locator("#v2ex-n").getAttribute("data-n").then(Number));
+  const line = page.locator(".v2-ex-sum").first();
+  await expect(line).toBeVisible();
+  expect(await line.evaluate((el) => el.offsetHeight)).toBeLessThan(26);
 });

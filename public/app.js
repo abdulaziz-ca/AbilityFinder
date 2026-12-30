@@ -5278,7 +5278,7 @@ function v2Enhance(currentView, app) {
   // Each render replaces the page, so observers and listeners from the previous one are released first.
   v2Observers.forEach((io) => io.disconnect()); v2Observers.clear();
   if (v2TocCleanup) { v2TocCleanup(); v2TocCleanup = null; }
-  if (currentView !== "landing") v2DemoResume = null;
+  if (currentView !== "landing") { v2DemoResume = null; v2StageResume = {}; }
   if (currentView !== "landing") { v2RibbonToken++; if (v2RibbonStop) { v2RibbonStop(); v2RibbonStop = null; } }
   // The entrance plays only when the view changes; same-view re-renders (a toggle, an answer) stay still.
   if (currentView !== v2LastView && v2MotionAllowed()) { app.classList.remove("v2-route-in"); void app.offsetWidth; app.classList.add("v2-route-in"); }
@@ -5368,7 +5368,7 @@ function v2Landing(app) {
     const r = c.getBoundingClientRect(); c.style.setProperty("--x", `${e.clientX - r.left}px`); c.style.setProperty("--y", `${e.clientY - r.top}px`);
   }));
   v2ExploreWire(app);
-  app.querySelectorAll(".v2-feat").forEach(v2Tabs);
+  app.querySelectorAll(".v2-feat").forEach(v2Stage);
   const compare = app.querySelector(".v2-compare");
   if (compare) v2Demo(compare);
   v2CatsWire(app);
@@ -5378,42 +5378,6 @@ function v2Observe(el, cls) {
   if (!("IntersectionObserver" in window)) { el.classList.add(cls); return; }
   const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add(cls); io.disconnect(); v2Observers.delete(io); } }), { threshold: 0.12 });
   v2Observers.add(io); io.observe(el);
-}
-/* Mercury-style tabs: the active tab opens and its panel fades in. Auto-advances every
-   6 s; pauses on hover or keyboard focus; no auto-advance when motion is reduced. */
-function v2Tabs(root) {
-  const tabs = [...root.querySelectorAll('[role="tab"]')], panels = [...root.querySelectorAll('[role="tabpanel"]')];
-  const box = root.querySelector(".v2-tabs");
-  let i = 0, paused = false, elapsed = 0;
-  const show = (n, focus) => {
-    i = (n + tabs.length) % tabs.length; elapsed = 0;
-    tabs.forEach((tb, k) => { tb.setAttribute("aria-selected", String(k === i)); tb.tabIndex = k === i ? 0 : -1; });
-    panels.forEach((p, k) => { p.hidden = k !== i; p.classList.toggle("on", k === i); });
-    if (focus) tabs[i].focus();
-  };
-  tabs.forEach((tb, k) => {
-    tb.addEventListener("click", () => show(k));
-    tb.addEventListener("keydown", (e) => {
-      if (e.key === "ArrowDown" || e.key === "ArrowRight") { e.preventDefault(); show(i + 1, true); }
-      if (e.key === "ArrowUp" || e.key === "ArrowLeft") { e.preventDefault(); show(i - 1, true); }
-    });
-  });
-  // Paused while hovered or focused, or for good with the pause button (WCAG 2.2.2).
-  let held = false, stopped = false;
-  const sync = () => { paused = held || stopped; box.classList.toggle("paused", paused); root.classList.toggle("paused", paused); };
-  root.addEventListener("pointerenter", () => { held = true; sync(); }); root.addEventListener("pointerleave", () => { held = false; sync(); });
-  root.addEventListener("focusin", (e) => { if (!e.target.closest(".v2-pause")) { held = true; sync(); } }); root.addEventListener("focusout", () => { held = false; sync(); });
-  const btn = root.querySelector(".v2-pause");
-  if (!v2MotionAllowed()) { if (btn) btn.hidden = true; return; }
-  if (btn) btn.addEventListener("click", () => {
-    stopped = !stopped; sync();
-    btn.setAttribute("aria-pressed", String(stopped)); btn.setAttribute("aria-label", t(stopped ? "l2.play" : "l2.pause")); btn.title = t(stopped ? "l2.play" : "l2.pause");
-  });
-  // Counts only unpaused time, so the next tab arrives exactly when its progress bar fills.
-  const timer = setInterval(() => {
-    if (!document.body.contains(root)) { clearInterval(timer); return; }
-    if (!paused && !document.hidden && (elapsed += 200) >= 6000) show(i + 1);
-  }, 200);
 }
 /* Silk ribbon behind the landing hero (WebGL). One static frame when motion is reduced;
    stops when the tab is hidden or the landing view is left. CSS-only fallback: nothing. */
@@ -5496,7 +5460,7 @@ function v2CountTo(el, n) {
   if (!el) return;
   const from = Number(el.dataset.n || 0);
   el.dataset.n = n;
-  if (!v2MotionAllowed() || from === n) { el.textContent = n; return; }
+  if (!v2MotionAllowed() || (from === n && el.textContent == n)) { el.textContent = n; return; }
   const t0 = performance.now();
   const step = (now) => {
     const k = Math.min(1, (now - t0) / 520), e = 1 - Math.pow(1 - k, 3);
@@ -5509,40 +5473,11 @@ function v2CountTo(el, n) {
 function renderLandingV2() {
   const esc = reqEscape;
   const provName = ([, en, fr]) => (LANG === "fr" ? fr : en);
-  const statusPill = (tone, key) => `<span class="v2-pill ${tone}">${t(key)}</span>`;
   const pause = `<button class="v2-pause" type="button" aria-pressed="false" aria-label="${t("l2.pause")}" title="${t("l2.pause")}"><svg class="pz" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="6" width="3.2" height="12" rx="1"/><rect x="13.8" y="6" width="3.2" height="12" rx="1"/></svg><svg class="pl" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6.2v11.6c0 .8.9 1.3 1.6.8l8.6-5.8c.6-.4.6-1.2 0-1.6L9.6 5.4C8.9 4.9 8 5.4 8 6.2z"/></svg></button>`;
   const tabsBlock = (id, title, sub, items, lede) => `<div class="v2-tabs"><h2 id="${id}-h">${title}${sub ? ` <span>${sub}</span>` : ""}</h2>${lede ? `<p class="v2-lede">${lede}</p>` : ""}<div role="tablist" aria-label="${title.replace(/<[^>]+>/g, "")}">${items.map(([h, p], i) =>
-    `<button class="v2-tab" role="tab" type="button" id="${id}tab${i}" aria-controls="${id}panel${i}" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}"><span class="bar" aria-hidden="true"></span><b>${t(h)}</b><small><span>${t(p)}</span></small></button>`).join("")}</div>${pause}</div>`;
-  const stage = (id, panels) => `<div class="v2-stage"><div class="v2-stage-in">${panels.map((html, i) => `<div class="v2-mini${i === 0 ? " on" : ""}" role="tabpanel" id="${id}panel${i}" aria-labelledby="${id}tab${i}"${i ? " hidden" : ""}>${html}</div>`).join("")}</div></div>`;
-  const row = (ic, name, sub, right, i) => `<div class="v2-mini-row" style="--i:${i}"><span class="v2-ic">${icon(ic)}</span><span class="v2-row-t"><b>${name}</b>${sub ? `<small>${sub}</small>` : ""}</span>${right || ""}</div>`;
-
-  /* How it works: the real first question, an example list, a real guide's checklist. */
-  const howPanels = [
-    `<div class="v2-mini-h"><span>${t("l2.hqStep")}</span><span class="v2-prog"><i style="width:12%"></i></span></div>
-     <div class="v2-q"><p class="v2-q-t">${t("l2.hq")}</p>${["l2.hq1", "l2.hq2", "l2.hq3"].map((k, i) => `<span class="v2-opt${i === 0 ? " pick" : ""}" style="--i:${i}"><span class="v2-radio"></span>${t(k)}</span>`).join("")}<span class="v2-cursor" aria-hidden="true"></span></div>`,
-    `<div class="v2-mini-h"><span>${t("l2.hrH")}</span><span class="v2-ex-tag">${t("l2.example")}</span></div>
-     ${row("money", t("l2.cmpP1"), t("l2.fdFed"), statusPill("q", "l2.cmpS4"), 0)}${row("money", t("l2.cmpP3"), t("l2.fdFed"), statusPill("q", "l2.cmpS3"), 1)}${row("transit", t("l2.fd3"), t("l2.fdLocal"), statusPill("q", "l2.cmpS2"), 2)}`,
-    `<div class="v2-mini-h"><span>${t("l2.hgH")}</span><span class="v2-src">${icon("external")}${t("l2.hgSrc")}</span></div>
-     <div class="v2-guide"><p class="v2-q-t">${t("l2.hgBring")}</p>${["l2.hg1", "l2.hg2", "l2.hg3"].map((k, i) => `<span class="v2-check" style="--i:${i}"><span class="v2-box">${icon("check")}</span>${t(k)}</span>`).join("")}<p class="v2-guide-foot">${icon("clock")}${t("l2.hgChecked")}</p></div>`,
-  ];
-
-  /* Everything you need to apply: four small product screens, each labelled as an example. */
-  const cal = Array.from({ length: 35 }, (_, i) => { const d = i - 2; return `<span class="${d === 17 ? "hit" : d === 10 ? "rem" : d === 24 ? "draft" : ""}">${d > 0 && d <= 30 ? d : ""}</span>`; }).join("");
-  const featPanels = [
-    `<div class="v2-mini-h"><span>${t("v2.p1h")}</span></div>
-     ${row("money", t("l2.fd1"), t("l2.fdWhy1"), statusPill("ok", "l2.cmpS1"), 0)}${row("money", t("l2.fd2"), t("l2.fdWhy2"), statusPill("q", "v2.p1b"), 1)}${row("transit", t("l2.fd3"), t("l2.fdWhy3"), statusPill("q", "v2.p1b"), 2)}`,
-    `<div class="v2-mini-h"><span>${t("v2.p2h")}</span><span class="v2-ex-tag">${t("l2.fcMonth")}</span></div>
-     <div class="v2-cal"><div class="v2-cal-grid">${cal}</div><div class="v2-cal-side">
-       <div class="v2-cal-item close" style="--i:0"><i></i><span><b>${t("l2.fcClose")}</b><small>${t("l2.example")}</small></span></div>
-       <div class="v2-cal-item rem" style="--i:1"><i></i><span><b>${t("l2.fcRemind")}</b></span></div>
-       <div class="v2-cal-item draft" style="--i:2"><i></i><span><b>${t("l2.fcDraft")}</b></span></div>
-       <span class="v2-fake-btn" style="--i:3">${icon("clock")}${t("l2.fcAdd")}</span></div></div>`,
-    `<div class="v2-mini-h"><span>${t("v2.p3h")}</span><span class="v2-ex-tag">${t("l2.fkReady")}</span></div>
-     <div class="v2-meter"><i></i></div>
-     <div class="v2-guide">${["l2.fk1", "l2.fk2", "l2.fk3", "l2.fk4", "l2.fk5"].map((k, i) => `<span class="v2-check${i > 2 ? " todo" : ""}" style="--i:${i}"><span class="v2-box">${icon("check")}</span>${t(k)}</span>`).join("")}</div>`,
-    `<div class="v2-mini-h"><span>${t("v2.p4h")}</span></div>
-     ${row("phone", t("l2.fh1"), t("l2.fh1p"), statusPill("ok", "l2.fhFree"), 0)}${row("scale", t("l2.fh2"), t("l2.fh2p"), statusPill("ok", "l2.fhFree"), 1)}${row("help", t("l2.fh3"), t("l2.fh3p"), statusPill("ok", "l2.fhFree"), 2)}`,
-  ];
+    `<button class="v2-tab" role="tab" type="button" id="${id}tab${i}" aria-controls="${id}panel${i}" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}"><span class="bar" aria-hidden="true"></span><b>${t(h)}</b><small><span><span class="v2-tab-d"><i>${t(p)}</i></span></span></small></button>`).join("")}</div>${pause}</div>`;
+  // Each panel: one sentence for screen readers, then its session, which they skip.
+  const stage = (id, panels) => `<div class="v2-stage">${panels.map(([sr, html], i) => `<div role="tabpanel" id="${id}panel${i}" aria-labelledby="${id}tab${i}"${i ? " hidden" : ""}><p class="sr-only">${t(sr)}</p>${html}</div>`).join("")}</div>`;
 
   /* Search-vs-AbilityFinder demo. Purely illustrative, so hidden from assistive tech;
      the same comparison is given as text right beside it for screen readers. */
@@ -5553,14 +5488,12 @@ function renderLandingV2() {
       <div class="v2-demo v2-cmp" data-step="0" aria-hidden="true">
         <div class="v2-cmp-pane bad">
           <div class="v2-cmp-h"><span>${t("l2.cmpSelfH")}</span><span class="v2-tabcount"><b class="js-tabs">1</b> <span class="js-tabword">${t("l2.cmpTab1")}</span></span></div>
-          ${v2DemoBrowser(esc)}
+          ${v2DemoBrowser()}
           <p class="v2-cmp-end">${t("l2.cmpSelfEnd")}</p>
         </div>
         <div class="v2-cmp-pane good">
-          <div class="v2-cmp-h"><span>${icon("compass")}${t("l2.cmpAfH")}</span></div>
-          <div class="v2-answers">${[1, 2, 3].map((i) => `<span class="v2-ans" style="--i:${i}">${icon("check")}${t("l2.cmpA" + i)}</span>`).join("")}</div>
-          <div class="v2-mini v2-cmp-list"><div class="v2-mini-h"><span>${t("l2.cmpListH")}</span></div>
-            ${row("money", t("l2.cmpP1"), t("l2.fdFed"), statusPill("q", "l2.cmpS4"), 0)}${row("money", t("l2.cmpP2"), "Ontario", statusPill("q", "l2.cmpS2"), 1)}${row("money", t("l2.cmpP3"), t("l2.fdFed"), statusPill("q", "l2.cmpS3"), 2)}</div>
+          <div class="v2-cmp-h"><span>${icon("compass")}${t("l2.cmpAfH")}</span><span class="v2-tabcount"><b>1</b> ${t("l2.cmpTab1")}</span></div>
+          ${v2AfDemo()}
           <p class="v2-cmp-end">${t("l2.cmpAfEnd")}</p>
         </div>
       </div>
@@ -5612,6 +5545,7 @@ function renderLandingV2() {
               ${[["all", "grid", t("l2.exAll")], ...THEMES.map((th) => [th.key, th.icon, t("l2.th." + th.key)])].map(([key, ic, label]) =>
                 `<button type="button" class="v2-chip" data-ex-theme="${key}" aria-pressed="${v2ExploreTheme === key}">${icon(ic)}${label}</button>`).join("")}
             </fieldset>
+            <div class="v2-mix" aria-hidden="true"><p>${t("l2.exMix")}</p>${["f", "p", "l"].map((k) => `<div class="v2-mix-row ${k}"><span>${t({ f: "l2.fdFed", p: "l2.exProvincial", l: "l2.fdLocal" }[k])}</span><b data-n="0">0</b><i><i></i></i></div>`).join("")}</div>
           </div>
           <div class="v2-explore-out">
             <div class="v2-count"><span aria-hidden="true"><b id="v2ex-n" data-n="0">0</b> <span id="v2ex-lbl">${t("l2.exCount")}</span></span><p class="v2-split" id="v2ex-split" aria-hidden="true"></p><p class="sr-only" id="v2ex-status" role="status"></p></div>
@@ -5633,12 +5567,12 @@ function renderLandingV2() {
 
     <section class="v2-sec v2-feat v2-how reveal-v2" aria-labelledby="v2how-h">
       ${tabsBlock("v2how", t("l2.howH"), "", [["how.1h", "how.1p"], ["how.2h", "how.2p"], ["how.3h", "how.3p"]], t("l2.howSub"))}
-      ${stage("v2how", howPanels)}
+      ${stage("v2how", v2HowDemos().map((html, i) => [`l2.srHow${i + 1}`, html]))}
     </section>
 
     <section class="v2-sec v2-feat reveal-v2" aria-labelledby="v2feat-h">
       ${tabsBlock("v2feat", t("v2.featH"), t("v2.featH2"), [["v2.f1h", "v2.f1p"], ["v2.f2h", "v2.f2p"], ["v2.f3h", "v2.f3p"], ["v2.f4h", "v2.f4p"]])}
-      ${stage("v2feat", featPanels)}
+      ${stage("v2feat", v2FeatDemos().map((html, i) => [`l2.srFeat${i + 1}`, html]))}
     </section>
 
     <section class="v2-sec life-events reveal-v2" aria-labelledby="life-events-title">
@@ -5685,17 +5619,27 @@ function v2ExploreUpdate(root) {
   root.querySelector("#v2ex-split").textContent = prov ? t("l2.exSplit").replace("{f}", fed).replace("{p}", provincial).replace("{l}", rows.length - fed - provincial) : t("l2.exFedOnly");
   // One announcement with the final numbers (the visible count animates, so it is hidden from screen readers).
   root.querySelector("#v2ex-status").textContent = `${rows.length} ${root.querySelector("#v2ex-lbl").textContent}. ${root.querySelector("#v2ex-split").textContent}`;
+  // The same three numbers as small bars, under the filters.
+  [["f", fed], ["p", provincial], ["l", rows.length - fed - provincial]].forEach(([k, n]) => {
+    const row = root.querySelector(`.v2-mix-row.${k}`), off = !prov && k !== "f", b = row.querySelector("b");
+    row.classList.toggle("off", off);
+    if (off) { b.dataset.n = 0; b.textContent = t("l2.exPick"); } else v2CountTo(b, n);
+    row.querySelector("i i").style.transform = `scaleX(${rows.length ? n / rows.length : 0})`;
+  });
   const list = root.querySelector("#v2ex-list");
   const ids = new Set(rows.map((r) => r[0]));
   const loaded = BENEFITS.filter((b) => ids.has(b.id));
   if (loaded.length < rows.length && prov) {
-    list.innerHTML = Array.from({ length: 4 }, () => `<li class="v2-skel" aria-hidden="true"><i></i><span></span></li>`).join("") + `<li class="sr-only">${t("l2.exLoading")}</li>`;
+    list.innerHTML = Array.from({ length: 5 }, () => `<li class="v2-skel" aria-hidden="true"><i></i><span></span></li>`).join("") + `<li class="sr-only">${t("l2.exLoading")}</li>`;
     ensurePacks([prov]).then(() => { if (v2ExploreProv === prov && root.isConnected && BENEFITS.some((b) => ids.has(b.id) && b.level !== "Federal")) v2ExploreUpdate(root); })
       .catch(() => { if (v2ExploreProv === prov && root.isConnected) list.innerHTML = `<li class="v2-ex-err">${t("l2.exError")}</li>`; });
     return;
   }
   const top = loaded.sort((a, b) => priorityScore(b) - priorityScore(a)).slice(0, 5);
-  list.innerHTML = top.map((b, i) => `<li style="--i:${i}"><button type="button" class="v2-ex-item" data-id="${reqEscape(b.id)}"><span class="v2-ic">${icon(v2ThemeIcon(benefitTheme(b)))}</span><span class="v2-row-t"><b${recLang(b) !== "en" ? ` lang="${recLang(b)}"` : ""}>${reqEscape(b.name)}</b><small>${reqEscape(b.level)}</small></span>${icon("arrowRight")}</button></li>`).join("");
+  // One line of the summary; the guide has it in full. Amounts stay out of this list.
+  const line = (b) => b.summary && !b.summary.includes("$") ? `<small class="v2-ex-sum" lang="${recLang(b)}">${b.summary}</small>` : "";
+  const level = (b) => { const p = V2_PROVINCES.find(([, en]) => en === b.level); return b.level === "Federal" ? t("l2.fdFed") : p && LANG === "fr" ? p[2] : reqEscape(b.level); };
+  list.innerHTML = top.map((b, i) => `<li style="--i:${i}"><button type="button" class="v2-ex-item" data-id="${reqEscape(b.id)}"><span class="v2-ic">${icon(v2ThemeIcon(benefitTheme(b)))}</span><span class="v2-row-t"><b${recLang(b) !== "en" ? ` lang="${recLang(b)}"` : ""}>${reqEscape(b.name)}</b>${line(b)}</span><span class="v2-ex-lvl">${level(b)}</span>${icon("arrowRight")}</button></li>`).join("");
 }
 function v2ExploreWire(app) {
   const root = app.querySelector(".v2-explore");
@@ -5716,89 +5660,204 @@ function v2ExploreWire(app) {
   v2ExploreUpdate(root);
 }
 
-/* The "searching on your own" browser in the home comparison: a small fictional
-   browser session. Every site, page and post here is made up, and all of it sits
-   inside the aria-hidden demo, so nothing in it can be focused or read out. */
+/* The small sessions on the home page: "searching on your own", the same search with
+   AbilityFinder, and one per tab of "How it works" and "Everything you need to apply".
+   Every site, page and post here is made up, and all of it sits inside an aria-hidden
+   window with nothing focusable, so nothing in it can be reached or read out. */
+const v2Say = (key) => key.includes(".") ? key : t(`l2.${key}`); // "abilityfinder.ca" is already an address
+const V2_ICO = { s: "search", m: "list", r: "scale", f: "help", h: "globe", p: "money", a: "compass" };
+const v2Ico = (kind) => `<span class="bx-ico k-${kind}">${icon(V2_ICO[kind])}</span>`;
+const v2Page = (id, body, cls = "") => `<div class="bx-page${cls && " " + cls}" data-page="${id}"><div class="bx-body">${body}</div></div>`;
+function v2Browser(tabs, url, pages, cls = "") {
+  const glyph = (d) => `<svg viewBox="0 0 16 16" aria-hidden="true"><path d="${d}"/></svg>`;
+  return `<div class="bx-win${cls && " " + cls}" aria-hidden="true">
+    <div class="bx-tabs">${tabs.map(([kind, name], i) => `<span class="bx-tab" data-i="${i}"${i ? " hidden" : ""}>${v2Ico(kind)}<span class="bx-tt">${name}</span><span class="bx-x">×</span></span>`).join("")}<span class="bx-new">+</span></div>
+    <div class="bx-bar"><span class="bx-nav">${glyph("M10 3 5 8l5 5")}${glyph("M6 3l5 5-5 5")}${glyph("M13 8a5 5 0 1 1-1.6-3.7M12 2v3H9")}</span><span class="bx-addr">${icon(cls ? "lock" : "search")}<span class="bx-url">${url}</span></span></div>
+    <div class="bx-load"><i></i></div>
+    <div class="bx-view">${pages}<span class="bx-cover top"></span><span class="bx-cover bottom"></span></div>
+    <span class="bx-click"></span><svg class="bx-ptr" viewBox="0 0 16 22" aria-hidden="true"><path d="M1 1v16.500l4-3.800 2.700 6.300 3-1.300-2.700-6.200h5.600z"/></svg>
+  </div>`;
+}
 const V2_DEMO_TAB_ICONS = ["s", "m", "s", "f", "r", "m", "p", "s", "h", "f", "r", "s"];
 const V2_DEMO_TAB_NAMES = ["cmpNewTab", "cmpSiteManual", "cmpNewTab", "cmpSiteForum", "cmpSiteReg", "cmpSiteManual", "cmpSiteForm", "cmpQuery", "cmpSiteHelp", "cmpSiteForum", "cmpSiteReg", "cmpQuery2"];
-function v2DemoBrowser(esc) {
-  const tx = (key) => t(`l2.${key}`);
-  const icoOf = { s: "search", m: "list", r: "scale", f: "help", h: "globe", p: "money" };
-  const ico = (kind) => `<span class="bx-ico k-${kind}">${icon(icoOf[kind])}</span>`;
-  const glyph = (d) => `<svg viewBox="0 0 16 16" aria-hidden="true"><path d="${d}"/></svg>`;
-  const tabs = V2_DEMO_TAB_NAMES.map((name, i) => `<span class="bx-tab" data-i="${i}">${ico(V2_DEMO_TAB_ICONS[i])}<span class="bx-tt">${tx(name)}</span><span class="bx-x">×</span></span>`).join("");
-  const home = (id, key) => `<div class="bx-page bx-home" data-page="${id}"><div class="bx-body"><p class="bx-logo">${tx("cmpSearchName")}</p>
+function v2DemoBrowser() {
+  const tx = v2Say;
+  const home = (id, key) => v2Page(id, `<p class="bx-logo">${tx("cmpSearchName")}</p>
     <div class="bx-box">${icon("search")}<span class="bx-typed"><span class="js-type" data-key="${key}"></span><i class="v2-caret"></i></span></div>
     <ul class="bx-sugs">${[0, 1, 2, 3, 4].map((i) => `<li class="bx-sug bx-sug${i}">${icon("search")}<span>${tx("cmpSug" + i)}</span></li>`).join("")}</ul>
-    <span class="bx-go">${tx("cmpSearchName")}</span></div></div>`;
-  const result = (kind, site, crumb, title, snip, extra) => `<div class="bx-r ${extra || ""}"><p class="bx-site">${ico(kind)}<span><span>${tx(site)}</span><small>${tx(crumb)}</small></span></p>
+    <span class="bx-go">${tx("cmpSearchName")}</span>`, "bx-home");
+  const result = (kind, site, crumb, title, snip, extra) => `<div class="bx-r ${extra || ""}"><p class="bx-site">${v2Ico(kind)}<span><span>${tx(site)}</span><small>${tx(crumb)}</small></span></p>
     ${extra === "ad" ? `<p class="bx-ad">${tx("cmpSponsored")}</p>` : ""}<p class="bx-title">${tx(title)}</p><p class="bx-snip">${tx(snip)}</p></div>`;
   const ad = result("p", "cmpSiteAd", "cmpCrumbAd", "cmpAdTitle", "cmpAdSnip", "ad");
   const manual = result("m", "cmpSiteManual", "cmpCrumbManual", "cmpManTitle", "cmpManSnip", "r-manual");
   const reg = result("r", "cmpSiteReg", "cmpCrumbReg", "cmpRegTitle", "cmpRegSnip");
   const forum = result("f", "cmpSiteForum", "cmpCrumbForum", "cmpForTitle", "cmpForSnip", "r-forum");
-  const results = (id, list) => `<div class="bx-page bx-results" data-page="${id}"><div class="bx-body">${list}</div></div>`;
   const para = (key) => `<p>${tx(key)}</p>`;
-  const doc = `<div class="bx-page bx-doc" data-page="doc"><div class="bx-body"><p class="bx-docpath">${tx("cmpCrumbManual")} · PDF</p><p class="bx-h">${tx("cmpDocH1")}</p>${["cmpDoc1", "cmpDoc2", "cmpDoc3"].map(para).join("")}<p class="bx-h">${tx("cmpDocH2")}</p>${["cmpDoc4", "cmpDoc5", "cmpDoc6"].map(para).join("")}<p class="bx-h">${tx("cmpDocH3")}</p>${["cmpDoc7", "cmpDoc8", "cmpDoc1", "cmpDoc5"].map(para).join("")}</div></div>`;
+  const doc = v2Page("doc", `<p class="bx-docpath">${tx("cmpCrumbManual")} · PDF</p><p class="bx-h">${tx("cmpDocH1")}</p>${["cmpDoc1", "cmpDoc2", "cmpDoc3"].map(para).join("")}<p class="bx-h">${tx("cmpDocH2")}</p>${["cmpDoc4", "cmpDoc5", "cmpDoc6"].map(para).join("")}<p class="bx-h">${tx("cmpDocH3")}</p>${["cmpDoc7", "cmpDoc8", "cmpDoc1", "cmpDoc5"].map(para).join("")}`, "bx-doc");
   const post = (who, when, body, cls) => `<div class="bx-post ${cls || ""}"><p class="bx-who"><b>${tx(who)}</b><small>${tx(when)}</small></p><p>${tx(body)}</p></div>`;
-  const thread = `<div class="bx-page bx-forum" data-page="forum"><div class="bx-body"><p class="bx-h">${tx("cmpForTitle")}</p>${post("cmpWho1", "cmpWhen1", "cmpPost1")}${post("cmpWho2", "cmpWhen2", "cmpPost2", "reply")}${post("cmpWho3", "cmpWhen3", "cmpPost3", "reply")}</div></div>`;
-  return `<div class="bx-win">
-    <div class="bx-tabs">${tabs}<span class="bx-new">+</span></div>
-    <div class="bx-bar"><span class="bx-nav">${glyph("M10 3 5 8l5 5")}${glyph("M6 3l5 5-5 5")}${glyph("M13 8a5 5 0 1 1-1.6-3.7M12 2v3H9")}</span><span class="bx-addr">${icon("search")}<span class="bx-url" data-new="${esc(tx("cmpAddr"))}" data-manual="${esc(tx("cmpUrlManual"))}" data-forum="${esc(tx("cmpUrlForum"))}"></span></span></div>
-    <div class="bx-load"><i></i></div>
-    <div class="bx-view">${home("home1", "cmpQuery")}${results("res1", ad + manual + reg + forum)}${doc}${home("home2", "cmpQuery2")}${results("res2", forum + reg + ad + manual)}${thread}<span class="bx-cover top"></span><span class="bx-cover bottom"></span></div>
-    <span class="bx-click"></span><svg class="bx-ptr" viewBox="0 0 16 22" aria-hidden="true"><path d="M1 1v16.500l4-3.800 2.700 6.300 3-1.300-2.700-6.200h5.600z"/></svg>
-  </div>`;
+  const thread = v2Page("forum", `<p class="bx-h">${tx("cmpForTitle")}</p>${post("cmpWho1", "cmpWhen1", "cmpPost1")}${post("cmpWho2", "cmpWhen2", "cmpPost2", "reply")}${post("cmpWho3", "cmpWhen3", "cmpPost3", "reply")}`, "bx-forum");
+  return v2Browser(V2_DEMO_TAB_NAMES.map((name, i) => [V2_DEMO_TAB_ICONS[i], tx(name)]), "",
+    home("home1", "cmpQuery") + v2Page("res1", ad + manual + reg + forum) + doc + home("home2", "cmpQuery2") + v2Page("res2", forum + reg + ad + manual) + thread);
 }
 
-/* The timeline. One row per scene, played in order and then looped; every time is in
-   milliseconds from the start of its scene.
-   page: which page shows · tabs: tabs drawn (the newest is in front) · url: address bar
-   type: the query being typed · move: pointer stops [ms, target] (a selector in the page,
-   "+" or [x, y] as fractions of the window) · scroll: [ms, pixels] · click/hover: target times */
-const V2_DEMO_SCENES = [
-  { id: "home", ms: 3100, page: "home1", tabs: 1, url: "new", type: { key: "cmpQuery", from: 300, to: 2250 }, move: [[0, [0.86, 0.9]], [2200, [0.86, 0.9]], [2900, ".bx-sug0 span"]], click: 2950 },
-  { id: "results", ms: 2900, page: "res1", tabs: 1, url: "cmpQuery", load: 600, scroll: [[0, 0], [1100, 0], [1900, 56]], move: [[0, [0.5, 0.5]], [1900, [0.5, 0.5]], [2500, ".r-manual .bx-title"]], hover: 2450, click: 2750 },
-  { id: "manual", ms: 3000, page: "doc", tabs: 2, url: "manual", slide: true, load: 400, scroll: [[0, 0], [700, 0], [1500, 120], [2000, 120], [2800, 270]], move: [[0, [0.82, 0.62]], [2400, [0.82, 0.62]], [2900, "+"]], click: 2950 },
-  { id: "search-again", ms: 1700, page: "home2", tabs: 3, url: "new", slide: true, type: { key: "cmpQuery2", from: 150, to: 1150 }, move: [[0, "+"], [800, "+"], [1450, ".bx-sug4 span"]], click: 1550 },
-  { id: "results-again", ms: 1500, page: "res2", tabs: 3, url: "cmpQuery2", load: 350, move: [[0, "home2|.bx-sug4 span"], [950, ".r-forum .bx-title"]], hover: 900, click: 1250 },
-  { id: "forum", ms: 1900, page: "forum", tabs: 4, url: "forum", slide: true, load: 300, scroll: [[0, 0], [800, 0], [1600, 90]], move: [[0, [0.7, 0.55]], [1900, [0.9, 0.12]]] },
-  { id: "pile-manual", ms: 600, page: "doc", tabs: 6, url: "manual", slide: true, move: [[0, [0.9, 0.12]]] },
-  { id: "pile-results", ms: 600, page: "res1", tabs: 8, url: "cmpQuery", slide: true, move: [[0, [0.9, 0.12]]] },
-  { id: "pile-forum", ms: 600, page: "forum", tabs: 10, url: "forum", slide: true, move: [[0, [0.9, 0.12]]] },
-  { id: "stuck", ms: 1500, page: "res2", tabs: 12, url: "cmpQuery2", move: [[0, [0.9, 0.12]], [900, [0.9, 0.82]]] },
-];
-// When the right-hand pane and the closing lines change (data-step 1 to 4).
-const V2_DEMO_STEPS = [2500, 5600, 14100, 16000];
-const V2_DEMO_END = V2_DEMO_SCENES.reduce((sum, s) => sum + s.ms, 0);
+/* AbilityFinder's own pages in the demos, drawn like the real wizard, list and guide. */
+function v2AfBrowser(pages, second) {
+  const head = `<div class="bx-app"><span>${icon("compass")}AbilityFinder</span><span class="v2-ex-tag">${t("l2.example")}</span></div>`;
+  return v2Browser([["a", "AbilityFinder"], ...(second ? [["h", second]] : [])], "abilityfinder.ca", head + pages, "af");
+}
+const v2Btn = (label, cls) => `<span class="bx-btn ${cls}">${label}</span>`;
+// A question. `from` and `to`: the progress bar before and after the answer, in percent.
+function v2Ask(id, kicker, question, control, from, to) {
+  return v2Page(id, `<div class="bx-prog" style="--a:${from / 100};--b:${to / 100}"><i></i></div><p class="bx-kick">${kicker}</p><p class="bx-q">${question}</p>${control}
+    <div class="bx-acts">${v2Btn(t("wiz.back"), "ghost")}${v2Btn(t("wiz.next"), "js-next")}</div><p class="bx-note">${icon("lock")}<span>${t("l2.stays")}</span></p>`, "bx-ask");
+}
+const v2Opts = (labels, pick) => `<div class="bx-opts">${labels.map(([label, sub], i) => `<span class="bx-opt${i === pick ? " js-pick" : ""}"><i></i><span>${label}${sub ? ` <small>${sub}</small>` : ""}</span></span>`).join("")}</div>`;
+const v2AgeOpts = () => v2Opts([[t("l2.age1")], [t("l2.age2"), t("l2.cmpA2")], [t("l2.age3")]], 1);
+const v2Chips = (labels, cls = "") => `<div class="bx-chips">${labels.map((label) => `<span class="bx-chip ${cls}">${cls ? "" : icon("check")}${label}</span>`).join("")}</div>`;
+const v2Row = (ic, name, sub, tone, pill, cls = "", more = "") => `<div class="bx-row ${cls}"><span class="v2-ic">${icon(ic)}</span><div class="bx-row-t"><b>${name}</b><small>${sub}</small></div><span class="v2-pill ${tone}">${pill}</span>${more ? `<div class="bx-more">${more}</div>` : ""}</div>`;
+const v2Checks = (keys) => `<div class="bx-checks">${keys.map((key, i) => `<span class="bx-check js-c${i + 1}"><i>${icon("check")}</i><span>${t("l2." + key)}</span></span>`).join("")}</div>`;
+const v2Ready = (n, m) => t("l2.ready").replace("{n}", n).replace("{m}", m);
+const v2Guide = (id, extra) => v2Page(id, `<p class="bx-kick">${t("l2.fdFed")}</p><p class="bx-q">${t("l2.cmpP1")}</p>
+  <p class="bx-sub"><b>${t("guide.need")}</b><small class="js-ready">${v2Ready(0, 3)}</small></p>${v2Checks(["hg1", "hg2", "hg3"])}${extra}`);
 
-/* Plays the timeline from one clock, so Pause holds everything exactly where it is.
-   Without motion it shows the last frame and the pause button is hidden. */
-let v2DemoResume = null;
-function v2Demo(section) {
-  const demo = section.querySelector(".v2-demo"), btn = section.querySelector(".v2-pause");
-  const win = demo.querySelector(".bx-win"), view = win.querySelector(".bx-view");
+function v2AfDemo() {
+  const row = (ic, name, sub, pill, cls, more) => v2Row(ic, t(name), sub, "q", t(pill), cls, more);
+  return v2AfBrowser(
+    v2Page("home", `<p class="bx-hero">${t("land.title")}</p>${v2Btn(`${t("land.find")} ${icon("arrowRight")}`, "js-start-demo")}<p class="bx-trust"><span>${icon("check")}${t("trust.free")}</span><span>${icon("check")}${t("trust.official")}</span></p>`, "bx-land")
+    + v2Ask("where", t("l2r.q.residency"), t("l2.exWhere"), `<div class="bx-select"><span class="bx-ph">${t("l2.choose")}</span><span class="bx-val">${t("l2.cmpA1")}</span>${icon("arrowRight")}<div class="bx-menu">${V2_PROVINCES.filter(([code]) => ["AB", "BC", "MB", "ON", "QC"].includes(code)).map(([code, en, fr]) => `<span class="${code === "ON" ? "js-pick" : ""}">${LANG === "fr" ? fr : en}</span>`).join("")}</div></div>`, 10, 40)
+    + v2Ask("age", t("l2r.q.age"), t("l2.ageQ"), v2AgeOpts(), 40, 70)
+    + v2Ask("work", t("l2r.q.situation"), t("l2.workQ"), v2Opts([[t("l2.work1")], [t("l2.cmpA3")], [t("l2.work3")]], 1), 70, 100)
+    + v2Page("list", `<p class="bx-q">${t("l2.cmpListH")}</p>${v2Chips([t("l2.cmpA1"), t("l2.cmpA2"), t("l2.cmpA3")])}<div class="bx-rows">${row("money", "l2.cmpP1", `${t("l2.fdFed")} <span class="bx-got">· ${v2Ready(2, 3)}</span>`, "l2.cmpS4", "js-r1")}${row("money", "l2.cmpP2", t("l2.cmpA1"), "l2.cmpS2", "js-r2")}${row("money", "l2.cmpP3", t("l2.fdFed"), "l2.cmpS3", "js-r3")}</div><p class="bx-note">${icon("info")}<span>${t("l2.confirm")}</span></p>`)
+    + v2Guide("guide", `<div class="bx-link">${icon("external")}<span><b>${t("l2.official")}</b><small>${t("l2.officialP")}</small></span></div>${v2Btn(`${icon("arrowLeft")} ${t("l2.backList")}`, "ghost js-back")}`));
+}
+
+/* One window per tab: "How it works", then "Everything you need to apply". */
+function v2HowDemos() {
+  const lines = (n) => Array.from({ length: n }, () => `<span class="bx-line"></span>`).join("");
+  return [
+    v2AfBrowser(v2Ask("who", t("l2r.q.forWho"), t("l2.hq"), v2Opts([[t("l2.hq1")], [t("l2.hq2")], [t("l2.hq3")]], 0), 6, 14)
+      + v2Ask("age", t("l2r.q.age"), t("l2.ageQ"), v2AgeOpts(), 14, 26)),
+    v2AfBrowser(v2Page("list", `<p class="bx-q">${t("l2.hrH")}</p>${v2Chips([t("l2.cmpA1"), t("l2.cmpA2"), t("l2.cmpA3")])}
+      <div class="bx-filter"><span class="js-all on">${t("l2.exAll")}</span><span class="js-money">${t("l2.th.money")}</span></div>
+      <div class="bx-rows">${v2Row("money", t("l2.cmpP1"), t("l2.fdFed"), "q", t("l2.cmpS4"), "js-r1", `<b>${t("l2.why")}</b><span>${icon("check")}${t("l2.fdWhy1")}</span>`)}${v2Row("transit", t("l2.fd3"), t("l2.fdLocal"), "q", t("l2.cmpS2"), "js-r2")}${v2Row("money", t("l2.cmpP3"), t("l2.fdFed"), "q", t("l2.cmpS3"), "js-r3")}</div>`)),
+    v2AfBrowser(v2Guide("guide", `<p class="bx-note">${icon("clock")}<span>${t("l2.hgChecked")}</span></p>${v2Btn(`${t("l2.applyOfficial")} ${icon("external")}`, "js-apply")}`)
+      + v2Page("official", `<p class="bx-kick">${t("l2.example")}</p><p class="bx-q">${t("l2.offH")}</p><p class="bx-offp">${t("l2.offP")}</p><div class="bx-form">${lines(5)}</div>`, "bare"), t("l2.official")),
+  ];
+}
+function v2FeatDemos() {
+  // A 30-day example month: 17 closes, 10 is the reminder, 24 is a date that is not final.
+  const cal = Array.from({ length: 35 }, (_, i) => { const d = i - 2; return `<span class="${{ 10: "js-rem", 17: "hit", 24: "draft" }[d] || ""}">${d > 0 && d <= 30 ? d : ""}</span>`; }).join("");
+  const days = Array.from({ length: 7 }, (_, i) => `<small>${new Date(2024, 0, 7 + i).toLocaleDateString(LANG, { weekday: "narrow" })}</small>`).join(""); // Sunday first
+  const docs = ["fk1", "fk2", "fk3", "fk4", "fk5"];
+  const wait = t("v2.p1b");
+  return [
+    v2AfBrowser(v2Page("list", `<p class="bx-q">${t("l2.hrH")}</p><div class="bx-rows">${v2Row("money", t("l2.fd1"), t("l2.fdFed"), "ok", t("l2.cmpS1"), "js-r1", `<b>${t("l2.fdAnsH")}</b><span>${icon("check")}${t("l2.fdWhy1")}</span><b>${t("l2.fdStillH")}</b><span class="q">${icon("info")}${t("l2.fdStill")}</span>`)}${v2Row("money", t("l2.fd2"), t("l2.fdWhy2"), "q", wait, "js-r2")}${v2Row("transit", t("l2.fd3"), t("l2.fdWhy3"), "q", wait, "js-r3")}</div>`)),
+    v2AfBrowser(v2Page("cal", `<p class="bx-q">${t("v2.f2h")}</p><div class="bx-cal"><div class="bx-cal-grid">${days}${cal}</div><div class="bx-cal-side"><p class="bx-kick">${t("l2.fcMonth")}</p>
+      <p class="bx-date hit"><i></i>${t("l2.fcClose")}</p><p class="bx-date draft"><i></i>${t("l2.fcDraft")}</p>${v2Btn(`${icon("clock")} ${t("dates.add")}`, "ghost js-add")}</div></div><p class="bx-toast">${icon("check")}<span>${t("l2.fcToast")}</span></p>`)),
+    v2AfBrowser(v2Page("docs", `<p class="bx-q">${t("v2.f3h")}</p><p class="bx-sub"><b>${t("l2.fkH")}</b><small class="js-ready">${v2Ready(0, 5)}</small></p><div class="bx-prog meter"><i></i></div>${v2Checks(docs)}`)),
+    v2AfBrowser(v2Page("help", `<p class="bx-q">${t("v2.f4h")}</p><div class="bx-rows">${v2Row("phone", t("l2.fh1"), t("l2.fh1s"), "ok", t("l2.fhFree"), "js-r1", `<span>${icon("phone")}${t("l2.fhCall")}</span><span>${icon("lock")}${t("l2.fhPriv")}</span>`)}${v2Row("scale", t("l2.fh2"), t("l2.fh2p"), "ok", t("l2.fhFree"), "js-r2")}${v2Row("help", t("l2.fh3"), t("l2.fh3p"), "ok", t("l2.fhFree"), "js-r3")}</div>`)),
+  ];
+}
+
+/* The timelines. One row per scene, played in order; every time is in milliseconds from
+   the start of its scene.
+   page: which page shows · tabs: tabs drawn (the newest is in front; 1 if absent) · pile: tabs
+   open one by one · url: address bar · load: loading time · type: the query being typed
+   move: pointer stops [ms, target]: a selector in the page, "page|selector" for another page,
+   "+" or [x, y] as fractions of the window · scroll: [ms, pixels, selector (to its top) or
+   "fit selector" (just far enough to show all of it)]
+   click: time or times, each on the stop the pointer rests at · hover: when the last one lights up
+   do: [ms, selector, change] with change "class", "-class" or "=n/m" for a ready count; it stays */
+const V2_DEMO_SCENES = [
+  { id: "home", ms: 3100, page: "home1", tabs: 1, url: "cmpAddr", type: { key: "cmpQuery", from: 300, to: 2250 }, move: [[0, [0.86, 0.9]], [2200, [0.86, 0.9]], [2900, ".bx-sug0 span"]], click: 2950 },
+  { id: "results", ms: 2900, page: "res1", tabs: 1, url: "cmpQuery", load: 600, scroll: [[0, 0], [1100, 0], [1900, 56]], move: [[0, [0.5, 0.5]], [1900, [0.5, 0.5]], [2500, ".r-manual .bx-title"]], hover: 2450, click: 2750 },
+  { id: "manual", ms: 3000, page: "doc", tabs: 2, url: "cmpUrlManual", slide: true, load: 400, scroll: [[0, 0], [700, 0], [1500, 120], [2000, 120], [2800, 270]], move: [[0, [0.82, 0.62]], [2400, [0.82, 0.62]], [2900, "+"]], click: 2950 },
+  { id: "search-again", ms: 1700, page: "home2", tabs: 3, url: "cmpAddr", slide: true, type: { key: "cmpQuery2", from: 150, to: 1150 }, move: [[0, "+"], [800, "+"], [1450, ".bx-sug4 span"]], click: 1550 },
+  { id: "results-again", ms: 1500, page: "res2", tabs: 3, url: "cmpQuery2", load: 350, move: [[0, "home2|.bx-sug4 span"], [950, ".r-forum .bx-title"]], hover: 900, click: 1250 },
+  { id: "forum", ms: 1900, page: "forum", tabs: 4, url: "cmpUrlForum", slide: true, load: 300, scroll: [[0, 0], [800, 0], [1600, 90]], move: [[0, [0.7, 0.55]], [1900, [0.9, 0.12]]] },
+  { id: "pile-manual", ms: 600, page: "doc", tabs: 6, pile: true, url: "cmpUrlManual", slide: true, move: [[0, [0.9, 0.12]]] },
+  { id: "pile-results", ms: 600, page: "res1", tabs: 8, pile: true, url: "cmpQuery", slide: true, move: [[0, [0.9, 0.12]]] },
+  { id: "pile-forum", ms: 600, page: "forum", tabs: 10, pile: true, url: "cmpUrlForum", slide: true, move: [[0, [0.9, 0.12]]] },
+  { id: "stuck", ms: 1500, page: "res2", tabs: 12, pile: true, url: "cmpQuery2", move: [[0, [0.9, 0.12]], [900, [0.9, 0.82]]] },
+];
+const v2Length = (scenes) => scenes.reduce((sum, s) => sum + s.ms, 0);
+const V2_DEMO_END = v2Length(V2_DEMO_SCENES);
+// When the tab count changes colour and the closing lines arrive (data-step 1 to 4).
+const V2_DEMO_STEPS = [2500, 5600, 14100, 16000];
+// The AbilityFinder side: exactly as long as the left, and at rest on its guide while tabs pile up there.
+const V2_AF_SCENES = [
+  { id: "af-home", ms: 1800, page: "home", move: [[0, [0.84, 0.86]], [500, [0.84, 0.86]], [1250, ".js-start-demo"]], click: 1350 },
+  { id: "af-where", ms: 2900, page: "where", move: [[0, "home|.js-start-demo"], [350, "home|.js-start-demo"], [850, ".bx-select"], [1250, ".bx-select"], [1650, ".js-pick"], [2000, ".js-pick"], [2400, ".js-next"]], click: [900, 1700, 2450],
+    do: [[920, ".bx-menu", "open"], [1720, ".js-pick", "pick"], [1880, ".bx-menu", "-open"], [1880, ".bx-select", "has"], [2500, ".bx-prog", "on"]] },
+  { id: "af-age", ms: 1900, page: "age", move: [[0, "where|.js-next"], [400, "where|.js-next"], [1000, ".js-pick"]], click: 1050, do: [[1070, ".js-pick", "pick"], [1350, ".bx-prog", "on"]] },
+  { id: "af-work", ms: 2400, page: "work", move: [[0, "age|.js-pick"], [400, "age|.js-pick"], [900, ".js-pick"], [1350, ".js-pick"], [1850, ".js-next"]], click: [950, 1900], do: [[970, ".js-pick", "pick"], [1950, ".bx-prog", "on"]] },
+  { id: "af-list", ms: 3700, page: "list", load: 800, scroll: [[0, 0], [2000, 0], [2600, ".bx-rows"]], move: [[0, "work|.js-next"], [500, [0.9, 0.9]], [2700, [0.9, 0.9]], [3300, ".js-r1 b"]], click: 3400,
+    do: [[850, ".js-r1", "in"], [1200, ".js-r2", "in"], [1550, ".js-r3", "in"]] },
+  { id: "af-guide", ms: 3300, page: "guide", load: 300, scroll: [[0, 0], [2000, 0], [2400, "fit .js-back"]], move: [[0, "list|.js-r1 b"], [400, "list|.js-r1 b"], [900, ".js-c1"], [1200, ".js-c1"], [1500, ".js-c2"], [2450, ".js-c2"], [3000, ".js-back"]], click: [950, 1550, 3050],
+    do: [[970, ".js-c1", "on"], [970, ".js-ready", "=1/3"], [1570, ".js-c2", "on"], [1570, ".js-ready", "=2/3"]] },
+  { id: "af-back", ms: 1400, page: "list", scroll: [[0, "fit .bx-rows"]], move: [[0, "guide|.js-back"], [400, "guide|.js-back"], [900, [0.93, 0.93]]], do: [[0, ".js-r1", "got"]] },
+];
+const V2_HOW_SCENES = [
+  [{ id: "who", ms: 2500, page: "who", move: [[0, [0.82, 0.86]], [450, [0.82, 0.86]], [1100, ".js-pick"]], click: 1200, do: [[1220, ".js-pick", "pick"], [1700, ".bx-prog", "on"]] },
+    { id: "age", ms: 3000, page: "age", move: [[0, "who|.js-pick"], [600, "who|.js-pick"], [1200, ".js-pick"], [1700, ".js-pick"], [2300, ".js-next"]], click: [1300, 2400], do: [[1320, ".js-pick", "pick"], [2500, ".bx-prog", "on"]] }],
+  [{ id: "list", ms: 5600, page: "list", move: [[0, [0.94, 0.95]], [1900, [0.94, 0.95]], [2500, ".js-money"], [3300, ".js-money"], [3900, ".js-r1 b"]], click: [2600, 4000],
+    do: [[500, ".js-r1", "in"], [850, ".js-r2", "in"], [1200, ".js-r3", "in"], [2620, ".js-all", "-on"], [2620, ".js-money", "on"], [2700, ".js-r2", "-in"], [2950, ".js-r2", "gone"], [4020, ".js-r1", "open"]] }],
+  [{ id: "guide", ms: 3900, page: "guide", scroll: [[0, 0], [2000, 0], [2350, "fit .js-apply"]], move: [[0, [0.84, 0.88]], [400, [0.84, 0.88]], [950, ".js-c1"], [1350, ".js-c1"], [1750, ".js-c2"], [2400, ".js-c2"], [3000, ".js-apply"]], click: [1050, 1850, 3400],
+    do: [[1070, ".js-c1", "on"], [1070, ".js-ready", "=1/3"], [1870, ".js-c2", "on"], [1870, ".js-ready", "=2/3"]] },
+    { id: "official", ms: 1700, page: "official", tabs: 2, url: "offUrl", slide: true, load: 500, move: [[0, "guide|.js-apply"]] }],
+];
+const V2_FEAT_SCENES = [
+  [{ id: "list", ms: 4800, page: "list", move: [[0, [0.94, 0.95]], [1900, [0.94, 0.95]], [2700, ".js-r1 b"]], click: 2850, do: [[400, ".js-r1", "in"], [800, ".js-r2", "in"], [1200, ".js-r3", "in"], [2870, ".js-r1", "open"]] }],
+  [{ id: "cal", ms: 5200, page: "cal", move: [[0, [0.9, 0.9]], [500, [0.9, 0.9]], [1200, ".bx-cal-grid .hit"], [2000, ".bx-cal-grid .hit"], [2800, ".js-add"]], click: [1350, 2950], do: [[1370, ".bx-cal-grid .hit", "on"], [3050, ".js-rem", "rem"], [3050, ".bx-toast", "on"]] }],
+  [{ id: "docs", ms: 5400, page: "docs", move: [[0, [0.88, 0.9]], [400, [0.88, 0.9]], ...[1, 2, 3, 4, 5].flatMap((n) => [[n * 850 + 50, `.js-c${n}`], [n * 850 + 400, `.js-c${n}`]])], click: [1, 2, 3, 4, 5].map((n) => n * 850 + 120),
+    do: [1, 2, 3, 4, 5].flatMap((n) => [[n * 850 + 140, `.js-c${n}`, "on"], [n * 850 + 140, ".js-ready", `=${n}/5`], [n * 850 + 140, ".meter", `m${n}`]]) }],
+  [{ id: "help", ms: 4600, page: "help", move: [[0, [0.9, 0.9]], [1700, [0.9, 0.9]], [2500, ".js-r1 b"]], click: 2650, do: [[300, ".js-r1", "in"], [700, ".js-r2", "in"], [1100, ".js-r3", "in"], [2670, ".js-r1", "open"]] }],
+];
+
+const v2Ease = (k) => k <= 0 ? 0 : k >= 1 ? 1 : k < 0.5 ? 2 * k * k : 1 - 2 * (1 - k) * (1 - k);
+// Uneven, like a person typing: the share of the time each character takes.
+const V2_PACE = [1, 0.7, 1.5, 0.8, 0.9, 1.9, 0.6, 1.1, 0.8, 1.3, 0.7];
+function v2Typed(text, k) {
+  const weights = [...text].map((c, i) => V2_PACE[i % V2_PACE.length] + (c === " " ? 0.7 : 0));
+  let left = k * weights.reduce((a, b) => a + b, 0), n = 0;
+  while (n < text.length && left >= weights[n]) left -= weights[n++];
+  return k >= 1 ? text : text.slice(0, n);
+}
+
+/* Draws one window at any moment of its timeline, from the time alone, so a pause, a
+   print or a rebuild always gives the same frame. Positions are measured once and kept
+   until measure() is called (resize, fonts) or a `do` step changes the layout. */
+function v2Window(win, scenes, { tabName, counted } = {}) {
   const $ = (sel, root = win) => root.querySelector(sel);
-  const pages = Object.fromEntries([...win.querySelectorAll(".bx-page")].map((el) => [el.dataset.page, el]));
-  const tabEls = [...win.querySelectorAll(".bx-tab")];
-  const tabCount = demo.querySelector(".js-tabs"), tabWord = demo.querySelector(".js-tabword"), url = $(".bx-url"), ptr = $(".bx-ptr"), ring = $(".bx-click"), bar = $(".bx-load i");
-  const covers = [$(".bx-cover.top"), $(".bx-cover.bottom")];
-  const query = (key) => t(`l2.${key}`);
-  const ease = (k) => k <= 0 ? 0 : k >= 1 ? 1 : k < 0.5 ? 2 * k * k : 1 - 2 * (1 - k) * (1 - k);
-  // Uneven, like a person typing: the share of the time each character takes.
-  const PACE = [1, 0.7, 1.5, 0.8, 0.9, 1.9, 0.6, 1.1, 0.8, 1.3, 0.7];
-  const typed = (text, k) => {
-    const weights = [...text].map((c, i) => PACE[i % PACE.length] + (c === " " ? 0.7 : 0));
-    let left = k * weights.reduce((a, b) => a + b, 0), n = 0;
-    while (n < text.length && left >= weights[n]) left -= weights[n++];
-    return k >= 1 ? text : text.slice(0, n);
+  const all = (sel, root = win) => [...root.querySelectorAll(sel)];
+  const view = $(".bx-view"), tabEls = all(".bx-tab"), url = $(".bx-url"), ptr = $(".bx-ptr"), ring = $(".bx-click"), bar = $(".bx-load i"), covers = all(".bx-cover");
+  const pages = Object.fromEntries(all(".bx-page").map((el) => [el.dataset.page, el]));
+  const end = v2Length(scenes), home = url.textContent;
+  const typing = Object.entries(pages).filter(([, el]) => $(".js-type", el));
+
+  // Lasting changes: put everything back as it was, then apply all that has happened so far.
+  const steps = [], first = new Map();
+  scenes.reduce((from, scene) => { (scene.do || []).forEach(([ms, sel, change]) => steps.push([from + ms, $(sel, pages[scene.page]), change])); return from + scene.ms; }, 0);
+  steps.forEach(([, el, change]) => { if (!first.has(el)) first.set(el, [el.className, change[0] === "=" ? el.textContent : null]); });
+  let done = 0;
+  const apply = (time) => {
+    const now = steps.filter(([at]) => at <= time).length;
+    if (now === done) return;
+    done = now;
+    first.forEach(([cls, text], el) => { el.className = cls; if (text !== null) el.textContent = text; });
+    steps.slice(0, now).forEach(([, el, change]) => {
+      if (change[0] === "=") el.textContent = v2Ready(...change.slice(1).split("/"));
+      else if (change[0] === "-") el.classList.remove(change.slice(1));
+      else el.classList.add(change);
+    });
   };
 
+  let kept = new Map();
+  const keep = (key, make) => { const id = `${key}|${done}`; if (!kept.has(id)) kept.set(id, make()); return kept.get(id); };
+  const size = () => keep("size", () => { const b = win.getBoundingClientRect(), v = view.getBoundingClientRect(); return { w: b.width, h: b.height, x: v.left - b.left, y: v.top - b.top, inner: win.clientWidth }; });
   /* Text is never left half showing: a scroll comes to rest on a line, and a line that
      does not fit above the bottom edge is covered. */
-  let lineCache = new Map();
-  const lines = (name) => {
-    if (lineCache.has(name)) return lineCache.get(name);
+  const lines = (name) => keep(`lines|${name}`, () => {
     const body = pages[name].firstElementChild, top = body.getBoundingClientRect().top, found = [];
     const walker = document.createTreeWalker(body, NodeFilter.SHOW_TEXT), range = document.createRange();
     for (let node = walker.nextNode(); node; node = walker.nextNode()) {
@@ -5806,17 +5865,21 @@ function v2Demo(section) {
       range.selectNodeContents(node);
       for (const r of range.getClientRects()) found.push([r.top - top - 1, r.bottom - top + 1]);
     }
-    body.querySelectorAll(".bx-ico, .bx-go, .bx-box").forEach((el) => { const r = el.getBoundingClientRect(); found.push([r.top - top, r.bottom - top]); });
-    lineCache.set(name, found);
+    all(".bx-ico, .bx-go, .bx-box, .bx-btn, .bx-opt, .bx-chip, .v2-ic, .v2-pill", body).forEach((el) => { const r = el.getBoundingClientRect(); if (r.height) found.push([r.top - top, r.bottom - top]); });
     return found;
-  };
-  const rest = (name, wanted) => {
-    if (!wanted) return 0;
+  });
+  const rest = (name, wanted) => !wanted ? 0 : keep(`rest|${name}|${wanted}`, () => {
     const body = pages[name].firstElementChild, all = lines(name);
-    let y = Math.min(wanted, Math.max(0, body.offsetHeight - view.clientHeight));
-    for (let i = 0; i < 6; i++) { const cut = all.filter(([a, b]) => a < y && b > y); if (!cut.length) break; y = Math.min(...cut.map(([a]) => a)); }
+    const fit = String(wanted).startsWith("fit ");
+    let y = wanted;
+    if (typeof wanted === "string") {
+      const r = $(fit ? wanted.slice(4) : wanted, body).getBoundingClientRect(), top = body.getBoundingClientRect().top;
+      y = fit ? Math.max(0, Math.min(r.top - top, r.bottom - top - pages[name].clientHeight)) : r.top - top;
+    }
+    y = Math.min(y, Math.max(0, body.offsetHeight - pages[name].clientHeight));
+    for (let i = 0; i < 6; i++) { const cut = all.filter(([a, b]) => a < y && b > y); if (!cut.length) break; y = fit ? Math.max(...cut.map(([, b]) => b)) : Math.min(...cut.map(([a]) => a)); }
     return Math.max(0, Math.round(y));
-  };
+  });
   const scrollAt = (scene, ms) => {
     const keys = scene.scroll;
     if (!keys) return { y: 0, moving: false };
@@ -5825,130 +5888,147 @@ function v2Demo(section) {
     const [t0, y0] = keys[i], next = keys[i + 1], a = rest(scene.page, y0);
     if (!next || next[1] === y0) return { y: a, moving: false };
     const b = rest(scene.page, next[1]), k = (ms - t0) / (next[0] - t0);
-    return { y: a + (b - a) * ease(k), moving: k > 0 && a !== b };
+    return { y: a + (b - a) * v2Ease(k), moving: k > 0 && a !== b };
+  };
+  // Where a pointer stop is, in window pixels. `scrolled`: how far a page is scrolled at the time.
+  const point = (page, target, count, scrolled) => {
+    const { w, h, x: vx, y: vy } = size();
+    if (Array.isArray(target)) return [w * target[0], h * target[1]];
+    if (target.includes("|")) [page, target] = target.split("|");
+    const el = target === "+" ? $(".bx-new") : $(target, pages[page]);
+    const measure = () => {
+      const r = el.getBoundingClientRect();
+      if (!r.width) return null; // a suggestion that is not listed yet
+      const from = target === "+" ? win.getBoundingClientRect() : pages[page].firstElementChild.getBoundingClientRect();
+      const top = target === "+" ? [0, 0] : [vx, vy + pages[page].offsetTop];
+      return [r.left - from.left + top[0] + Math.min(r.width * 0.55, 120), r.top - from.top + top[1] + r.height * 0.6];
+    };
+    const id = `at|${page}|${target}|${target === "+" ? count : ""}`;
+    const at = keep(id, measure) || (kept.delete(`${id}|${done}`), [0, 0]);
+    return [Math.max(4, Math.min(at[0], w - 18)), Math.max(4, Math.min(at[1] - (target === "+" ? 0 : scrolled(page)), h - 24))];
   };
 
-  // Where a pointer stop is, in window pixels.
-  const point = (scene, target) => {
-    const box = win.getBoundingClientRect();
-    if (Array.isArray(target)) return [box.width * target[0], box.height * target[1]];
-    const [page, selector] = target.includes("|") ? target.split("|") : [scene.page, target];
-    const el = target === "+" ? $(".bx-new") : $(selector, pages[page]);
-    const r = el.getBoundingClientRect();
-    const x = r.left - box.left + Math.min(r.width * 0.55, 120), y = r.top - box.top + r.height * 0.6;
-    return [Math.max(4, Math.min(x, box.width - 18)), Math.max(4, Math.min(y, box.height - 24))];
-  };
+  let shown = "", lit = [];
+  all(".hover, .press").forEach((el) => el.classList.remove("hover", "press"));
+  const light = (el, cls) => { el.classList.add(cls); lit.push([el, cls]); };
+  const draw = (time) => {
+    lit.forEach(([el, cls]) => el.classList.remove(cls)); lit = [];
+    apply(time);
+    size(); // before the tabs change, while the window has its real width
+    let i = 0, ms = Math.min(time, end);
+    while (i < scenes.length - 1 && ms >= scenes[i].ms) ms -= scenes[i++].ms;
+    const scene = scenes[i], prior = scenes[i - 1], finished = time >= end;
+    win.dataset.scene = scene.id;
 
-  let shown = "";
-  const render = (time) => {
-    let i = 0, ms = Math.min(time, V2_DEMO_END);
-    while (i < V2_DEMO_SCENES.length - 1 && ms >= V2_DEMO_SCENES[i].ms) ms -= V2_DEMO_SCENES[i++].ms;
-    const scene = V2_DEMO_SCENES[i], finished = time >= V2_DEMO_END;
-    const step = V2_DEMO_STEPS.filter((at) => time >= at).length;
-    demo.dataset.step = step; demo.dataset.scene = scene.id;
-    for (let k = 1; k <= V2_DEMO_STEPS.length; k++) demo.classList.toggle("s" + k, step >= k);
-
-    // Tabs: a pile-up opens one at a time.
-    const before = i ? V2_DEMO_SCENES[i - 1].tabs : 1;
-    const count = scene.id.startsWith("pile") || scene.id === "stuck" ? Math.min(scene.tabs, before + 1 + Math.floor(ms / 250)) : scene.tabs;
+    // Tabs: a pile-up opens one at a time. The newest shows first, then the ones behind it.
+    const active = (scene.tabs || 1) - 1;
+    const count = scene.pile ? Math.min(scene.tabs, (prior ? prior.tabs : 1) + 1 + Math.floor(ms / 250)) : active + 1;
     tabEls.forEach((tab, n) => {
-      // Show the destination first, then fill in the background tab.
-      const active = scene.tabs - 1;
       tab.hidden = n !== active && n >= count - 1;
       tab.classList.toggle("on", n === active);
-      const key = n === 0 && i > 0 ? "cmpQuery" : n === 2 && i > 3 ? "cmpQuery2" : V2_DEMO_TAB_NAMES[n];
-      const label = query(key);
-      const span = tab.children[1];
-      if (span.textContent !== label) span.textContent = label;
+      const label = tabName && tabName(n, i), span = tab.children[1];
+      if (label && span.textContent !== label) span.textContent = label;
     });
-    const room = win.clientWidth < 420 ? 2 : 4;
-    win.classList.toggle("crowded", count > room);
-    if (tabCount) tabCount.textContent = count;
-    const noun = query(count === 1 ? "cmpTab1" : "cmpTabs");
-    if (tabWord && tabWord.textContent !== noun) tabWord.textContent = noun;
+    win.classList.toggle("crowded", count > (size().inner < 420 ? 2 : 4));
+    if (counted) counted(count);
 
     // Address bar, loading line, pages.
-    const address = scene.url === "new" ? url.dataset.new : scene.url === "manual" ? url.dataset.manual : scene.url === "forum" ? url.dataset.forum : query(scene.url);
+    const address = scene.url ? v2Say(scene.url) : home;
     if (url.textContent !== address) url.textContent = address;
-    url.classList.toggle("empty", scene.url === "new");
+    url.classList.toggle("empty", scene.url === "cmpAddr");
     const loading = scene.load && ms < scene.load;
     bar.style.opacity = loading ? "1" : "0";
-    bar.style.transform = `scaleX(${loading ? 0.15 + 0.85 * ease(ms / scene.load) : 0})`;
+    bar.style.transform = `scaleX(${loading ? 0.15 + 0.85 * v2Ease(ms / scene.load) : 0})`;
     // As in a browser, a page stays up until the next one arrives: two pages never show at once.
     const waiting = i && !finished && scene.load && !scene.slide && ms < scene.load * 0.5;
-    const up = waiting ? V2_DEMO_SCENES[i - 1].page : scene.page;
+    const up = waiting ? prior.page : scene.page;
     const arrived = finished || !i ? 1 : Math.min(1, Math.max(0, (ms - (scene.load ? scene.load * 0.5 : 0)) / 200));
-    const scroll = scrollAt(scene, ms);
-    for (const [name, el] of Object.entries(pages)) {
-      el.style.visibility = name === up ? "visible" : "hidden";
-      el.style.transform = name === up && scene.slide && ms < 260 ? `translateX(${Math.round(28 * (1 - ease(ms / 260)))}px)` : "none";
-      el.firstElementChild.style.opacity = name === up && !waiting ? String(arrived) : "1";
-    }
-    pages[scene.page].firstElementChild.style.transform = `translateY(${-scroll.y}px)`;
 
     // Typing and suggestions.
-    for (const name of ["home1", "home2"]) {
-      const page = pages[name], out = $(".js-type", page), full = query(out.dataset.key);
-      const own = V2_DEMO_SCENES.findIndex((s) => s.page === name);
-      const spec = V2_DEMO_SCENES[own].type;
-      const value = i > own ? full : i < own ? "" : typed(full, (ms - spec.from) / (spec.to - spec.from));
+    for (const [name, page] of typing) {
+      const out = $(".js-type", page), full = v2Say(out.dataset.key);
+      const own = scenes.findIndex((s) => s.page === name), spec = scenes[own].type;
+      const value = i > own ? full : i < own ? "" : v2Typed(full, (ms - spec.from) / (spec.to - spec.from));
       if (out.textContent !== value) out.textContent = value;
       let listed = 0;
-      page.querySelectorAll(".bx-sug").forEach((li) => {
+      all(".bx-sug", page).forEach((li) => {
         const match = value.length > 2 && listed < 4 && li.textContent.trim().toLowerCase().startsWith(value.toLowerCase());
         li.hidden = !match; if (match) listed++;
       });
       page.classList.toggle("suggesting", listed > 0);
     }
 
-    // Pointer, hover and click.
-    const move = scene.move, last = i ? V2_DEMO_SCENES[i - 1].move : null;
+    // Read every position first, then write, so a frame never forces a second layout.
+    const scroll = scrollAt(scene, ms), behind = prior ? scrollAt(prior, prior.ms).y : 0;
+    const scrolled = (page) => page === scene.page ? scroll.y : prior && page === prior.page ? behind : 0;
+    const move = scene.move, clicks = [].concat(scene.click ?? []);
     let k = 0;
     while (k + 1 < move.length && move[k + 1][0] <= ms) k++;
-    let at = point(scene, move[k][1]);
+    let at = point(scene.page, move[k][1], count, scrolled);
     if (move[k + 1]) {
-      const to = point(scene, move[k + 1][1]), p = ease((ms - move[k][0]) / (move[k + 1][0] - move[k][0]));
+      const to = point(scene.page, move[k + 1][1], count, scrolled), p = v2Ease((ms - move[k][0]) / (move[k + 1][0] - move[k][0]));
       at = [at[0] + (to[0] - at[0]) * p, at[1] + (to[1] - at[1]) * p];
     }
-    // Recompute the origin even after print or resize, without frame history.
-    if (last && ms < 250 && !finished) {
-      const prior = V2_DEMO_SCENES[i - 1];
-      pages[prior.page].firstElementChild.style.transform = `translateY(${-scrollAt(prior, prior.ms).y}px)`;
-      const from = point(prior, last[last.length - 1][1]);
-      at = at.map((v, axis) => from[axis] + (v - from[axis]) * ease(ms / 250));
+    // Set off from where the last scene left the pointer, without any frame history.
+    if (prior && ms < 250 && !finished) {
+      const from = point(prior.page, prior.move[prior.move.length - 1][1], count, () => behind);
+      at = at.map((v, axis) => from[axis] + (v - from[axis]) * v2Ease(ms / 250));
     }
-    ptr.style.transform = `translate(${at[0]}px, ${at[1]}px)`;
-    const since = scene.click ? ms - scene.click : -1, clicking = since >= 0 && since < 250;
-    ring.style.opacity = clicking ? String(1 - since / 250) : "0";
-    ring.style.transform = `translate(${at[0]}px, ${at[1]}px) scale(${clicking ? 0.3 + since / 220 : 0.3})`;
-    win.querySelectorAll(".hover, .press").forEach((el) => el.classList.remove("hover", "press"));
-    const goal = move[move.length - 1][1];
-    if (typeof goal === "string") {
-      const el = goal === "+" ? $(".bx-new") : $(goal, pages[scene.page]);
-      const hovered = goal.endsWith("span") ? el.parentElement : el;
-      if (ms >= (scene.hover || scene.click - 120)) hovered.classList.add("hover");
-      if (clicking) hovered.classList.add("press");
-    }
-
     const settled = !scroll.moving && !waiting && (finished || (arrived >= 1 && (!i || ms >= 260)));
-    const key = `${up}|${scroll.y}|${settled}`;
+    const key = `${up}|${scroll.y}|${settled}|${done}`;
+    let cover = null;
     if (key !== shown) {
       shown = key;
       let top = 0, bottom = 0;
       if (settled) {
-        const edge = scroll.y + view.clientHeight;
+        const edge = scroll.y + pages[scene.page].clientHeight;
         for (const [a, b] of lines(scene.page)) {
           if (a < scroll.y && b > scroll.y) top = Math.max(top, b - scroll.y);
           if (a < edge && b > edge) bottom = Math.max(bottom, edge - a);
         }
       }
-      covers[0].style.height = `${Math.ceil(top)}px`; covers[1].style.height = `${bottom ? Math.ceil(bottom) + 2 : 0}px`;
+      cover = [Math.ceil(top), bottom ? Math.ceil(bottom) + 2 : 0];
     }
-  };
 
-  let time = 0, frame = 0, last = 0, paused = false, seen = false, held = null; // held: the time put aside while printing
-  const motion = v2MotionAllowed();
-  const redraw = () => { lineCache = new Map(); shown = ""; if (demo.isConnected) render(time); };
+    if (cover) cover.forEach((h, n) => { covers[n].style.height = `${h}px`; });
+    for (const [name, el] of Object.entries(pages)) {
+      el.style.visibility = name === up ? "visible" : "hidden";
+      el.style.transform = name === up && scene.slide && ms < 260 ? `translateX(${Math.round(28 * (1 - v2Ease(ms / 260)))}px)` : "none";
+      el.firstElementChild.style.opacity = name === up && !waiting ? String(arrived) : "1";
+    }
+    if (waiting && prior.page !== scene.page) pages[prior.page].firstElementChild.style.transform = `translateY(${-behind}px)`;
+    pages[scene.page].firstElementChild.style.transform = `translateY(${-scroll.y}px)`;
+    ptr.style.transform = `translate(${at[0]}px, ${at[1]}px)`;
+    const since = ms - (clicks.filter((c) => c <= ms).pop() ?? Infinity), clicking = since >= 0 && since < 250;
+    ring.style.opacity = clicking ? String(1 - since / 250) : "0";
+    ring.style.transform = `translate(${at[0]}px, ${at[1]}px) scale(${clicking ? 0.3 + since / 220 : 0.3})`;
+    // Each click lights up the stop the pointer rests at, until the pointer leaves it again.
+    clicks.forEach((c) => {
+      let a = move.length - 1;
+      while (a > 0 && move[a][0] > c) a--;
+      const goal = move[a][1];
+      if (typeof goal !== "string" || goal.includes("|")) return;
+      while (a + 1 < move.length && move[a + 1][1] === goal) a++;
+      if (ms < (scene.hover || c - 120) || (a + 1 < move.length && ms > move[a][0])) return;
+      const el = goal === "+" ? $(".bx-new") : $(goal, pages[scene.page]), on = goal.endsWith("span") ? el.parentElement : el;
+      light(on, "hover");
+      if (ms >= c && ms - c < 250) light(on, "press");
+    });
+  };
+  return { draw, end, measure() { kept = new Map(); shown = ""; } };
+}
+
+/* One clock for a section: Pause, the hidden tab, scrolling away and printing all hold it
+   exactly where it is. Without motion there is no timer: the finished frame shows and the
+   pause button is hidden.
+   box: the demo · end(): length · draw(time), measure() · next(): what follows the end (loops if
+   absent) · wait(): true to rest on the finished frame · saved: { time, paused } from before a rebuild */
+function v2Player({ section, box, end, rest = 300, draw, measure, next, wait, saved, save }) {
+  const btn = section.querySelector(".v2-pause"), motion = v2MotionAllowed();
+  let { time, paused } = motion && saved || { time: motion ? 0 : end(), paused: false };
+  let frame = 0, last = 0, seen = false, held = null; // held: the time put aside while printing
+  const redraw = () => { measure(); if (box.isConnected) draw(time); };
+  const resting = () => time >= end() + rest && !!wait && wait();
   const tick = (now) => {
     frame = 0;
     if (!section.isConnected) { teardown(); return; }
@@ -5956,20 +6036,20 @@ function v2Demo(section) {
     const passed = Math.min(100, Math.max(0, now - last)); last = now;
     if (held === null) {
       time += passed;
-      if (time >= V2_DEMO_END + 300) time = 0;
-      render(time);
+      if (time >= end() + rest) { if (resting()) { draw(time); return; } time = 0; if (next) next(); }
+      draw(time);
     }
     frame = requestAnimationFrame(tick);
   };
   const sync = () => {
-    const play = motion && seen && !paused && !document.hidden;
+    const play = motion && seen && !paused && !document.hidden && !resting();
     if (play && !frame) { last = performance.now(); frame = requestAnimationFrame(tick); }
     if (!play && frame) { cancelAnimationFrame(frame); frame = 0; }
-    // The right-hand pane fades with CSS; hold those fades too.
-    if (demo.getAnimations) demo.getAnimations({ subtree: true }).forEach((a) => play ? a.play() : a.pause());
+    // Small fades run in CSS; hold those too.
+    if (box.getAnimations) box.getAnimations({ subtree: true }).forEach((a) => paused || !seen || document.hidden ? a.pause() : a.play());
   };
   // Print shows the finished frame, then the story carries on from where it was.
-  const printing = () => { if (held === null) { held = time; time = V2_DEMO_END; redraw(); } };
+  const printing = () => { if (held === null) { held = time; time = end(); redraw(); } };
   const printed = () => { if (held !== null) { time = held; held = null; redraw(); } };
   let io = null, resize = null;
   const teardown = () => {
@@ -5979,35 +6059,95 @@ function v2Demo(section) {
     window.removeEventListener("beforeprint", printing);
     window.removeEventListener("afterprint", printed);
   };
-  v2Observers.add({ disconnect() {
-    if (motion) v2DemoResume = { time: held ?? time, paused };
-    teardown();
-  } });
-  if (motion && v2DemoResume) ({ time, paused } = v2DemoResume);
-  if (!motion) { time = V2_DEMO_END; if (btn) btn.hidden = true; }
-  render(time);
+  v2Observers.add({ disconnect() { if (motion) save({ time: held ?? time, paused }); teardown(); } });
+  draw(time);
   // Line positions change with the width of the window and when the fonts arrive.
-  if ("ResizeObserver" in window) { resize = new ResizeObserver(redraw); resize.observe(win); }
+  if ("ResizeObserver" in window) { resize = new ResizeObserver(redraw); resize.observe(box); }
   document.fonts?.ready.then(redraw);
-  if (!motion) return;
+  // Starts a scene; while paused (or without motion) it shows that scene finished instead.
+  const player = { sync, start() { time = motion && !paused ? 0 : end(); measure(); draw(time); sync(); } };
+  btn.hidden = !motion;
+  if (!motion) return player;
   window.addEventListener("beforeprint", printing);
   window.addEventListener("afterprint", printed);
   document.addEventListener("visibilitychange", sync);
   const showPauseState = () => {
     btn.setAttribute("aria-pressed", String(paused)); btn.setAttribute("aria-label", t(paused ? "l2.play" : "l2.pause")); btn.title = t(paused ? "l2.play" : "l2.pause");
-    demo.classList.toggle("paused", paused);
+    box.classList.toggle("paused", paused);
   };
   showPauseState();
   btn.addEventListener("click", () => {
     paused = !paused;
+    if (!paused && time >= end()) time = 0;
     showPauseState();
     sync();
   });
   // Starts when it scrolls into view and rests while it is out of view.
   if ("IntersectionObserver" in window) {
     io = new IntersectionObserver((es) => { seen = es[es.length - 1].isIntersecting; sync(); }, { threshold: 0.3 });
-    io.observe(demo);
+    io.observe(box);
   } else { seen = true; sync(); }
+  return player;
+}
+
+/* The comparison: both windows on one clock, so one Pause holds both. */
+let v2DemoResume = null;
+function v2Demo(section) {
+  const demo = section.querySelector(".v2-demo"), tabs = demo.querySelector(".js-tabs"), word = demo.querySelector(".js-tabword");
+  const own = v2Window(demo.querySelector(".bad .bx-win"), V2_DEMO_SCENES, {
+    tabName: (n, i) => v2Say(n === 0 && i > 0 ? "cmpQuery" : n === 2 && i > 3 ? "cmpQuery2" : V2_DEMO_TAB_NAMES[n]),
+    counted(count) {
+      const noun = v2Say(count === 1 ? "cmpTab1" : "cmpTabs");
+      if (tabs.textContent !== String(count)) tabs.textContent = count;
+      if (word.textContent !== noun) word.textContent = noun;
+    },
+  });
+  const ours = v2Window(demo.querySelector(".good .bx-win"), V2_AF_SCENES);
+  v2Player({
+    section, box: demo, end: () => V2_DEMO_END, saved: v2DemoResume, save: (state) => { v2DemoResume = state; },
+    measure() { own.measure(); ours.measure(); },
+    draw(time) {
+      own.draw(time); ours.draw(time);
+      const step = V2_DEMO_STEPS.filter((at) => time >= at).length;
+      demo.dataset.step = step; demo.dataset.scene = demo.querySelector(".bad .bx-win").dataset.scene;
+      V2_DEMO_STEPS.forEach((_, k) => demo.classList.toggle(`s${k + 1}`, step > k));
+    },
+  });
+}
+
+/* Tabs with a session in each panel. The scene, the tab's progress bar and Pause share one
+   clock; the next tab comes when the scene is over, but not while the section is hovered or
+   has the keyboard focus (the scene itself still plays to its end). */
+let v2StageResume = {};
+function v2Stage(section) {
+  const tabs = [...section.querySelectorAll('[role="tab"]')], panels = [...section.querySelectorAll('[role="tabpanel"]')], list = section.querySelector('[role="tablist"]');
+  const id = tabs[0].id, saved = v2StageResume[id], REST = 1400;
+  const wins = panels.map((p, k) => v2Window(p.querySelector(".bx-win"), (section.classList.contains("v2-how") ? V2_HOW_SCENES : V2_FEAT_SCENES)[k]));
+  let i = saved ? saved.i : 0, over = false, focused = false;
+  const show = (n) => {
+    i = (n + tabs.length) % tabs.length;
+    tabs.forEach((tb, k) => { tb.setAttribute("aria-selected", String(k === i)); tb.tabIndex = k === i ? 0 : -1; tb.querySelector(".bar").style.transform = ""; });
+    panels.forEach((p, k) => { p.hidden = k !== i; });
+    wins[i].measure();
+  };
+  show(i);
+  const player = v2Player({
+    section, box: section.querySelector(".v2-stage"), rest: REST, saved, save: (state) => { v2StageResume[id] = { ...state, i }; },
+    end: () => wins[i].end, next: () => show(i + 1), wait: () => over || focused,
+    draw(time) { wins[i].draw(time); tabs[i].querySelector(".bar").style.transform = `scaleX(${Math.min(1, time / (wins[i].end + REST))})`; },
+    // Every description gets the height of the longest, so the page never moves between tabs.
+    measure() { wins[i].measure(); list.style.setProperty("--tab-d", `${Math.max(...tabs.map((tb) => Math.ceil(tb.querySelector("small i").getBoundingClientRect().height)))}px`); },
+  });
+  const pick = (n, focus) => { show(n); if (focus) tabs[i].focus(); player.start(); };
+  tabs.forEach((tb, k) => {
+    tb.addEventListener("click", () => pick(k));
+    tb.addEventListener("keydown", (e) => {
+      const by = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
+      if (by) { e.preventDefault(); pick(i + by, true); }
+    });
+  });
+  section.addEventListener("pointerenter", () => { over = true; }); section.addEventListener("pointerleave", () => { over = false; player.sync(); });
+  section.addEventListener("focusin", (e) => { focused = !e.target.closest(".v2-pause"); }); section.addEventListener("focusout", () => { focused = false; player.sync(); });
 }
 function v2CatsWire(app) {
   app.querySelectorAll("[data-cat-theme]").forEach((card) => {
