@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="dark light">
+<title>AbilityFinder traffic</title>
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/style.css">
+<script src="/app.js" defer></script>
+</head>
+<body>
+<main id="gate" class="gate" hidden>
+  <img src="/icon.svg" alt="" width="56" height="56">
+  <h1>AbilityFinder traffic</h1>
+  <form id="sign-in">
+    <input type="text" name="username" value="AbilityFinder traffic" autocomplete="username" hidden>
+    <label for="password">Password</label>
+    <input id="password" name="password" type="password" autocomplete="current-password" required>
+    <button type="submit">Open the dashboard</button>
+    <p id="gate-note" role="alert"></p>
+  </form>
+</main>
+<main id="board" class="board" hidden>
+  <header>
+    <div><h1>AbilityFinder traffic</h1><p id="summary" class="dim">Loading the numbers…</p></div>
+    <div class="periods" role="group" aria-label="Period">
+      <button type="button" data-period="7">7 days</button><button type="button" data-period="30">30 days</button><button type="button" data-period="90">90 days</button>
+    </div>
+  </header>
+  <p id="problem" class="problem" role="status" hidden></p>
+
+  <section class="tiles" aria-label="Headline numbers">
+    <div class="card"><h2>Visits</h2><b class="big" id="visits">–</b><p class="small" id="visits-note"></p></div>
+    <div class="card"><h2>Pages viewed</h2><b class="big" id="views">–</b><p class="small" id="views-note"></p></div>
+    <div class="card"><h2>On a phone or tablet</h2><b class="big" id="phones">–</b><p class="small">Share of pages viewed</p></div>
+    <div class="card"><h2>Came from another site</h2><b class="big" id="linked">–</b><p class="small">Share of visits, such as search or a link</p></div>
+  </section>
+
+  <section class="card"><h2>Pages viewed each day</h2><p class="small">Real people only. Each day ends in the evening in Canada, because Cloudflare uses UTC time.</p><div class="chart" id="daily"></div></section>
+
+  <section class="pairs" aria-label="Details">
+    <div class="card"><h2>Most viewed pages</h2><p class="small">Guides opened inside the app count as the home page. Only guides opened by their own link show here.</p><ol id="page"></ol></div>
+    <div class="card"><h2>How people arrived</h2><p class="small">Many browsers and apps hide this, so "typed in or unknown" is often the largest.</p><ol id="source"></ol></div>
+    <div class="card"><h2>Countries</h2><p class="small">Visits</p><ol id="country"></ol></div>
+    <div class="card"><h2>Devices and browsers</h2><p class="small">Pages viewed</p><ol id="device"></ol><ol id="browser"></ol></div>
+  </section>
+
+  <section aria-labelledby="ready"><h2 id="ready" class="title">Can the site handle a launch?</h2><p class="dim">The free plan has daily limits that reset at midnight UTC. Ordinary pages do not count toward them.</p>
+    <div class="tiles">
+      <div class="card"><h3>Server requests today</h3><b class="big" id="requests">–</b><div class="bar"><i id="requests-bar"></i></div><p class="small">Free limit: 100,000 a day. <span id="errors"></span></p></div>
+      <div class="card"><h3>Question box use today</h3><b class="big" id="ai">–</b><div class="bar"><i id="ai-bar"></i></div><p class="small">AI units. Free limit: 10,000 a day. After that the box stops until the next day.</p></div>
+      <div class="card"><h3>Page load time</h3><b class="big" id="load">–</b><p class="small">Three out of four loads were this fast or faster in the last 30 days. Under 2.5 seconds is good. Includes automated visits.</p></div>
+      <div class="card"><h3>Broken official links</h3><b class="big" id="broken">–</b><p class="small" id="links-note"></p></div>
+    </div>
+  </section>
+
+  <section class="card"><h2>Everything that reached the site, robots included</h2><p class="small">Different internet addresses each day. Search engines, scanners and test tools make up a lot of this, so do not read it as people.</p><div class="chart" id="everything"></div></section>
+
+  <details class="card"><summary>Day by day table</summary><div class="scroll" tabindex="0" role="region" aria-label="Day by day table"><table><thead><tr><th scope="col">Day</th><th scope="col">Visits</th><th scope="col">Pages viewed</th><th scope="col">Automated views</th><th scope="col">All addresses</th></tr></thead><tbody id="table"></tbody></table></div></details>
+  <details class="card"><summary>What these numbers mean</summary><ul>
+    <li><b>Visit:</b> someone arrives from outside the site or types the address. Looking at five pages in one go is one visit.</li>
+    <li><b>Real people:</b> Cloudflare marks automated browsers, and they are left out. It can miss some.</li>
+    <li><b>Too low, not too high:</b> ad blockers stop the counter, so some real visits are missing.</li>
+    <li><b>Older weeks may be rounded to tens.</b> While numbers are small, do not read much into changes.</li>
+    <li><b>Never collected:</b> names, answers to the questions, or what people type.</li>
+  </ul></details>
+  <footer><p class="small" id="updated"></p><button type="button" id="refresh">Refresh</button><button type="button" id="sign-out">Sign out</button></footer>
+</main>
+<noscript>This page needs JavaScript.</noscript>
+</body>
+</html>

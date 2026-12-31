@@ -1,0 +1,15 @@
+{
+  // The owner's private traffic page. Separate from the public site: see README.md.
+  "$schema": "../node_modules/wrangler/config-schema.json",
+  "name": "abilityfinder-traffic",
+  "main": "src/index.js",
+  "compatibility_date": "2026-07-14",
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [{ "pattern": "traffic.abilityfinder.ca", "custom_domain": true }],
+  // ACCOUNT_ID and ZONE_ID are set at the first deploy and kept after that.
+  "keep_vars": true,
+  "assets": { "directory": "./site" },
+  "kv_namespaces": [{ "binding": "LINK_HEALTH", "id": "740b98e5b839410588e2001debec6b79" }],
+  "ratelimits": [{ "name": "SIGN_IN_LIMIT", "namespace_id": "1002", "simple": { "limit": 5, "period": 60 } }]
+}
