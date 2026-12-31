@@ -636,7 +636,7 @@ test("the catalog explorer's bars follow the filters and rows show one line of s
 });
 
 test("Labels say what a program is, and Maximum shows only where the amount is one", async ({ page }) => {
-  await page.goto("/");
+  await gotoReady(page);
   const got = await page.evaluate(async () => {
     await ensurePacks(["AB", "BC", "SK", "MB", "ON", "QC", "NB", "NS", "PE", "NL"]);
     const by = (id) => BENEFITS.find((b) => b.id === id);
@@ -665,7 +665,7 @@ test("Labels say what a program is, and Maximum shows only where the amount is o
 });
 
 test("Result cards keep the name clear of its labels and stay inside the page", async ({ page }) => {
-  await page.goto("/");
+  await gotoReady(page);
   await page.evaluate(() => {
     answers = { ...BLANK(), forWho: "self", disabilities: ["physical"], disabilityVerified: "yes", ageBand: "19to59", ageGroup: "adult", province: "NL", dtc: "yes", functionalNeeds: ["none"], circumstances: ["none"], receives: ["none"], situation: ["none"] };
     setState("results");

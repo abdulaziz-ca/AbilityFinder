@@ -1,5 +1,13 @@
 /* Public record of material catalog and guide changes. Keep newest entries first. */
 const DATA_CHANGELOG = [
+  { date: "2026-12-31", text: "The Canada Workers Benefit disability supplement now shows the 2026 maximum of $860. The two federal student grants no longer show for people in Quebec, which has its own student aid.",
+    revision: 35,
+    changes: [
+      { recordId: "cwb-disability", kind: "amount", summary: "Now shows the new yearly maximum. Amounts may differ in Alberta, Quebec and Nunavut." },
+      { recordId: "csg-disability", kind: "rule", summary: "No longer suggested in Quebec, Nunavut or the Northwest Territories." },
+      { recordId: "csg-dse", kind: "rule", summary: "No longer suggested in Quebec, Nunavut or the Northwest Territories." },
+    ],
+  },
   { date: "2026-12-31", text: "Fixed the Canada Student Grant for Students with Disabilities. Its steps were for Alberta only. They now work across Canada, and say where the grant is not available.",
     revision: 34,
     changes: [

@@ -110,7 +110,7 @@ test("Back and Next sit on the bottom edge on every question and never cover the
 const FULL_EDIT = { forWho: "self", disabilities: ["physical"], ageBand: "19to59", ageGroup: "adult", disabilityVerified: "yes", canWalkFar: true, functionalNeeds: ["none"], circumstances: ["none"], receives: ["none"], situation: ["none"], province: "ON", citizenPR: true, dtc: "no", income: "low", city: "Toronto" };
 
 test("choosing or tabbing to an answer keeps it in view", async ({ page, browserName }) => {
-  await page.goto("/");
+  await gotoReady(page);
   for (const [width, height] of [[375, 700], [1000, 800], [1440, 900]]) {
     await page.setViewportSize({ width, height });
     await page.evaluate(() => { answers = BLANK(); setState("landing"); setState("wizard", { stepIndex: 1 }); });
@@ -138,7 +138,7 @@ test("choosing or tabbing to an answer keeps it in view", async ({ page, browser
 });
 
 test("Cancel puts the answer back, Done keeps the change", async ({ page }) => {
-  await page.goto("/");
+  await gotoReady(page);
   for (const [button, kept] of [["#back", ["physical"]], ["#next", ["physical", "learning"]]]) {
     await page.evaluate((a) => { answers = { ...BLANK(), ...structuredClone(a) }; setState("results"); }, FULL_EDIT);
     await page.locator("#changeAnswers").click();
@@ -153,7 +153,7 @@ test("Cancel puts the answer back, Done keeps the change", async ({ page }) => {
 });
 
 test("large text and short windows keep the answers, buttons and display panel reachable", async ({ page }) => {
-  await page.goto("/");
+  await gotoReady(page);
   await page.evaluate((a) => { answers = { ...BLANK(), ...a }; LANG = "fr"; applyStaticI18n(); document.documentElement.style.fontSize = "200%"; }, FULL_EDIT);
   await page.setViewportSize({ width: 320, height: 700 });
   for (let step = 0; step < await page.evaluate(() => visibleSteps().length); step++) {
