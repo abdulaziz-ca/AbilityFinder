@@ -1841,6 +1841,14 @@ const REQS = {
     fixed: false,
     unmet: "Le service de transport adapté doit vous admettre selon ses propres critères.",
   },
+  charlottetownFareArea: {
+    short: "Check the fare for trips outside Greater Charlottetown",
+    who: ["you", "program"],
+    // The vans run across PEI, so living elsewhere is a cost to check, never a refusal.
+    met: () => ["Charlottetown", "Cornwall, PEI", "Stratford, PEI"].includes(answers.city),
+    fixed: false,
+    unmet: "Trips outside Greater Charlottetown, Cornwall and Stratford are charged by the kilometre.",
+  },
   patElephantTripRoute: {
     short: "Ask the service if it can meet your needs and trip",
     who: ["you", "program"],
@@ -4510,9 +4518,7 @@ const REQS = {
   levis: { met: () => answers.city === "Lévis", fixed: true, unmet: "This is a local program for Lévis residents." },
   saintJeanSurRichelieu: { met: () => answers.city === "Saint-Jean-sur-Richelieu", fixed: true, unmet: "This is a local program for Saint-Jean-sur-Richelieu residents." },
   terrebonneArea: { met: () => ["Terrebonne","Saint-Jérôme","Repentigny"].includes(answers.city), fixed: true, unmet: "This is a local program for Terrebonne, Saint-Jérôme and Repentigny residents." },
-  drummondville: { met: () => answers.city === "Drummondville", fixed: true, unmet: "This is a local program for Drummondville residents." },
   granby: { met: () => answers.city === "Granby", fixed: true, unmet: "This is a local program for Granby residents." },
-  charlottetownArea: { met: () => ["Charlottetown","Cornwall, PEI","Stratford, PEI"].includes(answers.city), fixed: true, unmet: "This is a local program for Charlottetown, Cornwall, PEI and Stratford, PEI residents." },
   torbay: { met: () => answers.city === "Torbay", fixed: true, unmet: "This is a local program for Torbay residents." },
   portugalCoveStPhilips: { met: () => answers.city === "Portugal Cove-St. Philip's", fixed: true, unmet: "This is a local program for Portugal Cove-St. Philip's residents." },
   conceptionBaySouth: { met: () => answers.city === "Conception Bay South", fixed: true, unmet: "This is a local program for Conception Bay South residents." },
@@ -7630,32 +7636,17 @@ function wireInfoPage(backIds) {
 function wireAbout() { wireInfoPage(["a-back", "a-back2"]); }
 
 /* "What we don't cover yet" (task #206). Honest limits, so people know where
-   else to look. The city lists are computed from the matcher: a listed city
-   counts as covered when at least one local program does not refuse someone
-   who lives there, so the page cannot drift from the catalogue. */
+   else to look. The city lists use the same rule as the note on the results page
+   (cityHasOwnProgram), so the two can never disagree or drift from the catalogue. */
 const LOCAL_LEVELS_EXCLUDED = new Set(["Federal", "Alberta", "British Columbia", "Ontario", "Saskatchewan", "Manitoba", "New Brunswick", "Nova Scotia", "Prince Edward Island", "Newfoundland and Labrador", "Quebec"]);
 function citiesWithoutLocalPrograms() {
-  const out = {};
-  for (const [prov, cities] of Object.entries(CITIES_BY_PROVINCE)) {
-    const local = BENEFITS.filter((b) => !LOCAL_LEVELS_EXCLUDED.has(b.level) && benefitProvinces(b).includes(prov));
-    out[prov] = cities.filter((city) => {
-      if (/^Other/i.test(city)) return false;
-      // Three plausible people, all with low income and a documented disability:
-      // an adult, a child, and a homeowner who cannot use regular transit. A city
-      // is covered when some local program does not refuse at least one of them.
-      // A blank profile is not enough, because programs' other firm rules (age,
-      // for example) refuse an empty answer set.
-      const base = { ...BLANK(), province: prov, city, forWho: "self", income: "low", citizenPR: true, disabilityVerified: "yes", dtc: "yes", disabilities: ["physical"], functionalNeeds: ["dailyLiving"], situation: ["none"], circumstances: ["none"] };
-      const people = [
-        { ...base, ageBand: "19to59", ageGroup: "adult" },
-        { ...base, forWho: "child", ageBand: "6to11", ageGroup: "child", situation: ["elementary"] },
-        // Accessible transit and property tax programs firmly refuse people without that need or a home.
-        { ...base, ageBand: "19to59", ageGroup: "adult", functionalNeeds: ["dailyLiving", "transitBarrier"], circumstances: ["homeowner"] },
-      ];
-      return !people.some((model) => evaluateAnswers(model, {}).some((e) => local.includes(e.b) && e.r.status !== "no"));
-    });
-  }
-  return out;
+  const saved = answers.province;
+  try {
+    return Object.fromEntries(Object.entries(CITIES_BY_PROVINCE).map(([prov, cities]) => {
+      answers.province = prov;
+      return [prov, cities.filter((city) => !/^Other/i.test(city) && !cityHasOwnProgram(city))];
+    }));
+  } finally { answers.province = saved; }
 }
 function renderCoverage() {
   const block = (h, body) => `<div class="legal-block"><h2>${h}</h2>${body}</div>`;

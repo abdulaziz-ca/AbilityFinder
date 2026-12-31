@@ -6,6 +6,18 @@ Each entry: **Shipped** (commit + live version) · **Verified how** · **Decisio
 
 > Dates corrected 2026-10-16: earlier headings counted work sessions as days and ran ahead of the calendar. They now follow the real commit dates.
 
+## 2026-12-30 — Simpler menu and home page, plus the review fixes (`?v=278`)
+
+- Home page: "With AbilityFinder" is now one ordered plan that writes itself. Only "How it works" still shows the browser demo.
+- Menu: two links and three sections (Find programs, Get help, About this site). One section opens at a time.
+- Footer: four links instead of eleven. The rest are in the menu. The "Canada" tag is gone, on program guide pages too.
+- Fixed: on short screens, such as a phone held sideways, the header could not be tapped.
+- Codex reviewed v271 to v277 and reported 75 findings. The accepted ones are fixed; the rest were checked and left alone.
+- Private hearing notes no longer reach letters you send. Each program now keeps its own case details.
+- 39 local programs moved from "looks like a match" to "one check away", because our questions cannot settle their own rules.
+- The coverage page and the results note now use one rule for "no local program". Stratford and Woodstock (Ontario) joined that list.
+- Codex ran out partway, so Claude finished three of the four fix sets. Codex re-check owed.
+
 ## 2026-12-30 — 109 local programs in 68 communities (`?v=277`)
 
 - Checked all 110 communities on the "no local program" list. 29 still have none.

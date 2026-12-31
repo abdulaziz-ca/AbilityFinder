@@ -4,10 +4,10 @@ Bullet surfaces (gate.unmet, eligibility.note, detail.aboutList.items) are flagg
 
 | Surface | Total | Flagged | Longest id | Chars |
 |---|---:|---:|---|---:|
-| gate.unmet | 755 | 114 | cwbEligibility.unmet | 626 |
+| gate.unmet | 771 | 114 | cwbEligibility.unmet | 626 |
 | eligibility.note | 463 | 44 | surrey-leisure-access.eligibility.note | 684 |
 | detail.about | 135 | 95 | dtc.detail.about | 1697 |
-| detail.aboutList.items | 1853 | 129 | dtc.detail.aboutList.items[1] | 636 |
+| detail.aboutList.items | 1854 | 129 | dtc.detail.aboutList.items[1] | 636 |
 | summary | 573 | 26 | bc-clbc.summary | 377 |
 | note | 573 | 65 | surrey-leisure-access.note | 690 |
 
@@ -255,7 +255,7 @@ Bullet surfaces (gate.unmet, eligibility.note, detail.aboutList.items) are flagg
 - **note** — `bc-work-able-internship.note` (263 chars, 4 sentences): Intake runs every year. Applications for the 2026/27 cohort are closed. The page says to check back in Spring 2027 for information on the 2027/28 intake. Graduates keep access to internal BC Public Service job postings for 24 months after they finish the program.
 - **gate.unmet** — `waterlooMobilityPlusTransit.unmet` (263 chars, 1 sentences): MobilityPLUS eligibility may be unconditional (a disability prevents you from using conventional transit), conditional (environmental or physical barriers limit your ability to consistently use it) or temporary (a temporary disability prevents you from using it).
 - **detail.about** — `child-health-benefit.detail.about` (262 chars, 2 sentences): No-premium prescription, dental, optical and other eligible health coverage for children under 18 in lower-income Alberta families. A child aged 18 or 19 can qualify only while living at home and attending high school through grade 12, with declaration AEHB3654.
-- **detail.aboutList.items** — `rdsp.detail.aboutList.items[3]` (262 chars, 5 sentences): Check which of the two windows applies to you. <a href="https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/registered-disability-savings-plan-rdsp/canada-disability-savings-grant-canada-disability-savings-bond.html">Grant and bond rules</a>.
+- **detail.aboutList.items** — `rdsp.detail.aboutList.items[11]` (262 chars, 5 sentences): Check which of the two windows applies to you. <a href="https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/registered-disability-savings-plan-rdsp/canada-disability-savings-grant-canada-disability-savings-bond.html">Grant and bond rules</a>.
 - **note** — `taxisaver-translink.note` (261 chars, 3 sentences): Order by cheque or money order with a self-addressed envelope. Or buy in person at the TransLink Customer Service Centre at Waterfront Station, which takes cash, debit or credit. If you buy in person, you or your representative must show the original HandyCard.
 - **summary** — `bc-monthly-nutritional-supplement.summary` (260 chars, 1 sentences): Extra monthly money on top of disability assistance for PWD recipients whose severe condition causes chronic, progressive deterioration of health, and who need extra nutrition to prevent imminent danger to life and have no other family resources to pay for it.
 - **note** — `bc-pharmacare-plan-c.note` (259 chars, 3 sentences): You cannot be charged for medications or dispensing fees covered by Plan C. Medical devices and supplies are the exception. They are exempt from PharmaCare's Full Payment Policy, so a pharmacy or device provider may charge you above the maximum eligible cost.
@@ -456,7 +456,7 @@ Bullet surfaces (gate.unmet, eligibility.note, detail.aboutList.items) are flagg
 - **eligibility.note** — `waterloo-curbside-waste-support.eligibility.note` (129 chars, 2 sentences): The Region presents these as two support programs on one page. Approval depends on the requirements for the program you apply to.
 - **detail.aboutList.items** — `bc-msp-supplementary-benefits.detail.aboutList.items[2]` (128 chars, 1 sentences): People enroled with MSP through the At Home Program, and people enroled with MSP as Mental Health Clients, may also be eligible.
 - **detail.aboutList.items** — `canada-caregiver-credit.detail.aboutList.items[3]` (128 chars, 1 sentences): For each of your own or your spouse's or partner's children under 18 at the end of the year, you may claim $2,740 on line 30500.
-- **detail.aboutList.items** — `rdsp.detail.aboutList.items[1]` (127 chars, 1 sentences): A beneficiary's RDSP can receive a grant on contributions made until December 31 of the year in which the beneficiary turns 49.
+- **detail.aboutList.items** — `rdsp.detail.aboutList.items[9]` (127 chars, 1 sentences): A beneficiary's RDSP can receive a grant on contributions made until December 31 of the year in which the beneficiary turns 49.
 - **detail.aboutList.items** — `reddeer-fee-assistance.detail.aboutList.items[2]` (127 chars, 1 sentences): Plus, pending available funding, up to $200 a year per eligible person toward Safe & Healthy Communities program registrations.
 - **detail.aboutList.items** — `airdrie-fair-access.detail.aboutList.items[1]` (126 chars, 1 sentences): The discount is tiered: 75%, 50% or 25% depending where your household income falls against the low-income cut-off before tax.
 - **gate.unmet** — `dresDisabilityBarrier.unmet` (126 chars, 1 sentences): Confirm that your documented disability is permanent or long-term and creates a barrier to education, training, or employment.

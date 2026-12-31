@@ -131,7 +131,7 @@ test("the DTC's three routes are closed rows under the sentence that names them"
   const routes = page.locator(".detail .g-routes > details");
   await expect(routes).toHaveCount(3);
   await expect(routes.locator(":scope > summary h3")).toHaveText(["Marked restriction", "Cumulative effect", "Life-sustaining therapy"]);
-  await expect(routes.locator(":scope > summary .k-more-h").first()).toHaveText("Unable to do an activity, or three times slower");
+  await expect(routes.locator(":scope > summary .k-more-h").first()).toHaveText(/three times as long even with treatment and devices, generally at least 90% of the time.*12 continuous months/);
   for (let i = 0; i < 3; i++) {
     const route = routes.nth(i);
     await expect(route).not.toHaveAttribute("open", "");

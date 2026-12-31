@@ -3273,7 +3273,7 @@ export const BENEFIT_DETAILS = {
       "riverview access transit",
       "riverview access mobility transit"
     ],
-    "text": "How to apply:\n  1. Fill in the application and have your physician complete their statement.\n  2. Send it to Town of Riverview, 30 Honour House Court, by email (info@townofriverview.ca) or fax [phone — see the guide].\n  3. Complete an interview with a committee member.\n  4. The form says completed applications are reviewed and finalized within 30 days.\n  5. Once approved, call [phone — see the guide] or [phone — see the guide] to book, at least 24 hours ahead.\nWhat you need:\n  - Access Mobility Transit application form\n  - Physician statement\nPractical tips:\n  - Trips outside service hours are not subsidized. You pay the provider's full fare.\n  - A booking 24 hours ahead can still be unavailable at busy times.\n  - If you are refused, you can ask for a review.",
+    "text": "How to apply:\n  1. Fill in the application and have your physician complete their statement.\n  2. Send it to Town of Riverview, 30 Honour House Court, by email (info@townofriverview.ca) or fax [phone — see the guide].\n  3. Complete an interview with a committee member.\n  4. If you are refused, you can ask for a review.\n  5. The form says completed applications are reviewed and finalized within 30 days.\n  6. Once approved, call [phone — see the guide] or [phone — see the guide] to book, at least 24 hours ahead.\nWhat you need:\n  - Access Mobility Transit application form\n  - Physician statement\nPractical tips:\n  - Outside service hours you pay the provider's full fare.\n  - A booking 24 hours ahead can still be unavailable at busy times.",
     "phone": "506-387-2020"
   },
   "moncton-codiac-attendant-pass": {
@@ -3316,7 +3316,7 @@ export const BENEFIT_DETAILS = {
       "bathurst",
       "flexgo plus adapted transit"
     ],
-    "text": "How to apply:\n  1. Fill in the paratransit form.\n  2. Email it to info@flexgobus.com or mail it to 36 Court Street, Suite 102, Edmundston, E3V 1S3.\n  3. Wait for FlexGo to tell you the decision.\n  4. Book by 6 p.m. the day before: online, in the app or at [phone — see the guide].\nWhat you need:\n  - FlexGo Plus paratransit form\nPractical tips:\n  - Rides are usually shared, so times may vary.\n  - Paying cash? Bring the exact amount. No change is given.\n  - These are FlexGo's posted fares. The rates page does not list adapted rides separately.",
+    "text": "How to apply:\n  1. Fill in the paratransit form.\n  2. Email it to info@flexgobus.com or mail it to 36 Court Street, Suite 102, Edmundston, E3V 1S3.\n  3. Wait for FlexGo to tell you the decision.\n  4. Book by 6 p.m. the day before: online, in the app or at [phone — see the guide].\nWhat you need:\n  - FlexGo Plus paratransit form\nPractical tips:\n  - Rides are usually shared, so times may vary.\n  - Paying cash? Bring the exact amount. No change is given.",
     "phone": "866-355-3539"
   },
   "edmundston-flexgo-plus": {
@@ -3327,7 +3327,7 @@ export const BENEFIT_DETAILS = {
       "edmundston",
       "flexgo plus adapted transit"
     ],
-    "text": "How to apply:\n  1. Fill in the paratransit form.\n  2. Email it to info@flexgobus.com or mail it to 36 Court Street, Edmundston, E3V 1S3. The page shows Suite 102 for mail.\n  3. Wait for FlexGo to tell you the decision.\n  4. Book at least 24 hours ahead: online, in the app or at [phone — see the guide].\nWhat you need:\n  - FlexGo Plus paratransit form\nPractical tips:\n  - Rides are usually shared, so times may vary.\n  - Paying cash? Bring the exact amount. No change is given.\n  - These are FlexGo's posted fares. The rates page does not list adapted rides separately.",
+    "text": "How to apply:\n  1. Fill in the paratransit form.\n  2. Email it to info@flexgobus.com or mail it to 36 Court Street, Edmundston, E3V 1S3. The page shows Suite 102 for mail.\n  3. Wait for FlexGo to tell you the decision.\n  4. Book at least 24 hours ahead: online, in the app or at [phone — see the guide].\nWhat you need:\n  - FlexGo Plus paratransit form\nPractical tips:\n  - Rides are usually shared, so times may vary.\n  - Paying cash? Bring the exact amount. No change is given.",
     "phone": "866-355-3539"
   },
   "riverview-pro-kids": {
@@ -3337,7 +3337,7 @@ export const BENEFIT_DETAILS = {
       "riverview pro kids",
       "riverview p.r.o. kids"
     ],
-    "text": "How to apply:\n  1. Gather 2 non-family references or your Canada Child Benefit notice.\n  2. Apply during the window for your season.\nWhat you need:\n  - 2 references who are not family, or a Canada Child Benefit notice\nPractical tips:\n  - Ask about the program at [phone — see the guide].",
+    "text": "How to apply:\n  1. Ask two people outside your family to vouch that money is tight, or find your Canada Child Benefit notice.\n  2. Apply during the window for your season.\nWhat you need:\n  - Names of 2 non-relatives able to verify financial need, or the Canada Child Benefit notice\nPractical tips:\n  - Ask about the program at [phone — see the guide].",
     "phone": "506-387-2028"
   },
   "sydney-cbrm-low-income-tax-exemption": {
@@ -3347,7 +3347,7 @@ export const BENEFIT_DETAILS = {
       "sydney cbrm low income tax exemption",
       "cbrm low-income property tax exemption"
     ],
-    "text": "How to apply:\n  1. Get the Notice of Assessment for every person living in the home.\n  2. Fill in the form and swear or affirm it.\n  3. Send it by December 31, 2026 to 320 Esplanade, Sydney, or taxbill@cbrm.ns.ca.\nWhat you need:\n  - Last year's CRA Notice of Assessment for each household member\nPractical tips:\n  - Tax returns and T4 slips are not accepted.\n  - A missing Notice of Assessment makes the application ineligible.",
+    "text": "How to apply:\n  1. Get the Notice of Assessment for every person living in the home.\n  2. Fill in the form and swear or affirm it.\n  3. Send it by December 31, 2026 to 320 Esplanade, Sydney, or taxbill@cbrm.ns.ca.\nWhat you need:\n  - Last year's CRA Notice of Assessment for each household member; without them you are not eligible",
     "phone": "902-563-5025"
   },
   "sydney-access-a-bus": {
@@ -3367,7 +3367,7 @@ export const BENEFIT_DETAILS = {
       "kentville property tax exemption",
       "kentville targeted income property tax exemption"
     ],
-    "text": "How to apply:\n  1. Get the Town's application form.\n  2. Attach a Notice of Assessment for every household member.\n  3. Submit it by July 31 of the tax year.\nWhat you need:\n  - CRA Notice of Assessment for all household members\nPractical tips:\n  - Some veterans' allowances and pensions do not count as income."
+    "text": "How to apply:\n  1. Get the Town's application form.\n  2. Attach a Notice of Assessment for every household member.\n  3. Submit it by July 31 of the tax year.\nWhat you need:\n  - CRA Notice of Assessment for all household members"
   },
   "kentville-spike-fund": {
     "name": "The Spike Fund (Kentville)",
@@ -3426,7 +3426,7 @@ export const BENEFIT_DETAILS = {
       "yarmouth low income tax exemption",
       "yarmouth low-income property tax exemption"
     ],
-    "text": "How to apply:\n  1. Get the application at Town Hall or from the Town's page.\n  2. Attach 2025 Notices of Assessment for everyone in the home.\n  3. Sign it as the owner and send it to 400 Main Street, Yarmouth, by the deadline.\nWhat you need:\n  - 2025 Notice of Assessment for you and everyone living in the home\nPractical tips:\n  - War Veterans Allowance and Pension Act income is left out.",
+    "text": "How to apply:\n  1. Get the application at Town Hall or from the Town's page.\n  2. Attach 2025 Notices of Assessment for everyone in the home.\n  3. Sign it as the owner and send it to 400 Main Street, Yarmouth, by the deadline.\nWhat you need:\n  - 2025 Notice of Assessment for you and everyone living in the home",
     "phone": "902-742-2521 ext. 226"
   },
   "amherst-low-income-tax-reduction": {
@@ -3436,7 +3436,7 @@ export const BENEFIT_DETAILS = {
       "amherst low income tax reduction",
       "amherst low-income property tax reduction"
     ],
-    "text": "How to apply:\n  1. Get your Notice of Assessment for last year.\n  2. Make an affidavit (sworn statement) about your income.\n  3. Return both to the Town Office by September 30.\nWhat you need:\n  - Notice of Assessment for the prior year\n  - Affidavit about your income\nPractical tips:\n  - War Veterans Allowance and Pension Act payments are not counted."
+    "text": "How to apply:\n  1. Get your Notice of Assessment for last year.\n  2. Make an affidavit (sworn statement) about your income.\n  3. Return both to the Town Office by September 30.\nWhat you need:\n  - Notice of Assessment for the prior year\n  - Affidavit about your income"
   },
   "antigonish-low-income-tax-exemption": {
     "name": "Antigonish low-income property tax exemption",
@@ -3897,7 +3897,7 @@ export const BENEFIT_DETAILS = {
       "montréal",
       "accès-loisirs"
     ],
-    "text": "How to apply:\n  1. Trouvez votre arrondissement sur la page et vérifiez qu’il participe.\n  2. Notez la date d’inscription de votre secteur (hiver 2027 : en janvier).\n  3. Présentez-vous en personne avec vos preuves.\nWhat you need:\n  - Preuve de revenu annuel, par exemple un avis de cotisation\n  - Preuve d’adresse à Montréal\nPractical tips:\n  - Selon l’arrondissement, les talons de paie ne sont pas acceptés.\n  - Arrivez tôt : les places partent selon l’ordre d’arrivée."
+    "text": "How to apply:\n  1. Trouvez votre arrondissement sur la page et vérifiez qu’il participe.\n  2. Notez la date d’inscription de votre secteur (hiver 2027 : en janvier).\n  3. Présentez-vous en personne avec vos preuves.\nWhat you need:\n  - Preuve de revenu annuel, comme un avis de cotisation (talons de paie refusés dans certains arrondissements)\n  - Preuve d’adresse à Montréal\nPractical tips:\n  - Arrivez tôt : les places partent selon l’ordre d’arrivée."
   },
   "saguenay-tarification-sociale": {
     "name": "Tarification sociale de la STS",
@@ -3927,7 +3927,7 @@ export const BENEFIT_DETAILS = {
       "saguenay acces loisirs",
       "accès-loisirs saguenay"
     ],
-    "text": "How to apply:\n  1. Choisissez un lieu d’inscription : Chicoutimi, Jonquière ou La Baie.\n  2. Présentez-vous en personne avec une preuve de revenu familial.\n  3. Choisissez une activité.\nWhat you need:\n  - Preuve de revenu familial (obligatoire)\nPractical tips:\n  - Une autre personne peut vous remplacer avec une procuration signée et votre preuve de revenu.\n  - Du matériel du Coffre aux sports est gratuit pour les personnes admissibles.",
+    "text": "How to apply:\n  1. Choisissez un lieu d’inscription : Chicoutimi, Jonquière ou La Baie.\n  2. Présentez-vous en personne avec une preuve de revenu familial.\n  3. Un remplaçant peut s’inscrire pour vous avec une procuration signée et votre preuve de revenu.\n  4. Choisissez une activité.\nWhat you need:\n  - Preuve de revenu familial (obligatoire)\nPractical tips:\n  - Du matériel du Coffre aux sports est gratuit pour les personnes admissibles.",
     "phone": "418 698-3057 (Chicoutimi), 418 542-7536 (Jonquière), 418 544-5611 (La Baie)"
   },
   "saguenay-camp-jour-accompagnement": {
@@ -3948,7 +3948,7 @@ export const BENEFIT_DETAILS = {
       "levis transport adapte",
       "transport adapté de la stlévis"
     ],
-    "text": "How to apply:\n  1. Remplissez la partie 1 du formulaire de demande d’admission.\n  2. Faites remplir la partie 2 par un médecin ou un professionnel de la santé.\n  3. Envoyez par la poste au 1100, rue Saint-Omer, Lévis G6V 6N4, ou par télécopieur au [phone — see the guide].\nWhat you need:\n  - Formulaire de demande d’admission et ses annexes\nPractical tips:\n  - Les cartes de passages OPUS électroniques ne sont pas acceptées : utilisez les cartes à poinçons.\n  - Un formulaire incomplet est retourné.",
+    "text": "How to apply:\n  1. Remplissez la partie 1 du formulaire de demande d’admission.\n  2. Faites remplir la partie 2 par un médecin ou un professionnel du réseau de la santé et des services sociaux.\n  3. Vérifiez que ce professionnel est sur la liste des professionnels autorisés de la STLévis.\n  4. Envoyez par la poste au 1100, rue Saint-Omer, Lévis G6V 6N4, ou par télécopieur au [phone — see the guide].\n  5. Une fois admis, utilisez les cartes à poinçons : les cartes de passages OPUS électroniques sont refusées.\nWhat you need:\n  - Formulaire de demande d’admission et ses annexes\nPractical tips:\n  - Un formulaire incomplet est retourné.",
     "phone": "418 837-9552"
   },
   "levis-acces-transport": {

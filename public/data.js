@@ -4622,7 +4622,9 @@ const BENEFITS = [
           "It was not law on December 30, 2026, so check with the bank.",
           "Grants and bonds follow a different, earlier deadline than contributions.",
           "Bonds are for people with lower incomes.",
-          "Check the <a href=\"https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/registered-disability-savings-plan-rdsp/canada-disability-savings-grant-canada-disability-savings-bond.html\">grant and bond rules</a>.",
+          "A beneficiary's RDSP can receive a grant on contributions made until December 31 of the year in which the beneficiary turns 49.",
+          "A bond can be paid into an RDSP until the year in which the beneficiary turns 49.",
+          "Check which of the two windows applies to you. <a href=\"https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/registered-disability-savings-plan-rdsp/canada-disability-savings-grant-canada-disability-savings-bond.html\">Grant and bond rules</a>.",
         ],
       },
       steps: [
@@ -21573,6 +21575,7 @@ const BENEFITS = [
     "note": "You pay for each ride. In Greater Charlottetown, Cornwall and Stratford: $17.50 one way or $35 return, plus $2.50 fuel surcharge per trip. Outside that area: $2.30 per km. The page does not say if tax is extra.",
     "requires": [
       "pe",
+      "charlottetownFareArea",
       "patElephantTripRoute"
     ],
     "eligibility": {

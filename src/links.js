@@ -192,7 +192,7 @@ export const LINKS = [
   },
   {
     "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/registered-disability-savings-plan-rdsp/canada-disability-savings-grant-canada-disability-savings-bond.html",
-    "label": "Registered Disability Savings Plan (RDSP) — grant and bond rules",
+    "label": "Registered Disability Savings Plan (RDSP) — Grant and bond rules",
     "kind": "source"
   },
   {

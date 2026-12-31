@@ -46,7 +46,9 @@ test("typed text is inert and tab-only; copy, print, download, reload and clear"
   await expect(page.locator(preview)).toContainText(text);
   await expect(page.locator(`${preview} img`)).toHaveCount(0);
   await page.locator("#letter-program").selectOption("acsd");
-  await expect(input).toHaveValue(text);
+  // What went wrong belongs to one program; only the name and contact details follow.
+  await expect(input).toHaveValue("");
+  await input.fill(text);
   await expect(page.locator("#letter-name")).toHaveValue("Éloïse");
   await page.evaluate(() => setState("letter", { detailId: "dtc" }));
   await expect(input).toHaveValue("");

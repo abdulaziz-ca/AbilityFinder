@@ -1865,3 +1865,5 @@ html.v2 .menu-group { margin: 0 0 6px 14px; padding-left: 8px; border-left: 2px 
 html.v2 .menu-group[hidden] { display: none; }
 html.v2 .menu-group .header-menu-item { min-height: 44px; padding: 10px 12px; border-top: 0; font-size: 0.9rem; }
 html.v2 .header-menu-panel { max-height: calc(100dvh - var(--nav-h) - 24px); overflow-y: auto; overscroll-behavior: contain; }
+/* Short screens: the header scrolls with the page there, so the open menu does too. */
+@media (max-height: 480px) { html.v2 .header-menu-panel { max-height: none; overflow: visible; } }

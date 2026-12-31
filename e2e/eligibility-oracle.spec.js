@@ -197,9 +197,11 @@ test.describe("eligibility oracle", () => {
     // PEI Autism Funding (enrolment, and adult support for school-age children).
     // PEI hearing aid rebate also requires a 50 dB audiogram and financial review.
     // 189 since 2026-12-29: the B.C. Children and Youth Disability Supplement was added.
-    // 318/255 since 2026-12-30: 109 local programs added (43 ready, 66 almost).
-    expect(results.filter(r => r.status === "ready")).toHaveLength(318);
-    expect(results.filter(r => r.status === "almost")).toHaveLength(255);
+    // 279/294 since 2026-12-30 (v278): 39 local programs moved to "one check away" after review,
+    // because a rough low-income or transit answer does not settle the program's own rule.
+    // 318/255 on 2026-12-30: 109 local programs added (43 ready, 66 almost).
+    expect(results.filter(r => r.status === "ready")).toHaveLength(279);
+    expect(results.filter(r => r.status === "almost")).toHaveLength(294);
   });
 
   test("every program's best-case persona lands on its specified outcome", async ({ page }) => {

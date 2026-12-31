@@ -1,5 +1,23 @@
 /* Public record of material catalog and guide changes. Keep newest entries first. */
 const DATA_CHANGELOG = [
+  { date: "2026-12-30", text: "Checked and corrected the moving, helping, appeal, tribunal and local program pages. Deadlines and limits now show without opening a row, and 14 more communities can be picked.",
+    revision: 32,
+    changes: [
+      { recordId: "rdsp", kind: "rule", summary: "Spelled out who can open a plan for an adult, and when that rule ends." },
+      { recordId: "sk-said", kind: "application", summary: "Now shows both published review time limits." },
+      { recordId: "sylvan-lake-link-card", kind: "rule", summary: "Your income answer no longer settles the program's own limit." },
+      { recordId: "whitby-access-program", kind: "rule", summary: "Shows the full and partial help limits separately." },
+      { recordId: "guelph-affordable-bus-pass", kind: "rule", summary: "Shows the free and paid levels separately." },
+      { recordId: "thunder-bay-affordable-access", kind: "rule", summary: "Shows the recreation credit and bus pass rules separately." },
+      { recordId: "slave-lake-leap", kind: "rule", summary: "Corrected when unused credit expires, and added the MD of Lesser Slave River." },
+      { recordId: "edmundston-pro-kids", kind: "rule", summary: "Corrected the top of the age range." },
+      { recordId: "saint-john-pro-kids", kind: "rule", summary: "Corrected the top of the age range." },
+      { recordId: "riverview-access-transit", kind: "rule", summary: "Now asks about a wheelchair or scooter, as the Town does." },
+      { recordId: "charlottetown-pat-and-the-elephant", kind: "rule", summary: "No longer limited to Charlottetown." },
+      { recordId: "levis-transport-adapte", kind: "application", summary: "Clarified which professionals can fill in the form." },
+      { recordId: "montreal-acces-loisirs", kind: "rule", summary: "Clarified the age and student rules." },
+    ],
+  },
   { date: "2026-12-30", text: "Added 109 local programs in 68 communities, read from official pages: recreation fee help, bus passes, accessible transit, property tax relief and snow clearing.",
     revision: 31,
     changes: [

@@ -3,7 +3,7 @@ const { gotoReady, menuGo } = require("./app-ready");
 
 const visible = (page) => page.locator("#headerMenuPanel .header-menu-item:visible").evaluateAll((els) => els.map((el) => el.dataset.nav));
 
-test("the menu opens short, shows one section at a time and forgets it when closed", async ({ page }) => {
+test("the menu opens short, shows one section at a time and forgets it when closed", async ({ page, browserName }) => {
   await gotoReady(page);
   const toggle = page.locator("#headerMenuToggle"), panel = page.locator("#headerMenuPanel");
   await toggle.click();
@@ -16,7 +16,8 @@ test("the menu opens short, shows one section at a time and forgets it when clos
   await page.keyboard.press("Enter");
   await expect(help).toHaveAttribute("aria-expanded", "true");
   await expect(page.getByRole("group", { name: "Get help" })).toBeVisible();
-  await page.keyboard.press("Tab");
+  // Safari moves between buttons with Option+Tab unless full keyboard access is on.
+  await page.keyboard.press(browserName === "webkit" ? "Alt+Tab" : "Tab");
   await expect(panel.locator('[data-nav="appeals"]')).toBeFocused();
   await about.click();
   await expect(help).toHaveAttribute("aria-expanded", "false");
@@ -46,18 +47,25 @@ test("every menu link opens its page, and the footer keeps four links", async ({
   }
 });
 
-test("on a small phone the longest section fits by scrolling, in French too", async ({ page }) => {
-  await page.setViewportSize({ width: 320, height: 480 });
-  await gotoReady(page);
-  await page.locator("#langBtn").click();
-  await page.locator("#headerMenuToggle").click();
-  await page.locator('[aria-controls="menuGroup-about"]').click();
-  await expect(page.getByRole("group", { name: "À propos du site" })).toBeVisible();
-  const box = await page.locator("#headerMenuPanel").evaluate((el) => ({ bottom: el.getBoundingClientRect().bottom, wide: el.scrollWidth - el.clientWidth, page: document.documentElement.scrollWidth }));
-  expect(box.bottom).toBeLessThanOrEqual(480);
-  expect(box.wide).toBeLessThanOrEqual(0);
-  expect(box.page).toBeLessThanOrEqual(320);
-  const last = page.locator('#headerMenuPanel [data-nav="professionals"]');
-  await last.scrollIntoViewIfNeeded();
-  await expect(last).toBeInViewport();
-});
+for (const height of [480, 640]) {
+  test(`at 320 by ${height} every item of the longest section can be reached, in French too`, async ({ page }) => {
+    await page.setViewportSize({ width: 320, height });
+    await gotoReady(page);
+    await page.locator("#langBtn").click();
+    await page.locator("#headerMenuToggle").click();
+    await page.locator('[aria-controls="menuGroup-about"]').click();
+    await expect(page.getByRole("group", { name: "À propos du site" })).toBeVisible();
+    const size = await page.locator("#headerMenuPanel").evaluate((el) => ({ wide: el.scrollWidth - el.clientWidth, page: document.documentElement.scrollWidth }));
+    expect(size.wide).toBeLessThanOrEqual(0);
+    expect(size.page).toBeLessThanOrEqual(320);
+    const last = page.locator('#headerMenuPanel [data-nav="professionals"]');
+    await last.scrollIntoViewIfNeeded();
+    // Measured, not toBeInViewport: WebKit reports 0 for a fixed panel inside the blurred header. The click below hit-tests it.
+    const spot = await last.boundingBox();
+    expect(spot.y).toBeGreaterThanOrEqual(0);
+    expect(spot.y + spot.height).toBeLessThanOrEqual(height);
+    await last.click();
+    await expect(page.locator("#headerMenuPanel")).toBeHidden();
+    await expect(page.locator("#app h1").first()).toBeVisible();
+  });
+}

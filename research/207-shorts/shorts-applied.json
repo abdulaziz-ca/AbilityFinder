@@ -2806,6 +2806,11 @@
     "who": ["you", "program"],
     "reason": "Admission or trip check the wizard does not collect (2026-12-30)"
   },
+  "charlottetownFareArea": {
+    "short": "Check the fare for trips outside Greater Charlottetown",
+    "who": ["you", "program"],
+    "reason": "Living elsewhere in PEI changes the fare, not who can ride (2026-12-30)"
+  },
   "patElephantTripRoute": {
     "short": "Ask the service if it can meet your needs and trip",
     "who": ["you", "program"],
