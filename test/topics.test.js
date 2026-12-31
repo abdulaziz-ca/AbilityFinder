@@ -206,7 +206,7 @@ test("every proposal section says it is not law and promises nothing", () => {
   for (const s of dtc.sections) {
     assert.doesNotMatch(renderSections({ sections: [s] }).replace(/ href="[^"]*"/g, ""), /\bwill\b/i, s.id);
   }
-  assert.match(dtcSection("short").status, /^As of December 29, 2026, Bill C-43 passed second reading/);
+  assert.match(dtcSection("short").status, /^As of December 31, 2026, Bill C-43 passed second reading/);
 });
 
 test("new signers count only after royal assent, with no older start date", () => {

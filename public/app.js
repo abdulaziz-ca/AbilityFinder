@@ -1652,11 +1652,11 @@ const REQS = {
     unmet: "You hold a valid CNIB card.",
   },
   beaumontRecreationInclusionSubsidyRoute: {
-    short: "Check that you cannot afford the fees, or have AISH",
+    short: "Check your household income against the City's limit",
     who: ["you"],
     met: () => false,
     fixed: false,
-    unmet: "This subsidy is for Beaumont residents who cannot afford program fees, including AISH recipients.",
+    unmet: "Your household income must be at or below the City's limit, such as $40,000 for one person.",
   },
   hintonFreedomExpressRoute: {
     short: "Check the physical or cognitive disability rule",
@@ -4455,7 +4455,14 @@ const REQS = {
   moncton: { met: () => answers.city === "Moncton", fixed: true, unmet: "This is a local program for Moncton residents." },
   dieppe: { met: () => answers.city === "Dieppe", fixed: true, unmet: "This is a local program for Dieppe residents." },
   fredericton: { met: () => answers.city === "Fredericton", fixed: true, unmet: "This is a local program for Fredericton residents." },
-  beaumont: { met: () => answers.city === "Beaumont", fixed: true, unmet: "This is a local program for Beaumont residents." },
+  beaumont: {
+    short: "Check that you live in the City's service area",
+    who: ["you"],
+    met: () => answers.city === "Beaumont",
+    // The City also takes people in the Leduc catchment area, with a letter.
+    fixed: () => !!answers.city && !["Leduc", "Other / my town isn't listed"].includes(answers.city),
+    unmet: "This program serves Beaumont and the Leduc catchment area.",
+  },
   brooks: { met: () => ["Brooks", "County of Newell"].includes(answers.city), fixed: true, unmet: "This program serves Brooks and the County of Newell." },
   hinton: { met: () => answers.city === "Hinton", fixed: true, unmet: "This is a local program for Hinton residents." },
   innisfail: { met: () => answers.city === "Innisfail", fixed: true, unmet: "This is a local program for Innisfail residents." },
@@ -4535,6 +4542,14 @@ const REQS = {
   northBattleford: { met: () => answers.city === "North Battleford", fixed: true, unmet: "This is a local program for North Battleford residents." },
   mooseJaw: { met: () => answers.city === "Moose Jaw", fixed: true, unmet: "This is a local program for Moose Jaw residents." },
   princeAlbert: { met: () => answers.city === "Prince Albert", fixed: true, unmet: "This is a local program for Prince Albert residents." },
+  // From January 4, 2027 accessible rides are part of regular transit, so this never rules anyone out.
+  yorktonAccessibleRide: {
+    short: "Check if you need an accessible or door-to-door ride",
+    who: ["you"],
+    met: () => hasFunctionalNeed("transitBarrier"),
+    fixed: false,
+    unmet: "This is for riders who need an accessible vehicle or a door-to-door ride.",
+  },
   yorkton: { met: () => answers.city === "Yorkton", fixed: true, unmet: "This is a local program for Yorkton residents." },
   brantford: { met: () => answers.city === "Brantford", fixed: true, unmet: "This is a local program for Brantford residents." },
   dawsonCreek: { met: () => answers.city === "Dawson Creek", fixed: true, unmet: "This is a local program for Dawson Creek residents." },
@@ -4744,6 +4759,7 @@ function valueParts(b) {
   } else if (v.monthlyMax) {
     head = `Up to ${m(v.monthlyMax)} / month`;
   } else head = v.note || b.amount;
+  if (v.year) head += ` · ${v.year}`;
 
   const subs = [];
   if (v.kind === "taxCredit" && v.note) subs.push(v.note);
@@ -5709,7 +5725,8 @@ function wireHeaderMenu() {
 
   button.addEventListener("click", () => setOpen(panel.hidden));
   panel.addEventListener("click", (event) => {
-    if (event.target.closest(".header-menu-item")) setOpen(false);
+    // If the page did not move focus itself, keep it off the item we are about to hide.
+    if (event.target.closest(".header-menu-item")) setOpen(false, panel.contains(document.activeElement));
   });
   document.addEventListener("keydown", (event) => {
     if (event.key === "Escape" && !panel.hidden) setOpen(false, true);
@@ -6268,7 +6285,7 @@ function renderLandingV2() {
   const compare = `
     <section class="v2-sec v2-compare reveal-v2" aria-labelledby="v2cmp-h">
       <div class="v2-sec-head"><h2 class="v2-h2" id="v2cmp-h">${t("prob.title")}</h2>${pause}</div>
-      <div class="sr-only"><h3>${t("prob.badH")}</h3><ul>${[1, 2, 3, 4].map((i) => `<li>${t("prob.bad" + i)}</li>`).join("")}</ul><h3>${t("prob.goodH")}</h3><ul>${[1, 2, 3, 4].map((i) => `<li>${t("prob.good" + i)}</li>`).join("")}</ul></div>
+      <div class="sr-only"><h3>${t("prob.badH")}</h3><ul>${[1, 2, 3, 4].map((i) => `<li>${t("prob.bad" + i)}</li>`).join("")}</ul><h3>${t("prob.goodH")}</h3><ul>${[1, 2, 3, 4].map((i) => `<li>${t("prob.good" + i)}</li>`).join("")}</ul><h3>${t("l2.plH")} (${t("l2.example")})</h3><ol>${[1, 2, 3].map((i) => `<li>${t(`l2.plWhen${i}`)}: ${t(`l2.cmpP${i}`)}. ${t(`l2.plDo${i}`)}</li>`).join("")}</ol><p>${t("l2.plReady")}</p><ul>${[1, 2, 3].map((i) => `<li>${t(`l2.hg${i}`)}</li>`).join("")}</ul></div>
       <div class="v2-demo v2-cmp" data-step="0" aria-hidden="true">
         <div class="v2-cmp-pane bad">
           <div class="v2-cmp-h"><span>${t("l2.cmpSelfH")}</span><span class="v2-tabcount"><b class="js-tabs">1</b> <span class="js-tabword">${t("l2.cmpTab1")}</span></span></div>
@@ -6975,7 +6992,7 @@ function landingTailHtml() {
         <button class="linklike js-privacy">${t("menu.privacy")}</button>
         <button class="linklike" type="button" data-info-nav="accessibility">${t("footer.accessibility")}</button>
         <button class="linklike js-support">${t("menu.support")}</button>
-        <span class="sf-note">${t("l2.eyebrow")} · Each guide shows when it was last checked · Not government-affiliated</span>
+        <span class="sf-note">${t("l2.eyebrow")} · ${t("footer.checked")}</span>
       </div>
     </footer>
 `;
@@ -7667,7 +7684,7 @@ function renderCoverage() {
       <li>${icon("info")}<span>Programs for one medical condition rather than disability, such as condition-specific drug programs.</span></li>
       <li>${icon("info")}<span>Programs whose rules or amounts are not published, or that change by local office, until we can state them accurately.</span></li>
       <li>${icon("info")}<span>Private, workplace or insurance benefits, and one-off pilots.</span></li>
-      <li>${icon("info")}<span>Some charity grants and community organizations: our <button class="linklike" data-cover-nav="grants">grants</button> and <button class="linklike" data-cover-nav="organizations">organizations</button> lists hold the ones we have checked.</span></li>
+      <li>${icon("info")}<span>Some charity grants and community organizations: our <button class="linklike" data-info-nav="grants">grants</button> and <button class="linklike" data-info-nav="organizations">organizations</button> lists hold the ones we have checked.</span></li>
     </ul>`)}
     ${block("Language", `<p>The menus can switch to French, but program details are in English for now.</p>`)}
     ${block("Where else to look", `<p>211 can point you to local programs: <a href="https://ab.211.ca/" target="_blank" rel="noopener noreferrer" data-ext>Alberta 211</a>, <a href="https://bc.211.ca/" target="_blank" rel="noopener noreferrer" data-ext>BC 211</a>, <a href="https://211ontario.ca" target="_blank" rel="noopener noreferrer" data-ext>211 Ontario</a>${SK_ENABLED ? `, <a href="https://sk.211.ca/" target="_blank" rel="noopener noreferrer" data-ext>211 Saskatchewan</a>` : ""}${MB_ENABLED ? `, <a href="https://mb.211.ca/" target="_blank" rel="noopener noreferrer" data-ext>211 Manitoba</a>` : ""}${NB_ENABLED ? `, <a href="https://nb.211.ca/" target="_blank" rel="noopener noreferrer" data-ext>211 New Brunswick</a>` : ""}${NS_ENABLED ? `, <a href="https://ns.211.ca/" target="_blank" rel="noopener noreferrer" data-ext>211 Nova Scotia</a>` : ""}${PE_ENABLED ? `, <a href="https://pe.211.ca/" target="_blank" rel="noopener noreferrer" data-ext>211 Prince Edward Island</a>` : ""}${NL_ENABLED ? `, <a href="https://nl.211.ca/" target="_blank" rel="noopener noreferrer" data-ext>211 Newfoundland and Labrador</a>` : ""}${QC_ENABLED ? `, <a href="https://www.211qc.ca/" target="_blank" rel="noopener noreferrer" data-ext>211 Quebec</a>` : ""}. Elsewhere in Canada, visit <a href="https://211.ca/" target="_blank" rel="noopener noreferrer" data-ext>211.ca</a>.</p>`)}
@@ -8797,8 +8814,9 @@ function wireTribunal() {
       if (key === "lang") draft.lang = typed;
       else {
         draft.fields[T.fieldKey(id, key, doc)] = fields[key] = typed;
-        const sent = { copyTo: "copySent", moveCopyTo: "moveCopySent" }[key];
-        if (sent) {
+        // Any edit to a paper means the copy already sent is no longer the same paper.
+        const sent = { evidence: "copySent", move: "moveCopySent" }[doc];
+        if (sent && key !== sent && el(sent)) {
           el(sent).checked = false;
           draft.fields[T.fieldKey(id, sent)] = fields[sent] = "";
         }

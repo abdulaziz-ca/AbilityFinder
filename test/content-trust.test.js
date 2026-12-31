@@ -73,18 +73,18 @@ test('French scope follows both province flags and French results match the Engl
 test('changelog is newest-first, has no future dates, and October review count matches the data', () => {
   const ctx = context();
   vm.runInContext(fs.readFileSync('public/changelog.js', 'utf8') + '\nglobalThis.entries = DATA_CHANGELOG;', ctx);
-  assert.equal(ctx.entries[0].date, '2026-12-30');
+  assert.equal(ctx.entries[0].date, '2026-12-31');
   assert.equal(ctx.entries[1].date, '2026-12-30');
-  for (let i = 2; i <= 3; i++) assert.equal(ctx.entries[i].date, '2026-12-30');
-  for (let i = 4; i <= 13; i++) assert.equal(ctx.entries[i].date, '2026-12-29');
-  for (let i = 14; i <= 28; i++) assert.equal(ctx.entries[i].date, '2026-12-28');
-  assert.equal(ctx.entries[29].date, '2026-10-22');
+  for (let i = 2; i <= 4; i++) assert.equal(ctx.entries[i].date, '2026-12-30');
+  for (let i = 5; i <= 14; i++) assert.equal(ctx.entries[i].date, '2026-12-29');
+  for (let i = 15; i <= 29; i++) assert.equal(ctx.entries[i].date, '2026-12-28');
+  assert.equal(ctx.entries[30].date, '2026-10-22');
   // New-page notes have no record revision.
-  assert.deepEqual(Array.from(ctx.entries.slice(0, 26), e => e.revision), [
-    32, 31, 30, 29, 28, undefined, 27, 26, undefined, undefined, 25, 24, 23, undefined, 22, 21, 20, 19, undefined, undefined, undefined, 18, undefined, 17, undefined, 16,
+  assert.deepEqual(Array.from(ctx.entries.slice(0, 27), e => e.revision), [
+    33, 32, 31, 30, 29, 28, undefined, 27, 26, undefined, undefined, 25, 24, 23, undefined, 22, 21, 20, 19, undefined, undefined, undefined, 18, undefined, 17, undefined, 16,
   ]);
   for (let i = 0; i < ctx.entries.length; i++) {
-    assert.ok(ctx.entries[i].date <= '2026-12-30');
+    assert.ok(ctx.entries[i].date <= '2026-12-31');
     if (i) assert.ok(ctx.entries[i-1].date >= ctx.entries[i].date, ctx.entries[i].text);
   }
   // Records first published after the October review carry 2026-10 from their own

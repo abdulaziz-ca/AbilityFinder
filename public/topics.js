@@ -249,7 +249,7 @@
           ["Solidarité sociale : aucun retour accéléré n’est nommé sur les pages lues.", "Revenu de base : vous pouvez demander une réadmission. La condition des 66 mois n’est plus requise. Il faut encore avoir des contraintes sévères de santé et manquer de ressources ce mois-là. Aucune limite de temps n’est indiquée."],
         ], WORK_ROWS_FR),
         more: { summary: "Exemple, couples, travail autonome, aide à l’emploi et téléphone", lines: [
-          "Exemple publié : une personne seule reçoit 1 356 $ par mois et gagne 360 $ par mois. On retire 160 $, puis on ajoute 40 $. La prestation est de 1 236 $ par mois.",
+          "Exemple publié, montants de 2027 : une personne seule reçoit 1 356 $ par mois et gagne 360 $ par mois. On retire 160 $, puis on ajoute 40 $. La prestation est de 1 236 $ par mois.",
           "Revenu de base : chaque adulte d’un couple a son propre montant. Les revenus du conjoint au-delà de 31 854 $ par année (2027) peuvent réduire le montant.",
           "Aucun montant pour les enfants n’est indiqué dans ces règles sur le travail.",
           "Revenu de base : une baisse du revenu annuel de 50 % ou plus, sur au moins 2 mois, peut servir à refaire le calcul.",
@@ -344,7 +344,8 @@
       {
         id: "federal", heading: "Federal benefits", kind: "list",
         items: [
-          "CPP disability: if you return to work and earn over $7,400 before tax in 2026, contact Service Canada.",
+          "CPP disability: if you return to work and earn over $7,600 before tax in 2027, contact Service Canada. The 2026 limit is $7,400.",
+          "CPP disability: earning $21,808.92 or more in 2027 likely ends the benefit.",
           "CPP disability: report school or volunteering of more than 15 hours a week for 4 months or longer.",
           "Work trial: you may be able to get CPP disability for 3 months after returning to regular work.",
           "Automatic reinstatement: if benefits stopped less than 2 years ago. Ask within 1 year of the month you stopped work, volunteering or school because of your disability.",
@@ -369,12 +370,11 @@
           "Alberta: official pages differ on AISH health coverage after earnings end the payment.",
           "Saskatchewan: health coverage after work, self-employment rules and start-up amounts are not published.",
           "Manitoba: no quick way back, and no monthly reporting date for MSPD.",
-          "Quebec: the solidarity amounts page does not state its year. The base income partner limit differs between the page (2027) and the regulation (2026).",
+          "Quebec: the base income partner limit differs between the page (2027) and the regulation (2026).",
           "New Brunswick: the work services page could not be read by us.",
           "Nova Scotia: one government page still shows older exempt amounts. We use the regulation.",
           "Prince Edward Island: health coverage and quick return are not published.",
           "Newfoundland and Labrador: the regulation still shows older amounts than the pilot.",
-          "The CPP disability earnings limit for 2027 is not published.",
         ],
         sources: [PROGRAMS, src("Nova Scotia: employment incentives", "https://novascotia.ca/coms/employment/employment_services/incentives.html"), cpp("CPP disability: while you get it", "receive-benefits.html")],
       },
@@ -1153,7 +1153,7 @@
           "Today’s rules still apply.",
           "You can apply now: the CRA takes applications at any time of the year.",
         ],
-        status: "As of December 29, 2026, Bill C-43 passed second reading in the House on December 7 and is being studied by a committee. It still needs to pass the House and the Senate and get royal assent.",
+        status: "As of December 31, 2026, Bill C-43 passed second reading in the House on December 7 and is being studied by a committee. It still needs to pass the House and the Senate and get royal assent.",
         sources: [C43_STATUS, C43_TEXT, ind("CRA: how the CRA reviews your application", `${DTC_PAGES}/cra-review-dtc.html`)],
       },
       {

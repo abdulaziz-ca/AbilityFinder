@@ -64,6 +64,26 @@ test("switching papers keeps shared fields; reload restores; Clear wipes; nothin
   expect(requests.join(" ")).not.toContain("privateMarker");
 });
 
+test("private notes stay out of papers, and an edit undoes the sent tick", async ({ page }) => {
+  await open(page, "odsp");
+  await page.locator("#trib-doc").selectOption("notes");
+  await page.locator("#trib-badDay").fill("privateMarker");
+  await page.locator("#trib-r1").fill("privateMarker");
+  await expect(page.locator(preview)).toContainText("privateMarker");
+  for (const doc of ["reasons", "evidence", "move"]) {
+    await page.locator("#trib-doc").selectOption(doc);
+    await expect(page.locator(preview)).not.toContainText("privateMarker");
+  }
+  await page.locator("#trib-doc").selectOption("evidence");
+  await page.locator("#trib-docs").fill("Doctor letter");
+  await page.locator("#trib-copyTo").fill("The DAU");
+  await page.locator("#trib-copySent").check();
+  await expect(page.locator("#trib-reminder")).toBeHidden();
+  await page.locator("#trib-docs").fill("Doctor letter and a new report");
+  await expect(page.locator("#trib-copySent")).not.toBeChecked();
+  await expect(page.locator("#trib-reminder")).toBeVisible();
+});
+
 test("access ticks, missing-field focus and French for Québec", async ({ page }) => {
   await open(page, "cpp-disability");
   await page.locator("#trib-doc").selectOption("access");

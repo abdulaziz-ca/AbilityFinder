@@ -3,7 +3,7 @@
 // Sources of truth: public/data.js (BENEFITS.applyUrl/.source, HELP_ORGS),
 // public/grants-data.js (GRANTS_DIRECTORY), public/orgs-data.js (ORGS_DIRECTORY)
 //
-// 749 links. The monitor checks a bounded rotating batch every
+// 750 links. The monitor checks a bounded rotating batch every
 // three hours, so this catalog can grow past the Workers FREE plan's 50
 // external-subrequest per-invocation limit without dropping coverage.
 // 4 dynamic (function) URLs are skipped — they depend on the
@@ -1396,8 +1396,13 @@ export const LINKS = [
     "kind": "apply"
   },
   {
-    "url": "https://www.yorkton.ca/living-in-yorkton/transit/",
+    "url": "https://shapeyourcity.yorkton.ca/yorkton-transit",
     "label": "Yorkton Access Transit — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://www.yorkton.ca/living-in-yorkton/transit/",
+    "label": "Yorkton Discounted Monthly Transit Pass — apply",
     "kind": "apply"
   },
   {

@@ -200,8 +200,9 @@ test.describe("eligibility oracle", () => {
     // 279/294 since 2026-12-30 (v278): 39 local programs moved to "one check away" after review,
     // because a rough low-income or transit answer does not settle the program's own rule.
     // 318/255 on 2026-12-30: 109 local programs added (43 ready, 66 almost).
-    expect(results.filter(r => r.status === "ready")).toHaveLength(279);
-    expect(results.filter(r => r.status === "almost")).toHaveLength(294);
+    // 277/296 on 2026-12-31: Guelph and Thunder Bay transit approve each rider themselves.
+    expect(results.filter(r => r.status === "ready")).toHaveLength(277);
+    expect(results.filter(r => r.status === "almost")).toHaveLength(296);
   });
 
   test("every program's best-case persona lands on its specified outcome", async ({ page }) => {

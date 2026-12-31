@@ -352,7 +352,16 @@ const GATES = {
   moncton: municipality("Moncton", "NB"),
   dieppe: municipality("Dieppe", "NB"),
   fredericton: municipality("Fredericton", "NB"),
-  beaumont: municipality("Beaumont", "AB", "Didsbury"),
+  // The City also takes people in the Leduc catchment area, with a letter.
+  beaumont: {
+    ...municipality("Beaumont", "AB", "Didsbury"),
+    violations: [
+      ...municipality("Beaumont", "AB", "Didsbury").violations,
+      { name: "Leduc: may be in the catchment area", fragment: { set: { city: "Leduc" } }, expect: "almost" },
+      { name: "city unasked", fragment: { set: { city: null } }, expect: "almost" },
+      { name: "unlisted city", fragment: { set: { city: "Other / my town isn't listed" } }, expect: "almost" },
+    ],
+  },
   brooks: municipality("Brooks", "AB", "Didsbury"),
   hinton: municipality("Hinton", "AB", "Didsbury"),
   innisfail: municipality("Innisfail", "AB", "Didsbury"),
@@ -1921,6 +1930,11 @@ const GATES = {
   dailyLivingLimit: needGate("dailyLiving"),
   equipmentNeed: needGate("equipment"),
   transitBarrier: needGate("transitBarrier"),
+  // Accessible rides are part of Yorkton's regular transit from January 4, 2027.
+  yorktonAccessibleRide: {
+    ...needGate("transitBarrier"),
+    violations: needGate("transitBarrier").violations.map(v => ({ ...v, expect: "almost" })),
+  },
   medicalTravelNeed: needGate("medicalTravel"),
   nutritionNeed: needGate("nutrition"),
   // Snapshot corrections 2026-10-15: absent answers leave alternative routes open.
@@ -2335,7 +2349,7 @@ const PROGRAM_BEST_CASE = {
   "guelph-affordable-bus-pass":                   "almost",
   "guelph-fee-assistance-recreation":             "almost",
   "guelph-pal-leisure-access-cards":              "almost",
-  "guelph-mobility-services":                     "ready",
+  "guelph-mobility-services":                     "almost",
   "guelph-property-tax-deferral":                 "almost",
   "north-bay-parabus":                            "almost",
   "north-bay-disability-transit-pass":            "almost",
@@ -2343,7 +2357,7 @@ const PROGRAM_BEST_CASE = {
   "sault-ste-marie-parabus":                      "almost",
   "sault-ste-marie-property-tax-deferral":        "almost",
   "thunder-bay-affordable-access":                "almost",
-  "thunder-bay-lift-plus":                        "ready",
+  "thunder-bay-lift-plus":                        "almost",
   "thunder-bay-discount-lift-pass":               "almost",
   "thunder-bay-tax-water-credit":                 "almost",
   "timmins-paratransit":                          "almost",

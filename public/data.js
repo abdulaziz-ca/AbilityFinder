@@ -558,8 +558,8 @@ const BENEFIT_VALUES = {
   "mb-eia": { kind: "grant", note: "Monthly money for basic needs for people in financial need, including people with disabilities." },
   "mb-supports-persons-disabilities": { kind: "grant", note: "Provincial support for people with severe and prolonged disabilities; no amounts published on these pages." },
   "swift-current-access-transit": { kind: "access", note: "accessible transit; $3.00 per one-way trip" },
-  "yorkton-discounted-monthly-pass": { kind: "discount", note: "The discounted pass costs $27.50 a month, not the adult price of $90.00." },
-  "yorkton-access-transit": { kind: "access", note: "Door-to-door rides for people with disabilities who cannot use regular transit." },
+  "yorkton-discounted-monthly-pass": { kind: "discount", note: "In 2026 the discounted pass costs $27.50 a month, not the adult price of $90.00." },
+  "yorkton-access-transit": { kind: "access", note: "Shared rides you book, with door-to-door service if you need it." },
   "saskatoon-accessible-parking-permit-subsidy": { kind: "discount", note: "The yearly permit costs $50 plus GST instead of $100 plus GST." },
   "prince-albert-access-transit": { kind: "access", note: "Door-to-door rides for people who cannot use public transit." },
   "moose-jaw-paratransit": { kind: "access", note: "Door-to-door accessible rides for people who cannot use regular transit." },
@@ -719,11 +719,11 @@ const BENEFIT_VALUES = {
     note: "July 2026–June 2027 maximum; excludes the separate conditional $150 supplement" },
   "child-disability-benefit": { kind: "cash", annualMax: 3480, monthlyMax: 290 },
   "cpp-childrens-benefit": { kind: "cash", excludeFromEstimate: true,
-    note: "$307.81 per month per child in 2026, or $153.91 for a part-time student aged 18 to 25" },
+    note: "$316.12 per month per child in 2027, or $158.06 for a part-time student aged 18 to 25" },
   rdsp: { kind: "grant", annualMax: 4500, lifetimeMax: 90000,
     note: "in government grants & bonds; repayment rules apply" },
   "cwb-disability": { kind: "cash", annualMax: 843, note: "refundable top-up on your tax return" },
-  "cpp-disability": { kind: "cash", monthlyMax: 1741.2, annualMax: 20894.4 },
+  "cpp-disability": { kind: "cash", monthlyMax: 1810.76, annualMax: 21729.12, year: 2027 },
   "csg-disability": { kind: "grant", annualMax: 2800 },
   "csg-dse": { kind: "grant", annualMax: 20000 },
   "canadian-dental-care-plan": { kind: "coverage", excludeFromEstimate: true,
@@ -1359,7 +1359,7 @@ const BENEFIT_META = {
   "mb-supports-persons-disabilities": { difficulty: 3, effort: "Check eligibility, then follow the apply steps for your situation.", wait: "Not published" },
   "swift-current-access-transit": { difficulty: 1, effort: "Phone to arrange a trip", wait: "Not published" },
   "yorkton-discounted-monthly-pass": { difficulty: 2, effort: "Buy the pass in person at City Hall.", wait: "Not published" },
-  "yorkton-access-transit": { difficulty: 3, effort: "Register in advance through SaskAbilities.", wait: "Not published" },
+  "yorkton-access-transit": { difficulty: 3, effort: "Set up a transit account and list your needs.", wait: "Not published" },
   "saskatoon-accessible-parking-permit-subsidy": { difficulty: 3, effort: "Apply for the subsidy first, then buy the permit at City Hall.", wait: "Not published" },
   "prince-albert-access-transit": { difficulty: 3, effort: "Contact the Community Service Centre and book each ride ahead.", wait: "Not published" },
   "moose-jaw-paratransit": { difficulty: 3, effort: "Fill in a form and mail or email it, then wait for a decision.", wait: "Within 21 days of a completed application", followUp: { days: 21, receipt: true } },
@@ -4613,13 +4613,14 @@ const BENEFITS = [
         lead: "Savings for people approved for the DTC. Canada may pay grants and bonds depending on family income and contributions. Grants can match deposits until December 31 of the year the beneficiary turns 49. Bonds can be paid through that year.",
         items: [
           // CRA RC4460, read 2026-12-30. Keep these conditions together before the five-item cutoff.
-          "Until December 31, 2026, a family member may open an adult’s plan only if no one is legally authorized to act for them.",
+          "Ends December 31, 2026: a family member may open an adult’s plan only if no one is legally authorized to act for them.",
           "After reasonable inquiry, the issuer must doubt the adult’s ability to enter the plan contract.",
           "Only a parent, blood or adopted sibling, spouse or common-law partner can use this rule.",
           "Spouses and partners living apart because their relationship broke down cannot use it.",
           "An existing RDSP rules this out unless its holder is a qualifying family member who took over as successor holder.",
           "Bill C-43 would make the rule permanent from January 1, 2027.", // parl.ca/legisinfo/en/bill/45-1/c-43
-          "It was not law on December 30, 2026, so check with the bank.",
+          "It was not law on December 31, 2026.",
+          "From January 1, 2027, this needs a new law, so ask the bank if one has passed.",
           "Grants and bonds follow a different, earlier deadline than contributions.",
           "Bonds are for people with lower incomes.",
           "A beneficiary's RDSP can receive a grant on contributions made until December 31 of the year in which the beneficiary turns 49.",
@@ -4688,7 +4689,7 @@ const BENEFITS = [
     name: "CPP Disability Benefit",
     level: "Federal",
     category: "Money",
-    amount: "For 2026, up to $1,741.20 a month, based on your CPP contributions",
+    amount: "For 2027, up to $1,810.76 a month, based on your CPP contributions",
     summary:
       "A monthly payment if a severe, long-term disability stops you from working and you've paid into CPP.",
     requires: ["workingAge", "cppContrib", "unableToWork"],
@@ -4717,11 +4718,12 @@ const BENEFITS = [
         "'Severe and prolonged' is a high bar. Describe your worst days honestly, not your best.",
         "Apply as soon as you stop being able to work. There can be back-pay.",
         "Usually you need contributions in four of the six years before disability stopped you working. Three of those six may be enough if you contributed for at least 25 years.",
-        "For 2026, the basic amount is $610.46 a month. Your contributions affect the total.",
+        "For 2027, the basic amount is $626.94 a month. Your contributions affect the total.",
         "Service Canada pays your health professional up to $175 for the medical form. You pay any extra.",
         "If you recently turned 65, you may still get a back payment.",
         "If your disability began on or after your CPP pension started, you may be eligible for a post-retirement disability benefit before 65. Service Canada checks this when you apply.",
-        "In 2026, contact Service Canada if you return to work and earn over $7,400 before tax.",
+        "Contact Service Canada if you return to work and earn over $7,600 before tax in 2027. The 2026 limit is $7,400.",
+        "Earning $21,808.92 or more in 2027 likely ends the benefit.",
         "Benefits stopped under 2 years ago and you had to stop work again? Ask about automatic reinstatement."
       ],
       time: "Around 120 days for a decision.",
@@ -4733,7 +4735,7 @@ const BENEFITS = [
     name: "CPP Children's Benefit",
     level: "Federal",
     category: "Money (for parents)",
-    amount: "$307.81 / month per child in 2026 ($153.91 for a part-time student 18-25)",
+    amount: "$316.12 / month per child in 2027 ($158.06 for a part-time student 18-25)",
     summary:
       "A monthly payment for the dependent child of someone getting a CPP disability benefit. The disability is the parent's, not the child's. The child does not need to have a disability at all. A child can be paid a maximum of two children's benefits.",
     requires: ["cppDisabilityContributorLink"],
@@ -4756,8 +4758,8 @@ const BENEFITS = [
       "https://www.canada.ca/en/services/benefits/publicpensions/cpp/cpp-childrens-benefit.html",
     detail: {
       about:
-        "The CPP children's benefit is a monthly payment to the dependent child of a disabled or deceased CPP contributor. The disabled contributor's child's benefit is for a child of someone receiving a CPP disability benefit or a post-retirement disability benefit. The amount is a flat rate that is adjusted annually: for benefits beginning in January 2026 it is $307.81 a month for a child under 18 and for a full-time student aged 18 to 25, and $153.91 a month for a part-time student aged 18 to 25. A child can be paid a maximum of two children's benefits. For a child under 18 the benefit is paid on behalf of the child to the disabled contributor when the child lives with them and they have decision-making responsibility. Otherwise the person or agency with decision-making responsibility may receive it. Students aged 18 to 25 apply for and are paid the benefit themselves.",
-      aboutList: { lead: "The CPP children's benefit is a monthly payment to the dependent child of a disabled or deceased CPP contributor.", items: ["The disabled contributor's child's benefit is for a child of someone receiving a CPP disability benefit or a post-retirement disability benefit.", "The amount is a flat rate that is adjusted annually: for benefits beginning in January 2026 it is $307.81 a month for a child under 18 and for a full-time student aged 18 to 25, and $153.91 a month for a part-time student aged 18 to 25.", "A child can be paid a maximum of two children's benefits.", "For a child under 18 the benefit is paid on behalf of the child to the disabled contributor when the child lives with them and they have decision-making responsibility. Otherwise the person or agency with decision-making responsibility may receive it.", "Students aged 18 to 25 apply for and are paid the benefit themselves."] },
+        "The CPP children's benefit is a monthly payment to the dependent child of a disabled or deceased CPP contributor. The disabled contributor's child's benefit is for a child of someone receiving a CPP disability benefit or a post-retirement disability benefit. The amount is a flat rate that is adjusted annually: for 2027 it is $316.12 a month for a child under 18 and for a full-time student aged 18 to 25, and $158.06 a month for a part-time student aged 18 to 25. A child can be paid a maximum of two children's benefits. For a child under 18 the benefit is paid on behalf of the child to the disabled contributor when the child lives with them and they have decision-making responsibility. Otherwise the person or agency with decision-making responsibility may receive it. Students aged 18 to 25 apply for and are paid the benefit themselves.",
+      aboutList: { lead: "The CPP children's benefit is a monthly payment to the dependent child of a disabled or deceased CPP contributor.", items: ["The disabled contributor's child's benefit is for a child of someone receiving a CPP disability benefit or a post-retirement disability benefit.", "The amount is a flat rate that is adjusted annually: for 2027 it is $316.12 a month for a child under 18 and for a full-time student aged 18 to 25, and $158.06 a month for a part-time student aged 18 to 25.", "A child can be paid a maximum of two children's benefits.", "For a child under 18 the benefit is paid on behalf of the child to the disabled contributor when the child lives with them and they have decision-making responsibility. Otherwise the person or agency with decision-making responsibility may receive it.", "Students aged 18 to 25 apply for and are paid the benefit themselves."] },
       steps: [
         "Apply as soon as the parent or guardian applies for a CPP disability benefit — you do not have to wait for that benefit to be approved",
         "For a child under 18, sign in to My Service Canada Account and select \"Apply for Canada Pension Plan disability benefits\" to complete the online application, or apply by mail",
@@ -4774,7 +4776,7 @@ const BENEFITS = [
         "The child does not need to have a disability. This benefit is paid because of the parent's disability. This is easy to miss when you look for children's supports.",
         "A student aged 18 to 25, full-time or part-time, can apply and renew online through My Service Canada Account (upload proof of enrolment or the signed ISP1402). They can also apply by mail with the paper ISP1402.",
         "The benefit is paid during normal school vacation periods. It stops if the school attendance form is not sent in when the student returns to school.",
-        "A part-time student gets half the flat rate: $153.91 a month in 2026 rather than $307.81.",
+        "A part-time student gets half the flat rate: $158.06 a month in 2027 rather than $316.12.",
         "A child under 18 may apply directly if they live independently and can manage their benefits and affairs without help."
       ],
       time:
@@ -14526,43 +14528,47 @@ const BENEFITS = [
     "name": "Yorkton Access Transit",
     "level": "Yorkton",
     "category": "Transit",
-    "amount": "Shared door-to-door rides",
-    "summary": "A shared door-to-door ride service for people with disabilities who cannot use regular public transportation. SaskAbilities runs it in Yorkton.",
-    "note": "You must register ahead of time. The page does not give Access Transit fares. Yorkton transit is due to change in January 2027.",
+    "amount": "Shared rides, door to door if you need it",
+    "summary": "From January 4, 2027, Yorkton runs regular and accessible transit as one service. You book a ride, and door-to-door service continues for riders who need it.",
+    "note": "Through January 3, 2027, you must register ahead with SaskAbilities: 306-621-6580. From January 4, you no longer apply for eligibility. The new fares are not on the pages we read.",
     "requires": [
       "sk",
       "yorkton",
-      "transitBarrier"
+      "yorktonAccessibleRide"
     ],
     "eligibility": {
       "mode": "all",
       "items": [
-        "You have a disability",
-        "You cannot use regular public transportation",
-        "You register in advance"
-      ]
+        "You need accessible or door-to-door transit in Yorkton"
+      ],
+      "note": "This can be because of a disability, a mobility need or another approved accessibility need."
     },
-    "applyText": "See Access Transit",
-    "applyUrl": "https://www.yorkton.ca/living-in-yorkton/transit/",
-    "source": "https://www.yorkton.ca/living-in-yorkton/transit/",
+    "applyText": "See the new transit service",
+    "applyUrl": "https://shapeyourcity.yorkton.ca/yorkton-transit",
+    "source": "https://shapeyourcity.yorkton.ca/yorkton-transit",
     "detail": {
       "aboutList": {
-        "lead": "The City offers this service with SaskAbilities.",
+        "lead": "How the service works from January 4, 2027:",
         "items": [
-          "It helps you travel safely and independently within Yorkton."
+          "Book with the Blaise Transit app, online or by phone.",
+          "Book up to 7 days ahead, or as late as 15 minutes before pickup.",
+          "You may share the vehicle with other riders."
         ]
       },
       "steps": [
-        "Call or email SaskAbilities to ask how to register",
-        "Register before your first ride"
+        "Set up your new transit account. Call 306-786-1754 if you need help",
+        "List what you need: a wheelchair-accessible vehicle, door-to-door service or space for a mobility device",
+        "Book your ride"
       ],
       "documents": [
-        "The page does not list documents. Ask SaskAbilities."
+        "The page does not list documents. Ask Yorkton Transit."
       ],
       "tips": [
-        "The new service planned for January 2027 will combine regular and accessible transit."
+        "You do not need a smartphone. You can book by phone.",
+        "Book early for busy times.",
+        "You can also email transit@yorkton.ca."
       ],
-      "phone": "306-621-6580"
+      "phone": "306-786-1754"
     }
   },
   {
@@ -14570,9 +14576,9 @@ const BENEFITS = [
     "name": "Yorkton Discounted Monthly Transit Pass",
     "level": "Yorkton",
     "category": "Transit",
-    "amount": "$27.50 monthly pass",
+    "amount": "$27.50 monthly pass (2026 price)",
     "summary": "A discounted Yorkton monthly bus pass for people in provincially sponsored social assistance programs. You buy it at City Hall.",
-    "note": "The page does not name the programs or say what proof to bring. Ask City Hall.",
+    "note": "$27.50 is the 2026 price. New transit starts January 4, 2027, and the page does not give new prices. It does not name the programs or the proof to bring. Ask City Hall.",
     "requires": [
       "sk",
       "yorkton",
@@ -14597,13 +14603,14 @@ const BENEFITS = [
       },
       "steps": [
         "Ask City Hall which programs and proof they accept",
+        "Before you buy, ask if the discount continues after January 4, 2027",
         "Buy the pass at City Hall"
       ],
       "documents": [
         "The page does not list documents. Ask City Hall."
       ],
       "tips": [
-        "Transit runs Monday to Friday, 8 a.m. to 7 p.m. Hours may change on statutory holidays."
+        "From January 4, 2027 you book rides instead of waiting at a fixed route. For help, call 306-786-1754."
       ]
     }
   },
@@ -16891,7 +16898,7 @@ const BENEFITS = [
     "category": "Recreation",
     "amount": "$150 per person a year, or free access with AISH",
     "summary": "Beaumont may help pay City recreation and culture fees if you cannot afford them. The general subsidy is $150 per person a year, and AISH (Assured Income for the Severely Handicapped) applicants get free access to applicable programs.",
-    "note": "The 2026 program is full. Applications reopen in January 2027. Money is first come, first served, depends on the City budget, and must be used by December 31 of that year.",
+    "note": "Apply from January 1 for January to June, or from July 1 for July to December. You can use only one intake a year. Applications close when the money runs out.",
     "requires": [
       "ab",
       "beaumont",
@@ -16900,10 +16907,10 @@ const BENEFITS = [
     "eligibility": {
       "mode": "all",
       "items": [
-        "You live in Beaumont",
-        "You cannot afford the programs, or you apply as an AISH recipient"
+        "You live in Beaumont or the Leduc catchment area",
+        "Your total household income is at or below the City's limit: $40,000 for 1 person, $55,000 for 2, $60,000 for 3 and $65,000 for 4"
       ],
-      "note": "Apply again every year; the City decides, and the page gives no income limit."
+      "note": "For 5 people the limit is $70,000, then $5,000 more for each extra person."
     },
     "applyText": "View the subsidy",
     "applyUrl": "https://www.beaumont.ab.ca/recreation-activities/subsidies/",
@@ -16912,19 +16919,25 @@ const BENEFITS = [
       "aboutList": {
         "lead": "Help with fees for City-run recreation and culture programs.",
         "items": [
-          "General application: $150 per person, per calendar year",
-          "AISH application: free access to applicable programs and services",
+          "General application: $150 for you, plus $150 for an approved spouse and each dependent child, once a year",
+          "AISH application: free access for you, and possibly $150 for a spouse or dependent child",
+          "Use it for memberships, punch passes, registered programs and child-minding",
           "Beaumont families can also borrow a recreation centre membership from the library for one week"
         ]
       },
       "steps": [
-        "Wait until applications reopen in January 2027",
-        "Fill out the application form",
-        "Use the money by December 31 of the same year"
+        "Apply online from January 1 or from July 1",
+        "Send proof of your income and where you live",
+        "Use January money by June 30, or July money by December 31"
       ],
-      "documents": [],
+      "documents": [
+        "Proof you live in Beaumont, or a letter confirming you live in the Leduc catchment area",
+        "Latest CRA notice of assessment (line 15000) for each adult, or the 2 latest pay stubs from every job"
+      ],
       "tips": [
-        "Apply early in the year. Money is first come, first served."
+        "If you get January money, you cannot apply again in July of that year.",
+        "No tax return yet? The City may accept 2 months of pay stubs or bank statements.",
+        "Questions? Call 780-328-9926."
       ]
     }
   },
@@ -19203,7 +19216,7 @@ const BENEFITS = [
         ]
       },
       "steps": [
-        "Wait for the application period, January 1 to April 30.",
+        "Apply between January 1 and April 30.",
         "Fill in the Tax Grant Application online or at City Hall.",
         "Contact Taxation Services with questions."
       ],
@@ -19906,7 +19919,8 @@ const BENEFITS = [
     "requires": [
       "on",
       "guelphTrip",
-      "transitBarrier"
+      "transitBarrier",
+      "adaptedTransitAdmission"
     ],
     "eligibility": {
       "mode": "any",
@@ -20277,7 +20291,8 @@ const BENEFITS = [
     "requires": [
       "on",
       "thunderBayTrip",
-      "transitBarrier"
+      "transitBarrier",
+      "adaptedTransitAdmission"
     ],
     "eligibility": {
       "mode": "any",
@@ -27202,7 +27217,7 @@ const BENEFITS = [
     "level": "Quebec",
     "lang": "fr",
     "category": "Income support",
-    "amount": "Adulte seul en 2026 : 1 215 $ par mois plus un ajustement de 103 $ (1 318 $ au total)",
+    "amount": "Adulte seul en 2027 : 1 253 $ par mois plus un ajustement de 103 $ (1 356 $ au total)",
     "summary": "Aide financière mensuelle pour vos besoins de base, destinée aux ménages à faible revenu dont un adulte a des contraintes de santé sévères.",
     "note": "Un agent ou une agente d'aide financière détermine votre admissibilité selon votre situation et vos besoins.",
     "requires": [
@@ -27246,7 +27261,7 @@ const BENEFITS = [
         "Appel sans frais : 1 877 767-8773.",
         "Les montants officiels sont sur la page Montants et dates de versement des prestations.",
         "Travail (règlement à jour en 2026) : 200 $ par mois sont exclus pour un adulte seul, 300 $ pour deux adultes.",
-        "La page officielle lue en décembre 2026 affiche 1 253 $ + 103 $ pour un adulte seul, sans préciser l’année."
+        "Deux adultes en 2027 : 1 873 $ par mois plus un ajustement de 118 $ (1 991 $ au total)."
       ],
       "phone": "514 873-4000"
     }
@@ -27257,7 +27272,7 @@ const BENEFITS = [
     "level": "Quebec",
     "lang": "fr",
     "category": "Income support",
-    "amount": "845 $ par mois pour un adulte seul (800 $ de base plus un ajustement de 45 $), ou 1 283 $ pour deux adultes",
+    "amount": "En 2027 : 870 $ par mois pour un adulte seul (825 $ de base plus un ajustement de 45 $), ou 1 322 $ pour deux adultes",
     "summary": "Aide financière mensuelle pour vos besoins de base quand vos ressources sont limitées; un montant s'ajoute en cas de contraintes temporaires de santé.",
     "note": "Si vous avez des contraintes de santé qui vous empêchent de travailler pour une période limitée, votre prestation pourrait augmenter.",
     "requires": [
@@ -27295,11 +27310,11 @@ const BENEFITS = [
       ],
       "tips": [
         "Ligne téléphonique : de 8 h 30 à 16 h 30 du lundi au vendredi, sauf le mercredi (10 h à 16 h 30).",
-        "Montants mensuels de l'année en cours : adulte sans contraintes de santé 845 $, avec contraintes 1 014 $.",
-        "Deux adultes : 1 283 $ sans contraintes de santé, 1 574 $ avec contraintes, 1 452 $ si un seul en a.",
+        "Montants mensuels en 2027 : adulte sans contraintes de santé 870 $, avec contraintes 1 044 $.",
+        "Deux adultes : 1 322 $ sans contraintes de santé, 1 622 $ avec contraintes, 1 496 $ si un seul en a.",
         "La prestation inclut un ajustement de 45 $ par mois sur la prestation de base.",
-        "L'allocation pour contraintes de santé est de 169 $ par mois (291 $ pour deux adultes avec contraintes).",
-        "Conjoint d'étudiant : prestation de base de 220 $ par mois, plus les ajustements.",
+        "L'allocation pour contraintes de santé est de 174 $ par mois (300 $ pour deux adultes avec contraintes).",
+        "Conjoint d'étudiant : prestation de base de 227 $ par mois, plus les ajustements.",
         "Revenu de travail permis sans réduction : 200 $ pour un adulte seul, 300 $ pour deux adultes.",
         "Au-delà, 25 % de la somme qui dépasse s'ajoute si vous recevez au moins 1 $ de prestation.",
         "Hébergement en établissement : consultez le site de la RAMQ pour le montant.",
@@ -30784,7 +30799,7 @@ const BENEFIT_STATUS = {
 };
 
 const BENEFIT_VERIFIED = {
-  "beaumont-recreation-inclusion-subsidy": "2026-12", // read 2026-12-30 on the official page (research/2026-12-communities)
+  "beaumont-recreation-inclusion-subsidy": "2026-12", // official page read 2026-12-31 (beaumont.ab.ca, 2027 intakes)
   "brooks-recreation-fee-assistance": "2026-12", // read 2026-12-30 on the official page (research/2026-12-communities)
   "hinton-freedom-express": "2026-12", // read 2026-12-30 on the official page (research/2026-12-communities)
   "hinton-low-income-recreation-access": "2026-12", // read 2026-12-30 on the official page (research/2026-12-communities)
@@ -30955,8 +30970,8 @@ const BENEFIT_VERIFIED = {
   "qc-reussir": "2026-10", // new 2026-10-17 from the official page (research/2026-10-prov-sweep/snapshots)
   "qc-objectif-emploi": "2026-10", // new 2026-10-17 from the official page (research/2026-10-prov-sweep/snapshots)
   "qc-revenu-base": "2026-10", // new 2026-10-17 from the official page (research/2026-10-prov-sweep/snapshots)
-  "qc-aide-sociale": "2026-10", // new 2026-10-17 from the official page (research/2026-10-prov-sweep/snapshots)
-  "qc-solidarite-sociale": "2026-10", // new 2026-10-17 from the official page (research/2026-10-prov-sweep/snapshots)
+  "qc-aide-sociale": "2026-12", // official page read 2026-12-31 (Quebec.ca amounts page and the Finance ministry's 3.15% indexation notice)
+  "qc-solidarite-sociale": "2026-12", // official page read 2026-12-31 (Quebec.ca amounts page and the Finance ministry's 3.15% indexation notice)
   "nl-caregiver-benefit": "2026-10", // new 2026-10-17 from the official page (research/2026-10-prov-sweep/snapshots)
   "nl-dental-programs": "2026-10", // new 2026-10-17 from the official page (research/2026-10-prov-sweep/snapshots)
   "nl-moving-into-workforce": "2026-10", // new 2026-10-17 from the official page (research/2026-10-prov-sweep/snapshots)
@@ -31104,8 +31119,8 @@ const BENEFIT_VERIFIED = {
   "mb-eia": "2026-10", // new 2026-10-17 from the official page (research/2026-10-prov-sweep/snapshots)
   "mb-supports-persons-disabilities": "2026-10", // new 2026-10-17 from the official page (research/2026-10-prov-sweep/snapshots)
   "swift-current-access-transit": "2026-10", // new 2026-10-17 from the official page (research/2026-10-saskatchewan/city-snapshots)
-  "yorkton-discounted-monthly-pass": "2026-10", // new 2026-10-17 from the official page (research/2026-10-saskatchewan/city-snapshots)
-  "yorkton-access-transit": "2026-10", // new 2026-10-17 from the official page (research/2026-10-saskatchewan/city-snapshots)
+  "yorkton-discounted-monthly-pass": "2026-12", // official page read 2026-12-31 (yorkton.ca)
+  "yorkton-access-transit": "2026-12", // official page read 2026-12-31 (shapeyourcity.yorkton.ca)
   "saskatoon-accessible-parking-permit-subsidy": "2026-10", // new 2026-10-17 from the official page (research/2026-10-saskatchewan/city-snapshots)
   "prince-albert-access-transit": "2026-10", // new 2026-10-17 from the official page (research/2026-10-saskatchewan/city-snapshots)
   "moose-jaw-paratransit": "2026-10", // new 2026-10-17 from the official page (research/2026-10-saskatchewan/city-snapshots)
@@ -31273,8 +31288,8 @@ const BENEFIT_VERIFIED = {
   "canadian-dental-care-plan": "2026-10", // re-verified 2026-10-19 (full audit; canada.ca pages read in the browser pane)
   "cdb-adult": "2026-10", // re-verified 2026-10-19 (full audit; canada.ca pages read in the browser pane)
   "child-disability-benefit": "2026-10", // re-verified 2026-10-19 (full audit; canada.ca pages read in the browser pane)
-  "cpp-childrens-benefit": "2026-10", // re-verified 2026-10-19 (full audit; canada.ca pages read in the browser pane)
-  "cpp-disability": "2026-10", // re-verified 2026-10-19 (full audit; canada.ca pages read in the browser pane)
+  "cpp-childrens-benefit": "2026-12", // official page read 2026-12-31 (canada.ca, 2027 amounts)
+  "cpp-disability": "2026-12", // official page read 2026-12-31 (canada.ca, 2027 amounts)
   "cwb-disability": "2026-10", // re-verified 2026-10-19 (full audit; canada.ca pages read in the browser pane)
   "disability-supports-deduction": "2026-10", // re-verified 2026-10-19 (full audit; canada.ca pages read in the browser pane)
   "dtc": "2026-10", // re-verified 2026-10-19 (full audit; canada.ca pages read in the browser pane)
@@ -31282,7 +31297,7 @@ const BENEFIT_VERIFIED = {
   "medical-expense-tax-credit": "2026-10", // re-verified 2026-10-19 (full audit; canada.ca pages read in the browser pane)
   "multigenerational-home-renovation-tax-credit": "2026-10", // re-verified 2026-10-19 (full audit; canada.ca pages read in the browser pane)
   "rdsp": "2026-10", // re-verified 2026-10-19 (full audit; canada.ca pages read in the browser pane)
-  "london-ontario-renovates": "2026-12", // official page read 2026-12-28
+  "london-ontario-renovates": "2026-12", // official page read 2026-12-31 (london.ca)
   "bc-supported-child-development": "2026-10", // re-verified 2026-10-19 (full audit; fresh official snapshot, research/2026-10-full-audit/rv)
   "dres": "2026-10", // re-verified 2026-10-19 (full audit; fresh official snapshot, research/2026-10-full-audit/rv)
   "sparc-parking-permit": "2026-10", // re-verified 2026-10-19 (full audit; fresh official snapshot, research/2026-10-full-audit/rv)

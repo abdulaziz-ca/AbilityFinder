@@ -97,7 +97,7 @@
         const old = `tribunal.${route.key}.${field}`;
         read(old);
         if (route.ids.length > 1 || !fields[old]) continue;
-        const notesOnly = ["self", "person", "relationship", "decision", "r1", "r2", "r3", "r4", "r5", "facts", "badDay", "missed", "asking", "questions"].includes(field);
+        const notesOnly = ["file", "self", "person", "relationship", "decision", "r1", "r2", "r3", "r4", "r5", "facts", "badDay", "missed", "asking", "questions"].includes(field);
         if (field === "docs") fields[tribunalKey(route.ids[0], "notesDocs", "notes")] ??= fields[old];
         else fields[tribunalKey(route.ids[0], field, notesOnly ? "notes" : "")] ??= fields[old];
       }

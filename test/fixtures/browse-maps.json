@@ -193,13 +193,19 @@
       "values": [
         "transitBarrier"
       ],
-      "programs": 45
+      "programs": 44
     },
     "vehicleDisability": {
       "values": [
         "transitBarrier"
       ],
       "programs": 0
+    },
+    "yorktonAccessibleRide": {
+      "values": [
+        "transitBarrier"
+      ],
+      "programs": 1
     }
   }
 }

@@ -192,7 +192,7 @@
         ["You get a monthly statement. It is due in full when it arrives, unless you have a payment arrangement."],
         ["For a payment arrangement on CPP, call the Canada Revenue Agency at 1-866-864-5823."]),
       report: block("cppd cpp-child",
-        "If you get CPP disability, tell Service Canada if you go back to work and earn over $7,600 before tax in 2027.",
+        "If you get CPP disability, tell Service Canada if you go back to work and earn over $7,600 before tax in 2027. The 2026 limit is $7,400.",
         "Also tell them if you finish a school, training or rehabilitation program, or if school and volunteering together are more than 15 hours a week for 4 months or longer.",
         "Students aged 18 to 25 send form ISP-1402 when they first apply, at the start of every school year, and when they return after a break. Some are asked each semester.",
         "Students also report leaving school or a change between full-time and part-time."),

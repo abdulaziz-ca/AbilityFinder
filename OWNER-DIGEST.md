@@ -6,6 +6,19 @@ Each entry: **Shipped** (commit + live version) · **Verified how** · **Decisio
 
 > Dates corrected 2026-10-16: earlier headings counted work sessions as days and ran ahead of the calendar. They now follow the real commit dates.
 
+## 2026-12-31 — January 2027 re-checks (`?v=279`)
+
+- CPP disability: up to $1,810.76 a month in 2027, and the new work limit. CPP children's benefit: $316.12.
+- Quebec social assistance: 2027 amounts. The page prints no year, but the Finance ministry's 3.15% increase gives the same numbers.
+- Yorkton: accessible transit joins an on-demand service on January 4, with no eligibility application. New fares are not posted.
+- Beaumont: two intakes a year (January 1 and July 1), and income limits are now published.
+- RDSP family member rule: ends today unless Bill C-43 passes. The pages now say to ask the bank.
+- Not posted yet: Nova Scotia 2027 rates, CRA filing dates, NETFILE. List: research/2027-01-rechecks/FINDINGS.md.
+- Codex reviewed this and re-checked v278: 29 findings. The confirmed ones are fixed; the rest were checked and left alone.
+- Beaumont no longer turns away people in the Leduc area. Guelph and Thunder Bay transit now say you must be approved.
+- Tribunal papers: editing a paper clears the "copy sent" tick. Old file numbers now return only to private notes.
+- Coverage page: two buttons that did nothing now work. Home page: screen readers can read the example plan.
+
 ## 2026-12-30 — Simpler menu and home page, plus the review fixes (`?v=278`)
 
 - Home page: "With AbilityFinder" is now one ordered plan that writes itself. Only "How it works" still shows the browser demo.

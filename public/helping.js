@@ -180,13 +180,14 @@
     row("sign", "EI sickness", "ins3280", ["Form INS3280 names someone to claim for a person who cannot manage.", "If the person cannot sign, a doctor fills in Part 3.", "Two witnesses are needed if they sign with an X."]),
     row("sign", "Dental plan (CDCP)", "dental", ["Send proof of legal authority first."]),
     row("sign", "RDSP", "rdspapply rc4460 budget c43", [
-      "Until December 31, 2026, a family member may open an adult’s plan only if no one is legally authorized to act for them.",
+      "Ends December 31, 2026: a family member may open an adult’s plan only if no one is legally authorized to act for them.",
       "After reasonable inquiry, the issuer must doubt the adult’s ability to enter the plan contract.",
       "Only a parent, blood or adopted sibling, spouse or common-law partner can use this rule.",
       "Spouses and partners living apart because their relationship broke down cannot use it.",
       "An existing RDSP rules this out unless its holder is a qualifying family member who took over as successor holder.",
       "Bill C-43 would make the rule permanent from January 1, 2027.",
-      "It was not law on December 30, 2026, so check with the bank.",
+      "It was not law on December 31, 2026.",
+      "From January 1, 2027, this needs a new law, so ask the bank if one has passed.",
     ]),
     row("money", "CPP and Old Age Security", "isp3505 isp3506 cppd isp1151", [
       "ISP-3505 certifies the person cannot manage.",

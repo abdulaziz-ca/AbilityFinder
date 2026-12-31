@@ -99,7 +99,7 @@ test("private notes never reach an outgoing paper", () => {
 });
 
 test("papers saved before private notes existed come back, and only in the private notes", () => {
-  const draft = L.readDraft({ v: 1, fields: { name: "Test Person", "tribunal.cdb.r1": "PRIVATE REASON", "tribunal.cdb.docs": "PRIVATE DOC", "tribunal.cdb.dates": "January 5", "tribunal.cdb.confirmLimit": "1", "tribunal.odsp.r1": "WHICH PROGRAM" } });
+  const draft = L.readDraft({ v: 1, fields: { name: "Test Person", "tribunal.cdb.r1": "PRIVATE REASON", "tribunal.cdb.docs": "PRIVATE DOC", "tribunal.cdb.dates": "January 5", "tribunal.cdb.file": "PRIVATE FILE", "tribunal.cdb.confirmLimit": "1", "tribunal.odsp.r1": "WHICH PROGRAM" } });
   const id = A.routes.find((r) => r.key === "cdb").ids;
   assert.equal(id.length, 1);
   assert.match(build(id[0], "notes", T.values(id[0], "notes", draft)).text, /PRIVATE REASON[^]*PRIVATE DOC/);

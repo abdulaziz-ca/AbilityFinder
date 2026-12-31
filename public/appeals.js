@@ -470,7 +470,7 @@
     const { key, first, next } = r;
     if (key === "odsp" || key === "ow") return "Review: 30 days from receipt (mail: day 3). Tribunal: 30 days from the review result or its due date, if earlier. Email or fax to the tribunal after 5 p.m. counts the next non-holiday. Limit: 1 year after review.";
     if (r.region === "QC") return `Révision : ${first.deadline} Tribunal : ${next.deadline}`;
-    if (["cpp", "oas", "cdb"].includes(key)) return `Reconsideration: ${first.deadline} ${next.deadline} Late appeals: at most one year after receipt.`;
+    if (["cpp", "oas", "cdb"].includes(key)) return `Reconsideration: ${first.deadline} ${next.deadline} Saturday deadlines do not move. Late limit: one year after receipt.`;
     if (key === "said") return first.deadline;
     if (key === "dtc") return "CRA objection: 90 days from the notice of determination. Ask for extra time within one year after that deadline. Tax Court: 90 days from when the CRA sent the confirmation or assessment, including reassessment.";
     if (key === "ns-review") return "Review: 30 business days from the letter date. Hearing request: 10 business days after getting the review letter. After that, the case closes and cannot reopen.";
@@ -484,7 +484,7 @@
       key === "aish-adap" ? "An AISH medical refusal cannot be appealed." : "",
     ].join(" ").trim();
     if (!next || next.deadline === unknown) return first.deadline;
-    if (key === "nl-income") return `Step 1: ${first.deadline} Step 2: ${next.deadline} The office does not accept late requests.`;
+    if (key === "nl-income") return `Step 1: ${first.deadline} Step 2: ${next.deadline} The office says it does not accept late requests. If the date passed, send yours right away and say when you got the letter.`;
     return `Step 1: ${first.deadline} Step 2: ${next.deadline}`;
   }
   // One closed card per program. The anchor id stays on the section around it.

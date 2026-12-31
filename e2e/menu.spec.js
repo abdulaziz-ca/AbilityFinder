@@ -69,3 +69,29 @@ for (const height of [480, 640]) {
     await expect(page.locator("#app h1").first()).toBeVisible();
   });
 }
+
+test("choosing the page you are on keeps keyboard focus", async ({ page }) => {
+  await gotoReady(page, "/?view=backup");
+  await page.locator("#headerMenuToggle").click();
+  await page.locator('[aria-controls]:has(~ .menu-group [data-nav="backup"])').last().click();
+  await page.locator('#headerMenuPanel [data-nav="backup"]').press("Enter");
+  await expect(page.locator("#headerMenuPanel")).toBeHidden();
+  expect(await page.evaluate(() => document.activeElement === document.body)).toBe(false);
+});
+
+test("the coverage page's list buttons open their pages", async ({ page }) => {
+  for (const name of ["grants", "organizations"]) {
+    await gotoReady(page);
+    await menuGo(page, "coverage");
+    const before = await page.locator("#app h1").first().textContent();
+    await page.locator(`#app [data-info-nav="${name}"]`).click();
+    await expect(page.locator("#app h1").first()).not.toHaveText(before);
+  }
+});
+
+test("the example plan is readable without the animation", async ({ page }) => {
+  await gotoReady(page);
+  const plan = page.locator("#app .sr-only ol").first();
+  await expect(plan.locator("li")).toHaveCount(3);
+  await expect(plan).toContainText("File your taxes");
+});

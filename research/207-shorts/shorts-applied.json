@@ -1,4 +1,14 @@
 {
+  "beaumont": {
+    "short": "Check that you live in the City's service area",
+    "who": ["you"],
+    "reason": "The City also takes the Leduc catchment area (2026-12-31)"
+  },
+  "yorktonAccessibleRide": {
+    "short": "Check if you need an accessible or door-to-door ride",
+    "who": ["you"],
+    "reason": "Accessible rides join regular transit on 2027-01-04 (2026-12-31)"
+  },
   "bcNursingAge": {
     "short": "Check the child or youth's age and school grade",
     "who": ["you"],
@@ -2327,7 +2337,7 @@
     "reason": "Kelowna also takes refugees and recent immigrants, so a no to citizen or permanent resident never refuses (2026-12-28)"
   },
   "beaumontRecreationInclusionSubsidyRoute": {
-    "short": "Check that you cannot afford the fees, or have AISH",
+    "short": "Check your household income against the City's limit",
     "who": ["you"],
     "reason": "Beaumont local record beaumont-recreation-inclusion-subsidy (2026-12-30)"
   },

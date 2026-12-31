@@ -1,5 +1,18 @@
 /* Public record of material catalog and guide changes. Keep newest entries first. */
 const DATA_CHANGELOG = [
+  { date: "2026-12-31", text: "Checked the January 2027 changes. CPP disability and Quebec assistance now show 2027 amounts, and Yorkton and Beaumont have new rules.",
+    revision: 33,
+    changes: [
+      { recordId: "cpp-disability", kind: "amount", summary: "Now shows the new maximum, basic amount and work limit." },
+      { recordId: "cpp-childrens-benefit", kind: "amount", summary: "Now shows the new monthly amounts." },
+      { recordId: "qc-solidarite-sociale", kind: "amount", summary: "Now shows the new monthly amounts." },
+      { recordId: "qc-aide-sociale", kind: "amount", summary: "Now shows the new monthly amounts." },
+      { recordId: "yorkton-access-transit", kind: "rule", summary: "Joins regular transit in early January. After that, you no longer apply for eligibility." },
+      { recordId: "yorkton-discounted-monthly-pass", kind: "amount", summary: "The price now shows its year. New prices are not published yet." },
+      { recordId: "beaumont-recreation-inclusion-subsidy", kind: "application", summary: "Two intakes a year now, with published income limits." },
+      { recordId: "rdsp", kind: "rule", summary: "Says what to ask the bank after the family member rule ends." },
+    ],
+  },
   { date: "2026-12-30", text: "Checked and corrected the moving, helping, appeal, tribunal and local program pages. Deadlines and limits now show without opening a row, and 14 more communities can be picked.",
     revision: 32,
     changes: [
