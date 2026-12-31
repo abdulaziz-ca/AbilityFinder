@@ -114,14 +114,9 @@ document.addEventListener("DOMContentLoaded", function () {
   if (link) link.hidden = !status?.replacedBy;
 });
 
-// Topic pages keep sources and long wording closed on screen; print them open.
+// Restore only disclosures that printing opened, including nested topic sources.
 window.addEventListener("beforeprint", function () {
-  Array.prototype.forEach.call(document.querySelectorAll("details.topic-more, details.topic-region-body"), function (d) { d.open = true; });
-});
-
-// Guide rows and "Show more" lists print open, then close again.
-window.addEventListener("beforeprint", function () {
-  Array.prototype.forEach.call(document.querySelectorAll("details.k-more:not([open]), details.g-show:not([open]), details.k-rest:not([open])"), function (d) { d.open = true; d.setAttribute("data-print-opened", ""); });
+  Array.prototype.forEach.call(document.querySelectorAll(".topic-page details:not([open]), details.topic-more:not([open]), details.topic-region-body:not([open]), details.k-more:not([open]), details.g-show:not([open]), details.k-rest:not([open])"), function (d) { d.open = true; d.setAttribute("data-print-opened", ""); });
 });
 window.addEventListener("afterprint", function () {
   Array.prototype.forEach.call(document.querySelectorAll("[data-print-opened]"), function (d) { d.open = false; d.removeAttribute("data-print-opened"); });

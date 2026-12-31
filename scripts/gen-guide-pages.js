@@ -441,8 +441,8 @@ function benefitPage(b) {
   const terms = glossaryTermsFor(b);
   const more = [
     has(detail.tips) ? row("tips", tr("g2.tips"), list(detail.tips, "tip-list"), { hint: tr("g2.nTips").replace("{n}", detail.tips.length) }) : "",
-    benefitRenewals[b.id] ? row("renew", tr("g2.renew"), renewing(b, L)) : "",
-    row("denied", tr("g2.denied"), appeal),
+    benefitRenewals[b.id] ? row("renew", tr("g2.renew"), renewing(b, L), { hint: benefitRenewals[b.id].hint || "" }) : "",
+    row("denied", tr("g2.denied"), appeal, { hint: appeals.deadlineHint(appeals.byId[b.id]) }),
     row("pay", tr("g2.pay"), payment),
     row("help", tr("g2.freeHelp"), help, { cls: "free-help" }),
     topicRows.length ? row("related", tr("g2.related"), ui.actions(topicRows), { hint: tr(topicRows.length === 1 ? "g2.nLink" : "g2.nLinks").replace("{n}", topicRows.length) }) : "",

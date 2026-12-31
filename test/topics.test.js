@@ -234,3 +234,18 @@ test("guardian proposal requires marked restriction, legal authority and tax fil
   assert.match(s.body.join(" "), /mental functions must markedly restrict a basic activity of daily living/);
   assert.match(s.items[0], /legal authority.*responsible for filing.*income tax return for that year/);
 });
+
+test("printing opens only closed rows, so afterprint can close exactly those", () => {
+  const read = file => require("node:fs").readFileSync(require("node:path").join(__dirname, "..", file), "utf8");
+  for (const file of ["public/app.js", "public/guide-prefs.js"]) {
+    assert.match(read(file), /\.topic-page details:not\(\[open\]\)/, file);
+    assert.doesNotMatch(read(file), /querySelectorAll\("\.topic-page details"\)/, file);
+  }
+});
+
+test("the closed DTC route hints keep the limits", () => {
+  const { t } = require("../public/i18n.js");
+  for (const name of ["Marked", "Cumulative"]) assert.match(t(`g2.route${name}Hint`, "en"), /90%/);
+  for (const name of ["Marked", "Therapy"]) assert.match(t(`g2.route${name}Hint`, "en"), /12 continuous months/);
+  assert.match(t("g2.routeCumulativeHint", "en"), /Life-sustaining therapy does not count/);
+});

@@ -71,7 +71,8 @@
     "bc-disability-benefit": ["Children and Youth Disability Benefit", "https://www2.gov.bc.ca/gov/content/health/managing-your-health/child-behaviour-development/support-needs/financial-supports/disability-benefit"],
     "sk-said-page": ["SAID program and deadline", "https://www.saskatchewan.ca/residents/family-and-social-support/people-with-disabilities/income-support-for-people-with-disabilities"],
     "sk-said-handbook": ["SAID handbook with longer limit", "https://pubsaskdev.blob.core.windows.net/pubsask-prod/84699/84699-SAID-Handbook.pdf"],
-    "sk-said-reg": ["Older SAID regulations", "https://publications.saskatchewan.ca/api/v1/products/82417/formats/94463/download"],
+    "sk-said-reg": ["SAID regulations", "https://publications.saskatchewan.ca/api/v1/products/66023/formats/73416/download"],
+    "sk-said-manual": ["SAID policy manual", "https://publications.saskatchewan.ca/api/v1/products/28896/formats/35930/download"],
     "sk-sis-reg": ["Income Support regulations", "https://publications.saskatchewan.ca/api/v1/products/101721/formats/112434/download"],
     "sk-sis-manual": ["Income Support manual", "https://publications.saskatchewan.ca/api/v1/products/101659/formats/112381/download"],
     "sk-sail": ["SAIL program", "https://www.saskatchewan.ca/residents/health/accessing-health-care-services/health-services-for-people-with-disabilities/sail"],
@@ -240,8 +241,8 @@
   route("BC", "youth", "Children and Youth Disability Benefit", "bc-cy-disability-benefit", "bc-disability-benefit");
 
   const skFunds = "Ask about temporary benefits while waiting. Exceptions apply.";
-  route("SK", "said", "Saskatchewan Assured Income for Disability (SAID)", "sk-said", "sk-said-page sk-said-handbook sk-said-reg",
-    step("Ask for reconsideration in writing.", "15 days from the date on the letter.", "Write to the manager at your nearest regional office. The regulation says 30 days. A government page still says 15. Send it early.", "sk-said-page"),
+  route("SK", "said", "Saskatchewan Assured Income for Disability (SAID)", "sk-said", "sk-said-page sk-said-handbook sk-said-reg sk-said-manual",
+    step("Ask for reconsideration in writing.", "Contact the office right away. Aim for 15 days from the letter date, as the government page says. The regulation gives 30 days from the decision date. The manual says 30 days from notification.", "Write to the manager at your nearest regional office.", "sk-said-page"),
     step("Tell the ministry you want to appeal.", unknown, "Money issues go to the Regional Appeal Committee. For a disability assessment, ask for an independent reviewer (adjudicator) by phone or in writing.", "sk-said-reg"), {
       payments: skFunds, help: ["An advocate can help.", "For money issues, you can go on to the Social Services Appeal Board. Tell the ministry in writing within 20 days of receiving the committee’s decision."], late: "No extension published.", timing: "The reconsideration should be done within 10 days of your request.",
     });
@@ -265,6 +266,10 @@
       late: "Explain the delay in writing. The board may allow more time.", help: ["If you need an interpreter, ask before a hearing date is set. The board pays."], timing: "Written decisions usually take 4 to 6 weeks after the hearing.", phones: [phone("Board", "204-945-5408")],
     });
 
+  const sbtCutoff = [
+    "Tribunal email or fax received after 5 p.m. counts on the next non-holiday.",
+    "Après 17 h, un courriel ou un fax reçu par le tribunal compte comme déposé le prochain jour non férié.",
+  ];
   for (const disability of [true, false]) {
     const key = disability ? "odsp" : "ow";
     const policy = disability ? "on-odsp-132" : "ow-102";
@@ -276,7 +281,7 @@
         late: "In your review request, explain what was beyond your control. Ask the tribunal about extra time for a late appeal. No appeal can start more than one year after the review decision.",
         payments: disability ? "If you already get ODSP and face hardship, you can ask the tribunal for temporary help. You may have to repay it. This does not apply to refused applications." : "If you face hardship, you can ask the tribunal for temporary help, even if your application was refused. You may have to repay it.",
         cannot: [disability ? "The tribunal cannot hear employment support or discretionary benefit appeals." : "The tribunal cannot hear appeals about emergency or discretionary benefits.", "You cannot appeal a refusal of extra time for review.", "If you cancel your review request, you cannot appeal that decision later."],
-        help: ["Email or fax that reaches the tribunal after 5 p.m. counts as the next open day. If the last day is a weekend or a day the tribunal is closed, you have until the next open day. This is a tribunal rule, not a rule for the internal review.", "If you miss your hearing without a good reason, the appeal is denied. You may not appeal the same issue for two years, with exceptions.", "Filing is free. A lawyer, paralegal, or an unpaid friend or relative can represent you. You can ask for an interpreter.", "Community legal clinics can help. Legal Aid Ontario: 1-800-668-8258.", "For an overpayment, you can appeal the repayment rate as well as the amount. Hardship can lower the rate.", ...(disability ? ["For a disability refusal, send new medical evidence to the Disability Adjudication Unit and the tribunal at least 30 days before the hearing, with Form 5.", "Send other documents at least 20 days before the hearing."] : ["Send documents at least 20 days before the hearing."])],
+        help: [sbtCutoff[0], "If the last day is a weekend or the tribunal is closed, you have until the next open day.", "These tribunal rules do not apply to internal review.", "If you miss your hearing without a good reason, the appeal is denied. You may not appeal the same issue for two years, with exceptions.", "Filing is free. A lawyer, paralegal, or an unpaid friend or relative can represent you. You can ask for an interpreter.", "Community legal clinics can help. Legal Aid Ontario: 1-800-668-8258.", "For an overpayment, you can appeal the repayment rate as well as the amount. Hardship can lower the rate.", ...(disability ? ["For a disability refusal, send new medical evidence to the Disability Adjudication Unit and the tribunal at least 30 days before the hearing, with Form 5.", "Send other documents at least 20 days before the hearing."] : ["Send documents at least 20 days before the hearing."])],
         timing: "A tribunal hearing is generally several months away.",
         phones: [phone("Tribunal", "1-800-753-3895"), phone("Legal Aid Ontario", "1-800-668-8258")],
       });
@@ -459,8 +464,31 @@
     if (!tribunalKeys.includes(r.key) || !translate) return "";
     return kit().action({ href: `/?view=tribunal&amp;for=${id}`, title: `${translate("tribunal.link", lang)}<span class="sr-only">: ${esc(name)}</span>`, icon: "scale", attrs: `lang="${lang}" data-tribunal="${id}"` });
   }
+  // The same program summary appears on both guides and the appeals page.
+  function deadlineHint(r) {
+    if (!r?.first) return "";
+    const { key, first, next } = r;
+    if (key === "odsp" || key === "ow") return "Review: 30 days from receipt (mail: day 3). Tribunal: 30 days from the review result or its due date, if earlier. Email or fax to the tribunal after 5 p.m. counts the next non-holiday. Limit: 1 year after review.";
+    if (r.region === "QC") return `Révision : ${first.deadline} Tribunal : ${next.deadline}`;
+    if (["cpp", "oas", "cdb"].includes(key)) return `Reconsideration: ${first.deadline} ${next.deadline} Late appeals: at most one year after receipt.`;
+    if (key === "said") return first.deadline;
+    if (key === "dtc") return "CRA objection: 90 days from the notice of determination. Ask for extra time within one year after that deadline. Tax Court: 90 days from when the CRA sent the confirmation or assessment, including reassessment.";
+    if (key === "ns-review") return "Review: 30 business days from the letter date. Hearing request: 10 business days after getting the review letter. After that, the case closes and cannot reopen.";
+    if (key === "aadl") return "More items or more frequent items: your authorizer has 20 business days from refusal. For other deadlines, ask AADL right away.";
+    if (key === "on-home") return next.what;
+    if (key === "certification") return first.what;
+    if (key === "autism-review") return `${first.deadline} ${r.late}`;
+    if (["aish-adap", "income-support", "fscd"].includes(key)) return [
+      `Appeal: ${first.deadline} Court review: ${next.deadline}`,
+      key === "fscd" ? "No extensions. Mediation pauses the deadline until the day after it ends." : "Give new evidence before appealing.",
+      key === "aish-adap" ? "An AISH medical refusal cannot be appealed." : "",
+    ].join(" ").trim();
+    if (!next || next.deadline === unknown) return first.deadline;
+    if (key === "nl-income") return `Step 1: ${first.deadline} Step 2: ${next.deadline} The office does not accept late requests.`;
+    return `Step 1: ${first.deadline} Step 2: ${next.deadline}`;
+  }
   // One closed card per program. The anchor id stays on the section around it.
-  const cardShell = (title, body) => `<details class="k-more k-card"><summary><h3 class="k-more-t topic-sub" tabindex="-1">${title}</h3></summary><div class="k-more-b">${body}</div></details>`;
+  const cardShell = (title, body, hint = "") => `<details class="k-more k-card"><summary><h3 class="k-more-t topic-sub" tabindex="-1">${title}</h3>${hint ? `<span class="k-more-h">${esc(hint)}</span>` : ""}</summary><div class="k-more-b">${body}</div></details>`;
   function cardsHtml(section, link, lang = "en") {
     const translate = typeof module === "object" && module.exports ? require("./i18n.js").t : t;
     const fr = section.lang === "fr";
@@ -470,7 +498,7 @@
       const links = r.links.map(l => `<li>${link(l.label, l.url)}</li>`);
       const actions = [write(r), papers(r)];
       if (r.key === "aish-adap") actions.push(kit().action({ href: "/guides/aish-or-adap#topic-disagree", title: "AISH or ADAP: if you disagree", attrs: 'data-topic-open="aish-or-adap" data-topic-section="disagree"' }));
-      return `<section class="appeal-card" id="topic-${r.key}">${cardShell(esc(r.name), `${stepsHtml(r)}${kit().actions(actions.filter(Boolean))}<details class="topic-more"><summary>${fr ? "Aide, formulaires et détails" : "Help, forms and details"}</summary>${moreHtml(r, fr)}<h4 class="appeal-more-h">${fr ? "Formulaires, pages et téléphones" : "Forms, pages and phone numbers"}</h4><ul class="topic-links">${links.join("")}</ul></details>`)}</section>`;
+      return `<section class="appeal-card" id="topic-${r.key}">${cardShell(esc(r.name), `${stepsHtml(r)}${moreHtml(r, fr)}${kit().actions(actions.filter(Boolean))}<details class="topic-more"><summary>${translate("appeals.forms", fr ? "fr" : lang)}</summary><ul class="topic-links">${links.join("")}</ul></details>`, deadlineHint(r))}</section>`;
     });
     const missing = section.cards.filter(r => !r.published);
     if (missing.length) cards.push(`<section class="appeal-card">${cardShell(fr ? "Étapes non publiées" : "Steps not published", `${stepsHtml(missing[0])}<ul class="appeal-missing">${missing.map(r => `<li id="topic-${r.key}" tabindex="-1"><ul class="topic-links"><li>${link(r.name, r.sources[0].url)}</li></ul>${kit().actions([write(r)].filter(Boolean))}</li>`).join("")}</ul>`)}</section>`);
@@ -487,5 +515,5 @@
     const body = guideBody(id, lang, t);
     return body && `<section class="guide-block appeal-guide"><h2 class="guide-h">${t("guide.appeal", lang)}</h2>${body}</section>`;
   }
-  return { letterLink, tribunalLink, tribunalKeys, pages, unknown, routes, byId, topic, stepsHtml, cardsHtml, guideBody, guideHtml, esc, regionSections };
+  return { letterLink, tribunalLink, tribunalKeys, sbtCutoff, deadlineHint, pages, unknown, routes, byId, topic, stepsHtml, cardsHtml, guideBody, guideHtml, esc, regionSections };
 });

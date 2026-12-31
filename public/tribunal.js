@@ -5,7 +5,7 @@
   else root.AbilityFinderTribunal = factory(root.AbilityFinderLetter, root.AbilityFinderAppeals);
 })(typeof globalThis !== "undefined" ? globalThis : this, function (letter, appeals) {
   "use strict";
-  const { pick, personal, dateText, lines, programName } = letter;
+  const { pick, tribunalKey: fieldKey, dateText, lines, programName } = letter;
   const t = (en, fr) => [en, fr];
   const DOCS = ["reasons", "evidence", "late", "move", "access", "rep", "notes"];
   const names = {
@@ -73,11 +73,8 @@
       all: [t("There is no fee.", "Il n’y a pas de frais."), withdraw],
       evidence: [t("You do not need to send Service Canada a copy. The Tribunal does that.", "Inutile d’envoyer une copie à Service Canada. Le Tribunal s’en charge.")],
       late: [t("Attach this to your Notice of Appeal form.", "Joignez ceci à votre formulaire d’avis d’appel."), t("It cannot accept an appeal more than one year after you got the reconsideration decision.", "Il ne peut pas accepter un appel plus d’un an après la réception de la décision de réexamen.")],
-      move: [t("You may be able to phone to move a date once. The conditions are in the details below.", "Vous pourriez changer la date une fois par téléphone. Les conditions sont dans les détails ci-dessous."), t("If it is very close to your hearing, call too.", "Si l’audience est très proche, appelez aussi.")],
       access: [t("Interpreters are free. This includes sign language and captioning.", "Les interprètes sont gratuits, y compris en langue des signes et le sous-titrage.")],
-    },
-    more: {
-      move: [t("Phone rescheduling needs all four of these:", "Le changement par téléphone exige ces quatre conditions :"), t("It is your first request.", "C’est votre première demande."), t("The date was not set using your availability.", "La date n’a pas été fixée selon vos disponibilités."), t("You ask at least 5 business days before.", "Vous demandez au moins 5 jours ouvrables avant."), t("You can attend within 2 weeks before or after that date.", "Vous êtes libre dans les 2 semaines avant ou après cette date.")],
+      move: [t("If it is very close to your hearing, call too.", "Si l’audience est très proche, appelez aussi."), t("Phone rescheduling needs all four of these:", "Le changement par téléphone exige ces quatre conditions :"), t("It is your first request.", "C’est votre première demande."), t("The date was not set using your availability.", "La date n’a pas été fixée selon vos disponibilités."), t("You ask at least 5 business days before.", "Vous demandez au moins 5 jours ouvrables avant."), t("You can attend within 2 weeks before or after that date.", "Vous êtes libre dans les 2 semaines avant ou après cette date.")],
     },
     src: ["sst-notice", "sst-contact", "sst-prep", "sst-interp", "sst-reps", "sst-acc"],
   };
@@ -276,6 +273,7 @@
           : t("The Tribunal tells you when documents are due. Ask if you need longer.", "Le Tribunal indique la date limite des documents. Demandez plus de temps au besoin.")]);
     }
     add(cfg.notes[doc]);
+    if (doc !== "notes" && ["odsp", "ow"].includes(route.key)) add([appeals.sbtCutoff]);
     // Fees matter when filing; sending rules do not apply to private hearing notes.
     const all = cfg.notes.all || [];
     add(all.filter(pair => pair !== withdraw && !(/fee|is free/.test(pair[0]) && doc !== "reasons") && !(doc === "notes" && /^(Send a copy|Put your file)/.test(pair[0]))));
@@ -293,27 +291,28 @@
     const cfg = configFor(id);
     const key = appeals.byId[id].key;
     const dtc = key === "dtc";
-    if (doc === "notes") return ["self", "person", "relationship", "name", "file", "decision", ...reasons, "badDay", "missed", "docs", "asking", "questions"];
-    const copy = cfg.copies ? ["copyTo"] : [];
+    if (doc === "notes") return ["self", "person", "relationship", "name", "file", "decision", ...reasons, "badDay", "missed", "notesDocs", "asking", "questions"];
+    const copy = cfg.copies ? ["copyTo", "copySent"] : [];
     const body = {
-      reasons: dtc ? ["decision", "facts", ...reasons, "sending"] : ["decision", "received", "decided", ...reasons, "daily", "asking", "sending"],
+      reasons: dtc ? ["decision", "facts", ...reasons, "sending", "informal"] : ["decision", "received", "decided", ...reasons, "daily", "asking", "sending"],
       evidence: ["docs", "shows", ...copy],
       late: ["decision", "received", "delay", "stopped", "helpFrom", ...(key === "odsp" || key === "ow" ? ["grounds", "confirmLimit"] : [])],
-      move: ["hearing", "why", "dates", ...(cfg.agree ? ["agree", "told", "copyTo"] : [])],
+      move: ["hearing", "why", "dates", ...(cfg.agree ? ["agree", "told", "moveCopyTo", "moveCopySent"] : [])],
       access: ["hearing", ...supports.flatMap(s => details[s] ? [s, details[s]] : [s])],
       rep: ["repName", "repRel", "repContact", "repCan"],
     }[doc];
     return [...who, "file", ...body];
   }
-  const fieldKey = (id, field) => personal.includes(field) ? field : `tribunal.${appeals.byId[id].key}.${field}`;
-  // What the first letter already holds fills a blank tribunal field, until the person edits it.
+  // Private notes may start from this case, but never feed outgoing papers.
   function values(id, doc, draft) {
-    const key = appeals.byId[id].key;
-    const carried = { r1: "reasons", daily: "daily", badDay: "daily", ...(oneStage.has(key) ? { decision: "decision", received: "received" } : {}) };
+    const route = appeals.byId[id];
+    const carried = { r1: "reasons", daily: "daily", badDay: "daily", ...(oneStage.has(route.key) ? { decision: "decision", received: "received" } : {}) };
     return Object.fromEntries(fieldsFor(id, doc).map(field => {
-      const own = draft.fields[fieldKey(id, field)];
-      return [field, own ?? (carried[field] && draft.fields[`${key}.${carried[field]}`]) ?? ""];
-    }).map(([field, value]) => [field, value || ""]));
+      const own = draft.fields[fieldKey(id, field, doc)];
+      const paper = draft.fields[fieldKey(id, field)];
+      const first = carried[field] && draft.fields[letter.fieldKey(route, carried[field], id)];
+      return [field, own ?? paper ?? first ?? ""];
+    }));
   }
 
   const access = {
@@ -338,7 +337,7 @@
     const f = Object.fromEntries(Object.entries(fields).filter(([, v]) => v && v.trim()));
     const missing = [];
     const need = (field, placeholder) => {
-      if (f[field]) return f[field];
+      if (f[field] && !["confirmLimit", "informal"].includes(field)) return f[field];
       missing.push(field);
       return `[${placeholder}]`;
     };
@@ -362,7 +361,7 @@
         part(say("My main reasons", "Mes principaux motifs"), why.length ? numbered(why) : blank),
         part(say("An ordinary bad day", "Une mauvaise journée ordinaire"), or(f.badDay)),
         part(say("What the decision missed", "Ce que la décision a oublié"), or(f.missed)),
-        part(say("My documents to point to", "Les documents à montrer"), or(rows(f.docs).map(s => `• ${s}`).join("\n"))),
+        part(say("My documents to point to", "Les documents à montrer"), or(rows(f.notesDocs).map(s => `• ${s}`).join("\n"))),
         part(say("What I want", "Ce que je demande"), or(f.asking)),
         part(say("Questions to ask", "Questions à poser"), or(f.questions)),
         say("Ask for a break if you need one.", "Demandez une pause au besoin."),
@@ -387,7 +386,9 @@
     const behalf = f.self === "no" && lines(say(`I am writing for ${person}.`, `J’écris pour ${person}.`), f.relationship && say(`My relationship to them: ${f.relationship}`, `Mon lien avec cette personne : ${f.relationship}`));
     const got = f.received && say(`I got the decision on ${date(f.received)}.`, `J’ai reçu la décision le ${date(f.received)}.`);
     const inWriting = say("Please answer me in writing.", "Veuillez me répondre par écrit.");
-    const copy = cfg.copies && ["evidence", "move"].includes(doc) && line(say("I have sent a copy to", "J’ai envoyé une copie à"), f.copyTo || blank);
+    const recipient = doc === "move" ? f.moveCopyTo : f.copyTo;
+    const sent = doc === "move" ? f.moveCopySent : f.copySent;
+    const copy = cfg.copies && ["evidence", "move"].includes(doc) && sent === "1" && line(say("I have sent a copy to", "J’ai envoyé une copie à"), recipient);
 
     let middle;
     if (doc === "reasons") {
@@ -401,7 +402,8 @@
         !dtc && part(f.self === "no" ? say("How their disability affects them day to day", "Les effets du handicap de cette personne au quotidien") : say("How my disability affects me day to day", "Les effets de mon handicap au quotidien"), f.daily),
         !dtc && part(say("What I am asking for", "Ce que je demande"), need("asking", say("what you want changed", "le changement demandé"))),
         part(say("What I am sending", "Ce que je joins"), rows(f.sending).map(s => `• ${s}`).join("\n")),
-        dtc && say("I choose the informal procedure.", "Je choisis la procédure informelle.")];
+        dtc && (f.informal === "1" ? say("I choose the informal procedure.", "Je choisis la procédure informelle.")
+          : need("informal", say("choose a procedure before filing", "choisir une procédure avant le dépôt")))];
     } else if (doc === "evidence") {
       const list = rows(f.docs);
       middle = [part(say("Documents for my appeal", "Documents pour mon appel"), numbered(list.length ? list : [need("docs", say("name of the document", "nom du document"))])),
@@ -413,14 +415,16 @@
         part(say("What stopped me", "Ce qui m’en a empêché"), f.stopped),
         f.helpFrom && say(`I started to get help on ${date(f.helpFrom)}.`, `J’ai commencé à recevoir de l’aide le ${date(f.helpFrom)}.`),
         part(say("Why I think the decision is wrong", "Pourquoi je crois que la décision est erronée"), f.grounds),
-        f.confirmLimit && say("I confirm that this is still within the last date the Tribunal’s rules allow for a late appeal.", "Je confirme que la date limite prévue par les règles du tribunal pour un appel tardif n’est pas dépassée.")];
+        (key === "odsp" || key === "ow") && (f.confirmLimit === "1"
+          ? say("I confirm that Form 1 was filed within one year after the Administrator’s or Director’s decision became final.", "Je confirme que le formulaire 1 a été déposé dans l’année suivant la date où la décision de l’administrateur ou du directeur est devenue définitive.")
+          : need("confirmLimit", say("confirm when Form 1 was filed", "confirmer la date du dépôt du formulaire 1")))];
     } else if (doc === "move") {
       middle = [say(`My hearing is set for ${when("hearing", "date of the hearing")}.`, `Mon audience est prévue le ${f.hearing ? date(f.hearing) : "[date de l’audience]"}.`),
         say("Please move it to another date.", "Veuillez la reporter à une autre date."),
         part(say("Why I cannot attend", "Pourquoi je ne peux pas y être"), need("why", say("your reason", "votre raison"))),
         part(say("Dates I can attend", "Dates où je suis disponible"), need("dates", say("dates that work", "dates possibles"))),
         agreement[f.agree] && pick(agreement[f.agree], lang),
-        part(say("When and how I told them", "Quand et comment je les ai avisés"), f.told), inWriting];
+        f.agree !== "unasked" && part(say("When and how I told them", "Quand et comment je les ai avisés"), f.told), inWriting];
     } else if (doc === "access") {
       const chosen = supports.filter(s => f[s]);
       if (!chosen.length) missing.push("interpreter");

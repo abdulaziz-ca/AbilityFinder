@@ -23,7 +23,8 @@ test("opens from the AISH guide, keeps the page on reload, and goes back", async
   await expect(page.locator(".topic-page h1")).toHaveText("AISH or ADAP?");
   await page.locator("[data-topic-back]").first().click();
   await expect(page.locator("h1.detail-title")).toContainText("AISH");
-  await expect(page.locator(".detail .g-related a", { hasText: "AISH or ADAP? See the differences" })).toHaveCount(1);
+  await expect(page.locator(".detail .g-related[open]")).toHaveCount(1);
+  await expect(link(page)).toBeVisible();
 });
 
 test("the comparison is a real table with row and column headers", async ({ page }) => {
