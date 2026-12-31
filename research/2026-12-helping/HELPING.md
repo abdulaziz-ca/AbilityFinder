@@ -36,8 +36,16 @@ Read 2026-12-30, official pages only (FCNB is a New Brunswick Crown body). One b
   "If the claimant is unable to sign the form, a medical doctor must complete and sign Part 3" https://catalogue.servicecanada.gc.ca/apps/EForms/pdf/en/SC-INS3280.pdf
 - Dental plan (CDCP): Send proof of legal authority first.
   "Before you apply, your delegate must prove that they have the legal authority to represent you." https://www.canada.ca/en/services/benefits/dental/dental-care-plan/apply.html
-- RDSP: Some family members can open a plan for an adult who may not be able to sign a contract. The CRA says this rule ends December 31, 2026. They can be a parent, brother, sister, spouse or partner. The adult must have no plan yet and no legal representative. Bill C-43 would make the rule permanent from January 1, 2027. It was not law on December 30, 2026. Ask the bank.
-  "applies as of June 29, 2012 and ends on December 31, 2026." https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/rc4460/registered-disability-savings-plan.html
+- RDSP: Bill C-43 would make the family member rule permanent from January 1, 2027. It was not law on December 30, 2026. Ask the bank.
+  CRA RC4460, reopened December 30, 2026: https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/rc4460/registered-disability-savings-plan.html
+  > The ability for a qualifying family member (QFM) to open a plan under these rules applies as of June 29, 2012 and ends on December 31, 2026.
+  >
+  > Qualifying family member (QFM) – a parent, blood or adopted brother or sister, or spouse or common-law partner (unless they are living apart from the individual due to a breakdown in their marriage or partnership) of the beneficiary.
+  >
+  > The QFM measure cannot be used if the individual is already the beneficiary of an RDSP (except if the holder is a QFM who acquired rights as a successor holder) or if a qualifying person is authorized to act on behalf of the individual.
+  >
+  > A QFM can open an RDSP for the beneficiary and become a holder if, after reasonable inquiry, it is the opinion of the RDSP issuer, that an adult individual's contractual competency to enter into a plan is in doubt.
+
   Also: https://www.canada.ca/en/employment-social-development/programs/disability/savings/apply.html https://budget.canada.ca/2026/report-rapport/tm-mf-en.html https://www.parl.ca/DocumentViewer/en/45-1/bill/C-43/first-reading
 - CPP and Old Age Security: There are two forms. ISP-3505 certifies the person cannot manage. ISP-3506 names the trustee. ISP-3507 is for an agency. A relative cannot certify. The trustee is not paid, spends only for the person and keeps yearly records. A power of attorney alone does not move the payments.
   "If you are related by blood or marriage" https://catalogue.servicecanada.gc.ca/apps/EForms/pdf/en/ISP-3505.pdf
@@ -323,10 +331,6 @@ Read 2026-12-30, official pages only (FCNB is a New Brunswick Crown body). One b
 - A helper consent form for ODSP, Ontario Works or SAID.
 - What EIA in Manitoba asks of someone who looks after the money.
 - How a child’s dental plan (CDCP) coverage changes at 18.
-
-## Left out
-
-- "AISH and ADAP: apply up to six months before 18." The pages read for this guide did not say it.
 
 ## Check again
 
