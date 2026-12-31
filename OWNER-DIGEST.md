@@ -6,6 +6,20 @@ Each entry: **Shipped** (commit + live version) · **Verified how** · **Decisio
 
 > Dates corrected 2026-10-16: earlier headings counted work sessions as days and ran ahead of the calendar. They now follow the real commit dates.
 
+## 2026-12-31 — Whole-site check: 15 of 16 findings fixed (`?v=282`)
+
+- "Start over" on the results page asks before it clears anything. Going back after that no longer shows empty results.
+- The site now opens in browsers that refuse storage, and says so when nothing can be saved.
+- The browser's Back button goes to the previous question.
+- "I'm not sure" can be chosen for citizenship and income. It never hides a program and never counts as a match.
+- Search finds "Montreal" and "Montréal" alike, knows short names such as CIPH and REEI, and suggests a close spelling.
+- If programs cannot download, the page says so and offers "Try again".
+- 31 missing French texts added. English program text on French pages is marked as English for screen readers.
+- Browse search answers about four times faster on a slow phone. One unused font no longer loads on the home page.
+- Better button contrast, larger phone filters, clearer heading order, and decoration that stops moving.
+- **Not done:** loading the change history later (small gain, more risk). A real screen reader was not tested.
+- **Owed:** a Codex review of this release.
+
 ## 2026-12-31 — Wider, bigger pages, roomier menu, new home timeline (`?v=281`)
 
 - Home page: "With AbilityFinder" is now a small timeline. It shows which programs start today and which one waits for the tax credit.

@@ -100,6 +100,7 @@
       return Array.isArray(value) && value.every((item) => typeof item === "string");
     }
     if (value === null) return true;
+    if (key === "citizenPR" && value === "unsure") return true;
     if (key === "onsetBefore18" || key === "canWalkFar" || key === "citizenPR") {
       return typeof value === "boolean";
     }
@@ -110,7 +111,7 @@
     if (key === "dtc") return ["yes", "no", "unsure"].includes(value);
     if (["disabilityVerified", "autismDiagnosis", "msp"].includes(key)) return ["yes", "no", "unsure"].includes(value);
     if (key === "bcAssistance") return ["pwd", "other", "none", "unsure"].includes(value);
-    if (key === "income") return ["low", "moderate", "high"].includes(value);
+    if (key === "income") return ["low", "moderate", "high", "unsure"].includes(value);
     return true;
   }
 

@@ -314,6 +314,7 @@ test("normal wizard cycle saves continuously and reloads from IndexedDB mid-flow
 
   // Run a second complete persona through the real controls. Reset must not let
   // the previous adult answers reappear after the next reload.
+  recovered.once("dialog", (dialog) => dialog.accept());
   await recovered.locator("#restart").click();
   await recovered.locator(".js-start").first().click();
   await pick(recovered, "My child");

@@ -188,7 +188,7 @@ const BLANK = () => ({
   msp: null,           // "yes" | "no" | "unsure" (BC only)
   bcAssistance: null,  // "pwd" | "other" | "none" | "unsure" (BC only)
   circumstances: [],  // concrete ownership/education facts used by a few BC programs
-  citizenPR: null,     // true | false
+  citizenPR: null,     // true | false | "unsure"
   dtc: null,           // "yes" | "no" | "unsure"
   receives: [],        // benefit ids the person says they already get (RECEIVES_OPTIONS), or "none"/"unsure"
   situation: [],       // "student","working","looking","unableToWork","none"
@@ -550,7 +550,7 @@ const REQS = {
   nt: { met: () => answers.province === "NT", fixed: true, unmet: "This is a Northwest Territories program." },
   nu: { met: () => answers.province === "NU", fixed: true, unmet: "This is a Nunavut program." },
   provinceCovered: { met: () => COVERED_PROVINCES.includes(answers.province), fixed: true, unmet: "Available across the covered provinces & territories." },
-  citizenPR: { met: () => answers.citizenPR === true, fixed: true, unmet: "You must be a Canadian citizen or permanent resident." },
+  citizenPR: { met: () => answers.citizenPR === true, fixed: () => answers.citizenPR !== "unsure", unmet: "You must be a Canadian citizen or permanent resident." },
   achbAge: {
     short: "Check the child's age and high school rules for coverage",
     who: ["you"],
@@ -586,7 +586,7 @@ const REQS = {
     action: { text: "Review coverage and coordination rules", url: ACHB_URL },
   },
 
-  lowIncome: { met: () => lowIncome(), fixed: true, unmet: "This is for lower-income households." },
+  lowIncome: { met: () => lowIncome(), fixed: () => answers.income !== "unsure", unmet: "This is for lower-income households." },
   hamiltonFareRoute: {
     short: "Check the Ontario Works, ODSP or household income route",
     who: ["you", "program"],
@@ -1318,7 +1318,7 @@ const REQS = {
   skActiveFamiliesBenefitRoute: {
     short: "Check the family income limit and the child's age",
     who: ["you", "program"],
-    met: () => answers.income !== "high" && (isUnder18() || ageIn("18")),
+    met: () => answers.income !== "high" && answers.income !== "unsure" && (isUnder18() || ageIn("18")),
     fixed: false,
     unmet: "Family adjusted income of $120,000 or less, with a child 18 or younger in an eligible activity.",
   },
@@ -5185,6 +5185,7 @@ const STEPS = [
     options: [
       { value: true, label: "Yes" },
       { value: false, label: "No / not yet" },
+      { value: "unsure", label: "I'm not sure" },
     ],
   },
   {
@@ -5283,6 +5284,7 @@ const STEPS = [
       { value: "low", label: "Lower income", sub: "Under ~$35,000" },
       { value: "moderate", label: "Middle income", sub: "~$35,000–$80,000" },
       { value: "high", label: "Higher income", sub: "Over ~$80,000" },
+      { value: "unsure", label: "I'm not sure" },
     ],
   },
   {
@@ -5424,7 +5426,22 @@ async function saveState(importing = false) {
   // Another tab saved a newer full snapshot. Never overwrite it with stale
   // answers: reload that authoritative record instead.
   if (!saved && AbilityFinderDB.lastWriteConflict) window.location.reload();
+  else storageNotice(!saved);
   return saved;
+}
+
+// Say so when this browser refuses to keep anything, instead of losing work on reload.
+let storageBlocked = false;
+function storageNotice(blocked = storageBlocked) {
+  storageBlocked = blocked;
+  let note = document.getElementById("storageNote");
+  if (!blocked) { note?.remove(); return; }
+  if (!note) {
+    note = document.createElement("p");
+    note.id = "storageNote"; note.className = "storage-note"; note.setAttribute("role", "status");
+    document.getElementById("app")?.before(note);
+  }
+  if (note.textContent !== t("storage.blocked")) note.textContent = t("storage.blocked");
 }
 
 function notifyStateChange(reason) {
@@ -5440,6 +5457,26 @@ async function loadState() {
     AbilityFinderState.sanitizeLegacyState(legacy, PERSISTENCE_SELECTIONS));
   const saved = await AbilityFinderDB.loadState({});
   applyRestored(restoreSnapshot(saved));
+}
+
+/* Never show results, or a later question, before the earlier questions are answered. */
+function guardRoute() {
+  // Older snapshots may not contain the current age band and functional answers.
+  // Never render broad results from an incomplete legacy questionnaire.
+  if (view === "results" && !wizardDone()) {
+    const firstMissing = visibleSteps().findIndex((step) => !stepAnswered(step));
+    view = "wizard";
+    stepIndex = Math.max(0, firstMissing);
+  } else {
+    stepIndex = Math.min(stepIndex, Math.max(0, visibleSteps().length - 1));
+    // Old in-progress sessions may point beyond questions added in a newer
+    // release. Resume at the earliest unanswered question so a missing age band
+    // can never produce adult situation options for a child.
+    if (view === "wizard") {
+      const firstMissing = visibleSteps().findIndex((step) => !stepAnswered(step));
+      if (firstMissing >= 0 && stepIndex > firstMissing) stepIndex = firstMissing;
+    }
+  }
 }
 
 function restoreSnapshot(saved) {
@@ -5485,22 +5522,7 @@ function applyRestored(restored) {
   // Drop unknown tracker stages and invalid guide IDs before either can render.
   for (const id in progress) if (!STAGE[progress[id]]) delete progress[id];
   if (view === "detail" && !CATALOGUE_INDEX.some(([id]) => id === detailId)) view = "results";
-  // Older snapshots may not contain the current age band and functional answers.
-  // Never render broad results from an incomplete legacy questionnaire.
-  if (view === "results" && !wizardDone()) {
-    const firstMissing = visibleSteps().findIndex((step) => !stepAnswered(step));
-    view = "wizard";
-    stepIndex = Math.max(0, firstMissing);
-  } else {
-    stepIndex = Math.min(stepIndex, Math.max(0, visibleSteps().length - 1));
-    // Old in-progress sessions may point beyond questions added in a newer
-    // release. Resume at the earliest unanswered question so a missing age band
-    // can never produce adult situation options for a child.
-    if (view === "wizard") {
-      const firstMissing = visibleSteps().findIndex((step) => !stepAnswered(step));
-      if (firstMissing >= 0 && stepIndex > firstMissing) stepIndex = firstMissing;
-    }
-  }
+  guardRoute();
 }
 
 /* ---------------------------------------------------- accessibility engine */
@@ -5654,7 +5676,7 @@ function speakNext() {
   document.querySelectorAll(".tts-active").forEach((e) => e.classList.remove("tts-active"));
   const el = ttsUnits[ttsIndex];
   el.classList.add("tts-active");
-  el.scrollIntoView({ block: "center", behavior: a11y.motion ? "auto" : "smooth" });
+  el.scrollIntoView({ block: "center", behavior: a11y.motion || matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
   const u = new SpeechSynthesisUtterance(el.textContent);
   u.lang = LANG === "fr" ? "fr-CA" : "en-CA";
   u.rate = 0.98;
@@ -5815,6 +5837,12 @@ function clearScenario() {
 }
 
 let pendingGuideSection = null;
+// Ask before clearing anything a person would lose (site audit 2026-10, D-ENGINEERING P3).
+function confirmStartOver() {
+  const hasWork = JSON.stringify(answers) !== JSON.stringify(BLANK()) || Object.keys(progress).length > 0 || topicTicks.length > 0;
+  return !(hasWork || hasLetterDraft()) || window.confirm(t("brand.confirmStartOver"));
+}
+
 function setState(nextView, opts = {}, push = true) {
   pendingGuideSection = nextView === "detail" ? opts.section : null;
   if (nextView !== "results") clearScenario();
@@ -5824,6 +5852,7 @@ function setState(nextView, opts = {}, push = true) {
   if ("detailId" in opts) detailId = opts.detailId;
   if ("topicId" in opts) topicId = opts.topicId;
   const snap = { view, stepIndex, detailId, topicId };
+  if (opts.fromStep != null) snap.fromStep = opts.fromStep;
   if (push) history.pushState(snap, "");
   else history.replaceState(snap, "");
   notifyStateChange("navigation");
@@ -5843,6 +5872,8 @@ window.addEventListener("popstate", (e) => {
   } else {
     view = "landing";
   }
+  editingReturn = false;
+  guardRoute();
   notifyStateChange("browser-history");
   render();
 });
@@ -5922,7 +5953,9 @@ function render() {
       if (revision === packRenderRevision) render();
     }).catch(error => {
       if (revision !== packRenderRevision) return;
-      document.getElementById("app").innerHTML = renderSafely(() => { throw error; }, "program data");
+      console.error("program data did not load:", error);
+      document.getElementById("app").innerHTML = `<section class="card render-error"><h1>${t("load.title")}</h1><p>${t("load.body")}</p>
+        <div class="re-actions"><button class="btn btn-primary" id="reRetry" type="button">${t("load.retry")}</button></div></section>`;
       document.getElementById("reRetry")?.addEventListener("click", () => render());
       document.getElementById("reReset")?.addEventListener("click", () => {
         answers = BLANK(); confirmedFacts = {}; progress = {}; progressDates = {}; progressLog = {}; renewals = {}; topicTicks = []; clearLetterDraft(); stepIndex = 0; detailId = null;
@@ -9506,7 +9539,7 @@ function renderStep(step) {
   <div class="wizard-layout">
     <div class="card wizard-card">
       <p class="step-kicker">${isDesignV2() ? v2StepRing(stepIndex + 1, steps.length) : icon("compass")} ${T.kicker} · ${t("wiz.step")} ${stepIndex + 1} ${t("wiz.of")} ${steps.length}</p>
-      <h2 class="step-q" id="wizard-question" tabindex="-1">${T.q}</h2>
+      <h2 class="step-q" id="wizard-question" tabindex="-1" aria-level="1">${T.q}</h2>
       <p class="step-help" id="wizard-help">${T.help}</p>
       ${lifeEventNoteHtml(step)}
       ${/* ABOVE the options, not below. Someone who doesn't know the answer
@@ -9533,7 +9566,7 @@ function renderStep(step) {
     <aside class="wizard-aside">
       ${isDesignV2() ? v2StepRail(steps) : ""}
       <div class="aside-card">
-        <h4>${t("aside.title")}</h4>
+        <h4 aria-level="2">${t("aside.title")}</h4>
         <ul class="aside-list">
           <li>${icon("check")}<span>${t("aside.1")}</span></li>
           <li>${icon("lock")}<span>${t("aside.2")}</span></li>
@@ -9735,11 +9768,13 @@ function goNext() {
   if (editingReturn) return finishEdit();
   const steps = visibleSteps();
   if (stepIndex >= steps.length - 1) setState("results");
-  else setState("wizard", { stepIndex: stepIndex + 1 }, false);
+  else setState("wizard", { stepIndex: stepIndex + 1, fromStep: stepIndex });
 }
 function goBack() {
   if (editingReturn) return finishEdit();
-  if (stepIndex === 0) setState("landing", {}, false);
+  // The browser's Back button and this one share the same history entries.
+  if (stepIndex > 0 && history.state?.view === "wizard" && history.state.fromStep === stepIndex - 1) history.back();
+  else if (stepIndex === 0) setState("landing", {}, false);
   else setState("wizard", { stepIndex: stepIndex - 1 }, false);
 }
 
@@ -11271,6 +11306,7 @@ function wireResults() {
   const r = document.getElementById("restart");
   if (r)
     r.addEventListener("click", () => {
+      if (!confirmStartOver()) return;
       answers = BLANK();
       confirmedFacts = {};
       progress = {}; progressDates = {}; progressLog = {}; renewals = {}; topicTicks = []; clearLetterDraft();
@@ -11537,10 +11573,62 @@ function browseCatalog(records = BENEFITS) {
   if (!QC_ENABLED) list = list.filter((b) => !benefitIsQuebec(b));
   return list;
 }
+/* Search ignores accents, apostrophes and punctuation, and knows the common short names. */
+const searchFold = (text) => String(text || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+  .replace(/['’ʼ`]/g, "'").replace(/[^a-z0-9$%'+&]+/g, " ").trim();
+const SEARCH_ALIASES = {
+  "dtc": ["ciph", "credit d'impot pour personnes handicapees"],
+  "rdsp": ["reei", "regime enregistre d'epargne invalidite"],
+  "cdb-adult": ["cdb", "pcph", "prestation canadienne pour les personnes handicapees"],
+  "cpp-disability": ["cppd", "cpp-d", "rpc invalidite"],
+  "odsp": ["posph", "ontario disability support program"],
+  "aish": ["assured income for the severely handicapped"],
+  "child-disability-benefit": ["peh", "prestation pour enfants handicapes"],
+};
+const searchTexts = new Map(); // record -> folded text, built once
 function benefitSearchText(b) {
-  const d = b.detail || {};
-  return [b.name, b.summary, b.category, b.level, d.about, b.requiresNote, (d.tips || []).join(" ")]
-    .filter(Boolean).join(" ").toLowerCase();
+  let text = searchTexts.get(b);
+  if (text === undefined) {
+    const d = b.detail || {};
+    text = searchFold([b.name, b.summary, b.category, b.level, d.about, b.requiresNote, (d.tips || []).join(" "),
+      (SEARCH_ALIASES[b.id] || []).join(" ")].filter(Boolean).join(" "));
+    searchTexts.set(b, text);
+  }
+  return text;
+}
+/* A close spelling, offered only when a search finds nothing. Never applied by itself. */
+function editDistance(a, b, max) {
+  if (Math.abs(a.length - b.length) > max) return max + 1;
+  let row = Array.from({ length: b.length + 1 }, (_, i) => i);
+  for (let i = 1; i <= a.length; i++) {
+    const next = [i];
+    for (let j = 1; j <= b.length; j++) next[j] = Math.min(row[j] + 1, next[j - 1] + 1, row[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+    if (Math.min(...next) > max) return max + 1;
+    row = next;
+  }
+  return row[b.length];
+}
+function browseSuggestion() {
+  const words = searchFold(browseQuery).split(" ").filter(Boolean);
+  if (!words.length || words.length > 5) return "";
+  const known = new Map();
+  for (const b of browseCatalog())
+    for (const word of searchFold(`${b.name} ${b.summary} ${b.level}`).split(" ")) if (word.length > 3) known.set(word, (known.get(word) || 0) + 1);
+  let changed = false;
+  const fixed = words.map((word) => {
+    if (word.length < 5 || known.has(word)) return word;
+    const max = word.length > 7 ? 2 : 1;
+    let best = "", score = max + 1;
+    for (const [candidate, uses] of known) {
+      const d = editDistance(word, candidate, max);
+      if (d < score || d === score && d <= max && uses > known.get(best)) { best = candidate; score = d; }
+    }
+    if (!best) return word;
+    changed = true;
+    return best;
+  });
+  const text = fixed.join(" ");
+  return changed && browseCatalog().some((b) => benefitSearchText(b).includes(text)) ? text : "";
 }
 /* ── Disability / functional-need browse ──────────────────────────────────────
    This is a *sort*, never a filter. Hiding non-matching programs would encourage
@@ -11567,7 +11655,7 @@ function browseTargetScore(b) {
 }
 
 function browseFiltered() {
-  const q = browseQuery.trim().toLowerCase();
+  const q = searchFold(browseQuery);
   return browseCatalog().filter((b) => {
     if (browseTheme !== "all" && benefitTheme(b) !== browseTheme) return false;
     if (browseLevel !== "all") {
@@ -11608,12 +11696,29 @@ function browseCard(b) {
     </div>
   </div>`;
 }
-function browseResultsHtml() {
-  const items = browseFiltered();
+/* The first cards appear at once; the rest follow right after, so typing stays quick. */
+const BROWSE_FIRST = 48;
+let browseFill = 0;
+function browseResultsHtml(items = browseFiltered()) {
   if (!items.length) {
-    return `<p class="browse-empty">${icon("search")} No benefits match that. Try clearing the search or a different filter.</p>`;
+    const hint = browseSuggestion();
+    return `<div class="browse-empty"><p>${icon("search")} ${t("l2b.empty")}</p>${hint ? `<p>${t("l2b.didYouMean")} <button class="linklike" type="button" data-bsuggest="${attrEscape(hint)}">${reqEscape(hint)}</button></p>` : ""}</div>`;
   }
-  return `<div class="benefits-grid">${items.map(browseCard).join("")}</div>`;
+  return `<div class="benefits-grid"${items.length > BROWSE_FIRST ? " data-filling" : ""}>${items.slice(0, BROWSE_FIRST).map(browseCard).join("")}</div>`;
+}
+function fillBrowse(items = browseFiltered()) {
+  clearTimeout(browseFill);
+  const grid = document.querySelector("#browseResults .benefits-grid[data-filling]");
+  if (!grid) return;
+  let at = BROWSE_FIRST;
+  const more = () => {
+    if (!grid.isConnected) return;
+    grid.insertAdjacentHTML("beforeend", items.slice(at, at + BROWSE_FIRST).map(browseCard).join(""));
+    at += BROWSE_FIRST;
+    if (at < items.length) browseFill = setTimeout(more, 0);
+    else grid.removeAttribute("data-filling");
+  };
+  browseFill = setTimeout(more, 180);
 }
 function browseChip(active, key, label, kind) {
   return `<button class="browse-chip ${active ? "on" : ""}" type="button" aria-pressed="${active}" data-${kind}="${key}">${label}</button>`;
@@ -11681,7 +11786,7 @@ function renderBrowse() {
     </div>
     <div class="browse-search">
       ${icon("search")}
-      <input type="search" id="browseInput" class="text-input"${exampleAttr("l2b.search")} value="${browseQuery.replace(/"/g, "&quot;")}" aria-label="Search benefits" />
+      <input type="search" id="browseInput" class="text-input"${exampleAttr("l2b.search")} value="${attrEscape(browseQuery)}" aria-label="Search benefits" />
     </div>
     <div class="browse-filters">
       <div class="browse-chiprow" role="group" aria-label="Filter by category">${themeChips}</div>
@@ -11711,7 +11816,7 @@ function renderBrowseV2({ themeChips, levelChips, disChips, needChips, disNote, 
     </div>
     <div class="browse-search">
       ${icon("search")}
-      <input type="search" id="browseInput" class="text-input"${exampleAttr("l2b.search")} value="${browseQuery.replace(/"/g, "&quot;")}" aria-label="${t("l2b.searchLabel")}" />
+      <input type="search" id="browseInput" class="text-input"${exampleAttr("l2b.search")} value="${attrEscape(browseQuery)}" aria-label="${t("l2b.searchLabel")}" />
     </div>
     <div class="v2-browse-layout">
       <aside class="browse-filters v2-filters" aria-label="${t("l2b.filters")}">
@@ -11724,7 +11829,7 @@ function renderBrowseV2({ themeChips, levelChips, disChips, needChips, disNote, 
       <div class="v2-browse-main">
         ${disNote}
         ${needNote}
-        <div class="v2-browse-bar"><div class="browse-count" id="browseCount">${browseCountText(n)}</div><span class="v2-sortnote">${t("l2.exTop")}</span></div>
+        <div class="v2-browse-bar"><h2 class="browse-count" id="browseCount">${browseCountText(n)}</h2><span class="v2-sortnote">${t("l2.exTop")}</span></div>
         <p class="sr-only" id="browseStatus" role="status"></p>
         <div id="browseResults">${browseResultsHtml()}</div>
       </div>
@@ -11736,11 +11841,12 @@ const browseCountText = (n) => isDesignV2() ? t(n === 1 ? "l2b.countOne" : "l2b.
 function refreshBrowse() {
   const results = document.getElementById("browseResults");
   const count = document.getElementById("browseCount");
-  if (results) results.innerHTML = browseResultsHtml();
+  const items = browseFiltered();
+  if (results) { results.innerHTML = browseResultsHtml(items); fillBrowse(items); }
   const notes = document.getElementById("browseNotes");
   if (notes) notes.innerHTML = browseNotesHtml();
   if (count) {
-    const n = browseFiltered().length;
+    const n = items.length;
     count.textContent = browseCountText(n);
     // Screen readers hear the count once typing pauses, not after every key.
     const status = document.getElementById("browseStatus");
@@ -11820,7 +11926,16 @@ function wireBrowse() {
 
   // delegate "View guide" clicks (survives partial innerHTML refreshes)
   const results = document.getElementById("browseResults");
+  fillBrowse();
   if (results) results.addEventListener("click", (e) => {
+    const hint = e.target.closest("[data-bsuggest]");
+    if (hint && input) {
+      browseQuery = input.value = hint.dataset.bsuggest;
+      notifyStateChange("browse-filter-change");
+      refreshBrowse();
+      input.focus();
+      return;
+    }
     const btn = e.target.closest(".js-detail");
     if (btn) { detailFrom = "browse"; setState("detail", { detailId: btn.dataset.id }); }
   });
@@ -11837,7 +11952,7 @@ function recLang(b) {
   return (b && b.lang) || "en";
 }
 function recAttr(b) {
-  return b && b.lang && b.lang !== LANG ? ` lang="${b.lang}"` : "";
+  return b && recLang(b) !== LANG ? ` lang="${recLang(b)}"` : "";
 }
 
 /* ---------- guide building blocks (scripts/gen-guide-pages.js reuses these) ---------- */
@@ -12733,7 +12848,8 @@ document.addEventListener("DOMContentLoaded", async () => {
     if (fix && /^[a-z0-9-]{1,80}$/.test(fix)) pendingFix = fix;
   } catch (_) { /* malformed query strings must never block boot */ }
   if (view === "topic") await ensureTopics().catch(() => {});
-  if (view !== "landing" && view !== "backup") await ensurePacks([answers.province, ...packsForView()]);
+  // A pack that does not load must not stop the site: render() asks again and offers a retry.
+  if (view !== "landing" && view !== "backup") await ensurePacks([answers.province, ...packsForView()]).catch(() => {});
   applyA11y();
   applyStaticI18n();
   wireAccessibility();
@@ -12781,10 +12897,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   if (brand)
     brand.addEventListener("click", (e) => {
       e.preventDefault();
-      // People expect a logo to mean "home", not "erase". Ask before clearing
-      // anything they would lose (site audit 2026-10, D-ENGINEERING P3).
-      const hasWork = JSON.stringify(answers) !== JSON.stringify(BLANK()) || Object.keys(progress).length > 0 || topicTicks.length > 0;
-      if ((hasWork || hasLetterDraft()) && !window.confirm(t("brand.confirmStartOver"))) return;
+      if (!confirmStartOver()) return;
       stopReadAloud();
       answers = BLANK();
       confirmedFacts = {};

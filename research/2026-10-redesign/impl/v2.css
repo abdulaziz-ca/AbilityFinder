@@ -77,7 +77,7 @@ html.v2[data-theme="light"] {
 html.v2 { font-size: calc((100% + clamp(0px, (100vw - 1280px) * 0.005, 0.125em)) * var(--text-scale, 1)); }
 @media (max-width: 600px) { html.v2 { --card-pad: 18px; } }
 html.v2 body { background: var(--bg); color: var(--text); font-family: var(--font-sans); letter-spacing: -0.005em; font-feature-settings: "cv11", "ss01", "ss03"; }
-html.v2 body::before, html.v2 body::after, html.v2 .wrap::before, html.v2 .wrap::after { display: none !important; }
+html.v2 body::before, html.v2 body::after, html.v2 .wrap::before, html.v2 .wrap::after { display: none !important; animation: none !important; }
 html.v2 h1, html.v2 h2, html.v2 h3 { font-family: var(--font-sans); letter-spacing: -0.03em; }
 html.v2 :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
 html.v2 ::selection { background: rgba(143, 134, 255, 0.35); }
@@ -95,7 +95,7 @@ html.v2 .btn { position: relative; min-height: 42px; height: auto; padding: 9px 
 html.v2 .btn::after { content: ""; position: absolute; inset: -2px; }
 html.v2 .btn:active { transform: translateY(1px); }
 html.v2 .btn-primary { background: var(--v2-violet); color: #fff; border: 1px solid transparent; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 8px 24px -10px rgba(109, 94, 245, 0.7); overflow: hidden; }
-html.v2 .btn-primary:hover { background: var(--v2-violet-hi); }
+html.v2 .btn-primary:hover { background: color-mix(in srgb, var(--v2-violet) 86%, black); }
 html.v2 .btn-primary svg, html.v2 .btn-primary .ic { color: #fff; }
 html.v2 .btn-ghost { background: transparent; color: var(--text); border: 1px solid var(--hair-2); }
 html.v2 .btn-ghost:hover { background: var(--accent-soft); border-color: var(--accent-line); }
@@ -126,7 +126,7 @@ html.v2 .section-label, html.v2 .result-group-h { font-family: var(--font-sans);
 html.v2 .section-title { font-family: var(--font-sans); font-size: clamp(1.7rem, 3.2vw, 2.5rem); letter-spacing: -0.035em; font-weight: 580; line-height: 1.1; }
 html.v2 .eyebrow { border-radius: 999px; border: 1px solid var(--hair-2); background: var(--v2-glass); backdrop-filter: blur(8px); color: var(--text-dim); }
 html.v2 .eyebrow .dot { background: var(--ok); box-shadow: 0 0 0 0 rgba(110, 231, 168, 0.55); }
-html.v2.motion .eyebrow .dot { animation: v2pulse 2.4s infinite; }
+html.v2.motion .eyebrow .dot { animation: v2pulse 2.4s 3; }
 @keyframes v2pulse { 0% { box-shadow: 0 0 0 0 rgba(110, 231, 168, 0.55); } 70% { box-shadow: 0 0 0 8px rgba(110, 231, 168, 0); } 100% { box-shadow: 0 0 0 0 rgba(110, 231, 168, 0); } }
 html.v2 .disclaimer { color: var(--text-dimmer); }
 
@@ -185,7 +185,7 @@ html.v2 .v2-sources { padding: 88px 0 8px; }
 html.v2 .v2-sources p { text-align: center; color: var(--text-dimmer); font-size: 0.76rem; letter-spacing: 0.16em; text-transform: uppercase; margin: 0 0 24px; font-family: var(--font-mono); }
 html.v2 .v2-marquee { overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }
 html.v2 .v2-track { display: flex; gap: 52px; width: max-content; }
-html.v2.motion .v2-track { animation: v2slide 50s linear infinite; }
+html.v2.motion .v2-track { animation: v2slide 50s linear 1; }
 @keyframes v2slide { to { transform: translateX(-50%); } }
 html.v2 .v2-track span { font-size: 1.2rem; font-weight: 600; letter-spacing: -0.02em; color: var(--text-dim); white-space: nowrap; }
 html.v2 .v2-feat { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 56px; align-items: center; padding-top: 88px; }
@@ -2107,3 +2107,15 @@ html.v2 body.a11y-nomotion .menu-group .header-menu-item { animation: none; tran
   html.v2 .menu-chev,
   html.v2 .menu-group .header-menu-item { animation: none; transition: none; }
 }
+
+/* Decoration plays, then rests. */
+html.v2 .brand-mark::after, html.v2 .brand-bezel, html.v2 .brand-needle { animation-iteration-count: 1; }
+html.v2 .wiz-mountains .wm { animation-iteration-count: 2; }
+html.v2 .browse-count { margin: 0; font-size: 1rem; font-weight: 600; letter-spacing: 0; line-height: 1.4; }
+html.v2 .browse-empty { display: grid; gap: 8px; }
+html.v2 .browse-empty p { margin: 0; }
+html.v2 .storage-note { width: var(--page-width); margin: 16px auto 0; padding: 12px 16px; box-sizing: border-box; border: 1px solid var(--accent-line); border-radius: 12px; background: var(--panel); color: var(--text); }
+@media (max-width: 1000px) {
+  html.v2 .back-link, html.v2 .v2-filters .browse-chip { min-height: 44px; }
+}
+@media print { html.v2 .storage-note { display: none; } }

@@ -6,10 +6,15 @@ async function openBrowse(page) {
   await page.locator(".js-browse").first().click();
   await expect(page.locator("#browseResults .browse-card").first()).toBeVisible();
 }
-const total = (page) => page.locator("#browseResults .browse-card").count();
+// The first 48 cards appear at once and the rest follow; wait for the whole list.
+const filled = (page) => expect(page.locator("#browseResults [data-filling]")).toHaveCount(0);
+const total = async (page) => { await filled(page); return page.locator("#browseResults .browse-card").count(); };
 // Name + whether each rendered card carries the "aimed at this" marker, in order.
-const cards = (page) => page.locator("#browseResults .browse-card").evaluateAll((els) =>
-  els.map((el) => ({ name: el.querySelector("h3").textContent.trim(), match: el.classList.contains("dis-match") })));
+const cards = async (page) => {
+  await filled(page);
+  return page.locator("#browseResults .browse-card").evaluateAll((els) =>
+    els.map((el) => ({ name: el.querySelector("h3").textContent.trim(), match: el.classList.contains("dis-match") })));
+};
 
 test("browse cards keep an unboxed full-width value and align their guide buttons", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 850 });

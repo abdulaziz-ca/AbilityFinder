@@ -177,7 +177,11 @@
       }
     }
 
-    async migrateLegacyState(storage = root && root.localStorage, sanitizeState) {
+    async migrateLegacyState(storage, sanitizeState) {
+      // Some privacy settings make even reading window.localStorage throw.
+      if (storage === undefined) {
+        try { storage = root && root.localStorage; } catch (error) { storage = null; }
+      }
       if (!storage || typeof storage.getItem !== "function") return false;
       const keys = LEGACY_KEYS;
       const legacy = {};
