@@ -1,6 +1,12 @@
 # Coverage gaps — what AbilityFinder does NOT cover
 
-TaskView #206. Last reviewed 2026-09-05.
+TaskView #206. Written 2026-09-05, status note added 2026-12-30.
+
+> **Read this first (2026-12-30).** The catalogue now holds 573 records in all ten provinces.
+> The counts and city lists below describe September 2026 and are kept for the reasons behind them.
+> For what is missing today, use the live "What we don't cover yet" page (its town lists are computed
+> from the catalogue) and the GAPS files in `research/2026-10-*/` and
+> `research/2026-12-communities/FINDINGS.md`.
 
 The catalogue holds **134 records**: 16 federal, 14 Alberta, 42 British Columbia,
 9 Ontario, and the rest municipal or regional. Ontario's municipal and regional coverage
