@@ -13,10 +13,11 @@
     <meta property="og:description" content="Aide financière versée aux familles qui ont à leur charge un enfant de moins de 18 ans qui habite avec elles. Le montant dépend du revenu familial." />
     <meta property="og:url" content="https://abilityfinder.ca/guides/qc-allocation-famille" />
     <meta property="og:site_name" content="AbilityFinder" />
-    <link rel="stylesheet" href="/styles.css?v=279" />
-    <script src="/dbManager.js?v=279"></script>
-    <script defer src="/programStatus.js?v=279"></script>
-    <script src="/guide-prefs.js?v=279"></script>
+    <link rel="stylesheet" href="/styles.css?v=280" />
+    <script src="/dbManager.js?v=280"></script>
+    <script defer src="/stateManager.js?v=280"></script>
+    <script defer src="/programStatus.js?v=280"></script>
+    <script src="/guide-prefs.js?v=280"></script>
     <script defer src="/analytics.js"></script>
     <style>
       .guide-link, .guide-link:visited {
@@ -61,7 +62,7 @@
         <div class="detail-body g2">
           <div class="detail-main">
             <dl class="g-facts"><div><dt>Combien</dt><dd><p class="detail-amount">En 2027, de 1 259 $ à 3 165 $ par enfant par année. Une famille monoparentale peut recevoir de 444 $ à 1 111 $ de plus par année.</p></dd></div><div><dt>Délai</dt><dd><p>Versements en janvier, avril, juillet et octobre</p></dd></div><div><dt>Effort</dt><dd><p class="fact-diff easy">Facile</p><p>Demande en ligne et déclaration de revenus annuelle</p></dd></div></dl>
-            <div class="g-phone"><a class="apply g-primary" href="https://www.retraitequebec.gouv.qc.ca/fr/citoyens/enfants/allocation-famille">Faites une demande à Retraite Québec selon votre situation familiale.</a></div>
+            <div class="g-phone"><div class="g-fit"><h2>Voyez si cela vous convient</h2><p>Voyez si ce programme correspond à vos réponses.</p></div><div class="g-actions"><a class="apply g-primary guide-link" href="https://www.retraitequebec.gouv.qc.ca/fr/citoyens/enfants/allocation-famille" data-ext><span>Faites une demande à Retraite Québec selon votre situation familiale.</span><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4 10 14"/><path d="M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/></svg></a><a class="k-btn g-secondary" href="/?view=wizard">Répondre aux questions</a></div></div>
             <div class="g-note"><p class="g-note-t">Bon à savoir</p><p>Ce n&#39;est pas un programme réservé aux enfants handicapés, mais il faut la recevoir pour demander les suppléments pour enfant handicapé.</p></div>
             <section class="guide-block">
 <h2 class="guide-h">En quoi ça consiste</h2>
@@ -81,11 +82,12 @@
 <li>Consultez votre avis annuel dans Mon dossier à la mi-juin.</li>
 <li>Avisez Retraite Québec de tout changement de votre situation familiale.</li></ol>
 </section>
-            <section class="guide-block">
-<h2 class="guide-h">Ce dont vous pourriez avoir besoin</h2>
-<ul class="g-list doc-list"><li>Déclaration de revenus produite chaque année, même sans revenu à déclarer.</li></ul>
-<details class="k-more doc-help"><summary><h3 class="k-more-t">Aide pour obtenir ces documents</h3></summary><div class="k-more-b"><ul class="k-acts"><li><a class="k-act" href="/guides/documents#topic-tax-notice"><svg class="k-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg><span class="k-act-t"><span>Avis de cotisation (une option)</span></span><svg class="k-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li></ul></div></details>
-</section>
+            <section class="guide-block guide-papers" data-guide-papers="papers-qc-allocation-famille">
+    <h2 class="guide-h" id="papers-qc-allocation-famille" tabindex="-1">Ce dont vous pourriez avoir besoin</h2>
+    <p class="doc-count" role="status" data-doc-count="Documents prêts : {n} sur {total}">Documents prêts : 0 sur 1</p>
+    <ul class="g-list doc-list"><li class="doc-item"><label class="doc-check"><input type="checkbox" data-doc-tick="doc:qc-allocation-famille:22e03f0d"><span class="doc-text">Déclaration de revenus produite chaque année, même sans revenu à déclarer.</span></label></li></ul>
+    <details class="k-more doc-help"><summary><h3 class="k-more-t">Aide pour obtenir ces documents</h3></summary><div class="k-more-b"><ul class="k-acts"><li><a class="k-act" href="/guides/documents#topic-tax-notice"><svg class="k-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg><span class="k-act-t"><span>Avis de cotisation (une option)</span></span><svg class="k-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li></ul></div></details>
+  </section>
             <section class="g-more"><h2 class="guide-h">Plus de détails</h2>
 <details class="k-more g-row g-tips"><summary><h3 class="k-more-t">Conseils pratiques</h3><span class="k-more-h">8 conseils</span></summary><div class="k-more-b"><ul class="g-list tip-list"><li><strong class="g-lab">Famille biparentale en 2026 :</strong> 3 068 $ à 60 000 $ de revenu ou moins, 1 221 $ à 107 000 $ ou plus.</li><li><strong class="g-lab">Famille monoparentale en 2026 :</strong> 4 145 $ à 44 000 $ ou moins, 1 651 $ à 107 000 $ ou plus.</li><li>Vous ne pouvez pas la recevoir si vous n&#39;avez pas à payer d&#39;impôt selon Revenu Québec.</li><li>En 2027, le supplément pour fournitures scolaires est de 131 $ par enfant. Il est versé en juillet.</li><li>Versements en janvier, avril, juillet et octobre, ou chaque mois sur demande.</li></ul><details class="g-show"><summary>Voir 3 de plus</summary><ul class="g-list tip-list"><li>Sans déclaration de revenus à temps, les versements sont suspendus.</li><li>Rétroactivité possible jusqu&#39;à 11 mois à partir de la réception de votre demande, si tous les critères sont respectés.</li><li>Ces sommes ne sont pas imposables.</li></ul></details></div></details>
 <details class="k-more g-row g-denied"><summary><h3 class="k-more-t">En cas de refus</h3><span class="k-more-h">Révision : 90 jours à compter de la date d’envoi de la décision. Tribunal : 60 jours à compter de la date d’envoi de la décision de révision.</span></summary><div class="k-more-b"><div class="appeal-body"><div lang="fr"><div class="appeal-steps"><ol class="k-steps"><li class="k-step"><p class="k-step-n">Étape 1</p><p class="k-step-t">Demandez une révision à Retraite Québec.</p><p class="k-due"><svg class="k-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 7v5l3 2M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18"/></svg><span><span class="k-due-l">Délai :</span> <strong>90 jours à compter de la date d’envoi de la décision.</strong></span></p><p class="k-how"><span class="k-how-l">Comment faire</span> Écrivez une lettre avec vos raisons, ou envoyez le formulaire de demande de révision, en ligne ou par la poste. Le formulaire LPF-006-2A sert seulement au supplément pour enfant handicapé.</p></li><li class="k-step"><p class="k-step-n">Étape 2 : si vous êtes toujours en désaccord</p><p class="k-step-t">Contestez la décision au Tribunal administratif du Québec.</p><p class="k-due"><svg class="k-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 7v5l3 2M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18"/></svg><span><span class="k-due-l">Délai :</span> <strong>60 jours à compter de la date d’envoi de la décision de révision.</strong></span></p><p class="k-how"><span class="k-how-l">Comment faire</span> Le Tribunal doit recevoir votre requête à temps. Déposez-la en ligne ou par la poste.</p></li></ol></div></div><ul class="k-acts"><li><a class="k-act main" href="/?view=letter&amp;for=qc-allocation-famille" lang="fr" data-letter="qc-allocation-famille"><svg class="k-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4"/></svg><span class="k-act-t"><span>Rédigez votre lettre<span class="sr-only">: Allocation famille et supplément pour enfant handicapé</span></span></span><svg class="k-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a class="k-act" href="/?view=tribunal&amp;for=qc-allocation-famille" lang="fr" data-tribunal="qc-allocation-famille"><svg class="k-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 4v16M7 20h10M5 7h14M5 7l-3 7h6zM19 7l-3 7h6z"/></svg><span class="k-act-t"><span>Documents pour le tribunal<span class="sr-only">: Allocation famille et supplément pour enfant handicapé</span></span></span><svg class="k-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a class="k-act" href="/guides/appeals#topic-enfant" data-open-topic="appeals" data-topic-section="enfant"><svg class="k-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg><span class="k-act-t"><span>Voir les démarches et l’aide pour ce programme (page en anglais)</span></span><svg class="k-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li></ul></div></div></details>
@@ -97,16 +99,16 @@
           </div>
           <aside class="detail-side">
             <div class="side-card">
-            <span class="side-status maybe">À confirmer avant de faire une demande</span>
-            <a class="apply g-primary guide-link" href="https://www.retraitequebec.gouv.qc.ca/fr/citoyens/enfants/allocation-famille">Faites une demande à Retraite Québec selon votre situation familiale.</a>
-            <div class="side-next"><h2>Prochaine étape</h2><p>Ouvrez la page officielle du programme, vérifiez les règles en vigueur et suivez sa démarche de demande.</p></div>
+            <div class="g-fit"><h2>Voyez si cela vous convient</h2><p>Voyez si ce programme correspond à vos réponses.</p></div>
+            <div class="g-actions"><a class="apply g-primary guide-link" href="https://www.retraitequebec.gouv.qc.ca/fr/citoyens/enfants/allocation-famille" data-ext><span>Faites une demande à Retraite Québec selon votre situation familiale.</span><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4 10 14"/><path d="M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/></svg></a><a class="k-btn g-secondary" href="/?view=wizard">Répondre aux questions</a></div>
+            <dl class="g-properties"><div class="g-property"><dt>Documents prêts</dt><dd><a class="g-paper-jump" href="#papers-qc-allocation-famille" data-guide-focus="papers-qc-allocation-famille"><span class="sr-only">Documents prêts: </span><span data-doc-total="{n} sur {total}">0 sur 1</span></a></dd></div><div class="g-property"><dt>Dernière vérification</dt><dd><span class="verified"><time datetime="2026-10" aria-hidden="true">octobre 2026</time><span class="sr-only" lang="fr">Information vérifiée en octobre 2026</span></span></dd></div></dl>
+            <p class="side-stale" data-stale-after="9" data-stale-warning="Cette vérification date d’environ {n} mois. Les montants et les règles de revenu changent souvent chaque année. Vérifiez la page officielle avant de vous fier à un montant ici." hidden><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="8" r=".7" fill="currentColor" stroke="none"/></svg> <span>Cette vérification date d’environ 2 mois. Les montants et les règles de revenu changent souvent chaque année. Vérifiez la page officielle avant de vous fier à un montant ici.</span></p>
+            <p class="detail-foot">Les règles et les montants peuvent changer. Confirmez les détails à jour avant de faire une demande.</p>
             <ul class="g-links">
 
-              <li><a class="source-link guide-fix-link" href="https://abilityfinder.ca/?fix=qc-allocation-famille">Une erreur? Proposer une correction</a></li>
+
+              <li><a class="source-link guide-fix-link" href="https://abilityfinder.ca/?fix=qc-allocation-famille"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21C7 17.5 3.5 14 3.5 9.8A4.3 4.3 0 0 1 12 7a4.3 4.3 0 0 1 8.5 2.8C20.5 14 17 17.5 12 21z"/></svg><span>Proposer une correction</span></a></li>
             </ul>
-            <p class="side-foot"><span class="verified">Information vérifiée en octobre 2026</span></p>
-            <p class="detail-foot">Les règles et les montants peuvent changer. Confirmez les détails à jour avant de faire une demande.</p>
-            <p class="g-start"><a class="k-btn" href="https://abilityfinder.ca/">Répondez à quelques questions pour voir les prestations auxquelles vous pourriez avoir droit</a></p>
             </div>
           </aside>
         </div>

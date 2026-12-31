@@ -124,6 +124,23 @@ test("only known checklist ids are saved or restored", () => {
   assert.equal("topicTicks" in AFState.buildPersistedState({ validSelections }), false);
 });
 
+test("paper tick ids follow the record text and only valid benefit ids survive cleaning", () => {
+  const { docTickId, cleanTopicTicks, TOPIC_TICK_LIMIT } = AFState;
+  const id = docTickId("aish", "Medical report");
+  assert.match(id, /^doc:aish:[0-9a-f]{8}$/);
+  assert.equal(docTickId("aish", "Medical report"), id);
+  assert.notEqual(docTickId("aish", "Updated medical report"), id);
+  assert.notEqual(docTickId("dtc", "Medical report"), id);
+  const validSelections = { topicTickIds: TICK_IDS, benefitIds: ["aish"] };
+  const dirty = [id, id, "t4a", id + "\n", "doc:dtc:1234abcd", "doc:aish:1234ABCD", "doc:aish:1234abc", "doc:aish:1234abcde", "doc:aish:1234gabc", "doc:aish:extra:1234abcd", "arbitrary"];
+  assert.deepEqual(cleanTopicTicks(dirty, validSelections), [id, "t4a"]);
+  assert.deepEqual(cleanTopicTicks([id], { topicTickIds: [id] }), []);
+  assert.deepEqual(AFState.restorePersistedState({ topicTicks: dirty }, { validSelections }).topicTicks, [id, "t4a"]);
+  assert.deepEqual(AFState.buildPersistedState({ topicTicks: dirty, validSelections }).topicTicks, [id, "t4a"]);
+  const many = Array.from({ length: TOPIC_TICK_LIMIT + 1 }, (_, i) => `doc:aish:${i.toString(16).padStart(8, "0")}`);
+  assert.deepEqual(cleanTopicTicks(many, validSelections), many.slice(0, TOPIC_TICK_LIMIT));
+});
+
 const working = topicById("working-on-assistance");
 const regions = working.sections.filter((s) => s.region);
 const rowLines = (s) => (s.rows || []).flatMap((r) => r.lines);

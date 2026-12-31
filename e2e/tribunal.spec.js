@@ -1,5 +1,6 @@
 "use strict";
 const { test, expect } = require("@playwright/test");
+const fs = require("node:fs/promises");
 const { gotoReady } = require("./app-ready");
 const open = (page, id) => gotoReady(page, `/?view=tribunal&for=${id}`);
 const preview = "#trib-preview";
@@ -97,4 +98,52 @@ test("access ticks, missing-field focus and French for Québec", async ({ page }
   await open(page, "qc-rente-invalidite");
   await expect(page.locator(preview)).toHaveAttribute("lang", "fr");
   await expect(page.locator(preview)).toContainText("Je conteste cette décision");
+});
+
+test("each paper has empty fields with examples that stay out of exports and the draft", async ({ page }) => {
+  await page.addInitScript(() => Object.defineProperty(navigator, "clipboard", {
+    configurable: true, value: { writeText: async text => { window.copiedPaper = text; } },
+  }));
+  for (const [id, docs] of [
+    ["odsp", ["reasons", "evidence", "late", "move", "rep", "notes"]],
+    ["cpp-disability", ["access"]],
+    ["dtc", ["reasons"]],
+  ]) {
+    await open(page, id);
+    for (const doc of docs) {
+      await page.locator("#trib-doc").selectOption(doc);
+      const fields = await page.locator('#tribunalRoot :is(input:not([type="radio"]):not([type="checkbox"]), textarea)').evaluateAll(els =>
+        els.map(el => ({ id: el.id, type: el.type, placeholder: el.getAttribute("placeholder"), value: el.value })));
+      expect(fields.length).toBeGreaterThan(0);
+      for (const field of fields) {
+        expect(field.value, field.id).toBe("");
+        if (field.type === "date") expect(field.placeholder, field.id).toBeNull();
+        else expect(field.placeholder, field.id).toMatch(/^e\.g\. /);
+      }
+    }
+  }
+  await open(page, "odsp");
+  await page.locator("#trib-doc").selectOption("reasons");
+  const reasons = await page.locator('[id^="trib-r"][data-field^="r"]:is(textarea)').evaluateAll(els => els.map(el => el.placeholder));
+  expect(new Set(reasons).size).toBe(5);
+  await expect(page.locator("#trib-sending")).toHaveAttribute("placeholder", "e.g. A note from my doctor\nA list of visits");
+  await expect(page.locator('#trib-missing [data-missing="name"]')).toBeVisible();
+  await page.locator('[name="trib-lang"][value="fr"]').check();
+  await expect(page.locator(preview)).toHaveAttribute("lang", "fr");
+  await expect(page.locator("#trib-name")).toHaveAttribute("placeholder", "e.g. Sam Lee");
+  await page.locator("#langBtn").click();
+  await expect(page.locator("#trib-name")).toHaveAttribute("placeholder", "p. ex. Camille Roy");
+  await page.locator("#trib-name").fill("Test Person");
+  const output = await page.locator(preview).textContent();
+  expect(output).toContain("Test Person");
+  expect(output).not.toMatch(/e\.g\.|p\. ex\./);
+  expect(await page.locator("#trib-missing").textContent()).not.toMatch(/e\.g\.|p\. ex\./);
+  expect(await page.evaluate(() => sessionStorage.getItem("af-letter-draft"))).not.toMatch(/e\.g\.|p\. ex\./);
+  await page.locator("#trib-copy").click();
+  await expect.poll(() => page.evaluate(() => window.copiedPaper)).toBe(output);
+  const pending = page.waitForEvent("download");
+  await page.locator("#trib-download").click();
+  expect(await fs.readFile(await (await pending).path(), "utf8")).toBe("\ufeff" + output);
+  await page.emulateMedia({ media: "print" });
+  expect((await page.locator("body").innerText()).trim()).toBe(output.trim());
 });

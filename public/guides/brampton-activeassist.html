@@ -13,10 +13,11 @@
     <meta property="og:description" content="A City of Brampton fee subsidy that helps low-income families and individuals join recreation programs. It is added as a credit on your account. Once…" />
     <meta property="og:url" content="https://abilityfinder.ca/guides/brampton-activeassist" />
     <meta property="og:site_name" content="AbilityFinder" />
-    <link rel="stylesheet" href="/styles.css?v=279" />
-    <script src="/dbManager.js?v=279"></script>
-    <script defer src="/programStatus.js?v=279"></script>
-    <script src="/guide-prefs.js?v=279"></script>
+    <link rel="stylesheet" href="/styles.css?v=280" />
+    <script src="/dbManager.js?v=280"></script>
+    <script defer src="/stateManager.js?v=280"></script>
+    <script defer src="/programStatus.js?v=280"></script>
+    <script src="/guide-prefs.js?v=280"></script>
     <script defer src="/analytics.js"></script>
     <style>
       .guide-link, .guide-link:visited {
@@ -60,8 +61,8 @@
 
         <div class="detail-body g2">
           <div class="detail-main">
-            <dl class="g-facts"><div><dt>How much</dt><dd><p class="detail-amount">$275 for each eligible family member, as one lump sum — a family of four receives $1,100</p></dd></div><div><dt>How long</dt><dd><p>Not published — the City has noted longer waits</p></dd></div><div><dt>Effort</dt><dd><p class="fact-diff easy">Easy</p><p>Application online, in person at a recreation centre, or by mail, with supporting documents</p></dd></div></dl>
-            <div class="g-phone"><a class="apply g-primary" href="https://www.brampton.ca/EN/residents/Recreation/Active-Assist/">Apply for ActiveAssist</a></div>
+            <dl class="g-facts"><div><dt>What you get</dt><dd><p class="detail-amount">$275 for each eligible family member, as one lump sum — a family of four receives $1,100</p></dd></div><div><dt>How long</dt><dd><p>Not published — the City has noted longer waits</p></dd></div><div><dt>Effort</dt><dd><p class="fact-diff easy">Easy</p><p>Application online, in person at a recreation centre, or by mail, with supporting documents</p></dd></div></dl>
+            <div class="g-phone"><div class="g-fit"><h2>See if it fits you</h2><p>See how this program matches your answers.</p></div><div class="g-actions"><a class="apply g-primary guide-link" href="https://www.brampton.ca/EN/residents/Recreation/Active-Assist/" data-ext><span>Apply for ActiveAssist</span><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4 10 14"/><path d="M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/></svg></a><a class="k-btn g-secondary" href="/?view=wizard">Answer the questions</a></div></div>
             <div class="g-note"><p class="g-note-t">Good to know</p><p>An ActiveAssist amount that has expired is not renewed on its own. You have to re-apply. The City says it has received many more applications, so approvals are taking longer.</p></div>
             <section class="guide-block">
 <h2 class="guide-h">What it is</h2>
@@ -82,11 +83,12 @@
 <li>Or mail it to ActiveAssist Brampton, 2 Wellington St. W., Brampton, ON L6Y 4R2</li>
 <li>A member of the team contacts you once the completed application is received</li></ol>
 </section>
-            <section class="guide-block">
-<h2 class="guide-h">What you may need</h2>
-<ul class="g-list doc-list"><li>Proof of residency, such as a utility bill, lease agreement or driver&#39;s licence</li><li>Proof of total family net income</li><li>Proof of legal responsibility for all dependants listed on the application</li></ul>
-<details class="k-more doc-help"><summary><h3 class="k-more-t">Help getting these papers</h3></summary><div class="k-more-b"><ul class="k-acts"><li><a class="k-act" href="/guides/documents#topic-tax-notice"><svg class="k-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg><span class="k-act-t"><span>Notice of assessment (one option)</span></span><svg class="k-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a class="k-act" href="/guides/documents#topic-address"><svg class="k-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg><span class="k-act-t"><span>Proof of address</span></span><svg class="k-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a class="k-act" href="/guides/documents#topic-photo-id"><svg class="k-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg><span class="k-act-t"><span>Photo ID</span></span><svg class="k-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li></ul></div></details>
-</section>
+            <section class="guide-block guide-papers" data-guide-papers="papers-brampton-activeassist">
+    <h2 class="guide-h" id="papers-brampton-activeassist" tabindex="-1">What you may need</h2>
+    <p class="doc-count" role="status" data-doc-count="{n} of {total} ready">0 of 3 ready</p>
+    <ul class="g-list doc-list"><li class="doc-item"><label class="doc-check"><input type="checkbox" data-doc-tick="doc:brampton-activeassist:4cd01dd9"><span class="doc-text">Proof of residency, such as a utility bill, lease agreement or driver&#39;s licence</span></label></li><li class="doc-item"><label class="doc-check"><input type="checkbox" data-doc-tick="doc:brampton-activeassist:a1e6194e"><span class="doc-text">Proof of total family net income</span></label></li><li class="doc-item"><label class="doc-check"><input type="checkbox" data-doc-tick="doc:brampton-activeassist:8f228f22"><span class="doc-text">Proof of legal responsibility for all dependants listed on the application</span></label></li></ul>
+    <details class="k-more doc-help"><summary><h3 class="k-more-t">Help getting these papers</h3></summary><div class="k-more-b"><ul class="k-acts"><li><a class="k-act" href="/guides/documents#topic-tax-notice"><svg class="k-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg><span class="k-act-t"><span>Notice of assessment (one option)</span></span><svg class="k-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a class="k-act" href="/guides/documents#topic-address"><svg class="k-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg><span class="k-act-t"><span>Proof of address</span></span><svg class="k-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a class="k-act" href="/guides/documents#topic-photo-id"><svg class="k-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg><span class="k-act-t"><span>Photo ID</span></span><svg class="k-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li></ul></div></details>
+  </section>
             <section class="g-more"><h2 class="guide-h">More details</h2>
 <details class="k-more g-row g-tips"><summary><h3 class="k-more-t">Practical tips</h3><span class="k-more-h">4 tips</span></summary><div class="k-more-b"><ul class="g-list tip-list"><li>The subsidy lasts two years, longer than most municipal recreation subsidies. It does not renew on its own, so re-apply when it expires.</li><li>Each eligible family member adds $275 to the lump sum, so list everyone who qualifies.</li><li>Some limits apply to what you can spend credits on. Ask at your recreation centre before you register.</li><li>The City says approvals are taking longer because of a rise in applications. Send questions to recreation@brampton.ca.</li></ul></div></details>
 <details class="k-more g-row g-help free-help"><summary><h3 class="k-more-t">Free help near you</h3></summary><div class="k-more-b"><div class="free-help-body"><ul class="fh-list"><li class="fh-row" data-helper="211-ontario"><p class="fh-name">211 Ontario</p>
@@ -96,16 +98,16 @@
           </div>
           <aside class="detail-side">
             <div class="side-card">
-            <span class="side-status maybe">Confirm before applying</span>
-            <a class="apply g-primary guide-link" href="https://www.brampton.ca/EN/residents/Recreation/Active-Assist/">Apply for ActiveAssist</a>
-            <div class="side-next"><h2>Your next step</h2><p>Open the official program page, check the current rules, and use its application route.</p></div>
+            <div class="g-fit"><h2>See if it fits you</h2><p>See how this program matches your answers.</p></div>
+            <div class="g-actions"><a class="apply g-primary guide-link" href="https://www.brampton.ca/EN/residents/Recreation/Active-Assist/" data-ext><span>Apply for ActiveAssist</span><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4 10 14"/><path d="M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/></svg></a><a class="k-btn g-secondary" href="/?view=wizard">Answer the questions</a></div>
+            <dl class="g-properties"><div class="g-property"><dt>Papers ready</dt><dd><a class="g-paper-jump" href="#papers-brampton-activeassist" data-guide-focus="papers-brampton-activeassist"><span class="sr-only">Papers ready: </span><span data-doc-total="{n} of {total}">0 of 3</span></a></dd></div><div class="g-property"><dt>Last checked</dt><dd><span class="verified"><time datetime="2026-10" aria-hidden="true">October 2026</time><span class="sr-only" lang="en">Info verified October 2026</span></span></dd></div></dl>
+            <p class="side-stale" data-stale-after="9" data-stale-warning="This was checked about {n} months ago. Amounts and income rules often change each year. Check the official page before you count on a number here." hidden><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="8" r=".7" fill="currentColor" stroke="none"/></svg> <span>This was checked about 2 months ago. Amounts and income rules often change each year. Check the official page before you count on a number here.</span></p>
+            <p class="detail-foot">Benefit rules and amounts can change. Confirm the current details before applying.</p>
             <ul class="g-links">
 
-              <li><a class="source-link guide-fix-link" href="https://abilityfinder.ca/?fix=brampton-activeassist">Spotted a mistake? Suggest a fix</a></li>
+
+              <li><a class="source-link guide-fix-link" href="https://abilityfinder.ca/?fix=brampton-activeassist"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21C7 17.5 3.5 14 3.5 9.8A4.3 4.3 0 0 1 12 7a4.3 4.3 0 0 1 8.5 2.8C20.5 14 17 17.5 12 21z"/></svg><span>Suggest a fix</span></a></li>
             </ul>
-            <p class="side-foot"><span class="verified">Info verified October 2026</span></p>
-            <p class="detail-foot">Benefit rules and amounts can change. Confirm the current details before applying.</p>
-            <p class="g-start"><a class="k-btn" href="https://abilityfinder.ca/">Answer a few questions to see benefits you may qualify for</a></p>
             </div>
           </aside>
         </div>

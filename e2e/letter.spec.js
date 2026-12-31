@@ -38,7 +38,14 @@ test("typed text is inert and tab-only; copy, print, download, reload and clear"
   page.on("request", r => requests.push(r.url(), r.postData()));
   await open(page, "odsp");
   await expect(page).toHaveURL(/\/$/);
-  await page.locator("#letter-name").fill("Éloïse");
+  const name = page.getByLabel("Your name", { exact: true });
+  await expect(name).toHaveAttribute("placeholder", "e.g. Sam Lee");
+  await expect(name).toHaveValue("");
+  await expect(page.locator("#letter-files")).toHaveAttribute("placeholder", "e.g. A note from my doctor\nA list of visits");
+  expect(await page.locator("#letter-decision").getAttribute("placeholder")).toBeNull();
+  await expect(page.locator('#letter-missing [data-missing="name"]')).toBeVisible();
+  expect(await page.evaluate(() => sessionStorage.getItem("af-letter-draft"))).toBeNull();
+  await name.fill("Éloïse");
   const input = page.locator("#letter-reasons");
   const text = "privateMarker <img src=x> & é";
   await input.pressSequentially(text);
@@ -58,6 +65,9 @@ test("typed text is inert and tab-only; copy, print, download, reload and clear"
   await expect(input).toHaveValue(text);
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
   const output = await page.locator(preview).textContent();
+  expect(output).not.toContain("e.g.");
+  expect(await page.locator("#letter-missing").textContent()).not.toContain("e.g.");
+  expect(await page.evaluate(() => sessionStorage.getItem("af-letter-draft"))).not.toContain("e.g.");
   await page.locator("#letter-copy").click();
   await expect(page.locator("#letter-status")).toContainText("copied");
   expect(await page.evaluate(() => window.copiedLetter)).toBe(output);
@@ -110,10 +120,12 @@ test("Québec defaults to French, choice wins and invalid ids fall back", async 
   await open(page, "qc-rente-invalidite");
   await expect(page.locator(preview)).toHaveAttribute("lang", "fr");
   await expect(page.locator(preview)).toContainText("Je demande une révision");
+  await expect(page.locator("#letter-name")).toHaveAttribute("placeholder", "e.g. Sam Lee");
   await page.locator('[data-field="lang"][value="en"]').check();
   await page.locator("#langBtn").click();
   await expect(page.locator("h1")).toContainText("Rédigez votre lettre");
   await expect(page.locator(preview)).toHaveAttribute("lang", "en");
+  await expect(page.locator("#letter-name")).toHaveAttribute("placeholder", "p. ex. Camille Roy");
   await open(page, "constructor");
   await expect(page.locator("#topic-dtc")).toBeVisible();
 });

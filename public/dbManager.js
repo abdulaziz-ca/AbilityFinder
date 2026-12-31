@@ -21,6 +21,7 @@
   // A stable, anonymous key is required so the same browser profile can recover
   // its one current session after a reload. It contains no user identifier.
   const DEFAULT_SESSION_ID = "00000000-0000-4000-8000-000000000001";
+  const LEGACY_KEYS = ["abilityfinder.v2", "abilityfinder.a11y", "abilityfinder.theme", "abilityfinder.lang", "abilityfinder.askConsent"];
 
   function jsonSnapshot(value) {
     return JSON.parse(JSON.stringify(value));
@@ -166,15 +167,19 @@
       return result;
     }
 
+    // A static guide must not write a first snapshot over data the app has yet to migrate.
+    hasLegacyState() {
+      try {
+        const storage = root?.localStorage;
+        return !!storage && LEGACY_KEYS.some(key => storage.getItem(key) !== null);
+      } catch (error) {
+        return true; // If we can't check, leave the first write to the app.
+      }
+    }
+
     async migrateLegacyState(storage = root && root.localStorage, sanitizeState) {
       if (!storage || typeof storage.getItem !== "function") return false;
-      const keys = [
-        "abilityfinder.v2",
-        "abilityfinder.a11y",
-        "abilityfinder.theme",
-        "abilityfinder.lang",
-        "abilityfinder.askConsent",
-      ];
+      const keys = LEGACY_KEYS;
       const legacy = {};
       try {
         keys.forEach((key) => { legacy[key] = storage.getItem(key); });

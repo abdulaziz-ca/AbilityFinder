@@ -11,12 +11,13 @@ const fn = name => app.match(new RegExp(`function ${name}\\([^]*?\\n\\}`))[0];
 function context() {
   const ctx = vm.createContext({ window: {}, document: {}, console,
     AbilityFinderProgramStatus: require('../public/programStatus'), icon: () => '', wizardDone: () => false,
-    verifiedFor: () => ({ wording: 'test', stale: false }),
-    p2Sections: () => ({}), listBlock: () => '', practitionerFinder: () => '', renderBenefitDates: () => '',
+    verifiedFor: () => ({ month: '2026-10', wording: 'test', stale: false }),
+    AbilityFinderState: require('../public/stateManager'), topicTicks: [],
+    p2Sections: () => ({}), listBlock: () => '', practitionerFinder: () => '', renderBenefitDates: () => '', statusControl: () => '',
     AbilityFinderTopicIndex: require('../public/topicIndex'), guideRowState: new Map(), progress: {}, guideSlug: b => b.id,
     resolveUrl: s => s,
   });
-  vm.runInContext(data + '\n' + translations + '\n' + fn('reqEscape') + '\n' + fn('recLang') + '\n' + fn('recAttr') + '\n' + fn('glossaryBlock') + '\n' + fn('applyLabel') + '\n' + fn('statusFor') + '\n' + fn('statusBadge') + '\n' + fn('valueParts') + '\n' + fn('difficultyInfo') + '\n' + ['guideItem', 'guideList', 'guideRow'].map(fn).join('\n') + '\n' + fn('renderGuideBody') + '\n' + fn('resultsBlurb') + '\nglobalThis.benefits = BENEFITS; globalThis.render = renderGuideBody;', ctx);
+  vm.runInContext(data + '\n' + translations + '\n' + fn('reqEscape') + '\n' + fn('recLang') + '\n' + fn('recAttr') + '\n' + fn('glossaryBlock') + '\n' + fn('applyLabel') + '\n' + fn('statusFor') + '\n' + fn('statusBadge') + '\n' + fn('valueParts') + '\n' + fn('difficultyInfo') + '\n' + ['valueLabelKey', 'cardValue', 'guideItem', 'guideList', 'guidePaperCount', 'guidePapers', 'guidePaperProperty', 'guideVerifiedProperty', 'guideRow', 'matchStatusLabel'].map(fn).join('\n') +'\n' + fn('renderGuideBody') + '\n' + fn('resultsBlurb') + '\nglobalThis.benefits = BENEFITS; globalThis.render = renderGuideBody;', ctx);
   return ctx;
 }
 test('every live guide amount equals the qualified catalogue amount and generated static guide', () => {
@@ -25,7 +26,9 @@ test('every live guide amount equals the qualified catalogue amount and generate
   for (const b of ctx.benefits) {
     const live = ctx.render(b, { status: 'almost', needs: [] });
     if (!b.amount) continue;
-    const answer = live.match(/<dt>How much<\/dt><dd><p class="detail-amount"(?: lang="fr")?>([^]*?)<\/p>/)?.[1];
+    const [, label, answer] = live.match(/<dt>(How much|What you get)<\/dt><dd><p class="detail-amount"(?: lang="fr")?>([^]*?)<\/p>/) || [];
+    const kind = vm.runInContext(`BENEFIT_VALUES[${JSON.stringify(b.id)}]?.kind`, ctx);
+    assert.equal(label, ['services', 'coverage', 'access', 'discount'].includes(kind) ? 'What you get' : 'How much', `${b.id}: label`);
     assert.equal(answer, escape(b.amount), `${b.id}: live answer`);
     // Said once, in the facts strip: no second amount box anywhere in the guide.
     assert.equal(live.split('class="detail-amount"').length - 1, 1, `${b.id}: live amount appears once`);
@@ -108,7 +111,10 @@ test('category help does not promise categories cannot exclude a match or name A
 test('verification and money labels do not make the former site-wide claims', () => {
   assert.doesNotMatch(app, /Info verified \$\{(?:esc\()?DATA_VERIFIED|Information was last verified \$\{|Est\. value|around the clock/);
   assert.doesNotMatch(data, /free government (money|grants)/);
-  assert.match(app, /Published maximum/);
+  const ctx = context();
+  const card = id => vm.runInContext(`cardValue(BENEFITS.find(b => b.id === ${JSON.stringify(id)}))`, ctx);
+  assert.match(card('cdb-adult'), /How much[\s\S]*amount-money[\s\S]*Published maximum[\s\S]*amount-sub/);
+  assert.match(card('adult-health-benefit'), /What you get[\s\S]*Prescriptions, dental, optical, ambulance and diabetes supplies<\/span><\/span>[\s\S]*>Alberta publishes no annual dollar value<\/span>/);
   assert.match(app, /Every few hours.*rotating set/);
 });
 

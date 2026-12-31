@@ -1,8 +1,7 @@
 // Static guide pages: apply the visitor's theme and display settings before
 // first paint, the same way the app does (site audit 2026-10, D-ENGINEERING
 // P2-5). Guides used to always render dark and ignore text size and contrast.
-// External file so the strict CSP (script-src 'self') holds. Read-only: it
-// never writes state.
+// External file so the strict CSP (script-src 'self') holds.
 // DESIGN_V2 must match theme-init.js (test/design-v2.test.js checks this).
 var DESIGN_V2 = true;
 (function () {
@@ -29,7 +28,70 @@ var DESIGN_V2 = true;
   }).catch(function () {});
 })();
 
-// The moving page's tool is the only extra script a guide needs. It is added here,
+// Paper marks share the app's local snapshot. Only update the checklist,
+// never restore or rewrite the app's answers, route, or display settings here.
+document.addEventListener("DOMContentLoaded", function () {
+  const papers = document.querySelector("[data-guide-papers]");
+  if (!papers) return;
+  const boxes = [...papers.querySelectorAll("[data-doc-tick]")];
+  const status = papers.querySelector("[data-doc-count]");
+  const total = document.querySelector("[data-doc-total]");
+  const touched = new Set();
+  const refresh = () => {
+    const n = boxes.filter(box => box.checked).length;
+    const label = status.dataset.docCount.replace("{n}", n).replace("{total}", boxes.length);
+    if (status.textContent !== label) status.textContent = label;
+    total.textContent = total.dataset.docTotal.replace("{n}", n).replace("{total}", boxes.length);
+  };
+  total.closest("a").addEventListener("click", (event) => {
+    event.preventDefault();
+    const heading = document.getElementById(papers.dataset.guidePapers);
+    heading.focus({ preventScroll: true });
+    heading.scrollIntoView({ block: "start" });
+  });
+  window.AbilityFinderDB?.loadState(null).then(state => {
+    const ticks = Array.isArray(state?.topicTicks) ? state.topicTicks : [];
+    boxes.forEach(box => { if (!touched.has(box)) box.checked = ticks.includes(box.dataset.docTick); });
+    refresh();
+  }).catch(() => {});
+
+  let writes = Promise.resolve();
+  papers.addEventListener("change", (event) => {
+    const box = event.target;
+    if (!boxes.includes(box)) return;
+    touched.add(box);
+    refresh();
+    const id = box.dataset.docTick;
+    const checked = box.checked;
+    writes = writes.then(async () => {
+      const stateApi = window.AbilityFinderState;
+      if (!stateApi || !window.AbilityFinderDB) return;
+      // An isolated revision per read/write pair: a failed read must never reuse
+      // a revision learned earlier. The DB rejects a write after a concurrent
+      // save or clear; don't retry across that boundary.
+      const db = new window.IndexedDBManager();
+      try {
+        const existing = await db.loadState(null);
+        if (existing === null && db.hasLegacyState()) {
+          // The app owns legacy migration. Don't create a record that would mask it.
+          return;
+        }
+        const state = existing === null ? stateApi.buildPersistedState() : existing;
+        if (!state || typeof state !== "object" || Array.isArray(state)) return;
+        let ticks = Array.isArray(state.topicTicks) ? state.topicTicks : [];
+        ticks = ticks.filter(tick => tick !== id);
+        if (checked) ticks = [id, ...ticks];
+        if (ticks.length) state.topicTicks = ticks.slice(0, stateApi.TOPIC_TICK_LIMIT);
+        else delete state.topicTicks;
+        await db.saveState(state);
+      } finally {
+        await db.close();
+      }
+    }).catch(() => { /* Keep the checkmark for this visit when storage is unavailable. */ });
+  });
+});
+
+// The moving page's tool is added here,
 // with this file's own ?v=, so every guide keeps the same versioned assets.
 (function () {
   var own = document.currentScript && document.currentScript.getAttribute("src");
@@ -100,6 +162,18 @@ var DESIGN_V2 = true;
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", build, { once: true });
   else build();
 })();
+
+// A cached guide still warns when its review date gets old.
+document.addEventListener("DOMContentLoaded", function () {
+  const warning = document.querySelector("[data-stale-after]");
+  const checked = document.querySelector(".g-property .verified time");
+  if (!warning || !checked) return;
+  const [year, month] = checked.dateTime.split("-").map(Number);
+  const today = new Date();
+  const months = (today.getUTCFullYear() - year) * 12 + today.getUTCMonth() + 1 - month;
+  warning.hidden = months < Number(warning.dataset.staleAfter);
+  if (!warning.hidden) warning.querySelector("span").textContent = warning.dataset.staleWarning.replace("{n}", months);
+});
 
 // The page can outlive both a deadline and the following reopening.
 document.addEventListener("DOMContentLoaded", function () {

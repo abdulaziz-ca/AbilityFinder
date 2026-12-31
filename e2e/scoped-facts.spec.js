@@ -113,7 +113,7 @@ test('non-pilot fixed refusal guide has no Requirements block', async ({page}) =
   await page.evaluate(() => { answers.city = 'Toronto'; render(); });
   await expect(page.locator('.detail-side .side-status')).toHaveText('Does not match these answers');
   await expect(page.locator('.detail-side .needs')).toHaveCount(0);
-  await expect(page.locator('.detail-side')).toContainText('Next step');
+  await expect(page.locator('.detail-side .match-note')).toHaveText('Check the official rules if your situation changes.');
 });
 
 test('old persisted snapshot without confirmedFacts restores unanswered checks', async ({page}) => {

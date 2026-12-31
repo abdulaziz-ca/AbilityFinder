@@ -5,6 +5,7 @@ const path = require("path");
 const vm = require("vm");
 const { programStatus } = require("../public/programStatus.js");
 const { t } = require("../public/i18n.js");
+const { docTickId } = require("../public/stateManager.js");
 const { TOPICS, renderSections } = require("../public/topics.js");
 const { docHelpHtml, ui, movingLinkHtml, helpingLinkHtml } = require("../public/topicIndex.js");
 const appeals = require("../public/appeals.js");
@@ -68,11 +69,12 @@ const appSource = fs.readFileSync(APP, "utf8");
 // Evaluate the app's exact freshness helper: one decision for both surfaces.
 const freshnessConstants = ["DATA_VERIFIED_MONTH", "STALE_MONTHS", "MONTHS_EN"]
   .map(name => appSource.match(new RegExp(`^const ${name} = .*;$`, "m"))?.[0]);
-const freshnessFunction = appSource.match(/function verifiedFor\(b\) \{[\s\S]*?\n\}/)?.[0];
+const freshnessFunction = appSource.match(/function verifiedFor\([^]*?\n\}/)?.[0];
 if (freshnessConstants.some(x => !x) || !freshnessFunction) throw new Error("Missing app freshness helper");
-vm.runInContext(freshnessConstants.join("\n") + "\n" + freshnessFunction + "\nglobalThis.guideFreshness = verifiedFor;", ctx);
-// The app's own list helpers, so both surfaces split a list the same way.
-for (const name of ["guideItem", "guideList"]) {
+vm.runInContext(freshnessConstants.join("\n") + "\n" + freshnessFunction + "\nglobalThis.guideFreshness = verifiedFor; globalThis.guideStaleMonths = STALE_MONTHS;", ctx);
+// Reuse the app's list and property markup on both guide surfaces.
+vm.runInContext(fs.readFileSync(path.join(ROOT, "public", "icons.js"), "utf8"), ctx);
+for (const name of ["guideItem", "valueLabelKey", "guideList", "guidePaperCount", "guidePapers", "guidePaperProperty", "guideVerifiedProperty"]) {
   const source = appSource.match(new RegExp(`^function ${name}\\([^]*?\\n\\}`, "m"))?.[0];
   if (!source) throw new Error(`Missing app guide helper ${name}`);
   vm.runInContext(`${source}\nglobalThis.${name} = ${name};`, ctx);
@@ -300,7 +302,7 @@ const section = (title, html, cls = "") => html ? `<section class="guide-block${
 ${html}
 </section>` : "";
 
-function head({ title, desc, canonical }) {
+function head({ title, desc, canonical, papers = false }) {
   return `  <head>
     <!-- template r2 -->
     <meta charset="UTF-8" />
@@ -315,7 +317,8 @@ function head({ title, desc, canonical }) {
     <meta property="og:url" content="${esc(canonical)}" />
     <meta property="og:site_name" content="AbilityFinder" />
     <link rel="stylesheet" href="${esc(styleHref)}" />
-    <script src="/dbManager.js${esc(assetQuery)}"></script>
+    <script src="/dbManager.js${esc(assetQuery)}"></script>${papers ? `
+    <script defer src="/stateManager.js${esc(assetQuery)}"></script>` : ""}
     <script defer src="/programStatus.js${esc(assetQuery)}"></script>
     <script src="/guide-prefs.js${esc(assetQuery)}"></script>
     <script defer src="/analytics.js"></script>
@@ -402,7 +405,7 @@ function benefitPage(b) {
   const list = (items, cls = "", more = "g2.showMore", escape = esc, hide = true) => ctx.guideList(items, { cls, esc: escape, more: tr(more), split: (text, over) => prose(text, "", { inline: true, over, hide, esc: escape }) });
 
   const facts = [
-    b.amount ? [tr("g2.howMuch"), `<p class="detail-amount">${esc(b.amount)}</p>`] : null,
+    b.amount ? [tr(ctx.valueLabelKey(b)), `<p class="detail-amount">${esc(b.amount)}</p>`] : null,
     detail.time || meta.wait ? [tr("g2.howLong"), `<p>${esc(detail.time || meta.wait)}</p>`] : null,
     difficulty || meta.effort ? [tr("g2.effort"), `${difficulty ? `<p class="fact-diff ${level}">${esc(difficulty)}</p>` : ""}${meta.effort ? `<p>${esc(meta.effort)}</p>` : ""}`] : null,
   ].filter(Boolean);
@@ -424,9 +427,17 @@ function benefitPage(b) {
   const covers = has(detail.coversList && detail.coversList.items)
     ? section(L.covers, `${detail.coversList.lead ? prose(detail.coversList.lead, "eligibility-lead") : ""}${list(detail.coversList.items)}`)
     : "";
-  const docs = has(detail.documents)
-    ? section(L.need, `${list(detail.documents, "doc-list")}\n${docHelpHtml(b.id, { lang: b.lang })}`)
-    : "";
+  const papers = detail.documents || [];
+  const paperHeading = `papers-${b.id}`;
+  const docs = papers.length ? ctx.guidePapers(papers, {
+    id: b.id, heading: paperHeading, title: L.need, esc,
+    split: (text, over) => prose(text, "", { inline: true, over, esc: escWithLinks }),
+    more: tr("g2.showMore"), tickId: docTickId, count: tr("g2.papersCount"),
+    after: docHelpHtml(b.id, { lang: b.lang }),
+  }) : "";
+  const papersProperty = papers.length ? ctx.guidePaperProperty({
+    heading: paperHeading, label: tr("g2.papers"), count: tr("g2.papersShort"), esc, ready: 0, total: papers.length,
+  }) : "";
 
   const row = (key, title, body, { hint = "", cls = "" } = {}) => body ? ui.more({ title: esc(title), hint: esc(hint), body, cls: `g-row g-${key}${cls ? ` ${cls}` : ""}` }) : "";
   const appeal = appeals.guideBody(b.id, lang, t);
@@ -451,9 +462,16 @@ function benefitPage(b) {
   ].filter(Boolean).join("\n");
 
   const primary = links[0];
+  const match = `<div class="g-fit"><h2>${esc(tr("g2.fit"))}</h2><p>${esc(tr("g2.fitBody"))}</p></div>`;
+  const actions = `<div class="g-actions"><a class="apply g-primary guide-link" href="${esc(primary.url)}" data-ext><span>${esc(primary.label)}</span>${ctx.icon("external")}</a><a class="k-btn g-secondary" href="/?view=wizard">${esc(tr("af.check"))}</a></div>`;
+  const fresh = ctx.guideFreshness(b, new Date(buildDay));
+  const checked = ctx.guideVerifiedProperty({ ...fresh, wording: L.verified(fresh.wording), label: tr("g2.lastChecked"), lang, esc });
+  const warning = tr("g2.stale");
+  const stale = `<p class="side-stale" data-stale-after="${ctx.guideStaleMonths}" data-stale-warning="${esc(warning)}"${fresh.stale ? "" : " hidden"}>${ctx.icon("info")} <span>${esc(warning.replace("{n}", fresh.months))}</span></p>`;
+  const link = (url, label, glyph) => `<li><a class="source-link guide-link" href="${esc(url)}" data-ext>${ctx.icon(glyph)}<span>${esc(label)}</span></a></li>`;
   return `<!DOCTYPE html>
 <html lang="${L.html}">
-${head({ title: `${b.name} — AbilityFinder`, desc, canonical })}
+${head({ title: `${b.name} — AbilityFinder`, desc, canonical, papers: papers.length > 0 })}
   <body>
 ${header(L)}
     <div class="wrap">
@@ -468,7 +486,7 @@ ${header(L)}
         <div class="detail-body g2">
           <div class="detail-main">
             ${facts.length ? `<dl class="g-facts">${facts.map(([k, val]) => `<div><dt>${esc(k)}</dt><dd>${val}</dd></div>`).join("")}</dl>` : ""}
-            <div class="g-phone"><a class="apply g-primary" href="${esc(primary.url)}">${esc(primary.label)}</a></div>
+            <div class="g-phone">${match}${actions}</div>
             ${b.note ? `<div class="g-note"><p class="g-note-t">${L.goodToKnow}</p>${prose(b.note)}</div>` : ""}
             ${section(tr("g2.what"), what)}
             ${who ? section(tr("g2.who"), who) : guideLimit}
@@ -481,16 +499,16 @@ ${header(L)}
           </div>
           <aside class="detail-side">
             <div class="side-card">
-            <span class="side-status maybe">${L.confirm}</span>
-            <a class="apply g-primary guide-link" href="${esc(primary.url)}">${esc(primary.label)}</a>
-            <div class="side-next"><h2>${L.nextH}</h2><p>${L.nextP}</p></div>
-            <ul class="g-links">
-${links.slice(1).map((x) => `              <li><a class="source-link guide-link" href="${esc(x.url)}">${esc(x.label)}</a></li>`).join("\n")}
-              <li><a class="source-link guide-fix-link" href="https://abilityfinder.ca/?fix=${esc(b.id)}">${L.suggestFix}</a></li>
-            </ul>
-            <p class="side-foot"><span class="verified">${esc(L.verified(ctx.guideFreshness(b).wording))}</span></p>
+            ${match}
+            ${actions}
+            <dl class="g-properties">${papersProperty}${checked}</dl>
+            ${stale}
             <p class="detail-foot">${L.foot}</p>
-            <p class="g-start"><a class="k-btn" href="https://abilityfinder.ca/">${L.cta}</a></p>
+            <ul class="g-links">
+              ${b.declarationUrl ? link(b.declarationUrl, b.declarationText || tr("g2.declaration"), "list") : ""}
+              ${links.slice(1).map((x) => link(x.url, x.label, "external")).join("\n")}
+              <li><a class="source-link guide-fix-link" href="https://abilityfinder.ca/?fix=${esc(b.id)}">${ctx.icon("help")}<span>${esc(tr("fb.suggestFix"))}</span></a></li>
+            </ul>
             </div>
           </aside>
         </div>

@@ -749,7 +749,8 @@ test.describe("data-change procedure stays enforced", () => {
     const filesToCheck = ["public/styles.css", ...guideFiles];
     const markerProblems = [];
     for (const file of filesToCheck) {
-      const markers = extractAssetMarkers(readRepoFile(...file.split("/")));
+      const source = readRepoFile(...file.split("/"));
+      const markers = extractAssetMarkers(source);
       // styles.css's only markers were the font URLs, which are unversioned since
       // 2026-10-17 (fonts never change; /fonts/* is immutable). Guides must still
       // carry their single marker.
@@ -770,12 +771,15 @@ test.describe("data-change procedure stays enforced", () => {
         markerProblems.push(`${file} (non-numeric marker: ${markers.map((marker) => marker.raw).join(", ")})`);
         continue;
       }
-      // Guides carry four markers (styles.css, dbManager.js, programStatus.js and
-      // guide-prefs.js). The check below still requires every one to equal the
-      // current version, so a guide left on an old ?v cannot slip through.
-      if (file.startsWith("public/guides/") && markers.length !== 4) {
-        markerProblems.push(`${file} (expected four markers; found ${markers.length})`);
-        continue;
+      // Check every expected asset exactly once. Checklist guides also need the
+      // state manager, at the same shared version as the other four assets.
+      if (file.startsWith("public/guides/")) {
+        const assets = ["styles.css", "dbManager.js", "programStatus.js", "guide-prefs.js"];
+        if (source.includes("data-doc-tick=")) assets.push("stateManager.js");
+        if (markers.length !== assets.length || assets.some(asset => source.split(`/${asset}?v=${currentVersion}\"`).length !== 2)) {
+          markerProblems.push(`${file} (expected one current marker for each of ${assets.join(", ")})`);
+          continue;
+        }
       }
       const versions = new Set(markers.map((marker) => marker.value));
       if (versions.size !== 1 || !versions.has(currentVersion)) {

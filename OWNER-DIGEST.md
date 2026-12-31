@@ -6,6 +6,17 @@ Each entry: **Shipped** (commit + live version) · **Verified how** · **Decisio
 
 > Dates corrected 2026-10-16: earlier headings counted work sessions as days and ran ahead of the calendar. They now follow the real commit dates.
 
+## 2026-12-31 — Design round: plan card, menu, guide box, checklists (`?v=280`)
+
+- Home page: "Your plan, in order" shows all three steps from the start. The animation only moves the highlight.
+- Demo browser windows look like Safari on a Mac.
+- Menu: a section opens its links beside it, with an icon and one line each. On phones they slide over the list, with a Back button.
+- Program cards: no box around the amount. A small label says "How much" or "What you get".
+- Guide side box: one main button, then progress, papers ready and last checked, then small links.
+- "What you'll need": every paper can be ticked, in the app and on the guide pages. Ticks stay on the device, are part of the backup, and are cleared with everything else. If we reword a paper, its tick goes away.
+- Forms: every box you type in shows an example that goes away when you type. Examples never reach a letter, a copy, a print or a saved draft.
+- Built by Codex in three parts; Claude set the design, merged and checked it.
+
 ## 2026-12-31 — January 2027 re-checks (`?v=279`)
 
 - CPP disability: up to $1,810.76 a month in 2027, and the new work limit. CPP children's benefit: $316.12.

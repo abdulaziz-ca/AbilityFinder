@@ -89,6 +89,97 @@ test("the progress control shows one focus ring", async ({ page }) => {
   expect(await rings(".apps-control")).toBe(1);
 });
 
+test("paper checks agree across results, full and static guides and clear with local data", async ({ page }) => {
+  await gotoReady(page);
+  await page.evaluate(async () => {
+    await ensurePacks(["AB"]);
+    answers = { ...BLANK(), province: "AB", ageGroup: "adult", ageBand: "19to59", prolonged: "yes", certifier: "yes" };
+    setStage("dtc", "saved");
+    setState("results");
+  });
+  const ticks = async () => page.evaluate(async () => (await AbilityFinderDB.loadState({})).topicTicks || []);
+  const toggle = page.locator('[data-guide-toggle="dtc"]');
+  await toggle.click();
+  const inline = page.locator('#guide-panel-dtc');
+  const box = inline.getByRole('checkbox').first();
+  const id = await box.getAttribute('data-doc-tick');
+  const num = await inline.getByRole('checkbox').count();
+  expect(id).toMatch(/^doc:dtc:[0-9a-f]{8}$/);
+  await box.focus();
+  const scroll = await page.evaluate(() => window.scrollY);
+  await page.keyboard.press('Space');
+  await expect(box).toBeChecked();
+  await expect(box).toBeFocused();
+  expect(await page.evaluate(() => window.scrollY)).toBe(scroll);
+  await expect(inline.locator('.guide-papers [role="status"]')).toHaveText(`1 of ${num} ready`);
+  await expect(inline.locator('[data-doc-total]')).toHaveText(`1 of ${num}`);
+  await expect.poll(ticks).toEqual([id]);
+  await inline.locator('[data-open-full-guide]').click();
+  await expect(page.locator(`[data-doc-tick="${id}"]`)).toBeChecked();
+  await page.getByRole('link', { name: `Papers ready: 1 of ${num}` }).click();
+  await expect(page.locator('.guide-papers h2')).toBeFocused();
+  await page.reload();
+  await expect(page.locator(`[data-doc-tick="${id}"]`)).toBeChecked();
+
+  const snapshot = async () => page.evaluate(() => AbilityFinderDB.loadState({}));
+  const before = await snapshot();
+  await page.goto('/guides/dtc.html');
+  const staticBox = page.locator(`[data-doc-tick="${id}"]`);
+  await expect(staticBox).toBeChecked();
+  await staticBox.uncheck();
+  await expect(page.locator('[data-doc-total]')).toHaveText(`0 of ${num}`);
+  const { topicTicks, ...unchanged } = before;
+  await expect.poll(snapshot).toEqual(unchanged);
+  await gotoReady(page);
+  await expect(page.locator(`[data-doc-tick="${id}"]`)).not.toBeChecked();
+  await page.locator(`[data-doc-tick="${id}"]`).check();
+  await expect.poll(ticks).toEqual([id]);
+  page.on('dialog', dialog => dialog.accept());
+  await page.locator('#brandHome, .brand').first().click();
+  await expect.poll(ticks).toEqual([]);
+  await page.goto('/guides/dtc.html');
+  await expect(staticBox).not.toBeChecked();
+});
+
+test("a static guide can save a paper under Show more on a first visit", async ({ page }) => {
+  await page.goto('/guides/london-ontario-renovates.html');
+  const more = page.locator('.guide-papers .g-show');
+  const box = more.getByRole('checkbox', { includeHidden: true }).first();
+  await expect(box).toBeHidden();
+  await more.locator('summary').first().click();
+  await expect(box).not.toBeChecked();
+  await box.check();
+  const id = await box.getAttribute('data-doc-tick');
+  await expect.poll(() => page.evaluate(() => AbilityFinderDB.loadState(null))).toMatchObject({ schemaVersion: 2, topicTicks: [id], view: 'landing' });
+  await page.reload();
+  await more.locator('summary').first().click();
+  await expect(box).toBeChecked();
+  await expect(page.locator('.doc-count')).toHaveText(/^1 of \d+ ready$/);
+  await page.getByRole('link', { name: 'Answer the questions' }).click();
+  await expect.poll(() => page.evaluate(() => history.state?.view)).toBe('wizard');
+});
+
+test("a long paper's disclosure does not toggle its check, and both states print", async ({ page }) => {
+  await page.goto('/guides/windsor-affordable-pass.html');
+  const item = page.locator('.doc-list li').filter({ has: page.locator('.k-rest') });
+  const disclosure = item.locator('summary');
+  const box = item.getByRole('checkbox');
+  await expect(box).not.toBeChecked();
+  await disclosure.click();
+  await expect(disclosure.locator('..')).toHaveAttribute('open', '');
+  await expect(box).not.toBeChecked();
+  await item.locator('label .doc-text').click();
+  await expect(box).toBeChecked();
+  await page.evaluate(() => window.dispatchEvent(new Event('beforeprint')));
+  await page.emulateMedia({ media: 'print' });
+  const appearance = input => input.evaluate(el => {
+    const css = getComputedStyle(el);
+    return { border: css.borderTopColor, tick: getComputedStyle(el, '::after').borderRightWidth };
+  });
+  expect(await appearance(box)).toEqual({ border: 'rgb(0, 0, 0)', tick: '2px' });
+  expect(await appearance(page.locator('.doc-list input:not(:checked)').first())).toEqual({ border: 'rgb(0, 0, 0)', tick: '0px' });
+});
+
 test("on a phone the apply button comes before the first section", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await gotoReady(page);
@@ -157,6 +248,9 @@ test("the static DTC page has the same rows and they work without JavaScript", a
   await expect(routes).toHaveCount(3);
   await routes.first().locator(":scope > summary").click();
   await expect(routes.first().locator(".k-more-b p").first()).toBeVisible();
+  const box = page.locator('.doc-list input').first();
+  await box.check();
+  await expect(box).toBeChecked();
   await context.close();
 });
 

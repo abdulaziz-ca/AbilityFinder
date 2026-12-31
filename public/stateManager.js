@@ -264,10 +264,28 @@
   }
 
   // Checklist ticks: known item ids only, once each.
+  const TOPIC_TICK_LIMIT = 4096;
+  const DOC_TICK = /^doc:([a-z0-9-]+):[0-9a-f]{8}$/;
+
+  // FNV-1a over the original record text, not the displayed language or list position.
+  function docTickId(benefitId, text) {
+    let hash = 0x811c9dc5;
+    for (let i = 0; i < text.length; i++) hash = Math.imul(hash ^ text.charCodeAt(i), 0x01000193);
+    return `doc:${benefitId}:${(hash >>> 0).toString(16).padStart(8, "0")}`;
+  }
+
   function cleanTopicTicks(candidate, validSelections = {}) {
+    if (!Array.isArray(candidate)) return [];
     const ids = allowedValues(validSelections, "topicTickIds");
-    if (!ids || !Array.isArray(candidate)) return [];
-    return [...new Set(candidate.filter((id) => typeof id === "string" && ids.has(id)))];
+    const benefits = allowedValues(validSelections, "benefitIds");
+    const clean = new Set();
+    for (const id of candidate) {
+      if (typeof id !== "string") continue;
+      const doc = DOC_TICK.exec(id);
+      if (doc ? benefits?.has(doc[1]) && doc[0] === id : ids?.has(id) && !id.startsWith("doc:")) clean.add(id);
+      if (clean.size >= TOPIC_TICK_LIMIT) break;
+    }
+    return [...clean];
   }
 
   // Feature markers are all-or-nothing: corruption must never invent history.
@@ -294,6 +312,7 @@
     const validSelections = live.validSelections || {};
     const answers = cleanAnswers(live.answers, {}, validSelections);
     const benefitIds = allowedValues(validSelections, "benefitIds");
+    const topicTicks = cleanTopicTicks(live.topicTicks, validSelections);
     return {
       schemaVersion: 2,
       confirmedFacts: cleanConfirmedFacts(live.confirmedFacts),
@@ -303,7 +322,7 @@
       detailId: typeof live.detailId === "string" && (!benefitIds || benefitIds.has(live.detailId)) ? live.detailId : null,
       detailFrom: ["browse", "landing", "applications"].includes(live.detailFrom) ? live.detailFrom : "results",
       topicId: typeof live.topicId === "string" && allowedValues(validSelections, "topicIds")?.has(live.topicId) ? live.topicId : null,
-      ...(cleanTopicTicks(live.topicTicks, validSelections).length ? { topicTicks: cleanTopicTicks(live.topicTicks, validSelections) } : {}),
+      ...(topicTicks.length ? { topicTicks } : {}),
       helpTopic: HELP_TOPICS.includes(live.helpTopic) ? live.helpTopic : null,
       helpReturnStep: Number.isInteger(live.helpReturnStep) && live.helpReturnStep >= 0 ? live.helpReturnStep : 0,
       progress: cleanProgress(live.progress, validSelections),
@@ -432,5 +451,5 @@
     }
   }
 
-  return { renewalLimit, appendProgressLog, FACT_REGISTRY, cleanConfirmedFacts, confirmedGatePasses, cleanProgramChanges, StateChangeEmitter, buildPersistedState, restorePersistedState, sanitizeLegacyState };
+  return { renewalLimit, appendProgressLog, FACT_REGISTRY, cleanConfirmedFacts, confirmedGatePasses, cleanProgramChanges, docTickId, cleanTopicTicks, TOPIC_TICK_LIMIT, StateChangeEmitter, buildPersistedState, restorePersistedState, sanitizeLegacyState };
 });

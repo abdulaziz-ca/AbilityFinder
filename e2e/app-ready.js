@@ -42,8 +42,8 @@ async function gotoReadyAllPrograms(page, path = "/") {
 async function menuGo(page, nav) {
   await page.locator("#headerMenuToggle").click();
   const link = page.locator(`#headerMenuPanel [data-nav="${nav}"]`);
-  const section = page.locator(".menu-group-btn").and(page.locator(`[aria-controls="${await link.evaluate((el) => el.closest(".menu-group")?.id || "")}"]`));
-  if (await section.count()) await section.click();
+  const groupId = await link.evaluate((el) => el.closest(".menu-group")?.id);
+  if (groupId) await page.locator(`#headerMenuPanel .menu-group-btn[aria-controls="${groupId}"]`).click();
   await link.click();
 }
 module.exports = { menuGo, waitForAppReady, gotoReady, loadAllPrograms, waitForAppReadyAllPrograms, gotoReadyAllPrograms };

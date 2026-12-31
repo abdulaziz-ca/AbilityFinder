@@ -73,10 +73,68 @@ for (const height of [480, 640]) {
 test("choosing the page you are on keeps keyboard focus", async ({ page }) => {
   await gotoReady(page, "/?view=backup");
   await page.locator("#headerMenuToggle").click();
-  await page.locator('[aria-controls]:has(~ .menu-group [data-nav="backup"])').last().click();
+  await page.locator('[aria-controls="menuGroup-about"]').click();
   await page.locator('#headerMenuPanel [data-nav="backup"]').press("Enter");
   await expect(page.locator("#headerMenuPanel")).toBeHidden();
   expect(await page.evaluate(() => document.activeElement === document.body)).toBe(false);
+});
+
+test("at 760px and double text size the right pane opens without moving the left", async ({ page }) => {
+  await page.setViewportSize({ width: 760, height: 480 });
+  await gotoReady(page);
+  await page.evaluate(() => { document.documentElement.style.fontSize = "200%"; });
+  const toggle = page.locator("#headerMenuToggle"), panel = page.locator("#headerMenuPanel");
+  await toggle.click();
+  const help = panel.getByRole("button", { name: "Get help", exact: true });
+  const find = panel.getByRole("button", { name: "Find my benefits", exact: true });
+  // Focus scrolls the left list at this size; opening the pane must not scroll it again.
+  await help.focus();
+  const before = await find.boundingBox();
+  const closed = await panel.boundingBox();
+  await page.keyboard.press("ArrowRight");
+  const first = panel.getByRole("button", { name: "If a program says no", exact: true });
+  await expect(first).toBeFocused();
+  await expect(first).toHaveAccessibleDescription("Learn how to ask for a review.");
+  await expect.poll(async () => (await panel.boundingBox()).width).toBeGreaterThan(closed.width + 300);
+  const open = await panel.boundingBox();
+  expect(open.x + open.width).toBeLessThanOrEqual(760);
+  expect(await find.boundingBox()).toEqual(before);
+  expect((await first.boundingBox()).x).toBeGreaterThan(before.x + before.width);
+  await first.press("ArrowLeft");
+  await expect(help).toBeFocused();
+  await expect(help).toHaveAttribute("aria-expanded", "false");
+  await page.locator("#brandHome").dispatchEvent("click");
+  await expect(panel).toBeHidden();
+});
+
+test("phone drill-in focuses Back and makes the covered list inert", async ({ page, browserName }) => {
+  await page.setViewportSize({ width: 375, height: 640 });
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await gotoReady(page);
+  const toggle = page.locator("#headerMenuToggle"), panel = page.locator("#headerMenuPanel");
+  await toggle.click();
+  const section = panel.locator('[aria-controls="menuGroup-help"]');
+  await section.press("Enter");
+  const back = panel.getByRole("button", { name: "Back", exact: true });
+  await expect(back).toBeFocused();
+  expect((await back.boundingBox()).height).toBeGreaterThanOrEqual(44);
+  await expect(panel.locator(".menu-layout > button[inert]")).toHaveCount(5);
+  const first = panel.locator('[data-nav="appeals"]');
+  // Safari reaches buttons with Option+Tab unless the system setting is on.
+  await page.keyboard.press(browserName === "webkit" ? "Alt+Tab" : "Tab");
+  await expect(first).toBeFocused();
+  expect(await panel.locator("#menuGroup-help").evaluate(el => el.getAnimations({ subtree: true }).length)).toBe(0);
+  await back.press("Enter");
+  await expect(section).toBeFocused();
+  await expect(section).toHaveAttribute("aria-expanded", "false");
+  await expect(panel.locator(".menu-layout > button[inert]")).toHaveCount(0);
+  await section.press("ArrowRight");
+  await expect(first).toBeFocused();
+  await page.keyboard.press("Escape");
+  await expect(toggle).toBeFocused();
+  await toggle.press("Enter");
+  await expect(section).toHaveAttribute("aria-expanded", "false");
+  await expect(back).toBeHidden();
 });
 
 test("the coverage page's list buttons open their pages", async ({ page }) => {

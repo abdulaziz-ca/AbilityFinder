@@ -11,6 +11,36 @@ const total = (page) => page.locator("#browseResults .browse-card").count();
 const cards = (page) => page.locator("#browseResults .browse-card").evaluateAll((els) =>
   els.map((el) => ({ name: el.querySelector("h3").textContent.trim(), match: el.classList.contains("dis-match") })));
 
+test("browse cards keep an unboxed full-width value and align their guide buttons", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 850 });
+  await openBrowse(page);
+  const cards = page.locator('#browseResults .browse-card');
+  const coverage = cards.filter({ has: page.locator('[data-id="adult-health-benefit"]') });
+  const money = cards.filter({ has: page.locator('[data-id="cdb-adult"]') });
+  await expect(coverage.locator('.value-label')).toHaveText('What you get');
+  await expect(coverage.locator('.amount-sub')).toHaveText('Alberta publishes no annual dollar value');
+  await expect(money.locator('.amount-money')).toContainText('$2,450.40');
+  await expect(money.locator('.amount-tag')).toHaveText('Published maximum');
+  await expect(money.locator('.amount-sub')).toHaveText('Per year ($204.20/mo)');
+  const firstPair = await cards.evaluateAll(els => els.slice(0, 2).map(card => {
+    const box = el => el.getBoundingClientRect();
+    const value = card.querySelector('.benefit-value');
+    const button = box(card.querySelector('.apply'));
+    return { x: box(card).x, bottom: button.bottom, under: button.top >= box(value).bottom, width: box(value).width, rowWidth: box(card.querySelector('.benefit-row')).width, border: getComputedStyle(value).borderTopWidth, background: getComputedStyle(value).backgroundColor };
+  }));
+  expect(firstPair[0].x).toBeLessThan(firstPair[1].x);
+  expect(firstPair[0].bottom).toBeCloseTo(firstPair[1].bottom, 0);
+  for (const { under, width, rowWidth, border, background } of firstPair) {
+    expect(under).toBe(true);
+    expect(width).toBeCloseTo(rowWidth, 0);
+    expect(border).toBe('1px');
+    expect(background).toBe('rgba(0, 0, 0, 0)');
+  }
+  await page.setViewportSize({ width: 320, height: 800 });
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+  expect((await coverage.locator('.apply').boundingBox()).height).toBeGreaterThanOrEqual(44);
+});
+
 test.describe("Browse by disability and need", () => {
   test("vision puts vision programs first and the note counts them", async ({ page }) => {
     await openBrowse(page);

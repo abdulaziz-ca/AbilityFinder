@@ -4768,6 +4768,27 @@ function valueParts(b) {
   return { head, sub: subs.join(" · "), est: cash };
 }
 
+// "What you get" for services and coverage, "How much" for money.
+function valueLabelKey(b) {
+  return ["services", "coverage", "access", "discount"].includes(BENEFIT_VALUES[b.id]?.kind) ? "g2.whatYouGet" : "g2.howMuch";
+}
+
+// Separate the headline from its context at display time, without changing the record.
+function cardValue(b) {
+  const { head, sub, est } = valueParts(b);
+  const label = valueLabelKey(b), service = label === "g2.whatYouGet";
+  const capital = (text) => text.charAt(0).toLocaleUpperCase(recLang(b)) + text.slice(1);
+  const divider = head.indexOf(" — ");
+  const value = divider < 0 ? head : head.slice(0, divider);
+  const note = divider < 0 ? "" : capital(head.slice(divider + 3));
+  const currency = /^(?:(?:≈\s*)?(?:(?:Living allowance )?Up to |Maximum )?\$\d+(?:,\d{3})*(?:\.\d+)?(?:(?:–| to | or )\$\d+(?:,\d{3})*(?:\.\d+)?)?|\d[\d   ,]*\s\$)(?=\s|[/,;.)]|$)/i;
+  const amount = service ? "" : (value.match(currency)?.[0] || "");
+  const period = amount && value.slice(amount.length).trim().replace(/^\/\s*(year|month|mo)\b/, (_, unit) => t(`g2.per.${unit === "mo" ? "month" : unit}`));
+  return `<span class="value-label">${t(label)}</span>
+    <span class="amount${amount ? " amount-money" : ""}"><span${recAttr(b)}>${reqEscape(capital(amount || value))}</span>${est && value.includes("$") ? `<span class="amount-tag">${t("g2.publishedMax")}</span>` : ""}</span>
+    ${[[period, sub].filter(Boolean).join(" · "), note].filter(Boolean).map(line => `<span class="amount-sub"${recAttr(b)}>${reqEscape(line)}</span>`).join("")}`;
+}
+
 const money = (n) => "$" + Math.round(n).toLocaleString("en-CA");
 
 function difficultyInfo(d) {
@@ -5659,6 +5680,7 @@ function applyStaticI18n() {
   document.documentElement.lang = LANG;
   document.querySelectorAll("[data-i18n]").forEach((el) => { el.textContent = t(el.dataset.i18n); });
   document.querySelectorAll("[data-i18n-label]").forEach((el) => { el.setAttribute("aria-label", t(el.dataset.i18nLabel)); });
+  document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => { el.placeholder = t(el.dataset.i18nPlaceholder); });
   const label = document.getElementById("langLabel");
   if (label) label.textContent = LANG === "fr" ? "FR" : "EN";
   const langBtn = document.getElementById("langBtn");
@@ -5705,19 +5727,69 @@ function wireHeaderMenu() {
     if (navigate) item.addEventListener("click", navigate);
   });
 
-  // Sections: one open at a time, and all closed again each time the menu opens.
-  const groups = [...panel.querySelectorAll(".menu-group-btn")];
-  const openGroup = (wanted) => groups.forEach((group) => {
-    const on = group === wanted;
-    group.setAttribute("aria-expanded", String(on));
-    document.getElementById(group.getAttribute("aria-controls")).hidden = !on;
+  panel.querySelectorAll("[data-menu-icon]").forEach((slot) => { slot.innerHTML = icon(slot.dataset.menuIcon); });
+
+  const phone = window.matchMedia("(width < 760px)");
+  const layout = panel.querySelector(".menu-layout");
+  const list = [...layout.children].filter((el) => el.matches("button"));
+  const sections = list.filter((el) => el.matches(".menu-group-btn")).map((control) => {
+    const content = document.getElementById(control.getAttribute("aria-controls"));
+    return { control, content, back: content.querySelector(".menu-back") };
   });
-  groups.forEach((group) => {
-        group.addEventListener("click", () => openGroup(group.getAttribute("aria-expanded") === "true" ? null : group));
+  let active = null;
+  const openGroup = (wanted, focus = null) => {
+    const previous = active;
+    active = wanted;
+    const drilled = phone.matches && !!active;
+    for (const item of list) item.inert = drilled;
+    for (const section of sections) {
+      const on = section === active;
+      section.control.setAttribute("aria-expanded", String(on));
+      section.content.inert = !on;
+      section.content.hidden = !on;
+    }
+    panel.classList.toggle("menu-open-group", !!active);
+    if (phone.matches && (active !== previous || focus === "back")) layout.scrollTop = 0;
+    if (focus === "link" && !phone.matches) active.content.scrollTop = 0;
+    if (focus === "link") active.content.querySelector(".menu-item").focus({ preventScroll: true });
+    if (focus === "back") active.back.focus({ preventScroll: true });
+    if (focus === "section") previous?.control.focus();
+  };
+  for (const section of sections) {
+    const { control, content, back } = section;
+    control.addEventListener("click", () => {
+      if (!phone.matches) control.focus({ preventScroll: true });
+      if (active === section) openGroup(null);
+      else openGroup(section, phone.matches ? "back" : null);
+    });
+    control.addEventListener("keydown", (event) => {
+      if (event.key === "ArrowRight") {
+        event.preventDefault();
+        openGroup(section, "link");
+      }
+      if (event.key === "ArrowLeft" && active === section) {
+        event.preventDefault();
+        openGroup(null, "section");
+      }
+    });
+    content.addEventListener("keydown", (event) => {
+      if (event.key !== "ArrowLeft") return;
+      event.preventDefault();
+      openGroup(null, "section");
+    });
+    back.addEventListener("click", () => openGroup(null, "section"));
+  }
+  phone.addEventListener("change", () => {
+    if (!active || panel.hidden) return;
+    const focused = document.activeElement;
+    openGroup(active, phone.matches && list.includes(focused) ? "back" : !phone.matches && focused === active.back ? "link" : null);
   });
 
   const setOpen = (open, returnFocus = false) => {
-    if (open) openGroup(null);
+    if (open) {
+      openGroup(null);
+      layout.scrollTop = 0;
+    }
     panel.hidden = !open;
     button.setAttribute("aria-expanded", String(open));
     if (!open && returnFocus) button.focus();
@@ -6283,7 +6355,7 @@ function renderLandingV2() {
   /* Search-vs-AbilityFinder demo. Purely illustrative, so hidden from assistive tech;
      the same comparison is given as text right beside it for screen readers. */
   const compare = `
-    <section class="v2-sec v2-compare reveal-v2" aria-labelledby="v2cmp-h">
+    <section class="v2-sec v2-compare" aria-labelledby="v2cmp-h">
       <div class="v2-sec-head"><h2 class="v2-h2" id="v2cmp-h">${t("prob.title")}</h2>${pause}</div>
       <div class="sr-only"><h3>${t("prob.badH")}</h3><ul>${[1, 2, 3, 4].map((i) => `<li>${t("prob.bad" + i)}</li>`).join("")}</ul><h3>${t("prob.goodH")}</h3><ul>${[1, 2, 3, 4].map((i) => `<li>${t("prob.good" + i)}</li>`).join("")}</ul><h3>${t("l2.plH")} (${t("l2.example")})</h3><ol>${[1, 2, 3].map((i) => `<li>${t(`l2.plWhen${i}`)}: ${t(`l2.cmpP${i}`)}. ${t(`l2.plDo${i}`)}</li>`).join("")}</ol><p>${t("l2.plReady")}</p><ul>${[1, 2, 3].map((i) => `<li>${t(`l2.hg${i}`)}</li>`).join("")}</ul></div>
       <div class="v2-demo v2-cmp" data-step="0" aria-hidden="true">
@@ -6295,7 +6367,7 @@ function renderLandingV2() {
         <div class="v2-cmp-pane good">
           <div class="v2-cmp-h"><span>${icon("compass")}${t("l2.cmpAfH")}</span><span class="v2-tabcount">${t("l2.plOne")}</span></div>
           ${v2Plan()}
-          <p class="v2-cmp-end" data-at="9600">${t("l2.cmpAfEnd")}</p>
+          <p class="v2-cmp-end in" data-at="6200">${t("l2.cmpAfEnd")}</p>
         </div>
       </div>
     </section>`;
@@ -6471,9 +6543,13 @@ const v2Ico = (kind) => `<span class="bx-ico k-${kind}">${icon(V2_ICO[kind])}</s
 const v2Page = (id, body, cls = "") => `<div class="bx-page${cls && " " + cls}" data-page="${id}"><div class="bx-body">${body}</div></div>`;
 function v2Browser(tabs, url, pages, cls = "") {
   const glyph = (d) => `<svg viewBox="0 0 16 16" aria-hidden="true"><path d="${d}"/></svg>`;
-  return `<div class="bx-win${cls && " " + cls}" aria-hidden="true">
-    <div class="bx-tabs">${tabs.map(([kind, name], i) => `<span class="bx-tab" data-i="${i}"${i ? " hidden" : ""}>${v2Ico(kind)}<span class="bx-tt">${name}</span><span class="bx-x">×</span></span>`).join("")}<span class="bx-new">+</span></div>
-    <div class="bx-bar"><span class="bx-nav">${glyph("M10 3 5 8l5 5")}${glyph("M6 3l5 5-5 5")}${glyph("M13 8a5 5 0 1 1-1.6-3.7M12 2v3H9")}</span><span class="bx-addr">${icon(cls ? "lock" : "search")}<span class="bx-url">${url}</span></span></div>
+  return `<div class="bx-win${cls && " " + cls}${tabs.length > 1 ? " has-tabs" : ""}${cls ? "" : " search-address"}" aria-hidden="true">
+    <div class="bx-bar">
+      <span class="bx-nav"><span class="bx-lights"><i></i><i></i><i></i></span><span class="bx-extra">${glyph("M3 2.5h10a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1ZM6 3v10")}</span>${glyph("M10 3 5 8l5 5")}${glyph("M6 3l5 5-5 5")}</span>
+      <span class="bx-addr"><span class="bx-location">${icon("lock")}${icon("search")}<span class="bx-url">${reqEscape(url)}</span></span><span class="bx-reload">${glyph("M12.5 6a5 5 0 1 0 .4 4M13 2v4H9")}</span></span>
+      <span class="bx-tools"><span class="bx-extra">${glyph("M6 7H4v7h8V7h-2M8 10V2M5.5 4.5 8 2l2.5 2.5")}</span><span class="bx-new">${glyph("M8 3v10M3 8h10")}</span><span class="bx-extra">${glyph("M2 5h9v9H2zM5 5V2h9v9h-3")}</span></span>
+    </div>
+    ${tabs.length > 1 ? `<div class="bx-tabs">${tabs.map(([kind, name], i) => `<span class="bx-tab${i ? "" : " on"}" data-i="${i}"${i ? " hidden" : ""}><span class="bx-x">×</span><span class="bx-tab-label">${v2Ico(kind)}<span class="bx-tt">${reqEscape(name)}</span></span></span>`).join("")}</div>` : ""}
     <div class="bx-load"><i></i></div>
     <div class="bx-view">${pages}<span class="bx-cover top"></span><span class="bx-cover bottom"></span></div>
     <span class="bx-click"></span><svg class="bx-ptr" viewBox="0 0 16 22" aria-hidden="true"><path d="M1 1v16.500l4-3.800 2.700 6.300 3-1.300-2.700-6.200h5.600z"/></svg>
@@ -6497,7 +6573,7 @@ function v2DemoBrowser() {
   const doc = v2Page("doc", `<p class="bx-docpath">${tx("cmpCrumbManual")} · PDF</p><p class="bx-h">${tx("cmpDocH1")}</p>${["cmpDoc1", "cmpDoc2", "cmpDoc3"].map(para).join("")}<p class="bx-h">${tx("cmpDocH2")}</p>${["cmpDoc4", "cmpDoc5", "cmpDoc6"].map(para).join("")}<p class="bx-h">${tx("cmpDocH3")}</p>${["cmpDoc7", "cmpDoc8", "cmpDoc1", "cmpDoc5"].map(para).join("")}`, "bx-doc");
   const post = (who, when, body, cls) => `<div class="bx-post ${cls || ""}"><p class="bx-who"><b>${tx(who)}</b><small>${tx(when)}</small></p><p>${tx(body)}</p></div>`;
   const thread = v2Page("forum", `<p class="bx-h">${tx("cmpForTitle")}</p>${post("cmpWho1", "cmpWhen1", "cmpPost1")}${post("cmpWho2", "cmpWhen2", "cmpPost2", "reply")}${post("cmpWho3", "cmpWhen3", "cmpPost3", "reply")}`, "bx-forum");
-  return v2Browser(V2_DEMO_TAB_NAMES.map((name, i) => [V2_DEMO_TAB_ICONS[i], tx(name)]), "",
+  return v2Browser(V2_DEMO_TAB_NAMES.map((name, i) => [V2_DEMO_TAB_ICONS[i], tx(name)]), tx("cmpAddr"),
     home("home1", "cmpQuery") + v2Page("res1", ad + manual + reg + forum) + doc + home("home2", "cmpQuery2") + v2Page("res2", forum + reg + ad + manual) + thread);
 }
 
@@ -6521,15 +6597,19 @@ const v2Ready = (n, m) => t("l2.ready").replace("{n}", n).replace("{m}", m);
 const v2Guide = (id, extra) => v2Page(id, `<p class="bx-kick">${t("l2.fdFed")}</p><p class="bx-q">${t("l2.cmpP1")}</p>
   <p class="bx-sub"><b>${t("guide.need")}</b><small class="js-ready">${v2Ready(0, 3)}</small></p>${v2Checks(["hg1", "hg2", "hg3"])}${extra}`);
 
-/* The AbilityFinder side of the comparison: one ordered plan that writes itself while the
-   tabs pile up on the left. On purpose it is not a browser: "How it works" below shows that.
-   data-at: when a part arrives, in milliseconds on the shared clock. */
+/* The plan is complete before the clock starts. data-at marks when to highlight each item. */
+const v2PlanProgress = (n) => t("l2.plProgress").replace("{n}", n);
 function v2Plan() {
-  const step = (n, at) => `<li class="pl-step" data-at="${at}"><span class="pl-n">${n}</span><div><small>${t(`l2.plWhen${n}`)}</small><b>${t(`l2.cmpP${n}`)}</b><span>${t(`l2.plDo${n}`)}</span></div></li>`;
-  return `<div class="v2-plan">
-    <div class="pl-head"><b>${t("l2.plH")}</b><span class="v2-ex-tag">${t("l2.example")}</span></div>
-    <ol class="pl-steps">${step(1, 700)}${step(2, 2700)}${step(3, 4700)}</ol>
-    <div class="pl-ready" data-at="6700"><small>${t("l2.plReady")}</small><ul>${["hg1", "hg2", "hg3"].map((key, k) => `<li data-at="${7300 + k * 700}">${icon("check")}${t("l2." + key)}</li>`).join("")}</ul></div>
+  const papers = `<div class="pl-ready"><small>${t("l2.plReady")}</small><ul>${["hg1", "hg2", "hg3"].map((key, k) => `<li class="in" data-at="${4300 + k * 500}"><i>${icon("check")}</i>${t("l2." + key)}</li>`).join("")}</ul></div>`;
+  const step = (n, at) => `<li class="pl-step in" data-at="${at}">
+    <span class="pl-n">${n}</span><small class="pl-when">${t(`l2.plWhen${n}`)}</small>
+    <div class="pl-detail"><b>${t(`l2.cmpP${n}`)}</b><span>${t(`l2.plDo${n}`)}</span>${n === 1 ? papers : ""}</div>
+  </li>`;
+  return `<div class="v2-plan" data-reached="3">
+    <div class="pl-head"><div class="pl-title"><b>${t("l2.plH")}</b><span class="v2-ex-tag">${t("l2.example")}</span></div>
+      <div class="pl-progress"><span>${reqEscape(v2PlanProgress(3))}</span><i></i></div>
+    </div>
+    <ol class="pl-steps">${step(1, 500)}${step(2, 1900)}${step(3, 3300)}</ol>
   </div>`;
 }
 
@@ -6584,7 +6664,7 @@ const V2_DEMO_SCENES = [
 ];
 const v2Length = (scenes) => scenes.reduce((sum, s) => sum + s.ms, 0);
 const V2_DEMO_END = v2Length(V2_DEMO_SCENES);
-// When the tab count changes colour and the closing lines arrive (data-step 1 to 4).
+// When the tab count and the search conclusion change colour (data-step 1 to 4).
 const V2_DEMO_STEPS = [2500, 5600, 14100, 16000];
 const V2_HOW_SCENES = [
   [{ id: "who", ms: 2500, page: "who", move: [[0, [0.82, 0.86]], [450, [0.82, 0.86]], [1100, ".js-pick"]], click: 1200, do: [[1220, ".js-pick", "pick"], [1700, ".bx-prog", "on"]] },
@@ -6715,7 +6795,7 @@ function v2Window(win, scenes, { tabName, counted } = {}) {
     tabEls.forEach((tab, n) => {
       tab.hidden = n !== active && n >= count - 1;
       tab.classList.toggle("on", n === active);
-      const label = tabName && tabName(n, i), span = tab.children[1];
+      const label = tabName && tabName(n, i), span = $(".bx-tt", tab);
       if (label && span.textContent !== label) span.textContent = label;
     });
     win.classList.toggle("crowded", count > (size().inner < 420 ? 2 : 4));
@@ -6724,6 +6804,7 @@ function v2Window(win, scenes, { tabName, counted } = {}) {
     // Address bar, loading line, pages.
     const address = scene.url ? v2Say(scene.url) : home;
     if (url.textContent !== address) url.textContent = address;
+    win.classList.toggle("search-address", scene.url === "cmpAddr" || !!scene.url?.startsWith("cmpQuery"));
     url.classList.toggle("empty", scene.url === "cmpAddr");
     const loading = scene.load && ms < scene.load;
     bar.style.opacity = loading ? "1" : "0";
@@ -6891,13 +6972,20 @@ function v2Demo(section) {
       if (word.textContent !== noun) word.textContent = noun;
     },
   });
-  const plan = [...demo.querySelectorAll(".good [data-at]")];
+  const plan = demo.querySelector(".v2-plan"), items = [...demo.querySelectorAll(".good [data-at]")];
+  const rows = items.filter((el) => el.classList.contains("pl-step")), progress = plan.querySelector(".pl-progress span");
+  const labels = [1, 2, 3].map(v2PlanProgress);
   v2Player({
     section, box: demo, end: () => V2_DEMO_END, saved: v2DemoResume, save: (state) => { v2DemoResume = state; },
     measure() { own.measure(); },
     draw(time) {
       own.draw(time);
-      plan.forEach((el) => el.classList.toggle("in", time >= Number(el.dataset.at)));
+      items.forEach((el) => el.classList.toggle("in", time >= Number(el.dataset.at)));
+      const reached = rows.filter((el) => el.classList.contains("in")).length;
+      if (plan.dataset.reached !== String(reached)) {
+        plan.dataset.reached = reached;
+        progress.textContent = labels[Math.max(0, reached - 1)];
+      }
       const step = V2_DEMO_STEPS.filter((at) => time >= at).length;
       demo.dataset.step = step; demo.dataset.scene = demo.querySelector(".bad .bx-win").dataset.scene;
       V2_DEMO_STEPS.forEach((_, k) => demo.classList.toggle(`s${k + 1}`, step > k));
@@ -6970,11 +7058,11 @@ function landingTailHtml() {
           </select>
         </label>
         <label class="fb-field"><span class="fb-lbl">${t("fb.emailLabel")} <span class="opt-tag">${t("fb.optional")}</span></span>
-          <input type="email" id="fb-email" class="text-input" placeholder="you@example.com" />
+          <input type="email" id="fb-email" class="text-input"${exampleAttr("letter.example.email")} />
         </label>
       </div>
       <label class="fb-field"><span class="fb-lbl">${t("fb.msgLabel")}</span>
-        <textarea id="fb-msg" class="text-input" rows="4" placeholder="${t("fb.placeholder")}" aria-describedby="fb-status" aria-invalid="false"></textarea>
+        <textarea id="fb-msg" class="text-input" rows="4"${exampleAttr("fb.placeholder")} aria-describedby="fb-status" aria-invalid="false"></textarea>
       </label>
       <div class="fb-actions">
         <button class="btn btn-primary" id="fb-send">${t("fb.send")} ${icon("arrowRight")}</button>
@@ -7987,7 +8075,7 @@ function v2DirectoryLayout(entries, extraFilters, grid) {
   const whereChips = [chip("all", t("l2d.everywhere")), hasCanada ? chip("CA", t("l2d.canadaWide")) : "", ...places.map((c) => chip(c, v2PlaceName(c)))].join("");
   return `<div class="v2-browse-layout v2-dir-layout">
     <aside class="v2-filters" aria-label="${t("l2b.filters")}">
-      <div class="browse-search v2-dir-search">${icon("search")}<input type="search" class="text-input" id="dirSearch" placeholder="${t("l2d.search")}" aria-label="${t("l2d.search")}" value="${ttsEscape(state.q)}"></div>
+      <div class="browse-search v2-dir-search">${icon("search")}<input type="search" class="text-input" id="dirSearch" ${exampleAttr("l2d.searchExample")} aria-label="${t("l2d.search")}" value="${ttsEscape(state.q)}"></div>
       ${extraFilters}
       ${places.length ? `<div class="v2-fgroup"><p class="v2-fh" id="v2fh-where">${t("l2b.where")}</p><div class="browse-chiprow" role="group" aria-labelledby="v2fh-where">${whereChips}</div></div>` : ""}
     </aside>
@@ -8479,7 +8567,7 @@ function appsRenewal(item) {
   const field = rule.kind === "own-date"
     ? `<label class="renew-field">${label}<input type="date" data-renew-date value="${saved.date || ""}" min="2000-01-01" max="${maxDate}"></label>`
     : rule.kind === "own-year"
-      ? `<label class="renew-field">${label}<input type="number" inputmode="numeric" data-renew-year min="2000" max="${year}" step="1" value="${saved.year || ""}"${saved.noEnd ? " disabled" : ""}></label>
+      ? `<label class="renew-field">${label}<input type="number" inputmode="numeric" data-renew-year${exampleAttr("renew.exampleYear")} min="2000" max="${year}" step="1" value="${saved.year || ""}"${saved.noEnd ? " disabled" : ""}></label>
          <label class="renew-check"><input type="checkbox" data-renew-noend${saved.noEnd ? " checked" : ""}><span>${t("renew.noEnd")}</span></label>`
       : rule.kind === "yearly" ? `<p class="renew-yearly">${label}</p>` : "";
   const remind = rule.kind === "none" ? "" : `<label class="renew-field"><span>${t("renew.remind")}</span><select data-renew-remind>${
@@ -8557,6 +8645,9 @@ function clearLetterDraft() {
   letterDraft = null;
   try { sessionStorage.removeItem(letterStorageKey); } catch { /* memory only */ }
 }
+function exampleAttr(key) {
+  return ` placeholder="${reqEscape(t(key))}"`;
+}
 function renderLetter() {
   const route = AbilityFinderAppeals.byId[detailId];
   const { first, key, kind } = route;
@@ -8571,9 +8662,10 @@ function renderLetter() {
   const field = (k, type = "text", autocomplete = "off", optional = false, hint = "") => {
     const title = k === "number" ? cfg.number : label(k === "other" ? "describe" : k);
     const attrs = `id="letter-${k}" data-field="${k}" autocomplete="${autocomplete}" maxlength="5000"${hint ? ` aria-describedby="hint-${k}"` : ""}`;
+    const example = type === "date" ? "" : exampleAttr(`letter.example.${k === "number" && ["odsp", "ow"].includes(key) ? "member" : k}`);
     return `<label for="letter-${k}">${title}${optional ? ` ${label("optional")}` : ""}</label>
       ${hint ? `<p id="hint-${k}"${k === "delay" ? ` lang="${sourceLang}"` : ""}>${reqEscape(hint)}</p>` : ""}
-      ${type === "area" ? `<textarea ${attrs} rows="4"></textarea>` : `<input ${attrs} type="${type}">`}`;
+      ${type === "area" ? `<textarea ${attrs}${example} rows="4"></textarea>` : `<input ${attrs}${example} type="${type}">`}`;
   };
   const radio = (k, choices) => `<fieldset><legend>${label(k)}</legend>${choices.map(choice =>
     `<label><input type="radio" name="letter-${k}" data-field="${k}" value="${choice}">${label(k === "self" && choice === "no" ? "someone" : choice)}</label>`).join("")}</fieldset>`;
@@ -8643,7 +8735,7 @@ function wireLetter() {
     preview.lang = L.language(route, LANG, draft);
     const { text, missing } = L.build(id, listingName(id), fields, preview.lang, isoToday());
     preview.textContent = text;
-    el("missing").innerHTML = missing.length ? `<h3>${label("missing")}</h3><ul>${missing.map(k =>
+    el("missing").innerHTML = missing.length ? `<h3>${label("missing")}</h3><ul role="list">${missing.map(k =>
       `<li><button class="tool-btn" type="button" data-missing="${k}">${label(k === "address" && id !== "dtc" ? "contact" : k === "other" ? "describe" : k)}</button></li>`).join("")}</ul>` : `<p>${label("check")}</p>`;
   };
   for (const input of root.querySelectorAll("[data-field]")) {
@@ -8727,7 +8819,8 @@ function renderTribunal() {
   const areas = ["address", "decided", "facts", "r1", "r2", "r3", "r4", "r5", "daily", "asking", "sending", "docs", "notesDocs", "shows", "delay", "stopped", "grounds", "why", "dates", "told", "repContact", "repCan", "badDay", "missed", "questions"];
   const types = { decision: "date", received: "date", helpFrom: "date", hearing: "date", phone: "tel", email: "email" };
   const complete = { name: "name", address: "street-address", phone: "tel", email: "email" };
-  const title = k => /^r\d$/.test(k) ? `${label("r")} ${k[1]}` : ["self", "person", "relationship", "name", "address", "phone", "email"].includes(k) ? shared(k)
+  const sharedFields = ["self", "person", "relationship", "name", "address", "phone", "email"];
+  const title = k => /^r\d$/.test(k) ? `${label("r")} ${k[1]}` : sharedFields.includes(k) ? shared(k)
     : k === "decision" && route.key === "dtc" ? label("dtcDecision") : label(k);
   const radio = (k, choices, text) => `<fieldset><legend>${title(k)}</legend>${choices.map(choice =>
     `<label><input type="radio" name="trib-${k}" data-field="${k}" value="${choice}">${text(choice)}</label>`).join("")}</fieldset>`;
@@ -8742,8 +8835,9 @@ function renderTribunal() {
     const owner = Object.keys(T.details).find(s => T.details[s] === k);
     const optional = ["relationship", "email", "file", "shows", "helpFrom", "stopped", "daily", "sending"].includes(k) ? ` ${shared("optional")}` : "";
     const hint = k === "r1" && id === "cpp-disability" && doc === "reasons" ? label("cppHint") : "";
-    const control = areas.includes(k) ? `<textarea ${attrs(k)} rows="3" maxlength="5000"${hint ? ` aria-describedby="trib-hint-${k}"` : ""}></textarea>`
-      : `<input ${attrs(k)} type="${types[k] || "text"}" maxlength="5000" autocomplete="${complete[k] || "off"}">`;
+    const example = types[k] === "date" ? "" : exampleAttr(`${sharedFields.includes(k) ? "letter" : "tribunal"}.example.${k}`);
+    const control = areas.includes(k) ? `<textarea ${attrs(k)}${example} rows="3" maxlength="5000"${hint ? ` aria-describedby="trib-hint-${k}"` : ""}></textarea>`
+      : `<input ${attrs(k)}${example} type="${types[k] || "text"}" maxlength="5000" autocomplete="${complete[k] || "off"}">`;
     const wrap = owner ? ` data-detail="${owner}" hidden` : k === "person" || k === "relationship" ? ` data-proxy hidden` : /^r\d$/.test(k) && +k[1] > shown ? " hidden" : "";
     return `<div${wrap}><label for="trib-${k}">${title(k)}${optional}</label>${hint ? `<p id="trib-hint-${k}">${hint}</p>` : ""}${control}</div>`;
   };
@@ -8800,7 +8894,7 @@ function wireTribunal() {
     preview.lang = AbilityFinderLetter.language(route, LANG, draft);
     const { text, missing } = T.build(id, doc, listingName(id), fields, preview.lang, isoToday());
     preview.textContent = text;
-    el("missing").innerHTML = missing.length ? `<h3>${t("letter.missing")}</h3><ul>${missing.map(k =>
+    el("missing").innerHTML = missing.length ? `<h3>${t("letter.missing")}</h3><ul role="list">${missing.map(k =>
       `<li><button class="tool-btn" type="button" data-missing="${k}">${reqEscape(k === "interpreter" ? t("tribunal.access") : k === "address" && route.key !== "dtc" ? t("letter.contact") : labelFor(k) || k)}</button></li>`).join("")}</ul>` : `<p>${t("letter.check")}</p>`;
   };
   for (const input of root.querySelectorAll("[data-field]")) {
@@ -10726,7 +10820,8 @@ function wireFactChecks() {
       el.classList.remove("ready", "almost", "no"); el.classList.add(r.status);
       const parent = el.parentElement;
       parent.querySelectorAll(":scope > .match-note, :scope > .checked-facts-note").forEach(n => n.remove());
-      el.insertAdjacentHTML("afterend", matchStatusNote(r.status) + (r.checkedFacts ? '<p class="checked-facts-note" lang="en">Includes facts you checked on this device.</p>' : ""));
+      const note = parent.classList.contains("g-match") ? `<p class="match-note">${t(`g2.match.${r.status}`)}</p>` : matchStatusNote(r.status);
+      el.insertAdjacentHTML("afterend", note + (r.checkedFacts ? '<p class="checked-facts-note" lang="en">Includes facts you checked on this device.</p>' : ""));
     });
     document.querySelectorAll(`[data-fact-program="${id}"]`).forEach(el => {
       el.classList.remove("ready", "almost", "no"); el.classList.add(r.status);
@@ -10755,8 +10850,7 @@ function benefitCard(b, r, rank) {
     (r.status === "almost" && r.needs.length) || (r.status !== "no" && AbilityFinderState.FACT_REGISTRY[b.id])
       ? reqPreview(b, r.needs) : "";
 
-  const v = valueParts(b);
-  const valueHtml = `<span class="amount">${v.est ? `<span class="amount-tag">Published maximum</span>` : ""}<span${recAttr(b)}>${v.head}</span></span>${v.sub ? `<span class="amount-sub"${recAttr(b)}>${v.sub}</span>` : ""}`;
+  const valueHtml = cardValue(b);
   return `
   <div data-fact-program="${b.id}" class="benefit ${r.status} ${stage ? "stage-" + stage : ""}">
     <div class="benefit-row">
@@ -10914,7 +11008,7 @@ function practitionerFinder(b) {
     ${formFlag}
     <div class="finder-row">
       <label for="finderPostal">${t("finder.postalLabel")}</label>
-      <input id="finderPostal" class="text-input finder-postal" data-finder-postal inputmode="text" placeholder="${t("finder.postalPh")}" value="${attrEscape(answers.postal)}" />
+      <input id="finderPostal" class="text-input finder-postal" data-finder-postal inputmode="text"${exampleAttr("finder.postalPh")} value="${attrEscape(answers.postal)}" />
       <button class="btn btn-ghost" data-finder-loc type="button">${icon("compass")} ${t("finder.useLoc")}</button>
     </div>
     <div class="finder-btns">
@@ -11269,7 +11363,7 @@ function printResults() {
     ];
     const steps = `<p class="lbl">How to apply</p><ol>${printSteps.map((s) => `<li>${esc(s)}</li>`).join("")}</ol>`;
     const docs = b.detail && b.detail.documents && b.detail.documents.length
-      ? `<p class="lbl">What you'll need</p><ul>${b.detail.documents.map((s) => `<li>${esc(s)}</li>`).join("")}</ul>` : "";
+      ? `<p class="lbl">What you'll need</p><ul>${b.detail.documents.map((s) => `<li>${topicTicks.includes(AbilityFinderState.docTickId(b.id, s)) ? "☑" : "☐"} ${esc(s)}</li>`).join("")}</ul>` : "";
     const tracked = progress[b.id] && STAGE[progress[b.id]] ? STAGE[progress[b.id]].label : null;
     const status = matchStatusLabel(r.status);
     const phone = b.detail && b.detail.phone ? `<p class="lnk">Phone: ${esc(b.detail.phone)}</p>` : "";
@@ -11443,9 +11537,8 @@ function browseFiltered() {
 }
 /* a status-agnostic card for browsing (no eligibility judgement) */
 function browseCard(b) {
-  const v = valueParts(b);
   const isTargeted = browseTargetScore(b) > 0;
-  const valueHtml = `<span class="amount">${v.est ? `<span class="amount-tag">Published maximum</span>` : ""}<span${recAttr(b)}>${v.head}</span></span>${v.sub ? `<span class="amount-sub"${recAttr(b)}>${v.sub}</span>` : ""}`;
+  const valueHtml = cardValue(b);
   return `
   <div class="benefit browse-card${isTargeted ? " dis-match" : ""}">
     <div class="benefit-row">
@@ -11461,7 +11554,7 @@ function browseCard(b) {
       <div class="benefit-side">
         <div class="benefit-value">${valueHtml}</div>
         <div class="benefit-actions">
-          <button class="apply js-detail" data-id="${b.id}">View guide ${icon("arrowRight")}</button>
+          <button class="apply js-detail" type="button" data-id="${b.id}">${t("guide.view")} ${icon("arrowRight")}</button>
         </div>
       </div>
     </div>
@@ -11540,7 +11633,7 @@ function renderBrowse() {
     </div>
     <div class="browse-search">
       ${icon("search")}
-      <input type="search" id="browseInput" class="text-input" placeholder="Search benefits — e.g. “tax”, “transit”, “savings”…" value="${browseQuery.replace(/"/g, "&quot;")}" aria-label="Search benefits" />
+      <input type="search" id="browseInput" class="text-input"${exampleAttr("l2b.search")} value="${browseQuery.replace(/"/g, "&quot;")}" aria-label="Search benefits" />
     </div>
     <div class="browse-filters">
       <div class="browse-chiprow" role="group" aria-label="Filter by category">${themeChips}</div>
@@ -11570,7 +11663,7 @@ function renderBrowseV2({ themeChips, levelChips, disChips, needChips, disNote, 
     </div>
     <div class="browse-search">
       ${icon("search")}
-      <input type="search" id="browseInput" class="text-input" placeholder="${t("l2b.search")}" value="${browseQuery.replace(/"/g, "&quot;")}" aria-label="${t("l2b.searchLabel")}" />
+      <input type="search" id="browseInput" class="text-input"${exampleAttr("l2b.search")} value="${browseQuery.replace(/"/g, "&quot;")}" aria-label="${t("l2b.searchLabel")}" />
     </div>
     <div class="v2-browse-layout">
       <aside class="browse-filters v2-filters" aria-label="${t("l2b.filters")}">
@@ -11714,11 +11807,50 @@ function guideItem(item, esc = (x) => x, split = esc) {
   return body.startsWith("<p") ? `<li><p>${label}</p>${body}</li>` : `<li>${label} ${body}</li>`;
 }
 /* Long lists lead with five; the rest sit under a counted "Show N more". */
-function guideList(items, { cls = "", attr = "", esc, more = "", row = "", open = false, split } = {}) {
-  const ul = (rows, c) => `<ul class="g-list${c ? ` ${c}` : ""}"${attr}>${rows.map((it) => guideItem(it, esc, split)).join("")}</ul>`;
+function guideList(items, { cls = "", attr = "", esc, more = "", row = "", open = false, split, item } = {}) {
+  const ul = (rows, c, offset = 0) => `<ul class="g-list${c ? ` ${c}` : ""}"${attr}>${rows.map((it, i) => item ? item(it, offset + i) : guideItem(it, esc, split)).join("")}</ul>`;
   if (items.length <= 6) return ul(items, cls);
-  return `${ul(items.slice(0, 5), cls)}<details class="g-show"${row ? ` data-row="${row}"` : ""}${open ? " open" : ""}><summary>${more.replace("{n}", items.length - 5)}</summary>${ul(items.slice(5), cls === "doc-list" ? "doc-more" : cls)}</details>`;
+  return `${ul(items.slice(0, 5), cls)}<details class="g-show"${row ? ` data-row="${row}"` : ""}${open ? " open" : ""}><summary>${more.replace("{n}", items.length - 5)}</summary>${ul(items.slice(5), cls === "doc-list" ? "doc-more" : cls, 5)}</details>`;
 }
+
+function guidePaperCount(template, n, total) {
+  return template.replace("{n}", n).replace("{total}", total);
+}
+
+// Shared with the static generator. Interactive prose stays outside the label.
+function guidePapers(items, { id, heading, title, esc, split, attr = "", more, open, ticks = [], tickId, count, after = "" }) {
+  const keys = items.map(text => tickId(id, text));
+  const ready = keys.filter(key => ticks.includes(key)).length;
+  return `<section class="guide-block guide-papers" data-guide-papers="${esc(heading)}">
+    <h2 class="guide-h" id="${esc(heading)}" tabindex="-1">${esc(title)}</h2>
+    <p class="doc-count" role="status" data-doc-count="${esc(count)}">${esc(guidePaperCount(count, ready, items.length))}</p>
+    ${guideList(items, { cls: "doc-list", attr, more, open, row: `${id}:docs`, item: (text, i) => {
+      const body = guideItem(text, esc, split).slice(4, -5);
+      const box = `<input type="checkbox" data-doc-tick="${esc(keys[i])}"${ticks.includes(keys[i]) ? " checked" : ""}>`;
+      // A label allows phrasing content only. Leave the disclosure outside it,
+      // and for text containing a link use a separate label for the checkbox.
+      const tailAt = body.indexOf('<details class="k-rest"');
+      const lead = tailAt < 0 ? body : body.slice(0, tailAt);
+      const tail = tailAt < 0 ? "" : body.slice(tailAt);
+      if (/<(?:a|details|button|input|select|textarea)\b/i.test(lead)) {
+        return `<li class="doc-item doc-item-rich"><label class="doc-check">${box}<span class="sr-only">${esc(text.replace(/<[^>]+>/g, ""))}</span></label><div class="doc-text">${body}</div></li>`;
+      }
+      const phrasing = lead.replace(/<p(\s[^>]*)?>/g, (_, attrs = "") => `<span class="doc-paragraph"${attrs}>`).replace(/<\/p>/g, "</span>");
+      return `<li class="doc-item"><label class="doc-check">${box}<span class="doc-text">${phrasing}</span></label>${tail ? `<div class="doc-text doc-tail">${tail}</div>` : ""}</li>`;
+    } })}
+    ${after}
+  </section>`;
+}
+
+function guidePaperProperty({ heading, label, count, ready, total, esc }) {
+  return `<div class="g-property"><dt>${esc(label)}</dt><dd><a class="g-paper-jump" href="#${esc(heading)}" data-guide-focus="${esc(heading)}"><span class="sr-only">${esc(label)}: </span><span data-doc-total="${esc(count)}">${esc(guidePaperCount(count, ready, total))}</span></a></dd></div>`;
+}
+
+function guideVerifiedProperty({ month, wording, label, lang, wordingLang = lang, esc }) {
+  const date = new Intl.DateTimeFormat(lang, { month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(`${month}-01T00:00:00Z`));
+  return `<div class="g-property"><dt>${esc(label)}</dt><dd><span class="verified"><time datetime="${esc(month)}" aria-hidden="true">${esc(date)}</time><span class="sr-only" lang="${esc(wordingLang)}">${esc(wording)}</span></span></dd></div>`;
+}
+
 /* One closed row under "More details". It remembers what the person did with it. */
 function guideRow(b, key, title, body, { hint = "", cls = "", open = false } = {}) {
   if (!body) return "";
@@ -11774,14 +11906,13 @@ function orgVerifiedLabel(organization) {
   return `${name} ${year}`;
 }
 
-function verifiedFor(b) {
+function verifiedFor(b, now = new Date()) {
   const raw = (b && BENEFIT_VERIFIED[b.id]) || DATA_VERIFIED_MONTH; // "YYYY-MM"
   const [y, m] = raw.split("-").map(Number);
-  const now = new Date();
   const months = (now.getUTCFullYear() - y) * 12 + (now.getUTCMonth() - (m - 1));
   const label = `${MONTHS_EN[m - 1]} ${y}`;
   const inherited = !(b && BENEFIT_VERIFIED[b.id]);
-  return { label, inherited, wording: inherited ? `Part of the ${label} catalogue review` : `Info verified ${label}`, months: Math.max(0, months), stale: months >= STALE_MONTHS };
+  return { month: raw, label, inherited, wording: inherited ? `Part of the ${label} catalogue review` : `Info verified ${label}`, months: Math.max(0, months), stale: months >= STALE_MONTHS };
 }
 
 /* Phase-2 detail: tax note, FAQs, related programs and the DTC plain-words test */
@@ -11849,7 +11980,7 @@ function renderGuideBody(b, r = evaluate(b), options = {}) {
   // the short meta wait. Two rows ("Wait for a decision" and "Processing") often
   // disagreed (site audit 2026-10, C-CONTENT-TRUST P1-09/P2-07).
   const facts = [
-    b.amount ? [t("g2.howMuch"), `<p class="detail-amount"${A}>${reqEscape(b.amount)}</p>${v.sub ? `<p class="detail-amount-sub"${A}>${v.sub}</p>` : ""}`] : null,
+    b.amount ? [t(valueLabelKey(b)), `<p class="detail-amount"${A}>${reqEscape(b.amount)}</p>${v.sub ? `<p class="detail-amount-sub"${A}>${v.sub}</p>` : ""}`] : null,
     d.time || mm.wait ? [t("g2.howLong"), `<p${A}>${d.time || mm.wait}</p>`] : null,
     mm.difficulty || mm.effort ? [t("g2.effort"), `${mm.difficulty ? `<p class="fact-diff ${di.cls}">${di.label}</p>` : ""}${mm.effort ? `<p${A}>${mm.effort}</p>` : ""}`] : null,
   ].filter(Boolean);
@@ -11885,9 +12016,18 @@ function renderGuideBody(b, r = evaluate(b), options = {}) {
   const covers = d.coversList && d.coversList.items && d.coversList.items.length ? d.coversList : null;
   const coversSection = covers ? section(t("guide.covers"), `${covers.lead ? prose(covers.lead, "eligibility-lead") : ""}${list("covers", covers.items)}`) : "";
 
-  const docs = d.documents && d.documents.length
-    ? section(t("guide.need"), `${list("docs", d.documents, "doc-list")}${typeof AbilityFinderTopicIndex !== "undefined" ? AbilityFinderTopicIndex.docHelpHtml(b.id, { lang: LANG, app: true }) : ""}`)
-    : "";
+  const papers = d.documents || [];
+  const paperHeading = `papers-${inline ? "inline" : "detail"}-${b.id}`;
+  const docs = papers.length ? guidePapers(papers, {
+    id: b.id, heading: paperHeading, title: t("guide.need"), attr: A,
+    split, esc: reqEscape, more: t("g2.showMore"), open: guideRowState.get(`${b.id}:docs`),
+    ticks: topicTicks, tickId: AbilityFinderState.docTickId, count: t("g2.papersCount"),
+    after: typeof AbilityFinderTopicIndex !== "undefined" ? AbilityFinderTopicIndex.docHelpHtml(b.id, { lang: LANG, app: true }) : "",
+  }) : "";
+  const papersProperty = papers.length ? guidePaperProperty({
+    heading: paperHeading, label: t("g2.papers"), count: t("g2.papersShort"), esc: reqEscape,
+    ready: papers.filter(text => topicTicks.includes(AbilityFinderState.docTickId(b.id, text))).length, total: papers.length,
+  }) : "";
 
   // Everything else is one closed row each under "More details".
   const row = (key, title, html, opts) => guideRow(b, key, title, html, opts);
@@ -11925,24 +12065,23 @@ function renderGuideBody(b, r = evaluate(b), options = {}) {
     d.phone ? row("phone", t("g2.phone"), `<p${A}>${d.phone}</p>`) : "",
   ].filter(Boolean).join("");
 
-  const sideStatus = !wizardDone()
-    ? { cls: "maybe", txt: t("g2.fit") }
-    : { cls: r.status, txt: matchStatusLabel(r.status) };
+  const sideStatus = matchStatusLabel(r.status);
   const unmet = r.status === "almost" ? r.needs : [];
-  const sidePrompt = !wizardDone()
-    ? ""
-    : (unmet.length || (r.status !== "no" && AbilityFinderState.FACT_REGISTRY[b.id]))
-      ? renderRequirements(b, unmet, inline ? "inline" : "detail", nextAction)
-      : `<div class="side-next"><h2>${t("g2.nextStep")}</h2><p>${t("g2.nextStepBody")}</p></div>`;
+  const sidePrompt = wizardDone() && (unmet.length || (r.status !== "no" && AbilityFinderState.FACT_REGISTRY[b.id]))
+    ? renderRequirements(b, unmet, inline ? "inline" : "detail", nextAction)
+    : "";
   // The match result, or the one way into the questionnaire. Shown in the side
   // card, and again above the guide on a phone (CSS shows only one of the two).
   const matchBlock = wizardDone()
-    ? `<div class="g-match"><span data-fact-status="${b.id}" class="side-status ${sideStatus.cls}">${sideStatus.txt}</span>${matchStatusNote(r.status)}${r.checkedFacts ? '<p class="checked-facts-note" lang="en">Includes facts you checked on this device.</p>' : ""}</div>`
-    : `<div class="g-fit"><h2>${t("g2.fit")}</h2><p>${t("g2.fitBody")}</p><button class="k-btn" type="button" data-guide-check>${t("af.check")}</button></div>`;
+    ? `<div class="g-match"><span data-fact-status="${b.id}" class="side-status ${r.status}">${sideStatus}</span><p class="match-note">${t(`g2.match.${r.status}`)}</p>${r.checkedFacts ? '<p class="checked-facts-note" lang="en">Includes facts you checked on this device.</p>' : ""}</div>`
+    : `<div class="g-fit"><h2>${t("g2.fit")}</h2><p>${t("g2.fitBody")}</p></div>`;
   const primary = b.applyUrl
     ? `<a class="apply g-primary" href="${resolveUrl(b.applyUrl)}" target="_blank" rel="noopener noreferrer" data-ext><span${A}>${applyLabel(b)}</span> ${icon("external")}</a>`
     : `<p class="g-primary-text"${A}>${applyLabel(b)}</p>`;
-  const link = (href, label) => `<li><a class="source-link" href="${resolveUrl(href)}" target="_blank" rel="noopener noreferrer" data-ext>${label} ${icon("external")}</a></li>`;
+  const actions = `<div class="g-actions">${primary}${wizardDone() ? "" : `<button class="k-btn g-secondary" type="button" data-guide-check>${t("af.check")}</button>`}</div>`;
+  const link = (href, label, glyph) => `<li><a class="source-link" href="${reqEscape(resolveUrl(href))}" target="_blank" rel="noopener noreferrer" data-ext>${icon(glyph)}<span>${reqEscape(label)}</span></a></li>`;
+  const checked = guideVerifiedProperty({ ...vFresh, label: t("g2.lastChecked"), lang: LANG, wordingLang: "en", esc: reqEscape });
+  const stale = vFresh.stale ? `<p class="side-stale">${icon("info")} <span>${t("g2.stale").replace("{n}", vFresh.months)}</span></p>` : "";
 
   return `
   ${inline ? "" : `<div class="detail">
@@ -11959,7 +12098,7 @@ function renderGuideBody(b, r = evaluate(b), options = {}) {
     <div class="detail-body g2${inline ? " inline-guide-body" : ""}">
       <div class="detail-main">
         ${factsStrip}
-        <div class="g-phone">${matchBlock}${primary}${unmet.length ? `<button class="source-link g-tocheck" type="button" data-guide-focus="req-${inline ? "inline" : "detail"}-${b.id}">${t("g2.toCheck")}</button>` : ""}</div>
+        <div class="g-phone">${matchBlock}${actions}${wizardDone() && unmet.length ? `<button class="source-link g-tocheck" type="button" data-guide-focus="req-${inline ? "inline" : "detail"}-${b.id}">${t("g2.toCheck")}</button>` : ""}</div>
         ${inline || typeof provinceNoticeHtml !== "function" ? "" : provinceNoticeHtml(benefitProvince(b))}
         ${enNote}
         ${b.note ? `<div class="g-note"><p class="g-note-t">${t("guide.goodToKnow")}</p>${prose(b.note)}</div>` : ""}
@@ -11978,18 +12117,22 @@ function renderGuideBody(b, r = evaluate(b), options = {}) {
       <aside class="detail-side">
         <div class="side-card">
           ${matchBlock}
-          ${primary}
+          ${actions}
+          <dl class="g-properties">
+            ${inline ? "" : `<div class="g-property side-track"><dt>${t("g2.progress")}</dt><dd>${statusControl(b)}</dd></div>`}
+            ${papersProperty}
+            ${checked}
+          </dl>
+          ${stale}
           ${sidePrompt}
           ${nextAction ? `<a class="k-btn side-next-action" href="${nextAction.action.url}" target="_blank" rel="noopener noreferrer" data-ext>${nextAction.action.text} ${icon("external")}</a>` : ""}
-          ${inline || typeof statusControl !== "function" ? "" : `<div class="side-track"><p class="g-label">${t("g2.progress")}</p>${statusControl(b)}${progress[b.id] ? `<button class="source-link" type="button" data-open-applications>${t("apps.open")}</button>` : ""}</div>`}
           <ul class="g-links">
-            ${b.declarationUrl ? link(b.declarationUrl, b.declarationText || "Required dependent declaration") : ""}
-            ${link(b.source, t("det.official"))}
-            ${inline ? "" : `<li><button class="source-link copy-link" type="button" data-copy-guide-link="${b.id}">${t("g2.copy")}</button></li>`}
+            ${!inline && progress[b.id] ? `<li><button class="source-link" type="button" data-open-applications>${icon("bookmark")}<span>${t("apps.open")}</span></button></li>` : ""}
+            ${b.declarationUrl ? link(b.declarationUrl, b.declarationText || t("g2.declaration"), "list") : ""}
+            ${link(b.source, t("det.official"), "external")}
+            ${inline ? "" : `<li><button class="source-link copy-link" type="button" data-copy-guide-link="${b.id}">${icon("link")}<span data-copy-label>${t("g2.copy")}</span></button></li>`}
             ${typeof suggestFixButton === "function" ? `<li>${suggestFixButton(b.id)}</li>` : ""}
           </ul>
-          <p class="side-foot"><span class="verified${vFresh.stale ? " stale" : ""}">${icon(vFresh.stale ? "info" : "check")} ${vFresh.wording}</span></p>
-          ${vFresh.stale ? `<p class="side-stale">${icon("info")} <span>That was about ${vFresh.months} months ago. Amounts and income rules usually change each year, so <b>check the official page above</b> before you count on a number here.</span></p>` : ""}
         </div>
       </aside>
     </div>
@@ -12031,7 +12174,7 @@ function wireSideTrack() {
     const date = event.target.closest("[data-track-date]");
     if (date) saveSentDate(date);
   });
-  box.querySelector("[data-open-applications]")?.addEventListener("click", () => setState("applications"));
+  box.closest(".side-card")?.querySelector("[data-open-applications]")?.addEventListener("click", () => setState("applications"));
 }
 
 /* A date field fires while its parts are still being typed, so it is never re-rendered
@@ -12085,18 +12228,33 @@ function wireGuideInteractions(root) {
   }
   root.dataset.guideWired = "true";
   wireBenefitDateButtons(root);
+  root.addEventListener("change", (event) => {
+    const box = event.target.closest("[data-doc-tick]");
+    if (!box) return;
+    const id = box.dataset.docTick;
+    topicTicks = AbilityFinderState.cleanTopicTicks(
+      box.checked ? [id, ...topicTicks] : topicTicks.filter(tick => tick !== id), PERSISTENCE_SELECTIONS);
+    const papers = box.closest("[data-guide-papers]");
+    const inputs = [...papers.querySelectorAll("[data-doc-tick]")];
+    const ready = inputs.filter(input => input.checked).length;
+    const status = papers.querySelector("[data-doc-count]");
+    const total = papers.closest(".g2").querySelector("[data-doc-total]");
+    status.textContent = guidePaperCount(status.dataset.docCount, ready, inputs.length);
+    if (total) total.textContent = guidePaperCount(total.dataset.docTotal, ready, inputs.length);
+    notifyStateChange("topicTicks");
+  });
   root.querySelectorAll("[data-copy-guide-link]").forEach((btn) => btn.addEventListener("click", async () => {
     const gid = btn.getAttribute("data-copy-guide-link");
     if (!gid) return;
     const url = `https://abilityfinder.ca/guides/${gid}`; // id-only canonical guide URL — no wizard/profile data
+    const label = btn.querySelector("[data-copy-label]");
     try {
       if (!navigator.clipboard?.writeText) throw new Error("no clipboard");
       await navigator.clipboard.writeText(url);
-      if (!btn.dataset.label) btn.dataset.label = btn.textContent;
-      btn.textContent = "Link copied";
-      window.setTimeout(() => { btn.textContent = btn.dataset.label; }, 1800);
+      label.textContent = t("g2.copied");
+      window.setTimeout(() => { label.textContent = t("g2.copy"); }, 1800);
     } catch (_) {
-      btn.textContent = url;
+      label.textContent = url;
     }
   }));
   // "check my eligibility" CTA (shown when the wizard isn't done yet)
@@ -12112,10 +12270,12 @@ function wireGuideInteractions(root) {
       setState("detail", { detailId: link.dataset.relatedId });
     })
   );
-  root.querySelectorAll("[data-guide-focus]").forEach((btn) => btn.addEventListener("click", () => {
+  root.querySelectorAll("[data-guide-focus]").forEach((btn) => btn.addEventListener("click", (event) => {
     const target = document.getElementById(btn.dataset.guideFocus);
-    target?.focus({ preventScroll: true });
-    target?.scrollIntoView({ block: "start" });
+    if (!target) return;
+    event.preventDefault();
+    target.focus({ preventScroll: true });
+    target.scrollIntoView({ block: "start" });
   }));
 
   // The DTC guide links to the printable practitioner-visit preparation sheet.
@@ -12508,6 +12668,12 @@ document.addEventListener("DOMContentLoaded", async () => {
       history.replaceState(null, "", window.location.pathname);
     }
     if (params.get("view") === "privacy") view = "privacy";
+    // The questionnaire button on a static guide opens the first question.
+    if (params.get("view") === "wizard") {
+      view = "wizard";
+      stepIndex = 0;
+      history.replaceState(null, "", window.location.pathname);
+    }
     // "More help" on a static guide: the full list, for that guide's province only.
     if (params.get("view") === "help") {
       view = "help";

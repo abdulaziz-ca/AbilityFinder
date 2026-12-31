@@ -8,7 +8,7 @@ const app = fs.readFileSync('public/app.js', 'utf8');
 function context() {
   const ctx = vm.createContext({window: {}, document: {}, console});
   const constants = ['DATA_VERIFIED_MONTH', 'STALE_MONTHS', 'MONTHS_EN'].map(n => app.match(new RegExp(`^const ${n} = .*;$`, 'm'))[0]);
-  vm.runInContext(fs.readFileSync('public/data.js', 'utf8') + '\n' + constants.join('\n') + '\n' + app.match(/function verifiedFor\(b\) \{[\s\S]*?\n\}/)[0] + '\nglobalThis.freshness = verifiedFor; globalThis.levelOf = (id) => BENEFITS.find((b) => b.id === id).level;', ctx);
+  vm.runInContext(fs.readFileSync('public/data.js', 'utf8') + '\n' + constants.join('\n') + '\n' + app.match(/function verifiedFor\([^]*?\n\}/)[0] +'\nglobalThis.freshness = verifiedFor; globalThis.levelOf = (id) => BENEFITS.find((b) => b.id === id).level;', ctx);
   return ctx;
 }
 test('every record has exactly one honest label, agrees with queue and generated guide', () => {
@@ -32,9 +32,11 @@ test('every record has exactly one honest label, agrees with queue and generated
     const fr = f.wording.replace(/^Info verified (\w+) (\d{4})$/, (_, m, y) => `Information vérifiée en ${months[m]} ${y}`)
       .replace(/^Part of the (\w+) (\d{4}) catalogue review$/, (_, m, y) => `Revue du catalogue de ${months[m]} ${y}`);
     const label = /<html lang="fr-CA">/.test(html) ? fr : f.wording;
-    assert.ok(html.includes(`<span class="verified">${label}</span>`), record.id);
+    const lang = /<html lang="fr-CA">/.test(html) ? 'fr' : 'en';
+    const month = new Intl.DateTimeFormat(lang, { month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${f.month}-01T00:00:00Z`));
+    assert.ok(html.includes(`<span class="verified"><time datetime="${f.month}" aria-hidden="true">${month}</time><span class="sr-only" lang="${lang}">${label}</span></span>`), record.id);
   }
   assert.equal(queue.length, 573);
   assert.equal(inherited, 4);
-  assert.ok(app.includes('${vFresh.wording}'));
+  assert.match(app, /guideVerifiedProperty\(\{ \.\.\.vFresh,/);
 });

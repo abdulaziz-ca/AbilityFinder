@@ -316,18 +316,28 @@ test("print holds the transition pointer, search presses a visible suggestion an
     window.dispatchEvent(new Event("beforeprint"));
     window.dispatchEvent(new Event("afterprint"));
     const after = pointer();
+    const pointerHits = (target) => {
+      const tip = section.querySelector(".bx-ptr").getBoundingClientRect(), box = target.getBoundingClientRect();
+      return tip.left >= box.left && tip.left < box.right && tip.top >= box.top && tip.top < box.bottom;
+    };
+    seek(8950);
+    const plus = section.querySelector(".bx-bar .bx-new.press");
+    const plusHit = plus && pointerHits(plus);
     seek(10550);
     const pressed = section.querySelector('.bx-page[data-page="home2"] .bx-sug4.press');
     const visible = pressed && !pressed.hidden && getComputedStyle(pressed).visibility === "visible";
+    const suggestionHit = visible && pointerHits(pressed.querySelector("span"));
     const tabs = [14100, 14700, 15300, 15900].map(time => {
       seek(time);
       const tab = section.querySelector(".bx-tab.on");
       return [tab.hidden, tab.dataset.i, section.querySelector(".v2-demo").dataset.scene];
     });
-    return { before, after, visible, tabs, stable: start === document.querySelector(".js-start") };
+    return { before, after, visible, plusHit, suggestionHit, tabs, stable: start === document.querySelector(".js-start") };
   });
   expect(frames.before).toBe(frames.after);
   expect(frames.visible).toBe(true);
+  expect(frames.plusHit).toBe(true);
+  expect(frames.suggestionHit).toBe(true);
   expect(frames.tabs).toEqual([[false, "5", "pile-manual"], [false, "7", "pile-results"], [false, "9", "pile-forum"], [false, "11", "stuck"]]);
   expect(frames.stable).toBe(true);
 });
@@ -341,7 +351,7 @@ const windowState = (loc) => loc.evaluate((root) => { const win = root.matches("
   classes: [...win.querySelectorAll(".bx-body *")].map((el) => el.getAttribute("class")).join(),
 }; });
 const STAGES = [["v2how", 3], ["v2feat", 4]];
-// The AbilityFinder side is a plan, not a window: which parts have arrived, and its size.
+// The AbilityFinder side is a plan, not a window: which parts are highlighted, and its size.
 const planState = (page) => page.locator(".v2-cmp-pane.good").evaluate((pane) => ({
   steps: pane.querySelectorAll(".pl-step.in").length,
   ready: pane.querySelectorAll(".pl-ready li.in").length,
@@ -349,7 +359,7 @@ const planState = (page) => page.locator(".v2-cmp-pane.good").evaluate((pane) =>
   height: Math.round(pane.getBoundingClientRect().height),
 }));
 
-test("the AbilityFinder side writes one plan, step by step, and never looks like the browser beside it", async ({ page }) => {
+test("the AbilityFinder side highlights a complete plan without resizing", async ({ page }) => {
   await page.clock.install();
   await gotoReady(page);
   await showDemo(page);
@@ -367,6 +377,80 @@ test("the AbilityFinder side writes one plan, step by step, and never looks like
   for (let i = 1; i < seen.length; i++) expect(seen[i].steps).toBeGreaterThanOrEqual(seen[i - 1].steps);
   expect(seen.at(-1)).toMatchObject({ steps: 3, ready: 3 });
   expect(new Set(seen.map((s) => s.height)).size).toBe(1);
+});
+
+test("the first and finished plan frames keep all text readable and align with the browser", async ({ page }) => {
+  await gotoReady(page);
+  const frames = await page.locator(".v2-compare").evaluate((section) => {
+    const plan = section.querySelector(".v2-plan"), browser = section.querySelector(".bx-win");
+    const text = [...section.querySelectorAll(".pl-detail > b, .pl-detail > span, .pl-when, .pl-ready li, .good .v2-cmp-end")];
+    return [0, 500, 1900, 3300, 4300, 4800, 5300, 6199, 6200].map(time => {
+      v2Observers.forEach(io => io.disconnect());
+      v2Observers.clear();
+      v2DemoResume = { paused: true, time };
+      v2Demo(section);
+      const p = plan.getBoundingClientRect(), b = browser.getBoundingClientRect();
+      const visible = text.every(el => {
+        if (!el.getClientRects().length || getComputedStyle(el).visibility !== "visible") return false;
+        for (let item = el; item !== section; item = item.parentElement) if (getComputedStyle(item).opacity !== "1") return false;
+        return true;
+      });
+      return [plan.dataset.reached, plan.querySelectorAll(".pl-ready li.in").length,
+        section.querySelector(".good .v2-cmp-end").classList.contains("in"),
+        plan.querySelector(".pl-progress span").textContent,
+        visible, p.top === b.top && p.bottom === b.bottom];
+    });
+  });
+  expect(frames).toEqual([
+    ["0", 0, false, "Step 1 of 3", true, true], ["1", 0, false, "Step 1 of 3", true, true],
+    ["2", 0, false, "Step 2 of 3", true, true], ["3", 0, false, "Step 3 of 3", true, true],
+    ["3", 1, false, "Step 3 of 3", true, true], ["3", 2, false, "Step 3 of 3", true, true],
+    ["3", 3, false, "Step 3 of 3", true, true], ["3", 3, false, "Step 3 of 3", true, true],
+    ["3", 3, true, "Step 3 of 3", true, true],
+  ]);
+  await expect(page.locator(".pl-ready li")).toHaveCount(3);
+  const withoutClock = await page.evaluate(() => {
+    const template = document.createElement("template");
+    template.innerHTML = v2Plan();
+    const plan = template.content.querySelector(".v2-plan");
+    return [plan.dataset.reached, plan.querySelectorAll(".pl-step.in").length,
+      plan.querySelectorAll(".pl-ready li.in").length, plan.querySelector(".pl-progress span").textContent];
+  });
+  expect(withoutClock).toEqual(["3", 3, 3, "Step 3 of 3"]);
+});
+
+test("Safari chrome centers the address, keeps crowded tabs equal, and omits single-tab strips", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await gotoReady(page);
+  const comparison = page.locator(".bad .bx-win");
+  await expect(page.locator(".bx-win:not(.has-tabs) .bx-tabs")).toHaveCount(0);
+  await expect(page.locator(".bx-win .bx-tabs")).toHaveCount(2);
+  await expect(page.locator("#v2howpanel0 .bx-url")).toHaveText("abilityfinder.ca");
+  for (const width of [1440, 375, 320]) {
+    await page.setViewportSize({ width, height: 800 });
+    expect(await page.locator("#v2howpanel0 .bx-url").evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true);
+    const { top, centered, equalTabs, clippedIcons, overflow, extras } = await comparison.evaluate(win => {
+      const box = el => el.getBoundingClientRect();
+      const bar = box(win.querySelector(".bx-bar")), addr = box(win.querySelector(".bx-addr")), strip = box(win.querySelector(".bx-tabs"));
+      const tabs = [...win.querySelectorAll(".bx-tab:not([hidden])")];
+      return {
+        top: strip.top === bar.bottom,
+        centered: Math.abs((addr.left + addr.right) - (bar.left + bar.right)) < 2,
+        equalTabs: tabs.length === 12 && tabs.every(tab => Math.abs(box(tab).width - box(tabs[0]).width) < 1),
+        clippedIcons: tabs.some(tab => box(tab.querySelector(".bx-ico")).right > box(tab).right),
+        overflow: document.documentElement.scrollWidth > innerWidth,
+        extras: [...win.querySelectorAll(".bx-extra")].filter(el => el.getClientRects().length).length,
+      };
+    });
+    expect(top).toBe(true);
+    if (width === 1440) expect(centered).toBe(true);
+    expect(equalTabs).toBe(true);
+    expect(clippedIcons).toBe(false);
+    expect(overflow).toBe(false);
+    expect(extras).toBe(width === 1440 ? 3 : 0);
+    await expect(comparison.locator(".bx-x:visible")).toHaveCount(1);
+    await expect(comparison.locator(".bx-tt:visible")).toHaveCount(0);
+  }
 });
 
 test("one Pause holds both sides of the comparison", async ({ page }) => {
@@ -456,6 +540,13 @@ test("at 320px the page and every demo fit, in English and French", async ({ pag
   await gotoReady(page);
   for (const lang of ["en", "fr"]) {
     if (lang === "fr") await page.evaluate(() => toggleLang());
+    await expect(page.locator(".pl-progress span")).toHaveText(lang === "fr" ? "Étape 3 sur 3" : "Step 3 of 3");
+    const fits = await page.locator(".v2-cmp").evaluate(cmp => {
+      const plan = cmp.querySelector(".v2-plan"), win = cmp.querySelector(".bx-win");
+      return plan.offsetHeight === win.offsetHeight && plan.scrollHeight === plan.clientHeight && plan.scrollWidth === plan.clientWidth &&
+        [...plan.querySelectorAll(".pl-step")].every(row => row.querySelector(".pl-when").getBoundingClientRect().bottom < row.querySelector("b").getBoundingClientRect().top);
+    });
+    expect(fits, `${lang} plan`).toBe(true);
     for (const [id, count] of STAGES) for (let i = 0; i < count; i++) {
       await page.locator(`#${id}tab${i}`).click();
       expect(await page.evaluate(() => document.documentElement.scrollWidth), `${lang} ${id} ${i}`).toBeLessThanOrEqual(320);

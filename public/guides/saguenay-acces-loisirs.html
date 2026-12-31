@@ -13,10 +13,11 @@
     <meta property="og:description" content="Accès-Loisirs donne des places libres gratuites dans des activités récréatives, culturelles et sportives, pour les personnes à faible revenu de tous âges." />
     <meta property="og:url" content="https://abilityfinder.ca/guides/saguenay-acces-loisirs" />
     <meta property="og:site_name" content="AbilityFinder" />
-    <link rel="stylesheet" href="/styles.css?v=279" />
-    <script src="/dbManager.js?v=279"></script>
-    <script defer src="/programStatus.js?v=279"></script>
-    <script src="/guide-prefs.js?v=279"></script>
+    <link rel="stylesheet" href="/styles.css?v=280" />
+    <script src="/dbManager.js?v=280"></script>
+    <script defer src="/stateManager.js?v=280"></script>
+    <script defer src="/programStatus.js?v=280"></script>
+    <script src="/guide-prefs.js?v=280"></script>
     <script defer src="/analytics.js"></script>
     <style>
       .guide-link, .guide-link:visited {
@@ -60,8 +61,8 @@
         <div class="callout province-notice" role="note"><div><b>Les programmes du Québec sont présentés en français</b><p>Chaque programme du Québec reprend le texte de sa page officielle, pour que les détails correspondent à ce que publie le gouvernement.</p><ul><li>Les crédits d&#39;impôt (comme le crédit d&#39;impôt pour solidarité ou pour personne aidante) indiquent l&#39;année d&#39;imposition ou la période de versement visée.</li><li>Certains tarifs et seuils de revenu municipaux viennent de pages plus anciennes; chaque programme le précise.</li></ul></div></div>
         <div class="detail-body g2">
           <div class="detail-main">
-            <dl class="g-facts"><div><dt>Combien</dt><dd><p class="detail-amount">Activités gratuites et équipement sportif gratuit</p></dd></div><div><dt>Délai</dt><dd><p>Non précisé</p></dd></div><div><dt>Effort</dt><dd><p class="fact-diff easy">Facile</p><p>S’inscrire en personne avec une preuve de revenu</p></dd></div></dl>
-            <div class="g-phone"><a class="apply g-primary" href="https://ville.saguenay.ca/activites-et-loisirs/activites-recreatives-et-communautaires/programme-acces-loisirs">Voir les lieux et les dates d’inscription</a></div>
+            <dl class="g-facts"><div><dt>Ce que vous recevez</dt><dd><p class="detail-amount">Activités gratuites et équipement sportif gratuit</p></dd></div><div><dt>Délai</dt><dd><p>Non précisé</p></dd></div><div><dt>Effort</dt><dd><p class="fact-diff easy">Facile</p><p>S’inscrire en personne avec une preuve de revenu</p></dd></div></dl>
+            <div class="g-phone"><div class="g-fit"><h2>Voyez si cela vous convient</h2><p>Voyez si ce programme correspond à vos réponses.</p></div><div class="g-actions"><a class="apply g-primary guide-link" href="https://ville.saguenay.ca/activites-et-loisirs/activites-recreatives-et-communautaires/programme-acces-loisirs" data-ext><span>Voir les lieux et les dates d’inscription</span><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4 10 14"/><path d="M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/></svg></a><a class="k-btn g-secondary" href="/?view=wizard">Répondre aux questions</a></div></div>
             <div class="g-note"><p class="g-note-t">Bon à savoir</p><p>Une activité par personne, selon les places libres offertes par les organismes. Inscription en personne, deux fois par an. Hiver 2027 : samedi 9 janvier, de 10 h à 12 h.</p></div>
             <section class="guide-block">
 <h2 class="guide-h">En quoi ça consiste</h2>
@@ -81,11 +82,12 @@
 <li>Un remplaçant peut s’inscrire pour vous avec une procuration signée et votre preuve de revenu.</li>
 <li>Choisissez une activité.</li></ol>
 </section>
-            <section class="guide-block">
-<h2 class="guide-h">Ce dont vous pourriez avoir besoin</h2>
-<ul class="g-list doc-list"><li>Preuve de revenu familial (obligatoire)</li></ul>
-<details class="k-more doc-help"><summary><h3 class="k-more-t">Aide pour obtenir ces documents</h3></summary><div class="k-more-b"><ul class="k-acts"><li><a class="k-act" href="/guides/documents#topic-tax-notice"><svg class="k-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg><span class="k-act-t"><span>Avis de cotisation (une option)</span></span><svg class="k-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li></ul></div></details>
-</section>
+            <section class="guide-block guide-papers" data-guide-papers="papers-saguenay-acces-loisirs">
+    <h2 class="guide-h" id="papers-saguenay-acces-loisirs" tabindex="-1">Ce dont vous pourriez avoir besoin</h2>
+    <p class="doc-count" role="status" data-doc-count="Documents prêts : {n} sur {total}">Documents prêts : 0 sur 1</p>
+    <ul class="g-list doc-list"><li class="doc-item"><label class="doc-check"><input type="checkbox" data-doc-tick="doc:saguenay-acces-loisirs:504b8397"><span class="doc-text">Preuve de revenu familial (obligatoire)</span></label></li></ul>
+    <details class="k-more doc-help"><summary><h3 class="k-more-t">Aide pour obtenir ces documents</h3></summary><div class="k-more-b"><ul class="k-acts"><li><a class="k-act" href="/guides/documents#topic-tax-notice"><svg class="k-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg><span class="k-act-t"><span>Avis de cotisation (une option)</span></span><svg class="k-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li></ul></div></details>
+  </section>
             <section class="g-more"><h2 class="guide-h">Plus de détails</h2>
 <details class="k-more g-row g-tips"><summary><h3 class="k-more-t">Conseils pratiques</h3><span class="k-more-h">1 conseils</span></summary><div class="k-more-b"><ul class="g-list tip-list"><li>Du matériel du Coffre aux sports est gratuit pour les personnes admissibles.</li></ul></div></details>
 <details class="k-more g-row g-help free-help"><summary><h3 class="k-more-t">De l’aide près de chez vous</h3></summary><div class="k-more-b"><div class="free-help-body"><ul class="fh-list"><li class="fh-row" data-helper="qc-211"><p class="fh-name">211 Québec</p>
@@ -96,16 +98,16 @@
           </div>
           <aside class="detail-side">
             <div class="side-card">
-            <span class="side-status maybe">À confirmer avant de faire une demande</span>
-            <a class="apply g-primary guide-link" href="https://ville.saguenay.ca/activites-et-loisirs/activites-recreatives-et-communautaires/programme-acces-loisirs">Voir les lieux et les dates d’inscription</a>
-            <div class="side-next"><h2>Prochaine étape</h2><p>Ouvrez la page officielle du programme, vérifiez les règles en vigueur et suivez sa démarche de demande.</p></div>
+            <div class="g-fit"><h2>Voyez si cela vous convient</h2><p>Voyez si ce programme correspond à vos réponses.</p></div>
+            <div class="g-actions"><a class="apply g-primary guide-link" href="https://ville.saguenay.ca/activites-et-loisirs/activites-recreatives-et-communautaires/programme-acces-loisirs" data-ext><span>Voir les lieux et les dates d’inscription</span><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4 10 14"/><path d="M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/></svg></a><a class="k-btn g-secondary" href="/?view=wizard">Répondre aux questions</a></div>
+            <dl class="g-properties"><div class="g-property"><dt>Documents prêts</dt><dd><a class="g-paper-jump" href="#papers-saguenay-acces-loisirs" data-guide-focus="papers-saguenay-acces-loisirs"><span class="sr-only">Documents prêts: </span><span data-doc-total="{n} sur {total}">0 sur 1</span></a></dd></div><div class="g-property"><dt>Dernière vérification</dt><dd><span class="verified"><time datetime="2026-12" aria-hidden="true">décembre 2026</time><span class="sr-only" lang="fr">Information vérifiée en décembre 2026</span></span></dd></div></dl>
+            <p class="side-stale" data-stale-after="9" data-stale-warning="Cette vérification date d’environ {n} mois. Les montants et les règles de revenu changent souvent chaque année. Vérifiez la page officielle avant de vous fier à un montant ici." hidden><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="8" r=".7" fill="currentColor" stroke="none"/></svg> <span>Cette vérification date d’environ 0 mois. Les montants et les règles de revenu changent souvent chaque année. Vérifiez la page officielle avant de vous fier à un montant ici.</span></p>
+            <p class="detail-foot">Les règles et les montants peuvent changer. Confirmez les détails à jour avant de faire une demande.</p>
             <ul class="g-links">
 
-              <li><a class="source-link guide-fix-link" href="https://abilityfinder.ca/?fix=saguenay-acces-loisirs">Une erreur? Proposer une correction</a></li>
+
+              <li><a class="source-link guide-fix-link" href="https://abilityfinder.ca/?fix=saguenay-acces-loisirs"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21C7 17.5 3.5 14 3.5 9.8A4.3 4.3 0 0 1 12 7a4.3 4.3 0 0 1 8.5 2.8C20.5 14 17 17.5 12 21z"/></svg><span>Proposer une correction</span></a></li>
             </ul>
-            <p class="side-foot"><span class="verified">Information vérifiée en décembre 2026</span></p>
-            <p class="detail-foot">Les règles et les montants peuvent changer. Confirmez les détails à jour avant de faire une demande.</p>
-            <p class="g-start"><a class="k-btn" href="https://abilityfinder.ca/">Répondez à quelques questions pour voir les prestations auxquelles vous pourriez avoir droit</a></p>
             </div>
           </aside>
         </div>
