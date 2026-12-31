@@ -6,6 +6,11 @@ Each entry: **Shipped** (commit + live version) · **Verified how** · **Decisio
 
 > Dates corrected 2026-10-16: earlier headings counted work sessions as days and ran ahead of the calendar. They now follow the real commit dates.
 
+## 2026-12-31 — Shorter disclaimer (`?v=283`)
+
+- The disclaimer at the bottom uses the full page width: two or three centered lines on a computer. The words did not change.
+- **Needs you:** pick one of five new versions of the "With AbilityFinder" section.
+
 ## 2026-12-31 — Whole-site check: 15 of 16 findings fixed (`?v=282`)
 
 - "Start over" on the results page asks before it clears anything. Going back after that no longer shows empty results.

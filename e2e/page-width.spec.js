@@ -155,3 +155,19 @@ test('tracked applications sit side by side on wide screens and stack on phones'
   await page.setViewportSize({ width: 320, height: 680 });
   expect((await cardBox(cards.nth(1))).y).toBeGreaterThan((await cardBox(cards.first())).y);
 });
+
+test('the disclaimer is wide, centered and at most three lines on a computer', async ({ page }) => {
+  await gotoReady(page);
+  for (const language of ['en', 'fr']) {
+    for (const width of [1440, 1728]) {
+      await page.setViewportSize({ width, height: 900 });
+      const lines = await page.locator('.disclaimer').evaluate((el) => {
+        const range = document.createRange(); range.selectNodeContents(el);
+        return Math.round(range.getBoundingClientRect().height / parseFloat(getComputedStyle(el).lineHeight));
+      });
+      expect(lines, `${language} ${width}`).toBeLessThanOrEqual(3);
+      await expect(page.locator('.disclaimer')).toHaveCSS('text-align', 'center');
+    }
+    await page.locator('#langBtn').click();
+  }
+});

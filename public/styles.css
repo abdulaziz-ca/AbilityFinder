@@ -2159,7 +2159,9 @@ html.v2 .eyebrow { border-radius: 999px; border: 1px solid var(--hair-2); backgr
 html.v2 .eyebrow .dot { background: var(--ok); box-shadow: 0 0 0 0 rgba(110, 231, 168, 0.55); }
 html.v2.motion .eyebrow .dot { animation: v2pulse 2.4s 3; }
 @keyframes v2pulse { 0% { box-shadow: 0 0 0 0 rgba(110, 231, 168, 0.55); } 70% { box-shadow: 0 0 0 8px rgba(110, 231, 168, 0); } 100% { box-shadow: 0 0 0 0 rgba(110, 231, 168, 0); } }
-html.v2 .disclaimer { color: var(--text-dimmer); }
+/* Wide and short: two or three lines on a computer, using the full page width. */
+html.v2 .disclaimer { width: var(--page-width); max-width: none; box-sizing: border-box; color: var(--text-dimmer); text-wrap: balance; }
+html.v2 .site-footer .disclaimer, html.v2 #app .disclaimer { width: 100%; }
 
 /* ── Landing ── */
 html.v2[data-view="landing"] #app { position: relative; }
