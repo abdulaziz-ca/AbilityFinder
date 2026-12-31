@@ -722,9 +722,9 @@ const BENEFIT_VALUES = {
     note: "$316.12 per month per child in 2027, or $158.06 for a part-time student aged 18 to 25" },
   rdsp: { kind: "grant", annualMax: 4500, lifetimeMax: 90000,
     note: "in government grants & bonds; repayment rules apply" },
-  "cwb-disability": { kind: "cash", annualMax: 843, note: "refundable top-up on your tax return" },
+  "cwb-disability": { kind: "cash", annualMax: 860, year: 2026, aside: "Amounts may differ in Alberta, Quebec and Nunavut", note: "refundable top-up on your tax return" },
   "cpp-disability": { kind: "cash", monthlyMax: 1810.76, annualMax: 21729.12, year: 2027 },
-  "csg-disability": { kind: "grant", annualMax: 2800 },
+  "csg-disability": { kind: "grant", annualMax: 2800, fixed: true, aside: "until the end of the 2026 to 2027 school year" },
   "csg-dse": { kind: "grant", annualMax: 20000 },
   "canadian-dental-care-plan": { kind: "coverage", excludeFromEstimate: true,
     note: "The plan pays at CDCP established fees, which can be lower than what your provider charges, so you may still owe the difference directly to them." },
@@ -4677,6 +4677,7 @@ const BENEFITS = [
       ],
       tips: [
         "You may be able to receive part of it in advance rather than waiting for tax time.",
+        "Amounts may differ if you live in Alberta, Quebec or Nunavut.",
         "Free volunteer tax clinics can file this for you if money is tight.",
       ],
       time: "Received with your tax refund (or as advance payments).",
@@ -4788,26 +4789,33 @@ const BENEFITS = [
     name: "Canada Student Grant for Students with Disabilities",
     level: "Federal",
     category: "Education",
-    amount: "Up to $2,800 / year (a grant — you don't pay it back)",
+    amount: "Up to $2,800 / year until the end of the 2026 to 2027 school year (a grant — you don't pay it back)",
+    eligibility: {
+      mode: "all",
+      items: [
+        "You have a financial need",
+        "You are a student in a qualified program at a designated school",
+        "You have a disability recognized by the Canada Student Financial Assistance Program",
+      ],
+    },
     summary:
       "Extra grant money for post-secondary students with a documented disability.",
-    requires: ["student", "notBcStudentAidDuplicate", "csgNeedAndProgram"],
+    requires: ["student", "notBcStudentAidDuplicate", "federalStudentGrantArea", "csgNeedAndProgram"],
     note:
       "You apply when you ask your province or territory for student aid. Students from Quebec, Nunavut and the Northwest Territories cannot get this grant. They have their own student aid programs.",
     applyText: "Apply through your provincial student aid",
-    applyUrl: (a) => STUDENT_AID[a.province] || FED_STUDENT_AID,
+    applyUrl: (a) => (["QC", "NU", "NT"].includes(a.province) ? FED_STUDENT_AID : STUDENT_AID[a.province] || FED_STUDENT_AID),
     source:
       "https://www.canada.ca/en/employment-social-development/services/education/grants/disabilities.html",
     detail: {
       about:
         "A federal grant (not a loan) to help post-secondary students with a permanent or persistent disability with the general costs of school.",
       steps: [
-        "Apply for student aid with your province or territory. You can apply for this grant at the same time.",
+        "Apply for student aid with your province or territory. You can apply for this grant at the same time. Quebec, Nunavut and the Northwest Territories run their own student aid instead of this grant.",
         "Send a document that shows you have a disability with your application.",
       ],
       documents: [
         "A document that shows you have a disability",
-        "Enrolment in a qualified program at a designated school",
       ],
       tips: [
         "You can get this grant for each year of study, as long as you still qualify.",
@@ -4834,7 +4842,7 @@ const BENEFITS = [
     },
     summary:
       "Helps pay for education-related services or equipment you need for your studies, if you qualify.",
-    requires: ["student", "notBcStudentAidDuplicate", "csgNeedAndProgram", "csgServicesEquipment"],
+    requires: ["student", "notBcStudentAidDuplicate", "federalStudentGrantArea", "csgNeedAndProgram", "csgServicesEquipment"],
     note:
       "Can help with services and equipment you need for your studies. What is approved depends on your needs and your application.",
     applyText: "Apply through your province's or territory's student aid",
@@ -4845,7 +4853,7 @@ const BENEFITS = [
       about:
         "You could receive up to $20,000 per school year (August 1 to July 31) for education-related services or equipment, if you meet all the eligibility and documentation requirements.",
       steps: [
-        "Apply for student aid with your province or territory. You can apply for this grant at the same time.",
+        "Apply for student aid with your province or territory. You can apply for this grant at the same time. Quebec, Nunavut and the Northwest Territories run their own student aid instead of this grant.",
         "Send documents showing that you have a disability.",
         "Send written confirmation from a qualified person that you need education-related services or equipment, and a document confirming the related cost.",
       ],

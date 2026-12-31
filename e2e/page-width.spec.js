@@ -167,6 +167,9 @@ test('the disclaimer is wide, centered and at most three lines on a computer', a
       });
       expect(lines, `${language} ${width}`).toBeLessThanOrEqual(3);
       await expect(page.locator('.disclaimer')).toHaveCSS('text-align', 'center');
+      const box = await page.locator('.disclaimer').boundingBox();
+      expect(box.width, `${language} ${width} wide`).toBeGreaterThan(width * 0.6);
+      expect(Math.abs(box.x + box.width / 2 - (await page.evaluate(() => document.documentElement.clientWidth)) / 2), `${language} ${width} centered`).toBeLessThan(2);
     }
     await page.locator('#langBtn').click();
   }

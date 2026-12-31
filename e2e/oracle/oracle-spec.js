@@ -221,6 +221,13 @@ const GATES = {
     satisfy: { set: { province: "AB" } },
     violations: [{ name: "uncovered province", fragment: { set: { province: "other" } }, expect: "no" }],
   },
+  federalStudentGrantArea: {
+    // canada.ca: "This grant is not available to students from the Northwest
+    // Territories, Nunavut and Quebec." Satisfied by any other province.
+    evidence: "answers",
+    satisfy: { set: { province: "AB" } },
+    violations: [{ name: "Quebec resident", fragment: { set: { province: "QC" } }, expect: "no" }],
+  },
   notBcStudentAidDuplicate: {
     // Federal student grants route BC residents to the StudentAid BC version
     // instead of calling them ineligible. Satisfied by any non-BC province.

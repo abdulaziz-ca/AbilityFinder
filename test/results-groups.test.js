@@ -5,7 +5,8 @@ const path = require("node:path");
 const { loadEngine } = require("../research/2026-10-site-audit/tools/load-engine");
 const PERSONAS = require("../research/2026-10-site-audit/tools/personas");
 const FROZEN = require("./fixtures/results-phase1-evaluator.json");
-const { classifyResults } = require("../public/resultsGroups.js");
+const GROUPS = require("../public/resultsGroups.js");
+const { classifyResults } = GROUPS;
 
 const E = loadEngine(path.join(__dirname, ".."));
 
@@ -141,4 +142,8 @@ test("G3 rules only move programs on their reviewed list", () => {
       }
     }
   }
+});
+
+test("every situation phrase has a French twin", () => {
+  assert.deepEqual(Object.keys(GROUPS.UNASKED_FACT_FR).sort(), Object.keys(GROUPS.UNASKED_FACT_GATES).sort());
 });

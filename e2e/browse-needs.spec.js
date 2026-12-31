@@ -25,7 +25,7 @@ test("browse cards keep an unboxed full-width value and align their guide button
   await expect(coverage.locator('.value-label')).toHaveText('What you get');
   await expect(coverage.locator('.amount-sub')).toHaveText('Alberta publishes no annual dollar value');
   await expect(money.locator('.amount-money')).toContainText('$2,450.40');
-  await expect(money.locator('.amount-tag')).toHaveText('Published maximum');
+  await expect(money.locator('.amount-tag')).toHaveText('Maximum. You may get less.');
   await expect(money.locator('.amount-sub')).toHaveText('Per year ($204.20/mo)');
   const firstPair = await cards.evaluateAll(els => els.slice(0, 2).map(card => {
     const box = el => el.getBoundingClientRect();

@@ -922,5 +922,9 @@ test("the Canada-wide disability student grant gives Canada-wide steps", () => {
   const record = source.slice(source.indexOf('id: "csg-disability"'), source.indexOf('id: "csg-dse"'));
   assert.match(record, /Apply for student aid with your province or territory/);
   assert.match(record, /Quebec, Nunavut and the Northwest Territories cannot get this grant/);
+  assert.match(record, /\$2,800 \/ year until the end of the 2026 to 2027 school year/);
+  assert.match(record, /You have a financial need/);
+  const assistant = require("node:fs").readFileSync(require("node:path").join(__dirname, "../src/benefits-context.js"), "utf8");
+  assert.match(assistant, /Quebec, Nunavut and the Northwest Territories run their own student aid instead of this grant/);
   assert.doesNotMatch(record, /You apply through Alberta|Create an Alberta|phone: "Alberta/);
 });

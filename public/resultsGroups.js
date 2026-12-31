@@ -62,23 +62,55 @@
     abCapccContinuingCareHome: (s) => `${s.subj} ${verb(s, "live", "lives")} in a type A or B continuing care home`,
     abServiceDogQualified: (s) => `${s.subj} ${verb(s, "have", "has")} a qualified service dog`,
     firstNationsStatus: (s) => `${s.subj} ${verb(s, "are", "is")} First Nations with Indian status`,
-    cppDisabilityContributorLink: () => "a parent gets a CPP disability benefit",
+    cppDisabilityContributorLink: (s) => (s.self
+      ? "you get a CPP disability benefit and have a child, or one of your parents gets it"
+      : "a parent gets a CPP disability benefit"),
     translinkHandyCard: (s) => `${s.subj} ${verb(s, "have", "has")} a TransLink HandyCard`,
     bcTransitHandyDart: (s) => `${s.subj} ${verb(s, "are", "is")} a registered handyDART customer`,
     paraTranspoRegistered: (s) => `${s.subj} ${verb(s, "are", "is")} registered with Para Transpo`,
     aCardProof: (s) => `${s.subj} ${verb(s, "have", "has")} a CNIB or guide dog photo ID card`,
     atHomeProgram: (s) => `${s.subj} ${verb(s, "are", "is")} enrolled in the At Home Program`,
     bcFuelTaxRegistered: (s) => `${s.subj} ${verb(s, "are", "is")} registered for the fuel tax refund for persons with disabilities`,
-    qualifyingRenovationSpend: () => "the renovation is done and paid for",
+    qualifyingRenovationSpend: () => "a home renovation is done and paid for",
     hatcQualifyingRenovationSpend: () => "an accessibility renovation is done and paid for",
     bcHomeRenoSpend: () => "an accessibility renovation is done",
-    mhrtcSecondaryUnit: () => "a separate unit is built so a relative can live with family",
+    mhrtcSecondaryUnit: () => "it adds a separate unit so a relative can live with family",
     disabilityMedicalExpensesPaid: () => "you paid medical or disability-support costs and kept the receipts",
     ottawaOdspReceipt: (s) => `${s.subj} ${verb(s, "get", "gets")} ODSP`,
     caregiverSupportClaim: (s) => (s.self
       ? "someone who supports you claims it on their tax return"
       : `you support ${s.them} and claim it on your tax return`),
   });
+
+  /* The same phrases in French, after "Si ". */
+  const UNASKED_FACT_FR = Object.freeze({
+    abCapccContinuingCareHome: (s) => `${s.subj} ${verb(s, "vivez", "vit")} dans un foyer de soins continus de type A ou B`,
+    abServiceDogQualified: (s) => `${s.subj} ${verb(s, "avez", "a")} un chien d’assistance qualifié`,
+    firstNationsStatus: (s) => `${s.subj} ${verb(s, "êtes", "est")} membre d’une Première Nation et ${verb(s, "avez", "a")} le statut d’Indien`,
+    cppDisabilityContributorLink: (s) => (s.self
+      ? "vous recevez une prestation d’invalidité du RPC et avez un enfant, ou l’un de vos parents la reçoit"
+      : "un parent reçoit une prestation d’invalidité du RPC"),
+    translinkHandyCard: (s) => `${s.subj} ${verb(s, "avez", "a")} une carte HandyCard de TransLink`,
+    bcTransitHandyDart: (s) => `${s.subj} ${verb(s, "avez", "a")} une inscription à handyDART`,
+    paraTranspoRegistered: (s) => `${s.subj} ${verb(s, "avez", "a")} une inscription à Para Transpo`,
+    aCardProof: (s) => `${s.subj} ${verb(s, "avez", "a")} une carte d’identité avec photo de l’INCA ou pour chien-guide`,
+    atHomeProgram: (s) => `${s.subj} ${verb(s, "participez", "participe")} au programme At Home`,
+    bcFuelTaxRegistered: (s) => `${s.subj} ${verb(s, "avez", "a")} une inscription au remboursement de la taxe sur le carburant pour personnes handicapées`,
+    qualifyingRenovationSpend: () => "des rénovations à la maison sont terminées et payées",
+    hatcQualifyingRenovationSpend: () => "des rénovations d’accessibilité sont terminées et payées",
+    bcHomeRenoSpend: () => "des rénovations d’accessibilité sont terminées",
+    mhrtcSecondaryUnit: () => "elles ajoutent un logement distinct pour qu’un proche vive avec sa famille",
+    disabilityMedicalExpensesPaid: () => "vous avez payé des frais médicaux ou de soutien liés au handicap et gardé les reçus",
+    ottawaOdspReceipt: (s) => `${s.subj} ${verb(s, "recevez", "reçoit")} le POSPH`,
+    caregiverSupportClaim: (s) => (s.self
+      ? "une personne qui vous aide le demande dans sa déclaration de revenus"
+      : `vous aidez ${s.them} et le demandez dans votre déclaration de revenus`),
+  });
+  const SUBJECTS_FR = {
+    self: { subj: "vous", them: "vous", self: true },
+    child: { subj: "votre enfant", them: "votre enfant", self: false },
+    family: { subj: "votre proche", them: "votre proche", self: false },
+  };
 
   /* Gates that only ask whether the person gets a program the "already get"
      question covers. When they said they get it, that condition is known, so
@@ -118,18 +150,15 @@
     return null;
   }
 
-  function subjectFor(answers) {
-    return SUBJECTS[answers && answers.forWho] || SUBJECTS.self;
-  }
-
-  function situationFor(r, answers) {
-    const s = subjectFor(answers);
+  function situationFor(r, answers, french = false) {
+    const subjects = french ? SUBJECTS_FR : SUBJECTS, phrases = french ? UNASKED_FACT_FR : UNASKED_FACT_GATES;
+    const s = subjects[answers && answers.forWho] || subjects.self;
     const parts = [];
     for (const n of r.needs) {
-      const phrase = UNASKED_FACT_GATES[n.key](s);
+      const phrase = phrases[n.key](s);
       if (!parts.includes(phrase)) parts.push(phrase);
     }
-    return parts.join(" and ");
+    return parts.join(french ? " et " : " and ");
   }
 
   /* Which group one evaluated program belongs to. */
@@ -171,7 +200,7 @@
       const group = groupOf(e, answers, received);
       // Keep recipients and nonmatches in their own groups. Intake never changes r.
       if (group !== "g0" && group !== "no" && isUnavailable(e.b.id)) out.paused.push(e);
-      else if (group === "g2") out.g2.push({ ...e, situation: situationFor(e.r, answers) });
+      else if (group === "g2") out.g2.push({ ...e, situation: situationFor(e.r, answers), situationFr: situationFor(e.r, answers, true) });
       else if (group === "g3") out.g3.push({ ...e, reason: laterReason(e, answers) });
       else out[group].push(e);
     }
@@ -182,5 +211,5 @@
     return out;
   }
 
-  return Object.freeze({ classifyResults, groupOf, compareEvidence, UNASKED_FACT_GATES, RECEIPT_GATES, PREREQ_RULES, DTC_ID });
+  return Object.freeze({ classifyResults, groupOf, compareEvidence, UNASKED_FACT_GATES, UNASKED_FACT_FR, RECEIPT_GATES, PREREQ_RULES, DTC_ID });
 });

@@ -161,6 +161,34 @@ test("on wide screens About groups work and data in two roomy columns", async ({
   expect(Math.abs(a.y - b.y)).toBeLessThan(1);
   for (const item of await work.getByRole("button").all()) {
     expect((await item.boundingBox()).height).toBeGreaterThanOrEqual(64);
-    await expect(item.locator(".menu-icon")).toHaveCSS("width", "40px");
+    await expect(item.locator(".menu-icon")).toHaveCSS("width", "50px");
   }
+});
+
+test("on a phone the round buttons show on the home page only, and the menu opens both panels everywhere", async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 740 });
+  await gotoReady(page);
+  const toggle = page.locator("#headerMenuToggle"), ask = page.locator("#askFab"), access = page.locator("#a11yFab");
+  await expect(ask).toBeVisible();
+  await expect(access).toBeVisible();
+  for (const view of ["browse", "wizard", "results", "applications", "privacy"]) {
+    await page.evaluate((v) => setState(v), view);
+    await expect(ask).toBeHidden();
+    await expect(access).toBeHidden();
+  }
+  for (const view of ["privacy", "backup"]) for (const [name, dialog, close] of [["Ask a question", "#askPanel", "#askClose"], ["Accessibility", "#a11yPanel", "#a11yClose"]]) {
+    await page.evaluate((v) => { if (window.view !== v) setState(v); scrollTo(0, 0); }, view);
+    await toggle.click();
+    await page.locator("#headerMenuPanel").getByRole("button", { name, exact: true }).click();
+    await expect(page.locator("#headerMenuPanel")).toBeHidden();
+    await expect(page.locator(dialog)).toBeInViewport({ ratio: 1 });
+    expect(await page.evaluate(() => scrollY), `${name} on ${view}`).toBe(0);
+    await page.locator(close).click();
+    await expect(page.locator(dialog)).toBeHidden();
+    await expect(toggle).toBeFocused();
+  }
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await expect(ask).toBeVisible();
+  await toggle.click();
+  await expect(page.locator(".menu-tools")).toBeHidden();
 });

@@ -81,7 +81,7 @@ test("pilot cue preview opens personalized requirements; full list has a keyboar
   await expect(page.locator(`#req-detail-${id}`)).not.toBeFocused();
   expect(await page.evaluate(() => document.activeElement.matches('a, summary'))).toBe(true);
   const section = page.locator(".req-checks");
-  await expect(section).toHaveAttribute("lang", "en");
+  await expect(section.locator(".req-list").first()).toHaveAttribute("lang", "en");
   await expect(section.locator("details")).toHaveCount(1);
   const name = await page.evaluate(id => `Read full requirements for ${BENEFITS.find(b => b.id === id).name}`, id);
   const summary = section.locator("summary");

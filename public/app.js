@@ -276,6 +276,7 @@ let renewals = {};      // { benefitId: { date | year | noEnd, remind } } — wh
 let appsOnlyNext = false; // "My applications": show only the next step
 let lifeEventNote = null; // note for a home-page starting point (e.g. "Just moved"); session only
 let editingReturn = false; // when true, editing one answer returns to results
+let editBefore = null; // the answers as they were, so Cancel can put them back
 let groupMode = "priority"; // "priority" | "category" — how results are grouped
 const expandedBenefitIds = new Set(); // results-only accordion state; deliberately never persisted
 let scenarioOpen = false; // results-only "what if" panel; deliberately never persisted
@@ -536,6 +537,9 @@ const REQS = {
       "ODSP looks at your income, assets, living expenses, family size and shelter costs to decide financial need. Non-exempt assets must stay at or under $40,000 for a single person or $50,000 for a couple. Some income and assets are exempt, including child support, the Ontario Child Benefit, RDSP payments, and the home you own and live in.",
     action: { text: "Review ODSP eligibility", url: "https://www.ontario.ca/page/ontario-disability-support-program-eligibility-income-support" },
   },
+  federalStudentGrantArea: {
+    met: () => !["QC", "NU", "NT"].includes(answers.province), fixed: true,
+    unmet: "Quebec, Nunavut and the Northwest Territories have their own student aid instead of this grant." },
   notBcStudentAidDuplicate: {
     short: "In B.C., apply for this federal grant through StudentAid BC",
     who: ["you"], met: () => answers.province !== "BC", fixed: true, unmet: "Use the StudentAid BC version of this federal grant; it is the same program with B.C.-specific application steps." },
@@ -4763,6 +4767,7 @@ function valueParts(b) {
 
   const subs = [];
   if (v.kind === "taxCredit" && v.note) subs.push(v.note);
+  if (v.aside) subs.push(v.aside);
   if (v.lifetimeMax) subs.push(`up to ${m(v.lifetimeMax)} lifetime`);
   const cash = ["cash", "taxCredit", "grant"].includes(v.kind);
   return { head, sub: subs.join(" · "), est: cash };
@@ -4774,6 +4779,14 @@ function valueLabelKey(b) {
 }
 
 // Separate the headline from its context at display time, without changing the record.
+/* "Maximum" only where the record has a set maximum or says "up to". A flat amount is not a maximum. */
+function saysMaximum(b, head) {
+  const v = BENEFIT_VALUES[b.id] || {};
+  if (!head.includes("$") || v.fixed) return false; // fixed: everyone who gets it gets the same amount
+  // "$150 per person, up to $450 per family": the first amount is flat, so the tag would be wrong.
+  if (/^[^$]*(?:up to|maximum|jusqu)/i.test(head)) return true;
+  return !!(v.annualMax || v.monthlyMax);
+}
 function cardValue(b) {
   const { head, sub, est } = valueParts(b);
   const label = valueLabelKey(b), service = label === "g2.whatYouGet";
@@ -4785,7 +4798,7 @@ function cardValue(b) {
   const amount = service ? "" : (value.match(currency)?.[0] || "");
   const period = amount && value.slice(amount.length).trim().replace(/^\/\s*(year|month|mo)\b/, (_, unit) => t(`g2.per.${unit === "mo" ? "month" : unit}`));
   return `<span class="value-label">${t(label)}</span>
-    <span class="amount${amount ? " amount-money" : ""}"><span${recAttr(b)}>${reqEscape(capital(amount || value))}</span>${est && value.includes("$") ? `<span class="amount-tag">${t("g2.publishedMax")}</span>` : ""}</span>
+    <span class="amount${amount ? " amount-money" : ""}"><span${recAttr(b)}>${reqEscape(capital(amount || value))}</span>${est && saysMaximum(b, head) ? `<span class="amount-tag">${icon("info")}${t("g2.publishedMax")}</span>` : ""}</span>
     ${[[period, sub].filter(Boolean).join(" · "), note].filter(Boolean).map(line => `<span class="amount-sub"${recAttr(b)}>${reqEscape(line)}</span>`).join("")}`;
 }
 
@@ -5639,10 +5652,10 @@ function splitSentences(text) {
 }
 function buildTtsUnits() {
   ttsUnits = [];
-  const sel = "#app h1, #app h2, #app h3, #app p, #app li, #app .amount, #app .step-kicker, #app .eyebrow, #app .group-title";
+  const sel = "#app h1, #app h2, #app h3, #app p, #app li, #app .amount, #app .step-kicker, #app .eyebrow, #app .group-title, #app .st-card";
   const shut = (el) => { const box = el.closest("details:not([open])"); return !!box && !el.closest("summary"); };
-  // A list item written as paragraphs is read paragraph by paragraph.
-  const parted = (el) => el.tagName === "LI" && !!el.querySelector(":scope > p");
+  // A list item written as paragraphs is read paragraph by paragraph, and a card of programs program by program.
+  const parted = (el) => el.tagName === "LI" && (el.matches(".os-card") || !!el.querySelector(":scope > p"));
   const els = [...document.querySelectorAll(sel)].filter((el) => el.offsetParent !== null && !shut(el) && !parted(el) && !el.closest('[aria-hidden="true"]') && el.textContent.trim());
   els.forEach((el) => {
     // wrap plain-text blocks into sentence spans so each can be highlighted
@@ -5715,7 +5728,9 @@ function toggleLang() {
   stopReadAloud();
   applyStaticI18n();
   lastRenderKey = null; // force full re-render of current view
+  const place = window.scrollY;
   render();
+  window.scrollTo({ top: place, behavior: "instant" }); // the same page in the other language, so stay put
 }
 
 function wireHeaderMenu() {
@@ -5750,6 +5765,14 @@ function wireHeaderMenu() {
     if (navigate) item.addEventListener("click", navigate);
   });
 
+  // Phones: the two round buttons show on the home page only, so the menu opens the same panels everywhere.
+  const tools = panel.querySelector(".menu-tools");
+  tools.querySelectorAll("[data-tool]").forEach((item) => {
+    const fab = document.getElementById(item.dataset.tool);
+    item.hidden = !fab || !!fab.parentElement.hidden;
+    item.addEventListener("click", () => { setOpen(false, true); fab.click(); });
+  });
+
   panel.querySelectorAll("[data-menu-icon]").forEach((slot) => { slot.innerHTML = icon(slot.dataset.menuIcon); });
 
   const phone = window.matchMedia("(width < 760px)");
@@ -5764,7 +5787,7 @@ function wireHeaderMenu() {
     const previous = active;
     active = wanted;
     const drilled = phone.matches && !!active;
-    for (const item of list) item.inert = drilled;
+    for (const item of [...list, tools]) item.inert = drilled;
     for (const section of sections) {
       const on = section === active;
       section.control.setAttribute("aria-expanded", String(on));
@@ -5837,6 +5860,8 @@ function clearScenario() {
 }
 
 let pendingGuideSection = null;
+// The home page card a guide was opened from, and the card to go back to on the next render.
+let landingReturn = null, landingFocus = null;
 // Ask before clearing anything a person would lose (site audit 2026-10, D-ENGINEERING P3).
 function confirmStartOver() {
   const hasWork = JSON.stringify(answers) !== JSON.stringify(BLANK()) || Object.keys(progress).length > 0 || topicTicks.length > 0;
@@ -5847,11 +5872,13 @@ function setState(nextView, opts = {}, push = true) {
   pendingGuideSection = nextView === "detail" ? opts.section : null;
   if (nextView !== "results") clearScenario();
   if (nextView !== "wizard" && nextView !== "help") lifeEventNote = null;
+  if (!editingReturn || !["wizard", "help"].includes(nextView)) editBefore = null;
   view = nextView;
   if ("stepIndex" in opts) stepIndex = opts.stepIndex;
   if ("detailId" in opts) detailId = opts.detailId;
   if ("topicId" in opts) topicId = opts.topicId;
   const snap = { view, stepIndex, detailId, topicId };
+  if (editingReturn && view === "wizard") snap.editing = true;
   if (opts.fromStep != null) snap.fromStep = opts.fromStep;
   if (push) history.pushState(snap, "");
   else history.replaceState(snap, "");
@@ -5872,7 +5899,11 @@ window.addEventListener("popstate", (e) => {
   } else {
     view = "landing";
   }
-  editingReturn = false;
+  // Forward into a question opened from the results: it is still an edit, with Cancel and Done.
+  editingReturn = !!s?.editing && view === "wizard";
+  // Cancel still means the answers from before the edit began, even after Back and Forward.
+  if (editingReturn) editBefore ||= { answers: cloneAnswers(), confirmedFacts };
+  if (view === "landing") { landingFocus = s?.from || null; landingReturn = null; }
   guardRoute();
   notifyStateChange("browser-history");
   render();
@@ -5931,6 +5962,21 @@ function renderSafely(fn, label) {
   }
 }
 
+/* A new page: its title, a spoken announcement, and focus on its heading. */
+function announcePage() {
+  const appEl = document.getElementById("app");
+  const heading = appEl && appEl.querySelector("h1, h2");
+  const label = (heading && heading.textContent ? heading.textContent : "AbilityFinder").replace(/\s+/g, " ").trim();
+  document.title = label === "AbilityFinder" ? "AbilityFinder" : `${label} · AbilityFinder`;
+  const live = document.getElementById("routeLive");
+  if (live) live.textContent = label;
+  const focusTarget = document.getElementById("wizard-question") || heading;
+  // Move focus on route CHANGES only, not the initial page load, so the skip
+  // link stays the first focusable element on load (reconciles A11Y-02 + A11Y-03).
+  if (focusTarget && hasRenderedView) { focusTarget.tabIndex = -1; focusTarget.focus({ preventScroll: true }); }
+  hasRenderedView = true;
+}
+
 let packRenderRevision = 0;
 function render() {
   const revision = ++packRenderRevision;
@@ -5956,6 +6002,8 @@ function render() {
       console.error("program data did not load:", error);
       document.getElementById("app").innerHTML = `<section class="card render-error"><h1>${t("load.title")}</h1><p>${t("load.body")}</p>
         <div class="re-actions"><button class="btn btn-primary" id="reRetry" type="button">${t("load.retry")}</button></div></section>`;
+      lastRenderKey = null; // trying again is a new page, so it gets its own heading and focus
+      announcePage();
       document.getElementById("reRetry")?.addEventListener("click", () => render());
       document.getElementById("reReset")?.addEventListener("click", () => {
         answers = BLANK(); confirmedFacts = {}; progress = {}; progressDates = {}; progressLog = {}; renewals = {}; topicTicks = []; clearLetterDraft(); stepIndex = 0; detailId = null;
@@ -6089,19 +6137,11 @@ function render() {
     stopReadAloud(); // don't keep narrating an old page
     window.scrollTo(0, 0);
   }
-  if (!samePage) {
-    const appEl = document.getElementById("app");
-    const heading = appEl && appEl.querySelector("h1, h2");
-    const label = (heading && heading.textContent ? heading.textContent : "AbilityFinder").replace(/\s+/g, " ").trim();
-    document.title = label === "AbilityFinder" ? "AbilityFinder" : `${label} · AbilityFinder`;
-    const live = document.getElementById("routeLive");
-    if (live) live.textContent = label;
-    const focusTarget = document.getElementById("wizard-question") || heading;
-    // Move focus on route CHANGES only, not the initial page load, so the skip
-    // link stays the first focusable element on load (reconciles A11Y-02 + A11Y-03).
-    if (focusTarget && hasRenderedView) { focusTarget.tabIndex = -1; focusTarget.focus({ preventScroll: true }); }
-    hasRenderedView = true;
-  }
+  if (!samePage) announcePage();
+  // Back from a guide opened on the home page: return to its card, not the top.
+  const card = landingFocus && view === "landing" && app.querySelector(`[data-start-guide="${landingFocus}"]`);
+  landingFocus = null;
+  if (card) { card.scrollIntoView({ block: "center", behavior: "instant" }); card.focus({ preventScroll: true }); }
   // Error-card recovery actions, wired here so they work from any view.
   // Recovery actions are wired here, not inline, so the self-only script CSP
   // never has to allow inline event handlers.
@@ -6178,13 +6218,13 @@ let v2RibbonStop = null;
 let v2RibbonHost = null;
 let v2RibbonToken = 0;
 let v2LastView = null;
-const v2GL = new WeakMap(); // canvas -> { gl, program } so a re-used canvas keeps its context
+const v2GL = new WeakMap(); // canvas -> { gl, kit } so a re-used canvas keeps its context
 function v2Enhance(currentView, app) {
   document.documentElement.classList.toggle("motion", v2MotionAllowed());
   // Each render replaces the page, so observers and listeners from the previous one are released first.
   v2Observers.forEach((io) => io.disconnect()); v2Observers.clear();
   if (v2TocCleanup) { v2TocCleanup(); v2TocCleanup = null; }
-  if (currentView !== "landing") v2StageResume = {};
+  if (currentView !== "landing") { v2DemoResume = null; v2StageResume = {}; }
   if (currentView !== "landing") { v2RibbonToken++; if (v2RibbonStop) { v2RibbonStop(); v2RibbonStop = null; } }
   // The entrance plays only when the view changes; same-view re-renders (a toggle, an answer) stay still.
   if (currentView !== v2LastView && v2MotionAllowed()) { app.classList.remove("v2-route-in"); void app.offsetWidth; app.classList.add("v2-route-in"); }
@@ -6286,7 +6326,12 @@ function v2Landing(app) {
   }));
   v2ExploreWire(app);
   app.querySelectorAll(".v2-feat").forEach(v2Stage);
-  app.querySelectorAll("[data-start-guide]").forEach((el) => el.addEventListener("click", () => { detailFrom = "landing"; setState("detail", { detailId: el.dataset.startGuide }); }));
+  const compare = app.querySelector(".v2-compare");
+  if (compare) v2Demo(compare);
+  app.querySelectorAll("[data-start-guide]").forEach((el) => el.addEventListener("click", () => { detailFrom = "landing"; landingReturn = el.dataset.startGuide;
+    // The home page entry remembers its own card, so Back always finds the right one.
+    history.replaceState({ view, stepIndex, detailId, topicId, ...history.state, from: landingReturn }, "");
+    setState("detail", { detailId: landingReturn }); }));
   v2CatsWire(app);
 }
 const v2Observers = new Set(); // disconnected when the landing page is left, so detached sections are released
@@ -6302,56 +6347,90 @@ function v2Ribbon(canvas, still) {
   const gl = cached ? cached.gl : canvas.getContext("webgl", { antialias: false });
   if (!gl) return null;
   const vs = "attribute vec2 p; void main(){ gl_Position = vec4(p,0.,1.); }";
-  const fs = `precision highp float; uniform vec2 r; uniform float t; uniform float light;
+  const head = "precision highp float; uniform vec2 r; uniform float t;";
+  // First pass: where each of the 34 lines sits in each column. The height depends only on the
+  // column, so it is worked out once per column (one small strip) instead of once per pixel.
+  const lines = `${head}
   vec3 hash3(vec2 p){ vec3 q = vec3(dot(p,vec2(127.1,311.7)), dot(p,vec2(269.5,183.3)), dot(p,vec2(419.2,371.9))); return fract(sin(q)*43758.5453); }
   float noise(vec2 p){ vec2 i=floor(p), f=fract(p); vec2 u=f*f*(3.-2.*f);
     float a=dot(hash3(i).xy-.5, f), b=dot(hash3(i+vec2(1,0)).xy-.5, f-vec2(1,0)), c=dot(hash3(i+vec2(0,1)).xy-.5, f-vec2(0,1)), d=dot(hash3(i+vec2(1,1)).xy-.5, f-vec2(1,1));
     return mix(mix(a,b,u.x), mix(c,d,u.x), u.y); }
   float fbm(vec2 p){ float v=0., a=.5; for(int i=0;i<5;i++){ v+=a*noise(p); p*=2.03; a*=.5; } return v; }
+  void main(){
+    vec2 uv = gl_FragCoord.xy / r.xy; float x = r.x > r.y ? uv.x * (r.x / r.y) : uv.x * 1.6;
+    float fi = floor(gl_FragCoord.y) / 33., tt = t * .16;
+    float y = .62 + (x - .75) * .95 + .16 * sin(x * 2.1 + fi * 2.6 + tt) + .07 * sin(x * 4.3 - fi * 5.0 + tt * 1.7) + .12 * fbm(vec2(x * .8 + fi * .6, tt * .35)) + (fi - .5) * .62;
+    vec3 e = fract(clamp((y + 4.) / 16., 0., .9999) * vec3(1., 255., 65025.));
+    gl_FragColor = vec4(e - e.yzz * vec3(1. / 255., 1. / 255., 0.), 1.);
+  }`;
+  // Second pass: the glow around those lines.
+  const fs = `${head} uniform sampler2D ys;
   vec3 pal(float x){ vec3 a=vec3(.43,.37,.96), b=vec3(.33,.55,1.), c=vec3(.23,.84,.77), d=vec3(.98,.74,.36), e=vec3(.96,.45,.72); x=fract(x);
     if(x<.25) return mix(a,b,x*4.); if(x<.5) return mix(b,c,(x-.25)*4.); if(x<.75) return mix(c,d,(x-.5)*4.); return mix(d,e,(x-.75)*4.); }
   void main(){
     vec2 uv = gl_FragCoord.xy / r.xy; vec2 p = uv; p.x *= r.x / r.y;
     vec2 P = r.x > r.y ? p : vec2(uv.x * 1.6, uv.y * .9 + .12);
+    float fade = r.x > r.y ? smoothstep(.46, .80, uv.x) : .45 * smoothstep(-.3, 1.0, uv.x);
+    if (fade <= 0.) { gl_FragColor = vec4(0.); return; } // the side behind the headline stays empty
     float tt = t * .16; vec3 col = vec3(0.);
     for (int i = 0; i < 34; i++) {
       float fi = float(i) / 33.; float x = P.x;
-      float y = .62 + (x - .75) * .95 + .16 * sin(x * 2.1 + fi * 2.6 + tt) + .07 * sin(x * 4.3 - fi * 5.0 + tt * 1.7) + .12 * fbm(vec2(x * .8 + fi * .6, tt * .35)) + (fi - .5) * .62;
+      float y = dot(texture2D(ys, vec2(uv.x, (float(i) + .5) / 34.)).rgb, vec3(1., 1. / 255., 1. / 65025.)) * 16. - 4.;
       float dd = abs(P.y - y); float w = .0022 + .007 * fi;
+      if (dd > w * 34.) continue; // too far away to add any light
       float line = exp(-dd * dd / (w * w)) * .9 + exp(-dd * dd / (w * w * 90.)) * .10;
       col += pal(fi * .85 + x * .22 + tt * .03) * line * (.22 + .40 * fi);
     }
     col = 1. - exp(-col * 1.05); col = mix(vec3(dot(col, vec3(.33))), col, 1.35);
-    col *= r.x > r.y ? smoothstep(.46, .80, uv.x) : .45 * smoothstep(-.3, 1.0, uv.x);
+    col *= fade;
     col *= 1. - smoothstep(.90, 1.0, uv.y); col *= smoothstep(.0, .18, uv.y);
     float a = clamp(max(col.r, max(col.g, col.b)) * 1.4, 0., 1.);
     gl_FragColor = vec4(col, a);
   }`;
   const sh = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return s; };
-  let pr = cached && cached.program;
-  if (!pr) {
-    pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, vs)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, fs)); gl.linkProgram(pr);
-    if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return null;
-    gl.useProgram(pr);
+  let kit = cached && cached.kit;
+  if (!kit) {
     const buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
-    const loc = gl.getAttribLocation(pr, "p"); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
-    v2GL.set(canvas, { gl, program: pr });
+    const link = (src) => {
+      const pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, vs)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, src));
+      gl.bindAttribLocation(pr, 0, "p"); gl.linkProgram(pr);
+      return gl.getProgramParameter(pr, gl.LINK_STATUS) ? { pr, r: gl.getUniformLocation(pr, "r"), t: gl.getUniformLocation(pr, "t") } : null;
+    };
+    const strip = link(lines), glow = link(fs);
+    if (!strip || !glow) return null;
+    gl.disable(gl.DITHER); // the strip holds packed numbers, so its bytes must stay exact
+    gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+    const tex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, tex);
+    for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.NEAREST], [gl.TEXTURE_MAG_FILTER, gl.NEAREST], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, v);
+    kit = { strip, glow, tex, target: gl.createFramebuffer() };
+    v2GL.set(canvas, { gl, kit });
   }
-  const uR = gl.getUniformLocation(pr, "r"), uT = gl.getUniformLocation(pr, "t");
   // Half resolution: the ribbon is soft, and this keeps phones and CPU renderers cool.
   const scale = 0.5 / Math.max(1, (window.devicePixelRatio || 1) / 2);
-  const size = () => { canvas.width = Math.max(1, Math.round(canvas.clientWidth * scale)); canvas.height = Math.max(1, Math.round(canvas.clientHeight * scale)); gl.viewport(0, 0, canvas.width, canvas.height); };
-  const draw = (ms) => { gl.uniform2f(uR, canvas.width, canvas.height); gl.uniform1f(uT, ms / 1000 + 40); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); };
+  const size = () => {
+    canvas.width = Math.max(1, Math.round(canvas.clientWidth * scale)); canvas.height = Math.max(1, Math.round(canvas.clientHeight * scale));
+    gl.bindTexture(gl.TEXTURE_2D, kit.tex); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, canvas.width, 34, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, kit.target); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, kit.tex, 0);
+  };
+  const pass = (part, target, height, ms) => {
+    gl.bindFramebuffer(gl.FRAMEBUFFER, target); gl.viewport(0, 0, canvas.width, height); gl.useProgram(part.pr);
+    gl.uniform2f(part.r, canvas.width, canvas.height); gl.uniform1f(part.t, ms / 1000 + 40); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+  };
+  const draw = (ms) => {
+    gl.bindTexture(gl.TEXTURE_2D, null); pass(kit.strip, kit.target, 34, ms);
+    gl.bindTexture(gl.TEXTURE_2D, kit.tex); pass(kit.glow, null, canvas.height, ms);
+  };
   size();
   const onResize = () => { size(); draw(performance.now()); };
   window.addEventListener("resize", onResize);
-  let raf = 0, alive = true;
-  let last = 0;
-  const loop = (ms) => { if (!alive) return; if (ms - last > 32) { draw(ms); last = ms; } raf = requestAnimationFrame(loop); }; // ~30 fps
-  const onVis = () => { cancelAnimationFrame(raf); if (!document.hidden && !still && alive) raf = requestAnimationFrame(loop); };
-  if (still) draw(0); else raf = requestAnimationFrame(loop);
-  document.addEventListener("visibilitychange", onVis);
-  return () => { alive = false; cancelAnimationFrame(raf); window.removeEventListener("resize", onResize); document.removeEventListener("visibilitychange", onVis); };
+  let raf = 0, alive = true, seen = true, last = 0;
+  const loop = (ms) => { if (ms - last > 32) { draw(ms); last = ms; } raf = requestAnimationFrame(loop); }; // ~30 fps
+  // Draws only while someone can see it: not in a hidden tab, and not after scrolling past it.
+  const sync = () => { cancelAnimationFrame(raf); if (alive && seen && !still && !document.hidden) raf = requestAnimationFrame(loop); };
+  const io = "IntersectionObserver" in window ? new IntersectionObserver((es) => { seen = es[es.length - 1].isIntersecting; sync(); }) : null;
+  if (still) draw(0); else { sync(); io?.observe(canvas); }
+  document.addEventListener("visibilitychange", sync);
+  return () => { alive = false; cancelAnimationFrame(raf); io?.disconnect(); window.removeEventListener("resize", onResize); document.removeEventListener("visibilitychange", sync); };
 }
 
 /* =============================================================================
@@ -6398,6 +6477,22 @@ function renderLandingV2() {
   // Each panel: one sentence for screen readers, then its session, which they skip.
   const stage = (id, panels) => `<div class="v2-stage">${panels.map(([sr, html], i) => `<div role="tabpanel" id="${id}panel${i}" aria-labelledby="${id}tab${i}"${i ? " hidden" : ""}><p class="sr-only">${t(sr)}</p>${html}</div>`).join("")}</div>`;
 
+  /* Searching on your own. The window is made up and hidden from assistive tech; the text beside
+     it says the same. It leads into "Start with one" below. */
+  const compare = `
+    <section class="v2-sec v2-compare" aria-labelledby="v2cmp-h">
+      <div class="v2-demo v2-search" data-step="0">
+        ${v2DemoBrowser()}
+        <div class="v2-search-side">
+          <h2 id="v2cmp-h">${t("prob.title")}</h2>
+          <ul class="sr-only">${[1, 2, 3, 4].map((i) => `<li>${t("prob.bad" + i)}</li>`).join("")}</ul>
+          <p class="v2-tabs-n" aria-hidden="true"><b class="js-tabs">1</b> <span class="js-tabword">${t("l2.cmpTab1")}</span></p>
+          <p class="v2-search-end">${t("l2.cmpSelfEnd")}</p>
+          ${pause}
+        </div>
+      </div>
+    </section>`;
+
   // Start with one: the tax credit leads, then the four programs that need it. Amounts come from BENEFIT_VALUES.
   const startFirst = `
     <section class="v2-sec v2-start" aria-labelledby="v2start-h">
@@ -6407,7 +6502,7 @@ function renderLandingV2() {
           <button class="btn st-go" type="button" data-start-guide="dtc">${t("st.apply")} ${icon("arrowRight")}</button></div>
         ${V2_START.map(([id, key]) => { const v = BENEFIT_VALUES[id], monthly = !!v.monthlyMax; return `<button class="st-card st-${key}" type="button" data-start-guide="${id}">
           <span class="st-name">${t(`st.${key}`)}</span> <span class="st-who">${t(`st.${key}Who`)}</span>
-          <span class="st-amt"><small>${t("st.upTo")}</small> <strong>${v2Money(monthly ? v.monthlyMax : v.annualMax)}</strong> <small>${t(monthly ? "st.month" : "st.year")}</small></span>${icon("arrowRight")}
+          <span class="st-amt"><small>${t("st.upTo")}</small> <strong>${v2Money(monthly ? v.monthlyMax : v.annualMax)}</strong> <small>${t(monthly ? "st.month" : "st.year")}${v.year ? ` (${v.year})` : ""}</small></span>${icon("arrowRight")}
         </button>`; }).join("")}
       </div>
       <p class="st-note">${t("st.note")}</p>
@@ -6476,6 +6571,8 @@ function renderLandingV2() {
     </div>
 
     <section class="v2-sources" aria-label="${t("v2.sourcesLabel")}"><p>${t("v2.sources")}</p><div class="v2-marquee" aria-hidden="true"><div class="v2-track">${(() => { const d = ["canada.ca", "alberta.ca", "gov.bc.ca", "ontario.ca", "saskatchewan.ca", "gov.mb.ca", "gnb.ca", "novascotia.ca", "princeedwardisland.ca", "gov.nl.ca", "quebec.ca", "ramq.gouv.qc.ca"]; return [...d, ...d].map((x) => `<span>${x}</span>`).join(""); })()}</div></div></section>
+
+    ${compare}
 
     ${startFirst}
 
@@ -6568,13 +6665,13 @@ function v2ExploreWire(app) {
   }));
   root.querySelector("#v2ex-list").addEventListener("click", (e) => {
     const item = e.target.closest(".v2-ex-item");
-    if (item) { detailFrom = "landing"; setState("detail", { detailId: item.dataset.id }); }
+    if (item) { detailFrom = "landing"; landingReturn = null; setState("detail", { detailId: item.dataset.id }); }
   });
   root.querySelector("#v2ex-all").addEventListener("click", () => { browseTheme = v2ExploreTheme; browseQuery = ""; navigateBrowse(); });
   v2ExploreUpdate(root);
 }
 
-/* The small sessions on the home page: one per tab of "How it works" and "Everything you need to apply".
+/* The small sessions on the home page: "searching on your own", and one per tab of "How it works" and "Everything you need to apply".
    Every site, page and post here is made up, and all of it sits inside an aria-hidden
    window with nothing focusable, so nothing in it can be reached or read out. */
 const v2Say = (key) => key.includes(".") ? key : t(`l2.${key}`); // "abilityfinder.ca" is already an address
@@ -6583,10 +6680,10 @@ const v2Ico = (kind) => `<span class="bx-ico k-${kind}">${icon(V2_ICO[kind])}</s
 const v2Page = (id, body, cls = "") => `<div class="bx-page${cls && " " + cls}" data-page="${id}"><div class="bx-body">${body}</div></div>`;
 function v2Browser(tabs, url, pages, cls = "") {
   const glyph = (d) => `<svg viewBox="0 0 16 16" aria-hidden="true"><path d="${d}"/></svg>`;
-  return `<div class="bx-win${cls && " " + cls}${tabs.length > 1 ? " has-tabs" : ""}" aria-hidden="true">
+  return `<div class="bx-win${cls && " " + cls}${tabs.length > 1 ? " has-tabs" : ""}${cls ? "" : " search-address"}" aria-hidden="true">
     <div class="bx-bar">
       <span class="bx-nav"><span class="bx-lights"><i></i><i></i><i></i></span><span class="bx-extra">${glyph("M3 2.5h10a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1ZM6 3v10")}</span>${glyph("M10 3 5 8l5 5")}${glyph("M6 3l5 5-5 5")}</span>
-      <span class="bx-addr"><span class="bx-location">${icon("lock")}<span class="bx-url">${reqEscape(url)}</span></span><span class="bx-reload">${glyph("M12.5 6a5 5 0 1 0 .4 4M13 2v4H9")}</span></span>
+      <span class="bx-addr"><span class="bx-location">${icon("lock")}${icon("search")}<span class="bx-url">${reqEscape(url)}</span></span><span class="bx-reload">${glyph("M12.5 6a5 5 0 1 0 .4 4M13 2v4H9")}</span></span>
       <span class="bx-tools"><span class="bx-extra">${glyph("M6 7H4v7h8V7h-2M8 10V2M5.5 4.5 8 2l2.5 2.5")}</span><span class="bx-new">${glyph("M8 3v10M3 8h10")}</span><span class="bx-extra">${glyph("M2 5h9v9H2zM5 5V2h9v9h-3")}</span></span>
     </div>
     ${tabs.length > 1 ? `<div class="bx-tabs">${tabs.map(([kind, name], i) => `<span class="bx-tab${i ? "" : " on"}" data-i="${i}"${i ? " hidden" : ""}><span class="bx-x">×</span><span class="bx-tab-label">${v2Ico(kind)}<span class="bx-tt">${reqEscape(name)}</span></span></span>`).join("")}</div>` : ""}
@@ -6595,6 +6692,29 @@ function v2Browser(tabs, url, pages, cls = "") {
     <span class="bx-click"></span><svg class="bx-ptr" viewBox="0 0 16 22" aria-hidden="true"><path d="M1 1v16.500l4-3.800 2.700 6.300 3-1.300-2.700-6.200h5.600z"/></svg>
   </div>`;
 }
+const V2_DEMO_TAB_ICONS = ["s", "m", "s", "f", "r", "m", "p", "s", "h", "f", "r", "s"];
+const V2_DEMO_TAB_NAMES = ["cmpNewTab", "cmpSiteManual", "cmpNewTab", "cmpSiteForum", "cmpSiteReg", "cmpSiteManual", "cmpSiteForm", "cmpQuery", "cmpSiteHelp", "cmpSiteForum", "cmpSiteReg", "cmpQuery2"];
+function v2DemoBrowser() {
+  const tx = v2Say;
+  const home = (id, key) => v2Page(id, `<p class="bx-logo">${tx("cmpSearchName")}</p>
+    <div class="bx-box">${icon("search")}<span class="bx-typed"><span class="js-type" data-key="${key}"></span><i class="v2-caret"></i></span></div>
+    <ul class="bx-sugs">${[0, 1, 2, 3, 4].map((i) => `<li class="bx-sug bx-sug${i}">${icon("search")}<span>${tx("cmpSug" + i)}</span></li>`).join("")}</ul>
+    <span class="bx-go">${tx("cmpSearchName")}</span>`, "bx-home");
+  const result = (kind, site, crumb, title, snip, extra) => `<div class="bx-r ${extra || ""}"><p class="bx-site">${v2Ico(kind)}<span><span>${tx(site)}</span><small>${tx(crumb)}</small></span></p>
+    ${extra === "ad" ? `<p class="bx-ad">${tx("cmpSponsored")}</p>` : ""}<p class="bx-title">${tx(title)}</p><p class="bx-snip">${tx(snip)}</p></div>`;
+  const ad = result("p", "cmpSiteAd", "cmpCrumbAd", "cmpAdTitle", "cmpAdSnip", "ad");
+  const manual = result("m", "cmpSiteManual", "cmpCrumbManual", "cmpManTitle", "cmpManSnip", "r-manual");
+  const reg = result("r", "cmpSiteReg", "cmpCrumbReg", "cmpRegTitle", "cmpRegSnip");
+  const forum = result("f", "cmpSiteForum", "cmpCrumbForum", "cmpForTitle", "cmpForSnip", "r-forum");
+  const para = (key) => `<p>${tx(key)}</p>`;
+  const doc = v2Page("doc", `<p class="bx-docpath">${tx("cmpCrumbManual")} · PDF</p><p class="bx-h">${tx("cmpDocH1")}</p>${["cmpDoc1", "cmpDoc2", "cmpDoc3"].map(para).join("")}<p class="bx-h">${tx("cmpDocH2")}</p>${["cmpDoc4", "cmpDoc5", "cmpDoc6"].map(para).join("")}<p class="bx-h">${tx("cmpDocH3")}</p>${["cmpDoc7", "cmpDoc8", "cmpDoc1", "cmpDoc5"].map(para).join("")}`, "bx-doc");
+  const post = (who, when, body, cls) => `<div class="bx-post ${cls || ""}"><p class="bx-who"><b>${tx(who)}</b><small>${tx(when)}</small></p><p>${tx(body)}</p></div>`;
+  const thread = v2Page("forum", `<p class="bx-h">${tx("cmpForTitle")}</p>${post("cmpWho1", "cmpWhen1", "cmpPost1")}${post("cmpWho2", "cmpWhen2", "cmpPost2", "reply")}${post("cmpWho3", "cmpWhen3", "cmpPost3", "reply")}`, "bx-forum");
+  return v2Browser(V2_DEMO_TAB_NAMES.map((name, i) => [V2_DEMO_TAB_ICONS[i], tx(name)]), tx("cmpAddr"),
+    home("home1", "cmpQuery") + v2Page("res1", ad + manual + reg + forum) + doc + home("home2", "cmpQuery2") + v2Page("res2", forum + reg + ad + manual) + thread);
+}
+
+/* AbilityFinder's own pages in the demos, drawn like the real wizard, list and guide. */
 function v2AfBrowser(pages, second) {
   const head = `<div class="bx-app"><span>${icon("compass")}AbilityFinder</span><span class="v2-ex-tag">${t("l2.example")}</span></div>`;
   return v2Browser([["a", "AbilityFinder"], ...(second ? [["h", second]] : [])], "abilityfinder.ca", head + pages, "af");
@@ -6644,13 +6764,29 @@ function v2FeatDemos() {
 
 /* The timelines. One row per scene, played in order; every time is in milliseconds from
    the start of its scene.
-   page: which page shows · tabs: tabs drawn (the newest is in front; 1 if absent) · url: address bar · load: loading time
+   page: which page shows · tabs: tabs drawn (the newest is in front; 1 if absent) · pile: tabs
+   open one by one · url: address bar · load: loading time · type: the query being typed
    move: pointer stops [ms, target]: a selector in the page, "page|selector" for another page,
    "+" or [x, y] as fractions of the window · scroll: [ms, pixels, selector (to its top) or
    "fit selector" (just far enough to show all of it)]
    click: time or times, each on the stop the pointer rests at · hover: when the last one lights up
    do: [ms, selector, change] with change "class", "-class" or "=n/m" for a ready count; it stays */
+const V2_DEMO_SCENES = [
+  { id: "home", ms: 3100, page: "home1", tabs: 1, url: "cmpAddr", type: { key: "cmpQuery", from: 300, to: 2250 }, move: [[0, [0.86, 0.9]], [2200, [0.86, 0.9]], [2900, ".bx-sug0 span"]], click: 2950 },
+  { id: "results", ms: 2900, page: "res1", tabs: 1, url: "cmpQuery", load: 600, scroll: [[0, 0], [1100, 0], [1900, 56]], move: [[0, [0.5, 0.5]], [1900, [0.5, 0.5]], [2500, ".r-manual .bx-title"]], hover: 2450, click: 2750 },
+  { id: "manual", ms: 3000, page: "doc", tabs: 2, url: "cmpUrlManual", slide: true, load: 400, scroll: [[0, 0], [700, 0], [1500, 120], [2000, 120], [2800, 270]], move: [[0, [0.82, 0.62]], [2400, [0.82, 0.62]], [2900, "+"]], click: 2950 },
+  { id: "search-again", ms: 1700, page: "home2", tabs: 3, url: "cmpAddr", slide: true, type: { key: "cmpQuery2", from: 150, to: 1150 }, move: [[0, "+"], [800, "+"], [1450, ".bx-sug4 span"]], click: 1550 },
+  { id: "results-again", ms: 1500, page: "res2", tabs: 3, url: "cmpQuery2", load: 350, move: [[0, "home2|.bx-sug4 span"], [950, ".r-forum .bx-title"]], hover: 900, click: 1250 },
+  { id: "forum", ms: 1900, page: "forum", tabs: 4, url: "cmpUrlForum", slide: true, load: 300, scroll: [[0, 0], [800, 0], [1600, 90]], move: [[0, [0.7, 0.55]], [1900, [0.9, 0.12]]] },
+  { id: "pile-manual", ms: 600, page: "doc", tabs: 6, pile: true, url: "cmpUrlManual", slide: true, move: [[0, [0.9, 0.12]]] },
+  { id: "pile-results", ms: 600, page: "res1", tabs: 8, pile: true, url: "cmpQuery", slide: true, move: [[0, [0.9, 0.12]]] },
+  { id: "pile-forum", ms: 600, page: "forum", tabs: 10, pile: true, url: "cmpUrlForum", slide: true, move: [[0, [0.9, 0.12]]] },
+  { id: "stuck", ms: 1500, page: "res2", tabs: 12, pile: true, url: "cmpQuery2", move: [[0, [0.9, 0.12]], [900, [0.9, 0.82]]] },
+];
 const v2Length = (scenes) => scenes.reduce((sum, s) => sum + s.ms, 0);
+const V2_DEMO_END = v2Length(V2_DEMO_SCENES);
+// When the tab count and the closing line change colour (data-step 1 to 4).
+const V2_DEMO_STEPS = [2500, 5600, 14100, 16000];
 const V2_HOW_SCENES = [
   [{ id: "who", ms: 2500, page: "who", move: [[0, [0.82, 0.86]], [450, [0.82, 0.86]], [1100, ".js-pick"]], click: 1200, do: [[1220, ".js-pick", "pick"], [1700, ".bx-prog", "on"]] },
     { id: "age", ms: 3000, page: "age", move: [[0, "who|.js-pick"], [600, "who|.js-pick"], [1200, ".js-pick"], [1700, ".js-pick"], [2300, ".js-next"]], click: [1300, 2400], do: [[1320, ".js-pick", "pick"], [2500, ".bx-prog", "on"]] }],
@@ -6669,15 +6805,25 @@ const V2_FEAT_SCENES = [
 ];
 
 const v2Ease = (k) => k <= 0 ? 0 : k >= 1 ? 1 : k < 0.5 ? 2 * k * k : 1 - 2 * (1 - k) * (1 - k);
+// Uneven, like a person typing: the share of the time each character takes.
+const V2_PACE = [1, 0.7, 1.5, 0.8, 0.9, 1.9, 0.6, 1.1, 0.8, 1.3, 0.7];
+function v2Typed(text, k) {
+  const weights = [...text].map((c, i) => V2_PACE[i % V2_PACE.length] + (c === " " ? 0.7 : 0));
+  let left = k * weights.reduce((a, b) => a + b, 0), n = 0;
+  while (n < text.length && left >= weights[n]) left -= weights[n++];
+  return k >= 1 ? text : text.slice(0, n);
+}
+
 /* Draws one window at any moment of its timeline, from the time alone, so a pause, a
    print or a rebuild always gives the same frame. Positions are measured once and kept
    until measure() is called (resize, fonts) or a `do` step changes the layout. */
-function v2Window(win, scenes) {
+function v2Window(win, scenes, { tabName, counted } = {}) {
   const $ = (sel, root = win) => root.querySelector(sel);
   const all = (sel, root = win) => [...root.querySelectorAll(sel)];
   const view = $(".bx-view"), tabEls = all(".bx-tab"), url = $(".bx-url"), ptr = $(".bx-ptr"), ring = $(".bx-click"), bar = $(".bx-load i"), covers = all(".bx-cover");
   const pages = Object.fromEntries(all(".bx-page").map((el) => [el.dataset.page, el]));
   const end = v2Length(scenes), home = url.textContent;
+  const typing = Object.entries(pages).filter(([, el]) => $(".js-type", el));
 
   // Lasting changes: put everything back as it was, then apply all that has happened so far.
   const steps = [], first = new Map();
@@ -6756,7 +6902,7 @@ function v2Window(win, scenes) {
   all(".hover, .press").forEach((el) => el.classList.remove("hover", "press"));
   const light = (el, cls) => { el.classList.add(cls); lit.push([el, cls]); };
   const draw = (time) => {
-    lit.forEach(([el, cls]) => el.classList.remove(cls)); lit = [];
+    const before = lit; lit = []; // highlights that stay on are left alone, so a still frame costs nothing
     apply(time);
     size(); // before the tabs change, while the window has its real width
     let i = 0, ms = Math.min(time, end);
@@ -6764,13 +6910,23 @@ function v2Window(win, scenes) {
     const scene = scenes[i], prior = scenes[i - 1], finished = time >= end;
     win.dataset.scene = scene.id;
 
-    // Tabs: the newest is in front.
-    const count = scene.tabs || 1;
-    tabEls.forEach((tab, n) => { tab.hidden = n >= count; tab.classList.toggle("on", n === count - 1); });
+    // Tabs: a pile-up opens one at a time. The newest shows first, then the ones behind it.
+    const active = (scene.tabs || 1) - 1;
+    const count = scene.pile ? Math.min(scene.tabs, (prior ? prior.tabs : 1) + 1 + Math.floor(ms / 250)) : active + 1;
+    tabEls.forEach((tab, n) => {
+      tab.hidden = n !== active && n >= count - 1;
+      tab.classList.toggle("on", n === active);
+      const label = tabName && tabName(n, i), span = $(".bx-tt", tab);
+      if (label && span.textContent !== label) span.textContent = label;
+    });
+    win.classList.toggle("crowded", count > (size().inner < 420 ? 2 : 4));
+    if (counted) counted(count);
 
     // Address bar, loading line, pages.
     const address = scene.url ? v2Say(scene.url) : home;
     if (url.textContent !== address) url.textContent = address;
+    win.classList.toggle("search-address", scene.url === "cmpAddr" || !!scene.url?.startsWith("cmpQuery"));
+    url.classList.toggle("empty", scene.url === "cmpAddr");
     const loading = scene.load && ms < scene.load;
     bar.style.opacity = loading ? "1" : "0";
     bar.style.transform = `scaleX(${loading ? 0.15 + 0.85 * v2Ease(ms / scene.load) : 0})`;
@@ -6778,6 +6934,20 @@ function v2Window(win, scenes) {
     const waiting = i && !finished && scene.load && !scene.slide && ms < scene.load * 0.5;
     const up = waiting ? prior.page : scene.page;
     const arrived = finished || !i ? 1 : Math.min(1, Math.max(0, (ms - (scene.load ? scene.load * 0.5 : 0)) / 200));
+
+    // Typing and suggestions.
+    for (const [name, page] of typing) {
+      const out = $(".js-type", page), full = v2Say(out.dataset.key);
+      const own = scenes.findIndex((s) => s.page === name), spec = scenes[own].type;
+      const value = i > own ? full : i < own ? "" : v2Typed(full, (ms - spec.from) / (spec.to - spec.from));
+      if (out.textContent !== value) out.textContent = value;
+      let listed = 0;
+      all(".bx-sug", page).forEach((li) => {
+        const match = value.length > 2 && listed < 4 && li.textContent.trim().toLowerCase().startsWith(value.toLowerCase());
+        li.hidden = !match; if (match) listed++;
+      });
+      page.classList.toggle("suggesting", listed > 0);
+    }
 
     // Read every position first, then write, so a frame never forces a second layout.
     const scroll = scrollAt(scene, ms), behind = prior ? scrollAt(prior, prior.ms).y : 0;
@@ -6835,6 +7005,7 @@ function v2Window(win, scenes) {
       light(on, "hover");
       if (ms >= c && ms - c < 250) light(on, "press");
     });
+    before.forEach(([el, cls]) => { if (!lit.some(([e, c]) => e === el && c === cls)) el.classList.remove(cls); });
   };
   return { draw, end, measure() { kept = new Map(); shown = ""; } };
 }
@@ -6909,6 +7080,30 @@ function v2Player({ section, box, end, rest = 300, draw, measure, next, wait, sa
     io.observe(box);
   } else { seen = true; sync(); }
   return player;
+}
+
+/* "Searching on your own": one window, and beside it the number of tabs it has open. */
+let v2DemoResume = null;
+function v2Demo(section) {
+  const demo = section.querySelector(".v2-demo"), tabs = demo.querySelector(".js-tabs"), word = demo.querySelector(".js-tabword");
+  const own = v2Window(demo.querySelector(".bx-win"), V2_DEMO_SCENES, {
+    tabName: (n, i) => v2Say(n === 0 && i > 0 ? "cmpQuery" : n === 2 && i > 3 ? "cmpQuery2" : V2_DEMO_TAB_NAMES[n]),
+    counted(count) {
+      const noun = v2Say(count === 1 ? "cmpTab1" : "cmpTabs");
+      if (tabs.textContent !== String(count)) tabs.textContent = count;
+      if (word.textContent !== noun) word.textContent = noun;
+    },
+  });
+  v2Player({
+    section, box: demo, end: () => V2_DEMO_END, saved: v2DemoResume, save: (state) => { v2DemoResume = state; },
+    measure() { own.measure(); },
+    draw(time) {
+      own.draw(time);
+      const step = V2_DEMO_STEPS.filter((at) => time >= at).length;
+      demo.dataset.step = step; demo.dataset.scene = demo.querySelector(".bx-win").dataset.scene;
+      V2_DEMO_STEPS.forEach((_, k) => demo.classList.toggle(`s${k + 1}`, step > k));
+    },
+  });
 }
 
 /* Tabs with a session in each panel. The scene, the tab's progress bar and Pause share one
@@ -9356,7 +9551,7 @@ function renderStep(step) {
             : answers[step.key] === o.value;
         const inputId = `wizard-option-${stepIndex}-${optionIndex}`;
         return `
-        <input class="wizard-choice sr-only" id="${inputId}"
+        <div class="opt-wrap"><input class="wizard-choice sr-only" id="${inputId}"
           type="${step.type === "multi" ? "checkbox" : "radio"}"
           name="wizard-${step.key}" data-value='${JSON.stringify(o.value)}'
           ${selected ? "checked" : ""}>
@@ -9364,7 +9559,7 @@ function renderStep(step) {
           ${o.icon ? icon(o.icon) : ""}
           <span class="label">${optionText(step, o)}${o.sub ? `<span class="sub">${o.sub}</span>` : ""}</span>
           <span class="tick" aria-hidden="true"></span>
-        </label>`;
+        </label></div>`;
       })
       .join("");
     // Design v2: long lists (the disability list has 12) sit in two columns on wide screens.
@@ -9405,13 +9600,13 @@ function renderStep(step) {
           <span class="sn-go">${icon("arrowRight")}</span>
         </button>` : ""}
       ${controlHtml}
-      <div class="nav-row">
-        <button class="btn btn-ghost" id="back">${editingReturn ? t("wiz.cancel") : isFirst ? t("wiz.exit") : t("wiz.back")}</button>
-        <button class="btn btn-primary" id="next" ${nextDisabled ? "disabled" : ""}>
-          ${editingReturn ? t("wiz.done") : step.type === "multi" ? t("wiz.continue") : t("wiz.next")}
-        </button>
-      </div>
     </div>
+    <div class="nav-row"><div class="nav-row-in">
+      <button class="btn btn-ghost" id="back">${editingReturn ? t("wiz.cancel") : isFirst ? t("wiz.exit") : t("wiz.back")}</button>
+      <button class="btn btn-primary" id="next" ${nextDisabled ? "disabled" : ""}>
+        ${editingReturn ? t("wiz.done") : step.type === "multi" ? t("wiz.continue") : t("wiz.next")}
+      </button>
+    </div></div>
     <aside class="wizard-aside">
       ${isDesignV2() ? v2StepRail(steps) : ""}
       <div class="aside-card">
@@ -9533,6 +9728,10 @@ function wireStep(step) {
       });
       target.addEventListener("pointercancel", () => { pointerIntentUntil = 0; });
     });
+    // Safari does not always scroll a tabbed-to answer out from under the top or bottom bar.
+    choice.addEventListener("focus", () => {
+      if (choice.matches(":focus-visible")) label.scrollIntoView({ block: "nearest", behavior: "instant" });
+    });
     choice.addEventListener("keydown", (event) => {
       // A pointer press that never clicked must not turn later keyboard input
       // into an auto-advance, even while the intent window is still open.
@@ -9605,7 +9804,7 @@ function toggleMulti(step, value) {
 }
 
 function finishEdit() {
-  editingReturn = false;
+  editingReturn = false; editBefore = null;
   if (!wizardDone()) {
     const firstMissing = visibleSteps().findIndex((step) => !stepAnswered(step));
     setState("wizard", { stepIndex: Math.max(0, firstMissing) });
@@ -9620,7 +9819,13 @@ function goNext() {
   else setState("wizard", { stepIndex: stepIndex + 1, fromStep: stepIndex });
 }
 function goBack() {
-  if (editingReturn) return finishEdit();
+  if (editingReturn) {
+    if (editBefore) {
+      answers = editBefore.answers; confirmedFacts = editBefore.confirmedFacts;
+      notifyStateChange("wizard-answer");
+    }
+    return finishEdit();
+  }
   // The browser's Back button and this one share the same history entries.
   if (stepIndex > 0 && history.state?.view === "wizard" && history.state.fromStep === stepIndex - 1) history.back();
   else if (stepIndex === 0) setState("landing", {}, false);
@@ -9855,20 +10060,31 @@ function renderPaused(items, print = false) {
 /* G0: programs the person says they already get. One line each. */
 function renderAlreadyGet(items) {
   if (!items.length) return "";
-  return `<section class="result-group result-group-have" aria-labelledby="g0-title" lang="en">
+  return `<section class="result-group result-group-have" aria-labelledby="g0-title">
     <h2 class="result-group-h" id="g0-title">${t("grp.g0")} (${items.length})</h2>
     <p class="result-group-sub">${t("grp.g0Sub")}</p>
-    <ul class="compact-rows">${items.map((e) => `<li class="compact-row" data-result-group="g0" data-id="${reqEscape(e.b.id)}"><b class="cr-name"${recLang(e.b) !== "en" ? ` lang="${recLang(e.b)}"` : ""}>${reqEscape(e.b.name)}</b> — <span class="cr-have">${t("grp.g0Tag")}</span> · ${guideLink(e.b)}${statusBadge(e.b)}</li>`).join("")}</ul>
+    <ul class="compact-rows">${items.map((e) => `<li class="compact-row" data-result-group="g0" data-id="${reqEscape(e.b.id)}"><b class="cr-name"${recAttr(e.b)}>${reqEscape(e.b.name)}</b> — <span class="cr-have">${t("grp.g0Tag")}</span> · ${guideLink(e.b)}${statusBadge(e.b)}</li>`).join("")}</ul>
   </section>`;
 }
 
-/* G2: one line each — "If [situation]: [program] — Read the guide". */
+/* G2: one card per situation we did not ask about, so programs that share one sit together.
+   Each program is one large link to its guide. */
 function renderOtherPrograms(items) {
   if (!items.length) return "";
-  return `<section class="result-group result-group-other" aria-labelledby="g2-title" lang="en">
+  const bySituation = new Map();
+  items.forEach((e) => { const key = LANG === "fr" ? e.situationFr : e.situation; bySituation.set(key, [...(bySituation.get(key) || []), e.b]); });
+  const program = (b) => `<li data-result-group="g2" data-id="${reqEscape(b.id)}">
+        <a class="os-prog js-guide-link" href="/guides/${reqEscape(guideSlug(b))}" data-id="${reqEscape(b.id)}">
+          <span class="os-tags">${typeBadge(b)} ${levelBadge(b)}</span>
+          <b class="cr-name"${recAttr(b)}>${reqEscape(b.name)}</b>
+          <span class="os-go">${t("grp.readGuide")}${icon("arrowRight")}</span>
+        </a>${statusBadge(b)}</li>`;
+  return `<section class="result-group result-group-other" aria-labelledby="g2-title">
     <h2 class="result-group-h" id="g2-title">${t("grp.g2")} (${items.length})</h2>
     <p class="result-group-sub">${t("grp.g2Sub")}</p>
-    <ul class="compact-rows">${items.map((e) => `<li class="compact-row" data-result-group="g2" data-id="${reqEscape(e.b.id)}"><span class="cr-if">If ${reqEscape(e.situation)}:</span> <b class="cr-name"${recLang(e.b) !== "en" ? ` lang="${recLang(e.b)}"` : ""}>${reqEscape(e.b.name)}</b> — ${guideLink(e.b)}${statusBadge(e.b)}</li>`).join("")}</ul>
+    <ul class="os-grid">${[...bySituation].map(([situation, programs]) => `<li class="os-card">
+      <h3 class="os-if">${LANG === "fr" ? "Si" : "If"} ${reqEscape(situation)}</h3>
+      <ul class="os-list">${programs.map(program).join("")}</ul></li>`).join("")}</ul>
   </section>`;
 }
 
@@ -9888,10 +10104,10 @@ function renderNotNow(items) {
     const startRecord = start && BENEFITS.find((b) => b.id === start);
     return `<div class="later-reason" data-later-reason="${reason}">
       <p class="later-why"><b>${head}</b>${startRecord ? ` — ${guideLink(startRecord, link)}` : ""}</p>
-      <ul class="compact-rows">${rows.map((e) => `<li class="compact-row" data-result-group="g3" data-id="${reqEscape(e.b.id)}"><b class="cr-name"${recLang(e.b) !== "en" ? ` lang="${recLang(e.b)}"` : ""}>${reqEscape(e.b.name)}</b> — ${guideLink(e.b)}${statusBadge(e.b)}</li>`).join("")}</ul>
+      <ul class="compact-rows">${rows.map((e) => `<li class="compact-row" data-result-group="g3" data-id="${reqEscape(e.b.id)}"><b class="cr-name"${recAttr(e.b)}>${reqEscape(e.b.name)}</b> — ${guideLink(e.b)}${statusBadge(e.b)}</li>`).join("")}</ul>
     </div>`;
   }).join("");
-  return `<details class="result-group result-group-later" lang="en">
+  return `<details class="result-group result-group-later">
     <summary><h2 class="result-group-h" id="g3-title">${t("grp.g3")} (${items.length})</h2></summary>
     <p class="result-group-sub">${t("grp.g3Sub")}</p>
     ${sections}
@@ -10053,6 +10269,7 @@ function renderResults() {
   ${renderMoneyBand(ready, almost)}
   <div class="results-tools">
     <button class="tool-btn" id="printList">${icon("print")}${t("res.print")}</button>
+    <button class="tool-btn" id="changeAnswers">${icon("list")}${t("res.changeAnswers")}</button>
     ${groups.g1.length ? `<div class="group-toggle" role="group" aria-label="Show programs to check"${enOnly()}>
       <button class="gt-btn ${groupMode === "priority" ? "on" : ""}" data-group="priority" aria-pressed="${groupMode === "priority"}">${icon("list")}${t("res.byAnswers")}</button>
       <button class="gt-btn ${groupMode === "category" ? "on" : ""}" data-group="category" aria-pressed="${groupMode === "category"}">${icon("grid")}${t("res.byCategory")}</button>
@@ -10060,7 +10277,7 @@ function renderResults() {
   </div>
   ${trackerSummary(matched)}
   <p class="results-privacy">${icon("lock")}<span>${t("res.privacyLine")}</span></p>
-  ${renderAnswerChips()}
+  ${skippedAnswersLine()}
   ${localCoverageNote()}
   ${renderPrintActionPlan(groups.g1, groups.paused)}`;
 
@@ -10089,6 +10306,7 @@ function renderResults() {
 
   html += renderSupportsArea();
   html += renderHelpDirectory();
+  html += renderAnswerChips();
   html += `<button class="btn btn-ghost restart" id="restart">${t("restart")}</button>`;
   html += renderLimitsPanel(groups.g2.length > 0);
   html += `<p class="disclaimer">${t("disclaimer")}</p>`;
@@ -10345,25 +10563,45 @@ function groupTitle(kind, ic, text, count) {
 /* Program type says what a result actually is. This avoids presenting a tax
    credit, funded service, transit pass and charitable fund as the same thing. */
 const PROGRAM_TYPES = [
-  { key: "income", label: "Income benefits", badge: "Income benefit", icon: "money" },
-  { key: "tax", label: "Tax credits", badge: "Tax credit", icon: "check" },
-  { key: "grant", label: "Government grants & bursaries", badge: "Government grant/bursary", icon: "education" },
-  { key: "service", label: "Funded services & supports", badge: "Funded service/support", icon: "family" },
-  { key: "health", label: "Health & equipment coverage", badge: "Health/equipment coverage", icon: "health" },
-  { key: "discount", label: "Discounts, passes & permits", badge: "Discount/pass/permit", icon: "transit" },
-  { key: "savings", label: "Savings plans", badge: "Savings plan", icon: "key" },
+  { key: "income", label: "Income benefits", badge: "Income benefit", fr: ["Prestations de revenu", "Prestation de revenu"], icon: "money" },
+  { key: "tax", label: "Tax credits & deductions", badge: "Tax credit/deduction", fr: ["Crédits et déductions d’impôt", "Crédit ou déduction d’impôt"], icon: "check" },
+  { key: "grant", label: "Government grants & bursaries", badge: "Government grant/bursary", fr: ["Subventions et bourses publiques", "Subvention ou bourse publique"], icon: "education" },
+  { key: "service", label: "Funded services & supports", badge: "Funded service/support", fr: ["Services et soutiens financés", "Service ou soutien financé"], icon: "family" },
+  { key: "health", label: "Health & equipment coverage", badge: "Health/equipment coverage", fr: ["Santé et équipement couverts", "Santé ou équipement couvert"], icon: "health" },
+  { key: "discount", label: "Discounts, passes & permits", badge: "Discount/pass/permit", fr: ["Rabais, laissez-passer et permis", "Rabais, laissez-passer ou permis"], icon: "transit" },
+  { key: "loan", label: "Loans & loan forgiveness", badge: "Loan/loan forgiveness", fr: ["Prêts et remises de prêt", "Prêt ou remise de prêt"], icon: "scale" },
+  { key: "savings", label: "Savings plans", badge: "Savings plan", fr: ["Régimes d’épargne", "Régime d’épargne"], icon: "key" },
 ];
+/* Programs whose category and payment kind alone would give the wrong label. */
+const TYPE_BY_ID = {
+  rdsp: "savings", "cwb-disability": "tax",
+  "on-trillium-benefit": "tax", "sk-low-income-tax-credit": "tax", "mb-primary-caregiver-tax-credit": "tax", "nb-seniors-home-renovation-credit": "tax",
+  "ns-affordable-living-tax-credit": "tax", "qc-credit-solidarite": "tax", "qc-prime-travail-adaptee": "tax", "qc-credit-personne-aidante": "tax",
+  "qc-deficience-grave-prolongee": "tax", "qc-credit-maintien-domicile": "tax",
+  "bc-autism-funding-under-6": "grant", "bc-autism-funding-6-18": "grant", "sk-autism-individualized-funding": "grant", "pe-autism-funding": "grant",
+  "ns-harp": "grant", "ns-direct-family-support-children": "grant", "ns-seniors-property-tax-rebate": "grant", "sk-active-families-benefit": "grant",
+  "qc-artistes-handicap": "grant", "qc-prets-bourses-dfm": "service", "pe-severe-permanent-disability-benefit": "loan", "ns-student-loan-forgiveness-disabilities": "loan", "ab-sharp": "loan", "qc-prestations-speciales": "grant",
+  "nb-childcare-assistance": "service", "ns-child-care-subsidy": "service", "pe-child-care-subsidy": "service", "nl-child-care-subsidy": "service",
+  "on-odsp-employment-supports": "service", "bc-pwd-designation": "service", "bc-work-able-internship": "service", "qc-supplement-loyer": "service", "qc-hlm": "service",
+  "qc-objectif-emploi": "income",
+  "sk-sail": "health", "ns-seniors-wheelchair-loan": "health", "qc-triporteurs": "health", "qc-ambulateurs": "health", "qc-tricycles": "health", "qc-aides-communication": "health",
+};
+/* Rides you book are a service. Cheaper fares, free-ride passes and cards are the discount type. */
+const RIDE_SERVICE = /paratransit|para-transit|access-(?:a-bus|transit)|accessible-transit|adaptive-transit|specialized-(?:transit|services)|mobility(?:plus|-services)|handydart|handi-(?:bus|van)|flexgo-plus|transit-plus|gova-plus|lift-plus|parabus|gobus|sunshine-bus|freedom-express|pat-and-the-elephant|transport-adapte|vegreville-transportation|cbt-link/;
 function benefitType(b) {
-  const value = BENEFIT_VALUES[b.id] || {};
+  if (TYPE_BY_ID[b.id]) return TYPE_BY_ID[b.id];
+  if (RIDE_SERVICE.test(b.id)) return "service";
+  const kind = (BENEFIT_VALUES[b.id] || {}).kind;
   const category = (b.category || "").toLowerCase();
-  if (b.id === "rdsp") return "savings";
-  if (value.kind === "taxCredit") return "tax";
-  if (value.kind === "grant") return "grant";
+  if (kind === "taxCredit") return "tax";
+  if (category === "income support") return "income";
   if (/grant|bursary/i.test(b.name || "")) return "grant";
-  if (["coverage"].includes(value.kind) || category.includes("health") || category.includes("equipment")) return "health";
-  if (["discount", "access"].includes(value.kind) || category.includes("transit") || category.includes("recreation") || category.includes("getting around")) return "discount";
-  if (value.kind === "services" || category.includes("employ") || category.includes("family") || category.includes("daily living")) return "service";
-  return "income";
+  if (kind === "coverage" || category.includes("equipment") || category.startsWith("health")) return "health";
+  if (kind === "grant") return category.startsWith("money") ? "income" : "grant";
+  if (kind === "discount" || /transit|parking|recreation|getting around|tax/.test(category)) return "discount";
+  // Getting in, getting there and parking are passes; everything else you "get access to" is a service.
+  if (kind === "access") return category === "daily living supports" && /transit|transport|access-a-bus|handi-van|bus-pass|parking|stationnement|accompagnement|id-card/.test(b.id) ? "discount" : "service";
+  return kind === "services" ? "service" : "income";
 }
 
 /* The browse directory keeps the broader topic filters people already know;
@@ -10387,7 +10625,20 @@ function benefitTheme(b) {
 }
 function benefitTypeLabel(b) {
   const type = PROGRAM_TYPES.find((entry) => entry.key === benefitType(b));
-  return type ? type.badge : "Government program";
+  if (!type) return LANG === "fr" ? "Programme public" : "Government program";
+  return LANG === "fr" ? type.fr[1] : type.badge;
+}
+/* One colour and icon per kind of program, one colour per level of government. The words always say it too. */
+function typeBadge(b) {
+  const type = PROGRAM_TYPES.find((entry) => entry.key === benefitType(b));
+  return `<span class="program-kind ${benefitType(b)}">${type ? icon(type.icon) : ""}${benefitTypeLabel(b)}</span>`;
+}
+const PROVINCE_LEVELS = new Map([["Alberta", "Alberta"], ["British Columbia", "Colombie-Britannique"], ["Manitoba", "Manitoba"], ["New Brunswick", "Nouveau-Brunswick"],
+  ["Newfoundland and Labrador", "Terre-Neuve-et-Labrador"], ["Nova Scotia", "Nouvelle-Écosse"], ["Ontario", "Ontario"], ["Prince Edward Island", "Île-du-Prince-Édouard"], ["Quebec", "Québec"], ["Saskatchewan", "Saskatchewan"]]);
+function levelBadge(b) {
+  const tone = b.level === "Federal" ? "federal" : PROVINCE_LEVELS.has(b.level) ? "provincial" : "local";
+  const name = LANG !== "fr" ? b.level : tone === "federal" ? "Fédéral" : b.level === "Your community" ? "Votre collectivité" : PROVINCE_LEVELS.get(b.level) || b.level;
+  return `<span class="tag lvl lvl-${tone}">${name}</span>`;
 }
 
 /* G1 "Programs to check": full cards, already in evidence order (ready first,
@@ -10398,12 +10649,12 @@ function renderMatchedGroups(ready, almost) {
   const g1 = [...ready, ...almost];
   if (!g1.length) return "";
   let h = `<section class="result-group result-group-main" aria-labelledby="g1-title">
-    <h2 class="result-group-h" id="g1-title"${enOnly()}>${t("grp.g1")} (${g1.length})</h2>`;
+    <h2 class="result-group-h" id="g1-title">${t("grp.g1")} (${g1.length})</h2>`;
   if (groupMode === "category") {
     h += PROGRAM_TYPES.map((th) => {
       const items = g1.filter((e) => benefitType(e.b) === th.key);
       if (!items.length) return "";
-      return groupTitle(th.key, th.icon, th.label, items.length) +
+      return groupTitle(th.key, th.icon, LANG === "fr" ? th.fr[0] : th.label, items.length) +
         `<div class="benefits-grid">${items.map((e) => benefitCard(e.b, e.r)).join("")}</div>`;
     }).join("");
   } else {
@@ -10682,13 +10933,13 @@ function reqEscape(value) {
 function reqCount(n) {
   return t(n === 1 ? "req.count.one" : "req.count.other").replace("{n}", n);
 }
-/* Requirement lists sit in lang="en" containers; a gate written in French
+/* The headings follow the page language; each requirement list is lang="en"; a gate written in French
    (Québec route gates carry lang: "fr") marks its own item. */
 function needLang(n) {
   return n && n.lang && n.lang !== "en" ? ` lang="${n.lang}"` : "";
 }
 function reqPrint(needs) {
-  return needs.length ? `<section lang="en"><h2>${t("req.heading")}</h2><ul>${needs.map(n => `<li${needLang(n)}>${reqEscape(n.text)}</li>`).join("")}</ul></section>` : "";
+  return needs.length ? `<section><h2>${t("req.heading")}</h2><ul lang="en">${needs.map(n => `<li${needLang(n)}>${reqEscape(n.text)}</li>`).join("")}</ul></section>` : "";
 }
 function renderRequirements(b, needs, surface = "detail", nextAction = null) {
   const heading = reqEscape(`req-${surface}-${b.id}`);
@@ -10700,7 +10951,7 @@ function renderRequirements(b, needs, surface = "detail", nextAction = null) {
   const direct = migrated.length === 1 && migrated[0].short === migrated[0].text;
   const action = n => n.action && !(n.action.url === nextAction?.action.url && n.action.text === nextAction?.action.text)
     ? `<a class="req-action" lang="en" href="${reqEscape(n.action.url)}" target="_blank" rel="noopener noreferrer" data-ext>${reqEscape(n.action.text)}</a>` : "";
-  return `<section class="side-next req-checks" lang="en" aria-labelledby="${heading}">
+  return `<section class="side-next req-checks" aria-labelledby="${heading}">
     <h${level} id="${heading}" tabindex="-1">${t("req.heading")}</h${level}>
     <p class="req-context">${t("req.context")}</p>
     <div data-fact-requirements="${b.id}">${groups.map(g => {
@@ -10715,7 +10966,7 @@ function reqPreview(b, needs) {
   if (needs.length === 1 && !needs[0].short && [...needs[0].text].length <= 120) shown.push(needs[0]);
   const more = needs.length - shown.length;
   const slug = b.id.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
-  return `<section class="needs req-preview" lang="en" aria-labelledby="req-card-${reqEscape(b.id)}"><h4 class="needs-h" id="req-card-${reqEscape(b.id)}">${t("req.heading")}</h4><div data-fact-requirements="${b.id}"><p class="req-count">${reqCount(needs.length)}</p>${shown.length ? `<ul class="req-list" lang="en">${shown.map(n => `<li class="req-cue"${needLang(n)}>${reqEscape(n.short || n.text)}</li>`).join("")}</ul>` : ""}${more ? `<p class="req-other">${t("req.otherChecks").replace("{n}", more)}</p>` : ""}<a class="req-guide-link js-req-guide" href="/guides/${reqEscape(slug)}" data-id="${reqEscape(b.id)}">${reqEscape(t("req.guide").replace("{name}", () => b.name))}</a></div>${factChecks(b, "card")}</section>`;
+  return `<section class="needs req-preview" aria-labelledby="req-card-${reqEscape(b.id)}"><h4 class="needs-h" id="req-card-${reqEscape(b.id)}">${t("req.heading")}</h4><div data-fact-requirements="${b.id}"><p class="req-count">${reqCount(needs.length)}</p>${shown.length ? `<ul class="req-list" lang="en">${shown.map(n => `<li class="req-cue"${needLang(n)}>${reqEscape(n.short || n.text)}</li>`).join("")}</ul>` : ""}${more ? `<p class="req-other">${t("req.otherChecks").replace("{n}", more)}</p>` : ""}<a class="req-guide-link js-req-guide" href="/guides/${reqEscape(slug)}" data-id="${reqEscape(b.id)}">${reqEscape(t("req.guide").replace("{name}", () => b.name))}</a></div>${factChecks(b, "card")}</section>`;
 }
 
 function factChecks(b, surface) {
@@ -10790,8 +11041,8 @@ function benefitCard(b, r, rank) {
         <div class="top">
           ${isDesignV2() ? `<span class="b-ic" aria-hidden="true">${icon(v2ThemeIcon(benefitTheme(b)))}</span>` : ""}${rankBadge}
           <h3 id="benefit-title-${b.id}"${recAttr(b)}>${b.name}</h3>
-          <span class="program-kind ${benefitType(b)}">${benefitTypeLabel(b)}</span>
-          <span class="tag lvl">${b.level}</span>
+          ${typeBadge(b)}
+          ${levelBadge(b)}
         </div>
         <span class="tag match-status" data-fact-status="${b.id}">${matchStatusLabel(r.status)}</span>
         ${matchStatusNote(r.status)}${r.checkedFacts ? '<p class="checked-facts-note" lang="en">Includes facts you checked on this device.</p>' : ""}
@@ -10844,16 +11095,18 @@ function renderAnswerChips() {
       return `<button class="chip${empty ? " empty" : ""}" data-edit="${i}" title="${stepText(s).q}">${label ? `<span class="chip-q">${label}</span>` : ""}<span class="chip-v">${empty ? t("l2r.notAnswered") : value}</span></button>`;
     })
     .join("");
-  // Skipped questions, said plainly, with a way straight to the first one.
+  return `<details class="answers-bar" id="yourAnswers">
+    <summary>${t("res.yourAnswers")}</summary>
+    <p class="answers-lbl">${t("res.answersHint")}</p>
+    <div class="chips">${chips}</div>
+  </details>`;
+}
+/* Skipped questions, said plainly near the top, with a way straight to the first one. */
+function skippedAnswersLine() {
   const skipped = visibleSteps().map((s, i) => [s, i]).filter(([s]) => answerSummary(s) === "—");
-  const skippedLine = skipped.length
+  return skipped.length
     ? `<p class="answers-skipped">${t(skipped.length === 1 ? "res.skippedOne" : "res.skipped").replace("{n}", skipped.length)} <button class="linklike" type="button" data-edit="${skipped[0][1]}">${t("res.skippedGo")}</button></p>`
     : "";
-  return `<div class="answers-bar">
-    <span class="answers-lbl">${t("res.yourAnswers")}</span>
-    <div class="chips">${chips}</div>
-    ${skippedLine}
-  </div>`;
 }
 
 /* which form a practitioner has to sign, per benefit (for the doctor-finder) */
@@ -11066,9 +11319,16 @@ function wireResults() {
       setState("detail", { detailId: btn.dataset.openFullGuide });
     })
   );
+  document.getElementById("changeAnswers")?.addEventListener("click", () => {
+    const list = document.getElementById("yourAnswers");
+    list.open = true;
+    list.scrollIntoView({ block: "start", behavior: v2MotionAllowed() ? "smooth" : "auto" });
+    list.querySelector("summary").focus({ preventScroll: true });
+  });
   document.querySelectorAll("[data-edit]").forEach((btn) =>
     btn.addEventListener("click", () => {
       editingReturn = true;
+      editBefore = { answers: cloneAnswers(), confirmedFacts };
       setState("wizard", { stepIndex: parseInt(btn.dataset.edit, 10) });
     })
   );
@@ -11477,7 +11737,8 @@ function browseSuggestion() {
     return best;
   });
   const text = fixed.join(" ");
-  return changed && browseCatalog().some((b) => benefitSearchText(b).includes(text)) ? text : "";
+  // Only a search that finds something with the filters that are on.
+  return changed && browseFiltered(text).length ? text : "";
 }
 /* ── Disability / functional-need browse ──────────────────────────────────────
    This is a *sort*, never a filter. Hiding non-matching programs would encourage
@@ -11503,8 +11764,8 @@ function browseTargetScore(b) {
     + (browseNeed !== "all" && isNeedSpecific(b, browseNeed) ? 1 : 0);
 }
 
-function browseFiltered() {
-  const q = searchFold(browseQuery);
+function browseFiltered(query = browseQuery) {
+  const q = searchFold(query);
   return browseCatalog().filter((b) => {
     if (browseTheme !== "all" && benefitTheme(b) !== browseTheme) return false;
     if (browseLevel !== "all") {
@@ -11530,7 +11791,8 @@ function browseCard(b) {
       <div class="benefit-main">
         <div class="top">
           ${isDesignV2() ? `<span class="b-ic" aria-hidden="true">${icon(v2ThemeIcon(benefitTheme(b)))}</span>` : ""}<h3${recAttr(b)}>${b.name}</h3>
-          <span class="tag lvl">${b.level}</span>
+          ${typeBadge(b)}
+          ${levelBadge(b)}
           ${isTargeted ? `<span class="tag dis-tag">${icon("check")} Aimed at this</span>` : ""}
         </div>
         ${statusBadge(b)}<p class="summary"${recAttr(b)}>${b.summary}</p>
@@ -12101,7 +12363,8 @@ function renderGuideBody(b, r = evaluate(b), options = {}) {
 
     <header class="detail-hero">
       <div class="detail-tags">
-        <span class="tag lvl">${b.level}</span>
+        ${typeBadge(b)}
+        ${levelBadge(b)}
       </div>
       <h1 class="detail-title"${A}>${b.name}</h1>
       ${statusBadge(b)}${prose(b.summary, "detail-lede", { hide: false })}
@@ -12164,7 +12427,11 @@ function wireDetail() {
   // separately by the popstate listener.
   ["d-back", "d-back2"].forEach((id) => {
     const el = document.getElementById(id);
-    if (el) el.addEventListener("click", () => setState(["browse", "landing", "applications"].includes(detailFrom) ? detailFrom : "results"));
+    if (el) el.addEventListener("click", () => {
+      if (detailFrom === "landing") landingFocus = landingReturn;
+      landingReturn = null;
+      setState(["browse", "landing", "applications"].includes(detailFrom) ? detailFrom : "results");
+    });
   });
 
   wireGuideInteractions(document.querySelector(".detail") || document);
@@ -12599,6 +12866,8 @@ function wireAssistant() {
   const form = document.getElementById("askForm");
   if (!fab || !panel) return;
 
+  // On phones away from the home page the round button is hidden, so focus goes back to the menu.
+  const focusOpener = () => (fab.offsetParent ? fab : document.getElementById("headerMenuToggle")).focus();
   const showChat = () => {
     consent.hidden = true;
     bodyEl.hidden = false;
@@ -12620,7 +12889,7 @@ function wireAssistant() {
   };
 
   fab.addEventListener("click", () => open(panel.hidden));
-  document.getElementById("askClose").addEventListener("click", () => { open(false); fab.focus(); });
+  document.getElementById("askClose").addEventListener("click", () => { open(false); focusOpener(); });
   const askStop = document.getElementById("askStop");
   if (askStop) askStop.addEventListener("click", () => { askCancelled = true; if (askController) askController.abort(); });
   const askNew = document.getElementById("askNew");
@@ -12635,7 +12904,7 @@ function wireAssistant() {
 
   // Esc closes, matching the rest of the app's panels.
   panel.addEventListener("keydown", (e) => {
-    if (e.key === "Escape") { open(false); fab.focus(); }
+    if (e.key === "Escape") { open(false); focusOpener(); }
   });
 
   // Enter sends; Shift+Enter makes a new line.

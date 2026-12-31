@@ -17,7 +17,7 @@ function context() {
     AbilityFinderTopicIndex: require('../public/topicIndex'), guideRowState: new Map(), progress: {}, guideSlug: b => b.id,
     resolveUrl: s => s,
   });
-  vm.runInContext(data + '\n' + translations + '\n' + fn('reqEscape') + '\n' + fn('recLang') + '\n' + fn('recAttr') + '\n' + fn('glossaryBlock') + '\n' + fn('applyLabel') + '\n' + fn('statusFor') + '\n' + fn('statusBadge') + '\n' + fn('valueParts') + '\n' + fn('difficultyInfo') + '\n' + ['valueLabelKey', 'cardValue', 'guideItem', 'guideList', 'guidePaperCount', 'guidePapers', 'guidePaperProperty', 'guideVerifiedProperty', 'guideRow', 'matchStatusLabel'].map(fn).join('\n') +'\n' + fn('renderGuideBody') + '\n' + fn('resultsBlurb') + '\nglobalThis.benefits = BENEFITS; globalThis.render = renderGuideBody;', ctx);
+  vm.runInContext(data + '\n' + translations + '\n' + fn('reqEscape') + '\n' + fn('recLang') + '\n' + fn('recAttr') + '\n' + fn('glossaryBlock') + '\n' + fn('applyLabel') + '\n' + fn('statusFor') + '\n' + fn('statusBadge') + '\n' + app.match(/const PROGRAM_TYPES = \[[^]*?\n\];/)[0] + '\n' + app.match(/const PROVINCE_LEVELS = [^;]*;/)[0] + '\n' + app.match(/const TYPE_BY_ID = [^]*?\n\};/)[0] + '\n' + app.match(/const RIDE_SERVICE = [^\n]*/)[0] + '\n' + fn('saysMaximum') + '\n' + ['benefitType', 'benefitTypeLabel', 'typeBadge', 'levelBadge'].map(fn).join('\n') + '\n' + fn('valueParts') + '\n' + fn('difficultyInfo') + '\n' + ['valueLabelKey', 'cardValue', 'guideItem', 'guideList', 'guidePaperCount', 'guidePapers', 'guidePaperProperty', 'guideVerifiedProperty', 'guideRow', 'matchStatusLabel'].map(fn).join('\n') +'\n' + fn('renderGuideBody') + '\n' + fn('resultsBlurb') + '\nglobalThis.benefits = BENEFITS; globalThis.render = renderGuideBody;', ctx);
   return ctx;
 }
 test('every live guide amount equals the qualified catalogue amount and generated static guide', () => {
@@ -113,7 +113,7 @@ test('verification and money labels do not make the former site-wide claims', ()
   assert.doesNotMatch(data, /free government (money|grants)/);
   const ctx = context();
   const card = id => vm.runInContext(`cardValue(BENEFITS.find(b => b.id === ${JSON.stringify(id)}))`, ctx);
-  assert.match(card('cdb-adult'), /How much[\s\S]*amount-money[\s\S]*Published maximum[\s\S]*amount-sub/);
+  assert.match(card('cdb-adult'), /How much[\s\S]*amount-money[\s\S]*Maximum\. You may get less\.[\s\S]*amount-sub/);
   assert.match(card('adult-health-benefit'), /What you get[\s\S]*Prescriptions, dental, optical, ambulance and diabetes supplies<\/span><\/span>[\s\S]*>Alberta publishes no annual dollar value<\/span>/);
   assert.match(app, /Every few hours.*rotating set/);
 });

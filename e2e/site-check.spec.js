@@ -130,3 +130,91 @@ test("phone filters and Back are easy to tap; nothing decorative loops for ever"
   await expect(page.locator("#wizard-question")).toBeVisible();
   expect(await endless()).toEqual([]);
 });
+
+const QUEBEC = { forWho: "self", disabilities: ["physical"], disabilityVerified: "yes", ageBand: "19to59", ageGroup: "adult", dtc: "yes", functionalNeeds: ["none"], circumstances: ["none"], receives: ["none"], situation: ["student"] };
+
+test("the federal student grants are not suggested in Quebec, and are elsewhere", async ({ page }) => {
+  await gotoReady(page);
+  for (const [province, expected] of [["QC", false], ["ON", true]]) {
+    const got = await page.evaluate(async ([a, p]) => {
+      answers = { ...BLANK(), ...a, province: p }; await ensurePacks([p]);
+      return ["csg-disability", "csg-dse"].map((id) => evaluate(BENEFITS.find((b) => b.id === id)).status !== "no");
+    }, [QUEBEC, province]);
+    expect(got, province).toEqual([expected, expected]);
+  }
+});
+
+test("French results: headings and labels are French, record text is marked English", async ({ page }) => {
+  await gotoReady(page);
+  await page.locator("#langBtn").click();
+  await page.evaluate(async (a) => { answers = { ...BLANK(), ...a, province: "AB", situation: ["none"] }; await ensurePacks(["AB"]); setState("results"); }, QUEBEC);
+  const group = page.locator(".result-group-other");
+  await expect(group).toBeVisible();
+  expect(await page.evaluate(() => [...document.querySelectorAll(".result-group-h, .os-if, .program-kind, .needs-h, .req-count")].filter((el) => el.closest("[lang]").lang !== "fr").map((el) => el.textContent))).toEqual([]);
+  for (const text of await group.locator(".os-if").allTextContents()) expect(text).toMatch(/^Si /);
+  await expect(group.locator(".cr-name").first()).toHaveAttribute("lang", "en");
+  await expect(page.locator(".req-list").first()).toHaveAttribute("lang", "en");
+  await expect(page.locator(".lvl-federal").first()).toHaveText("Fédéral");
+});
+
+test("Back then Forward keeps an answer edit an edit", async ({ page }) => {
+  await gotoReady(page);
+  await page.evaluate(`answers = ${ADULT}; ensurePacks(["ON"]).then(() => setState("results"))`);
+  await page.locator("#changeAnswers").click();
+  await page.locator("#yourAnswers [data-edit]").first().click();
+  await expect(page.locator("#back")).toHaveText("Cancel");
+  // Changed but not finished, then Back and Forward: Cancel still puts it back.
+  await page.evaluate(() => applyWizardSelection(STEPS.find((s) => s.key === "disabilities"), "learning"));
+  await page.goBack();
+  await expect(page.locator("#yourAnswers")).toBeVisible();
+  await page.goForward();
+  await expect(page.locator("#back")).toHaveText("Cancel");
+  await page.locator("#back").click();
+  await expect(page.locator("#yourAnswers")).toBeVisible();
+  expect(await page.evaluate(() => answers.disabilities)).toEqual(["physical"]);
+});
+
+test("Did you mean only offers a search that finds something with the filters on", async ({ page }) => {
+  await gotoReady(page);
+  const hint = await page.evaluate(async () => {
+    await ensurePacks(COVERED_PROVINCES);
+    browseQuery = "ontario autism progrm"; const all = browseSuggestion();
+    browseLevel = "Federal"; const federal = browseSuggestion(); browseLevel = "all"; browseQuery = "";
+    return { all, federal };
+  });
+  expect(hint).toEqual({ all: "ontario autism program", federal: "" });
+});
+
+test("a failed download says so and moves focus to the message", async ({ page }) => {
+  await gotoReady(page);
+  await page.route("**/data-pack-*.js*", (route) => route.abort());
+  await page.evaluate(() => setState("browse"));
+  await expect(page.locator(".render-error h1")).toBeFocused();
+  await expect(page.locator("#routeLive")).toHaveText(await page.locator(".render-error h1").textContent());
+  await page.unroute("**/data-pack-*.js*");
+  await page.locator("#reRetry").focus();
+  await page.keyboard.press("Enter");
+  await expect(page.locator("#app h1").first()).toBeFocused();
+  await expect(page.locator(".render-error")).toHaveCount(0);
+});
+
+test("Back from a home page guide returns to its card; Read Aloud reads all four amounts", async ({ page }) => {
+  await gotoReady(page);
+  for (const back of [() => page.locator("#d-back").click(), () => page.goBack()]) {
+    await page.locator('[data-start-guide="rdsp"]').click();
+    await expect(page.locator("#d-back")).toBeVisible();
+    await back();
+    await expect(page.locator('[data-start-guide="rdsp"]')).toBeFocused();
+    await expect(page.locator('[data-start-guide="rdsp"]')).toBeInViewport();
+  }
+  // Two different cards: each home page entry finds its own.
+  await page.locator('[data-start-guide="rdsp"]').click();
+  await page.locator("#d-back").click();
+  await page.locator('[data-start-guide="cdb-adult"]').click();
+  await page.goBack();
+  await expect(page.locator('[data-start-guide="cdb-adult"]')).toBeFocused();
+  await page.goBack(); await page.goBack();
+  await expect(page.locator('[data-start-guide="rdsp"]')).toBeFocused();
+  const read = await page.evaluate(() => { buildTtsUnits(); return ttsUnits.map((el) => el.textContent.replace(/\s+/g, " ")); });
+  for (const amount of ["$204.20", "$290", "$4,500", "$860"]) expect(read.filter((text) => text.includes(amount)).length, amount).toBeGreaterThanOrEqual(1);
+});

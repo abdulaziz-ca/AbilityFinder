@@ -6,6 +6,23 @@ Each entry: **Shipped** (commit + live version) · **Verified how** · **Decisio
 
 > Dates corrected 2026-10-16: earlier headings counted work sessions as days and ran ahead of the calendar. They now follow the real commit dates.
 
+## 2026-12-31 — Search window back, clear phone pages, buttons at the bottom (`?v=285`)
+
+- The search window you liked is back, with a big count of open tabs beside it. It leads into "Start with one", whose blocks are deep violet, teal and blue in dark mode and soft versions in light mode.
+- On phones the round chat and accessibility buttons show on the home page only. The menu has both on every page.
+- Back, Next, Exit and Continue sit in one bar along the bottom edge, in the same place on every question.
+- Answer cards are bigger, use the whole width and have more space between them.
+- "Your answers" on the results page is now a closed, plain list below the programs. A "Change my answers" button beside Print opens it.
+- Every kind of program has its own colour and icon, and federal, provincial and city programs each have a colour. The words are still there.
+- "Maximum. You may get less." shows only where the amount really is a maximum. 20 programs with a flat amount no longer say it. "How to apply" stays on one line.
+- "Other programs to check" is a set of cards, one per situation. Programs that share a situation sit together.
+- The menu is see-through with a frosted look, and its rows are bigger with more space.
+- The moving ribbon on the home page looks the same but costs about a tenth of the graphics work, and it stops when it is off screen.
+- Many programs had the wrong type label (income support was called a grant, home care a discount). Corrected.
+- Cancel now really cancels an answer change. Clicking an answer low on the page no longer jumps the page.
+- The federal student grants no longer show for people in Quebec, which has its own aid. The Workers Benefit supplement is now the 2026 amount, $860, with its year.
+- Four Claude agents checked the pages. Codex reviewed v281 to v284 and most of this update; its findings are fixed. Two were kept as they are: "Up to $2,800" (an earlier review chose it) and the ribbon has no pause button of its own (Less motion in the accessibility menu stops it).
+
 ## 2026-12-31 — "Start with one" on the home page (`?v=284`)
 
 - The two dark boxes about searching are gone. In their place is the version you picked: a big purple block for the Disability Tax Credit and four colour blocks for the programs that need it. Each block opens its guide. The amounts come from the site's own data.
