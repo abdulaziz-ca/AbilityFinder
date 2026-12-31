@@ -47,10 +47,10 @@ const EQUIP_NEED = ["physical", "chronic", "vision", "hearing", "speech", "brain
 const ALBERTA_CITIES = [
   "Airdrie", "Banff", "Beaumont", "Blackfalds", "Bonnyville", "Brooks",
   "Calgary", "Camrose", "Canmore", "Chestermere", "Coaldale", "Cochrane",
-  "Cold Lake", "Devon", "Didsbury", "Drayton Valley", "Edmonton", "Edson",
+  "Cold Lake", "County of Newell", "Devon", "Didsbury", "Drayton Valley", "Edmonton", "Edson",
   "Fort McMurray", "Fort Saskatchewan", "Grande Prairie", "High River",
   "Hinton", "Innisfail", "Lacombe", "Leduc", "Lethbridge", "Lloydminster",
-  "Medicine Hat", "Morinville", "Okotoks", "Olds", "Peace River", "Ponoka",
+  "MD of Lesser Slave River", "Medicine Hat", "Morinville", "Okotoks", "Olds", "Peace River", "Ponoka",
   "Red Deer", "Redcliff", "Rocky Mountain House", "Sherwood Park", "Slave Lake",
   "Spruce Grove", "St. Albert", "Stettler", "Stony Plain", "Strathmore",
   "Sylvan Lake", "Taber", "Vegreville", "Wainwright", "Wetaskiwin", "Whitecourt",
@@ -59,7 +59,7 @@ const ALBERTA_CITIES = [
 
 /* ------------------------------------------- British Columbia communities */
 const BC_CITIES = [
-  "Abbotsford", "Burnaby", "Campbell River", "Chilliwack", "Colwood", "Comox",
+  "Abbotsford", "Burnaby", "Campbell River", "Chilliwack", "Coldstream", "Colwood", "Comox",
   "Coquitlam", "Courtenay", "Cranbrook", "Dawson Creek", "Delta", "Duncan",
   "Fort St. John", "Kamloops", "Kelowna", "Langford", "Langley", "Maple Ridge",
   "Mission", "Nanaimo", "Nelson", "New Westminster", "North Vancouver",
@@ -111,7 +111,7 @@ const ON_CITIES = [
    city programs come later). Lloydminster straddles the Alberta border and is listed
    under both provinces; SHARED_CITIES says which provinces a border city belongs to. */
 const SK_CITIES = [
-  "Estevan", "Lloydminster", "Martensville", "Moose Jaw", "North Battleford", "Prince Albert",
+  "Dalmeny", "Estevan", "Langham", "Lloydminster", "Martensville", "Moose Jaw", "North Battleford", "Osler", "Prince Albert",
   "Regina", "Saskatoon", "Swift Current", "Warman", "Weyburn", "Yorkton",
   "Other / my town isn't listed",
 ];
@@ -16987,7 +16987,8 @@ const BENEFITS = [
     "requires": [
       "ab",
       "hinton",
-      "transitBarrier"
+      "transitBarrier",
+      "hintonFreedomExpressRoute"
     ],
     "eligibility": {
       "mode": "any",
@@ -17127,7 +17128,7 @@ const BENEFITS = [
     "category": "Transit",
     "amount": "$1.75 for each one-way trip",
     "summary": "Shared rides in a wheelchair accessible van for permanent Cold Lake residents with a permanent, temporary or off-and-on disability. Rides stay inside the city.",
-    "note": "The City must approve you before you book. Pay with a punch card only, not cash. Book at least 24 hours ahead. No service on holidays.",
+    "note": "The City must approve you before you book. Pay with a punch card only, not cash. Book at least 24 hours ahead. No service on holidays. A voicemail request is not confirmed until the operator calls back to confirm.",
     "requires": [
       "ab",
       "coldLake",
@@ -17164,9 +17165,7 @@ const BENEFITS = [
         "Application form",
         "Waiver and release form"
       ],
-      "tips": [
-        "A trip left on voicemail is not confirmed until the operator calls you back."
-      ],
+      "tips": [],
       "phone": "780-594-4495"
     }
   },
@@ -17187,7 +17186,7 @@ const BENEFITS = [
       "mode": "any",
       "items": [
         "You receive AISH (Assured Income for the Severely Handicapped)",
-        "You are single with income below $15,000",
+        "You are a single adult with no children and income below $15,000",
         "Your family income is below $25,000",
         "You are 65+ and single with $33,410 or less, or a couple below $54,640",
         "You attend Northern Lakes College"
@@ -17355,12 +17354,12 @@ const BENEFITS = [
   },
   {
     "id": "slave-lake-leap",
-    "name": "Leisure Economic Assistance Program, LEAP (Slave Lake)",
+    "name": "LEAP recreation help (Slave Lake and MD of Lesser Slave River)",
     "level": "Slave Lake",
     "category": "Recreation",
     "amount": "Free yearly multi-facility pass and up to $40 program credit",
     "summary": "Low-income residents of Slave Lake and the MD of Lesser Slave River can get free admissions for a year and up to $40 toward programs.",
-    "note": "A pass lasts up to one year, then you apply again. Unused credit may expire when the Town's fiscal year ends. It does not cover rentals, birthday parties, merchandise or food. Money depends on the Town budget.",
+    "note": "Reapply after one year. Unused credit expires when approval or the Town's fiscal year ends, whichever comes first. No private rentals, birthday parties, merchandise, food or drinks. Funding depends on the Town budget.",
     "requires": [
       "ab",
       "slaveLake",
@@ -17376,7 +17375,7 @@ const BENEFITS = [
     },
     "applyText": "Get the LEAP form",
     "applyUrl": "https://www.slavelake.ca/DocumentCenter/View/11017",
-    "source": "https://www.slavelake.ca/2421/Facilities---MRC-and-NLAC",
+    "source": "https://www.slavelake.ca/DocumentCenter/View/11012",
     "detail": {
       "aboutList": {
         "lead": "Recreation help for residents in financial need.",
@@ -17405,15 +17404,15 @@ const BENEFITS = [
   },
   {
     "id": "olds-sunshine-bus",
-    "name": "Sunshine Bus accessible rides (Olds)",
+    "name": "Sunshine Bus rides within Olds",
     "level": "Olds",
     "category": "Transit",
     "amount": "$5 one way, or $50 for 11 trips. Support person free",
     "summary": "A bus with one wheelchair space serves Olds. Older adults and people with disabilities get priority booking, and a support person rides free.",
-    "note": "Priority needs booking at least 2 business days ahead. The public can also ride. Pay by cash or punch pass only. The bus runs Monday to Friday, 9 a.m. to 5 p.m.",
+    "note": "For priority, book at least 2 business days ahead. The public can also ride. Cash or punch pass only. Monday to Friday, 9 a.m. to 5 p.m. Be ready 10 minutes early. Drivers wait only 5 minutes.",
     "requires": [
       "ab",
-      "olds"
+      "oldsTrip"
     ],
     "eligibility": {
       "mode": "all",
@@ -17441,7 +17440,6 @@ const BENEFITS = [
       ],
       "documents": [],
       "tips": [
-        "Be ready 10 minutes before pickup. Drivers can wait only 5 minutes.",
         "The page lists different booking hours, so call in the morning."
       ],
       "phone": "403-556-8003"
@@ -17491,7 +17489,7 @@ const BENEFITS = [
   },
   {
     "id": "stettler-handi-bus",
-    "name": "Stettler and District Handi Bus",
+    "name": "Handi Bus (Stettler and the surrounding county)",
     "level": "Stettler",
     "category": "Transit",
     "amount": "$6 each way in town, $18 per person in the county",
@@ -17535,7 +17533,7 @@ const BENEFITS = [
   },
   {
     "id": "vegreville-transportation-services",
-    "name": "Taxi vouchers and Handivan (Vegreville)",
+    "name": "Taxi vouchers and Handivan (Vegreville and surrounding areas)",
     "level": "Vegreville",
     "category": "Transit",
     "amount": "Booklet of 10 taxi vouchers every six weeks",
@@ -18844,7 +18842,7 @@ const BENEFITS = [
     "category": "Transit",
     "amount": "Unlimited Durham Region Transit for $53.76 a month",
     "summary": "Cheaper bus travel for people on social assistance in Durham Region, including Ajax, Clarington, Oshawa, Pickering and Whitby.",
-    "note": "Only for Durham Region Transit buses. GO and TTC trips cost the regular fare. Once set up, it is valid for six months, then you renew.",
+    "note": "Only for Durham Region Transit buses. GO and TTC trips cost the regular fare. Renew after six months. This discount replaces all other fare discounts on your PRESTO card.",
     "requires": [
       "on",
       "ajaxArea",
@@ -18879,9 +18877,7 @@ const BENEFITS = [
         "Monthly social assistance statement",
         "PRESTO card"
       ],
-      "tips": [
-        "The program concession replaces any other fare discount on your PRESTO card."
-      ],
+      "tips": [],
       "phone": "1-866-247-0055"
     }
   },
@@ -18892,7 +18888,7 @@ const BENEFITS = [
     "category": "Transit",
     "amount": "Specialized transit; a support person rides free with a card",
     "summary": "Transit for people in Durham Region (Ajax, Clarington, Oshawa, Pickering, Whitby) whose disability stops them using regular buses for all or part of a trip.",
-    "note": "The fare amount is not on these pages. Income, age or one certain disability do not decide eligibility. A Support Person Card is valid for three years.",
+    "note": "The fare amount is not on these pages. Income, age or one certain disability do not decide eligibility. A Support Person Card is valid for three years. DRT must receive your appeal within 30 days of your decision notice.",
     "requires": [
       "on",
       "ajaxArea",
@@ -18928,8 +18924,7 @@ const BENEFITS = [
         "Specialized Services Application and Information Package"
       ],
       "tips": [
-        "Incomplete applications are sent back.",
-        "You have 30 days to appeal a refusal."
+        "Incomplete applications are sent back."
       ],
       "phone": "1-866-247-0055"
     }
@@ -18941,7 +18936,7 @@ const BENEFITS = [
     "category": "Recreation",
     "amount": "34% off (income) or 50% off (Ontario Works or ODSP) eligible programs",
     "summary": "Lower fees for Ajax recreation programs: 34% off based on household income, or 50% off if you get Ontario Works or ODSP. Approved residents can also get a free FAIR pass.",
-    "note": "The page says you may be eligible. It does not publish the income limit. Discounts cannot be combined; the highest one applies.",
+    "note": "The page does not publish the income limit. Discounts cannot be combined; the highest one applies. From May 1 each year, use the previous year's tax and child benefit papers.",
     "requires": [
       "on",
       "ajax",
@@ -18979,9 +18974,7 @@ const BENEFITS = [
         "Income route: Canada Child Tax Benefit statement if listing children",
         "Assistance route: one of Drug Benefit card, CRA screenshot, Region approval letter or CPP disability proof"
       ],
-      "tips": [
-        "Each May 1, the previous year's tax and child benefit papers are needed."
-      ]
+      "tips": []
     }
   },
   {
@@ -18991,7 +18984,7 @@ const BENEFITS = [
     "category": "Daily living supports",
     "amount": "Paid service: $360.70 or $41.13 with tax; price changes January 1, 2027",
     "summary": "Town snow removal for Ajax homes where the person is over 65 or cannot clear snow because of a physical disability. You pay a fee.",
-    "note": "The 2026-27 form gives no closing date. It says the price changes on January 1, 2027; the new price is not published. No refunds after January 1, 2027. Not for rental tenants.",
+    "note": "No closing date or new price is listed for 2026-27. Price changes January 1, 2027, with no refunds after that date. No rental tenants. You must accept a liability waiver. No freezing rain service, sanding or salting.",
     "requires": [
       "on",
       "ajax",
@@ -19003,7 +18996,7 @@ const BENEFITS = [
         "You are over 65 and no able-bodied person under 65 lives at the address.",
         "A doctor's note shows a physical disability stops you clearing snow."
       ],
-      "note": "A doctor's note is needed every year unless it shows a permanent disability or you are 65 or older."
+      "note": "At exactly 65, ask Ajax; the doctor's note is yearly unless the disability is permanent or you are 65 or older."
     },
     "applyText": "Open the Ajax snow form",
     "applyUrl": "https://ajax.ca/wp-content/uploads/2026/03/Senior-Snow-Application-Form-2026-2027.pdf",
@@ -19027,10 +19020,7 @@ const BENEFITS = [
         "Application form",
         "Doctor's note, if applying because of a disability"
       ],
-      "tips": [
-        "You must accept a liability waiver to join.",
-        "No service for freezing rain. The town does not sand or salt."
-      ],
+      "tips": [],
       "phone": "905-683-2951"
     }
   },
@@ -19041,7 +19031,7 @@ const BENEFITS = [
     "category": "Recreation",
     "amount": "$300 per person, or $200 just over the income limit",
     "summary": "Credit for Clarington recreation for low-income residents and people on Ontario Works or ODSP. Participants with support needs can also ask for inclusion staff at no extra cost.",
-    "note": "Apply at least 15 business days before you register. No help for registrations made before approval. The credit lasts one year. Inclusion support is not guaranteed.",
+    "note": "Apply at least 15 business days before registration. No credit before approval. Credit lasts one year. Inclusion support is not guaranteed. Use current tax year documents and this month's Ontario Works or ODSP statement.",
     "requires": [
       "on",
       "clarington",
@@ -19079,9 +19069,7 @@ const BENEFITS = [
         "One proof of income or eligibility, such as GST credit notice, child benefit, Ontario Works or ODSP statement",
         "One proof of address, such as driver's licence, utility bill or lease"
       ],
-      "tips": [
-        "Documents must be from the current tax year. Ontario Works and ODSP statements must be from this month."
-      ],
+      "tips": [],
       "phone": "905-623-3379 ext. 2552"
     }
   },
@@ -19092,7 +19080,7 @@ const BENEFITS = [
     "category": "Recreation",
     "amount": "Free basic membership with R.A.M.P.; 35% or 50% off with fee help",
     "summary": "Two Oshawa programs: R.A.M.P. for residents with a permanent disability, and fee assistance for families with lower income.",
-    "note": "Fee assistance: up to $150 off per person per program session, renewed yearly, and not combined with other discounts. A R.A.M.P. reference check can take two weeks.",
+    "note": "Fee assistance covers one program or membership, up to $150 off per person per session. Renew yearly. No other discounts can be combined. A R.A.M.P. reference check can take two weeks.",
     "requires": [
       "on",
       "oshawa",
@@ -19102,9 +19090,7 @@ const BENEFITS = [
       "mode": "any",
       "items": [
         "R.A.M.P.: Oshawa resident with a permanent disability.",
-        "Automatic R.A.M.P. proof: ODSP, CPP disability, CNIB, Access 2 or Disability Travel Card.",
-        "Without those, two professional references are needed.",
-        "Fee assistance: gross family income no more than 25% above the cut-off (1 person $34,348)."
+        "Fee assistance: Oshawa resident with gross family income at most 25% above the cut-off (1 person $34,348)."
       ],
       "note": "A caregiver who only supports the participant comes at no extra cost."
     },
@@ -19128,7 +19114,8 @@ const BENEFITS = [
         "Wait for a reply, then register and pay the rest."
       ],
       "documents": [
-        "R.A.M.P.: card or benefit proof, or two professional references",
+        "R.A.M.P.: proof of ODSP, CPP disability, CNIB, Access 2 or Disability Travel Card",
+        "Without that proof, provide two professional references for R.A.M.P.",
         "Fee help: proof of Oshawa address",
         "Fee help: recent proof of family income, such as a Notice of Assessment"
       ],
@@ -19263,7 +19250,7 @@ const BENEFITS = [
         ]
       },
       "steps": [
-        "Get your latest income tax notice or notice of assessment.",
+        "Submit your latest income tax notice or notice of assessment with your application.",
         "If you get ODSP or Ontario Works, bring details to the Registration Desk.",
         "Or contact Registration by phone or email."
       ],
@@ -19280,7 +19267,7 @@ const BENEFITS = [
     "level": "Pickering",
     "category": "Daily living supports",
     "amount": "Free with GAINS or GIS; otherwise $128.82 to $240.69",
-    "summary": "Winter snow clearing for Pickering homeowners over 65, or with a permanent physical or cognitive disability. Fee depends on net income.",
+    "summary": "Winter snow clearing for Pickering homeowners over 65, or under 65 with a permanent physical or cognitive disability. Fee depends on net income.",
     "note": "Registration for 2026-27 closed October 16, 2026. Late applications are accepted only if there is still space. Net income over $199,900 is not eligible.",
     "requires": [
       "on",
@@ -19292,11 +19279,11 @@ const BENEFITS = [
       "mode": "all",
       "items": [
         "You live in urban Pickering, or Brougham, Claremont, Greenwood or Whitevale.",
-        "You are over 65, or have a permanent disability with medical proof.",
+        "You are over 65, or under 65 with medical proof of a permanent physical or cognitive disability.",
         "No one aged 18 to 65 lives there, unless they have a permanent disability.",
         "You are the registered owner, live there, and property taxes are in good standing."
       ],
-      "note": "For a single dwelling on a municipal street, with no absence longer than two weeks in a row."
+      "note": "At exactly 65, ask Pickering; single home on a municipal street, with no absence over two weeks in a row."
     },
     "applyText": "See Pickering snow clearing",
     "applyUrl": "https://www.pickering.ca/property-roads-safety/parking-roads-and-driveways/snow-removal-and-clearing/seniors-and-persons-with-disabilities-snow-clearing/",
@@ -19381,20 +19368,19 @@ const BENEFITS = [
     "category": "Recreation",
     "amount": "100% or 50% of fees, up to $125 to $225 per session",
     "summary": "Recreation fee help for low-income Whitby residents. You get full or half coverage, depending on household income.",
-    "note": "One program or membership per person per session. Up to $125 (ages 0 to 14; $225 in summer) or $150 (14 and up). Income limits are updated each February.",
+    "note": "One program or membership per person per session. Ages 0 to 14: up to $125 ($225 in summer). Ages 14 and up: up to $150. Whitby lists age 14 twice, so ask which cap applies. Income limits change each February.",
     "requires": [
       "on",
       "whitby",
       "whitbyAccessProgramRoute"
     ],
     "eligibility": {
-      "mode": "all",
+      "mode": "any",
       "items": [
-        "You live in Whitby.",
-        "100% coverage: income up to $27,478 (1 person) or $51,058 (4 people), before tax.",
-        "50% coverage: up to $34,348 (1 person) or $63,823 (4 people)."
+        "100% coverage: up to $27,478 (1 person) or $51,058 (4 people).",
+        "50% coverage: above the full coverage limit, up to $34,348 (1 person) or $63,823 (4 people)."
       ],
-      "note": "Ontario Works clients can instead ask their caseworker for a Recreation Program Card."
+      "note": "Whitby residents, income before tax; Ontario Works clients can ask their caseworker for a Recreation Program Card."
     },
     "applyText": "Apply to the Whitby Access Program",
     "applyUrl": "https://www.whitby.ca/subsidy",
@@ -19484,10 +19470,9 @@ const BENEFITS = [
     "eligibility": {
       "mode": "any",
       "items": [
-        "recACCESS: permanent full-time Barrie residents.",
-        "Full help: household net income under $26,290 (1 person) or $48,550 (4).",
-        "Partial help: under $32,862.50 (1 person) or $60,687.50 (4).",
-        "Support person: a parent, friend or worker helping you take part."
+        "Full: permanent full-time Barrie resident with household net income under $26,290 (1 person) or $48,550 (4).",
+        "Partial: permanent full-time Barrie resident with household net income under $32,862.50 (1 person) or $60,687.50 (4).",
+        "Support person: a parent, friend or worker aged 16+ who registers to help you take part."
       ],
       "note": "Income limits are subject to change."
     },
@@ -19798,10 +19783,10 @@ const BENEFITS = [
       "guelphAffordableBusPassRoute"
     ],
     "eligibility": {
-      "mode": "all",
+      "mode": "any",
       "items": [
-        "Free tiers: up to $20,608 (1 person) or $38,293 (4 people).",
-        "Tier C: up to $27,478 (1 person) or $51,058 (4 people)."
+        "Free tiers: income up to $20,608 (1 person) or $38,293 (4 people).",
+        "Paid Tier C: above the free limit, up to $27,478 (1 person) or $51,058 (4 people)."
       ],
       "note": "Fees are effective January 1, 2026."
     },
@@ -19917,7 +19902,7 @@ const BENEFITS = [
   },
   {
     "id": "guelph-mobility-services",
-    "name": "Guelph Transit Mobility Services",
+    "name": "Guelph Transit Mobility Services for residents and visitors",
     "level": "Guelph",
     "category": "Transit",
     "amount": "Specialized transit (fare not on this page)",
@@ -19925,7 +19910,7 @@ const BENEFITS = [
     "note": "A healthcare professional must certify your form. If no decision in 14 days, you get temporary eligibility until there is one. You have 30 days to appeal.",
     "requires": [
       "on",
-      "guelph",
+      "guelphTrip",
       "transitBarrier"
     ],
     "eligibility": {
@@ -19935,7 +19920,7 @@ const BENEFITS = [
         "Barriers like snow, ice or cold limit you (conditional).",
         "A temporary condition stops you for a time."
       ],
-      "note": "Eligibility is based on your ability to use regular transit."
+      "note": "Visitors approved for accessible transit elsewhere can use the service for up to four months."
     },
     "applyText": "Apply for Mobility Services",
     "applyUrl": "https://guelph.ca/living/getting-around/bus/mobility-service/eligibility-and-application/",
@@ -19944,7 +19929,6 @@ const BENEFITS = [
       "aboutList": {
         "lead": "Also:",
         "items": [
-          "Visitors eligible elsewhere can use it for up to four months.",
           "The Affordable Bus Pass can be used on mobility buses."
         ]
       },
@@ -20016,7 +20000,8 @@ const BENEFITS = [
     "requires": [
       "on",
       "northBay",
-      "transitBarrier"
+      "transitBarrier",
+      "northBayParabusRoute"
     ],
     "eligibility": {
       "mode": "all",
@@ -20149,11 +20134,12 @@ const BENEFITS = [
     "category": "Transit",
     "amount": "$3.50 a ride, or $97.00 for 40 rides",
     "summary": "Curb-to-curb transit for people with physical disabilities or vision loss who cannot use regular buses.",
-    "note": "A doctor must sign the form. Exact cash only. Book up to 2 weeks ahead, first come first served. A support person rides free with a Support Person Card.",
+    "note": "A doctor must sign the form. Exact cash only. Book up to 2 weeks ahead, first come first served. A support person rides free with a Support Person Card. Cancel at least 1 hour ahead or you may face a no-show penalty.",
     "requires": [
       "on",
       "saultSteMarie",
-      "transitBarrier"
+      "transitBarrier",
+      "saultSteMarieParabusRoute"
     ],
     "eligibility": {
       "mode": "any",
@@ -20186,9 +20172,7 @@ const BENEFITS = [
       "documents": [
         "Parabus application form signed by your doctor"
       ],
-      "tips": [
-        "Cancel at least 1 hour ahead or you may be charged a no-show penalty."
-      ],
+      "tips": [],
       "phone": "705-942-1404"
     }
   },
@@ -20252,14 +20236,12 @@ const BENEFITS = [
       "thunderBayAffordableAccessRoute"
     ],
     "eligibility": {
-      "mode": "all",
+      "mode": "any",
       "items": [
-        "You live in Thunder Bay.",
-        "Income at or below: 1 person $24,708; 4 people $46,716 (web page).",
-        "Recreation credit: 18+. Bus pass: ages 25 to 59.",
-        "Bus pass: not getting transit help from Ontario Works, ODSP or Passport."
+        "Recreation credit: age 18 or older, even if you get transit help.",
+        "Bus pass: ages 25 to 59 without transit help from Ontario Works, ODSP or Passport."
       ],
-      "note": "You agree to take surveys; people on OW, ODSP or Passport may still get the recreation credit."
+      "note": "Both need Thunder Bay residence, surveys and income up to $24,708 (1 person) or $46,716 (4), per the web page."
     },
     "applyText": "See recreation subsidies",
     "applyUrl": "https://www.thunderbay.ca/city-hall/grants-incentives-and-funding-programs/recreation-subsidies/",
@@ -20291,15 +20273,15 @@ const BENEFITS = [
   },
   {
     "id": "thunder-bay-lift-plus",
-    "name": "Lift+ Specialized Transit (Thunder Bay)",
+    "name": "Lift+ Specialized Transit for Thunder Bay residents and visitors",
     "level": "Thunder Bay",
     "category": "Transit",
     "amount": "Door-to-door paratransit; taxi scrip saves 30%",
     "summary": "Door-to-door transit for people whose disability stops them using Thunder Bay Transit for all or part of a trip. Visitors can use it too.",
-    "note": "A medical professional must confirm a support person, who then rides free and must come on every trip. Other companions pay. Late cancel fee $3.25, no-show $6.30.",
+    "note": "A medical professional must confirm a support person, who then rides free and must come on every trip. Other companions pay. Late cancel fee $3.25, no-show $6.30. Children under 12 need a travel companion.",
     "requires": [
       "on",
-      "thunderBay",
+      "thunderBayTrip",
       "transitBarrier"
     ],
     "eligibility": {
@@ -20331,9 +20313,7 @@ const BENEFITS = [
       "documents": [
         "Lift+ application form"
       ],
-      "tips": [
-        "Children under 12 need a travel companion."
-      ],
+      "tips": [],
       "phone": "807-684-3744"
     }
   },
@@ -20439,7 +20419,8 @@ const BENEFITS = [
     "requires": [
       "on",
       "timmins",
-      "transitBarrier"
+      "transitBarrier",
+      "timminsParatransitRoute"
     ],
     "eligibility": {
       "mode": "any",
@@ -20623,12 +20604,11 @@ const BENEFITS = [
     "eligibility": {
       "mode": "any",
       "items": [
-        "Financial hardship, with family net income between $12,720 and $29,323 (1 person).",
-        "4 people: $22,740 to $58,646.",
-        "Or proof of GIS, disability or income assistance, or an agency referral letter.",
-        "Support person: 14+ for general programs, 16+ for aquatics."
+        "Financial help: North Vancouver resident in hardship within the family income range.",
+        "Financial help: North Vancouver resident on GIS, disability or income assistance, or with an agency referral.",
+        "Free entry: you only assist a participant and are at least 14 for general programs or 16 for aquatics."
       ],
-      "note": "These limits are from the 2025 application package."
+      "note": "The 2025 application lists family net income of $12,720 to $29,323 for 1 person or $22,740 to $58,646 for 4 people."
     },
     "applyText": "See NVRC access and inclusion",
     "applyUrl": "https://www.nvrc.ca/about-us/access-inclusion",
@@ -20659,7 +20639,7 @@ const BENEFITS = [
   },
   {
     "id": "vernon-affordable-access",
-    "name": "Vernon recreation Affordable Access and disability discounts",
+    "name": "Vernon recreation discounts and Affordable Access (Vernon, Coldstream and areas B and C)",
     "level": "Vernon",
     "category": "Recreation",
     "amount": "Up to 75% off (with benefits) or up to 25% off (disability)",
@@ -20705,7 +20685,7 @@ const BENEFITS = [
   },
   {
     "id": "salmon-arm-access-pass",
-    "name": "Salmon Arm Recreation Access Pass",
+    "name": "Recreation Access Pass (Salmon Arm and some nearby areas)",
     "level": "Salmon Arm",
     "category": "Recreation",
     "amount": "50% off drop-in swim, weight room, skating and sports",
@@ -20751,7 +20731,7 @@ const BENEFITS = [
   },
   {
     "id": "williams-lake-recreation-passes",
-    "name": "Cariboo Memorial Complex recreation card and Disability Pass",
+    "name": "Recreation card and Disability Pass (Williams Lake and Central Cariboo)",
     "level": "Williams Lake",
     "category": "Recreation",
     "amount": "50% off drop-ins; free escort with the Disability Pass",
@@ -20799,7 +20779,7 @@ const BENEFITS = [
   },
   {
     "id": "parksville-rdn-recreation-assistance",
-    "name": "Oceanside recreation financial assistance (RDN)",
+    "name": "RDN recreation assistance (Parksville and the Oceanside area)",
     "level": "Parksville",
     "category": "Recreation",
     "amount": "Fee help (amount not published); assistant free for swim or skate",
