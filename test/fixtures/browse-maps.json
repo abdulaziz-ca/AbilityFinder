@@ -177,11 +177,23 @@
       ],
       "programs": 1
     },
+    "patElephantTripRoute": {
+      "values": [
+        "transitBarrier"
+      ],
+      "programs": 1
+    },
+    "riverviewWheelchairRoute": {
+      "values": [
+        "transitBarrier"
+      ],
+      "programs": 1
+    },
     "transitBarrier": {
       "values": [
         "transitBarrier"
       ],
-      "programs": 47
+      "programs": 45
     },
     "vehicleDisability": {
       "values": [

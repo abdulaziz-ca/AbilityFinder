@@ -2770,5 +2770,25 @@
     "short": "Check that you are a senior or have a disability",
     "who": ["you"],
     "reason": "Labrador City local record labrador-city-snow-clearing-assistance (2026-12-30)"
+  },
+  "riverviewWheelchairRoute": {
+    "short": "Check that you need a wheelchair or scooter",
+    "who": ["you", "professional", "program"],
+    "reason": "Admission or trip check the wizard does not collect (2026-12-30)"
+  },
+  "adaptedTransitAdmission": {
+    "short": "Check that the transit service has approved you",
+    "who": ["you", "program"],
+    "reason": "Admission or trip check the wizard does not collect (2026-12-30)"
+  },
+  "transportAdapteAdmission": {
+    "short": "Demandez votre admission au transport adapté",
+    "who": ["you", "program"],
+    "reason": "Admission or trip check the wizard does not collect (2026-12-30)"
+  },
+  "patElephantTripRoute": {
+    "short": "Ask the service if it can meet your needs and trip",
+    "who": ["you", "program"],
+    "reason": "Admission or trip check the wizard does not collect (2026-12-30)"
   }
 }
