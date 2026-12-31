@@ -916,3 +916,11 @@ test.describe("data-change procedure stays enforced", () => {
     );
   });
 });
+
+test("the Canada-wide disability student grant gives Canada-wide steps", () => {
+  const source = require("node:fs").readFileSync(require("node:path").join(__dirname, "../public/data.js"), "utf8");
+  const record = source.slice(source.indexOf('id: "csg-disability"'), source.indexOf('id: "csg-dse"'));
+  assert.match(record, /Apply for student aid with your province or territory/);
+  assert.match(record, /Quebec, Nunavut and the Northwest Territories cannot get this grant/);
+  assert.doesNotMatch(record, /You apply through Alberta|Create an Alberta|phone: "Alberta/);
+});

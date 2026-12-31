@@ -6184,7 +6184,7 @@ function v2Enhance(currentView, app) {
   // Each render replaces the page, so observers and listeners from the previous one are released first.
   v2Observers.forEach((io) => io.disconnect()); v2Observers.clear();
   if (v2TocCleanup) { v2TocCleanup(); v2TocCleanup = null; }
-  if (currentView !== "landing") { v2DemoResume = null; v2StageResume = {}; }
+  if (currentView !== "landing") v2StageResume = {};
   if (currentView !== "landing") { v2RibbonToken++; if (v2RibbonStop) { v2RibbonStop(); v2RibbonStop = null; } }
   // The entrance plays only when the view changes; same-view re-renders (a toggle, an answer) stay still.
   if (currentView !== v2LastView && v2MotionAllowed()) { app.classList.remove("v2-route-in"); void app.offsetWidth; app.classList.add("v2-route-in"); }
@@ -6286,8 +6286,7 @@ function v2Landing(app) {
   }));
   v2ExploreWire(app);
   app.querySelectorAll(".v2-feat").forEach(v2Stage);
-  const compare = app.querySelector(".v2-compare");
-  if (compare) v2Demo(compare);
+  app.querySelectorAll("[data-start-guide]").forEach((el) => el.addEventListener("click", () => { detailFrom = "landing"; setState("detail", { detailId: el.dataset.startGuide }); }));
   v2CatsWire(app);
 }
 const v2Observers = new Set(); // disconnected when the landing page is left, so detached sections are released
@@ -6387,6 +6386,9 @@ function v2CountTo(el, n) {
   requestAnimationFrame(step);
 }
 
+const V2_START = [["cdb-adult", "cdb"], ["child-disability-benefit", "child"], ["rdsp", "rdsp"], ["cwb-disability", "work"]];
+const v2Money = (n) => new Intl.NumberFormat(LANG === "fr" ? "fr-CA" : "en-CA", { style: "currency", currency: "CAD", currencyDisplay: "narrowSymbol", minimumFractionDigits: Number.isInteger(n) ? 0 : 2 }).format(n);
+
 function renderLandingV2() {
   const esc = reqEscape;
   const provName = ([, en, fr]) => (LANG === "fr" ? fr : en);
@@ -6396,24 +6398,19 @@ function renderLandingV2() {
   // Each panel: one sentence for screen readers, then its session, which they skip.
   const stage = (id, panels) => `<div class="v2-stage">${panels.map(([sr, html], i) => `<div role="tabpanel" id="${id}panel${i}" aria-labelledby="${id}tab${i}"${i ? " hidden" : ""}><p class="sr-only">${t(sr)}</p>${html}</div>`).join("")}</div>`;
 
-  /* Search-vs-AbilityFinder demo. Purely illustrative, so hidden from assistive tech;
-     the same comparison is given as text right beside it for screen readers. */
-  const compare = `
-    <section class="v2-sec v2-compare" aria-labelledby="v2cmp-h">
-      <div class="v2-sec-head"><h2 class="v2-h2" id="v2cmp-h">${t("prob.title")}</h2>${pause}</div>
-      <div class="sr-only"><h3>${t("prob.badH")}</h3><ul>${[1, 2, 3, 4].map((i) => `<li>${t("prob.bad" + i)}</li>`).join("")}</ul><h3>${t("prob.goodH")}</h3><ul>${[1, 2, 3, 4].map((i) => `<li>${t("prob.good" + i)}</li>`).join("")}</ul><h3>${esc(t("l2.cmpAfH"))} (${esc(t("l2.example"))})</h3>${v2PlanText()}</div>
-      <div class="v2-demo v2-cmp" data-step="0" aria-hidden="true">
-        <div class="v2-cmp-pane bad">
-          <div class="v2-cmp-h"><span>${t("l2.cmpSelfH")}</span><span class="v2-tabcount"><b class="js-tabs">1</b> <span class="js-tabword">${t("l2.cmpTab1")}</span></span></div>
-          ${v2DemoBrowser()}
-          <p class="v2-cmp-end">${t("l2.cmpSelfEnd")}</p>
-        </div>
-        <div class="v2-cmp-pane good">
-          <div class="v2-cmp-h"><span>${icon("compass")}${esc(t("l2.cmpAfH"))}</span><span class="pl-example">${esc(t("l2.example"))}</span></div>
-          ${v2Plan()}
-          <p class="v2-cmp-end">${esc(t("l2.cmpAfEnd"))}</p>
-        </div>
+  // Start with one: the tax credit leads, then the four programs that need it. Amounts come from BENEFIT_VALUES.
+  const startFirst = `
+    <section class="v2-sec v2-start" aria-labelledby="v2start-h">
+      <h2 id="v2start-h">${t("st.h1")} <span>${t("st.h2")}</span></h2>
+      <div class="st-grid">
+        <div class="st-lead"><p>${t("st.here")}</p><h3>${t("l2.cmpP1")}</h3><p class="st-about">${t("st.about")}</p>
+          <button class="btn st-go" type="button" data-start-guide="dtc">${t("st.apply")} ${icon("arrowRight")}</button></div>
+        ${V2_START.map(([id, key]) => { const v = BENEFIT_VALUES[id], monthly = !!v.monthlyMax; return `<button class="st-card st-${key}" type="button" data-start-guide="${id}">
+          <span class="st-name">${t(`st.${key}`)}</span> <span class="st-who">${t(`st.${key}Who`)}</span>
+          <span class="st-amt"><small>${t("st.upTo")}</small> <strong>${v2Money(monthly ? v.monthlyMax : v.annualMax)}</strong> <small>${t(monthly ? "st.month" : "st.year")}</small></span>${icon("arrowRight")}
+        </button>`; }).join("")}
       </div>
+      <p class="st-note">${t("st.note")}</p>
     </section>`;
 
   const lifeItems = [["life-diagnosed", "compass", "diagnosed"], ["life-turning18", "clock", "turning18"], ["life-parent", "family", "parent"], ["life-unable", "unable", "unable"], ["life-alberta", "globe", "alberta"], ["life-helper", "help", "helper"]];
@@ -6480,7 +6477,7 @@ function renderLandingV2() {
 
     <section class="v2-sources" aria-label="${t("v2.sourcesLabel")}"><p>${t("v2.sources")}</p><div class="v2-marquee" aria-hidden="true"><div class="v2-track">${(() => { const d = ["canada.ca", "alberta.ca", "gov.bc.ca", "ontario.ca", "saskatchewan.ca", "gov.mb.ca", "gnb.ca", "novascotia.ca", "princeedwardisland.ca", "gov.nl.ca", "quebec.ca", "ramq.gouv.qc.ca"]; return [...d, ...d].map((x) => `<span>${x}</span>`).join(""); })()}</div></div></section>
 
-    ${compare}
+    ${startFirst}
 
     <section class="v2-sec v2-feat v2-how reveal-v2" aria-labelledby="v2how-h">
       ${tabsBlock("v2how", t("l2.howH"), "", [["how.1h", "how.1p"], ["how.2h", "how.2p"], ["how.3h", "how.3p"]], t("l2.howSub"))}
@@ -6577,8 +6574,7 @@ function v2ExploreWire(app) {
   v2ExploreUpdate(root);
 }
 
-/* The small sessions on the home page: "searching on your own", the same search with
-   AbilityFinder, and one per tab of "How it works" and "Everything you need to apply".
+/* The small sessions on the home page: one per tab of "How it works" and "Everything you need to apply".
    Every site, page and post here is made up, and all of it sits inside an aria-hidden
    window with nothing focusable, so nothing in it can be reached or read out. */
 const v2Say = (key) => key.includes(".") ? key : t(`l2.${key}`); // "abilityfinder.ca" is already an address
@@ -6587,10 +6583,10 @@ const v2Ico = (kind) => `<span class="bx-ico k-${kind}">${icon(V2_ICO[kind])}</s
 const v2Page = (id, body, cls = "") => `<div class="bx-page${cls && " " + cls}" data-page="${id}"><div class="bx-body">${body}</div></div>`;
 function v2Browser(tabs, url, pages, cls = "") {
   const glyph = (d) => `<svg viewBox="0 0 16 16" aria-hidden="true"><path d="${d}"/></svg>`;
-  return `<div class="bx-win${cls && " " + cls}${tabs.length > 1 ? " has-tabs" : ""}${cls ? "" : " search-address"}" aria-hidden="true">
+  return `<div class="bx-win${cls && " " + cls}${tabs.length > 1 ? " has-tabs" : ""}" aria-hidden="true">
     <div class="bx-bar">
       <span class="bx-nav"><span class="bx-lights"><i></i><i></i><i></i></span><span class="bx-extra">${glyph("M3 2.5h10a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1ZM6 3v10")}</span>${glyph("M10 3 5 8l5 5")}${glyph("M6 3l5 5-5 5")}</span>
-      <span class="bx-addr"><span class="bx-location">${icon("lock")}${icon("search")}<span class="bx-url">${reqEscape(url)}</span></span><span class="bx-reload">${glyph("M12.5 6a5 5 0 1 0 .4 4M13 2v4H9")}</span></span>
+      <span class="bx-addr"><span class="bx-location">${icon("lock")}<span class="bx-url">${reqEscape(url)}</span></span><span class="bx-reload">${glyph("M12.5 6a5 5 0 1 0 .4 4M13 2v4H9")}</span></span>
       <span class="bx-tools"><span class="bx-extra">${glyph("M6 7H4v7h8V7h-2M8 10V2M5.5 4.5 8 2l2.5 2.5")}</span><span class="bx-new">${glyph("M8 3v10M3 8h10")}</span><span class="bx-extra">${glyph("M2 5h9v9H2zM5 5V2h9v9h-3")}</span></span>
     </div>
     ${tabs.length > 1 ? `<div class="bx-tabs">${tabs.map(([kind, name], i) => `<span class="bx-tab${i ? "" : " on"}" data-i="${i}"${i ? " hidden" : ""}><span class="bx-x">×</span><span class="bx-tab-label">${v2Ico(kind)}<span class="bx-tt">${reqEscape(name)}</span></span></span>`).join("")}</div>` : ""}
@@ -6599,29 +6595,6 @@ function v2Browser(tabs, url, pages, cls = "") {
     <span class="bx-click"></span><svg class="bx-ptr" viewBox="0 0 16 22" aria-hidden="true"><path d="M1 1v16.500l4-3.800 2.700 6.300 3-1.300-2.700-6.200h5.600z"/></svg>
   </div>`;
 }
-const V2_DEMO_TAB_ICONS = ["s", "m", "s", "f", "r", "m", "p", "s", "h", "f", "r", "s"];
-const V2_DEMO_TAB_NAMES = ["cmpNewTab", "cmpSiteManual", "cmpNewTab", "cmpSiteForum", "cmpSiteReg", "cmpSiteManual", "cmpSiteForm", "cmpQuery", "cmpSiteHelp", "cmpSiteForum", "cmpSiteReg", "cmpQuery2"];
-function v2DemoBrowser() {
-  const tx = v2Say;
-  const home = (id, key) => v2Page(id, `<p class="bx-logo">${tx("cmpSearchName")}</p>
-    <div class="bx-box">${icon("search")}<span class="bx-typed"><span class="js-type" data-key="${key}"></span><i class="v2-caret"></i></span></div>
-    <ul class="bx-sugs">${[0, 1, 2, 3, 4].map((i) => `<li class="bx-sug bx-sug${i}">${icon("search")}<span>${tx("cmpSug" + i)}</span></li>`).join("")}</ul>
-    <span class="bx-go">${tx("cmpSearchName")}</span>`, "bx-home");
-  const result = (kind, site, crumb, title, snip, extra) => `<div class="bx-r ${extra || ""}"><p class="bx-site">${v2Ico(kind)}<span><span>${tx(site)}</span><small>${tx(crumb)}</small></span></p>
-    ${extra === "ad" ? `<p class="bx-ad">${tx("cmpSponsored")}</p>` : ""}<p class="bx-title">${tx(title)}</p><p class="bx-snip">${tx(snip)}</p></div>`;
-  const ad = result("p", "cmpSiteAd", "cmpCrumbAd", "cmpAdTitle", "cmpAdSnip", "ad");
-  const manual = result("m", "cmpSiteManual", "cmpCrumbManual", "cmpManTitle", "cmpManSnip", "r-manual");
-  const reg = result("r", "cmpSiteReg", "cmpCrumbReg", "cmpRegTitle", "cmpRegSnip");
-  const forum = result("f", "cmpSiteForum", "cmpCrumbForum", "cmpForTitle", "cmpForSnip", "r-forum");
-  const para = (key) => `<p>${tx(key)}</p>`;
-  const doc = v2Page("doc", `<p class="bx-docpath">${tx("cmpCrumbManual")} · PDF</p><p class="bx-h">${tx("cmpDocH1")}</p>${["cmpDoc1", "cmpDoc2", "cmpDoc3"].map(para).join("")}<p class="bx-h">${tx("cmpDocH2")}</p>${["cmpDoc4", "cmpDoc5", "cmpDoc6"].map(para).join("")}<p class="bx-h">${tx("cmpDocH3")}</p>${["cmpDoc7", "cmpDoc8", "cmpDoc1", "cmpDoc5"].map(para).join("")}`, "bx-doc");
-  const post = (who, when, body, cls) => `<div class="bx-post ${cls || ""}"><p class="bx-who"><b>${tx(who)}</b><small>${tx(when)}</small></p><p>${tx(body)}</p></div>`;
-  const thread = v2Page("forum", `<p class="bx-h">${tx("cmpForTitle")}</p>${post("cmpWho1", "cmpWhen1", "cmpPost1")}${post("cmpWho2", "cmpWhen2", "cmpPost2", "reply")}${post("cmpWho3", "cmpWhen3", "cmpPost3", "reply")}`, "bx-forum");
-  return v2Browser(V2_DEMO_TAB_NAMES.map((name, i) => [V2_DEMO_TAB_ICONS[i], tx(name)]), tx("cmpAddr"),
-    home("home1", "cmpQuery") + v2Page("res1", ad + manual + reg + forum) + doc + home("home2", "cmpQuery2") + v2Page("res2", forum + reg + ad + manual) + thread);
-}
-
-/* AbilityFinder's own pages in the demos, drawn like the real wizard, list and guide. */
 function v2AfBrowser(pages, second) {
   const head = `<div class="bx-app"><span>${icon("compass")}AbilityFinder</span><span class="v2-ex-tag">${t("l2.example")}</span></div>`;
   return v2Browser([["a", "AbilityFinder"], ...(second ? [["h", second]] : [])], "abilityfinder.ca", head + pages, "af");
@@ -6640,46 +6613,6 @@ const v2Checks = (keys) => `<div class="bx-checks">${keys.map((key, i) => `<span
 const v2Ready = (n, m) => t("l2.ready").replace("{n}", n).replace("{m}", m);
 const v2Guide = (id, extra) => v2Page(id, `<p class="bx-kick">${t("l2.fdFed")}</p><p class="bx-q">${t("l2.cmpP1")}</p>
   <p class="bx-sub"><b>${t("guide.need")}</b><small class="js-ready">${v2Ready(0, 3)}</small></p>${v2Checks(["hg1", "hg2", "hg3"])}${extra}`);
-
-/* The plan is complete before the clock starts. data-at marks when to highlight each item. */
-const V2_PLAN_ANSWERS = [["cmpA2", "access", 300], ["cmpA1", "globe", 700], ["plLong", "chronic", 1100], ["plIncome", "money", 1500]];
-const v2PlanCopy = (key) => reqEscape(t(`l2.${key}`));
-function v2PlanText() {
-  const copy = v2PlanCopy;
-  return `<p>${copy("plAnswers")}: ${V2_PLAN_ANSWERS.map(([key]) => copy(key)).join(", ")}.</p>
-    <p>${copy("plStart")}. ${copy("plFirst")}: ${copy("cmpP1")}. ${copy("plDo1")} ${copy("cmpP2")}: ${copy("plDo2")}</p>
-    <p>${copy("plLater")}: ${copy("cmpP3")}. ${copy("plDo3")}</p>
-    <p>${copy("plNext")}: ${copy("plBook")}.</p><p>${copy("cmpAfEnd")}</p>`;
-}
-function v2Plan() {
-  const copy = v2PlanCopy;
-  const bar = (n, tone, symbol, at) => `<div class="pl-bar ${tone} in" data-at="${at}">
-    <span class="pl-tile">${icon(symbol)}</span><div class="pl-detail">
-      ${n === 1 ? `<small class="pl-flag">${copy("plFirst")}</small>` : ""}
-      <b>${copy(`cmpP${n}`)}</b><span>${copy(`plDo${n}`)}</span>
-    </div></div>`;
-  const arrow = (shape, view, path, head) => `<svg class="pl-arrow ${shape}" viewBox="${view}" preserveAspectRatio="none" aria-hidden="true">
-    <path d="${path}"/><path d="${head}"/>
-    <path class="pl-draw" d="${path}" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="0"/><path class="pl-tip" d="${head}"/>
-  </svg>`;
-  return `<div class="v2-plan">
-    <div class="pl-answers"><span class="pl-label">${copy("plAnswers")}</span><div class="pl-chips">
-      ${V2_PLAN_ANSWERS.map(([key, symbol, at]) => `<span class="pl-chip in" data-at="${at}">${icon(symbol)}<span>${copy(key)}</span>${icon("check", "pl-tick")}</span>`).join("")}
-    </div></div>
-    <svg class="pl-feed" viewBox="0 0 12 20" aria-hidden="true"><path d="M6 0V20"/><circle cx="6" cy="17" r="2.5"/></svg>
-    <div class="pl-map">
-      <div class="pl-label pl-start">${copy("plStart")}</div>
-      ${bar(1, "pl-credit", "list", 2200)}${bar(2, "pl-ontario", "health", 2900)}
-      <div class="pl-link in pl-linked" data-at="3600">
-        ${arrow("pl-curve", "0 0 40 100", "M0 2C33 2 7 98 37 98", "m32 96 5 2-5 2")}
-        ${arrow("pl-down", "0 0 16 24", "M8 1V22", "m4 18 4 4 4-4")}
-      </div>
-      <div class="pl-label pl-later">${copy("plLater")}</div>
-      ${bar(3, "pl-benefit", "money", 4300)}
-    </div>
-    <div class="pl-next in" data-at="5200"><div><span class="pl-label">${copy("plNext")}</span><b>${copy("plBook")}</b></div>${icon("arrowRight")}</div>
-  </div>`;
-}
 
 /* One window per tab: "How it works", then "Everything you need to apply". */
 function v2HowDemos() {
@@ -6711,29 +6644,13 @@ function v2FeatDemos() {
 
 /* The timelines. One row per scene, played in order; every time is in milliseconds from
    the start of its scene.
-   page: which page shows · tabs: tabs drawn (the newest is in front; 1 if absent) · pile: tabs
-   open one by one · url: address bar · load: loading time · type: the query being typed
+   page: which page shows · tabs: tabs drawn (the newest is in front; 1 if absent) · url: address bar · load: loading time
    move: pointer stops [ms, target]: a selector in the page, "page|selector" for another page,
    "+" or [x, y] as fractions of the window · scroll: [ms, pixels, selector (to its top) or
    "fit selector" (just far enough to show all of it)]
    click: time or times, each on the stop the pointer rests at · hover: when the last one lights up
    do: [ms, selector, change] with change "class", "-class" or "=n/m" for a ready count; it stays */
-const V2_DEMO_SCENES = [
-  { id: "home", ms: 3100, page: "home1", tabs: 1, url: "cmpAddr", type: { key: "cmpQuery", from: 300, to: 2250 }, move: [[0, [0.86, 0.9]], [2200, [0.86, 0.9]], [2900, ".bx-sug0 span"]], click: 2950 },
-  { id: "results", ms: 2900, page: "res1", tabs: 1, url: "cmpQuery", load: 600, scroll: [[0, 0], [1100, 0], [1900, 56]], move: [[0, [0.5, 0.5]], [1900, [0.5, 0.5]], [2500, ".r-manual .bx-title"]], hover: 2450, click: 2750 },
-  { id: "manual", ms: 3000, page: "doc", tabs: 2, url: "cmpUrlManual", slide: true, load: 400, scroll: [[0, 0], [700, 0], [1500, 120], [2000, 120], [2800, 270]], move: [[0, [0.82, 0.62]], [2400, [0.82, 0.62]], [2900, "+"]], click: 2950 },
-  { id: "search-again", ms: 1700, page: "home2", tabs: 3, url: "cmpAddr", slide: true, type: { key: "cmpQuery2", from: 150, to: 1150 }, move: [[0, "+"], [800, "+"], [1450, ".bx-sug4 span"]], click: 1550 },
-  { id: "results-again", ms: 1500, page: "res2", tabs: 3, url: "cmpQuery2", load: 350, move: [[0, "home2|.bx-sug4 span"], [950, ".r-forum .bx-title"]], hover: 900, click: 1250 },
-  { id: "forum", ms: 1900, page: "forum", tabs: 4, url: "cmpUrlForum", slide: true, load: 300, scroll: [[0, 0], [800, 0], [1600, 90]], move: [[0, [0.7, 0.55]], [1900, [0.9, 0.12]]] },
-  { id: "pile-manual", ms: 600, page: "doc", tabs: 6, pile: true, url: "cmpUrlManual", slide: true, move: [[0, [0.9, 0.12]]] },
-  { id: "pile-results", ms: 600, page: "res1", tabs: 8, pile: true, url: "cmpQuery", slide: true, move: [[0, [0.9, 0.12]]] },
-  { id: "pile-forum", ms: 600, page: "forum", tabs: 10, pile: true, url: "cmpUrlForum", slide: true, move: [[0, [0.9, 0.12]]] },
-  { id: "stuck", ms: 1500, page: "res2", tabs: 12, pile: true, url: "cmpQuery2", move: [[0, [0.9, 0.12]], [900, [0.9, 0.82]]] },
-];
 const v2Length = (scenes) => scenes.reduce((sum, s) => sum + s.ms, 0);
-const V2_DEMO_END = v2Length(V2_DEMO_SCENES);
-// When the tab count and the search conclusion change colour (data-step 1 to 4).
-const V2_DEMO_STEPS = [2500, 5600, 14100, 16000];
 const V2_HOW_SCENES = [
   [{ id: "who", ms: 2500, page: "who", move: [[0, [0.82, 0.86]], [450, [0.82, 0.86]], [1100, ".js-pick"]], click: 1200, do: [[1220, ".js-pick", "pick"], [1700, ".bx-prog", "on"]] },
     { id: "age", ms: 3000, page: "age", move: [[0, "who|.js-pick"], [600, "who|.js-pick"], [1200, ".js-pick"], [1700, ".js-pick"], [2300, ".js-next"]], click: [1300, 2400], do: [[1320, ".js-pick", "pick"], [2500, ".bx-prog", "on"]] }],
@@ -6752,25 +6669,15 @@ const V2_FEAT_SCENES = [
 ];
 
 const v2Ease = (k) => k <= 0 ? 0 : k >= 1 ? 1 : k < 0.5 ? 2 * k * k : 1 - 2 * (1 - k) * (1 - k);
-// Uneven, like a person typing: the share of the time each character takes.
-const V2_PACE = [1, 0.7, 1.5, 0.8, 0.9, 1.9, 0.6, 1.1, 0.8, 1.3, 0.7];
-function v2Typed(text, k) {
-  const weights = [...text].map((c, i) => V2_PACE[i % V2_PACE.length] + (c === " " ? 0.7 : 0));
-  let left = k * weights.reduce((a, b) => a + b, 0), n = 0;
-  while (n < text.length && left >= weights[n]) left -= weights[n++];
-  return k >= 1 ? text : text.slice(0, n);
-}
-
 /* Draws one window at any moment of its timeline, from the time alone, so a pause, a
    print or a rebuild always gives the same frame. Positions are measured once and kept
    until measure() is called (resize, fonts) or a `do` step changes the layout. */
-function v2Window(win, scenes, { tabName, counted } = {}) {
+function v2Window(win, scenes) {
   const $ = (sel, root = win) => root.querySelector(sel);
   const all = (sel, root = win) => [...root.querySelectorAll(sel)];
   const view = $(".bx-view"), tabEls = all(".bx-tab"), url = $(".bx-url"), ptr = $(".bx-ptr"), ring = $(".bx-click"), bar = $(".bx-load i"), covers = all(".bx-cover");
   const pages = Object.fromEntries(all(".bx-page").map((el) => [el.dataset.page, el]));
   const end = v2Length(scenes), home = url.textContent;
-  const typing = Object.entries(pages).filter(([, el]) => $(".js-type", el));
 
   // Lasting changes: put everything back as it was, then apply all that has happened so far.
   const steps = [], first = new Map();
@@ -6857,23 +6764,13 @@ function v2Window(win, scenes, { tabName, counted } = {}) {
     const scene = scenes[i], prior = scenes[i - 1], finished = time >= end;
     win.dataset.scene = scene.id;
 
-    // Tabs: a pile-up opens one at a time. The newest shows first, then the ones behind it.
-    const active = (scene.tabs || 1) - 1;
-    const count = scene.pile ? Math.min(scene.tabs, (prior ? prior.tabs : 1) + 1 + Math.floor(ms / 250)) : active + 1;
-    tabEls.forEach((tab, n) => {
-      tab.hidden = n !== active && n >= count - 1;
-      tab.classList.toggle("on", n === active);
-      const label = tabName && tabName(n, i), span = $(".bx-tt", tab);
-      if (label && span.textContent !== label) span.textContent = label;
-    });
-    win.classList.toggle("crowded", count > (size().inner < 420 ? 2 : 4));
-    if (counted) counted(count);
+    // Tabs: the newest is in front.
+    const count = scene.tabs || 1;
+    tabEls.forEach((tab, n) => { tab.hidden = n >= count; tab.classList.toggle("on", n === count - 1); });
 
     // Address bar, loading line, pages.
     const address = scene.url ? v2Say(scene.url) : home;
     if (url.textContent !== address) url.textContent = address;
-    win.classList.toggle("search-address", scene.url === "cmpAddr" || !!scene.url?.startsWith("cmpQuery"));
-    url.classList.toggle("empty", scene.url === "cmpAddr");
     const loading = scene.load && ms < scene.load;
     bar.style.opacity = loading ? "1" : "0";
     bar.style.transform = `scaleX(${loading ? 0.15 + 0.85 * v2Ease(ms / scene.load) : 0})`;
@@ -6881,20 +6778,6 @@ function v2Window(win, scenes, { tabName, counted } = {}) {
     const waiting = i && !finished && scene.load && !scene.slide && ms < scene.load * 0.5;
     const up = waiting ? prior.page : scene.page;
     const arrived = finished || !i ? 1 : Math.min(1, Math.max(0, (ms - (scene.load ? scene.load * 0.5 : 0)) / 200));
-
-    // Typing and suggestions.
-    for (const [name, page] of typing) {
-      const out = $(".js-type", page), full = v2Say(out.dataset.key);
-      const own = scenes.findIndex((s) => s.page === name), spec = scenes[own].type;
-      const value = i > own ? full : i < own ? "" : v2Typed(full, (ms - spec.from) / (spec.to - spec.from));
-      if (out.textContent !== value) out.textContent = value;
-      let listed = 0;
-      all(".bx-sug", page).forEach((li) => {
-        const match = value.length > 2 && listed < 4 && li.textContent.trim().toLowerCase().startsWith(value.toLowerCase());
-        li.hidden = !match; if (match) listed++;
-      });
-      page.classList.toggle("suggesting", listed > 0);
-    }
 
     // Read every position first, then write, so a frame never forces a second layout.
     const scroll = scrollAt(scene, ms), behind = prior ? scrollAt(prior, prior.ms).y : 0;
@@ -7026,40 +6909,6 @@ function v2Player({ section, box, end, rest = 300, draw, measure, next, wait, sa
     io.observe(box);
   } else { seen = true; sync(); }
   return player;
-}
-
-/* The comparison: both sides on one clock, so one Pause holds both. */
-let v2DemoResume = null;
-function v2Demo(section) {
-  const demo = section.querySelector(".v2-demo"), tabs = demo.querySelector(".js-tabs"), word = demo.querySelector(".js-tabword");
-  const own = v2Window(demo.querySelector(".bad .bx-win"), V2_DEMO_SCENES, {
-    tabName: (n, i) => v2Say(n === 0 && i > 0 ? "cmpQuery" : n === 2 && i > 3 ? "cmpQuery2" : V2_DEMO_TAB_NAMES[n]),
-    counted(count) {
-      const noun = v2Say(count === 1 ? "cmpTab1" : "cmpTabs");
-      if (tabs.textContent !== String(count)) tabs.textContent = count;
-      if (word.textContent !== noun) word.textContent = noun;
-    },
-  });
-  const plan = demo.querySelector(".v2-plan"), items = [...plan.querySelectorAll("[data-at]")];
-  const dot = plan.querySelector(".pl-feed circle"), link = plan.querySelector(".pl-link"), paths = [...link.querySelectorAll(".pl-draw")];
-  const fraction = (time, at, length) => Math.max(0, Math.min(1, (time - at) / length));
-  const setSvg = (el, name, value) => { if (el.getAttribute(name) !== value) el.setAttribute(name, value); };
-  v2Player({
-    section, box: demo, end: () => V2_DEMO_END, saved: v2DemoResume, save: (state) => { v2DemoResume = state; },
-    measure() { own.measure(); },
-    draw(time) {
-      own.draw(time);
-      items.forEach((el) => el.classList.toggle("in", time >= Number(el.dataset.at)));
-      // Drive the dot and the arrow from the same clock as the bars, including Pause and print.
-      const flow = fraction(time, 1500, 700), draw = fraction(time, Number(link.dataset.at), 500);
-      setSvg(dot, "cy", (3 + 14 * flow).toFixed(3));
-      paths.forEach((path) => setSvg(path, "stroke-dashoffset", (1 - draw).toFixed(3)));
-      link.classList.toggle("pl-linked", draw === 1);
-      const step = V2_DEMO_STEPS.filter((at) => time >= at).length;
-      demo.dataset.step = step; demo.dataset.scene = demo.querySelector(".bad .bx-win").dataset.scene;
-      V2_DEMO_STEPS.forEach((_, k) => demo.classList.toggle(`s${k + 1}`, step > k));
-    },
-  });
 }
 
 /* Tabs with a session in each panel. The scene, the tab's progress bar and Pause share one

@@ -6,10 +6,15 @@ Each entry: **Shipped** (commit + live version) · **Verified how** · **Decisio
 
 > Dates corrected 2026-10-16: earlier headings counted work sessions as days and ran ahead of the calendar. They now follow the real commit dates.
 
+## 2026-12-31 — "Start with one" on the home page (`?v=284`)
+
+- The two dark boxes about searching are gone. In their place is the version you picked: a big purple block for the Disability Tax Credit and four colour blocks for the programs that need it. Each block opens its guide. The amounts come from the site's own data.
+- **Mistake fixed:** the Canada Student Grant for Students with Disabilities told everyone to use Alberta Student Aid. It now gives Canada-wide steps and says it is not for students from Quebec, Nunavut or the Northwest Territories.
+- Codex was out of usage, so its review is still owed.
+
 ## 2026-12-31 — Shorter disclaimer (`?v=283`)
 
 - The disclaimer at the bottom uses the full page width: two or three centered lines on a computer. The words did not change.
-- **Needs you:** pick one of five new versions of the "With AbilityFinder" section.
 
 ## 2026-12-31 — Whole-site check: 15 of 16 findings fixed (`?v=282`)
 

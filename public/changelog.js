@@ -1,5 +1,11 @@
 /* Public record of material catalog and guide changes. Keep newest entries first. */
 const DATA_CHANGELOG = [
+  { date: "2026-12-31", text: "Fixed the Canada Student Grant for Students with Disabilities. Its steps were for Alberta only. They now work across Canada, and say where the grant is not available.",
+    revision: 34,
+    changes: [
+      { recordId: "csg-disability", kind: "application", summary: "Steps now fit every province that offers it. Quebec, Nunavut and the Northwest Territories do not." },
+    ],
+  },
   { date: "2026-12-31", text: "Checked the January 2027 changes. CPP disability and Quebec assistance now show 2027 amounts, and Yorkton and Beaumont have new rules.",
     revision: 33,
     changes: [

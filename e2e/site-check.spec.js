@@ -108,7 +108,8 @@ test("every program is listed, and French pages mark English program text", asyn
   await gotoReady(page);
   await open(page, "browse");
   await expect(page.locator("#browseResults [data-filling]")).toHaveCount(0);
-  expect(await page.locator("#browseResults .browse-card").count()).toBe(await page.evaluate(() => browseCatalog().length));
+  // The list fills in batches, so wait for the full count.
+  await expect(page.locator("#browseResults .browse-card")).toHaveCount(await page.evaluate(() => browseCatalog().length));
   await page.locator("#langBtn").click();
   await page.locator("#browseInput").fill("DTC");
   await expect(page.locator('#browseResults .browse-card:has([data-id="dtc"]) h3')).toHaveAttribute("lang", "en");

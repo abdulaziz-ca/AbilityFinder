@@ -4793,7 +4793,7 @@ const BENEFITS = [
       "Extra grant money for post-secondary students with a documented disability.",
     requires: ["student", "notBcStudentAidDuplicate", "csgNeedAndProgram"],
     note:
-      "You apply through Alberta Student Aid. One application covers this grant and the Alberta grant.",
+      "You apply when you ask your province or territory for student aid. Students from Quebec, Nunavut and the Northwest Territories cannot get this grant. They have their own student aid programs.",
     applyText: "Apply through your provincial student aid",
     applyUrl: (a) => STUDENT_AID[a.province] || FED_STUDENT_AID,
     source:
@@ -4802,20 +4802,19 @@ const BENEFITS = [
       about:
         "A federal grant (not a loan) to help post-secondary students with a permanent or persistent disability with the general costs of school.",
       steps: [
-        "Create an Alberta Student Aid account.",
-        "Apply for student aid for your program.",
-        "Complete the disability section and submit a Schedule 4 + medical documentation the first time.",
+        "Apply for student aid with your province or territory. You can apply for this grant at the same time.",
+        "Send a document that shows you have a disability with your application.",
       ],
       documents: [
-        "Proof of your disability (e.g. assessment or a completed Schedule 4)",
-        "Enrolment in a designated post-secondary program",
+        "A document that shows you have a disability",
+        "Enrolment in a qualified program at a designated school",
       ],
       tips: [
-        "One Alberta Student Aid application covers the federal grants and the Alberta grant. You do not apply separately.",
-        "You only need to submit disability documentation once, not every year.",
+        "You can get this grant for each year of study, as long as you still qualify.",
+        "The amount stays the same whatever your assessed need. It could reduce or replace a student loan.",
+        "In Alberta, one Alberta Student Aid application covers the federal grants and the Alberta grant. Call 1-855-606-2096 for help.",
       ],
       time: "Assessed with your student aid application.",
-      phone: "Alberta Student Aid: 1-855-606-2096",
     },
   },
   {
@@ -31278,7 +31277,7 @@ const BENEFIT_VERIFIED = {
   "bc-pharmacare-plan-g": "2026-10", "bc-pharmacare-plan-p": "2026-10", "bc-supplemental-bursary-students-disabilities": "2026-10",
   "bc-workbc-assistive-technology": "2026-10",
   // 2026-10 additions (same review, VERIFIED-DATES-2026-10-17.md):
-  "csg-disability": "2026-10", "csg-dse": "2026-10", "taxi-saver-bctransit": "2026-10",
+  "csg-disability": "2026-12", "csg-dse": "2026-10", "taxi-saver-bctransit": "2026-10",
   "home-accessibility-tax-credit": "2026-10", "fscd": "2026-10", "ab-grant-disability": "2026-10",
   "lethbridge-fee-assistance": "2026-10", "medicinehat-fair-entry": "2026-10",
   "bc-fuel-tax-refund-disabilities": "2026-10", "bc-icbc-disability-discount": "2026-10",

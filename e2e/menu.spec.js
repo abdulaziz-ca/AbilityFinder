@@ -147,16 +147,6 @@ test("the coverage page's list buttons open their pages", async ({ page }) => {
   }
 });
 
-test("the example plan is readable without the animation", async ({ page }) => {
-  await gotoReady(page);
-  const text = await page.locator(".v2-compare .sr-only").first().innerText();
-  const order = ["Start today", "Disability Tax Credit", "Ontario Disability Support Program", "Apply at the same time",
-    "Once the tax credit is approved", "Canada Disability Benefit", "Needs the tax credit first", "Next step"].map((part) => text.indexOf(part));
-  expect(order.every((at) => at >= 0)).toBe(true);
-  expect(order).toEqual([...order].sort((a, b) => a - b));
-});
-
-
 test("on wide screens About groups work and data in two roomy columns", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await gotoReady(page);
