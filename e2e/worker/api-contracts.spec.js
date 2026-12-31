@@ -1,6 +1,38 @@
 import { test, expect } from "@playwright/test";
+import { gotoReady } from "../app-ready";
 
-const SAME_ORIGIN = "http://127.0.0.1:8788";
+for (const width of [1440, 390]) {
+  test(`assistant sends the new place as a separate turn at ${width}px`, async ({ page }, testInfo) => {
+    await gotoReady(page);
+    await page.setViewportSize({ width, height: width === 1440 ? 960 : 844 });
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    const questions = [];
+    // Wrangler's local AI binding does not run a model. Test the browser's
+    // conversation transport here; the Node suite inspects the real AI prompt.
+    await page.route("**/api/ask", async route => {
+      const { messages } = route.request().postDataJSON();
+      const reply = questions.length ? "For Ontario, start with the Ontario Disability Support Program guide." : "For Alberta, start with the AISH guide.";
+      questions.push(messages.filter(message => message.role === "user").map(message => message.content));
+      await route.fulfill({ contentType: "text/event-stream", body: `event: delta\ndata: ${JSON.stringify({ text: reply })}\n\nevent: done\ndata: {}\n\n` });
+    });
+    await page.locator("#askFab").click();
+    await page.locator("#askAccept").click();
+    const input = page.locator("#askInput");
+    await input.fill("Can I apply for AISH in Alberta?");
+    await input.press("Enter");
+    await expect(page.locator("#askLog")).toContainText("start with the AISH guide");
+    await expect(input).toBeEnabled();
+    await input.fill("What about in Ontario?");
+    await input.press("Enter");
+    await expect(page.locator("#askLog")).toContainText("start with the Ontario Disability Support Program guide");
+    expect(questions).toEqual([["Can I apply for AISH in Alberta?"], ["Can I apply for AISH in Alberta?", "What about in Ontario?"]]);
+    await expect(page.locator("#askSend")).toBeVisible();
+    for (const theme of ["dark", "light"]) {
+      await page.locator("html").evaluate((html, mode) => { html.dataset.theme = mode; }, theme);
+      await page.screenshot({ path: testInfo.outputPath(`assistant-${width}-${theme}.png`), animations: "disabled" });
+    }
+  });
+}
 
 function expectNoCorsGrant(response) {
   expect(response.headers()["access-control-allow-origin"]).toBeUndefined();
@@ -40,31 +72,31 @@ test("SEC-02: the assistant API refuses cross-origin and origin-less callers", a
   expectNoCorsGrant(originless);
 });
 
-test("SEC-02: a same-origin preflight is allowed without CORS grants", async ({ request }) => {
+test("SEC-02: a same-origin preflight is allowed without CORS grants", async ({ request, baseURL }) => {
   const response = await request.fetch("/api/ask", {
     method: "OPTIONS",
-    headers: { Origin: SAME_ORIGIN },
+    headers: { Origin: new URL(baseURL).origin },
   });
 
   expect(response.status()).toBe(204);
   expectNoCorsGrant(response);
 });
 
-test("method handling", async ({ request }) => {
+test("method handling", async ({ request, baseURL }) => {
   const response = await request.get("/api/ask", {
-    headers: { Origin: SAME_ORIGIN },
+    headers: { Origin: new URL(baseURL).origin },
   });
 
   expect(response.status()).toBe(405);
 });
 
-test("SEC-04: oversized bodies are refused on both write endpoints", async ({ request }) => {
+test("SEC-04: oversized bodies are refused on both write endpoints", async ({ request, baseURL }) => {
   const oversizedBody = "x".repeat(65_537);
 
   for (const endpoint of ["/api/ask", "/api/feedback"]) {
     const response = await request.post(endpoint, {
       headers: {
-        Origin: SAME_ORIGIN,
+        Origin: new URL(baseURL).origin,
         "Content-Type": "application/json",
         "Content-Length": String(oversizedBody.length),
       },
@@ -77,10 +109,10 @@ test("SEC-04: oversized bodies are refused on both write endpoints", async ({ re
   }
 });
 
-test("SEC-04: a small malformed body still reaches validation", async ({ request }) => {
+test("SEC-04: a small malformed body still reaches validation", async ({ request, baseURL }) => {
   const response = await request.post("/api/ask", {
     headers: {
-      Origin: SAME_ORIGIN,
+      Origin: new URL(baseURL).origin,
       "Content-Type": "application/json",
     },
     data: "not-json",

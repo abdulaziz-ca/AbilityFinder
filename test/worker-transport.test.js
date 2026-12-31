@@ -24,7 +24,7 @@ function loadWorkerForTest() {
   source = source
     .replace(
       /import\s*\{[\s\S]*?\}\s*from\s*"\.\/benefits-context\.js";/,
-      "const { BENEFITS_CONTEXT, BENEFIT_DETAILS, BENEFITS_SCOPE, PRACTITIONER_FORM_CONTEXT } = globalThis.__benefits;"
+      "const { BENEFIT_SEARCH, BENEFIT_DETAILS, BENEFITS_SCOPE, PRACTITIONER_FORM_CONTEXT } = globalThis.__benefits;"
     )
     .replace(
       /import\s*\{\s*runLinkCheck,\s*REPORT_KEY\s*\}\s*from\s*"\.\/link-check\.js";/,
@@ -231,6 +231,34 @@ test("exact same-origin assistant and feedback requests work without CORS header
   assert.equal(feedback.headers.get("access-control-allow-origin"), null);
   assert.equal(feedback.headers.get("cache-control"), "no-store");
   assert.deepEqual({ aiCalls, emailCalls }, { aiCalls: 1, emailCalls: 1 });
+});
+
+test("a place-only follow-up sends only the new area's grounding to the AI binding", async () => {
+  const worker = loadWorkerForTest();
+  const messages = [
+    { role: "user", content: "Can I apply for AISH in Alberta?" },
+    { role: "assistant", content: "Open the AISH guide." },
+    { role: "user", content: "What about in Ontario?" },
+  ];
+  let captured;
+  const response = await worker.fetch(new Request("https://abilityfinder.ca/api/ask", {
+    method: "POST",
+    headers: { "Content-Type": "application/json", "Origin": "https://abilityfinder.ca" },
+    body: JSON.stringify({ messages }),
+  }), {
+    ASK_LIMIT: { async limit() { return { success: true }; } },
+    AI: { async run(_model, options) {
+      captured = options.messages;
+      return (async function* () { yield new TextEncoder().encode("data: [DONE]\n\n"); })();
+    } },
+  });
+  assert.equal(response.status, 200);
+  await response.text();
+  assert.equal(captured[0].role, "system");
+  assert.match(captured[0].content, /### Ontario Disability Support Program/);
+  assert.doesNotMatch(captured[0].content, /\bAISH\b| \| ab-income-support/);
+  assert.ok(captured[0].content.length <= 9000);
+  assert.deepEqual(JSON.parse(JSON.stringify(captured.slice(1))), messages);
 });
 
 test("OPTIONS is accepted only from the exact request origin and never enables CORS", async () => {

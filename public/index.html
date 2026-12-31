@@ -27,15 +27,15 @@
     <meta name="theme-color" content="#14110e" media="(prefers-color-scheme: dark)" />
     <meta name="theme-color" content="#f7f2e9" media="(prefers-color-scheme: light)" />
 
-    <script src="dbManager.js?v=285"></script>
-    <script src="stateManager.js?v=285"></script>
-    <script src="theme-init.js?v=285"></script>
+    <script src="dbManager.js?v=286"></script>
+    <script src="stateManager.js?v=286"></script>
+    <script src="theme-init.js?v=286"></script>
 
     <!-- Fonts are self-hosted (see styles.css @font-face), so loading them does
          not contact an external font CDN. -->
     <link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="styles.css?v=285" />
-    <link rel="icon" href="favicon.svg?v=285" type="image/svg+xml" />
+    <link rel="stylesheet" href="styles.css?v=286" />
+    <link rel="icon" href="favicon.svg?v=286" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="apple-touch-icon.png" />
   </head>
   <body>
@@ -139,43 +139,42 @@
       <p class="sr-only" id="routeLive" aria-live="polite"></p>
     </div>
 
-    <div class="reading-guide" id="readingGuide" aria-hidden="true"></div>
-
     <div class="a11y-wrap">
-      <button class="a11y-fab" id="a11yFab" aria-expanded="false" aria-controls="a11yPanel" title="Accessibility options">
+      <button class="a11y-fab" id="a11yFab" type="button" aria-expanded="false" aria-controls="a11yPanel" aria-label="Accessibility" data-i18n-label="a11y.title">
         <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="4" r="1.7"/><path d="M5.5 8.5c2 .9 4.2 1.4 6.5 1.4s4.5-.5 6.5-1.4"/><path d="M12 9.5V14"/><path d="M12 14c1.6 0 3 1 3.6 2.5l1.4 3.5"/><path d="M12 14c-1.6 0-3 1-3.6 2.5L7 20"/></svg>
-        <span class="sr-only">Accessibility options</span>
       </button>
 
-      <div class="a11y-panel" id="a11yPanel" role="dialog" aria-label="Accessibility options" aria-modal="true" hidden>
+      <div class="a11y-panel" id="a11yPanel" role="dialog" aria-labelledby="a11yTitle" aria-modal="true" hidden>
         <div class="a11y-title">
-          <span data-i18n="a11y.title">Accessibility</span>
-          <button class="a11y-close" id="a11yClose" aria-label="Close">
+          <h2 id="a11yTitle" data-i18n="a11y.title">Accessibility</h2>
+          <button class="a11y-close" id="a11yClose" type="button" aria-label="Close" data-i18n-label="a11y.close">
             <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
           </button>
         </div>
 
-        <button class="a11y-read" id="a11yRead">
-          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6.5 9H3v6h3.5L11 19z"/><path d="M15.5 9.5a3.5 3.5 0 0 1 0 5"/><path d="M18.5 7a7 7 0 0 1 0 10"/></svg>
-          <span class="lbl" data-i18n="a11y.read">Read this page aloud</span>
-        </button>
-
-        <div class="a11y-size-row">
-          <span data-i18n="a11y.size">Text size</span>
-          <div class="a11y-size">
-            <button data-size="down" aria-label="Decrease text size">A−</button>
-            <button data-size="reset" aria-label="Reset text size">A</button>
-            <button data-size="up" aria-label="Increase text size">A+</button>
+        <div class="a11y-scroll">
+          <button class="a11y-read" id="a11yRead" type="button">
+            <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6.5 9H3v6h3.5L11 19z"/><path d="M15.5 9.5a3.5 3.5 0 0 1 0 5"/><path d="M18.5 7a7 7 0 0 1 0 10"/></svg>
+            <span class="lbl" data-i18n="a11y.read">Read this page aloud</span>
+          </button>
+          <button class="a11y-expand a11y-toggle" type="button" role="switch" aria-checked="false" data-toggle="biggerPanel">
+            <span data-i18n="a11y.biggerPanel">Bigger panel</span><span class="sw" aria-hidden="true"></span>
+          </button>
+          <div class="a11y-size-row">
+            <span><span data-i18n="a11y.size">Text size</span> <b id="a11yPercent">100%</b></span>
+            <div class="a11y-size">
+              <button type="button" data-size="down" data-i18n-label="a11y.down" aria-label="Decrease text size">A−</button>
+              <button type="button" data-size="reset" data-i18n-label="a11y.normal" aria-label="Reset text size">A</button>
+              <button type="button" data-size="up" data-i18n-label="a11y.up" aria-label="Increase text size">A+</button>
+            </div>
           </div>
+          <div class="a11y-grid" id="a11yTiles"></div>
         </div>
-
-        <button class="a11y-toggle" data-toggle="spacing" aria-pressed="false"><span data-i18n="a11y.spacing">Readable spacing</span><span class="sw" aria-hidden="true"></span></button>
-        <button class="a11y-toggle" data-toggle="contrast" aria-pressed="false"><span data-i18n="a11y.contrast">High contrast</span><span class="sw" aria-hidden="true"></span></button>
-        <button class="a11y-toggle" data-toggle="links" aria-pressed="false"><span data-i18n="a11y.links">Highlight links</span><span class="sw" aria-hidden="true"></span></button>
-        <button class="a11y-toggle" data-toggle="guide" aria-pressed="false"><span data-i18n="a11y.guide">Reading guide</span><span class="sw" aria-hidden="true"></span></button>
-        <button class="a11y-toggle" data-toggle="motion" aria-pressed="false"><span data-i18n="a11y.motion">Reduce motion</span><span class="sw" aria-hidden="true"></span></button>
-
-        <button class="a11y-resetall" id="a11yReset" data-i18n="a11y.reset">Reset accessibility</button>
+        <div class="a11y-footer">
+          <button class="a11y-resetall" id="a11yReset" type="button" data-i18n="a11y.reset">Reset all settings</button>
+          <button class="a11y-about" id="a11yAbout" type="button" data-i18n="a11y.about">About accessibility on this site</button>
+        </div>
+        <p class="sr-only" id="a11yStatus" role="status"></p>
       </div>
     </div>
 
@@ -230,19 +229,19 @@
       </div>
     </div>
 
-    <script src="icons.js?v=285"></script>
-    <script src="i18n.js?v=285"></script>
-    <script src="data-core.js?v=285" data-full-source="data.js?v=285"></script>
-    <script src="changelog.js?v=285"></script>
-    <script src="grants-data.js?v=285"></script>
-    <script src="orgs-data.js?v=285"></script>
-    <script src="programStatus.js?v=285"></script>
-    <script src="applications.js?v=285"></script>
-    <script src="backup.js?v=285"></script>
-    <script src="resultsGroups.js?v=285"></script>
-    <script src="topicIndex.js?v=285"></script>
-    <script src="freeHelp.js?v=285"></script>
-    <script src="app.js?v=285"></script>
+    <script src="icons.js?v=286"></script>
+    <script src="i18n.js?v=286"></script>
+    <script src="data-core.js?v=286" data-full-source="data.js?v=286"></script>
+    <script src="changelog.js?v=286"></script>
+    <script src="grants-data.js?v=286"></script>
+    <script src="orgs-data.js?v=286"></script>
+    <script src="programStatus.js?v=286"></script>
+    <script src="applications.js?v=286"></script>
+    <script src="backup.js?v=286"></script>
+    <script src="resultsGroups.js?v=286"></script>
+    <script src="topicIndex.js?v=286"></script>
+    <script src="freeHelp.js?v=286"></script>
+    <script src="app.js?v=286"></script>
     <!-- Cloudflare Web Analytics: cookieless visit counts (owner decision 2026-10-20). See the privacy page. -->
     <script defer src="/analytics.js"></script>
   </body>

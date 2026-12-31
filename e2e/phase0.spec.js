@@ -83,6 +83,7 @@ test("starting points ask before clearing work, resume at the first open questio
   await gotoReady(page);
   // With saved work, dismissing the prompt keeps everything.
   await page.evaluate(() => { answers = { ...BLANK(), forWho: "self", province: "AB" }; progress = { dtc: "saved" }; setState("landing"); });
+  await page.locator('[data-life-pick="alberta"]').click();
   page.once("dialog", (d) => d.dismiss());
   await page.locator('[data-nav="life-alberta"]').click();
   expect(await page.evaluate(() => [view, answers.province, progress.dtc])).toEqual(["landing", "AB", "saved"]);
@@ -92,10 +93,12 @@ test("starting points ask before clearing work, resume at the first open questio
   await expect(page.locator(".life-note")).toContainText("go with you when you move");
   // Parent shortcut pre-fills "My child", so it opens on the next open question.
   await page.evaluate(() => { answers = BLANK(); progress = {}; setState("landing"); });
+  await page.locator('[data-life-pick="parent"]').click();
   await page.locator('[data-nav="life-parent"]').click();
   expect(await page.evaluate(() => [answers.forWho, visibleSteps()[stepIndex].id])).toEqual(["child", "disabilities"]);
   // Turning 18 no longer forces "Myself, exactly 18".
   await page.evaluate(() => setState("landing"));
+  await page.locator('[data-life-pick="turning18"]').click();
   page.once("dialog", (d) => d.accept());
   await page.locator('[data-nav="life-turning18"]').click();
   expect(await page.evaluate(() => [answers.forWho, answers.ageBand])).toEqual([null, null]);

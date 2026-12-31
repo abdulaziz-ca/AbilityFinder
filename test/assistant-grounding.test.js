@@ -24,12 +24,12 @@ function generatedContext() {
   return context;
 }
 
-function loadWorkerForTest(generated) {
+function loadWorkerForTest(generated = generatedContext()) {
   let source = fs.readFileSync(path.join(ROOT, "src", "index.js"), "utf8");
   source = source
     .replace(
       /import\s*\{[\s\S]*?\}\s*from\s*"\.\/benefits-context\.js";/,
-      "const { BENEFITS_CONTEXT, BENEFIT_DETAILS, BENEFITS_SCOPE, PRACTITIONER_FORM_CONTEXT } = globalThis.__benefits;"
+      "const { BENEFIT_SEARCH, BENEFIT_DETAILS, BENEFITS_SCOPE, PRACTITIONER_FORM_CONTEXT } = globalThis.__benefits;"
     )
     .replace(
       /import\s*\{\s*runLinkCheck,\s*REPORT_KEY\s*\}\s*from\s*"\.\/link-check\.js";/,
@@ -51,7 +51,10 @@ function loadWorkerForTest(generated) {
   };
   vm.createContext(context);
   vm.runInContext(source, context);
-  return context.__worker;
+  return Object.assign(context.__worker, {
+    prompt: vm.runInContext("buildSystemPrompt", context),
+    retrieve: vm.runInContext("retrieveMatches", context),
+  });
 }
 
 test("grounding redaction covers money, percentages, age limits, cutoffs, and phone numbers", () => {
@@ -72,6 +75,10 @@ test("grounding redaction covers money, percentages, age limits, cutoffs, and ph
     "income under 45,000",
     "1-800-555-0199",
     "dial 2-1-1",
+    "2 450,40 $ CA par an",
+    "35,5 pour cent",
+    "moins de 19 ans",
+    "revenu net inférieur à 35 000",
   ].join(" · ");
 
   const redacted = redactGroundingNarrative(unsafe);
@@ -81,7 +88,7 @@ test("grounding redaction covers money, percentages, age limits, cutoffs, and ph
   assert.match(redacted, /\[age limit — see the guide\]/);
   assert.match(redacted, /\[cutoff — see the guide\]/);
   assert.match(redacted, /\[phone — see the guide\]/);
-  assert.doesNotMatch(redacted, /75\s*\/\s*50|2-1-1|%/);
+  assert.doesNotMatch(redacted, /75\s*\/\s*50|2-1-1|%|2 450|35,5|19 ans|35 000/);
 });
 
 test("the safety assertion fails closed when prohibited facts survive", () => {
@@ -94,9 +101,12 @@ test("the safety assertion fails closed when prohibited facts survive", () => {
 test("generated narrative grounding contains no prohibited numeric or contact facts", () => {
   const generated = generatedContext();
 
-  assertGroundingNarrativeSafe(generated.BENEFITS_CONTEXT, "catalogue");
+  assert.equal(Object.keys(generated.BENEFIT_SEARCH).length, generated.BENEFIT_COUNT);
+  for (const [id, [name, place, category, guide]] of Object.entries(generated.BENEFIT_SEARCH)) {
+    assertGroundingNarrativeSafe(`${name} ${place} ${category}`, `${id} catalogue`);
+    assert.ok(!guide || /^[a-z0-9-]+$/.test(guide));
+  }
   for (const [id, detail] of Object.entries(generated.BENEFIT_DETAILS)) {
-    assertGroundingNarrativeSafe(detail.name, `${id} name`);
     assertGroundingNarrativeSafe(detail.text, `${id} detail`);
     if (detail.phone) {
       assert.equal(typeof detail.phone, "string");
@@ -106,23 +116,23 @@ test("generated narrative grounding contains no prohibited numeric or contact fa
   }
 });
 
-test("assistant scope is generated from the live BC catalogue switch", () => {
-  const generated = generatedContext();
-  const worker = fs.readFileSync(path.join(ROOT, "src", "index.js"), "utf8");
+const PROVINCES = ["Alberta", "British Columbia", "Ontario", "Saskatchewan", "Manitoba", "New Brunswick", "Nova Scotia", "Prince Edward Island", "Newfoundland and Labrador", "Quebec"];
+const user = (content) => ({ role: "user", content });
+const MATCH_HEADER = "## MATCHED PROGRAMS (name, place, guide ID if published)";
 
-  assert.equal(generated.BENEFITS_SCOPE.bcEnabled, true);
-  assert.deepEqual(
-    Array.from(generated.BENEFITS_SCOPE.provinces),
-    ["Alberta", "British Columbia"]
-  );
-  assert.match(worker, /BENEFITS_SCOPE\.label/);
-  assert.match(worker, /BENEFITS_SCOPE\.provinces/);
-  assert.doesNotMatch(worker, /Scope is Alberta and federal Canada only/);
+test("assistant scope includes every live province and clearly separates federal-only territory listings", () => {
+  const generated = generatedContext();
+  assert.deepEqual(Array.from(generated.BENEFITS_SCOPE.provinces), PROVINCES);
+  const worker = loadWorkerForTest(generated);
+  const scope = worker.prompt([user("Hello")]).match(/^Scope: (.+)$/m)[1];
+  for (const province of PROVINCES) assert.ok(scope.includes(province), province);
+  assert.match(scope, /listed cities/);
+  assert.match(scope, /territories.*federal programs only/);
+  assert.match(scope, /Federal programs across Canada/);
 });
 
-test("Worker sends the generated BC scope and redacted catalogue to AI", async () => {
-  const generated = generatedContext();
-  const worker = loadWorkerForTest(generated);
+test("Worker sends the national scope and only redacted, relevant catalogue rows to AI", async () => {
+  const worker = loadWorkerForTest();
   let requestOptions;
   const aiStream = {
     async *[Symbol.asyncIterator]() {
@@ -155,15 +165,195 @@ test("Worker sends the generated BC scope and redacted catalogue to AI", async (
   const response = await worker.fetch(request, env);
   const body = await response.text();
   const system = requestOptions.messages[0].content;
-  const catalogue = system
-    .split("## THE BENEFIT LIST — YOUR ONLY SOURCE OF TRUTH")[1]
-    .split("## FORMS A PRACTITIONER MUST SIGN")[0];
+  const catalogue = system.split(MATCH_HEADER)[1];
 
   assert.equal(response.status, 200);
   assert.match(body, /Please open the guide\./);
-  assert.match(system, /Alberta, British Columbia, and federal Canada/);
-  assert.match(system, /outside Alberta and British Columbia/);
-  assertGroundingNarrativeSafe(catalogue, "Worker catalogue prompt");
+  for (const province of PROVINCES) assert.ok(system.includes(province), province);
+  assert.match(system, /Never say a program or province does not exist or is not covered because it is missing here/);
+  assert.doesNotMatch(system, /## VERIFIED PRACTITIONER FORMS/);
+  assert.match(catalogue, /\[British Columbia\] \| /);
+  // Slugs are opaque link IDs, not facts. The exact ID must survive for its URL.
+  assertGroundingNarrativeSafe(catalogue.replace(/ \| [a-z0-9-]+$/gm, ""), "Worker catalogue prompt");
+  assert.ok(system.length <= 9000);
+  assert.ok(catalogue.trim().split("\n").length <= 24);
+});
+
+test("bilingual retrieval uses names, aliases, categories and local everyday terms", () => {
+  const worker = loadWorkerForTest();
+  const cases = [
+    ["bus pass in Winnipeg", "winnipeg-winnpass"],
+    ["Can I get help paying rent in Halifax, Nova Scotia?", "ns-rent-supplement"],
+    ["Hearing aids in Ontario", "on-adp"],
+    ["Help with my teeth in PEI", "pe-dental-care"],
+    ["Un autobus adapté à Montréal", "montreal-transport-adapte"],
+    ["Un fauteuil roulant en Ontario", "on-adp"],
+    ["CIPH au Québec", "dtc"],
+    ["Emploi à Terre-Neuve-et-Labrador", "nl-moving-into-workforce"],
+    ["Mes dents au Yukon", "canadian-dental-care-plan"],
+  ];
+  for (const [question, id] of cases) {
+    const hits = worker.retrieve([user(question)]);
+    assert.ok(hits.details.some(hit => hit.id === id), `${question}: ${hits.details.map(hit => hit.id).join(", ")}`);
+    assert.ok(hits.details.length <= 2);
+    assert.ok(hits.matches.length <= 24);
+  }
+  const territory = worker.retrieve([user("Mes dents au Yukon")]);
+  assert.ok(territory.matches.every(hit => hit.place === "Federal"));
+  const city = worker.retrieve([user("bus pass in Winnipeg")]);
+  assert.equal(city.details[0].id, "winnipeg-winnpass");
+});
+
+// [user turn(s), required details in order (null = no detail), forbidden everywhere,
+// optional name-only reference]. These run against the generated production catalogue.
+const retrievalCases = [
+  ["Should I apply for income support in Calgary?", ["ab-income-support"], ["nl-income-support", "odsp"]],
+  ["Should I apply for income support in Halifax?", ["ns-income-assistance"], ["nl-income-support", "ab-income-support"]],
+  ["How do I apply for ODSP in Alberta?", ["ab-income-support"], ["on-ontario-works"], ["odsp", "Ontario"]],
+  [["Can I apply for AISH in Alberta?", "What about in Ontario?"], ["odsp"], ["aish", "ab-income-support"]],
+  ["Accessible transit options in Vancouver?", ["handydart-translink"], ["handydart-bctransit", "taxi-saver-bctransit", "surrey-leisure-access"]],
+  ["Bus pass in London, ON?", null, ["chatham-kent-affordable-bus-pass", "peterborough-ow-odsp-transit-pass"]],
+  ["Autobus à Saint John", ["saint-john-accessible-transit"], ["dieppe-accessible-transit", "st-johns-gobus"]],
+  ["Wheelchair help in Whitehorse", null, ["ns-seniors-wheelchair-loan", "on-adp"]],
+  ["Dentiste pour mon enfant à Montréal", ["qc-services-dentaires", "canadian-dental-care-plan"], ["qc-supplement-enfant-handicape", "qc-sehnse", "child-disability-benefit"]],
+  ["Fauteuil roulant au Québec", ["qc-appareils-deficience-physique"], ["qc-aides-communication", "on-adp"]],
+  ["How can an adult get hearing aids in Toronto?", ["on-adp"], ["acsd", "on-dso-adult-services", "dtc"]],
+  ["Funding for a wheelchair in PE", null, ["pe-autism-funding", "charlottetown-pat-and-the-elephant", "on-adp"]],
+  ["Student grants in Nunavut", null, ["csg-disability", "csg-dse"]],
+  ["Student grants in NWT", null, ["csg-disability", "csg-dse"]],
+  ["Student disability grants in Yellowknife", null, ["csg-disability", "csg-dse"]],
+  ["Bourse étudiante pour personne handicapée à Iqaluit", null, ["csg-disability", "csg-dse"]],
+  ["Des bourses d’études au Québec?", null, ["csg-disability", "csg-dse", "bc-csg-students-disabilities"]],
+  ["Student grants in Whitehorse", ["csg-disability", "csg-dse"], ["bc-csg-services-equipment"]],
+  ["Canada Student Grant for Students with Disabilities in Quebec", null, ["csg-disability", "csg-dse"]],
+  ["Income support in St. John’s", ["nl-income-support"], ["ns-income-assistance", "ab-income-support"]],
+  ["Soins à domicile à Charlottetown", ["pe-home-care"], ["ns-home-care", "mb-home-care", "sk-home-care"]],
+  ["Caregiver benefit in Halifax", ["ns-caregiver-benefit"], ["nl-caregiver-benefit", "pe-caregiver-benefit"]],
+  ["Caregiver benefit in Prince Edward Island", ["pe-caregiver-benefit"], ["ns-caregiver-benefit", "nl-caregiver-benefit"]],
+  ["Home care in Winnipeg", ["mb-home-care"], ["ns-home-care", "pe-home-care", "sk-home-care"]],
+  ["Child benefit in Manitoba", ["mb-child-benefit"], ["on-child-benefit", "nl-child-benefit"]],
+  ["Bus pass in Saskatoon", ["saskatoon-low-income-bus-pass"], ["moose-jaw-discounted-monthly-pass"]],
+  ["Un autobus à Moose Jaw", ["moose-jaw-discounted-monthly-pass"], ["saskatoon-low-income-bus-pass", "regina-paratransit"]],
+  ["Aide sociale à Regina", ["sk-income-support"], ["nl-income-support", "aish"]],
+  ["Hearing aids in New Brunswick", ["nb-hearing-aid-program"], ["pe-seniors-hearing-aid", "on-adp"]],
+  ["Transport adapté à Dieppe", ["dieppe-accessible-transit"], ["saint-john-accessible-transit"]],
+  ["Accessible transit in Dartmouth", ["halifax-access-a-bus"], ["sydney-access-a-bus"]],
+  ["Bus pass in Sydney, Nova Scotia", ["ns-community-bus-pass"], ["halifax-affordable-transit-pass"]],
+  ["Bus pass in Bridgewater", null, ["ns-community-bus-pass", "halifax-affordable-transit-pass"]],
+  ["Transit pass in Stony Plain", ["sprucegrove-low-income-transit"], ["edmonton-fare-assistance", "calgary-fair-entry"]],
+  ["Accessible transit options in Victoria", ["handydart-bctransit"], ["handydart-translink", "handycard-translink"]],
+  ["Accessible transit in North Vancouver", ["handydart-translink"], ["handydart-bctransit", "taxi-saver-bctransit"]],
+  ["Bus pass in Burnaby", ["bc-bus-pass"], ["handydart-bctransit", "taxi-saver-bctransit"]],
+  ["Accessible transit in Waterloo", ["grt-mobilityplus"], ["durham-region-specialized-services", "saint-john-accessible-transit"]],
+  ["Accessible transit in Wellesley", null, ["grt-mobilityplus", "grt-taxi-coupons"]],
+  ["Bus pass in Niagara Falls", ["niagara-transit-benefit-pass"], ["durham-region-transit-assistance", "cornwall-community-bus-pass"]],
+  ["Transit pass in Ajax, ON", ["durham-region-transit-assistance"], ["niagara-transit-benefit-pass"]],
+  ["Transport adapté à Brossard", ["rtl-transport-adapte"], ["montreal-transport-adapte", "qc-besoins-particuliers-adultes"]],
+  ["Transit pass in Ottawa", ["ottawa-access-pass"], ["niagara-transit-benefit-pass", "cornwall-community-bus-pass"]],
+  ["Bus pass in Cornwall, PEI", null, ["cornwall-community-bus-pass", "on-adp"]],
+  ["Bus pass in Cornwall, ON", ["cornwall-community-bus-pass"], ["ottawa-access-pass"]],
+  ["Can I get a bus pass in Edmonton?", ["edmonton-fare-assistance"], ["calgary-fair-entry"]],
+  ["Low income bus pass in Calgary", ["calgary-fair-entry"], ["edmonton-fare-assistance"]],
+  [["How do I get a bus pass in Saskatoon?", "And in Winnipeg?"], ["winnipeg-winnpass"], ["saskatoon-low-income-bus-pass", "moose-jaw-discounted-monthly-pass"]],
+  ["Dentiste au Yukon", ["canadian-dental-care-plan"], ["qc-services-dentaires", "pe-dental-care"]],
+  ["Hearing aids in the Northwest Territories", null, ["on-adp", "nb-hearing-aid-program"]],
+  ["What is Alberta Income Support in Ontario?", ["odsp"], ["nl-income-support"], ["ab-income-support", "Alberta"]],
+  ["Home care in Nunavut", null, ["mb-home-care", "pe-home-care", "ns-home-care"]],
+  ["Assured Income for the Severely Handicapped in Ontario", ["odsp"], ["ab-income-support"], ["aish", "Alberta"]],
+  ["Can I use HandyDART (TransLink) in Victoria?", ["handydart-bctransit"], ["handycard-translink"], ["handydart-translink", "Metro Vancouver, British Columbia"]],
+  ["Accessible transit across Waterloo Region", null, ["grt-mobilityplus", "grt-taxi-coupons"]],
+  ["Des prestations pour mon enfant à Montréal?", null, ["on-child-benefit", "acsd"]],
+];
+
+test("bilingual service-area and exact-need retrieval across Canada", async t => {
+  const generated = generatedContext();
+  const worker = loadWorkerForTest(generated);
+  for (const [turns, required, forbidden, reference] of retrievalCases) {
+    await t.test([turns].flat().join(" / "), () => {
+      const messages = [turns].flat().map(user);
+      const { matches, details } = worker.retrieve(messages);
+      const prompt = worker.prompt(messages);
+      const shortlist = prompt.split(MATCH_HEADER)[1].trim();
+      const ids = Array.from(details, row => row.id);
+      if (required) {
+        assert.deepEqual(ids.slice(0, required.length), required);
+        for (const id of required) assert.ok(prompt.includes(`### ${generated.BENEFIT_SEARCH[id][0]} [`), id);
+      } else {
+        assert.deepEqual(ids, []);
+        assert.doesNotMatch(prompt, /## VERIFIED DETAIL/);
+      }
+      for (const id of forbidden) {
+        assert.ok(generated.BENEFIT_SEARCH[id], `Check the forbidden fixture ID: ${id}`);
+        assert.ok(!matches.some(row => row.id === id) && !ids.includes(id), `${id} is not relevant here`);
+        assert.ok(!shortlist.split("\n").some(line => line.endsWith(` | ${id}`)), id);
+      }
+      if (reference) {
+        const [id, place] = reference;
+        assert.ok(matches.some(row => row.id === id && row.reference));
+        assert.ok(!ids.includes(id));
+        assert.match(shortlist, new RegExp(`\\[Outside the requested area: ${place}\\] \\| ${id}$`, "m"));
+      }
+      assert.ok(prompt.length <= 9000);
+    });
+  }
+});
+
+test("warm assistant prompt construction stays below 1 ms per question", t => {
+  const worker = loadWorkerForTest();
+  const questions = retrievalCases.map(([turns]) => [turns].flat().map(user));
+  for (let i = 0; i < 200; i++) worker.prompt(questions[i % questions.length]);
+  const start = performance.now();
+  for (let i = 0; i < 2000; i++) worker.prompt(questions[i % questions.length]);
+  const average = (performance.now() - start) / 2000;
+  t.diagnostic(`${average.toFixed(3)} ms per warm prompt`);
+  assert.ok(average < 1);
+});
+
+test("unknown requests fall back to federal examples and Browse, not a claim of no coverage", () => {
+  const worker = loadWorkerForTest();
+  const messages = [user("Tell me about solar flares")];
+  const system = worker.prompt(messages);
+  assert.equal(system, worker.prompt(messages));
+  assert.doesNotMatch(system, /## VERIFIED DETAIL/);
+  assert.match(system, /site's Browse page or its questions/);
+  assert.doesNotMatch(system, /isn't in AbilityFinder/);
+  assert.match(system.split(MATCH_HEADER)[1], /\[Federal\] \| dtc/);
+  assert.match(system.split(MATCH_HEADER)[1], /\[Federal\] \| cpp-disability/);
+});
+
+test("practitioner facts are injected only for form questions and follow-ups use prior user turns", () => {
+  const worker = loadWorkerForTest();
+  for (const question of ["Which doctor signs T2201?", "Quel médecin signe le formulaire T2201?"]) {
+    const prompt = worker.prompt([user(question)]);
+    assert.match(prompt, /## VERIFIED PRACTITIONER FORMS/);
+    assert.match(prompt, /Disability Tax Credit certificate \(Form T2201\)/);
+    assert.ok(prompt.length <= 9000);
+  }
+  const messages = [user("Disability Tax Credit"), { role: "assistant", content: "AISH" }, user("How do I apply?")];
+  const prompt = worker.prompt(messages);
+  assert.match(prompt, /### Disability Tax Credit/);
+  assert.doesNotMatch(prompt, /### Assured Income|## VERIFIED PRACTITIONER FORMS|T2201/);
+});
+
+test("a quota failure before or during streaming carries the same daily-limit code and copy", async () => {
+  const worker = loadWorkerForTest();
+  const expected = "The assistant has reached its free daily limit. It resets overnight. The benefit guides all still work.";
+  async function ask(run) {
+    return worker.fetch(new Request("https://abilityfinder.ca/api/ask", {
+      method: "POST", headers: { Origin: "https://abilityfinder.ca", "Content-Type": "application/json" },
+      body: JSON.stringify({ messages: [user("What is the DTC?")] }),
+    }), { ASK_LIMIT: { async limit() { return { success: true }; } }, AI: { run } });
+  }
+  for (const text of ["Daily quota exhausted", "Capacity unavailable", "3040", "429"]) {
+    const rejected = await ask(async () => { throw new Error(text); });
+    assert.equal(rejected.status, 503);
+    assert.deepEqual(await rejected.json(), { error: expected, code: "daily_limit" });
+  }
+  const stream = await ask(async () => ({ async *[Symbol.asyncIterator]() { throw new Error("Daily quota exhausted"); } }));
+  assert.equal(stream.status, 200);
+  assert.match(await stream.text(), /event: error\ndata: {"message":"The assistant has reached its free daily limit\. It resets overnight\. The benefit guides all still work\.","code":"daily_limit"}/);
+  const other = await ask(async () => { throw new Error("Service unavailable"); });
+  assert.deepEqual(await other.json(), { error: "The assistant is busy right now. Please try again shortly." });
 });
 
 test("Worker preserves zero-valued fragmented AI tokens instead of dropping them", async () => {
@@ -197,4 +387,20 @@ test("Worker preserves zero-valued fragmented AI tokens instead of dropping them
   assert.match(body, /Form T/);
   assert.match(body, /"0"/);
   assert.match(body, /event: done/);
+});
+
+test("everyday words find the local program: parking, glasses, power bills, home care, autism and ramps", () => {
+  const { retrieve } = loadWorkerForTest(generatedContext());
+  for (const [question, id] of [
+    ["parking permit in Halifax", "ns-accessible-parking"],
+    ["vignette de stationnement Québec", "qc-vignette-stationnement"],
+    ["eye exam for my daughter in Fredericton", "nb-healthy-smiles-clear-vision"],
+    ["help with electricity bill ontario", "on-oesp"],
+    ["heating help PEI", "pe-home-energy-low-income"],
+    ["my mom needs help at home in Winnipeg", "mb-home-care"],
+    ["my son is autistic, we live in Moncton", "nb-preschool-autism"],
+    ["ramp for my house in Regina", "sk-adaptations-for-independence"],
+    ["my father needs a stair lift in Truro Nova Scotia", "ns-home-lift"],
+    ["how do I appeal a CPP disability denial", "cpp-disability"],
+  ]) assert.equal([...retrieve([{ role: "user", content: question }]).details][0]?.id, id, question);
 });

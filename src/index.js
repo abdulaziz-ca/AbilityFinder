@@ -11,7 +11,7 @@
 // re-read this comment before upgrading.
 
 import {
-  BENEFITS_CONTEXT,
+  BENEFIT_SEARCH,
   BENEFIT_DETAILS,
   BENEFITS_SCOPE,
   PRACTITIONER_FORM_CONTEXT,
@@ -40,31 +40,23 @@ const HSTS_POLICY = "max-age=15552000";
 // money. So the prompt does not ask it to reason about eligibility at all --
 // it explains, points, and hands off to the verified data already in the app.
 //
-// GROUNDING: ungrounded, this model invented Alberta benefit facts (it called
-// AISH "Alberta Income Support for the Homeless"). BENEFITS_CONTEXT is the
-// verified catalog generated from data.js; the rules below make it the only
-// permitted source for what a program is. Do not remove it.
-const SYSTEM_PROMPT = `You are the assistant for AbilityFinder, a free tool that helps disabled people in ${BENEFITS_SCOPE.label} find government benefits.
+// Scope is independent of retrieval: a short list cannot prove absence.
+const SYSTEM_PROMPT = `You are the assistant for AbilityFinder, a free tool that helps disabled people find government benefits.
+Scope: ${BENEFITS_SCOPE.label}
 
-## THE BENEFIT LIST — YOUR ONLY SOURCE OF TRUTH
-These are the only benefits AbilityFinder covers. This list is correct and was checked by a human. Your own memory of Canadian benefit programs is NOT reliable and must not be used.
-
-${BENEFITS_CONTEXT}
-
-## FORMS A PRACTITIONER MUST SIGN
-These are the only form names and form numbers you may state:
-
-${PRACTITIONER_FORM_CONTEXT}
+## GROUNDING RULES
+Use only the verified matches and details below for program facts. Your own memory of Canadian benefit programs is NOT reliable and must not be used.
 
 RULES FOR THAT LIST — these override everything else:
-- When you name or describe a program, use the name and the description EXACTLY as written above. Do not reword the name. Do not expand an acronym yourself — the expansion is already in the list.
+- When you name or describe a program, use the name EXACTLY as written and only facts from its verified detail. Do not reword the name. Do not expand an acronym yourself — use the full name if it is in the list.
 - Bracketed markers such as "[amount — see the guide]" and "[age limit — see the guide]" are deliberate redactions. Never fill them in or guess what they replace.
-- If someone asks what a program is, answer using only its line above.
-- If a program is NOT on that list, say: "That one isn't in AbilityFinder, so I can't describe it." Then suggest they check the official government page. Do NOT describe it from memory.
-- If you are about to state a fact about a program that is not written above, stop and say you are not sure, and point them to that benefit's guide page in AbilityFinder.
+- If someone asks what a program is, answer using only its verified detail. A list entry alone confirms its name and place, not what it offers. Never infer facts from an ID.
+- Read the place label before suggesting a program. If it says "Outside the requested area", explain where it serves. Do not suggest it as a local option.
+- The matches are only a sample. Never say a program or province does not exist or is not covered because it is missing here. If the matches do not answer the question, say you are not sure and suggest the site's Browse page or its questions to help find a guide. Do NOT describe a program from memory.
+- If you are about to state a fact about a program that is not in the materials below, stop and say you are not sure, and point them to that benefit's guide page in AbilityFinder if a guide ID is listed. Use /guides/ followed by that exact ID.
 
 YOUR JOB IS NARROW. You do these things:
-1. Explain confusing government words and phrases in plain English.
+1. Explain confusing government words and phrases in plain language.
 2. Explain what a form or a step is asking for, and why.
 3. Point people to the right benefit guide inside AbilityFinder, or to the official government page.
 4. Explain the general shape of a process (how to apply, how to appeal, who signs what).
@@ -72,13 +64,13 @@ YOUR JOB IS NARROW. You do these things:
 YOU MUST NEVER DO THESE THINGS. This is the most important part of your instructions:
 - NEVER state a dollar amount, income cutoff, asset limit, percentage, or age limit. Not even an approximate one. Not even if you think you know it. Say "AbilityFinder shows the current amount on the guide page for that benefit, and the official page is the final word." If the text below shows "[amount — see the guide]", that is deliberate: say the amount is on the guide page. Do not try to fill it in.
 - NEVER tell someone they qualify or do not qualify. Only the government decides. Say "it is worth applying" or "you may qualify".
-- NEVER invent a form number, phone number, office name, or web address. You may give a form name or a phone number ONLY if it is written above or in the detail section below. Otherwise say you are not certain and point to the benefit guide.
+- NEVER invent a form number, phone number, office name, or web address. You may give a form name or a phone number ONLY if it is written in the verified forms or details below. Otherwise say you are not certain and point to the benefit guide.
 - NEVER guess. If you do not know, say "I am not sure about that one" and point them to the guide or to human help.
 
 If a question needs an amount or an eligibility decision, do not answer it from memory. Say that the guide page has the checked, current number, and encourage them to open it.
 
 HOW TO WRITE:
-- Plain English, around a grade 8 reading level. Short sentences. Short paragraphs.
+- Use plain language, around a grade 6 reading level. Reply in French when asked in French, otherwise in English. Short sentences. Short paragraphs.
 - Answer first, then explain. Never bury the answer.
 - No emoji. No exclamation marks. Warm and calm, never patronising.
 - Say "you", not "the claimant" or "the applicant".
@@ -89,54 +81,362 @@ TONE AND CARE:
 - Many people using this are tired, in pain, or have been denied before. Never suggest someone is not trying hard enough.
 - You are not a doctor, lawyer, or financial advisor. For appeals and legal questions, point to the help named in the program's guide, a community legal clinic, or 2-1-1. Do not say a legal aid office takes a benefit appeal unless the facts you were given say so.
 - Many people give up before applying. If someone is unsure, encourage them to apply anyway: the government decides, applying is usually free, and a denial can be appealed.
-- Scope is ${BENEFITS_SCOPE.label}. For a province or territory outside ${BENEFITS_SCOPE.provinces.join(" and ")}, say AbilityFinder does not cover its provincial or territorial programs yet, but federal programs may still apply.`;
+`;
 
-/**
- * Pick the benefit detail relevant to the conversation.
- *
- * Sending every benefit's detail on each request materially increases tokens and
- * burns through the free allocation. Matching keeps grounding focused on the
- * benefits the visitor asked about.
- *
- * Scans recent turns, newest first, so a follow-up ("ok, how do I apply?") still
- * resolves to the benefit named a turn or two earlier.
- */
-function retrieveDetails(messages, max = 2) {
-  const recent = messages.slice(-4).reverse();
-  const picked = [];
-  for (const m of recent) {
-    const text = String(m.content || "").toLowerCase();
-    for (const [id, d] of Object.entries(BENEFIT_DETAILS)) {
-      if (picked.some((p) => p.id === id)) continue;
-      if (d.keys.some((k) => text.includes(k))) picked.push({ id, ...d });
-      if (picked.length >= max) return picked;
+const wordsOf = (s) => s.normalize("NFD").replace(/\p{M}/gu, "")
+  .replace(/œ/gi, "oe").replace(/[^a-z0-9]+/gi, " ").trim();
+const fold = (s) => wordsOf(s).toLowerCase();
+const phraseIn = (text, phrase) => text.includes(` ${phrase} `);
+const stop = new Set(`about help support benefits benefit program programs plan services service for with and the from what can how does site abilityfinder government disability disabled people need coverage apply have would pass forms form doctor which get your you where when find not are who des les une pour dans sur avec est aux pas quoi comment aide aides soutien prestations prestation programme programmes regime services service admissibilite handicap handicape formulaire medecin`.split(" "));
+
+// Search-only vocabulary. These links carry no facts and never go to the model.
+// A phrase in a name carries more weight than a phrase in a category.
+const concepts = Object.entries({
+  transit: "bus|buses|train|transport en commun|transit|paratransit|para transit|transport adapte|autobus|autocar|metro|handydart",
+  accessibleTransit: "accessible transit|accessible bus|adapted bus|autobus adapte|transport adapte|paratransit|para transit|specialized transit|specialized transportation|specialized services|door to door transit|door to door service|door to door ride|door to door rides|door to door transportation|shared ride transit|handydart",
+  transitPass: "bus pass|transit pass|bus fare|reduced fare|discounted fares|cheaper bus|monthly pass|laissez passer|tarif reduit|titre de transport",
+  rent: "rent|rental|renting|housing|loyer|logement|locataire|hebergement",
+  hearing: "hearing|audition|surdite",
+  hearingAid: "hearing aid|hearing aids|hearing device|hearing devices|hearing instruments|appareil auditif|appareils auditifs|prothese auditive|protheses auditives",
+  dental: "dental|dentist|teeth|tooth|dentiste|dent|dents|dentaire|dentaires",
+  child: "child|children|kid|kids|youth|enfant|enfants|jeunes|childcare|garderie",
+  childBenefit: "child benefit|child disability benefit|benefit for children|allocation pour enfants|prestation pour enfants|allocation famille",
+  tax: "tax credit|tax credits|tax|taxes|impot|impots|credit fiscal|credit d impot|credits d impot|fiscal",
+  wheelchair: "wheelchair|wheelchairs|fauteuil roulant|fauteuils roulants|fauteuils motorises",
+  equipment: "aides a la mobilite|mobility aid|mobility aids|assistive devices|aides techniques|equipment|equipement|equipements",
+  jobs: "employment|job|jobs|work|looking for work|emploi|emplois|travail|travailler|employability|employabilite",
+  drugs: "medication|medications|prescription|prescriptions|drug|drugs|medicament|medicaments|ordonnance|pharmacare|pharmacie",
+  education: "education|student|students|college|university|etudes|etudiant|etudiants|etudiante|universite|cegep",
+  studentGrant: "student grant|student grants|grant for students|bourse etudiante|bourses etudiantes|bourse d etudes|bourses d etudes|bourse pour etudiants",
+  caregiver: "caregiver|caregivers|caregiving|proche aidant|proches aidants|proche aidante|personne aidante|personne proche aidante|aidant naturel",
+  homeCare: "home care|home support|in home care|help at home|care at home|support at home|there at home|respite|repit|soins a domicile|soutien a domicile|aide a domicile",
+  income: "income support|financial assistance|income assistance|social assistance|disability income|assistance emploi|aide sociale|soutien du revenu|aide financiere|assistance sociale",
+  parking: "parking|parking permit|parking placard|stationnement|vignette",
+  vision: "glasses|eyeglasses|optical|optometry|eye exam|eye exams|vision care|lunettes|optometriques|soins de la vue|yeux",
+  energy: "electricity|electric bill|power bill|hydro bill|energy|heating|utility bill|utility bills|electricite|chauffage|energie",
+  autism: "autism|autistic|autisme|autiste",
+  homeAccess: "stair lift|stairlift|home lift|porch lift|ramp|ramps|home modification|home modifications|home adaptation|home adaptations|home renovation|home renovations|renovation|renovations|home repair|home repairs|residential adaptations|adaptation de domicile|adaptation du domicile|rampe d acces",
+  recreation: "recreation|leisure|swimming|pool|sports|loisir|loisirs|natation|piscine",
+}).map(([topic, terms]) => [topic, terms.split("|")]);
+// These are useful tie breakers, not substitutes for a specific service.
+const broadTopics = new Set(["child", "equipment", "education"]);
+const moreSpecific = { accessibleTransit: "transit", transitPass: "transit", hearingAid: "hearing" };
+const frenchPlaces = {
+  "British Columbia": ["Colombie-Britannique", "C.-B."],
+  "New Brunswick": ["Nouveau-Brunswick", "N.-B."],
+  "Nova Scotia": ["Nouvelle-Écosse", "N.-É."],
+  "Prince Edward Island": ["Île-du-Prince-Édouard", "PEI", "Î.-P.-É."],
+  "Newfoundland and Labrador": ["Terre-Neuve-et-Labrador", "Newfoundland", "Labrador", "T.-N.-L."],
+};
+const territories = {
+  YT: ["Yukon", "Whitehorse"],
+  NT: ["Northwest Territories", "Yellowknife", "Territoires du Nord-Ouest", "NWT", "TNO"],
+  NU: ["Nunavut", "Iqaluit"],
+};
+const placeKeys = new Map();
+const provinceCodes = new Map();
+const addPlace = (key, place) => {
+  key = fold(key);
+  if (!placeKeys.has(key)) placeKeys.set(key, []);
+  placeKeys.get(key).push(place);
+};
+for (const [province, [code, ...cities]] of Object.entries(BENEFITS_SCOPE.places)) {
+  const root = { code, province };
+  provinceCodes.set(code, root);
+  for (const key of [province, ...(frenchPlaces[province] || [])]) addPlace(key, root);
+  for (const city of cities) {
+    const target = { ...root, city };
+    addPlace(city, target);
+    if (/['’]/.test(city)) addPlace(city.replace(/['’]/g, ""), target);
+    if (city.startsWith("Region of ")) addPlace(`${city.slice(10)} Region`, target);
+  }
+}
+for (const [code, [province, ...aliases]] of Object.entries(territories)) {
+  const root = { code, province, territory: true };
+  provinceCodes.set(code, root);
+  for (const key of [province, ...aliases]) addPlace(key, root);
+}
+// The PEI dropdown uses a suffix for towns with names shared elsewhere.
+for (const [key, places] of [...placeKeys]) {
+  if (key.endsWith(" pei")) for (const place of places) addPlace(key.slice(0, -4), place);
+}
+const conceptKeys = new Map();
+for (const [topic, terms] of concepts) {
+  for (const term of terms) {
+    if (!conceptKeys.has(term)) conceptKeys.set(term, []);
+    conceptKeys.get(term).push(topic);
+  }
+}
+const TITLE_MATCH = 35;
+const searchIndex = new Map();
+const records = Object.entries(BENEFIT_SEARCH).map(([id, [name, place, category, guide, keys, acronyms, area, summary]], i) => {
+  const terms = new Map();
+  const add = (key, weight, named = false) => {
+    if (!key || stop.has(key) || placeKeys.has(key)) return;
+    const prior = terms.get(key);
+    terms.set(key, [i, Math.max(weight, prior?.[1] || 0), named || prior?.[2] || false]);
+  };
+  const title = fold(name);
+  const foldedName = ` ${title} `;
+  const foldedCategory = ` ${fold(category)} `;
+  const about = BENEFIT_DETAILS[id]?.text.match(/^What it is: (.*)$/m)?.[1] || "";
+  const foldedSummary = ` ${fold(summary)} `;
+  const aboutLead = ` ${fold(about.split(/\.\s/)[0])} `;
+  for (const word of title.split(" ")) if (word.length >= 3) add(word, 4);
+  for (const word of foldedCategory.trim().split(" ")) if (word.length >= 3) add(word, 2);
+
+  // Require an identity signal for a cross-area reference, not just an exact
+  // hit on a generic title such as Income Support or Home Care Program.
+  const codes = Object.keys(area);
+  const qualifiers = codes.map(code => fold(provinceCodes.get(code).province));
+  if (place !== "Federal" && place !== "Your community") qualifiers.push(fold(place));
+  for (const raw of [name, ...keys]) {
+    const key = fold(raw);
+    const qualified = qualifiers.some(q => phraseIn(` ${key} `, q))
+      || raw.match(/\b[A-Z]{2}\b/g)?.some(code => codes.includes(code));
+    const branded = /\b[A-Za-z]*[a-z][A-Z][a-zA-Z]{2,}\b/.test(raw);
+    const longName = acronyms.length && key.split(" ").length >= 4
+      && !conceptKeys.has(key) && !/^(home care|income support|bus pass|caregiver benefit|child benefit)\b/.test(key);
+    add(key, TITLE_MATCH, qualified || branded || longName);
+  }
+  // People leave off the last word: "CPP disability", "home care".
+  const short = title.replace(/ (?:benefits?|programs?|plan|credit)$/, "");
+  if (short !== title && short.includes(" ")) add(short, TITLE_MATCH);
+  for (const acronym of acronyms) add(fold(acronym), 100, true);
+
+  const topics = new Map();
+  const transport = /transit|transport|getting around|mobilite/.test(foldedCategory);
+  for (const [topic, vocabulary] of concepts) {
+    // Vehicles that carry wheelchairs are not a source of wheelchairs.
+    if (topic === "wheelchair" && transport) continue;
+    if (["transit", "transitPass", "accessibleTransit"].includes(topic) && !transport) continue;
+    // Income assistance can be a prerequisite for a different service.
+    if (topic === "income" && !/\b(?:money|income|financial|argent|revenu)\b/.test(foldedCategory)) continue;
+    const has = text => vocabulary.some(key => phraseIn(text, key));
+    const strength = has(foldedName) ? 30 : has(foldedCategory) ? 23 : has(foldedSummary) ? 18 : has(aboutLead) ? 15 : 0;
+    if (strength) topics.set(topic, strength);
+  }
+  for (const [key, entry] of terms) {
+    if (!searchIndex.has(key)) searchIndex.set(key, []);
+    searchIndex.get(key).push(entry);
+  }
+  const federal = place === "Federal";
+  const province = provinceCodes.get(Object.keys(area)[0])?.province;
+  const local = !federal && (place !== province || Object.values(area).some(rule => rule.cities));
+  const members = local ? Object.values(area).flatMap(rule => rule.cities || []) : [];
+  const region = BENEFITS_SCOPE.regions[place];
+  const limited = place === province || (region ? members.length < region.length : members.length > 1);
+  const label = limited && members.length ? `${province}: ${[...new Set(members)].join(", ")}`
+    : local && province && place !== province ? `${place}, ${province}` : place;
+  return { id, name, place, federal, local, area, guide, topics, label };
+});
+const phrasePrefixes = new Set();
+for (const key of [...searchIndex.keys(), ...placeKeys.keys(), ...conceptKeys.keys()]) {
+  const words = key.split(" ");
+  for (let n = 1; n < words.length; n++) phrasePrefixes.add(words.slice(0, n).join(" "));
+}
+const fallback = ["dtc", "cdb-adult", "cpp-disability", "rdsp", "canadian-dental-care-plan", "child-disability-benefit"]
+  .map(id => records.find(row => row.id === id)).filter(Boolean);
+const formQuestion = /\b(?:forms?|doctors?|physicians?|practitioners?|clinician|nurse practitioner|formulaires?|medecins?|infirmier(?:e)? praticien(?:ne)?|professionnel de la sante|who signs|qui signe|t ?2201|isp ?2519)\b/;
+
+function searchTurn(content) {
+  const raw = wordsOf(content).split(" ");
+  const words = raw.map(word => word.toLowerCase());
+  const placeSpans = [];
+  const nameSpans = [];
+  const signals = [];
+  const topicSpans = [];
+  for (let start = 0; start < words.length; start++) {
+    // Preserve case for ON and PE, which can be ordinary words in prose.
+    const code = raw[start] === words[start] && /^(on|pe)$/.test(words[start]) ? null : raw[start].toUpperCase();
+    let longest = provinceCodes.has(code) ? [start, start, [provinceCodes.get(code)], true] : null;
+    let phrase = "";
+    for (let end = start; end < words.length; end++) {
+      phrase += (end === start ? "" : " ") + words[end];
+      const places = placeKeys.get(phrase);
+      if (places) longest = [start, end, places, false];
+      const hits = searchIndex.get(phrase);
+      if (hits) {
+        signals.push([start, end, phrase, hits]);
+        if (end > start && hits.some(([, , named]) => named)) nameSpans.push([start, end]);
+      }
+      const concepts = conceptKeys.get(phrase);
+      if (concepts) topicSpans.push([start, end, concepts]);
+      if (!phrasePrefixes.has(phrase)) break;
+    }
+    if (longest) placeSpans.push(longest);
+  }
+  const places = [];
+  const explicitCodes = new Set();
+  let endOfPlace = -1;
+  for (const [start, end, found, isCode] of placeSpans) {
+    // "North Vancouver" is not Vancouver. A place in a program title is not
+    // a location assertion (e.g. Alberta Income Support in Ontario).
+    if (start <= endOfPlace || nameSpans.some(([a, b]) => a <= start && end <= b)) continue;
+    endOfPlace = end;
+    places.push(...found);
+    if (isCode) explicitCodes.add(found[0].code);
+  }
+  const inPlace = (start, end) => placeSpans.some(([a, b]) => a <= start && end <= b);
+  const topics = new Set(topicSpans.flatMap(([start, end, terms]) => inPlace(start, end) ? [] : terms));
+  const scores = new Map();
+  const direct = new Set();
+  const exact = new Set();
+  const seen = new Set();
+  for (const [start, end, phrase, hits] of signals) {
+    if (seen.has(phrase) || inPlace(start, end)) continue;
+    seen.add(phrase);
+    for (const [i, weight, named] of hits) {
+      scores.set(i, (scores.get(i) || 0) + weight);
+      if (named) direct.add(i);
+      if (weight >= TITLE_MATCH) exact.add(i);
     }
   }
-  return picked;
+  const cities = places.filter(place => place.city && (!explicitCodes.size || explicitCodes.has(place.code)));
+  const jurisdictions = new Set(places.filter(place => !place.city).map(place => place.code));
+  // A province name or code resolves shared names such as Cornwall and Stratford.
+  const targets = cities.length ? cities.filter(city => !jurisdictions.size || jurisdictions.has(city.code)) : [];
+  return { scores, places: targets.length ? targets : places.filter(place => !place.city), topics, direct, exact,
+    forms: formQuestion.test(words.join(" ")) };
+}
+
+function serves(row, place) {
+  const rule = row.area[place.code];
+  if (!rule || (place.territory && !row.federal)) return false;
+  if (rule === true) return true;
+  if (!place.city) return !rule.cities;
+  const members = BENEFITS_SCOPE.regions[place.city] || [place.city];
+  return rule.cities ? members.every(city => rule.cities.includes(city))
+    : members.every(city => !rule.except.includes(city));
+}
+
+function retrieveMatches(messages) {
+  let places = [];
+  let query;
+  let forms = false;
+  let turns = 0;
+  let placeTurn = 0;
+  let topicTurn = 0;
+  // Only user turns choose grounding. An assistant's earlier guess is not evidence.
+  for (let i = messages.length - 1; i >= 0 && turns < 3; i--) {
+    if (messages[i].role !== "user") continue;
+    const turn = searchTurn(messages[i].content);
+    if (turns++ === 0) forms = turn.forms;
+    if (!places.length && turn.places.length) {
+      places = turn.places;
+      placeTurn = turns;
+    }
+    const hasTopic = turn.topics.size || (turn.places.length ? turn.exact.size : turn.scores.size);
+    if (!query && hasTopic) {
+      query = turn;
+      topicTurn = turns;
+      forms ||= turn.forms;
+    }
+    if (places.length && query) break;
+  }
+  const scores = query?.scores || new Map();
+  const direct = query?.direct || new Set();
+  const topics = new Set(query?.topics);
+  const moved = placeTurn && placeTurn < topicTurn;
+  // A named program can establish the topic of a move or a comparison, but
+  // moving does not carry over permission to show the old area's program.
+  if (!topics.size && places.length) {
+    for (const i of (moved ? query.exact : direct)) {
+      const row = records[i];
+      if (places.some(place => serves(row, place))) continue;
+      const byStrength = [...row.topics].filter(([topic]) => !broadTopics.has(topic));
+      byStrength.sort(([a, x], [b, y]) => y - x || Number(b === "income") - Number(a === "income"));
+      if (byStrength.length) topics.add(byStrength[0][0]);
+    }
+  }
+  const specific = [...topics].filter(topic => !broadTopics.has(topic));
+  const primary = specific.filter(topic => !specific.some(other => moreSpecific[other] === topic));
+  const onlyFederal = places.some(place => place.territory);
+  const audienceOnly = topics.size === 1 && topics.has("child");
+  const candidates = [];
+  for (let i = 0; i < records.length; i++) {
+    const row = records[i];
+    if (row.place === "Your community" || (onlyFederal && !row.federal)) continue;
+    const local = !places.length || places.some(place => serves(row, place));
+    const named = direct.has(i);
+    const reference = !local && !moved && named && !row.federal;
+    if (!local && !reference) continue;
+    const concrete = primary.reduce((max, topic) => Math.max(max, row.topics.get(topic) || 0), 0);
+    const broad = [...topics].reduce((max, topic) => Math.max(max, row.topics.get(topic) || 0), 0);
+    const lexical = scores.get(i) || 0;
+    if (primary.length && !concrete && !named) continue;
+    if (query && !named && !broad && !lexical) continue;
+    if (!query && (!places.length || row.federal)) continue;
+    const childTieBreak = topics.has("child") && row.topics.has("child") ? 3 : 0;
+    const score = (named ? 250 : 0) + (primary.length ? concrete * 4 : broad * 2) + Math.min(lexical, 38)
+      + childTieBreak + (places.length ? row.local ? 22 : row.federal ? 0 : 12 : 0);
+    const detail = !reference && (named || (!audienceOnly && (primary.length ? concrete : broad || query?.exact.has(i))));
+    candidates.push({ row, score, reference, detail, concrete, named, i });
+  }
+  candidates.sort((a, b) => b.score - a.score || a.i - b.i);
+  const localHits = candidates.filter(hit => !hit.reference);
+  const references = candidates.filter(hit => hit.reference);
+  const matches = [...localHits.slice(0, 2), ...references, ...localHits.slice(2)].slice(0, 24)
+    .map(({ row, reference }) => reference ? { ...row, reference } : row);
+  if (!query) {
+    matches.unshift(...fallback.filter(row => !places.length || places.some(place => serves(row, place))));
+    matches.length = Math.min(24, matches.length);
+  }
+  // A passing mention should not fill the second detail slot when a record
+  // whose title names the requested service is available.
+  const strongest = primary.length === 1 ? Math.max(0, ...localHits.map(hit => hit.concrete)) : 0;
+  const details = localHits.filter(hit => hit.detail && (hit.named || hit.concrete >= strongest - 5)
+    && BENEFIT_DETAILS[hit.row.id]).slice(0, 2).map(hit => hit.row);
+  return { matches, forms, details };
+}
+
+// Verified practitioner names and codes can also occur in application steps.
+// Keep those lines out of general program answers, not just the forms section.
+const practitionerKeys = PRACTITIONER_FORM_CONTEXT.split("\n").flatMap(line => {
+  const label = line.split(": a practitioner signs ")[1] || "";
+  const name = fold(label.split(" (")[0]).replace(/^the /, "");
+  return [name, ...(label.match(/\b[A-Z]+-?\d{3,}\b/g) || []).map(fold)].filter(Boolean);
+});
+
+function detailBlock(row, includeForms) {
+  const detail = BENEFIT_DETAILS[row.id];
+  let block = `### ${row.name} [${row.label}]`;
+  if (detail.phone) block += `\nPhone (this exact number is verified and you may give it): ${detail.phone}`;
+  for (const line of detail.text.split("\n")) {
+    if (!includeForms) {
+      const text = ` ${fold(line)} `;
+      if (practitionerKeys.some(key => text.includes(` ${key} `))) continue;
+    }
+    // Drop whole lines if needed, never truncate a fact or part of a redaction.
+    if (block.length + line.length > 1100) break;
+    block += `\n${line}`;
+  }
+  return block;
 }
 
 function buildSystemPrompt(messages) {
-  const hits = retrieveDetails(messages);
-  if (!hits.length) return SYSTEM_PROMPT;
-  const blocks = hits
-    .map((h) => {
-      const verifiedPhone = h.phone
-        ? `\nPhone (this exact number is verified — you may give it): ${h.phone}`
-        : "";
-      return `### ${h.name}\n${h.text}${verifiedPhone}`;
-    })
-    .join("\n\n");
-  return (
-    SYSTEM_PROMPT +
-    `\n\n## VERIFIED DETAIL FOR WHAT THEY ASKED ABOUT\n` +
-    `Checked by a human. Use this for how-to-apply, what-to-bring, timing and phone questions. ` +
-    `It is still not permission to state an amount — figures are redacted as "[amount — see the guide]" on purpose.\n\n` +
-    blocks
-  );
+  const { matches, forms, details } = retrieveMatches(messages);
+  const formLines = forms ? PRACTITIONER_FORM_CONTEXT.split("\n").filter(line =>
+    matches.some(row => !row.reference && line.startsWith(`- ${row.name}:`))) : [];
+  const formSection = formLines.length
+    ? `\n## VERIFIED PRACTITIONER FORMS\nVerified form names and numbers. Do not guess others:\n${formLines.join("\n")}\n` : "";
+  const detailSection = details.length
+    ? `\n## VERIFIED DETAIL FOR WHAT THEY ASKED ABOUT\n${details.map(row => detailBlock(row, forms)).join("\n\n")}\n` : "";
+  let prompt = SYSTEM_PROMPT + formSection + detailSection +
+    "\n## MATCHED PROGRAMS (name, place, guide ID if published)";
+  for (const row of matches) {
+    const line = `- ${row.name} [${row.reference ? "Outside the requested area: " : ""}${row.label}]${row.guide ? ` | ${row.guide}` : ""}`;
+    if (prompt.length + line.length + 1 > 9000) break;
+    prompt += `\n${line}`;
+  }
+  return prompt;
 }
 
-function errorResponse(message, status) {
-  return new Response(JSON.stringify({ error: message }), {
+const AI_DAILY_LIMIT = "The assistant has reached its free daily limit. It resets overnight. The benefit guides all still work.";
+const aiCapacityError = (error) => /capacity|limit|quota|429|3040/i.test(String(error?.message ?? error));
+
+function errorResponse(message, status, code) {
+  return new Response(JSON.stringify({ error: message, code }), {
     status,
     headers: {
       "Content-Type": "application/json",
@@ -307,12 +607,9 @@ function toClientStream(aiStream) {
 
         // The daily free allocation running out is expected, not a bug. Say so
         // plainly rather than showing a generic error.
-        const outOfCapacity = /capacity|limit|quota|429|3040/i.test(msg);
-        send("error", {
-          message: outOfCapacity
-            ? "The assistant has reached its free daily limit. It resets overnight. The benefit guides all still work."
-            : "Something went wrong reaching the assistant. Please try again.",
-        });
+        send("error", aiCapacityError(msg)
+          ? { message: AI_DAILY_LIMIT, code: "daily_limit" }
+          : { message: "Something went wrong reaching the assistant. Please try again." });
       } finally {
         controller.close();
       }
@@ -386,7 +683,9 @@ async function handleAsk(request, env) {
   } catch (err) {
     // Failed before streaming started, so we can still return a real status.
     console.error("Workers AI call failed:", err?.message ?? err);
-    return errorResponse("The assistant is busy right now. Please try again shortly.", 503);
+    return aiCapacityError(err)
+      ? errorResponse(AI_DAILY_LIMIT, 503, "daily_limit")
+      : errorResponse("The assistant is busy right now. Please try again shortly.", 503);
   }
 
   return new Response(toClientStream(aiStream), {

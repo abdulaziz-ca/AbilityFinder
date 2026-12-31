@@ -1,4 +1,6 @@
 import { test, expect } from "@playwright/test";
+import { gotoReady } from "../app-ready";
+import { benefitPage, publishableBenefits } from "../../scripts/gen-guide-pages";
 
 async function installCspViolationRecorder(page) {
   await page.addInitScript(() => {
@@ -95,4 +97,25 @@ test("the strict CSP is actually enforced on this origin", async ({ page }) => {
   expect(violations.some((violation) => /script-src/i.test(
     `${violation.effectiveDirective} ${violation.violatedDirective}`,
   ))).toBeTruthy();
+});
+
+test("guide breadcrumb data does not violate the real script CSP", async ({ page }) => {
+  await gotoReady(page);
+  const consoleErrors = [];
+  page.on("console", message => { if (message.type() === "error") consoleErrors.push(message.text()); });
+  await installCspViolationRecorder(page);
+  // Guide files are regenerated on release. Use the exact generator output with
+  // the real local Worker's guide headers so this also runs before regeneration.
+  const body = benefitPage(publishableBenefits.find(b => b.id === "dtc"));
+  await page.route("**/guides/dtc", async route => {
+    const response = await route.fetch();
+    expect(response.headers()["content-security-policy"]).toMatch(/script-src 'self'/);
+    await route.fulfill({ response, body });
+  });
+  await page.goto("/guides/dtc");
+  const data = JSON.parse(await page.locator('script[type="application/ld+json"]').textContent());
+  expect(data["@type"]).toBe("BreadcrumbList");
+  expect(data.itemListElement.at(-1).item).toBe("https://abilityfinder.ca/guides/dtc");
+  expect(await cspViolations(page)).toEqual([]);
+  expect(consoleErrors.filter(text => /content security policy|script-src/i.test(text))).toEqual([]);
 });

@@ -133,3 +133,31 @@ test("source comments link to current headings and schedules", () => {
     assert.doesNotMatch(text, /Phase \d/i, `${name} should not retain milestone labels`);
   }
 });
+
+test("privacy page explains both the IP limiter and technical logs in both languages", () => {
+  const { t } = require("../public/i18n.js");
+  const app = source("public/app.js");
+  const worker = source("src/index.js");
+  assert.match(app, /\$\{t\("privacy.rateLimit"\)\} \$\{t\("privacy.serverLogs"\)\}/);
+  assert.equal([...worker.matchAll(/headers\.get\("CF-Connecting-IP"\)/g)].length, 2);
+  assert.match(source("wrangler.jsonc"), /"observability":\s*{\s*"enabled": true/);
+  assert.match(t("privacy.rateLimit", "en"), /IP address.*repeated requests/);
+  assert.match(t("privacy.rateLimit", "fr"), /adresse IP.*envois répétés/);
+  assert.match(t("privacy.serverLogs", "en"), /technical logs/);
+  assert.match(t("privacy.serverLogs", "fr"), /journaux techniques/);
+});
+
+test("published review statements describe the recorded checks without claiming a new full audit", () => {
+  const { t } = require("../public/i18n.js");
+  const audit = source("research/2026-10-site-audit/P1-FIXES.md");
+  assert.match(audit, /2026-10-16/);
+  assert.match(audit, /Keyboard navigation/);
+  assert.match(audit, /contrast ≥4\.5:1/);
+  assert.match(source("public/data.js"), /"beaumont-recreation-inclusion-subsidy": "2026-12"/);
+  for (const [lang, october, december] of [["en", /October 2026/, /December 2026/], ["fr", /octobre 2026/, /décembre 2026/]]) {
+    assert.match(t("access.reviewed", lang), october);
+    assert.match(t("access.limits.3", lang), /French|français/);
+    assert.match(t("impact.truth.sources", lang), december);
+    assert.doesNotMatch(t("impact.truth.sources", lang), /last fully|ensemble du catalogue/);
+  }
+});

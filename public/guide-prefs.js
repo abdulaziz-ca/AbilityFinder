@@ -13,17 +13,8 @@ var DESIGN_V2 = true;
   window.AbilityFinderDB.loadState({}).then(function (state) {
     var ui = (state && state.ui) || {};
     if (ui.theme === "light" || ui.theme === "dark") root.setAttribute("data-theme", ui.theme);
-    var a = ui.a11y || {};
-    if (typeof a.fontScale === "number" && a.fontScale >= 0.9 && a.fontScale <= 1.6) {
-      if (DESIGN_V2) root.style.setProperty("--text-scale", String(a.fontScale));
-      else root.style.fontSize = Math.round(16 * a.fontScale) + "px";
-    }
-    var classes = { spacing: "a11y-spacing", contrast: "a11y-contrast", links: "a11y-links", motion: "a11y-nomotion" };
-    function apply() {
-      Object.keys(classes).forEach(function (key) {
-        if (a[key] === true) document.body.classList.add(classes[key]);
-      });
-    }
+    var display = window.AbilityFinderDisplay;
+    function apply() { display.applyDisplay(document, display.cleanA11y(ui.a11y), DESIGN_V2); }
     if (document.body) apply();
     else document.addEventListener("DOMContentLoaded", apply, { once: true });
   }).catch(function () {});

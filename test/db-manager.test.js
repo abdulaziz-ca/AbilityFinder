@@ -175,7 +175,7 @@ test("migrateLegacyState imports existing localStorage data once and then remove
   assert.equal(migrated.stepIndex, 4);
   assert.deepEqual(migrated.progress, { dtc: "submitted" });
   assert.equal(migrated.ui.groupMode, "category");
-  assert.equal(migrated.ui.a11y.contrast, true);
+  assert.equal(migrated.ui.a11y.contrast, 1);
   assert.equal(migrated.ui.theme, "light");
   assert.equal(migrated.ui.lang, "fr");
   assert.equal(migrated.ui.askConsent, true);

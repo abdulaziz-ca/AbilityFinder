@@ -66,7 +66,7 @@ async function expectUsable(page, errors) {
   await expect(main.locator('h1, #wizard-question').first()).toBeVisible();
   await expect(main.locator('.render-error')).toHaveCount(0);
   await page.locator('#a11yFab').click();
-  await expect(page.getByRole('dialog', { name: 'Accessibility options' })).toBeVisible();
+  await expect(page.getByRole('dialog', { name: 'Accessibility', exact: true })).toBeVisible();
   await page.keyboard.press('Escape');
   await expect(page.locator('#a11yPanel')).toBeHidden();
   // Exercise the live save path as well as restore (including open/setItem faults).

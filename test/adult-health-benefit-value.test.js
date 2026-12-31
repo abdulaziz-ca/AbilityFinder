@@ -86,10 +86,11 @@ test("the static guide and assistant grounding carry no dollar figure", () => {
 
   assert.doesNotMatch(guide, /\$\s?[0-9]/);
 
-  const sectionStart = assistantGrounding.indexOf("Alberta Adult Health Benefit");
-  assert.notEqual(sectionStart, -1);
-  const adultHealthSection = assistantGrounding.slice(sectionStart, sectionStart + 400);
-  assert.doesNotMatch(adultHealthSection, /\$\s?[0-9]/);
+  const ctx = {};
+  vm.runInNewContext(assistantGrounding.replace(/\bexport const /g, "globalThis."), ctx);
+  assert.match(ctx.BENEFIT_SEARCH[TARGET_ID][0], /Alberta Adult Health Benefit/);
+  assert.doesNotMatch(ctx.BENEFIT_SEARCH[TARGET_ID][0], /\$\s?[0-9]/);
+  assert.doesNotMatch(ctx.BENEFIT_DETAILS[TARGET_ID].text, /\$\s?[0-9]/);
 });
 
 test("matcher gates and routing are unchanged", () => {

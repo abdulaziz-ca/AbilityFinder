@@ -31,7 +31,7 @@ function appContext() {
   vm.createContext(context);
 
   const files = [
-    "stateManager.js", "icons.js", "i18n.js", "data-core.js",
+    "dbManager.js", "stateManager.js", "icons.js", "i18n.js", "data-core.js",
     ...fs.readdirSync(PUBLIC).filter((name) => /^data-pack-.*\.js$/.test(name)).sort(),
     "changelog.js", "grants-data.js", "orgs-data.js", "resultsGroups.js", "programStatus.js", "topicIndex.js", "topics.js", "appeals.js", "payments.js", "moving.js", "helping.js", "letter.js", "tribunal.js", "freeHelp.js", "applications.js", "backup.js", "app.js",
   ];

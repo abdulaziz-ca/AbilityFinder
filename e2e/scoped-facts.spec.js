@@ -147,3 +147,25 @@ test('a checked fact cannot override a fixed refusal; failed storage keeps sessi
   await expect(page.locator('[data-fact-program="grt-cnib-pass"] .fact-checks')).toHaveCount(0);
   expect(errors).toEqual([]);
 });
+
+test("each territory is its own choice, and the student grant follows it", async ({ page }) => {
+  await gotoReady(page);
+  const out = await page.evaluate(() => {
+    const keep = answers.province, step = STEPS.find((s) => s.id === "residency");
+    const grant = REQS.federalStudentGrantArea;
+    const row = (code) => { answers.province = code; return [grant.met(), typeof grant.fixed === "function" ? grant.fixed() : grant.fixed]; };
+    answers.province = null;
+    const values = stepOptions(step).map((o) => o.value);
+    const res = { values, YT: row("YT"), NU: row("NU"), NT: row("NT"), other: row("other"), old: stepOptions(step).some((o) => o.value === "other") };
+    answers.province = keep;
+    return res;
+  });
+  expect(out.values.slice(-3)).toEqual(["YT", "NT", "NU"]);
+  expect(out.values).not.toContain("other");
+  expect(out.YT).toEqual([true, true]);
+  expect(out.NU).toEqual([false, true]);
+  expect(out.NT).toEqual([false, true]);
+  // An older save never named the territory: still open, not ruled out, and still shown.
+  expect(out.other).toEqual([false, false]);
+  expect(out.old).toBe(true);
+});

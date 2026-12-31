@@ -95,7 +95,7 @@ test("protected download moves to a clean browser; consent stays behind; no uplo
       const { live, db } = await snapshot(other);
       for (const state of [live, db]) {
         expect(state.answers).toMatchObject({ forWho: "family", income: "low", disabilities: ["physical"], ageGroup: "adult" });
-        expect(state.ui).toMatchObject({ askConsent: false, theme: "light", a11y: { spacing: true } });
+        expect(state.ui).toMatchObject({ askConsent: false, theme: "light", a11y: { spacing: 1, easyFont: true } });
       }
     }
     expect(requests.length).toBeGreaterThan(0);

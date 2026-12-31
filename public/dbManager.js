@@ -10,6 +10,7 @@
   const api = factory(root);
   if (typeof module === "object" && module.exports) module.exports = api;
   if (root) {
+    root.AbilityFinderDisplay = api.display;
     root.IndexedDBManager = api.IndexedDBManager;
     root.AbilityFinderDB = new api.IndexedDBManager();
   }
@@ -297,5 +298,68 @@
     }
   }
 
-  return { IndexedDBManager };
+  // The app and static guides already load this script. Share the display
+  // preference codec and class mapping without another asset request.
+  const switches = Object.freeze({
+    links: "links", guide: "guide", motion: "nomotion", decoration: "no-decoration",
+    easyFont: "easy-font", cursor: "big-cursor", align: "align-left", biggerPanel: "bigger-panel",
+  });
+  const levels = Object.freeze({
+    contrast: ["contrast", "contrast-light"], spacing: ["spacing", "spacing-wider"],
+    lineHeight: ["line-high", "line-higher"], colour: ["colour-soft", "colour-grey"],
+  });
+
+  function migrateA11y(candidate) {
+    const a = { ...candidate };
+    if (a.contrast === true) a.contrast = 1;
+    if (a.spacing === true) { a.spacing = 1; a.easyFont = true; }
+    return a;
+  }
+
+  function cleanA11y(candidate) {
+    const a = candidate && typeof candidate === "object" && !Array.isArray(candidate) ? migrateA11y(candidate) : {};
+    const clean = { fontScale: typeof a.fontScale === "number" && a.fontScale >= 0.9 && a.fontScale <= 1.6 ? a.fontScale : 1 };
+    for (const key of Object.keys(switches)) clean[key] = a[key] === true;
+    for (const key of Object.keys(levels)) clean[key] = a[key] === 1 || a[key] === 2 ? a[key] : false;
+    return clean;
+  }
+
+  function applyDisplay(doc, prefs, v2) {
+    const { documentElement: html, body } = doc;
+    if (v2) html.style.setProperty("--text-scale", String(prefs.fontScale));
+    else html.style.fontSize = `${Math.round(16 * prefs.fontScale)}px`;
+    for (const [key, name] of Object.entries(switches)) body.classList.toggle(`a11y-${name}`, prefs[key]);
+    for (const [key, names] of Object.entries(levels)) {
+      names.forEach((name, i) => (key === "colour" ? html : body).classList.toggle(`a11y-${name}`, prefs[key] === i + 1));
+    }
+    body.classList.toggle("a11y-leading", prefs.spacing === 2 || !!prefs.lineHeight);
+    // Keep inherited colours outside the body (including native controls) in sync.
+    html.classList.toggle("a11y-contrast-light", prefs.contrast === 2);
+    html.classList.toggle("a11y-contrast", prefs.contrast === 1);
+    if (!prefs.guide || doc.getElementById("readingGuide")) return;
+    const guide = doc.createElement("div");
+    guide.id = "readingGuide";
+    guide.className = "reading-guide";
+    guide.setAttribute("aria-hidden", "true");
+    body.append(guide);
+    const move = (y) => {
+      if (!body.classList.contains("a11y-guide")) return;
+      const height = guide.offsetHeight;
+      guide.style.top = `${Math.max(0, Math.min(doc.defaultView.innerHeight - height, y - height / 2))}px`;
+    };
+    let followFocus = true;
+    const moveToFocus = () => {
+      const target = doc.activeElement;
+      if (!followFocus || !target || target === body || !body.classList.contains("a11y-guide")) return;
+      const rect = target.getBoundingClientRect();
+      move(rect.top + rect.height / 2);
+    };
+    doc.addEventListener("pointermove", (event) => { followFocus = false; move(event.clientY); });
+    doc.addEventListener("focusin", () => { followFocus = true; moveToFocus(); });
+    doc.addEventListener("scroll", moveToFocus, { capture: true, passive: true });
+    doc.defaultView.addEventListener("resize", moveToFocus);
+    moveToFocus();
+  }
+
+  return { IndexedDBManager, display: Object.freeze({ cleanA11y, migrateA11y, applyDisplay }) };
 });

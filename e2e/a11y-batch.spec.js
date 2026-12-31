@@ -175,6 +175,253 @@ test("A11Y-05: OS reduced-motion suppresses motion equivalently to in-app no-mot
   expect(inApp.anim === "none" && inApp.tdur === "0s").toBe(true);
 });
 
+const tile = (page, key) => page.locator(`#a11yPanel [data-toggle="${key}"]`);
+
+async function expectDisplay(page, guide = false) {
+  const paragraph = page.locator(guide ? ".detail-lede" : ".hero-sub").first();
+  await expect(page.locator("body")).toHaveCSS("background-color", "rgb(255, 255, 255)");
+  await expect(page.locator("body")).toHaveCSS("color", "rgb(0, 0, 0)");
+  await expect(page.locator("html")).toHaveCSS("font-size", "25.6px");
+  await expect(page.locator("html")).toHaveCSS("filter", "saturate(0)");
+  const [size, line, letter, word] = await paragraph.evaluate((el) => {
+    const style = getComputedStyle(el);
+    return [style.fontSize, style.lineHeight, style.letterSpacing, style.wordSpacing].map(parseFloat);
+  });
+  expect(line / size).toBeCloseTo(2);
+  expect(letter / size).toBeCloseTo(0.12);
+  expect(word / size).toBeCloseTo(0.16);
+  await expect(paragraph).toHaveCSS("text-align", "left");
+  await expect(paragraph).toHaveCSS("font-family", /^Verdana, Tahoma/);
+  await expect(paragraph).toHaveCSS("animation-name", "none");
+  const link = page.locator("a.brand").first();
+  await expect(link).toHaveCSS("text-decoration-line", "underline");
+  await expect(link).toHaveCSS("cursor", /data:image\/svg/);
+  await expect(page.locator("#readingGuide")).toBeVisible();
+  if (guide) {
+    await expect(page.locator(".nav-right a").first()).toHaveCSS("color", "rgb(18, 53, 138)");
+    await expect.poll(() => page.locator(".detail-hero").evaluate((el) => getComputedStyle(el, "::before").display)).toBe("none");
+  } else {
+    await expect(page.locator(".v2-marquee")).toBeHidden();
+    await expect(page.locator(".v2-sources p")).toBeVisible();
+    await expect(page.locator(".v2-sources p")).toHaveCSS("text-align", "left");
+    await expect(page.locator(".bx-win").first()).toBeHidden();
+  }
+}
+
+test("the display tiles apply together, survive reload, reach static guides, and reset", async ({ page }) => {
+  await gotoReady(page);
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.locator("#a11yFab").click();
+  const contrast = tile(page, "contrast");
+  await contrast.click();
+  await expect(page.locator("body")).toHaveCSS("background-color", "rgb(0, 0, 0)");
+  await expect(contrast).toHaveAccessibleName("Contrast: Dark high contrast");
+  await expect(contrast.locator(".a11y-check")).toBeVisible();
+  await expect(contrast.locator(".filled")).toHaveCount(1);
+  await contrast.click();
+  await expect(page.locator("#a11yStatus")).toHaveText("Contrast: Light high contrast");
+  await expect(contrast.locator(".filled")).toHaveCount(2);
+  await tile(page, "colour").click();
+  await expect(page.locator("html")).toHaveCSS("filter", "saturate(0.55)");
+  await tile(page, "colour").click();
+  const font = tile(page, "fontScale");
+  for (const level of ["Large", "Larger", "Largest"]) {
+    await font.click();
+    await expect(font).toHaveAccessibleName(`Bigger text: ${level}`);
+  }
+  for (const key of ["spacing", "lineHeight"]) {
+    await tile(page, key).click();
+    await tile(page, key).click();
+  }
+  for (const key of ["links", "motion", "decoration", "easyFont", "cursor", "guide", "align"]) {
+    await tile(page, key).click();
+    await expect(tile(page, key)).toHaveAttribute("aria-pressed", "true");
+  }
+  const panel = page.locator("#a11yPanel");
+  const oldIcon = await font.locator(".a11y-glyph").evaluate((el) => el.getBoundingClientRect().width);
+  await tile(page, "biggerPanel").click();
+  await expect(tile(page, "biggerPanel")).toHaveAttribute("aria-checked", "true");
+  await expect(panel).toHaveCSS("width", "460px");
+  expect(await font.locator(".a11y-glyph").evaluate((el) => el.getBoundingClientRect().width)).toBeGreaterThan(oldIcon);
+  await expectDisplay(page);
+  await expect.poll(() => page.evaluate(async () => (await AbilityFinderDB.loadState({}))?.ui.a11y.biggerPanel)).toBe(true);
+  await page.reload();
+  await expectDisplay(page);
+  await page.locator("#a11yFab").click();
+  await expect(panel).toHaveCSS("width", "460px");
+  await page.goto("/guides/aadl.html");
+  await expectDisplay(page, true);
+  await expect(page.locator("body")).toHaveClass(/a11y-bigger-panel/);
+  const guideLink = page.locator(".nav-right a").first();
+  await guideLink.focus();
+  await expect.poll(() => guideLink.evaluate((el) => {
+    const linkBox = el.getBoundingClientRect();
+    const guideBox = document.querySelector("#readingGuide").getBoundingClientRect();
+    const mid = linkBox.top + linkBox.height / 2;
+    return guideBox.top <= mid && guideBox.bottom >= mid;
+  })).toBe(true);
+  await gotoReady(page);
+  await page.locator("#a11yFab").click();
+  await page.locator("#a11yReset").click();
+  await expect(page.locator("#a11yStatus")).toHaveText("All accessibility settings reset.");
+  await expect(panel.locator(".is-active")).toHaveCount(0);
+  await expect(page.locator("body")).not.toHaveClass(/a11y-/);
+  await expect(page.locator("html")).toHaveCSS("filter", "none");
+  await expect(page.locator("html")).toHaveCSS("font-size", "16px");
+  await expect.poll(() => page.evaluate(async () => (await AbilityFinderDB.loadState({})).ui.a11y)).toEqual(
+    await page.evaluate(() => AbilityFinderState.cleanA11y()));
+});
+
+test("old spacing and contrast migrate; level cycles and size controls work with keys", async ({ page, browserName }) => {
+  const tab = browserName === "webkit" ? "Alt+Tab" : "Tab"; // Safari needs Option to reach buttons
+  await gotoReady(page);
+  await page.evaluate(async () => {
+    const saved = persistentState();
+    saved.ui.a11y = { spacing: true, contrast: true, fontScale: 1.25, colour: 3 };
+    await AbilityFinderDB.saveState(saved);
+  });
+  await page.reload();
+  await expect(page.locator("body")).toHaveClass(/a11y-easy-font/);
+  await expect(page.locator("body")).toHaveClass(/a11y-spacing/);
+  await expect(page.locator("body")).toHaveClass(/a11y-contrast/);
+  await expect(page.locator("html")).toHaveCSS("filter", "none");
+  await page.locator("#a11yFab").focus();
+  await page.keyboard.press("Enter");
+  await expect(page.locator("#a11yClose")).toBeFocused();
+  for (let i = 0; i < 5; i++) await page.keyboard.press(tab);
+  await expect(page.locator('#a11yPanel [data-size="up"]')).toBeFocused();
+  await page.keyboard.press("Space");
+  await expect(page.locator("#a11yPercent")).toHaveText("135%");
+  await page.keyboard.press(tab);
+  await expect(tile(page, "contrast")).toBeFocused();
+  await page.keyboard.press("Space");
+  await expect(tile(page, "contrast")).toHaveAccessibleName("Contrast: Light high contrast");
+  await page.keyboard.press("Space");
+  await expect(tile(page, "contrast")).toHaveAccessibleName("Contrast: Off");
+  await expect(tile(page, "contrast")).toBeFocused();
+  await page.keyboard.press("Escape");
+  await expect(page.locator("#a11yFab")).toBeFocused();
+});
+
+test("French phone sheet fits at 320 and 390 pixels and keeps its actions in view", async ({ page }) => {
+  await gotoReady(page);
+  await page.locator("#langBtn").click();
+  await page.evaluate(() => setState("accessibility"));
+  const menu = page.locator("#headerMenuToggle");
+  await page.setViewportSize({ width: 390, height: 780 });
+  await menu.click();
+  await page.locator('[data-tool="a11yFab"]').click();
+  const dialog = page.getByRole("dialog", { name: "Accessibilité" });
+  await expect(dialog).toBeVisible();
+  await expect(dialog.getByRole("button", { name: "Contraste: Désactivé" })).toBeVisible();
+  await tile(page, "biggerPanel").click();
+  for (let i = 0; i < 3; i++) await tile(page, "fontScale").click();
+  for (const width of [320, 390]) {
+    await page.setViewportSize({ width, height: 780 });
+    await expect(dialog).toHaveCSS("width", `${width}px`);
+    await dialog.locator(".a11y-scroll").evaluate((el) => { el.scrollTop = el.scrollHeight; });
+    await expect(dialog.locator(".a11y-scroll")).toHaveJSProperty("scrollLeft", 0);
+    expect(await dialog.locator(".a11y-scroll").evaluate((el) => el.scrollWidth - el.clientWidth)).toBe(0);
+    await expect(dialog.getByRole("heading")).toBeInViewport({ ratio: 1 });
+    await expect(dialog.getByRole("button", { name: "Réinitialiser les réglages" })).toBeInViewport({ ratio: 1 });
+  }
+  await page.keyboard.press("Escape");
+  await expect(menu).toBeFocused();
+  await menu.click();
+  await page.locator('[data-tool="a11yFab"]').click();
+  await dialog.getByRole("button", { name: "À propos de l’accessibilité du site" }).click();
+  await expect(dialog).toBeHidden();
+  expect(await page.evaluate(() => history.state.view)).toBe("accessibility");
+});
+
+test("every dialog control can be tabbed to at 320×256 with 160% text", async ({ page, browserName }) => {
+  const tab = browserName === "webkit" ? "Alt+Tab" : "Tab"; // Safari needs Option to reach buttons
+  await gotoReady(page);
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.locator("#langBtn").click();
+  await page.evaluate(() => { a11y.fontScale = 1.6; a11y.biggerPanel = true; applyA11y(); });
+  await page.setViewportSize({ width: 320, height: 256 });
+  const menu = page.locator("#headerMenuToggle");
+  await menu.click();
+  await page.locator('[data-tool="a11yFab"]').click();
+  const dialog = page.getByRole("dialog", { name: "Accessibilité" });
+  await expect(dialog.locator("#a11yPercent")).toHaveText(/160\s%/);
+  const controls = dialog.locator("button:visible:not([disabled])");
+  const total = await controls.count();
+  expect(total).toBeGreaterThan(10);
+  for (let i = 0; i < total; i++) {
+    await expect(controls.nth(i)).toBeFocused();
+    await expect(controls.nth(i)).toBeInViewport({ ratio: 1 });
+    await page.keyboard.press(tab);
+  }
+  await expect(controls.first()).toBeFocused();
+  await expect(controls.first()).toBeInViewport({ ratio: 1 });
+  await page.keyboard.press(browserName === "webkit" ? "Alt+Shift+Tab" : "Shift+Tab");
+  await expect(controls.last()).toBeFocused();
+  await expect(controls.last()).toBeInViewport({ ratio: 1 });
+  await page.keyboard.press("Escape");
+  await expect(dialog).toBeHidden();
+  await expect(menu).toBeFocused();
+});
+
+test("the header and wizard bottom bar keep their viewport position in Grey mode", async ({ page }) => {
+  await gotoReady(page);
+  await page.setViewportSize({ width: 768, height: 600 });
+  await page.locator("#a11yFab").click();
+  await tile(page, "colour").click();
+  await tile(page, "colour").click();
+  await page.keyboard.press("Escape");
+  await page.evaluate(() => {
+    answers.forWho = "self";
+    setState("wizard", { stepIndex: visibleSteps().findIndex((step) => step.id === "disabilities") });
+  });
+  await expect(page.locator(".nav-row")).toHaveCSS("position", "fixed");
+  await expect(page.locator("html")).toHaveCSS("filter", "saturate(0)");
+  const edges = () => page.evaluate(() => [document.querySelector("header").getBoundingClientRect().top, document.querySelector(".nav-row").getBoundingClientRect().bottom]);
+  expect(await edges()).toEqual([0, 600]);
+  await page.evaluate(() => window.scrollTo({ top: 250, behavior: "instant" }));
+  expect(await page.evaluate(() => window.scrollY)).toBeGreaterThan(0);
+  expect(await edges()).toEqual([0, 600]);
+});
+
+if (process.env.A11Y_SCREENSHOTS) test("capture the six accessibility panel views", async ({ page, browser }) => {
+  await gotoReady(page);
+  const capture = (target, name) => target.screenshot({
+    path: `${process.env.A11Y_SCREENSHOTS}/a11y-${name}.png`, animations: "disabled",
+  });
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.setViewportSize({ width: 1440, height: 960 });
+  await page.locator("#a11yFab").click();
+  await capture(page, "dark");
+  await tile(page, "biggerPanel").click();
+  await capture(page, "bigger-panel");
+  await page.locator("#a11yReset").click();
+  await page.keyboard.press("Escape");
+  await page.locator("#themeToggle").click();
+  await page.locator("#a11yFab").click();
+  await capture(page, "light");
+  await page.keyboard.press("Escape");
+  await page.evaluate(async () => {
+    answers = { ...BLANK(), province: "AB", city: "Edmonton", forWho: "self", ageBand: "19to59", ageGroup: "adult", citizenPR: true, dtc: "yes", disabilities: ["adhd"], income: "low" };
+    await ensurePacks(["AB"]);
+    setState("results");
+  });
+  await page.locator("#a11yFab").click();
+  await tile(page, "contrast").click();
+  await capture(page, "dark-high-contrast");
+  await tile(page, "contrast").click();
+  await capture(page, "light-high-contrast-results");
+
+  const phone = await browser.newPage({ baseURL: new URL(page.url()).origin,
+    viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, reducedMotion: "reduce" });
+  try {
+    await gotoReady(phone);
+    await phone.locator("#a11yFab").click();
+    await expect(tile(phone, "cursor")).toBeHidden();
+    await capture(phone, "phone");
+  } finally { await phone.close(); }
+});
+
 test("A11Y-06: language control accessible name contains the visible EN/FR token", async ({ page }) => {
   await gotoReady(page);
   const langBtn = page.locator("#langBtn");

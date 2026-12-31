@@ -21,7 +21,9 @@ function outputs(script, day) {
     fs.rmSync = () => {};
     fs.unlinkSync = () => {};
     console.log = () => {};
-    require(${JSON.stringify(path.join(root, script))});
+    const generator = require(${JSON.stringify(path.join(root, script))});
+    // Guide templates can be imported without writing for unit and CSP tests.
+    generator.writeGuides?.();
     process.stdout.write(JSON.stringify(written));
   `;
   return JSON.parse(execFileSync(process.execPath, ['-e', code], { cwd: root, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 }));

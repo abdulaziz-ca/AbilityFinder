@@ -103,6 +103,66 @@ test("a deep link opens the list for one province, and the results list still sh
   await expect(page.locator(".freehelp-page [data-helper='vad']")).toHaveCount(0);
 });
 
+test("territory help links show Canada-wide fallback in English and French", async ({ page }) => {
+  await gotoReady(page, "/?view=help&in=NT");
+  const selector = page.locator("[data-fh-province]");
+  await expect(selector).toHaveValue("CA");
+  await expect(selector.locator('option[value="NT"]')).toHaveCount(0);
+  await expect(page.locator(".help-area")).toContainText("Showing Canada-wide listings.");
+  await expect(page.locator('[data-helper="vad"]')).toHaveCount(0);
+  await expect(page.locator('[data-helper="barrier-free-benefits"]')).toBeVisible();
+  await page.locator("#langBtn").click();
+  await expect(page.locator(".help-area")).toContainText("Territoires du Nord-Ouest");
+  await expect(page.locator(".help-area")).toContainText("Voici les résultats pour tout le Canada.");
+  await selector.selectOption("");
+  await expect(page.locator('[data-helper="vad"]')).toBeVisible();
+  await page.locator("#langBtn").click();
+  await expect(selector).toHaveValue("");
+  await expect(page.locator('[data-helper="vad"]')).toBeVisible();
+});
+
+test("grants, organizations, full help and guide help respect a named territory", async ({ page }) => {
+  await gotoReady(page);
+  const issues = await page.evaluate(() => {
+    const doc = html => new DOMParser().parseFromString(html, "text/html");
+    const issues = [];
+    for (const [renderDirectory, selector, attr, records] of [
+      [renderGrants, "[data-grant-id]", "grantId", GRANTS_DIRECTORY],
+      [renderOrganizations, "[data-org-id]", "orgId", ORGS_DIRECTORY],
+      [() => renderHelpDirectory(answers.province, true), ".help-card", "helper", HELP_ORGS],
+    ]) {
+      const example = records.find(r => r.coverage.includes("AB"));
+      records.push({ ...example, id: "test-yukon", coverage: ["YT"] });
+      try {
+        for (const place of [null, "other", "YT", "NT", "NU"]) {
+          answers.province = place;
+          const expected = records.filter(r => !place || place === "other" || r.coverage.includes("CA") || r.coverage.includes(place));
+          const html = doc(renderDirectory());
+          const actual = [...html.querySelectorAll(selector)].map(card => card.dataset[attr]).sort();
+          if (actual.join() !== expected.map(r => r.id).sort().join()) issues.push({ attr, place });
+          if (attr === "helper" && (!html.querySelector('option[value="YT"]') || html.querySelector('option[value="NT"]'))) issues.push("territory options");
+        }
+      } finally { records.pop(); }
+    }
+    const guide = BENEFITS.find(b => b.id === "dtc");
+    const helper = HELP_ORGS.find(o => o.id === "dabc-access-dtc");
+    const previousCoverage = helper.coverage;
+    helper.coverage = ["YT"];
+    try {
+      for (const place of ["YT", "NT", "NU"]) {
+        answers.province = place;
+        const actual = [...doc(freeHelpBody(guide)).querySelectorAll("[data-helper]")].map(card => card.dataset.helper);
+        if (actual.includes(helper.id) !== (place === "YT") || !actual.length || actual.some(id => {
+          const record = HELP_ORGS.find(r => r.id === id);
+          return !record.coverage.includes("CA") && !record.coverage.includes(place);
+        })) issues.push({ guide: guide.id, place, actual });
+      }
+    } finally { helper.coverage = previousCoverage; answers.province = null; }
+    return issues;
+  });
+  expect(issues).toEqual([]);
+});
+
 test("320px has no overflow and every target is at least 44px", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 800 });
   await gotoReady(page);

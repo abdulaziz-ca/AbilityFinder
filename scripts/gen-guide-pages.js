@@ -236,7 +236,7 @@ const GUIDE_LABELS = {
   },
   fr: {
     level: (x) => (x === "Quebec" ? "Québec" : x),
-    category: (x) => ({ "Income support": "Soutien du revenu", "Health": "Santé", "Health (for children)": "Santé (enfants)", "Home support": "Soutien à domicile", "Home": "Domicile", "Housing": "Logement", "Money": "Aide financière", "Money (for parents)": "Aide financière (parents)", "Money & taxes": "Argent et impôts", "Education": "Éducation", "Employment": "Emploi", "Daily living supports": "Soutien à la vie quotidienne", "Community supports": "Soutien communautaire" })[x] || x,
+    category: (x) => ({ "Income support": "Soutien du revenu", "Health": "Santé", "Health (for children)": "Santé (enfants)", "Home support": "Soutien à domicile", "Home": "Domicile", "Housing": "Logement", "Money": "Aide financière", "Money (for parents)": "Aide financière (parents)", "Money & taxes": "Argent et impôts", "Transit": "Transport en commun", "Parking": "Stationnement", "Education": "Éducation", "Employment": "Emploi", "Daily living supports": "Soutien à la vie quotidienne", "Community supports": "Soutien communautaire" })[x] || x,
     verified: (x) => {
       const months = { January: "janvier", February: "février", March: "mars", April: "avril", May: "mai", June: "juin", July: "juillet", August: "août", September: "septembre", October: "octobre", November: "novembre", December: "décembre" };
       const m = /^(Info verified|Part of the) (\w+) (\d{4})(?: catalogue review)?$/.exec(x);
@@ -302,7 +302,20 @@ const section = (title, html, cls = "") => html ? `<section class="guide-block${
 ${html}
 </section>` : "";
 
-function head({ title, desc, canonical, papers = false }) {
+const SITE = "https://abilityfinder.ca";
+const GUIDES_URL = `${SITE}/guides/`;
+
+function breadcrumbJson(name, canonical, lang) {
+  const crumbs = [[t("l2b.home", lang), `${SITE}/`], [t("topic.related", lang), GUIDES_URL]];
+  if (canonical !== GUIDES_URL) crumbs.push([name, canonical]);
+  return JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: crumbs.map(([name, item], i) => ({ "@type": "ListItem", position: i + 1, name, item })),
+  }).replace(/</g, "\\u003c"); // Prevent HTML parsing from closing the data block.
+}
+
+function head({ title, desc, canonical, name, lang = "en", papers = false }) {
   return `  <head>
     <!-- template r2 -->
     <meta charset="UTF-8" />
@@ -316,6 +329,10 @@ function head({ title, desc, canonical, papers = false }) {
     <meta property="og:description" content="${esc(desc)}" />
     <meta property="og:url" content="${esc(canonical)}" />
     <meta property="og:site_name" content="AbilityFinder" />
+    <meta property="og:image" content="${SITE}/og-image.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/favicon.svg${esc(assetQuery)}" type="image/svg+xml" />
+    <script type="application/ld+json">${breadcrumbJson(name, canonical, lang)}</script>
     <link rel="stylesheet" href="${esc(styleHref)}" />
     <script src="/dbManager.js${esc(assetQuery)}"></script>${papers ? `
     <script defer src="/stateManager.js${esc(assetQuery)}"></script>` : ""}
@@ -388,13 +405,14 @@ const helpProvinceOf = (b) => freeHelp.PROVINCES[b.level]
 
 function benefitPage(b) {
   const slug = slugify(b.id);
-  const canonical = `https://abilityfinder.ca/guides/${slug}`;
+  const canonical = `${GUIDES_URL}${slug}`;
   const desc = description(b.summary);
   const detail = b.detail || {};
   const meta = benefitMeta[b.id] || {};
   const L = labelsFor(b);
   const lang = L.html.slice(0, 2);
   const tr = (key) => t(key, lang);
+  const pageName = disambiguateTitle(b.name, L.level(b.level));
   const guideLimit = `<p class="detail-about guide-limit"><strong>${L.limitLead}</strong> ${L.limitBody}</p>`;
   const difficulty = meta.difficulty <= 2 ? L.easy : meta.difficulty === 3 ? L.medium : meta.difficulty ? L.hard : "";
   const level = meta.difficulty <= 2 ? "easy" : meta.difficulty === 3 ? "med" : "hard";
@@ -471,14 +489,14 @@ function benefitPage(b) {
   const link = (url, label, glyph) => `<li><a class="source-link guide-link" href="${esc(url)}" data-ext>${ctx.icon(glyph)}<span>${esc(label)}</span></a></li>`;
   return `<!DOCTYPE html>
 <html lang="${L.html}">
-${head({ title: `${b.name} — AbilityFinder`, desc, canonical, papers: papers.length > 0 })}
+${head({ title: `${pageName} — AbilityFinder`, name: pageName, desc, canonical, lang, papers: papers.length > 0 })}
   <body>
 ${header(L)}
     <div class="wrap">
       <main class="detail">
         <header class="detail-hero">
           <p class="eyebrow">${esc(L.level(b.level))} · ${esc(L.category(b.category))}</p>
-          <h1 class="detail-title">${esc(b.name)}</h1>
+          <h1 class="detail-title">${esc(pageName)}</h1>
           ${guideStatus(b, lang)}
           ${prose(b.summary, "detail-lede", { hide: false })}
         </header>
@@ -521,20 +539,21 @@ ${footer(L)}
 }
 
 function topicPage(topic) {
-  const canonical = `https://abilityfinder.ca/guides/${topic.id}`;
+  const canonical = `${GUIDES_URL}${topic.id}`;
+  const pageName = disambiguateTitle(topic.title, topic.place);
   const [year, month] = topic.updated.split("-").map(Number);
   const updated = new Intl.DateTimeFormat("en-CA", { month: "long", year: "numeric" }).format(new Date(year, month - 1, 1));
   const related = topic.related.map((id) => benefits.find((b) => b.id === id)).filter(Boolean);
   return `<!DOCTYPE html>
 <html lang="en">
-${head({ title: `${topic.title} — AbilityFinder`, desc: description(topic.lead), canonical })}
+${head({ title: `${pageName} — AbilityFinder`, name: pageName, desc: description(topic.lead), canonical })}
   <body>
 ${header()}
     <div class="wrap">
       <main class="detail topic-page">
         <header class="detail-hero">
           <p class="eyebrow">${esc(t(topic.kickerKey || "topic.kicker", "en"))}</p>
-          <h1 class="detail-title">${esc(topic.title)}</h1>
+          <h1 class="detail-title">${esc(pageName)}</h1>
           <p class="detail-lede">${esc(topic.lead)}</p>
           <p class="topic-updated">${esc(t("topic.updated", "en").replace("{month}", updated))}</p>
         </header>
@@ -556,6 +575,16 @@ const publishableBenefits = benefits.filter((b) => {
   skippedIds.push(b.id);
   return false;
 });
+
+const titleKey = (name) => clean(name).normalize("NFC").toLowerCase();
+const titleCounts = new Map();
+for (const name of [...publishableBenefits.map(b => b.name), ...TOPICS.map(topic => topic.title)]) {
+  const key = titleKey(name);
+  titleCounts.set(key, (titleCounts.get(key) || 0) + 1);
+}
+function disambiguateTitle(name, place) {
+  return titleCounts.get(titleKey(name)) > 1 && place ? `${name} (${place})` : name;
+}
 
 // aboutList items may carry a plain official link written as <a href="https://...">text</a>
 // (the app renders those as links). Everything is escaped first; only that exact
@@ -579,7 +608,8 @@ const guideIndex = `<!DOCTYPE html>
 ${head({
   title: "Disability benefit program guides — AbilityFinder",
   desc: `Plain-language guides to Canada-wide federal, provincial and selected municipal disability programs, with eligibility, value, application steps, and official sources.`,
-  canonical: "https://abilityfinder.ca/guides/",
+  canonical: GUIDES_URL,
+  name: t("topic.related", "en"),
 })}
   <body>
 ${header()}
@@ -610,34 +640,55 @@ ${footer()}
 </html>
 `;
 
-fs.mkdirSync(OUT_DIR, { recursive: true });
-const outputFiles = new Set(["index.html", ...TOPICS.map((topic) => `${topic.id}.html`), ...publishableBenefits.map((b) => `${slugify(b.id)}.html`)]);
-for (const file of fs.readdirSync(OUT_DIR)) {
-  if (file.endsWith(".html") && !outputFiles.has(file)) fs.unlinkSync(path.join(OUT_DIR, file));
+function reviewedDate(raw) {
+  if (typeof raw !== "string" || !/^\d{4}-(?:0[1-9]|1[0-2])(?:-(?:0[1-9]|[12]\d|3[01]))?$/.test(raw)) return "";
+  if (raw.length === 7) return raw;
+  const date = new Date(`${raw}T00:00:00Z`);
+  return Number.isFinite(date.getTime()) && date.toISOString().startsWith(raw) ? raw : "";
 }
-for (const b of publishableBenefits) {
-  fs.writeFileSync(path.join(OUT_DIR, `${slugify(b.id)}.html`), cleanGeneratedWhitespace(benefitPage(b)));
-}
-for (const topic of TOPICS) {
-  fs.writeFileSync(path.join(OUT_DIR, `${topic.id}.html`), cleanGeneratedWhitespace(topicPage(topic)));
-}
-fs.writeFileSync(path.join(OUT_DIR, "index.html"), cleanGeneratedWhitespace(guideIndex));
 
-const oldSitemap = fs.existsSync(SITEMAP) ? fs.readFileSync(SITEMAP, "utf8") : "";
-const preserved = [...oldSitemap.matchAll(/  <url>\n[\s\S]*?  <\/url>/g)]
-  .map((m) => m[0])
-  .filter((block) => !/<loc>https:\/\/abilityfinder\.ca\/guides(?:\/|<)/.test(block));
-const guideUrls = ["https://abilityfinder.ca/guides/", ...TOPICS.map((topic) => `https://abilityfinder.ca/guides/${topic.id}`), ...publishableBenefits.map((b) => `https://abilityfinder.ca/guides/${slugify(b.id)}`)];
-const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
+function renderSitemap(previous) {
+  const preserved = [...previous.matchAll(/  <url>\n[\s\S]*?  <\/url>/g)]
+    .map(m => m[0])
+    .filter(block => !/<loc>https:\/\/abilityfinder\.ca\/guides(?:\/|<)/.test(block));
+  const guideUrls = [
+    [GUIDES_URL, ""],
+    ...TOPICS.map(topic => [`${GUIDES_URL}${topic.id}`, reviewedDate(topic.updated)]),
+    ...publishableBenefits.map(b => {
+      const { month, inherited } = ctx.guideFreshness(b, new Date(buildDay));
+      return [`${GUIDES_URL}${slugify(b.id)}`, inherited ? "" : reviewedDate(month)];
+    }),
+  ];
+  return `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${preserved.join("\n")}
-${guideUrls.map((url) => `  <url>
-    <loc>${url}</loc>
+${guideUrls.map(([url, lastmod]) => `  <url>
+    <loc>${url}</loc>${lastmod ? `\n    <lastmod>${lastmod}</lastmod>` : ""}
     <changefreq>monthly</changefreq>
-    <priority>${url.endsWith("/guides/") ? "0.8" : "0.7"}</priority>
+    <priority>${url === GUIDES_URL ? "0.8" : "0.7"}</priority>
   </url>`).join("\n")}
 </urlset>
 `;
-fs.writeFileSync(SITEMAP, sitemap);
-console.log(`gen:guides — wrote ${publishableBenefits.length} benefit pages + public/guides/index.html and public/sitemap.xml`);
-if (skippedIds.length) console.warn(`gen:guides — skipped entries with no static official source URL: ${skippedIds.join(", ")}`);
+}
+
+function writeGuides() {
+  fs.mkdirSync(OUT_DIR, { recursive: true });
+  const outputFiles = new Set(["index.html", ...TOPICS.map(topic => `${topic.id}.html`), ...publishableBenefits.map(b => `${slugify(b.id)}.html`)]);
+  for (const file of fs.readdirSync(OUT_DIR)) {
+    if (file.endsWith(".html") && !outputFiles.has(file)) fs.unlinkSync(path.join(OUT_DIR, file));
+  }
+  for (const b of publishableBenefits) {
+    fs.writeFileSync(path.join(OUT_DIR, `${slugify(b.id)}.html`), cleanGeneratedWhitespace(benefitPage(b)));
+  }
+  for (const topic of TOPICS) {
+    fs.writeFileSync(path.join(OUT_DIR, `${topic.id}.html`), cleanGeneratedWhitespace(topicPage(topic)));
+  }
+  fs.writeFileSync(path.join(OUT_DIR, "index.html"), cleanGeneratedWhitespace(guideIndex));
+  const oldSitemap = fs.existsSync(SITEMAP) ? fs.readFileSync(SITEMAP, "utf8") : "";
+  fs.writeFileSync(SITEMAP, renderSitemap(oldSitemap));
+  console.log(`gen:guides — wrote ${publishableBenefits.length} benefit pages + public/guides/index.html and public/sitemap.xml`);
+  if (skippedIds.length) console.warn(`gen:guides — skipped entries with no static official source URL: ${skippedIds.join(", ")}`);
+}
+
+if (require.main === module) writeGuides();
+module.exports = { benefitPage, publishableBenefits, guideIndex, topicPage, renderSitemap, reviewedDate, writeGuides };

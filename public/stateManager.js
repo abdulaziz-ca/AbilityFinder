@@ -81,7 +81,8 @@
     "income",
     "city",
   ];
-  const A11Y_KEYS = ["spacing", "contrast", "links", "guide", "motion"];
+  const display = typeof module === "object" && module.exports ? require("./dbManager.js").display : root.AbilityFinderDisplay;
+  const { cleanA11y } = display;
   const HELP_TOPICS = ["disabilities", "documentation", "autismAssessment", "functionalNeeds", "msp", "bcAssistance", "circumstances", "dtc", "free-help"];
   const VIEWS = new Set(["landing", "wizard", "results", "browse", "detail", "privacy", "about", "coverage", "support", "updates", "help", "accessibility", "professionals", "partner-overview", "impact", "dtc-prep", "grants", "organizations", "applications", "backup", "summary", "topic", "letter", "tribunal"]);
   const BROWSE_LEVELS = new Set(["all", "Federal", "Alberta", "British Columbia", "local"]);
@@ -139,18 +140,6 @@
     const byProvince = validSelections && validSelections.citiesByProvince;
     const provinceCities = byProvince && byProvince[clean.province];
     if (!Array.isArray(provinceCities) || !provinceCities.includes(clean.city)) clean.city = null;
-    return clean;
-  }
-
-  function cleanA11y(candidate) {
-    const clean = { fontScale: 1, spacing: false, contrast: false, links: false, guide: false, motion: false };
-    if (!candidate || typeof candidate !== "object" || Array.isArray(candidate)) return clean;
-    if (typeof candidate.fontScale === "number" && Number.isFinite(candidate.fontScale) && candidate.fontScale >= 0.9 && candidate.fontScale <= 1.6) {
-      clean.fontScale = candidate.fontScale;
-    }
-    A11Y_KEYS.forEach((key) => {
-      if (typeof candidate[key] === "boolean") clean[key] = candidate[key];
-    });
     return clean;
   }
 
@@ -452,5 +441,5 @@
     }
   }
 
-  return { renewalLimit, appendProgressLog, FACT_REGISTRY, cleanConfirmedFacts, confirmedGatePasses, cleanProgramChanges, docTickId, cleanTopicTicks, TOPIC_TICK_LIMIT, StateChangeEmitter, buildPersistedState, restorePersistedState, sanitizeLegacyState };
+  return { cleanA11y, renewalLimit, appendProgressLog, FACT_REGISTRY, cleanConfirmedFacts, confirmedGatePasses, cleanProgramChanges, docTickId, cleanTopicTicks, TOPIC_TICK_LIMIT, StateChangeEmitter, buildPersistedState, restorePersistedState, sanitizeLegacyState };
 });

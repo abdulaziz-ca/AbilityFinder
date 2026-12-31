@@ -24,7 +24,7 @@ function appContext() {
   context.window.document = context.document;
   context.globalThis = context;
   vm.createContext(context);
-  for (const file of ["stateManager.js", "icons.js", "i18n.js", "data.js", "changelog.js", "grants-data.js", "orgs-data.js",
+  for (const file of ["dbManager.js", "stateManager.js", "icons.js", "i18n.js", "data.js", "changelog.js", "grants-data.js", "orgs-data.js",
     "resultsGroups.js", "programStatus.js", "topicIndex.js", "topics.js", "appeals.js", "payments.js", "moving.js", "helping.js", "letter.js", "tribunal.js", "freeHelp.js", "applications.js", "backup.js", "app.js"]) {
     vm.runInContext(read(file), context, { filename: file });
   }

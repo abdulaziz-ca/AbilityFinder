@@ -626,13 +626,239 @@ test("at 320px the page and every demo fit, in English and French", async ({ pag
 test("the catalog explorer's bars follow the filters and rows show one line of summary", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await gotoReady(page);
-  await expect(page.locator(".v2-mix-row.p b")).toHaveText("Pick a province");
+  await expect(page.locator(".v2-mix-row.p")).toBeHidden();
+  await expect(page.locator(".v2-mix-row.l")).toBeHidden();
+  await expect(page.locator(".v2-mix-hint")).toHaveText("Pick a province to add provincial and local programs.");
   await page.selectOption("#v2ex-prov", "ON");
   await expect.poll(async () => (await page.locator(".v2-mix-row b").allTextContents()).reduce((a, b) => a + Number(b), 0))
     .toBe(await page.locator("#v2ex-n").getAttribute("data-n").then(Number));
   const line = page.locator(".v2-ex-sum").first();
   await expect(line).toBeVisible();
   expect(await line.evaluate((el) => el.offsetHeight)).toBeLessThan(26);
+});
+
+const lifeRoutes = {
+  diagnosed: [["detail", "dtc"], ["topic", "documents"], ["detail", "cdb-adult"]],
+  turning18: [["detail", "cdb-adult"], ["detail", "rdsp"], ["topic", "helping"]],
+  parent: [["detail", "dtc"], ["detail", "child-disability-benefit"], ["browse", "family"]],
+  unable: [["detail", "cpp-disability"], ["browse", "money"], ["topic", "working-on-assistance"]],
+  alberta: [["topic", "moving"], ["browse", "all"], ["topic", "documents"]],
+  helper: [["topic", "helping"], ["topic", "documents"], ["topic", "appeals"]],
+};
+for (const [situation, routes] of Object.entries(lifeRoutes)) {
+  test(`first steps for ${situation} open the named pages and restore focus on return`, async ({ page }) => {
+    await gotoReady(page);
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    const row = page.locator(`[data-life-pick="${situation}"]`);
+    if (situation === "alberta") await page.selectOption("#v2ex-prov", "BC");
+    if (situation !== "diagnosed") await row.click();
+    await expect(row).toHaveAttribute("aria-expanded", "true");
+    const panel = page.locator(`#v2-life-panel-${situation}`);
+    await expect(panel.getByRole("listitem")).toHaveCount(3);
+    await expect(panel).toBeVisible();
+    for (const [i, [route, id]] of routes.entries()) {
+      const step = panel.locator(".v2-life-step").nth(i);
+      await step.click();
+      await expect(page.locator("html")).toHaveAttribute("data-view", route);
+      if (route === "browse") {
+        await expect(page.locator(`[data-btheme="${id}"]`)).toHaveAttribute("aria-pressed", "true");
+        if (situation === "alberta") await expect(page.locator('[data-blevel="British Columbia"]')).toHaveAttribute("aria-pressed", "true");
+        await expect(page.locator("#browseResults .benefit").first()).toBeVisible();
+        await page.locator("#b-back").click();
+      } else {
+        expect(await page.evaluate((r) => r === "topic" ? topicId : detailId, route)).toBe(id);
+        const back = page.locator(route === "topic" ? "[data-topic-back]" : "#d-back").first();
+        await expect(back).toBeVisible();
+        if (i === 0) await page.goBack(); else await back.click();
+      }
+      await expect(panel).toBeVisible();
+      await expect(step).toBeFocused();
+    }
+  });
+}
+
+for (const [situation, who, work] of [["diagnosed", null, false], ["turning18", null, false], ["parent", "child", false], ["unable", "self", true], ["alberta", null, false], ["helper", "family", false]]) {
+  test(`answering from ${situation} starts the real questionnaire with its presets`, async ({ page }) => {
+    await gotoReady(page);
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    if (situation !== "diagnosed") await page.locator(`[data-life-pick="${situation}"]`).click();
+    await page.locator(`#v2-life-panel-${situation}`).getByRole("button", { name: "Answer the questions" }).click();
+    await expect(page.locator("html")).toHaveAttribute("data-view", "wizard");
+    await expect(page.locator("#wizard-question")).toBeFocused();
+    expect(await page.evaluate(() => [answers.forWho, answers.situation?.includes("unableToWork") || false, stepIndex])).toEqual([who, work, who ? 1 : 0]);
+    if (["turning18", "alberta"].includes(situation)) await expect(page.locator(".life-note")).toBeVisible();
+  });
+}
+
+test("the move shortcut focuses the explorer with no province and Read Aloud includes only the open steps", async ({ page }) => {
+  await gotoReady(page);
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.locator('[data-life-pick="alberta"]').click();
+  await page.getByRole("button", { name: /Choose your province in the explorer/ }).click();
+  await expect(page.locator("#v2ex-prov")).toBeFocused();
+  expect(await page.evaluate(() => {
+    buildTtsUnits();
+    return ttsUnits.filter((el) => el.closest(".v2-life-panel")).map((el) => el.textContent.trim());
+  })).toEqual([
+    "Check what changes after a move",
+    "Moving to another province See what moves with you and what stops.",
+    "Choose your province in the explorer See what’s listed where you live now.",
+    "Papers programs ask for Find out how to get the papers you may need.",
+    "Answer the questions",
+    "Good to know: Choose your new province when asked where you live.",
+  ]);
+});
+
+test("province topic counts, chips and level legends reflect the catalogue index", async ({ page }) => {
+  await gotoReady(page);
+  const province = page.locator("#v2cats-prov");
+  await expect(province.locator("option:checked")).toHaveText("All of Canada");
+  const expected = await page.evaluate(() => {
+    const scopes = [null, "PE"];
+    return scopes.map((scope) => Object.fromEntries(THEMES.map(({ key }) => {
+      const rows = CATALOGUE_INDEX.filter(([, level, pack, category]) => level !== "Your community" && (!scope || pack === scope) && benefitTheme({ category }) === key);
+      const fed = rows.filter(([, level]) => level === "Federal").length;
+      const prov = rows.filter(([, level]) => [...PROVINCE_LEVELS.keys()].includes(level)).length;
+      return [key, { total: rows.length, levels: [fed, prov, rows.length - fed - prov].filter(Boolean) }];
+    })));
+  });
+  for (const [i, scope] of ["", "PE"].entries()) {
+    if (scope) await province.selectOption(scope);
+    for (const [key, { total, levels }] of Object.entries(expected[i])) {
+      const card = page.locator(`[data-cat-theme="${key}"]`);
+      await expect(card.locator(".v2-cat-n b")).toHaveText(String(total));
+      const chips = await card.locator(".v2-cat-kind b").allTextContents();
+      expect(chips.length).toBeLessThanOrEqual(3);
+      expect(chips.reduce((sum, value) => sum + Number(value), 0)).toBe(total);
+      const legend = await card.locator(".v2-cat-legend > span").allTextContents();
+      expect(legend.map((text) => Number(text.split(" ").pop()))).toEqual(levels);
+      if (!total) await expect(card).toContainText("None listed yet");
+    }
+  }
+  const card = page.locator('[data-cat-theme="employment"]');
+  await card.click();
+  await expect(page.locator('[data-btheme="employment"]')).toHaveAttribute("aria-pressed", "true");
+  await expect(page.locator('[data-blevel="Prince Edward Island"]')).toHaveAttribute("aria-pressed", "true");
+  const count = expected[1].employment.total;
+  await expect(page.locator("#browseCount")).toHaveText(new RegExp(`^${count}\\b`));
+  await expect(page.locator("#browseResults .browse-card")).toHaveCount(count);
+  await page.locator("#b-back").click();
+  await expect(card).toBeFocused();
+  await expect(province).toHaveValue("PE");
+});
+
+test("all 66 home topic counts match the programs Browse will show", async ({ page, browserName }) => {
+  test.slow(browserName === "webkit");
+  await gotoReady(page);
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  // Safari refuses more than 100 history changes in 10 seconds, so pause between provinces there.
+  const mismatches = await page.evaluate(async (pause) => {
+    await ensurePacks(COVERED_PROVINCES);
+    const issues = [];
+    const $ = selector => document.querySelector(selector);
+    for (const [code, label] of [["", "all"], ...V2_PROVINCES]) {
+      if (pause) await new Promise(resolve => setTimeout(resolve, pause));
+      const select = $("#v2cats-prov");
+      select.value = code;
+      select.dispatchEvent(new Event("change", { bubbles: true }));
+      for (const { key } of THEMES) {
+        const expected = CATALOGUE_INDEX.filter(([, level, pack, category]) =>
+          level !== "Your community" && (!code || (SHARED_CITIES[level] || [pack]).includes(code)) && benefitTheme({ category }) === key);
+        const card = $(`[data-cat-theme="${key}"]`);
+        const home = Number(card.querySelector(".v2-cat-n b").textContent);
+        card.click();
+        const count = Number($("#browseCount").textContent.match(/^\d+/)?.[0]);
+        const grid = $("#browseResults .benefits-grid[data-filling]");
+        if (grid) await new Promise(resolve => {
+          const observer = new MutationObserver(() => {
+            if (!grid.hasAttribute("data-filling")) { observer.disconnect(); resolve(); }
+          });
+          observer.observe(grid, { attributeFilter: ["data-filling"] });
+        });
+        const browse = [...document.querySelectorAll("#browseResults .browse-card [data-id]")].map(b => b.dataset.id).sort();
+        const ids = expected.map(([id]) => id).sort();
+        const explorer = v2CatalogRows(code, key).map(([id]) => id).sort();
+        const explorerIds = [...(code ? ids : []), ...CATALOGUE_INDEX.filter(([, level, , category]) =>
+          level === "Federal" && benefitTheme({ category }) === key).map(([id]) => id)].sort();
+        if (home !== count || browse.join() !== ids.join() || explorer.join() !== explorerIds.join() ||
+            $(`[data-blevel="${label}"]`).getAttribute("aria-pressed") !== "true") {
+          issues.push({ code, key, home, count, browse: browse.length, expected: ids.length, explorer: explorer.length });
+        }
+        await new Promise(resolve => {
+          window.addEventListener("popstate", resolve, { once: true });
+          $("#b-back").click();
+        });
+      }
+    }
+    browseTheme = "all";
+    for (const scope of ["Federal", "local", "all"]) {
+      browseLevel = scope;
+      const ids = browseFiltered().map(b => b.id).sort();
+      const expected = CATALOGUE_INDEX.filter(([, level]) => level !== "Your community" &&
+        (scope === "all" || (scope === "Federal" ? level === "Federal" : benefitIsLocal({ level })))).map(([id]) => id).sort();
+      if (ids.join() !== expected.join()) issues.push(scope);
+    }
+    return issues;
+  }, browserName === "webkit" ? 1400 : 0);
+  expect(mismatches).toEqual([]);
+});
+
+test("home Back reuses the original entry after a deep link, reload, language switch and Forward", async ({ page }) => {
+  await gotoReady(page, "/?view=privacy");
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  const route = page.locator("html");
+  await expect(route).toHaveAttribute("data-view", "privacy");
+  await page.evaluate(() => setState("landing"));
+  const life = page.locator('[data-life-pick="turning18"]');
+  await life.click();
+  const origin = page.locator('#v2-life-panel-turning18 [data-home-return]').first();
+  await origin.click();
+  await expect(route).toHaveAttribute("data-view", "detail");
+  await page.reload();
+  await expect(route).toHaveAttribute("data-view", "detail");
+  await page.locator("#langBtn").click();
+  await expect(route).toHaveAttribute("lang", "fr");
+  await page.locator("#d-back").click();
+  await expect(origin).toBeFocused();
+  await page.goBack();
+  await expect(route).toHaveAttribute("data-view", "privacy");
+  await page.goForward();
+  await expect(origin).toBeFocused();
+  await page.goForward();
+  await expect(route).toHaveAttribute("data-view", "detail");
+  await page.locator("#d-back").click();
+  await expect(origin).toBeFocused();
+});
+
+test("French home sections reflow and the compact Safari bar cannot receive focus", async ({ page }) => {
+  await gotoReady(page);
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.locator("#langBtn").click();
+  const bar = page.locator(".v2-explore .bx-bar");
+  await expect(bar).toHaveAttribute("aria-hidden", "true");
+  await expect(bar.locator(".bx-lights i")).toHaveCount(3);
+  await expect(bar.locator(".bx-url")).toHaveText("abilityfinder.ca");
+  await expect(bar.locator("button, a, input, [tabindex], [contenteditable]")).toHaveCount(0);
+  await expect(page.locator(".v2-ex-item .lvl-federal").first()).toHaveText("Fédéral");
+  await expect(page.getByRole("heading", { name: "Par quoi commencer?" })).toBeVisible();
+  await expect(page.getByRole("button", { name: /Documents demandés par les programmes \(en anglais\)/ }).first()).toBeVisible();
+  await expect(page.locator("#v2cats-prov option:checked")).toHaveText("Tout le Canada");
+  for (const size of ["", "160%"]) {
+    await page.evaluate((value) => { document.documentElement.style.fontSize = value; }, size);
+    for (const width of [1440, 768, 390, 320]) {
+      await page.setViewportSize({ width, height: 900 });
+      expect(await page.evaluate(() => document.documentElement.scrollWidth), `${width}px ${size}`).toBe(width);
+      const overflow = await page.locator(".v2-explore, .v2-life, .v2-cats").evaluateAll((els) =>
+        els.filter((el) => el.scrollWidth > el.clientWidth + 1).map((el) => el.className));
+      expect(overflow).toEqual([]);
+    }
+  }
+  await expect(bar.locator(".bx-extra").first()).toBeHidden();
+  const row = page.locator('[data-life-pick="helper"]');
+  await row.click();
+  const panel = page.locator("#v2-life-panel-helper");
+  expect((await panel.boundingBox()).y).toBeGreaterThanOrEqual((await row.boundingBox()).y + (await row.boundingBox()).height);
+  await expect(panel.getByRole("button", { name: "Répondre aux questions" })).toBeVisible();
 });
 
 test("Labels say what a program is, and Maximum shows only where the amount is one", async ({ page }) => {

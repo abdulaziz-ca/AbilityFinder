@@ -89,8 +89,11 @@ test("the matcher gates are unchanged and conservative", () => {
 });
 
 test("the assistant grounding carries no prohibited numeric AISH facts", () => {
-  const aishName = "Assured Income for the Severely Handicapped";
-  const start = sources.context.indexOf(aishName);
-  assert.notEqual(start, -1, "assistant grounding should contain the AISH entry");
-  assert.doesNotMatch(sources.context.slice(start, start + 400), /\$[0-9]/);
+  const ctx = {};
+  vm.runInNewContext(sources.context.replace(/\bexport const /g, "globalThis."), ctx);
+  const [name] = ctx.BENEFIT_SEARCH[TARGET_ID];
+  const { text } = ctx.BENEFIT_DETAILS[TARGET_ID];
+  assert.match(name, /Assured Income for the Severely Handicapped/);
+  assert.match(text, /prevents employment/);
+  assert.doesNotMatch(`${name} ${text}`, /\$\s*[0-9]/);
 });

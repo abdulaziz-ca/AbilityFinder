@@ -4,10 +4,24 @@ const test = require("node:test");
 const assert = require("node:assert/strict");
 const {
   StateChangeEmitter,
+  cleanA11y,
   buildPersistedState,
   restorePersistedState,
   sanitizeLegacyState,
 } = require("../public/stateManager.js");
+
+test("cleanA11y migrates legacy booleans and only allows known display settings", () => {
+  const defaults = cleanA11y();
+  assert.deepEqual(cleanA11y({ spacing: true, contrast: true, fontScale: 1.25, links: true }), {
+    ...defaults, spacing: 1, easyFont: true, contrast: 1, fontScale: 1.25, links: true,
+  });
+  assert.deepEqual(cleanA11y({ contrast: 3, spacing: "1", lineHeight: true, colour: 1.5,
+    fontScale: Infinity, links: 1, cursor: "on", biggerPanel: [], unexpected: true }), defaults);
+  assert.deepEqual(cleanA11y([]), defaults);
+  const current = { ...defaults, fontScale: 0.9, spacing: 1, contrast: 2, colour: 2, lineHeight: 1,
+    decoration: true, cursor: true, align: true, guide: true, biggerPanel: true };
+  assert.deepEqual(cleanA11y(current), current, "the new Wide setting does not force the font toggle on");
+});
 
 const validSelections = {
   disabilities: ["physical", "autism", "other"],
@@ -99,7 +113,8 @@ test("buildPersistedState whitelists app selections and excludes free-text/priva
     browseLevel: "Federal",
     browseDis: "physical",
     browseNeed: "all",
-    a11y: { fontScale: 1.2, spacing: true, contrast: false, links: true, guide: false, motion: true },
+    a11y: { fontScale: 1.2, spacing: 1, contrast: false, links: true, guide: false, motion: true,
+      lineHeight: false, colour: false, decoration: false, cursor: false, align: false, biggerPanel: false, easyFont: true },
     lang: "fr",
     theme: "light",
     askConsent: true,

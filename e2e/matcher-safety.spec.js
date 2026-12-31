@@ -1,4 +1,27 @@
 const { test, expect } = require("@playwright/test");
+const { gotoReady } = require("./app-ready");
+
+test("the old other answer can be updated from the student grant check", async ({ page }) => {
+  await gotoReady(page);
+  await page.evaluate(model => {
+    answers = { ...BLANK(), ...model };
+    setState("detail", { detailId: "csg-disability" });
+  }, answerModel({ province: "other", city: null, disabilities: ["physical"], canWalkFar: true, situation: ["student"], receives: ["none"] }));
+  const check = page.locator('.req-cue[data-req-key="federalStudentGrantArea"]');
+  await expect(check).toContainText("Pick your territory so we can check this rule.");
+  await page.locator("#langBtn").click();
+  await expect(check).toContainText("Choisissez votre territoire");
+  await check.getByRole("button", { name: "Changer votre lieu de résidence" }).click();
+  await expect(page.locator("#wizard-question")).toBeFocused();
+  const yukon = page.getByRole("radio", { name: /Yukon/ });
+  await yukon.focus();
+  await yukon.press("Space");
+  await page.locator("#next").click();
+  expect(await page.evaluate(() => {
+    const grant = BENEFITS.find(b => b.id === "csg-disability");
+    return [answers.province, evaluate(grant).needs.some(n => n.key === "federalStudentGrantArea")];
+  })).toEqual(["YT", false]);
+});
 
 test("#223: directory leads do not exclude overlapping youth bands or financial need at high income", async ({ page }) => {
   await gotoReadyApp(page);

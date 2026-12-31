@@ -21,11 +21,13 @@ const patterns = {
     /\b\d[\d,]*(?:\.\d+)?\s*(?:Canadian\s+)?dollars?\b/gi,
     new RegExp(`\\b${NUMBER_WORD}(?:[-\\s]+${NUMBER_WORD})*\\s+(?:Canadian\\s+)?dollars?\\b`, "gi"),
     /\b\d{1,3},\d{3}(?:\.\d+)?\b/g,
+    /\b\d[\d.,   ]*\s*\$(?:\s*CA\b)?/g,
+    /\b\d[\d.,   ]*\s+dollars? canadiens?\b/gi,
   ],
   percentage: [
     /\b\d+(?:\s*\/\s*\d+)+\s*%/g,
-    /\b\d+(?:\.\d+)?\s*%/g,
-    /\b\d+(?:\.\d+)?\s+per\s*cent\b/gi,
+    /\b\d+(?:[.,]\d+)?\s*%/g,
+    /\b\d+(?:[.,]\d+)?\s+(?:per\s*cent|pour cent)\b/gi,
     new RegExp(`\\b${NUMBER_WORD}(?:[-\\s]+${NUMBER_WORD})*\\s+(?:percent|per\\s*cent)\\b`, "gi"),
     /\b(?:half[-\s]?price|half\s+off|one[-\s]?half\s+off|a\s+quarter\s+off|one[-\s]?quarter\s+off|three[-\s]?quarters?\s+off|nine[-\s]?tenths?\s+off)\b/gi,
     /%/g,
@@ -40,9 +42,11 @@ const patterns = {
     /\b\d{1,3}\s+(?:and|or)\s+(?:over|older|under|younger)\b/gi,
     /\b\d{1,3}(?:st|nd|rd|th)\s+birthday\b/gi,
     /\b(?:child|children|adult|adults|youth|senior|seniors)\s+(?:under|over|aged?)\s+\d{1,3}\b/gi,
+    /\b(?:moins de |plus de |à partir de |entre )?\d{1,3}(?:\s+(?:et|à)\s+\d{1,3})?\s+ans(?:\s+et\s+(?:plus|moins))?\b/gi,
   ],
   cutoff: [
     /\b(?:income|assets?|earnings?|net\s+income)\s+(?:of\s+|under\s+|over\s+|below\s+|above\s+|up\s+to\s+|less\s+than\s+|more\s+than\s+)?\d[\d,]*(?:\.\d+)?\b/gi,
+    /\b(?:revenu(?: net| annuel)?|actifs?)\s+(?:de |sous |inférieur à |supérieur à |moins de |plus de )?\d(?:[\d.,   ]*\d)?/gi,
   ],
 };
 

@@ -108,8 +108,9 @@ test("every program is listed, and French pages mark English program text", asyn
   await gotoReady(page);
   await open(page, "browse");
   await expect(page.locator("#browseResults [data-filling]")).toHaveCount(0);
-  // The list fills in batches, so wait for the full count.
-  await expect(page.locator("#browseResults .browse-card")).toHaveCount(await page.evaluate(() => browseCatalog().length));
+  // The list fills in batches and does not count the community help pointer as a program.
+  await expect(page.locator("#browseResults .browse-card")).toHaveCount(await page.evaluate(() => browseCatalog().filter(b => b.level !== "Your community").length));
+  await expect(page.locator('#browseResults [data-id="local-supports"]')).toHaveCount(0);
   await page.locator("#langBtn").click();
   await page.locator("#browseInput").fill("DTC");
   await expect(page.locator('#browseResults .browse-card:has([data-id="dtc"]) h3')).toHaveAttribute("lang", "en");
@@ -207,13 +208,15 @@ test("Back from a home page guide returns to its card; Read Aloud reads all four
     await expect(page.locator('[data-start-guide="rdsp"]')).toBeFocused();
     await expect(page.locator('[data-start-guide="rdsp"]')).toBeInViewport();
   }
-  // Two different cards: each home page entry finds its own.
-  await page.locator('[data-start-guide="rdsp"]').click();
-  await page.locator("#d-back").click();
+  // Two distinct home entries: each remembers its own card. In-page Back
+  // does not add a third Home entry or reopen the guide on the next Back.
+  await page.evaluate(() => { setState("privacy"); setState("landing"); });
   await page.locator('[data-start-guide="cdb-adult"]').click();
-  await page.goBack();
+  await page.locator("#d-back").click();
   await expect(page.locator('[data-start-guide="cdb-adult"]')).toBeFocused();
-  await page.goBack(); await page.goBack();
+  await page.goBack();
+  await expect(page.locator("html")).toHaveAttribute("data-view", "privacy");
+  await page.goBack();
   await expect(page.locator('[data-start-guide="rdsp"]')).toBeFocused();
   const read = await page.evaluate(() => { buildTtsUnits(); return ttsUnits.map((el) => el.textContent.replace(/\s+/g, " ")); });
   for (const amount of ["$204.20", "$290", "$4,500", "$860"]) expect(read.filter((text) => text.includes(amount)).length, amount).toBeGreaterThanOrEqual(1);

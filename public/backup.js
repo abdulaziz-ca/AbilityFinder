@@ -1,9 +1,9 @@
 /* Local file format. Only the persisted-state allowlist may feed build(), and
    callers must pass open().data through restorePersistedState before use. */
 (function (root, factory) {
-  if (typeof module === "object" && module.exports) module.exports = factory();
-  else root.AbilityFinderBackup = factory();
-})(typeof globalThis !== "undefined" ? globalThis : this, function () {
+  if (typeof module === "object" && module.exports) module.exports = factory(require("./dbManager.js").display);
+  else root.AbilityFinderBackup = factory(root.AbilityFinderDisplay);
+})(typeof globalThis !== "undefined" ? globalThis : this, function (display) {
   "use strict";
   const MAX_BYTES = 1024 * 1024;
   const iterations = 600000;
@@ -115,13 +115,16 @@
     // A blank derived age group can be filled from the band without losing an answer.
     const answers = { ...original.answers };
     if (answers.ageGroup === null) delete answers.ageGroup;
+    // Compare migrated settings, but keep unknown values so real losses still show.
+    const ui = { ...original.ui, a11y: display.migrateA11y(original.ui.a11y) };
+    const before = { ...original, answers, ui };
     const fields = ["progress", "progressDates", "progressLog", "renewals", "topicTicks", "answers", "confirmedFacts", "ui"];
     return {
       programs: Object.keys(restored.progress).length,
       answers: Object.values(restored.answers).some(v => Array.isArray(v) ? v.length : v != null) || Object.keys(restored.confirmedFacts).length > 0,
       dates: Object.keys(restored.progressDates).length + Object.values(restored.renewals).filter(v => v.date || v.year).length,
       dropped: Object.keys(original.progress).filter(id => !known.has(id)).length,
-      losses: fields.filter(key => !kept(key === "answers" ? answers : original[key], restored[key])),
+      losses: fields.filter(key => !kept(before[key], restored[key])),
     };
   }
   return Object.freeze({ MAX_BYTES, build, seal, open, summary });

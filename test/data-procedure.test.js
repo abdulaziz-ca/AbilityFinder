@@ -6,7 +6,6 @@ const fs = require("node:fs");
 const path = require("node:path");
 const vm = require("node:vm");
 const { execFileSync } = require("node:child_process");
-const { redactGroundingNarrative } = require("../scripts/benefits-context-safety");
 const { buildLinkCatalogue, benefitsInScope } = require("../scripts/link-sources");
 
 const ROOT = path.join(__dirname, "..");
@@ -456,144 +455,6 @@ function generatedLinks() {
   };
 }
 
-function expectedBenefitsContextSource() {
-  const sources = loadLinkSources();
-  const appSource = readRepoFile("public", "app.js");
-  const bcEnabledMatch = /^const BC_ENABLED = (true|false);\s*$/m.exec(appSource);
-  assert.ok(bcEnabledMatch, "public/app.js must declare a literal BC_ENABLED value");
-  const bcEnabled = bcEnabledMatch[1] === "true";
-  const onEnabledMatch = /^const ON_ENABLED = (true|false);\s*$/m.exec(appSource);
-  assert.ok(onEnabledMatch, "public/app.js must declare a literal ON_ENABLED value");
-  const onEnabled = onEnabledMatch[1] === "true";
-  const benefits = benefitsInScope(
-    sources.__benefits,
-    sources.__bcCities,
-    bcEnabled,
-    sources.__onCities,
-    onEnabled,
-    /^const SK_ENABLED = true;\s*$/m.test(appSource),
-    /^const MB_ENABLED = true;\s*$/m.test(appSource),
-    sources.__mbCities,
-    /^const NB_ENABLED = true;\s*$/m.test(appSource),
-    sources.__nbCities,
-    /^const NS_ENABLED = true;\s*$/m.test(appSource),
-    sources.__nsCities,
-    /^const PE_ENABLED = true;\s*$/m.test(appSource),
-    sources.__peCities,
-    /^const NL_ENABLED = true;\s*$/m.test(appSource),
-    sources.__nlCities,
-    /^const QC_ENABLED = true;\s*$/m.test(appSource),
-    sources.__qcCities
-  );
-  const clean = (value) => String(value ?? "").replace(/\s+/g, " ").trim();
-  const byId = new Map(benefits.map((benefit) => [benefit.id, benefit]));
-  const formsMatch = /const PRACTITIONER_FORMS = (\{[\s\S]*?\});/.exec(appSource);
-  assert.ok(formsMatch, "public/app.js must contain PRACTITIONER_FORMS for generated context");
-  const forms = vm.runInNewContext(`(${formsMatch[1]})`);
-
-  const body = benefits
-    .map((benefit) => {
-      const where = [benefit.level, benefit.category].filter(Boolean).join(" · ");
-      return (
-        `- ${redactGroundingNarrative(clean(benefit.name))} [${where}] — ` +
-        redactGroundingNarrative(clean(benefit.summary))
-      );
-    })
-    .join("\n");
-  const formContext = Object.entries(forms)
-    .filter(([id]) => byId.has(id))
-    .map(([id, label]) => `- ${clean(byId.get(id).name)}: a practitioner signs ${clean(label)}.`)
-    .join("\n");
-
-  const keysFor = (benefit) => {
-    const keys = new Set();
-    const id = String(benefit.id || "");
-    if (id) {
-      keys.add(id.toLowerCase());
-      if (id.includes("-")) keys.add(id.replace(/-/g, " ").toLowerCase());
-    }
-    const name = clean(benefit.name);
-    const parenthetical = /\(([^)]+)\)/.exec(name);
-    if (parenthetical && parenthetical[1].length >= 3) keys.add(parenthetical[1].toLowerCase());
-    const bare = name.replace(/\s*\([^)]*\)\s*/g, " ").trim().toLowerCase();
-    if (bare.length >= 6) keys.add(bare);
-    const form = forms[benefit.id];
-    if (form) {
-      for (const match of String(form).matchAll(/\b([A-Z]\d{3,})\b/g)) keys.add(match[1].toLowerCase());
-    }
-    return [...keys].filter((key) => key.length >= 3);
-  };
-
-  const details = {};
-  for (const benefit of benefits) {
-    const detail = benefit.detail || {};
-    const parts = [];
-    if (detail.about) parts.push(`What it is: ${redactGroundingNarrative(clean(detail.about))}`);
-    if (detail.steps?.length) {
-      parts.push(
-        `How to apply:\n${detail.steps
-          .map((step, index) => `  ${index + 1}. ${redactGroundingNarrative(clean(step))}`)
-          .join("\n")}`
-      );
-    }
-    if (detail.documents?.length) {
-      parts.push(
-        `What you need:\n${detail.documents
-          .map((document) => `  - ${redactGroundingNarrative(clean(document))}`)
-          .join("\n")}`
-      );
-    }
-    if (detail.tips?.length) {
-      parts.push(
-        `Practical tips:\n${detail.tips
-          .map((tip) => `  - ${redactGroundingNarrative(clean(tip))}`)
-          .join("\n")}`
-      );
-    }
-    if (detail.time) {
-      parts.push(`How long it takes (verified — you may state this): ${redactGroundingNarrative(clean(detail.time))}`);
-    }
-    if (!parts.length) continue;
-    details[benefit.id] = {
-      name: redactGroundingNarrative(clean(benefit.name)),
-      keys: keysFor(benefit),
-      text: parts.join("\n"),
-      ...(detail.phone ? { phone: clean(detail.phone) } : {}),
-    };
-  }
-
-  const scope = {
-    bcEnabled,
-    label: bcEnabled
-      ? "Alberta, British Columbia, and federal Canada"
-      : "Alberta and federal Canada",
-    provinces: bcEnabled ? ["Alberta", "British Columbia"] : ["Alberta"],
-  };
-
-  return `// GENERATED FILE — DO NOT EDIT BY HAND.
-// Regenerate with:  npm run gen:context
-// Sources of truth: public/data.js (BENEFITS) + public/app.js (PRACTITIONER_FORMS)
-//
-// ${benefits.length} benefits. Figures are redacted on purpose — the assistant is
-// told never to state an amount, and the surest way to hold a small model to
-// that is to never show it one. It explains the concept and points at the guide.
-
-/** Always injected: the catalog of what exists + the verified form names. */
-export const BENEFITS_CONTEXT = ${JSON.stringify(body)};
-
-/** Allowed exact form facts are kept separate from redacted narrative text. */
-export const PRACTITIONER_FORM_CONTEXT = ${JSON.stringify(formContext)};
-
-/** Injected only when the question matches — see retrieveDetails() in index.js. */
-export const BENEFIT_DETAILS = ${JSON.stringify(details, null, 2)};
-
-/** Generated from the same BC_ENABLED switch that controls catalogue inclusion. */
-export const BENEFITS_SCOPE = Object.freeze(${JSON.stringify(scope)});
-
-export const BENEFIT_COUNT = ${benefits.length};
-`;
-}
-
 function extractChangelogEntries(source, label = "public/changelog.js") {
   let changelog;
   try {
@@ -874,18 +735,11 @@ test.describe("data-change procedure stays enforced", () => {
     // guess depend on one.
     if (!context) return;
 
-    // WHY: the generator has two outputs. Checking links.js alone allowed a benefit
-    // rename or summary edit to ship with stale assistant grounding. Reproduce the
-    // complete benefits-context rendering in memory so names, summaries, IDs,
-    // details, practitioner forms, scope, and count all have to match without ever
-    // executing a generator that writes files during the test.
-    assert.equal(
-      readRepoFile("src", "benefits-context.js"),
-      expectedBenefitsContextSource(),
-      "src/benefits-context.js is stale compared with public/data.js and public/app.js. " +
-        "This check mirrors the complete generated file, including catalogue text, benefit IDs and details, " +
-        "practitioner forms, scope, and BENEFIT_COUNT. Run npm run gen:context and review the diff."
-    );
+    // Check the complete generated files in read-only mode, not a second copy
+    // of the generator's format. The independent link assertions still run below.
+    assert.doesNotThrow(() => execFileSync(process.execPath, ["scripts/gen-benefits-context.js", "--check"], {
+      cwd: ROOT, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"],
+    }));
 
     // WHY: URL membership alone misses changed labels, kinds, and ordering. The
     // SKIPPED_DYNAMIC value is deterministic too: the generator increments it once

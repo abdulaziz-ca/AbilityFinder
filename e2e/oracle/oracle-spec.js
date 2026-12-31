@@ -226,7 +226,12 @@ const GATES = {
     // Territories, Nunavut and Quebec." Satisfied by any other province.
     evidence: "answers",
     satisfy: { set: { province: "AB" } },
-    violations: [{ name: "Quebec resident", fragment: { set: { province: "QC" } }, expect: "no" }],
+    violations: [
+      { name: "Quebec resident", fragment: { set: { province: "QC" } }, expect: "no" },
+      { name: "Nunavut resident", fragment: { set: { province: "NU" } }, expect: "no" },
+      { name: "Northwest Territories resident", fragment: { set: { province: "NT" } }, expect: "no" },
+      { name: "older save that never named the territory", fragment: { set: { province: "other" } }, expect: "almost" },
+    ],
   },
   notBcStudentAidDuplicate: {
     // Federal student grants route BC residents to the StudentAid BC version

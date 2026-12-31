@@ -204,3 +204,31 @@ test("REL-02/03: accessible names and EN/FR copy", async ({ page }) => {
   expect(i18nSource).toContain("Commencer une nouvelle conversation");
   expect(i18nSource).toContain("Réponse arrêtée");
 });
+
+test("both daily-limit responses use the selected language", async ({ page }) => {
+  await gotoReady(page);
+  await page.locator("#langBtn").click();
+  await openChat(page);
+  let streamed = false;
+  await page.route("**/api/ask", route => streamed
+    ? route.fulfill({
+      status: 200, contentType: "text/event-stream",
+      body: 'event: error\ndata: {"message":"English fallback","code":"daily_limit"}\n\n',
+    })
+    : route.fulfill({ status: 503, json: { error: "English fallback", code: "daily_limit" } }));
+  const errors = page.locator("#askLog .ask-msg.err");
+  await ask(page, "Un programme au Québec?");
+  await expect(errors).toHaveCount(1);
+  await expect(errors.last()).toContainText("L’assistant a atteint sa limite gratuite");
+  streamed = true;
+  await ask(page, "Un programme au Manitoba?");
+  await expect(errors).toHaveCount(2);
+  await expect(errors.last()).toContainText("L’assistant a atteint sa limite gratuite");
+});
+
+test("the privacy page shows the IP and log disclosures in both languages", async ({ page }) => {
+  await gotoReady(page, "/?view=privacy");
+  await expect(page.getByText(/We briefly use your IP address/)).toContainText("The server keeps short technical logs.");
+  await page.locator("#langBtn").click();
+  await expect(page.getByText(/Nous utilisons brièvement votre adresse IP/)).toContainText("Le serveur garde de courts journaux techniques.");
+});

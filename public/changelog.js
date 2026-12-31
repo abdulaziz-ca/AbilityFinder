@@ -1,5 +1,6 @@
 /* Public record of material catalog and guide changes. Keep newest entries first. */
 const DATA_CHANGELOG = [
+  { date: "2026-12-31", text: "Income support programs are now listed under Money and income. Parking permits and accessible transit are now under Getting around. No program rules changed." },
   { date: "2026-12-31", text: "The Canada Workers Benefit disability supplement now shows the 2026 maximum of $860. The two federal student grants no longer show for people in Quebec, which has its own student aid.",
     revision: 35,
     changes: [

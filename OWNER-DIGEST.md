@@ -6,6 +6,23 @@ Each entry: **Shipped** (commit + live version) · **Verified how** · **Decisio
 
 > Dates corrected 2026-10-16: earlier headings counted work sessions as days and ran ahead of the calendar. They now follow the real commit dates.
 
+## 2026-12-31 — Ready for launch: accessibility panel, first steps, question box (`?v=286`)
+
+- The catalog explorer now has the same Safari-style window as the other demos.
+- "Where are you starting from?" is now "What should I do first?". Pick a situation and see three real first steps, each one a link, before answering anything.
+- "What you could find" has a province filter, real counts for each kind of program and a colour for each topic.
+- The accessibility panel is rebuilt with big tiles: contrast (dark or light), highlight links, bigger text, text spacing, line height, less motion, hide decoration, easy-read font, big cursor, reading guide, align left and colour. Settings also apply on the guide pages.
+- **Mistake fixed:** the question box said it covered only Alberta, B.C. and federal programs. It now knows all ten provinces.
+- The question box used to send the whole catalog with every question, so the free daily limit would run out after about 11 questions. It now sends only what matches, about a twentieth as much.
+- **Mistake fixed:** 25 income support programs (ODSP, SAID and others) were listed under Family. They are now under Money and income. Parking permits, bus passes and accessible transit are under Getting around.
+- **Mistake fixed:** Yukon, the Northwest Territories and Nunavut were one choice, so the federal student grant was suggested where it is not offered. Each is now its own choice.
+- Picking a province on the Browse page now shows its city programs too, not only the provincial ones. The numbers on the home cards match what opens.
+- People in the territories no longer see grants and helpers that serve only one province.
+- Results now say "Nothing has been sent. You apply to each program yourself."
+- Shared guide links show a picture and an icon. The privacy page now mentions IP rate limits and server logs. Old "July 2026" review statements are gone.
+- Codex reviewed this update and found eight problems, all fixed. It ran out of usage at the end, so the last fixes were checked by Claude and the tests only.
+- A private traffic dashboard was made for the owner. It is not part of the site and adds no tracking.
+
 ## 2026-12-31 — Search window back, clear phone pages, buttons at the bottom (`?v=285`)
 
 - The search window you liked is back, with a big count of open tabs beside it. It leads into "Start with one", whose blocks are deep violet, teal and blue in dark mode and soft versions in light mode.

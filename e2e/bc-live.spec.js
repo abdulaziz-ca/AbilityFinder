@@ -491,11 +491,13 @@ test("every uncertainty choice has contextual help and returns to its question",
   await openHelpAndReturn("How to tell if you have the DTC");
 });
 
-test("browse filters distinguish BC provincial and local programs", async ({ page }) => {
+test("the BC Browse chip includes provincial and local BC programs, not federal programs", async ({ page }) => {
   await page.locator(".js-browse").first().click();
   await page.locator('[data-blevel="British Columbia"]').click();
-  await expect(page.locator("#browseResults .benefit").first()).toBeVisible();
-  await expect(page.locator("#browseResults .tag.lvl").filter({ hasNotText: "British Columbia" })).toHaveCount(0);
+  const levels = page.locator("#browseResults .tag.lvl");
+  await expect(levels.filter({ hasText: /^British Columbia$/ }).first()).toBeVisible();
+  await expect(levels.filter({ hasText: /^Vancouver$/ }).first()).toBeVisible();
+  await expect(levels.filter({ hasText: /^(Federal|Alberta|Calgary)$/ })).toHaveCount(0);
 
   await page.locator('[data-blevel="local"]').click();
   await expect(page.locator("#browseResults .tag.lvl").filter({ hasText: /^Vancouver$/ })).toBeVisible();
@@ -511,7 +513,7 @@ test("impact page includes both provinces and all listed municipalities", async 
   await expect(page.locator('.impact-levels span', { hasText: "provincial" }).locator("b")).not.toHaveText("0");
 });
 
-test("footer and accessibility controls reflow at a 320px viewport", async ({ page }) => {
+test("footer and accessibility controls reflow at a 320px viewport", async ({ page, browserName }) => {
   await page.setViewportSize({ width: 320, height: 800 });
   await page.emulateMedia({ colorScheme: "light", reducedMotion: "reduce" });
   await page.locator("#a11yFab").click();
@@ -520,7 +522,8 @@ test("footer and accessibility controls reflow at a 320px viewport", async ({ pa
   await expect(page.locator("body")).toHaveClass(/a11y-contrast/);
   await expect(page.locator("body")).toHaveClass(/a11y-nomotion/);
   await page.locator("#a11yClose").click();
-  await page.keyboard.press("Tab");
+  await expect(page.locator("#a11yFab")).toBeFocused();
+  await page.keyboard.press(browserName === "webkit" ? "Alt+Tab" : "Tab"); // Safari needs Option for buttons
   await expect(page.locator(":focus")).toBeVisible();
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
   expect(overflow).toBeLessThanOrEqual(1);

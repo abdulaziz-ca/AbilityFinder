@@ -11,6 +11,7 @@ const DATA_PACKS = true;
 // are configurable globals so full data.js can shadow them without redeclarations.
 const CATALOGUE_INDEX = typeof BENEFIT_INDEX !== "undefined"
   ? BENEFIT_INDEX : BENEFITS.map(b => [b.id, b.level, null, b.category || ""]);
+const catalogueById = new Map(CATALOGUE_INDEX.map(row => [row[0], row]));
 const packRequests = new Map();
 function loadDataScript(src) {
   return new Promise((resolve, reject) => {
@@ -184,7 +185,7 @@ const BLANK = () => ({
   onsetBefore18: null, // true | false  (dynamic: autism/intellectual)
   canWalkFar: null,    // true | false  (dynamic: physical)
   functionalNeeds: [],// selected functional impacts; never a diagnosis verdict
-  province: null,      // "AB" | "BC" | "ON" | "SK" | "MB" | "NB" | "NS" | "PE" | "NL" | "QC" | "QC" | "other"
+  province: null,      // "AB" | "BC" | "ON" | "SK" | "MB" | "NB" | "NS" | "PE" | "NL" | "QC" | "YT" | "NT" | "NU" | "other" (old saves only)
   msp: null,           // "yes" | "no" | "unsure" (BC only)
   bcAssistance: null,  // "pwd" | "other" | "none" | "unsure" (BC only)
   circumstances: [],  // concrete ownership/education facts used by a few BC programs
@@ -308,7 +309,7 @@ const SUBMITTED_STAGES = new Set(["submitted", "waiting", "approved", "denied"])
 const isoToday = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
 
 /* accessibility preferences (kept separate so "start over" never resets them) */
-let a11y = { fontScale: 1, spacing: false, contrast: false, links: false, guide: false, motion: false };
+let a11y = AbilityFinderState.cleanA11y();
 let askConsent = false;
 
 /* ---------------------------------------------------------- helper getters */
@@ -538,8 +539,10 @@ const REQS = {
     action: { text: "Review ODSP eligibility", url: "https://www.ontario.ca/page/ontario-disability-support-program-eligibility-income-support" },
   },
   federalStudentGrantArea: {
-    met: () => !["QC", "NU", "NT"].includes(answers.province), fixed: true,
-    unmet: "Quebec, Nunavut and the Northwest Territories have their own student aid instead of this grant." },
+    // Old saves may hold the former "Another province or territory" choice, which cannot settle this.
+    met: () => !["QC", "NU", "NT", "other"].includes(answers.province),
+    fixed: () => answers.province !== "other",
+    unmet: () => answers.province === "other" ? t("req.studentTerritory") : "Quebec, Nunavut and the Northwest Territories have their own student aid instead of this grant." },
   notBcStudentAidDuplicate: {
     short: "In B.C., apply for this federal grant through StudentAid BC",
     who: ["you"], met: () => answers.province !== "BC", fixed: true, unmet: "Use the StudentAid BC version of this federal grant; it is the same program with B.C.-specific application steps." },
@@ -4718,12 +4721,23 @@ const NEED_BY_REQ = {
 /* some benefit URLs are functions of the answers (province-specific) */
 const resolveUrl = (u) => (typeof u === "function" ? u(answers) : u);
 
-/* Province-scoped directories must never leak Alberta-only resources into a BC
-   journey (or vice versa). National entries use CA and remain visible in both. */
+const TERRITORY_CODES = ["YT", "NT", "NU"];
+const knownDirectoryPlace = (code) => COVERED_PROVINCES.includes(code) || TERRITORY_CODES.includes(code);
+const hasCoverage = (record, code) => Array.isArray(record?.coverage) && record.coverage.includes(code);
+
 function coverageApplies(record, province = answers.province) {
-  const coverage = Array.isArray(record && record.coverage) ? record.coverage : [];
-  if (!province || !["AB", "BC", "ON", "SK", "MB", "NB", "NS", "PE", "NL", "QC"].includes(province)) return true;
-  return coverage.includes("CA") || coverage.includes(province);
+  if (province === "CA") return hasCoverage(record, "CA");
+  if (!knownDirectoryPlace(province)) return true; // No answer, legacy « other », or all locations.
+  return hasCoverage(record, "CA") || hasCoverage(record, province);
+}
+
+function directoryScope(entries, place) {
+  if (place === "CA") return t("dir.scope.canada");
+  if (!knownDirectoryPlace(place)) return t("dir.scope.choose");
+  const local = entries.some(entry => hasCoverage(entry, place) && !hasCoverage(entry, "CA"));
+  const national = entries.some(entry => hasCoverage(entry, "CA"));
+  const key = local ? (national ? "both" : "local") : (national ? "fallback" : "empty");
+  return t(`dir.scope.${key}`).replace("{place}", v2PlaceName(place));
 }
 
 function coverageLabel(record) {
@@ -4739,6 +4753,8 @@ function coverageLabel(record) {
   if (coverage.includes("NL")) return "Newfoundland and Labrador";
   if (coverage.includes("QC")) return "Quebec";
   if (coverage.includes("AB")) return "Alberta";
+  const territories = TERRITORY_CODES.filter(code => coverage.includes(code));
+  if (territories.length) return territories.map(v2PlaceName).join(", ");
   return "Check service area";
 }
 
@@ -4956,8 +4972,11 @@ function evaluate(benefit, scopedConfirmations = confirmedFacts) {
         text = "This needs Disability Tax Credit approval. If you are not sure whether you have it, check your CRA account or apply.";
       }
       const useCue = !(key === "dtc" && answers.dtc === "unsure");
-      needs.push({ key, text, action: req.action, lang: req.lang,
-        short: useCue ? req.short : undefined, who: useCue ? req.who : undefined });
+      const pickTerritory = key === "federalStudentGrantArea" && answers.province === "other";
+      needs.push({ key, text, action: req.action, lang: pickTerritory ? LANG : req.lang,
+        short: pickTerritory ? text : useCue ? req.short : undefined,
+        who: pickTerritory ? ["you"] : useCue ? req.who : undefined,
+        ...(pickTerritory ? { editResidency: true } : {}) });
     }
   }
   if (reasons.length) return { status: "no", needs, reasons };
@@ -5117,7 +5136,7 @@ const STEPS = [
     q: () => BC_ENABLED ? `Where ${who().doQ.toLowerCase()} live?` : `${who().doQ} live in Alberta?`,
     help: SCOPE_RESIDENCY_HELP,
     key: "province",
-    options: [
+    options: () => [
       { value: "AB", label: BC_ENABLED ? "Alberta" : "Yes, I live in Alberta" },
       ...(BC_ENABLED ? [{ value: "BC", label: "British Columbia" }] : []),
       ...(ON_ENABLED ? [{ value: "ON", label: "Ontario" }] : []),
@@ -5128,7 +5147,9 @@ const STEPS = [
       ...(PE_ENABLED ? [{ value: "PE", label: "Prince Edward Island" }] : []),
       ...(NL_ENABLED ? [{ value: "NL", label: "Newfoundland and Labrador" }] : []),
       ...(QC_ENABLED ? [{ value: "QC", label: "Quebec" }] : []),
-      { value: "other", label: BC_ENABLED ? "Another province or territory" : "No, another province or territory", sub: "you'll still see the Canada-wide programs in our catalog" },
+      ...[["YT", "Yukon"], ["NT", "Northwest Territories"], ["NU", "Nunavut"]].map(([value, label]) => ({ value, label, sub: t("res.nationalOnly") })),
+      // Kept for an older save, so the answer still shows until the person names the territory.
+      ...(answers.province === "other" ? [{ value: "other", label: "Another province or territory", sub: t("res.nationalOnly") }] : []),
     ],
     onPick(v) {
       // a city from another province is no longer valid
@@ -5404,7 +5425,7 @@ const PERSISTENCE_SELECTIONS = {
   functionalNeeds: ["childHighNeeds", "childThreeAdls", "dailyLiving", "transitBarrier", "equipment", "nutrition", "medicalTravel", "communication", "memorySafety", "sensory", "homeAccess", "careCoordination", "fatiguePain", "none", "unsure"],
   circumstances: ["homeowner", "vehicleOwner", "recentGraduate", "none", "unsure"],
   receives: [...RECEIVES_OPTIONS.map((o) => o.value), "none", "unsure"],
-  provinces: STEPS.find((step) => step.key === "province").options.map((item) => item.value),
+  provinces: [...STEPS.find((step) => step.key === "province").options().map((item) => item.value), "other"],
   cities: [...ALBERTA_CITIES, ...(BC_ENABLED ? BC_CITIES : []), ...(ON_ENABLED ? ON_CITIES : []), ...(SK_ENABLED ? SK_CITIES.filter((c) => !ALBERTA_CITIES.includes(c)) : []), ...(MB_ENABLED ? MB_CITIES : []), ...(NB_ENABLED ? NB_CITIES : []), ...(NS_ENABLED ? NS_CITIES : []), ...(PE_ENABLED ? PE_CITIES : []), ...(NL_ENABLED ? NL_CITIES : []), ...(QC_ENABLED ? QC_CITIES : [])],
   citiesByProvince: { AB: ALBERTA_CITIES, BC: BC_ENABLED ? BC_CITIES : [], ON: ON_ENABLED ? ON_CITIES : [], SK: SK_ENABLED ? SK_CITIES : [], MB: MB_ENABLED ? MB_CITIES : [], NB: NB_ENABLED ? NB_CITIES : [], NS: NS_ENABLED ? NS_CITIES : [], PE: PE_ENABLED ? PE_CITIES : [], NL: NL_ENABLED ? NL_CITIES : [], QC: QC_ENABLED ? QC_CITIES : [] },
   browseLevels: BROWSE_LEVELS.map((level) => level.key),
@@ -5542,22 +5563,54 @@ function applyRestored(restored) {
 function persistA11y() {
   notifyStateChange("accessibility-change");
 }
+const A11Y_TILES = {
+  contrast: ["contrastMode", ["darkContrast", "lightContrast"]],
+  links: ["link"],
+  fontScale: ["textSize", ["large", "larger", "largest"]],
+  spacing: ["textSpacing", ["wide", "wider"]],
+  lineHeight: ["lineHeight", ["lineHigh", "lineHigher"]],
+  motion: ["unable"],
+  decoration: ["hideDecoration"],
+  easyFont: ["learning"],
+  cursor: ["pointer"],
+  guide: ["readingGuide"],
+  align: ["alignLeft"],
+  colour: ["colourMode", ["soft", "grey"]],
+};
+const A11Y_TEXT_LEVELS = [1.2, 1.4, 1.6];
+
+function a11yPercent() {
+  return new Intl.NumberFormat(LANG === "fr" ? "fr-CA" : "en-CA", { style: "percent" }).format(a11y.fontScale);
+}
+
+function syncA11yPanel() {
+  document.getElementById("a11yPercent").textContent = a11yPercent();
+  document.querySelectorAll("#a11yPanel [data-toggle]").forEach((btn) => {
+    const key = btn.dataset.toggle;
+    const words = A11Y_TILES[key]?.[1];
+    const value = a11y[key];
+    const active = key === "fontScale" ? value !== 1 : !!value;
+    btn.classList.toggle("is-active", active);
+    if (!words) {
+      btn.setAttribute(key === "biggerPanel" ? "aria-checked" : "aria-pressed", String(active));
+      return;
+    }
+    const level = key === "fontScale" ? (value > 1 ? A11Y_TEXT_LEVELS.findIndex((scale) => value <= scale) + 1 : 0) : Number(value);
+    const word = key === "fontScale" && (!active || A11Y_TEXT_LEVELS[level - 1] !== value)
+      ? (active ? a11yPercent() : t("a11y.off")) : t(`a11y.${words[level - 1] || "off"}`);
+    btn.querySelector(".a11y-level").textContent = word;
+    btn.setAttribute("aria-label", `${t(`a11y.${key}`)}: ${word}`);
+    btn.querySelectorAll(".a11y-dots i").forEach((dot, i) => dot.classList.toggle("filled", active && i < level));
+  });
+}
+
 function applyA11y() {
-  if (isDesignV2()) document.documentElement.style.setProperty("--text-scale", String(a11y.fontScale));
-  else document.documentElement.style.fontSize = `${Math.round(16 * a11y.fontScale)}px`;
-  document.body.classList.toggle("a11y-spacing", a11y.spacing);
-  document.body.classList.toggle("a11y-contrast", a11y.contrast);
-  document.body.classList.toggle("a11y-links", a11y.links);
-  document.body.classList.toggle("a11y-guide", a11y.guide);
-  document.body.classList.toggle("a11y-nomotion", a11y.motion);
-  // The Reduce-motion toggle can flip mid-session; re-evaluate reveals so
-  // anything mid-animation is pinned visible immediately.
+  a11y = AbilityFinderState.cleanA11y(a11y);
+  AbilityFinderDisplay.applyDisplay(document, a11y, isDesignV2());
+  // Re-evaluate in-flight reveals and landing animations when motion changes.
   if (typeof wireReveals === "function") wireReveals();
   if (typeof v2MotionSync === "function") v2MotionSync();
-  // reflect toggle states in the panel
-  document.querySelectorAll(".a11y-toggle").forEach((btn) => {
-    btn.setAttribute("aria-pressed", String(!!a11y[btn.dataset.toggle]));
-  });
+  syncA11yPanel();
 }
 
 function wireAccessibility() {
@@ -5566,75 +5619,77 @@ function wireAccessibility() {
   const close = document.getElementById("a11yClose");
   if (!fab || !panel) return;
 
-  let a11yLastFocus = null;
-  const bgEls = () => [document.querySelector("header"), document.getElementById("app"), document.querySelector(".ask-wrap")].filter(Boolean);
-  const focusables = () => Array.from(panel.querySelectorAll("button:not([disabled]), a[href], input, select, textarea, [tabindex]:not([tabindex=\"-1\"])")).filter((el) => el.offsetParent !== null || el === document.activeElement);
+  document.getElementById("a11yTiles").innerHTML = Object.entries(A11Y_TILES).map(([key, [glyph, words]]) => `
+    <button class="a11y-toggle a11y-tile" type="button" data-toggle="${key}">
+      ${icon(glyph, "a11y-glyph")}${icon("check", "a11y-check")}
+      <span data-i18n="a11y.${key}">${t(`a11y.${key}`)}</span>
+      ${words ? `<span class="a11y-dots" aria-hidden="true">${"<i></i>".repeat(words.length)}</span><span class="a11y-level"></span>` : ""}
+    </button>`).join("");
+  syncA11yPanel();
+
+  const scroller = panel.querySelector(".a11y-scroll");
+  const status = document.getElementById("a11yStatus");
+  let lastFocus = null;
+  let madeInert = [];
   const openPanel = (open) => {
     panel.hidden = !open;
     fab.setAttribute("aria-expanded", String(open));
     if (open) {
-      a11yLastFocus = document.activeElement;
-      bgEls().forEach((el) => el.setAttribute("inert", ""));
-      const f = focusables(); if (f.length) f[0].focus();
+      lastFocus = document.activeElement === document.body ? fab : document.activeElement;
+      madeInert = [fab, ...Array.from(document.body.children).filter((el) =>
+        !el.contains(panel) && !el.matches("script, .wrap")), ...document.querySelector(".wrap").children].filter((el) => !el.inert);
+      madeInert.forEach((el) => { el.inert = true; });
+      panel.scrollTop = scroller.scrollTop = 0;
+      status.textContent = "";
+      close.focus({ preventScroll: true });
     } else {
-      bgEls().forEach((el) => el.removeAttribute("inert"));
-      if (a11yLastFocus && typeof a11yLastFocus.focus === "function") a11yLastFocus.focus(); else fab.focus();
-      a11yLastFocus = null;
+      madeInert.forEach((el) => { el.inert = false; });
+      (lastFocus?.getClientRects().length ? lastFocus : document.getElementById("headerMenuToggle") || fab).focus({ preventScroll: true });
     }
   };
   fab.addEventListener("click", () => openPanel(panel.hidden));
-  if (close) close.addEventListener("click", () => openPanel(false));
-  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !panel.hidden) openPanel(false); });
+  close.addEventListener("click", () => openPanel(false));
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && !panel.hidden) { e.preventDefault(); openPanel(false); }
+  });
   panel.addEventListener("keydown", (e) => {
     if (e.key !== "Tab") return;
-    const f = focusables(); if (!f.length) return;
-    const first = f[0], last = f[f.length - 1];
+    const first = close, last = document.getElementById("a11yAbout");
     if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
     else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
   });
 
-  // text size
-  panel.querySelectorAll("[data-size]").forEach((b) =>
-    b.addEventListener("click", () => {
-      const d = b.dataset.size;
-      if (d === "up") a11y.fontScale = Math.min(1.6, a11y.fontScale + 0.1);
-      else if (d === "down") a11y.fontScale = Math.max(0.9, a11y.fontScale - 0.1);
-      else a11y.fontScale = 1;
-      applyA11y();
-      persistA11y();
-    })
-  );
-
-  // toggles
-  panel.querySelectorAll(".a11y-toggle").forEach((b) =>
-    b.addEventListener("click", () => {
-      const k = b.dataset.toggle;
-      a11y[k] = !a11y[k];
-      applyA11y();
-      persistA11y();
-    })
-  );
-
-  // read aloud
-  const readBtn = document.getElementById("a11yRead");
-  if (readBtn) readBtn.addEventListener("click", toggleReadAloud);
-
-  // reset
-  const reset = document.getElementById("a11yReset");
-  if (reset)
-    reset.addEventListener("click", () => {
-      stopReadAloud();
-      a11y = { fontScale: 1, spacing: false, contrast: false, links: false, guide: false, motion: false };
-      applyA11y();
-      persistA11y();
-    });
-
-  // reading guide follows the pointer
-  const guide = document.getElementById("readingGuide");
-  if (guide)
-    window.addEventListener("mousemove", (e) => {
-      if (a11y.guide) guide.style.top = `${e.clientY - guide.offsetHeight / 2}px`;
-    });
+  const update = (message) => {
+    applyA11y();
+    persistA11y();
+    status.textContent = message();
+  };
+  const announceSize = () => `${t("a11y.size")}: ${a11yPercent()}`;
+  panel.querySelectorAll("[data-size]").forEach((b) => b.addEventListener("click", () => {
+    const shift = b.dataset.size === "up" ? 10 : -10;
+    a11y.fontScale = b.dataset.size === "reset" ? 1 : Math.min(160, Math.max(90, Math.round(a11y.fontScale * 100) + shift)) / 100;
+    update(announceSize);
+  }));
+  panel.querySelectorAll("[data-toggle]").forEach((b) => b.addEventListener("click", () => {
+    const key = b.dataset.toggle;
+    const words = A11Y_TILES[key]?.[1];
+    if (key === "fontScale") a11y.fontScale = A11Y_TEXT_LEVELS.find((scale) => scale > a11y.fontScale) || 1;
+    else if (words) a11y[key] = Number(a11y[key]) < words.length ? Number(a11y[key]) + 1 : false;
+    else a11y[key] = !a11y[key];
+    update(() => b.getAttribute("aria-label") || `${t(`a11y.${key}`)}: ${t(a11y[key] ? "a11y.on" : "a11y.off")}`);
+    b.scrollIntoView({ block: "nearest", inline: "nearest", behavior: "instant" });
+  }));
+  document.getElementById("a11yRead").addEventListener("click", toggleReadAloud);
+  document.getElementById("a11yReset").addEventListener("click", () => {
+    stopReadAloud();
+    a11y = AbilityFinderState.cleanA11y();
+    scroller.scrollTop = 0;
+    update(() => t("a11y.resetDone"));
+  });
+  document.getElementById("a11yAbout").addEventListener("click", () => {
+    openPanel(false);
+    setState("accessibility");
+  });
 }
 
 /* --------- text-to-speech with per-sentence highlighting --------- */
@@ -5652,7 +5707,7 @@ function splitSentences(text) {
 }
 function buildTtsUnits() {
   ttsUnits = [];
-  const sel = "#app h1, #app h2, #app h3, #app p, #app li, #app .amount, #app .step-kicker, #app .eyebrow, #app .group-title, #app .st-card";
+  const sel = "#app h1, #app h2, #app h3, #app p, #app li, #app .amount, #app .step-kicker, #app .eyebrow, #app .group-title, #app .st-card, #app .v2-life-panel [data-nav]";
   const shut = (el) => { const box = el.closest("details:not([open])"); return !!box && !el.closest("summary"); };
   // A list item written as paragraphs is read paragraph by paragraph, and a card of programs program by program.
   const parted = (el) => el.tagName === "LI" && (el.matches(".os-card") || !!el.querySelector(":scope > p"));
@@ -5717,6 +5772,7 @@ function applyStaticI18n() {
   document.querySelectorAll("[data-i18n]").forEach((el) => { el.textContent = t(el.dataset.i18n); });
   document.querySelectorAll("[data-i18n-label]").forEach((el) => { el.setAttribute("aria-label", t(el.dataset.i18nLabel)); });
   document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => { el.placeholder = t(el.dataset.i18nPlaceholder); });
+  syncA11yPanel();
   const label = document.getElementById("langLabel");
   if (label) label.textContent = LANG === "fr" ? "FR" : "EN";
   const langBtn = document.getElementById("langBtn");
@@ -5860,8 +5916,17 @@ function clearScenario() {
 }
 
 let pendingGuideSection = null;
-// The home page card a guide was opened from, and the card to go back to on the next render.
-let landingReturn = null, landingFocus = null;
+// The home control to focus on the next render.
+let landingFocus = null;
+function focusLandingOrigin(app) {
+  if (view !== "landing" || !landingFocus) return;
+  const control = [...app.querySelectorAll("[data-start-guide], [data-home-return]")]
+    .find(el => (el.dataset.homeReturn || el.dataset.startGuide) === landingFocus);
+  if (!control) return; // An explorer row may still be loading.
+  landingFocus = null;
+  control.scrollIntoView({ block: "center", behavior: "instant" });
+  control.focus({ preventScroll: true });
+}
 // Ask before clearing anything a person would lose (site audit 2026-10, D-ENGINEERING P3).
 function confirmStartOver() {
   const hasWork = JSON.stringify(answers) !== JSON.stringify(BLANK()) || Object.keys(progress).length > 0 || topicTicks.length > 0;
@@ -5869,6 +5934,7 @@ function confirmStartOver() {
 }
 
 function setState(nextView, opts = {}, push = true) {
+  landingFocus = null;
   pendingGuideSection = nextView === "detail" ? opts.section : null;
   if (nextView !== "results") clearScenario();
   if (nextView !== "wizard" && nextView !== "help") lifeEventNote = null;
@@ -5880,6 +5946,7 @@ function setState(nextView, opts = {}, push = true) {
   const snap = { view, stepIndex, detailId, topicId };
   if (editingReturn && view === "wizard") snap.editing = true;
   if (opts.fromStep != null) snap.fromStep = opts.fromStep;
+  if (push && opts.homeFrom) snap.homeFrom = opts.homeFrom;
   if (push) history.pushState(snap, "");
   else history.replaceState(snap, "");
   notifyStateChange("navigation");
@@ -5903,7 +5970,11 @@ window.addEventListener("popstate", (e) => {
   editingReturn = !!s?.editing && view === "wizard";
   // Cancel still means the answers from before the edit began, even after Back and Forward.
   if (editingReturn) editBefore ||= { answers: cloneAnswers(), confirmedFacts };
-  if (view === "landing") { landingFocus = s?.from || null; landingReturn = null; }
+  landingFocus = view === "landing" ? s?.from || null : null;
+  if (view === "landing") {
+    if (s?.homeControls) ({ v2CatsProv, v2LifeSelected, v2ExploreProv, v2ExploreTheme } = s.homeControls);
+  }
+  if (view === "detail" && s?.homeFrom) detailFrom = "landing";
   guardRoute();
   notifyStateChange("browser-history");
   render();
@@ -6138,10 +6209,7 @@ function render() {
     window.scrollTo(0, 0);
   }
   if (!samePage) announcePage();
-  // Back from a guide opened on the home page: return to its card, not the top.
-  const card = landingFocus && view === "landing" && app.querySelector(`[data-start-guide="${landingFocus}"]`);
-  landingFocus = null;
-  if (card) { card.scrollIntoView({ block: "center", behavior: "instant" }); card.focus({ preventScroll: true }); }
+  focusLandingOrigin(app);
   // Error-card recovery actions, wired here so they work from any view.
   // Recovery actions are wired here, not inline, so the self-only script CSP
   // never has to allow inline event handlers.
@@ -6325,13 +6393,14 @@ function v2Landing(app) {
     const r = c.getBoundingClientRect(); c.style.setProperty("--x", `${e.clientX - r.left}px`); c.style.setProperty("--y", `${e.clientY - r.top}px`);
   }));
   v2ExploreWire(app);
+  v2LifeWire(app);
   app.querySelectorAll(".v2-feat").forEach(v2Stage);
   const compare = app.querySelector(".v2-compare");
   if (compare) v2Demo(compare);
-  app.querySelectorAll("[data-start-guide]").forEach((el) => el.addEventListener("click", () => { detailFrom = "landing"; landingReturn = el.dataset.startGuide;
-    // The home page entry remembers its own card, so Back always finds the right one.
-    history.replaceState({ view, stepIndex, detailId, topicId, ...history.state, from: landingReturn }, "");
-    setState("detail", { detailId: landingReturn }); }));
+  app.querySelectorAll("[data-start-guide]").forEach((el) => el.addEventListener("click", () => {
+    detailFrom = "landing";
+    setState("detail", { detailId: el.dataset.startGuide, homeFrom: v2RememberHome(el) });
+  }));
   v2CatsWire(app);
 }
 const v2Observers = new Set(); // disconnected when the landing page is left, so detached sections are released
@@ -6441,36 +6510,121 @@ function v2Ribbon(canvas, still) {
    as one; the catalog explorer and the topic counts read the real catalogue index,
    never a person's answers, so nothing here is a match verdict. */
 const V2_PROVINCES = [["AB", "Alberta", "Alberta"], ["BC", "British Columbia", "Colombie-Britannique"], ["MB", "Manitoba", "Manitoba"], ["NB", "New Brunswick", "Nouveau-Brunswick"], ["NL", "Newfoundland and Labrador", "Terre-Neuve-et-Labrador"], ["NS", "Nova Scotia", "Nouvelle-Écosse"], ["ON", "Ontario", "Ontario"], ["PE", "Prince Edward Island", "Île-du-Prince-Édouard"], ["QC", "Quebec", "Québec"], ["SK", "Saskatchewan", "Saskatchewan"]];
-let v2ExploreProv = null; // null = federal programs only ("anywhere in Canada")
+let v2ExploreProv; // undefined follows the profile on first visit; null = federal only
+let v2CatsProv = null; // null = the full national catalogue
 let v2ExploreTheme = "all";
+const v2ProvinceOptions = (prov, label) => `<option value="">${t(label)}</option>${V2_PROVINCES.map(([code, en, fr]) =>
+  `<option value="${code}"${prov === code ? " selected" : ""}>${LANG === "fr" ? fr : en}</option>`).join("")}`;
+const v2LevelKeys = ["f", "p", "l"];
+const v2LevelLabels = { f: "l2.fdFed", p: "l2.exProvincial", l: "l2.fdLocal" };
+const v2LevelKey = (level) => level === "Federal" ? "f" : PROVINCE_LEVELS.has(level) ? "p" : "l";
+const v2LevelCounts = (rows) => rows.reduce((counts, [, level]) => {
+  counts[v2LevelKey(level)]++;
+  return counts;
+}, { f: 0, p: 0, l: 0 });
 const v2ThemeIcon = (key) => (THEMES.find((th) => th.key === key) || THEMES[0]).icon;
 
-/** Catalogue rows for a province (plus federal) and topic. Row: [id, level, pack, category]. */
-function v2CatalogRows(prov, theme) {
-  return CATALOGUE_INDEX.filter(([, level, pack, category]) => level !== "Your community"
-    && (level === "Federal" || (prov && pack === prov))
-    && (theme === "all" || benefitTheme({ category: category || "" }) === theme));
+// Pack is the home province, not necessarily the whole service area.
+function catalogueMatches([id, level, pack, category], scope, theme = "all", includeFederal = false) {
+  if (level === "Your community") return false; // A pointer to help, not a program.
+  if (theme !== "all" && benefitTheme({ category: category || "" }) !== theme) return false;
+  if (scope === "all") return true;
+  if (scope === "local") return benefitIsLocal({ level });
+  if (level === "Federal") return scope === "Federal" || includeFederal;
+  const provinces = SHARED_CITIES[level] || (pack ? [pack] : benefitProvinces(BENEFITS.find(b => b.id === id)));
+  return provinces.includes(scope);
 }
+
+function v2CatalogRows(prov, theme) {
+  return CATALOGUE_INDEX.filter(row => catalogueMatches(row, prov || "Federal", theme, true));
+}
+const v2CountFrames = new WeakMap();
 function v2CountTo(el, n) {
   if (!el) return;
-  const from = Number(el.dataset.n || 0);
+  cancelAnimationFrame(v2CountFrames.get(el));
+  const from = Number(el.textContent) || 0;
   el.dataset.n = n;
-  if (!v2MotionAllowed() || (from === n && el.textContent == n)) { el.textContent = n; return; }
+  if (!v2MotionAllowed() || from === n) { el.textContent = n; return; }
   const t0 = performance.now();
   const step = (now) => {
-    const k = Math.min(1, (now - t0) / 520), e = 1 - Math.pow(1 - k, 3);
-    el.textContent = Math.round(from + (n - from) * e);
-    if (k < 1 && el.dataset.n == n) requestAnimationFrame(step);
+    if (!el.isConnected) return;
+    const k = v2MotionAllowed() ? Math.min(1, (now - t0) / 520) : 1;
+    el.textContent = Math.round(from + (n - from) * (1 - Math.pow(1 - k, 3)));
+    if (k < 1) v2CountFrames.set(el, requestAnimationFrame(step));
   };
-  requestAnimationFrame(step);
+  v2CountFrames.set(el, requestAnimationFrame(step));
 }
 
 const V2_START = [["cdb-adult", "cdb"], ["child-disability-benefit", "child"], ["rdsp", "rdsp"], ["cwb-disability", "work"]];
 const v2Money = (n) => new Intl.NumberFormat(LANG === "fr" ? "fr-CA" : "en-CA", { style: "currency", currency: "CAD", currencyDisplay: "narrowSymbol", minimumFractionDigits: Number.isInteger(n) ? 0 : 2 }).format(n);
 
+const V2_LIFE = [
+  ["diagnosed", "compass", [["guide", "dtc", "dtc"], ["topic", "documents", "papers"], ["guide", "cdb-adult", "adult"]]],
+  ["turning18", "clock", [["guide", "cdb-adult", "turn18"], ["guide", "rdsp", "savings"], ["topic", "helping", "sign"]]],
+  ["parent", "family", [["guide", "dtc", "childDtc"], ["guide", "child-disability-benefit", "child"], ["browse", "family", "family"]]],
+  ["unable", "unable", [["guide", "cpp-disability", "cpp"], ["browse", "money", "income"], ["topic", "working-on-assistance", "work"]]],
+  ["alberta", "globe", [["topic", "moving", "move"], ["place", "nearby", "nearby"], ["topic", "documents", "gather"]]],
+  ["helper", "help", [["topic", "helping", "forms"], ["topic", "documents", "gather"], ["topic", "appeals", "appeal"]]],
+];
+let v2LifeSelected = V2_LIFE[0][0];
+function v2LifeHtml() {
+  return V2_LIFE.map(([key, ic, steps], i) => {
+    const open = v2LifeSelected === key;
+    const note = key === "turning18" || key === "alberta" ? `<p class="v2-life-note"><strong>${t("l2.life.good")}</strong> ${t("l2.life.note." + key)}</p>` : "";
+    return `<button class="v2-life-row" type="button" id="v2-life-${key}" style="--row:${i + 1}" data-life-pick="${key}" aria-expanded="${open}"${open ? ' aria-disabled="true"' : ""} aria-controls="v2-life-panel-${key}">
+      <span class="v2-ic">${icon(ic)}</span>${t("life." + key + ".h")}${icon("arrowRight", "v2-life-caret")}
+    </button>
+    <section class="v2-life-panel" id="v2-life-panel-${key}" aria-labelledby="v2-life-title-${key}"${open ? "" : " hidden"}>
+      <h3 id="v2-life-title-${key}">${t("l2.life.title." + key)}</h3>
+      <ol>${steps.map(([kind, id, reason], j) => {
+        const label = kind === "place" && !v2ExploreProv ? "explorer" : id;
+        return `<li><button type="button" class="v2-life-step" data-life-kind="${kind}" data-life-id="${id}" data-home-return="${key}:${j}">
+          <span><strong>${t("l2.life.step." + label)}${kind === "topic" ? t("l2.life.english") : ""}</strong> <small>${t("l2.life.why." + reason)}</small></span>${icon("arrowRight")}
+        </button></li>`;
+      }).join("")}</ol>
+      <button class="btn btn-primary" type="button" data-nav="life-${key}">${t("l2.life.answer")} ${icon("arrowRight")}</button>
+      ${note}
+    </section>`;
+  }).join("");
+}
+
+// Each row contributes to exactly one kind. Keep the two largest kinds and
+// group the rest as Other if showing them all would take more than three chips.
+const V2_CAT_KINDS = {
+  "Housing": "housing", "Home support": "home", "Home": "home", "Daily living supports": "daily", "Community supports": "daily",
+  "Family": "family", "Family supports": "family", "Children": "family",
+  "Transit": "transit", "Recreation": "recreation", "Getting around & recreation": "aroundAndRec", "Getting around": "around", "Parking": "parking",
+  "Health": "health", "Health (for children)": "health", "Equipment": "equipment", "Health & equipment": "combinedHealth",
+  "Income support": "income", "Money": "income", "Money (for parents)": "familyPayments", "Tax": "tax", "Money & taxes": "tax", "Money & savings": "savings",
+  "Education": "education", "Employment": "work", "Work": "work",
+};
+const V2_CAT_TONES = { money: "income", health: "health", "getting-around": "discount", employment: "grant", education: "tax", family: "service" };
+function v2CatData(key) {
+  const rows = CATALOGUE_INDEX.filter(row => catalogueMatches(row, v2CatsProv || "all", key));
+  const split = v2LevelCounts(rows);
+  const kinds = new Map();
+  for (const [, , , category] of rows) {
+    const kind = V2_CAT_KINDS[category] || "other";
+    kinds.set(kind, (kinds.get(kind) || 0) + 1);
+  }
+  const chips = [...kinds.entries()].filter(([kind]) => kind !== "other").sort((a, b) => b[1] - a[1]);
+  if (chips.length + Number(kinds.has("other")) > 3) chips.length = 2;
+  const remaining = rows.length - chips.reduce((n, [, count]) => n + count, 0);
+  if (remaining) chips.push(["other", remaining]);
+  const levels = v2LevelKeys.filter((k) => split[k]);
+  return {
+    n: rows.length, countLabel: t(rows.length === 1 ? "l2.cat.one" : "l2.catPrograms"),
+    chips: chips.map(([kind, count]) => `<span class="v2-cat-kind">${t("l2.cat.kind." + kind)} <b>${count}</b></span>`).join(" ") || t("l2.cat.none"),
+    bar: levels.map((k) => `<i class="${k}" style="flex-grow:${split[k]}"></i>`).join(""),
+    legend: levels.map((k) => `<span class="${k}">${t(v2LevelLabels[k])} ${split[k]}</span>`).join(" "),
+  };
+}
+
 function renderLandingV2() {
   const esc = reqEscape;
-  const provName = ([, en, fr]) => (LANG === "fr" ? fr : en);
+  if (v2ExploreProv === undefined) v2ExploreProv = COVERED_PROVINCES.includes(answers.province) ? answers.province : null;
+  const returning = landingFocus?.split(":")[0];
+  if (V2_LIFE.some(([key]) => key === returning)) v2LifeSelected = returning;
   const pause = `<button class="v2-pause" type="button" aria-pressed="false" aria-label="${t("l2.pause")}" title="${t("l2.pause")}"><svg class="pz" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="6" width="3.2" height="12" rx="1"/><rect x="13.8" y="6" width="3.2" height="12" rx="1"/></svg><svg class="pl" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6.2v11.6c0 .8.9 1.3 1.6.8l8.6-5.8c.6-.4.6-1.2 0-1.6L9.6 5.4C8.9 4.9 8 5.4 8 6.2z"/></svg></button>`;
   const tabsBlock = (id, title, sub, items, lede) => `<div class="v2-tabs"><h2 id="${id}-h">${title}${sub ? ` <span>${sub}</span>` : ""}</h2>${lede ? `<p class="v2-lede">${lede}</p>` : ""}<div role="tablist" aria-label="${title.replace(/<[^>]+>/g, "")}">${items.map(([h, p], i) =>
     `<button class="v2-tab" role="tab" type="button" id="${id}tab${i}" aria-controls="${id}panel${i}" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}"><span class="bar" aria-hidden="true"></span><b>${t(h)}</b><small><span><span class="v2-tab-d"><i>${t(p)}</i></span></span></small></button>`).join("")}</div>${pause}</div>`;
@@ -6508,16 +6662,6 @@ function renderLandingV2() {
       <p class="st-note">${t("st.note")}</p>
     </section>`;
 
-  const lifeItems = [["life-diagnosed", "compass", "diagnosed"], ["life-turning18", "clock", "turning18"], ["life-parent", "family", "parent"], ["life-unable", "unable", "unable"], ["life-alberta", "globe", "alberta"], ["life-helper", "help", "helper"]];
-  const catCounts = Object.fromEntries(THEMES.map((th) => [th.key, CATALOGUE_INDEX.filter(([, level, , category]) => level !== "Your community" && benefitTheme({ category: category || "" }) === th.key).length]));
-  // Federal / provincial / local split per topic, straight from the index.
-  const provLevels = new Set(V2_PROVINCES.map((p) => p[1]));
-  const catSplit = (key) => {
-    const rows = CATALOGUE_INDEX.filter(([, level, , category]) => level !== "Your community" && benefitTheme({ category: category || "" }) === key);
-    const f = rows.filter((r) => r[1] === "Federal").length, p = rows.filter((r) => provLevels.has(r[1])).length;
-    return [f, p, rows.length - f - p];
-  };
-
   return `
   <section class="landing v2-landing">
     <section class="hero-full">
@@ -6540,21 +6684,20 @@ function renderLandingV2() {
 
     <div class="hero-preview-wrap v2-explore-wrap">
       <section class="preview v2-explore" aria-labelledby="v2ex-h">
-        <div class="v2-win-bar" aria-hidden="true"><i></i><i></i><i></i><span>abilityfinder.ca</span></div>
+        ${v2BrowserBar("abilityfinder.ca")}
         <div class="v2-explore-grid">
           <div class="v2-explore-controls">
             <h2 class="v2-kicker" id="v2ex-h">${t("l2.exLabel")}</h2>
             <label class="v2-field"><span>${t("l2.exWhere")}</span>
               <select id="v2ex-prov" class="select-input">
-                <option value="">${t("l2.exCanada")}</option>
-                ${V2_PROVINCES.map((p) => `<option value="${p[0]}"${v2ExploreProv === p[0] ? " selected" : ""}>${provName(p)}</option>`).join("")}
+                ${v2ProvinceOptions(v2ExploreProv, "l2.exCanada")}
               </select>
             </label>
             <fieldset class="v2-chipset"><legend>${t("l2.exTopic")}</legend>
               ${[["all", "grid", t("l2.exAll")], ...THEMES.map((th) => [th.key, th.icon, t("l2.th." + th.key)])].map(([key, ic, label]) =>
                 `<button type="button" class="v2-chip" data-ex-theme="${key}" aria-pressed="${v2ExploreTheme === key}">${icon(ic)}${label}</button>`).join("")}
             </fieldset>
-            <div class="v2-mix" aria-hidden="true"><p>${t("l2.exMix")}</p>${["f", "p", "l"].map((k) => `<div class="v2-mix-row ${k}"><span>${t({ f: "l2.fdFed", p: "l2.exProvincial", l: "l2.fdLocal" }[k])}</span><b data-n="0">0</b><i><i></i></i></div>`).join("")}</div>
+            <div class="v2-mix" aria-hidden="true"><p>${t("l2.exMix")}</p>${v2LevelKeys.map((k) => `<div class="v2-mix-row ${k}"${!v2ExploreProv && k !== "f" ? " hidden" : ""}><span>${t(v2LevelLabels[k])}</span><b data-n="0">0</b><i><i></i></i></div>`).join("")}<p class="v2-mix-hint"${v2ExploreProv ? " hidden" : ""}>${t("l2.exPick")}</p></div>
           </div>
           <div class="v2-explore-out">
             <div class="v2-count"><span aria-hidden="true"><b id="v2ex-n" data-n="0">0</b> <span id="v2ex-lbl">${t("l2.exCount")}</span></span><p class="v2-split" id="v2ex-split" aria-hidden="true"></p><p class="sr-only" id="v2ex-status" role="status"></p></div>
@@ -6587,27 +6730,31 @@ function renderLandingV2() {
     </section>
 
     <section class="v2-sec life-events reveal-v2" aria-labelledby="life-events-title">
-      <div class="v2-sec-head stacked"><h2 class="v2-h2" id="life-events-title">${t("life.title")}</h2><p>${t("l2.lifeSub")}</p></div>
-      <div class="life-event-grid v2-life">
-        ${lifeItems.map(([nav, ic, key]) => `<button class="life-event-card menu-item" type="button" data-nav="${nav}">
-          <span class="life-event-icon" aria-hidden="true">${icon(ic)}</span>
-          <span class="life-event-copy"><span class="life-event-title">${t("life." + key + ".h")}</span><span class="life-event-description">${t("life." + key + ".p")}</span></span>
-          <span class="life-event-arrow" aria-hidden="true">${icon("arrowRight")}</span>
-        </button>`).join("")}
-      </div>
+      <div class="v2-sec-head stacked"><h2 class="v2-h2" id="life-events-title">${t("l2.life.h")}</h2><p>${t("l2.lifeSub")}</p></div>
+      <div class="v2-life">${v2LifeHtml()}</div>
     </section>
 
     <section class="v2-sec v2-cats reveal-v2" aria-labelledby="v2cats-h">
-      <div class="v2-sec-head stacked"><h2 class="v2-h2" id="v2cats-h">${t("l2.catH")}</h2><p>${t("l2.catSub")}</p></div>
+      <div class="v2-cat-head">
+        <div class="v2-sec-head stacked"><h2 class="v2-h2" id="v2cats-h">${t("l2.catH")}</h2><p>${t("l2.catSub")}</p></div>
+        <label class="v2-field" for="v2cats-prov"><span>${t("l2.cat.place")}</span><select id="v2cats-prov" class="select-input">${v2ProvinceOptions(v2CatsProv, "l2.cat.canada")}</select></label>
+      </div>
+      <p class="sr-only" id="v2cats-status" role="status"></p>
       <div class="v2-cat-grid">
-        ${THEMES.map((th, i) => { const [f, p, l] = catSplit(th.key), total = f + p + l || 1; return `<button type="button" class="v2-cat" data-cat-theme="${th.key}" style="--i:${i}">
-          <span class="v2-cat-top"><span class="v2-ic">${icon(th.icon)}</span><span class="v2-cat-n"><b>${catCounts[th.key]}</b> ${t("l2.catPrograms")}</span></span>
-          <span class="v2-cat-name">${t("l2.th." + th.key)}</span>
-          <span class="v2-cat-eg">${t("l2.cd." + th.key)}</span>
-          <span class="v2-cat-bar" aria-hidden="true"><i class="f" style="width:${(f / total) * 100}%"></i><i class="p" style="width:${(p / total) * 100}%"></i><i class="l" style="width:${(l / total) * 100}%"></i></span>
-          <span class="v2-cat-legend">${t("l2.exSplit").replace("{f}", f).replace("{p}", p).replace("{l}", l)}</span>
-          <span class="v2-cat-go">${t("l2.catBrowse")} ${icon("arrowRight")}</span>
-        </button>`; }).join("")}
+        ${THEMES.map((th) => {
+          const key = th.key, label = t("l2.th." + key), { n, countLabel, chips, bar, legend } = v2CatData(key);
+          return `<button type="button" class="v2-cat" data-cat-theme="${key}" data-home-return="cat:${key}" aria-labelledby="v2cat-${key}" aria-describedby="v2cat-info-${key}">
+            <span class="v2-cat-top"><span class="v2-ic program-kind ${V2_CAT_TONES[key]}">${icon(th.icon)}</span><span class="v2-cat-n" aria-hidden="true"><b data-n="${n}">${n}</b> <span>${countLabel}</span></span></span>
+            <span class="v2-cat-name" id="v2cat-${key}">${label}</span>
+            <span class="v2-cat-details" id="v2cat-info-${key}">
+              <span class="sr-only v2-cat-total">${n} ${countLabel}.</span>
+              <span class="v2-cat-eg">${chips}</span>
+              <span class="v2-cat-bar" aria-hidden="true">${bar}</span>
+              <span class="v2-cat-legend"${legend ? "" : " hidden"}>${legend}</span>
+            </span>
+            <span class="v2-cat-go">${t("l2.catBrowse")} ${icon("arrowRight")}</span>
+          </button>`;
+        }).join("")}
       </div>
       <p class="cats-note">${t("cats.note")}</p>
     </section>
@@ -6623,41 +6770,50 @@ function v2ExploreUpdate(root) {
   if (!out) return;
   const prov = v2ExploreProv, theme = v2ExploreTheme;
   const rows = v2CatalogRows(prov, theme);
-  const provName = prov ? V2_PROVINCES.find(([code]) => code === prov)[1] : null;
-  const fed = rows.filter((r) => r[1] === "Federal").length, provincial = provName ? rows.filter((r) => r[1] === provName).length : 0;
+  const counts = v2LevelCounts(rows);
   v2CountTo(root.querySelector("#v2ex-n"), rows.length);
   root.querySelector("#v2ex-lbl").textContent = rows.length === 1 ? t("l2.exCountOne") : t("l2.exCount");
-  root.querySelector("#v2ex-split").textContent = prov ? t("l2.exSplit").replace("{f}", fed).replace("{p}", provincial).replace("{l}", rows.length - fed - provincial) : t("l2.exFedOnly");
+  root.querySelector("#v2ex-split").textContent = prov ? t("l2.exSplit").replace("{f}", counts.f).replace("{p}", counts.p).replace("{l}", counts.l) : t("l2.exFedOnly");
   // One announcement with the final numbers (the visible count animates, so it is hidden from screen readers).
-  root.querySelector("#v2ex-status").textContent = `${rows.length} ${root.querySelector("#v2ex-lbl").textContent}. ${root.querySelector("#v2ex-split").textContent}`;
-  // The same three numbers as small bars, under the filters.
-  [["f", fed], ["p", provincial], ["l", rows.length - fed - provincial]].forEach(([k, n]) => {
-    const row = root.querySelector(`.v2-mix-row.${k}`), off = !prov && k !== "f", b = row.querySelector("b");
-    row.classList.toggle("off", off);
-    if (off) { b.dataset.n = 0; b.textContent = t("l2.exPick"); } else v2CountTo(b, n);
+  root.querySelector("#v2ex-status").textContent = `${rows.length} ${root.querySelector("#v2ex-lbl").textContent}. ${root.querySelector("#v2ex-split").textContent}${prov ? "" : " " + t("l2.exPick")}`;
+  root.querySelector(".v2-mix-hint").hidden = !!prov;
+  v2LevelKeys.forEach((k) => {
+    const row = root.querySelector(`.v2-mix-row.${k}`), n = counts[k];
+    row.hidden = !prov && k !== "f";
+    v2CountTo(row.querySelector("b"), n);
     row.querySelector("i i").style.transform = `scaleX(${rows.length ? n / rows.length : 0})`;
   });
   const list = root.querySelector("#v2ex-list");
   const ids = new Set(rows.map((r) => r[0]));
   const loaded = BENEFITS.filter((b) => ids.has(b.id));
-  if (loaded.length < rows.length && prov) {
+  // Counts include shared cities in other packs. The preview uses the selected
+  // province's pack and records already loaded, without fetching extra packs.
+  if (rows.some(([, , pack]) => pack === prov && pack) && !AF_LOADED_PACKS.has(prov)) {
     list.innerHTML = Array.from({ length: 5 }, () => `<li class="v2-skel" aria-hidden="true"><i></i><span></span></li>`).join("") + `<li class="sr-only">${t("l2.exLoading")}</li>`;
-    ensurePacks([prov]).then(() => { if (v2ExploreProv === prov && root.isConnected && BENEFITS.some((b) => ids.has(b.id) && b.level !== "Federal")) v2ExploreUpdate(root); })
+    ensurePacks([prov]).then(() => {
+      if (v2ExploreProv === prov && v2ExploreTheme === theme && root.isConnected) {
+        v2ExploreUpdate(root);
+        focusLandingOrigin(root);
+      }
+    })
       .catch(() => { if (v2ExploreProv === prov && root.isConnected) list.innerHTML = `<li class="v2-ex-err">${t("l2.exError")}</li>`; });
     return;
   }
   const top = loaded.sort((a, b) => priorityScore(b) - priorityScore(a)).slice(0, 5);
   // One line of the summary; the guide has it in full. Amounts stay out of this list.
   const line = (b) => b.summary && !b.summary.includes("$") ? `<small class="v2-ex-sum" lang="${recLang(b)}">${b.summary}</small>` : "";
-  const level = (b) => { const p = V2_PROVINCES.find(([, en]) => en === b.level); return b.level === "Federal" ? t("l2.fdFed") : p && LANG === "fr" ? p[2] : reqEscape(b.level); };
-  list.innerHTML = top.map((b, i) => `<li style="--i:${i}"><button type="button" class="v2-ex-item" data-id="${reqEscape(b.id)}"><span class="v2-ic">${icon(v2ThemeIcon(benefitTheme(b)))}</span><span class="v2-row-t"><b${recLang(b) !== "en" ? ` lang="${recLang(b)}"` : ""}>${reqEscape(b.name)}</b>${line(b)}</span><span class="v2-ex-lvl">${level(b)}</span>${icon("arrowRight")}</button></li>`).join("");
+  list.innerHTML = top.map((b, i) => `<li style="--i:${i}"><button type="button" class="v2-ex-item" data-id="${reqEscape(b.id)}" data-home-return="explorer-${reqEscape(b.id)}"><span class="v2-ic">${icon(v2ThemeIcon(benefitTheme(b)))}</span><span class="v2-row-t"><b${recLang(b) !== "en" ? ` lang="${recLang(b)}"` : ""}>${reqEscape(b.name)}</b>${line(b)}</span>${levelBadge(b)}${icon("arrowRight")}</button></li>`).join("");
 }
 function v2ExploreWire(app) {
   const root = app.querySelector(".v2-explore");
   if (!root) return;
   const sel = root.querySelector("#v2ex-prov");
-  if (!v2ExploreProv && COVERED_PROVINCES.includes(answers.province)) { v2ExploreProv = answers.province; sel.value = answers.province; }
-  sel.addEventListener("change", () => { v2ExploreProv = sel.value || null; v2ExploreUpdate(root); });
+  sel.addEventListener("change", () => {
+    v2ExploreProv = sel.value || null;
+    const step = app.querySelector('[data-life-kind="place"] strong');
+    if (step) step.textContent = t(v2ExploreProv ? "l2.life.step.nearby" : "l2.life.step.explorer");
+    v2ExploreUpdate(root);
+  });
   root.querySelectorAll("[data-ex-theme]").forEach((chip) => chip.addEventListener("click", () => {
     v2ExploreTheme = chip.dataset.exTheme;
     root.querySelectorAll("[data-ex-theme]").forEach((c) => c.setAttribute("aria-pressed", String(c === chip)));
@@ -6665,7 +6821,10 @@ function v2ExploreWire(app) {
   }));
   root.querySelector("#v2ex-list").addEventListener("click", (e) => {
     const item = e.target.closest(".v2-ex-item");
-    if (item) { detailFrom = "landing"; landingReturn = null; setState("detail", { detailId: item.dataset.id }); }
+    if (item) {
+      detailFrom = "landing";
+      setState("detail", { detailId: item.dataset.id, homeFrom: v2RememberHome(item) });
+    }
   });
   root.querySelector("#v2ex-all").addEventListener("click", () => { browseTheme = v2ExploreTheme; browseQuery = ""; navigateBrowse(); });
   v2ExploreUpdate(root);
@@ -6678,14 +6837,17 @@ const v2Say = (key) => key.includes(".") ? key : t(`l2.${key}`); // "abilityfind
 const V2_ICO = { s: "search", m: "list", r: "scale", f: "help", h: "globe", p: "money", a: "compass" };
 const v2Ico = (kind) => `<span class="bx-ico k-${kind}">${icon(V2_ICO[kind])}</span>`;
 const v2Page = (id, body, cls = "") => `<div class="bx-page${cls && " " + cls}" data-page="${id}"><div class="bx-body">${body}</div></div>`;
-function v2Browser(tabs, url, pages, cls = "") {
-  const glyph = (d) => `<svg viewBox="0 0 16 16" aria-hidden="true"><path d="${d}"/></svg>`;
-  return `<div class="bx-win${cls && " " + cls}${tabs.length > 1 ? " has-tabs" : ""}${cls ? "" : " search-address"}" aria-hidden="true">
-    <div class="bx-bar">
+function v2BrowserBar(url) {
+  const glyph = (d) => `<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="${d}"/></svg>`;
+  return `<div class="bx-bar" aria-hidden="true">
       <span class="bx-nav"><span class="bx-lights"><i></i><i></i><i></i></span><span class="bx-extra">${glyph("M3 2.5h10a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1ZM6 3v10")}</span>${glyph("M10 3 5 8l5 5")}${glyph("M6 3l5 5-5 5")}</span>
       <span class="bx-addr"><span class="bx-location">${icon("lock")}${icon("search")}<span class="bx-url">${reqEscape(url)}</span></span><span class="bx-reload">${glyph("M12.5 6a5 5 0 1 0 .4 4M13 2v4H9")}</span></span>
       <span class="bx-tools"><span class="bx-extra">${glyph("M6 7H4v7h8V7h-2M8 10V2M5.5 4.5 8 2l2.5 2.5")}</span><span class="bx-new">${glyph("M8 3v10M3 8h10")}</span><span class="bx-extra">${glyph("M2 5h9v9H2zM5 5V2h9v9h-3")}</span></span>
-    </div>
+    </div>`;
+}
+function v2Browser(tabs, url, pages, cls = "") {
+  return `<div class="bx-win${cls && " " + cls}${tabs.length > 1 ? " has-tabs" : ""}${cls ? "" : " search-address"}" aria-hidden="true">
+    ${v2BrowserBar(url)}
     ${tabs.length > 1 ? `<div class="bx-tabs">${tabs.map(([kind, name], i) => `<span class="bx-tab${i ? "" : " on"}" data-i="${i}"${i ? " hidden" : ""}><span class="bx-x">×</span><span class="bx-tab-label">${v2Ico(kind)}<span class="bx-tt">${reqEscape(name)}</span></span></span>`).join("")}</div>` : ""}
     <div class="bx-load"><i></i></div>
     <div class="bx-view">${pages}<span class="bx-cover top"></span><span class="bx-cover bottom"></span></div>
@@ -7140,10 +7302,91 @@ function v2Stage(section) {
   section.addEventListener("pointerenter", () => { over = true; }); section.addEventListener("pointerleave", () => { over = false; player.sync(); });
   section.addEventListener("focusin", (e) => { focused = !e.target.closest(".v2-pause"); }); section.addEventListener("focusout", () => { focused = false; player.sync(); });
 }
+function v2RememberHome(el) {
+  const from = el.dataset.homeReturn || el.dataset.startGuide;
+  const homeControls = { v2CatsProv, v2LifeSelected, v2ExploreProv, v2ExploreTheme };
+  history.replaceState({ view, stepIndex, detailId, topicId, from, homeControls }, "");
+  return from;
+}
+function v2ReturnHome() {
+  // Only entries pushed directly from a marked home entry carry homeFrom.
+  if (!history.state?.homeFrom || history.state.view !== view) return false;
+  history.back();
+  return true;
+}
+function v2OpenBrowse(el, theme, province = null) {
+  browseTheme = theme;
+  browseLevel = V2_PROVINCES.find(([code]) => code === province)?.[1] || "all";
+  browseDis = browseNeed = "all";
+  browseQuery = "";
+  setState("browse", { homeFrom: v2RememberHome(el) });
+}
+function v2LifeWire(app) {
+  const root = app.querySelector(".v2-life");
+  if (!root) return;
+  const picks = [...root.querySelectorAll("[data-life-pick]")];
+  const show = (key) => {
+    v2LifeSelected = key;
+    for (const pick of picks) {
+      const open = pick.dataset.lifePick === key;
+      pick.setAttribute("aria-expanded", String(open));
+      if (open) pick.setAttribute("aria-disabled", "true"); else pick.removeAttribute("aria-disabled");
+      document.getElementById(pick.getAttribute("aria-controls")).hidden = !open;
+    }
+  };
+  root.addEventListener("click", (e) => {
+    const pick = e.target.closest("[data-life-pick]");
+    if (pick && pick.dataset.lifePick !== v2LifeSelected) {
+      if (ttsActive) stopReadAloud();
+      show(pick.dataset.lifePick);
+      // Collapsing a panel above the pressed row must not leave it off screen.
+      pick.scrollIntoView({ block: "nearest", behavior: "instant" });
+    }
+    const step = e.target.closest("[data-life-kind]");
+    if (!step) return;
+    const { lifeKind: kind, lifeId: id } = step.dataset;
+    if (kind === "guide") {
+      detailFrom = "landing";
+      setState("detail", { detailId: id, homeFrom: v2RememberHome(step) });
+    } else if (kind === "topic") {
+      navigateTopic(id, "landing", null, v2RememberHome(step));
+    } else if (kind === "browse") {
+      v2OpenBrowse(step, id);
+    } else if (v2ExploreProv) {
+      v2OpenBrowse(step, "all", v2ExploreProv);
+    } else {
+      const select = app.querySelector("#v2ex-prov");
+      select.scrollIntoView({ block: "center", behavior: "instant" });
+      select.focus({ preventScroll: true });
+    }
+  });
+}
 function v2CatsWire(app) {
-  app.querySelectorAll("[data-cat-theme]").forEach((card) => {
-    card.addEventListener("click", () => { browseTheme = card.dataset.catTheme; browseQuery = ""; navigateBrowse(); });
+  const select = app.querySelector("#v2cats-prov");
+  if (!select) return;
+  const cards = [...app.querySelectorAll("[data-cat-theme]")];
+  for (const card of cards) {
+    const bar = card.querySelector(".v2-cat-bar");
+    if (v2MotionAllowed()) v2Observe(bar, "in");
+    card.addEventListener("click", () => v2OpenBrowse(card, card.dataset.catTheme, v2CatsProv));
     card.addEventListener("pointermove", (e) => { const r = card.getBoundingClientRect(); card.style.setProperty("--x", `${e.clientX - r.left}px`); card.style.setProperty("--y", `${e.clientY - r.top}px`); });
+  }
+  select.addEventListener("change", () => {
+    v2CatsProv = select.value || null;
+    let total = 0;
+    for (const card of cards) {
+      const { n, countLabel, chips, bar, legend } = v2CatData(card.dataset.catTheme);
+      total += n;
+      v2CountTo(card.querySelector(".v2-cat-n b"), n);
+      card.querySelector(".v2-cat-n span").textContent = countLabel;
+      card.querySelector(".v2-cat-total").textContent = `${n} ${countLabel}.`;
+      card.querySelector(".v2-cat-eg").innerHTML = chips;
+      card.querySelector(".v2-cat-bar").innerHTML = bar;
+      const key = card.querySelector(".v2-cat-legend");
+      key.innerHTML = legend;
+      key.hidden = !legend;
+    }
+    app.querySelector("#v2cats-status").textContent = `${select.selectedOptions[0].textContent}: ${total} ${t(total === 1 ? "l2.cat.one" : "l2.catPrograms")}.`;
   });
 }
 
@@ -7359,11 +7602,11 @@ function navigateDtcPrep(from = "professionals") {
 }
 
 let pendingTopicSection = null;
-function navigateTopic(id, from = null, section = null) {
+function navigateTopic(id, from = null, section = null, homeFrom = null) {
   topicFrom = from;
   if (!AbilityFinderTopicIndex.IDS.includes(id)) return;
   pendingTopicSection = section ? `topic-${section}` : null;
-  setState("topic", { topicId: id });
+  setState("topic", { topicId: id, homeFrom });
 }
 
 /* Opens a topic section (a province may be collapsed), scrolls to it and moves focus there. */
@@ -7440,7 +7683,7 @@ function lifeEventNoteHtml(step) {
 
 function wireLanding() {
   const app = document.getElementById("app");
-  app.querySelectorAll(".life-event-card.menu-item[data-nav]").forEach((card) => {
+  app.querySelectorAll(".life-event-card.menu-item[data-nav], .v2-life-panel [data-nav]").forEach((card) => {
     card.addEventListener("click", () => startFromLifeEvent(card.dataset.nav));
   });
 
@@ -7766,7 +8009,7 @@ function renderPrivacy() {
     ${block("What stays on your device", `<p>AbilityFinder has no accounts, sign-up, or advertising. By default, your wizard answers, progress, checklist ticks, bookmarks, browse search, and settings live only in <b>your own browser</b>, in this site's IndexedDB database. We can't see that local state, and it is not sent to our Worker. Renewal dates you type stay in your browser too. ${t("letter.storage")}</p>`)}
     ${block(t("backup.title"), `<p>${t("backup.privacy")}</p><button class="btn btn-ghost" type="button" data-info-nav="backup">${t("backup.link")}</button>`)}
     ${block("Two optional ways information leaves your browser", `<p><b>Assistant:</b> The Ask a question button opens an optional assistant. Before you type, you must agree to send data. Each time you send, the entire current in-memory conversation (up to 20 messages) is sent through our Worker to <b>Cloudflare's AI service</b>. It is not saved in IndexedDB or linked to an AbilityFinder account, but the words leave your browser, so <b>please don't type your name, address, or health details you would rather not send</b>.</p><p><b>Feedback:</b> Choosing “Send feedback” posts the type, message, and optional reply email to our Worker. The feedback is emailed to AbilityFinder's pinned inbox and the emailed copy may be retained by the mail provider. Choosing “Open my email app instead” does not submit the form through our Worker.</p><p>The assistant can be <b>wrong</b>. It can explain confusing wording, explain what a form asks for, and point to a guide. It cannot tell you whether you qualify or quote dollar amounts — the checked guides and official pages are the final word.</p>`)}
-    ${block("Visit statistics", `<p>AbilityFinder uses <b>Cloudflare Web Analytics</b> to count visits and see which pages and guides are viewed, so we can tell whether the site is helping people. It does not use cookies, does not follow you to other websites, and never sees your answers to the questions, which stay on your device. It records things like the page address, the website that sent you here, your country, your type of device and browser, and how fast the page loaded.</p>`)}
+    ${block(t("privacy.technical"), `<p>${t("privacy.rateLimit")} ${t("privacy.serverLogs")}</p><p>AbilityFinder uses <b>Cloudflare Web Analytics</b> to count visits and see which pages and guides are viewed, so we can tell whether the site is helping people. It does not use cookies, does not follow you to other websites, and never sees your answers to the questions, which stay on your device. It records things like the page address, the website that sent you here, your country, your type of device and browser, and how fast the page loaded.</p>`)}
     ${block("No tracking cookies, no ads", `<p>There is no advertising and no tracking across other websites. We don't set tracking cookies.</p>`)}
     ${block("Fonts and files", `<p>All fonts and core app files are served from this site itself. The one outside script is Cloudflare's visit counter, described above.</p>`)}
     ${block("Location", `<p>The “Use my location” button only asks your browser for your location when <b>you tap it</b>. A postal code stays in current-page memory; neither it nor your coordinates are saved in IndexedDB or sent to AbilityFinder. If you open a practitioner-search link, the postal code or coordinates are included in a user-initiated Google Maps URL and are then sent to Google under its privacy policy.</p>`)}
@@ -8065,6 +8308,7 @@ function wireTopic() {
   const topic = AbilityFinderTopics.topicById(topicId);
   if (!topic) return;
   document.querySelectorAll("[data-topic-back]").forEach((el) => el.addEventListener("click", () => {
+    if (v2ReturnHome()) return;
     // A reload clears the in-memory row map, but not the originating guide.
     if (!topicFrom && topic.guideLinks.includes(detailId)) guideRowState.set(`${detailId}:related`, true);
     setState(topicFrom || (detailId && ([...topic.related, ...topic.guideLinks].includes(detailId)
@@ -8177,7 +8421,11 @@ const v2DirWhere = (entry) => Array.isArray(entry.coverage) && entry.coverage.le
 // Search and place are kept per directory, so grants and organizations never share filters.
 const v2DirState = { grants: { q: "", place: "all" }, organizations: { q: "", place: "all" } };
 const v2Dir = () => v2DirState[view] || (v2DirState[view] = { q: "", place: "all" });
-const v2PlaceName = (code) => { const p = V2_PROVINCES.find(([c]) => c === code); return p ? (LANG === "fr" ? p[2] : p[1]) : PROVINCE_NAME[code] || code; };
+const v2PlaceName = (code) => {
+  if (TERRITORY_CODES.includes(code)) return t(`place.${code}`);
+  const p = V2_PROVINCES.find(([c]) => c === code);
+  return p ? (LANG === "fr" ? p[2] : p[1]) : PROVINCE_NAME[code] || code;
+};
 function v2DirectoryLayout(entries, extraFilters, grid) {
   const state = v2Dir();
   const places = [...new Set(entries.flatMap((e) => v2DirWhere(e).split(" ")))].filter((c) => c !== "CA").sort((a, b) => v2PlaceName(a).localeCompare(v2PlaceName(b)));
@@ -8185,7 +8433,7 @@ function v2DirectoryLayout(entries, extraFilters, grid) {
   // A saved place that this list no longer offers falls back to everything.
   if (state.place !== "all" && !(state.place === "CA" ? hasCanada : places.includes(state.place))) state.place = "all";
   const chip = (key, label) => `<button type="button" class="browse-chip${state.place === key ? " on" : ""}" aria-pressed="${state.place === key}" data-dir-place="${key}">${label}</button>`;
-  const whereChips = [chip("all", t("l2d.everywhere")), hasCanada ? chip("CA", t("l2d.canadaWide")) : "", ...places.map((c) => chip(c, v2PlaceName(c)))].join("");
+  const whereChips = [chip("all", t(knownDirectoryPlace(answers.province) ? "dir.scope.allResults" : "l2d.everywhere")), hasCanada ? chip("CA", t("l2d.canadaWide")) : "", ...places.map((c) => chip(c, v2PlaceName(c)))].join("");
   return `<div class="v2-browse-layout v2-dir-layout">
     <aside class="v2-filters" aria-label="${t("l2b.filters")}">
       <div class="browse-search v2-dir-search">${icon("search")}<input type="search" class="text-input" id="dirSearch" ${exampleAttr("l2d.searchExample")} aria-label="${t("l2d.search")}" value="${ttsEscape(state.q)}"></div>
@@ -8235,8 +8483,8 @@ function renderGrants() {
   const directory = typeof GRANTS_DIRECTORY !== "undefined" && Array.isArray(GRANTS_DIRECTORY)
     ? GRANTS_DIRECTORY
     : [];
-  const visible = directory.filter((grant) => coverageApplies(grant) &&
-    (grantsAudience === "all" || grant.audience === "all" || grant.audience === grantsAudience));
+  const scoped = directory.filter((grant) => coverageApplies(grant));
+  const visible = scoped.filter((grant) => grantsAudience === "all" || grant.audience === "all" || grant.audience === grantsAudience);
   const filters = ["all", "children", "adults"].map((audience) => `
     <button class="grants-filter" type="button" data-grants-filter="${audience}" aria-pressed="${grantsAudience === audience}">
       ${t(`grants.filter.${audience}`)}
@@ -8259,7 +8507,7 @@ function renderGrants() {
     <button class="back-link" type="button" data-grants-back>${icon("arrowLeft")} ${t("grants.back")}</button>
     <p class="section-label">${t("grants.kicker")}</p>
     <h1 class="legal-title">${t("grants.title")}</h1>
-    <p class="legal-lede">${t("grants.lede")} ${COVERED_PROVINCES.includes(answers.province) ? `Showing ${PROVINCE_NAME[answers.province]} and Canada-wide funds.` : "Choose a province in the questionnaire to narrow this directory."}</p>
+    <p class="legal-lede">${t("grants.lede")} ${directoryScope(scoped, answers.province)}</p>
     ${isDesignV2() ? v2DirectoryLayout(visible, `<div class="v2-fgroup"><p class="v2-fh" id="v2fh-aud">${t("l2d.audience")}</p><div class="grants-filters" role="group" aria-labelledby="v2fh-aud">${filters}</div></div>`, `<div class="grants-grid">${cards}</div>`) : `<div class="grants-filters" role="group" aria-label="${t("grants.filter.label")}">${filters}</div>
     <div class="grants-grid">${cards}</div>`}
     <aside class="grants-suggest">
@@ -8289,11 +8537,6 @@ function renderOrganizations() {
     ? ORGS_DIRECTORY
     : [];
   const visible = directory.filter((organization) => coverageApplies(organization));
-  const directoryProvinceNames = _joinAnd(
-    [...new Set(directory.flatMap((organization) => Array.isArray(organization.coverage) ? organization.coverage : []))]
-      .map((code) => PROVINCE_NAME[code])
-      .filter(Boolean)
-  );
   const cards = visible.map((organization) => `
     <article class="org-card" data-org-id="${ttsEscape(organization.id)}" data-dir-where="${v2DirWhere(organization)}" data-dir-text="${ttsEscape([organization.name, organization.region, organization.whatTheyDo].join(" ").toLowerCase())}">
       <header>
@@ -8316,13 +8559,7 @@ function renderOrganizations() {
     <button class="back-link" type="button" data-orgs-back>${icon("arrowLeft")} ${t("orgs.back")}</button>
     <p class="section-label">${t("orgs.kicker")}</p>
     <h1 class="legal-title">${t("orgs.title")}</h1>
-    <p class="legal-lede">${t("orgs.lede")} ${
-      !COVERED_PROVINCES.includes(answers.province)
-        ? "Choose a province in the questionnaire to narrow this directory."
-        : visible.length
-          ? `Showing organizations that serve ${PROVINCE_NAME[answers.province]}.`
-          : `No organizations listed for ${PROVINCE_NAME[answers.province]} yet. The directory currently covers ${directoryProvinceNames || "no provinces"}.`
-    }</p>
+    <p class="legal-lede">${t("orgs.lede")} ${directoryScope(visible, answers.province)}</p>
     ${isDesignV2() ? v2DirectoryLayout(visible, "", `<div class="orgs-grid">${cards}</div>`) : `<div class="orgs-grid">${cards}</div>`}
     <section class="orgs-rules" aria-labelledby="orgs-rules-title">
       <h2 id="orgs-rules-title">${icon("check")}${t("orgs.rules.h")}</h2>
@@ -10260,7 +10497,7 @@ function renderResults() {
   <div class="results-head">
     <h1${enOnly()}>${t("res.title")}</h1>
     ${groups.g1.length ? "" : `<p class="results-need-more"${enOnly()}>${t("res.needMore")}</p>`}
-    <p>${resultsBlurb(ready.length, almost.length)}</p>
+    <p>${resultsBlurb(ready.length, almost.length)} ${t("res.notSent")}</p>
     ${isDesignV2() ? v2ResultsOverview(groups, ready, almost) : ""}
   </div>
   ${renderBenefitDates([...groups.g1, ...groups.g2, ...groups.paused].map((e) => e.b))}
@@ -10394,13 +10631,17 @@ function renderSupportsArea() {
 /* human-help directory — real orgs that help people GET the benefits */
 let helpKind = "";      // full-help-list filters, in memory only
 let helpWay = "";
-let helpProvince = "";  // province picked on the full list; never saved
+let helpProvince = null;  // null uses the answer; "" shows all locations. Never saved.
 let helpCanGoBack = false;
 
 function renderHelpDirectory(province = answers.province, standalone = false) {
   if (typeof HELP_ORGS === "undefined" || !HELP_ORGS.length) return "";
   const F = AbilityFinderFreeHelp;
   const shown = HELP_ORGS.filter((o) => coverageApplies(o, province));
+  const territories = TERRITORY_CODES.filter(code => HELP_ORGS.some(o => hasCoverage(o, code) && !hasCoverage(o, "CA")));
+  const places = [...COVERED_PROVINCES, ...territories];
+  const selection = places.includes(province) ? province : knownDirectoryPlace(province) || province === "CA" ? "CA" : "";
+  const option = (code, label) => `<option value="${code}"${code === selection ? " selected" : ""}>${label}</option>`;
   const match = (o, kind, way) => (!kind || F.kindsOf(o).includes(kind)) && (!way || F.waysOf(o).includes(way));
   const ctx = { t, lang: LANG, today: isoToday() };
   const button = (group, value, label) => {
@@ -10428,7 +10669,8 @@ function renderHelpDirectory(province = answers.province, standalone = false) {
     <${H} class="supports-heading">${icon("help")} ${t("fh.page.title")}</${H}>
     <p class="supports-sub">${t("fh.page.lede")}</p>
     <p class="supports-sub">${t("fh.page.unpublished")}</p>
-    ${standalone ? `<label class="fh-province">${t("fh.page.province")} <select data-fh-province><option value="">${t("fh.page.all")}</option>${COVERED_PROVINCES.map((code) => `<option value="${code}"${code === province ? " selected" : ""}>${PROVINCE_NAME[code]}</option>`).join("")}</select></label>` : ""}
+    ${knownDirectoryPlace(province) || province === "CA" ? `<p class="supports-sub">${directoryScope(shown, province)}</p>` : ""}
+    ${standalone ? `<label class="fh-province">${t("fh.page.province")} <select data-fh-province>${option("", t("fh.page.all"))}${option("CA", t("l2d.canadaWide"))}${places.map(code => option(code, v2PlaceName(code))).join("")}</select></label>` : ""}
     <div class="fh-filters" role="group" aria-label="${t("fh.filter.kind")}">${F.KINDS.map((k) => button("kind", k, t(`fh.kind.${k}`))).join("")}</div>
     <div class="fh-filters" role="group" aria-label="${t("fh.filter.way")}">${F.WAYS.map((w) => button("way", w, t(`fh.f.${w}`))).join("")}</div>
     <p class="fh-none" role="status"${shown.some((o) => match(o, helpKind, helpWay)) ? " hidden>" : `>${t("fh.page.none")}`}</p>
@@ -10454,7 +10696,7 @@ function applyHelpFilters(area) {
 }
 
 function renderFreeHelpPage() {
-  const province = helpProvince || answers.province || "";
+  const province = helpProvince ?? answers.province ?? "";
   const back = (cls = "") => `<button class="back-link${cls}" type="button" data-fh-back>${icon("arrowLeft")} ${t("fh.page.back")}</button>`;
   return `<section class="legal freehelp-page">${back()}
     ${renderHelpDirectory(province || null, true)}
@@ -10462,7 +10704,7 @@ function renderFreeHelpPage() {
 }
 
 function openFreeHelpPage(province) {
-  helpProvince = province || "";
+  helpProvince = province || null;
   helpKind = "";
   helpWay = "";
   helpCanGoBack = true;
@@ -10505,7 +10747,8 @@ if (typeof document !== "undefined" && document.addEventListener) {
 /* The inside of the guide's "Free help near you" row. */
 function freeHelpBody(b) {
   if (typeof AbilityFinderFreeHelp === "undefined" || typeof HELP_ORGS === "undefined") return "";
-  return AbilityFinderFreeHelp.guideBody(b, { province: benefitProvince(b) || answers.province || null, orgs: HELP_ORGS, t, lang: LANG, today: isoToday(), app: true });
+  const province = TERRITORY_CODES.includes(answers.province) ? answers.province : benefitProvince(b) || answers.province || null;
+  return AbilityFinderFreeHelp.guideBody(b, { province, orgs: HELP_ORGS, t, lang: LANG, today: isoToday(), app: true });
 }
 
 /* Charitable funding is not a government entitlement. These matches use only
@@ -10616,11 +10859,11 @@ const THEMES = [
 ];
 function benefitTheme(b) {
   const c = (b.category || "").toLowerCase();
-  if (c.includes("money") || c.includes("tax") || c.includes("savings")) return "money";
+  if (c.includes("money") || c.includes("income") || c.includes("tax") || c.includes("savings")) return "money";
   if (c.includes("employ") || c.includes("work")) return "employment";
   if (c.includes("education")) return "education";
   if (c.includes("health") || c.includes("equipment")) return "health";
-  if (c.includes("getting around") || c.includes("recreation") || c.includes("transit")) return "getting-around";
+  if (c.includes("getting around") || c.includes("recreation") || c.includes("transit") || c.includes("parking")) return "getting-around";
   return "family";
 }
 function benefitTypeLabel(b) {
@@ -10938,6 +11181,9 @@ function reqCount(n) {
 function needLang(n) {
   return n && n.lang && n.lang !== "en" ? ` lang="${n.lang}"` : "";
 }
+function residencyEditButton(need) {
+  return need.editResidency ? ` <button class="linklike req-edit-location" data-edit="${visibleSteps().findIndex(step => step.id === "residency")}" type="button">${t("req.editLocation")}</button>` : "";
+}
 function reqPrint(needs) {
   return needs.length ? `<section><h2>${t("req.heading")}</h2><ul lang="en">${needs.map(n => `<li${needLang(n)}>${reqEscape(n.text)}</li>`).join("")}</ul></section>` : "";
 }
@@ -10956,17 +11202,17 @@ function renderRequirements(b, needs, surface = "detail", nextAction = null) {
     <p class="req-context">${t("req.context")}</p>
     <div data-fact-requirements="${b.id}">${groups.map(g => {
       const rows = ordered.filter(n => groupFor(n) === g);
-      return rows.length ? `<div class="req-group${g === "other" ? " req-fallback" : ""}"><h${level + 1} class="req-group-title">${t(`req.${g}`)}</h${level + 1}><ul class="req-list" lang="en">${rows.map(n => `<li class="req-cue" data-req-key="${reqEscape(n.key)}"${needLang(n)}>${reqEscape(n.short || n.text)}${!n.short || direct ? action(n) : ""}</li>`).join("")}</ul></div>` : "";
+      return rows.length ? `<div class="req-group${g === "other" ? " req-fallback" : ""}"><h${level + 1} class="req-group-title">${t(`req.${g}`)}</h${level + 1}><ul class="req-list" lang="en">${rows.map(n => `<li class="req-cue" data-req-key="${reqEscape(n.key)}"${needLang(n)}>${reqEscape(n.short || n.text)}${residencyEditButton(n)}${!n.short || direct ? action(n) : ""}</li>`).join("")}</ul></div>` : "";
     }).join("")}
     ${migrated.length && !direct ? `<details class="req-full"><summary>${reqEscape(t("req.full").replace("{name}", () => b.name))}</summary><ol class="req-full-list" lang="en">${migrated.map(n => `<li data-req-key="${reqEscape(n.key)}"${needLang(n)}><p class="req-cue">${reqEscape(n.short)}</p><p class="req-wording">${reqEscape(n.text)}</p>${action(n)}</li>`).join("")}</ol></details>` : ""}
   </div>${factChecks(b, surface)}</section>`;
 }
 function reqPreview(b, needs) {
-  const shown = needs.filter(n => n.short).slice(0, 3);
+  const shown = [...needs.filter(n => n.editResidency), ...needs.filter(n => n.short && !n.editResidency)].slice(0, 3);
   if (needs.length === 1 && !needs[0].short && [...needs[0].text].length <= 120) shown.push(needs[0]);
   const more = needs.length - shown.length;
   const slug = b.id.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
-  return `<section class="needs req-preview" aria-labelledby="req-card-${reqEscape(b.id)}"><h4 class="needs-h" id="req-card-${reqEscape(b.id)}">${t("req.heading")}</h4><div data-fact-requirements="${b.id}"><p class="req-count">${reqCount(needs.length)}</p>${shown.length ? `<ul class="req-list" lang="en">${shown.map(n => `<li class="req-cue"${needLang(n)}>${reqEscape(n.short || n.text)}</li>`).join("")}</ul>` : ""}${more ? `<p class="req-other">${t("req.otherChecks").replace("{n}", more)}</p>` : ""}<a class="req-guide-link js-req-guide" href="/guides/${reqEscape(slug)}" data-id="${reqEscape(b.id)}">${reqEscape(t("req.guide").replace("{name}", () => b.name))}</a></div>${factChecks(b, "card")}</section>`;
+  return `<section class="needs req-preview" aria-labelledby="req-card-${reqEscape(b.id)}"><h4 class="needs-h" id="req-card-${reqEscape(b.id)}">${t("req.heading")}</h4><div data-fact-requirements="${b.id}"><p class="req-count">${reqCount(needs.length)}</p>${shown.length ? `<ul class="req-list" lang="en">${shown.map(n => `<li class="req-cue"${needLang(n)}>${reqEscape(n.short || n.text)}${residencyEditButton(n)}</li>`).join("")}</ul>` : ""}${more ? `<p class="req-other">${t("req.otherChecks").replace("{n}", more)}</p>` : ""}<a class="req-guide-link js-req-guide" href="/guides/${reqEscape(slug)}" data-id="${reqEscape(b.id)}">${reqEscape(t("req.guide").replace("{name}", () => b.name))}</a></div>${factChecks(b, "card")}</section>`;
 }
 
 function factChecks(b, surface) {
@@ -11325,13 +11571,6 @@ function wireResults() {
     list.scrollIntoView({ block: "start", behavior: v2MotionAllowed() ? "smooth" : "auto" });
     list.querySelector("summary").focus({ preventScroll: true });
   });
-  document.querySelectorAll("[data-edit]").forEach((btn) =>
-    btn.addEventListener("click", () => {
-      editingReturn = true;
-      editBefore = { answers: cloneAnswers(), confirmedFacts };
-      setState("wizard", { stepIndex: parseInt(btn.dataset.edit, 10) });
-    })
-  );
   document.querySelectorAll("[data-guide-toggle]").forEach((btn) =>
     btn.addEventListener("click", () => {
       const id = btn.dataset.guideToggle;
@@ -11500,7 +11739,7 @@ function renderPrintActionPlan(matched, paused = []) {
     </section>`;
   }).join("");
   return `<article class="print-action-plan" aria-hidden="true">
-    <header><h1>AbilityFinder — My action plan</h1><p class="print-date">${esc(printDate)}</p><p>${t("res.acknowledgement")}</p></header>
+    <header><h1>AbilityFinder — My action plan</h1><p class="print-date">${esc(printDate)}</p><p>${t("res.acknowledgement")} ${t("res.notSent")}</p></header>
     ${items || (paused.length ? "" : "<p>No matched or tracked benefits yet.</p>")}
     ${renderPaused(paused, true)}
     ${documentsToGather.length ? `<section class="print-document-checklist" lang="en"><h2>Documents to gather</h2>${renderDocumentChecklist(documentsToGather)}</section>` : ""}
@@ -11613,7 +11852,7 @@ function printResults() {
       ${total > 0 ? `<p class="total">Estimated value represented by programs under Matches your answers: <b>up to ~$${total.toLocaleString("en-CA")}/year</b>, plus one-time back-pay and lifetime savings where noted. This is not an eligibility or payment estimate, and programs may not stack.</p>` : ""}
       ${dateStr ? `<p class="profile" style="color:#888;font-size:12px;margin-top:8px;">Prepared ${esc(dateStr)}. Share this with a family member, caregiver, or case worker.</p>` : ""}
     </header>
-    <p>${t("res.acknowledgement")}</p>
+    <p>${t("res.acknowledgement")} ${t("res.notSent")}</p>
     ${readyRows ? `<p class="grp">${t("grp.ready")} (${ready.length})</p>${matchStatusNote("ready")}${readyRows}` : ""}
     ${almostRows ? `<p class="grp">${t("grp.almost")} (${almost.length})</p>${almostRows}` : ""}
     ${renderPaused(groups.paused, true)}
@@ -11721,7 +11960,7 @@ function browseSuggestion() {
   const words = searchFold(browseQuery).split(" ").filter(Boolean);
   if (!words.length || words.length > 5) return "";
   const known = new Map();
-  for (const b of browseCatalog())
+  for (const b of browsePrograms())
     for (const word of searchFold(`${b.name} ${b.summary} ${b.level}`).split(" ")) if (word.length > 3) known.set(word, (known.get(word) || 0) + 1);
   let changed = false;
   const fixed = words.map((word) => {
@@ -11764,16 +12003,14 @@ function browseTargetScore(b) {
     + (browseNeed !== "all" && isNeedSpecific(b, browseNeed) ? 1 : 0);
 }
 
+function browsePrograms(scope = "all", theme = "all") {
+  return browseCatalog().filter(b => catalogueMatches(catalogueById.get(b.id), scope, theme));
+}
+
 function browseFiltered(query = browseQuery) {
   const q = searchFold(query);
-  return browseCatalog().filter((b) => {
-    if (browseTheme !== "all" && benefitTheme(b) !== browseTheme) return false;
-    if (browseLevel !== "all") {
-      if (browseLevel === "local" ? !benefitIsLocal(b) : b.level !== browseLevel) return false;
-    }
-    if (q && !benefitSearchText(b).includes(q)) return false;
-    return true;
-  }).sort((a, b) => {
+  const scope = V2_PROVINCES.find(([, name]) => name === browseLevel)?.[0] || browseLevel;
+  return browsePrograms(scope, browseTheme).filter(b => !q || benefitSearchText(b).includes(q)).sort((a, b) => {
     // Both selected targets first, then either target, then everything else.
     // With one row at "Any", this naturally becomes matching then non-matching.
     const targetDifference = browseTargetScore(b) - browseTargetScore(a);
@@ -11881,10 +12118,10 @@ function renderBrowse() {
   const needChips = [browseChip(browseNeed === "all", "all", t("browse.need.any"), "bneed")]
     // Offer only needs that at least one program is aimed at; a chip whose only
     // message is "no program is aimed at this" is noise. Nothing is hidden.
-    .concat(BROWSE_NEEDS.filter((need) => need === browseNeed || browseCatalog().some((b) => isNeedSpecific(b, need))).map((need) => browseChip(
+    .concat(BROWSE_NEEDS.filter((need) => need === browseNeed || browsePrograms().some((b) => isNeedSpecific(b, need))).map((need) => browseChip(
       browseNeed === need, need, t(BROWSE_NEED_LABEL_KEYS[need]), "bneed")))
     .join("");
-  const catalog = browseCatalog();
+  const catalog = browsePrograms();
   const disNote = "", needNote = `<div id="browseNotes">${browseNotesHtml()}</div>`;
   if (isDesignV2()) return renderBrowseV2({ themeChips, levelChips, disChips, needChips, disNote, needNote, catalog });
   return `
@@ -11979,8 +12216,17 @@ function refreshBrowse() {
   if (clear) clear.hidden = !browseFiltersActive();
 }
 function wireBrowse() {
+  // On phones, show the active choice even when it started off the chip rail.
+  document.querySelectorAll('.v2-filters .browse-chip[aria-pressed="true"]').forEach(chip => {
+    const rail = chip.parentElement;
+    const bounds = rail.getBoundingClientRect();
+    const active = chip.getBoundingClientRect();
+    if (rail.scrollWidth > rail.clientWidth && active.right > bounds.right) {
+      rail.scrollLeft += active.left - bounds.left - (rail.clientWidth - active.width) / 2;
+    }
+  });
   const back = document.getElementById("b-back");
-  if (back) back.addEventListener("click", () => setState("landing"));
+  if (back) back.addEventListener("click", () => { if (!v2ReturnHome()) setState("landing"); });
   const start = document.getElementById("b-start");
   if (start) start.addEventListener("click", () => {
     if (wizardDone()) setState("results");
@@ -12428,8 +12674,7 @@ function wireDetail() {
   ["d-back", "d-back2"].forEach((id) => {
     const el = document.getElementById(id);
     if (el) el.addEventListener("click", () => {
-      if (detailFrom === "landing") landingFocus = landingReturn;
-      landingReturn = null;
+      if (v2ReturnHome()) return;
       setState(["browse", "landing", "applications"].includes(detailFrom) ? detailFrom : "results");
     });
   });
@@ -12763,7 +13008,10 @@ async function askSend(question) {
     if (!res.ok) {
       clearIdle();
       let msg = t("ask.generic");
-      try { msg = (await res.json()).error || msg; } catch (e) {}
+      try {
+        const data = await res.json();
+        msg = data.code === "daily_limit" ? t("ask.dailyLimit") : data.error || msg;
+      } catch (e) {}
       if (controller !== askController) return;
       bubble.remove();
       askBubble("err", msg);
@@ -12795,7 +13043,7 @@ async function askSend(question) {
           bubble.textContent = answer;
           document.getElementById("askLog").scrollTop = 99999;
         } else if (ev === "error") {
-          failed = data.message;
+          failed = data.code === "daily_limit" ? t("ask.dailyLimit") : data.message;
         }
       }
     }
@@ -12934,7 +13182,13 @@ document.addEventListener("DOMContentLoaded", async () => {
   // Only known deep links. Consume tool links so a reload after import
   // opens the saved destination rather than returning to the file picker.
   let pendingFix = null;
-  try {
+  const entry = history.state;
+  const homeEntry = entry?.homeFrom || (entry?.view === "landing" && entry.homeControls) ? entry : null;
+  if (homeEntry) {
+    ({ view, stepIndex, detailId, topicId } = homeEntry);
+    if (view === "detail") detailFrom = "landing";
+    if (view === "landing") ({ v2CatsProv, v2LifeSelected, v2ExploreProv, v2ExploreTheme } = homeEntry.homeControls);
+  } else try {
     const params = new URLSearchParams(window.location.search);
     const paper = params.has("view") ? params.get("view") : history.state?.view;
     if (paper === "letter" || paper === "tribunal") {
@@ -12959,7 +13213,8 @@ document.addEventListener("DOMContentLoaded", async () => {
     if (params.get("view") === "help") {
       view = "help";
       helpTopic = "free-help";
-      helpProvince = COVERED_PROVINCES.includes(params.get("in")) ? params.get("in") : "";
+      const place = params.get("in");
+      helpProvince = knownDirectoryPlace(place) || place === "CA" ? place : null;
     }
     // "Suggest a fix" from a static guide page: only a known listing id is honoured.
     const fix = params.get("fix");
@@ -12979,7 +13234,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   // wired" (see e2e/app-ready.js waitForAppReady). This MUST stay AFTER
   // wireAccessibility() above; test/app-init-order.test.js guards the order so a
   // future reorder cannot silently disarm the readiness wait.
-  history.replaceState({ view, stepIndex, detailId, topicId }, "");
+  history.replaceState({ ...homeEntry, view, stepIndex, detailId, topicId }, "");
   render();
   if (!document.querySelector(".render-error")) baselineProgramChanges();
   if (pendingFix) {
@@ -13026,6 +13281,13 @@ document.addEventListener("DOMContentLoaded", async () => {
     });
 
   document.getElementById("app").addEventListener("click", event => {
+    const edit = event.target.closest("[data-edit]");
+    if (edit) {
+      editingReturn = true;
+      editBefore = { answers: cloneAnswers(), confirmedFacts };
+      setState("wizard", { stepIndex: Number(edit.dataset.edit) });
+      return;
+    }
     const link = event.target.closest("[data-letter], [data-tribunal]");
     if (!link || event.button || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
     event.preventDefault();

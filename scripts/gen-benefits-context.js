@@ -2,16 +2,9 @@
 /**
  * Generates src/benefits-context.js from public/data.js.
  *
- * WHY: the assistant runs on a small free model that does not reliably know
- * Alberta benefits. Ungrounded it invented "AISH = Alberta Income Support for
- * the Homeless" (it is Assured Income for the Severely Handicapped). The
- * verified catalog already exists in data.js, so we feed it to the model rather
- * than trusting its memory.
- *
- * Deliberately emits name/level/category/summary and NOT amounts, cutoffs, or
- * URLs. The assistant is not allowed to quote those, and the most reliable way
- * to stop a weak model quoting a number is to never put the number in front of
- * it. It points at the guide instead, which has the checked figures.
+ * The assistant searches the site's verified federal, provincial and local
+ * records instead of trusting the model's memory. It gets only a short list of
+ * matches and redacted details. The guide keeps the checked amounts and limits.
  *
  * Run after editing the BENEFITS array in data.js:
  *     npm run gen:context
@@ -48,6 +41,7 @@ vm.runInContext(
     '\n;globalThis.__NL_CITIES = typeof NL_CITIES !== "undefined" ? NL_CITIES : [];' +
     '\n;globalThis.__QC_CITIES = typeof QC_CITIES !== "undefined" ? QC_CITIES : [];' +
     '\n;globalThis.__SHARED_CITIES = typeof SHARED_CITIES !== "undefined" ? SHARED_CITIES : {};' +
+    '\n;globalThis.__CITIES = CITIES_BY_PROVINCE;' +
     '\n;globalThis.__ON_REGIONS = typeof ON_REGIONS !== "undefined" ? ON_REGIONS : [];' +
     '\n;globalThis.__HELP = typeof HELP_ORGS !== "undefined" ? HELP_ORGS : null;' +
     // Province fallback maps. These are reached only through answer-dependent link
@@ -176,108 +170,180 @@ if (!formsMatch) {
 }
 const forms = vm.runInNewContext(`(${formsMatch[1]})`);
 
-const lines = benefits.map((b) => {
-  const where = [b.level, b.category].filter(Boolean).join(" · ");
-  return `- ${redactGroundingNarrative(clean(b.name))} [${where}] — ${redactGroundingNarrative(clean(b.summary))}`;
-});
+// Evaluate the same switch-driven labels that the browser uses, not a second scope list.
+const scopeInputs = appSource.match(/^const (?:[A-Z]{2}_ENABLED|_SCOPE_FULL|_SCOPE_ABBR) = .*;$/gm) || [];
+const { provinces, abbreviations } = vm.runInNewContext(
+  scopeInputs.join("\n") + "\n({ provinces: _SCOPE_FULL, abbreviations: _SCOPE_ABBR })"
+);
+const scope = {
+  label: `Federal programs across Canada, plus selected programs in ${provinces.join(", ")} and their listed cities. In the territories, AbilityFinder lists federal programs only.`,
+  provinces,
+  places: Object.fromEntries(provinces.map((province, i) => {
+    const code = ({ Alberta: "AB", PEI: "PE" })[abbreviations[i]] || abbreviations[i];
+    const extras = code === "ON" ? onRegions : code === "BC" ? ["Metro Vancouver"] : code === "AB" ? ["Spruce Grove area"] : [];
+    return [province, [code, ...ctx.__CITIES[code].filter(city => !city.startsWith("Other /")), ...extras]];
+  })),
+};
+// Evaluate only the geographic `met` predicates, never personal eligibility.
+// Use the same registry (and Metro Vancouver list) as the questionnaire.
+const reqsSource = /^const ageIn = [\s\S]*?^const REQS = \{[\s\S]*?^\};/m.exec(appSource)?.[0];
+if (!reqsSource) throw new Error("Could not find the app's geographic gates");
+const answers = {};
+const reqs = vm.runInContext(`const answers = globalThis.__answers;\n${reqsSource}\nREQS`,
+  Object.assign(ctx, { __answers: answers }));
+const geographic = key => /\banswers\.(?:city|province)\b/.test(String(reqs[key]?.met));
+const codes = [...Object.keys(ctx.__CITIES), "YT", "NT", "NU"];
+const cityLists = Object.fromEntries(codes.map(code => [code,
+  (ctx.__CITIES[code] || []).filter(city => !city.startsWith("Other /"))]));
+const regions = new Set([...onRegions, "Metro Vancouver", "Spruce Grove area"]);
+const placeCodes = new Map(Object.entries(scope.places).flatMap(([province, [code, ...places]]) =>
+  [province, ...places].map(place => [place, codes.filter(c => c === code || cityLists[c].includes(place))])));
+// These records have narrower service than their province rule. The BC Transit
+// registration map verifies handyDART communities; the Taxi Saver record only
+// verifies the Victoria system. The NS record names two regions but has no city
+// gate of its own. Reuse the app's city gates for those same regions.
+const bcRegistration = vm.runInContext("BC_TRANSIT_HANDYDART_REGISTRATION", ctx);
+const restricted = {
+  "handydart-bctransit": city => Object.hasOwn(bcRegistration, city),
+  "taxi-saver-bctransit": city => bcRegistration[city]?.startsWith("https://www.bctransit.com/victoria/"),
+  "ns-community-bus-pass": () => reqs.halifaxArea.met() || reqs.sydneyArea.met(),
+};
+const unspecified = "\u0000no-such-place";
+const regionalMembers = {};
+function serviceArea(b) {
+  // This is a link finder, not a program with a verified service area.
+  if (b.level === "Your community") return {};
+  const gates = (b.requires || []).filter(geographic);
+  const federal = b.level === "Federal";
+  const levelCodes = federal ? codes : placeCodes.get(b.level);
+  if (!levelCodes) throw new Error(`Unknown service area for ${b.id}: ${b.level}`);
+  const byCode = {};
+  for (const code of levelCodes) {
+    answers.province = code;
+    const meets = city => {
+      answers.city = city;
+      return gates.every(key => reqs[key].met());
+    };
+    const unrestricted = meets(unspecified) && !restricted[b.id];
+    const matches = city => meets(city) && (!restricted[b.id] || restricted[b.id](city));
+    const included = cityLists[code].filter(matches);
+    if (unrestricted) {
+      if (!federal && cityLists[code].includes(b.level)) byCode[code] = { cities: [b.level] };
+      else if (!regions.has(b.level)) {
+        const except = cityLists[code].filter(city => !included.includes(city));
+        byCode[code] = except.length ? { except } : true;
+      }
+    } else if (included.length) byCode[code] = { cities: included };
+    if (regions.has(b.level) && byCode[code]?.cities) {
+      regionalMembers[b.level] ||= new Set();
+      for (const city of byCode[code].cities) regionalMembers[b.level].add(city);
+    }
+  }
+  if (!Object.keys(byCode).length) throw new Error(`No verified service area for ${b.id}`);
+  return byCode;
+}
 
-const formLines = Object.entries(forms).filter(([id]) => byId.has(id)).map(([id, label]) => {
-  const name = clean(byId.get(id).name);
+const formContext = Object.entries(forms).filter(([id]) => byId.has(id)).map(([id, label]) => {
+  const name = redactGroundingNarrative(clean(byId.get(id).name));
   return `- ${name}: a practitioner signs ${clean(label)}.`;
-});
+}).join("\n");
 
-const body = lines.join("\n");
-const formContext = formLines.join("\n");
-assertGroundingNarrativeSafe(body, "always-sent benefit catalogue");
-
-/* ---------------------------------------------------------------------------
-   Per-benefit detail, retrieved on demand.
-
-   Injecting all 20 benefits' detail into every request costs ~3.9k tokens and
-   would cut the free allocation to ~73 questions/day. Matching the question and
-   sending only what is relevant keeps it near ~134/day, on the same 10k Neurons.
---------------------------------------------------------------------------- */
-
-/** Search keys for a benefit: id, acronym, full name, and any form code. */
+/** Search aliases for a benefit: title, acronym, and any form code. */
 function keysFor(b) {
   const keys = new Set();
-  const id = String(b.id || "");
-  if (id) {
-    keys.add(id.toLowerCase());
-    if (id.includes("-")) keys.add(id.replace(/-/g, " ").toLowerCase());
-  }
   const name = clean(b.name);
-  // "Assured Income for the Severely Handicapped (AISH)" -> "AISH" + the long name
-  const paren = /\(([^)]+)\)/.exec(name);
-  if (paren && paren[1].length >= 3) keys.add(paren[1].toLowerCase());
-  const bare = name.replace(/\s*\([^)]*\)\s*/g, " ").trim().toLowerCase();
+  // Parentheticals can describe the audience rather than name the program.
+  // Only a standalone acronym is a named alias, not "income & disability assistance".
+  const bare = name.split(/\s+[—–]\s+/)[0].replace(/\s*\([^)]*\)\s*/g, " ").trim();
+  const firstSentence = clean(b.detail?.about || b.summary).replace(/^The /i, "");
+  const alias = firstSentence.toLowerCase().startsWith(`${bare.toLowerCase()} (`)
+    ? firstSentence.slice(bare.length).match(/^ \(([A-Z][A-Z0-9-]{2,})\)/)?.[1] : null;
+  const acronyms = [...new Set([...name.matchAll(/\(([A-Z][A-Z0-9-]{2,})\)/g)].map(m => m[1]).concat(alias || []))];
   if (bare.length >= 6) keys.add(bare);
   // Form codes ("T2201") route form questions to the right benefit.
   const form = forms[b.id];
-  if (form) for (const m of String(form).matchAll(/\b([A-Z]\d{3,})\b/g)) keys.add(m[1].toLowerCase());
-  return [...keys].filter((k) => k.length >= 3);
+  if (form) for (const m of String(form).matchAll(/\b([A-Z]+-?\d{3,})\b/g)) keys.add(m[1].toLowerCase());
+  return { keys: [...keys], acronyms };
 }
 
+// Alternate names used in French for federal programs whose records are English.
+const frenchNames = {
+  dtc: ["ciph", "crédit d'impôt pour personnes handicapées", "crédit d'impôt pour les personnes handicapées"],
+  "cdb-adult": ["prestation canadienne pour les personnes handicapées"],
+  "child-disability-benefit": ["prestation pour enfants handicapés"],
+  "cpp-disability": ["invalidité du rpc", "prestations d'invalidité du régime de pensions du canada"],
+  rdsp: ["reei", "régime enregistré d'épargne-invalidité"],
+  "canadian-dental-care-plan": ["rcsd", "régime canadien de soins dentaires"],
+};
+const catalogue = {};
 const details = {};
 for (const b of benefits) {
+  const name = redactGroundingNarrative(clean(b.name));
+  const guide = [b.applyUrl, b.source].some((url) => /^https?:\/\//.test(
+    typeof url === "function" ? url.staticUrl || "" : url || ""
+  )) ? b.id.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") : null;
+  assertGroundingNarrativeSafe(name, `${b.id} name`);
+  const { keys, acronyms } = keysFor(b);
+  const area = serviceArea(b);
   const d = b.detail || {};
-  const parts = [];
-  if (d.about) parts.push(`What it is: ${redactGroundingNarrative(clean(d.about))}`);
+  const about = redactGroundingNarrative(clean(d.about || b.summary));
+  const summary = redactGroundingNarrative(clean(b.summary));
+  assertGroundingNarrativeSafe(summary, `${b.id} summary`);
+  catalogue[b.id] = [name, b.level, b.category, guide, [...keys, ...(frenchNames[b.id] || [])], acronyms, area, summary];
+  const parts = about ? [`What it is: ${about}`] : [];
   if (d.steps?.length)
     parts.push(`How to apply:\n${d.steps.map((s, i) => `  ${i + 1}. ${redactGroundingNarrative(clean(s))}`).join("\n")}`);
   if (d.documents?.length)
     parts.push(`What you need:\n${d.documents.map((s) => `  - ${redactGroundingNarrative(clean(s))}`).join("\n")}`);
   if (d.tips?.length)
     parts.push(`Practical tips:\n${d.tips.map((s) => `  - ${redactGroundingNarrative(clean(s))}`).join("\n")}`);
-  if (d.time) parts.push(`How long it takes (verified — you may state this): ${redactGroundingNarrative(clean(d.time))}`);
+  if (d.time) parts.unshift(`How long it takes (verified — you may state this): ${redactGroundingNarrative(clean(d.time))}`);
   if (!parts.length) continue;
   const text = parts.join("\n");
   assertGroundingNarrativeSafe(text, `${b.id} detail grounding`);
-  details[b.id] = {
-    name: redactGroundingNarrative(clean(b.name)),
-    keys: keysFor(b),
-    text,
-    ...(d.phone ? { phone: clean(d.phone) } : {}),
-  };
+  details[b.id] = { text, ...(d.phone ? { phone: clean(d.phone) } : {}) };
 }
-
-const scope = {
-  bcEnabled,
-  label: bcEnabled
-    ? "Alberta, British Columbia, and federal Canada"
-    : "Alberta and federal Canada",
-  provinces: bcEnabled ? ["Alberta", "British Columbia"] : ["Alberta"],
-};
 
 const out = `// GENERATED FILE — DO NOT EDIT BY HAND.
 // Regenerate with:  npm run gen:context
-// Sources of truth: public/data.js (BENEFITS) + public/app.js (PRACTITIONER_FORMS)
+// Sources: public/data.js (BENEFITS, CITIES_BY_PROVINCE) + public/app.js (REQS, PRACTITIONER_FORMS)
 //
 // ${benefits.length} benefits. Figures are redacted on purpose — the assistant is
 // told never to state an amount, and the surest way to hold a small model to
 // that is to never show it one. It explains the concept and points at the guide.
 
-/** Always injected: the catalog of what exists + the verified form names. */
-export const BENEFITS_CONTEXT = ${JSON.stringify(body)};
+/** Lookup rows: [name, place, category, guide slug, search aliases, acronyms, service area by code, search summary]. */
+export const BENEFIT_SEARCH = {
+${Object.entries(catalogue).map(([id, row]) => `  ${JSON.stringify(id)}: ${JSON.stringify(row)}`).join(",\n")}
+};
 
 /** Allowed exact form facts are kept separate from redacted narrative text. */
 export const PRACTITIONER_FORM_CONTEXT = ${JSON.stringify(formContext)};
 
-/** Injected only when the question matches — see retrieveDetails() in index.js. */
+/** Injected only when the question matches — see retrieveMatches() in index.js. */
 export const BENEFIT_DETAILS = ${JSON.stringify(details, null, 2)};
 
-/** Generated from the same BC_ENABLED switch that controls catalogue inclusion. */
-export const BENEFITS_SCOPE = Object.freeze(${JSON.stringify(scope)});
+/** Generated from the live province switches that control catalogue inclusion. */
+export const BENEFITS_SCOPE = Object.freeze(${JSON.stringify({
+  ...scope,
+  regions: Object.fromEntries(Object.entries(regionalMembers).map(([region, members]) => [region, [...members]])),
+})});
 
 export const BENEFIT_COUNT = ${benefits.length};
 `;
 
-fs.writeFileSync(OUT, out);
+function writeOrCheck(file, content) {
+  if (!process.argv.includes("--check")) return fs.writeFileSync(file, content);
+  if (!fs.existsSync(file) || fs.readFileSync(file, "utf8") !== content) {
+    throw new Error(`${path.relative(ROOT, file)} is stale. Run npm run gen:context.`);
+  }
+}
+writeOrCheck(OUT, out);
 const detailChars = Object.values(details).reduce((a, d) => a + d.text.length, 0);
 console.log(
-  `gen:context — wrote ${path.relative(ROOT, OUT)}\n` +
-    `  catalog: ${body.length} chars (always sent)\n` +
-    `  details: ${Object.keys(details).length} benefits, ${detailChars} chars total, ` +
+  `gen:context — ${path.relative(ROOT, OUT)}\n` +
+  `  indexed catalogue: ${JSON.stringify(catalogue).length} chars (only matches sent)\n` +
+  `  details: ${Object.keys(details).length} benefits, ${detailChars} chars total, ` +
     `~${Math.round(detailChars / Object.keys(details).length)} each (sent on match)`
 );
 
@@ -321,7 +387,7 @@ export const LINKS = ${JSON.stringify(links, null, 2)};
 export const SKIPPED_DYNAMIC = ${skippedDynamic};
 `;
 
-fs.writeFileSync(OUT_LINKS, linksOut);
+writeOrCheck(OUT_LINKS, linksOut);
 console.log(
   `gen:context — wrote ${path.relative(ROOT, OUT_LINKS)}\n` +
   `  ${links.length} checkable links (rotating monitor batches them safely)` +
