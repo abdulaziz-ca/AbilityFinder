@@ -429,12 +429,12 @@ test("Safari chrome centers the address, keeps crowded tabs equal, and omits sin
   for (const width of [1440, 375, 320]) {
     await page.setViewportSize({ width, height: 800 });
     expect(await page.locator("#v2howpanel0 .bx-url").evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true);
-    const { top, centered, equalTabs, clippedIcons, overflow, extras } = await comparison.evaluate(win => {
+    const { gap, centered, equalTabs, clippedIcons, overflow, extras } = await comparison.evaluate(win => {
       const box = el => el.getBoundingClientRect();
       const bar = box(win.querySelector(".bx-bar")), addr = box(win.querySelector(".bx-addr")), strip = box(win.querySelector(".bx-tabs"));
       const tabs = [...win.querySelectorAll(".bx-tab:not([hidden])")];
       return {
-        top: strip.top === bar.bottom,
+        gap: Math.abs(strip.top - bar.bottom),
         centered: Math.abs((addr.left + addr.right) - (bar.left + bar.right)) < 2,
         equalTabs: tabs.length === 12 && tabs.every(tab => Math.abs(box(tab).width - box(tabs[0]).width) < 1),
         clippedIcons: tabs.some(tab => box(tab.querySelector(".bx-ico")).right > box(tab).right),
@@ -442,7 +442,7 @@ test("Safari chrome centers the address, keeps crowded tabs equal, and omits sin
         extras: [...win.querySelectorAll(".bx-extra")].filter(el => el.getClientRects().length).length,
       };
     });
-    expect(top).toBe(true);
+    expect(gap).toBeLessThan(0.5); // engines round fractional pixels differently
     if (width === 1440) expect(centered).toBe(true);
     expect(equalTabs).toBe(true);
     expect(clippedIcons).toBe(false);
