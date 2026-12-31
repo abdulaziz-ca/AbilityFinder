@@ -1,5 +1,5 @@
 const { test, expect } = require("@playwright/test");
-const { gotoReady } = require("./app-ready");
+const { gotoReady, menuGo } = require("./app-ready");
 
 // "What we don't cover yet" (task #206): the city lists come from the matcher,
 // so a city with a local program must never appear and one without must.
@@ -20,7 +20,6 @@ test("the coverage page lists only communities with no local program", async ({ 
 
 test("the main menu opens the coverage page", async ({ page }) => {
   await gotoReady(page);
-  await page.locator("#headerMenuToggle").click();
-  await page.locator('[data-nav="coverage"]').click();
+  await menuGo(page, "coverage");
   await expect(page.locator("h1.legal-title")).toHaveText("What we don’t cover yet");
 });

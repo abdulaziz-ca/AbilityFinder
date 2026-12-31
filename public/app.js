@@ -5565,12 +5565,11 @@ function persistLang() { notifyStateChange("language-change"); }
 function applyStaticI18n() {
   document.documentElement.lang = LANG;
   document.querySelectorAll("[data-i18n]").forEach((el) => { el.textContent = t(el.dataset.i18n); });
+  document.querySelectorAll("[data-i18n-label]").forEach((el) => { el.setAttribute("aria-label", t(el.dataset.i18nLabel)); });
   const label = document.getElementById("langLabel");
   if (label) label.textContent = LANG === "fr" ? "FR" : "EN";
   const langBtn = document.getElementById("langBtn");
   if (langBtn) langBtn.setAttribute("aria-label", `${LANG === "fr" ? "FR" : "EN"} — ${t("lang.switch")}`);
-  const tag = document.getElementById("navTag");
-  if (tag) tag.textContent = t("nav.tag");
 }
 function toggleLang() {
   LANG = LANG === "en" ? "fr" : "en";
@@ -5605,13 +5604,27 @@ function wireHeaderMenu() {
     updates: navigateUpdates,
     privacy: navigatePrivacy,
     professionals: navigateProfessionals,
+    impact: navigateImpact,
+    backup: () => setState("backup"),
   };
   panel.querySelectorAll(".menu-item[data-nav]").forEach((item) => {
     const navigate = menuNavigation[item.dataset.nav];
     if (navigate) item.addEventListener("click", navigate);
   });
 
+  // Sections: one open at a time, and all closed again each time the menu opens.
+  const groups = [...panel.querySelectorAll(".menu-group-btn")];
+  const openGroup = (wanted) => groups.forEach((group) => {
+    const on = group === wanted;
+    group.setAttribute("aria-expanded", String(on));
+    document.getElementById(group.getAttribute("aria-controls")).hidden = !on;
+  });
+  groups.forEach((group) => {
+        group.addEventListener("click", () => openGroup(group.getAttribute("aria-expanded") === "true" ? null : group));
+  });
+
   const setOpen = (open, returnFocus = false) => {
+    if (open) openGroup(null);
     panel.hidden = !open;
     button.setAttribute("aria-expanded", String(open));
     if (!open && returnFocus) button.focus();
@@ -5684,12 +5697,6 @@ const PROVINCE_NAME = {
 const PROVINCE_LEVEL_NAMES = new Set(
   COVERED_PROVINCES.map((code) => PROVINCE_NAME[code]).filter(Boolean)
 );
-function updateNavTag() {
-  const tag = document.getElementById("navTag");
-  // Design v2 says "Canada" until a province is chosen; the long province list crowded the bar.
-  if (tag) tag.textContent = PROVINCE_NAME[answers.province] || (document.documentElement.classList.contains("v2") ? "Canada" : SCOPE_REGION_LABEL);
-}
-
 let lastRenderKey = null;
 let hasRenderedView = false; // true after the first render; gates route-change focus so it never fires on initial load (keeps the skip link first-focusable)
 /**
@@ -5757,7 +5764,6 @@ function render() {
     });
     return;
   }
-  updateNavTag();
   // The v2 design sizes each view differently (wide landing/results/guides,
   // a focused column for questions); the stylesheet keys off this attribute.
   document.documentElement.dataset.view = view;
@@ -6193,9 +6199,9 @@ function renderLandingV2() {
           <p class="v2-cmp-end">${t("l2.cmpSelfEnd")}</p>
         </div>
         <div class="v2-cmp-pane good">
-          <div class="v2-cmp-h"><span>${icon("compass")}${t("l2.cmpAfH")}</span><span class="v2-tabcount"><b>1</b> ${t("l2.cmpTab1")}</span></div>
-          ${v2AfDemo()}
-          <p class="v2-cmp-end">${t("l2.cmpAfEnd")}</p>
+          <div class="v2-cmp-h"><span>${icon("compass")}${t("l2.cmpAfH")}</span><span class="v2-tabcount">${t("l2.plOne")}</span></div>
+          ${v2Plan()}
+          <p class="v2-cmp-end" data-at="9600">${t("l2.cmpAfEnd")}</p>
         </div>
       </div>
     </section>`;
@@ -6421,15 +6427,16 @@ const v2Ready = (n, m) => t("l2.ready").replace("{n}", n).replace("{m}", m);
 const v2Guide = (id, extra) => v2Page(id, `<p class="bx-kick">${t("l2.fdFed")}</p><p class="bx-q">${t("l2.cmpP1")}</p>
   <p class="bx-sub"><b>${t("guide.need")}</b><small class="js-ready">${v2Ready(0, 3)}</small></p>${v2Checks(["hg1", "hg2", "hg3"])}${extra}`);
 
-function v2AfDemo() {
-  const row = (ic, name, sub, pill, cls, more) => v2Row(ic, t(name), sub, "q", t(pill), cls, more);
-  return v2AfBrowser(
-    v2Page("home", `<p class="bx-hero">${t("land.title")}</p>${v2Btn(`${t("land.find")} ${icon("arrowRight")}`, "js-start-demo")}<p class="bx-trust"><span>${icon("check")}${t("trust.free")}</span><span>${icon("check")}${t("trust.official")}</span></p>`, "bx-land")
-    + v2Ask("where", t("l2r.q.residency"), t("l2.exWhere"), `<div class="bx-select"><span class="bx-ph">${t("l2.choose")}</span><span class="bx-val">${t("l2.cmpA1")}</span>${icon("arrowRight")}<div class="bx-menu">${V2_PROVINCES.filter(([code]) => ["AB", "BC", "MB", "ON", "QC"].includes(code)).map(([code, en, fr]) => `<span class="${code === "ON" ? "js-pick" : ""}">${LANG === "fr" ? fr : en}</span>`).join("")}</div></div>`, 10, 40)
-    + v2Ask("age", t("l2r.q.age"), t("l2.ageQ"), v2AgeOpts(), 40, 70)
-    + v2Ask("work", t("l2r.q.situation"), t("l2.workQ"), v2Opts([[t("l2.work1")], [t("l2.cmpA3")], [t("l2.work3")]], 1), 70, 100)
-    + v2Page("list", `<p class="bx-q">${t("l2.cmpListH")}</p>${v2Chips([t("l2.cmpA1"), t("l2.cmpA2"), t("l2.cmpA3")])}<div class="bx-rows">${row("money", "l2.cmpP1", `${t("l2.fdFed")} <span class="bx-got">· ${v2Ready(2, 3)}</span>`, "l2.cmpS4", "js-r1")}${row("money", "l2.cmpP2", t("l2.cmpA1"), "l2.cmpS2", "js-r2")}${row("money", "l2.cmpP3", t("l2.fdFed"), "l2.cmpS3", "js-r3")}</div><p class="bx-note">${icon("info")}<span>${t("l2.confirm")}</span></p>`)
-    + v2Guide("guide", `<div class="bx-link">${icon("external")}<span><b>${t("l2.official")}</b><small>${t("l2.officialP")}</small></span></div>${v2Btn(`${icon("arrowLeft")} ${t("l2.backList")}`, "ghost js-back")}`));
+/* The AbilityFinder side of the comparison: one ordered plan that writes itself while the
+   tabs pile up on the left. On purpose it is not a browser: "How it works" below shows that.
+   data-at: when a part arrives, in milliseconds on the shared clock. */
+function v2Plan() {
+  const step = (n, at) => `<li class="pl-step" data-at="${at}"><span class="pl-n">${n}</span><div><small>${t(`l2.plWhen${n}`)}</small><b>${t(`l2.cmpP${n}`)}</b><span>${t(`l2.plDo${n}`)}</span></div></li>`;
+  return `<div class="v2-plan">
+    <div class="pl-head"><b>${t("l2.plH")}</b><span class="v2-ex-tag">${t("l2.example")}</span></div>
+    <ol class="pl-steps">${step(1, 700)}${step(2, 2700)}${step(3, 4700)}</ol>
+    <div class="pl-ready" data-at="6700"><small>${t("l2.plReady")}</small><ul>${["hg1", "hg2", "hg3"].map((key, k) => `<li data-at="${7300 + k * 700}">${icon("check")}${t("l2." + key)}</li>`).join("")}</ul></div>
+  </div>`;
 }
 
 /* One window per tab: "How it works", then "Everything you need to apply". */
@@ -6485,19 +6492,6 @@ const v2Length = (scenes) => scenes.reduce((sum, s) => sum + s.ms, 0);
 const V2_DEMO_END = v2Length(V2_DEMO_SCENES);
 // When the tab count changes colour and the closing lines arrive (data-step 1 to 4).
 const V2_DEMO_STEPS = [2500, 5600, 14100, 16000];
-// The AbilityFinder side: exactly as long as the left, and at rest on its guide while tabs pile up there.
-const V2_AF_SCENES = [
-  { id: "af-home", ms: 1800, page: "home", move: [[0, [0.84, 0.86]], [500, [0.84, 0.86]], [1250, ".js-start-demo"]], click: 1350 },
-  { id: "af-where", ms: 2900, page: "where", move: [[0, "home|.js-start-demo"], [350, "home|.js-start-demo"], [850, ".bx-select"], [1250, ".bx-select"], [1650, ".js-pick"], [2000, ".js-pick"], [2400, ".js-next"]], click: [900, 1700, 2450],
-    do: [[920, ".bx-menu", "open"], [1720, ".js-pick", "pick"], [1880, ".bx-menu", "-open"], [1880, ".bx-select", "has"], [2500, ".bx-prog", "on"]] },
-  { id: "af-age", ms: 1900, page: "age", move: [[0, "where|.js-next"], [400, "where|.js-next"], [1000, ".js-pick"]], click: 1050, do: [[1070, ".js-pick", "pick"], [1350, ".bx-prog", "on"]] },
-  { id: "af-work", ms: 2400, page: "work", move: [[0, "age|.js-pick"], [400, "age|.js-pick"], [900, ".js-pick"], [1350, ".js-pick"], [1850, ".js-next"]], click: [950, 1900], do: [[970, ".js-pick", "pick"], [1950, ".bx-prog", "on"]] },
-  { id: "af-list", ms: 3700, page: "list", load: 800, scroll: [[0, 0], [2000, 0], [2600, ".bx-rows"]], move: [[0, "work|.js-next"], [500, [0.9, 0.9]], [2700, [0.9, 0.9]], [3300, ".js-r1 b"]], click: 3400,
-    do: [[850, ".js-r1", "in"], [1200, ".js-r2", "in"], [1550, ".js-r3", "in"]] },
-  { id: "af-guide", ms: 3300, page: "guide", load: 300, scroll: [[0, 0], [2000, 0], [2400, "fit .js-back"]], move: [[0, "list|.js-r1 b"], [400, "list|.js-r1 b"], [900, ".js-c1"], [1200, ".js-c1"], [1500, ".js-c2"], [2450, ".js-c2"], [3000, ".js-back"]], click: [950, 1550, 3050],
-    do: [[970, ".js-c1", "on"], [970, ".js-ready", "=1/3"], [1570, ".js-c2", "on"], [1570, ".js-ready", "=2/3"]] },
-  { id: "af-back", ms: 1400, page: "list", scroll: [[0, "fit .bx-rows"]], move: [[0, "guide|.js-back"], [400, "guide|.js-back"], [900, [0.93, 0.93]]], do: [[0, ".js-r1", "got"]] },
-];
 const V2_HOW_SCENES = [
   [{ id: "who", ms: 2500, page: "who", move: [[0, [0.82, 0.86]], [450, [0.82, 0.86]], [1100, ".js-pick"]], click: 1200, do: [[1220, ".js-pick", "pick"], [1700, ".bx-prog", "on"]] },
     { id: "age", ms: 3000, page: "age", move: [[0, "who|.js-pick"], [600, "who|.js-pick"], [1200, ".js-pick"], [1700, ".js-pick"], [2300, ".js-next"]], click: [1300, 2400], do: [[1320, ".js-pick", "pick"], [2500, ".bx-prog", "on"]] }],
@@ -6791,7 +6785,7 @@ function v2Player({ section, box, end, rest = 300, draw, measure, next, wait, sa
   return player;
 }
 
-/* The comparison: both windows on one clock, so one Pause holds both. */
+/* The comparison: both sides on one clock, so one Pause holds both. */
 let v2DemoResume = null;
 function v2Demo(section) {
   const demo = section.querySelector(".v2-demo"), tabs = demo.querySelector(".js-tabs"), word = demo.querySelector(".js-tabword");
@@ -6803,12 +6797,13 @@ function v2Demo(section) {
       if (word.textContent !== noun) word.textContent = noun;
     },
   });
-  const ours = v2Window(demo.querySelector(".good .bx-win"), V2_AF_SCENES);
+  const plan = [...demo.querySelectorAll(".good [data-at]")];
   v2Player({
     section, box: demo, end: () => V2_DEMO_END, saved: v2DemoResume, save: (state) => { v2DemoResume = state; },
-    measure() { own.measure(); ours.measure(); },
+    measure() { own.measure(); },
     draw(time) {
-      own.draw(time); ours.draw(time);
+      own.draw(time);
+      plan.forEach((el) => el.classList.toggle("in", time >= Number(el.dataset.at)));
       const step = V2_DEMO_STEPS.filter((at) => time >= at).length;
       demo.dataset.step = step; demo.dataset.scene = demo.querySelector(".bad .bx-win").dataset.scene;
       V2_DEMO_STEPS.forEach((_, k) => demo.classList.toggle(`s${k + 1}`, step > k));
@@ -6899,17 +6894,10 @@ function landingTailHtml() {
     <footer class="site-footer">
       <div class="sf-brand">${icon("compass")} AbilityFinder</div>
       <div class="sf-links">
-        <button class="linklike js-privacy">Privacy &amp; disclaimer</button>
-        <button class="linklike" type="button" data-info-nav="backup">${t("backup.link")}</button>
+        <button class="linklike js-about">${t("menu.about")}</button>
+        <button class="linklike js-privacy">${t("menu.privacy")}</button>
         <button class="linklike" type="button" data-info-nav="accessibility">${t("footer.accessibility")}</button>
-        <button class="linklike js-about">About &amp; how we verify</button>
-        <button class="linklike js-support">Support AbilityFinder</button>
-        <button class="linklike js-updates">Data updates</button>
-        <button class="linklike" type="button" data-info-nav="impact">${t("footer.impact")}</button>
-        <button class="linklike" type="button" data-info-nav="professionals">${t("footer.professionals")}</button>
-        <button class="linklike" type="button" data-info-nav="grants">${t("footer.grants")}</button>
-        <button class="linklike" type="button" data-info-nav="organizations">${t("footer.organizations")}</button>
-        <button class="linklike js-browse">${t("menu.browse")}</button>
+        <button class="linklike js-support">${t("menu.support")}</button>
         <span class="sf-note">${t("l2.eyebrow")} · Each guide shows when it was last checked · Not government-affiliated</span>
       </div>
     </footer>

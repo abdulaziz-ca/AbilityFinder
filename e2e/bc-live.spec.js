@@ -1,5 +1,6 @@
 const { test, expect } = require("@playwright/test");
 const { settleWizardCard } = require("./wizard-helpers");
+const { menuGo } = require("./app-ready");
 
 const ALBERTA_PROGRAM = /AISH|Alberta Adult Health|Alberta Child Health|AADL|Persons with Developmental Disabilities|Family Support for Children with Disabilities|Disability Related Employment Supports/i;
 
@@ -307,11 +308,11 @@ test("BC child journey reaches child disability programs", async ({ page }) => {
 
 test("BC directories show BC resources and keep Alberta entries out", async ({ page }) => {
   await completeBcWizard(page);
-  await page.locator('[data-info-nav="grants"]').last().click();
+  await menuGo(page, "grants");
   await expect(page.locator('[data-grant-id="variety-bc"]')).toBeVisible();
   await expect(page.locator('[data-grant-id="cp-cares"]')).toHaveCount(0);
   await page.locator("[data-grants-back]").first().click();
-  await page.locator('[data-info-nav="organizations"]').click();
+  await menuGo(page, "organizations");
   await expect(page.locator('[data-org-id="dabc"]')).toBeVisible();
   await expect(page.locator('[data-org-id="vad"]')).toHaveCount(0);
   await page.locator("[data-orgs-back]").first().click();
@@ -502,7 +503,7 @@ test("browse filters distinguish BC provincial and local programs", async ({ pag
 });
 
 test("impact page includes both provinces and all listed municipalities", async ({ page }) => {
-  await page.locator('[data-info-nav="impact"]').click();
+  await menuGo(page, "impact");
   await expect(page.locator(".impact-page")).toBeVisible();
   const expectedMunicipalities = await page.evaluate(() => localProgramAreas().length);
   const municipalityMetric = page.locator(".impact-metric", { hasText: "municipalities with local programs" });

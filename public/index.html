@@ -52,19 +52,30 @@
             <nav class="header-menu-panel" id="headerMenuPanel" aria-label="Main navigation" hidden>
               <button class="header-menu-item menu-item primary" type="button" data-nav="start" data-i18n="menu.find">Find my benefits</button>
               <button class="header-menu-item menu-item" type="button" data-nav="applications" data-i18n="menu.applications">My applications</button>
-              <button class="header-menu-item menu-item" type="button" data-nav="browse" data-i18n="menu.browse">Browse benefits in our catalog</button>
-              <button class="header-menu-item menu-item" type="button" data-nav="grants" data-i18n="menu.grants">Grants &amp; funds</button>
-              <button class="header-menu-item menu-item" type="button" data-nav="appeals" data-i18n="menu.appeals">If a program says no</button>
-              <button class="header-menu-item menu-item" type="button" data-nav="payments" data-i18n="menu.payments">If a payment is late or wrong</button>
-              <button class="header-menu-item menu-item" type="button" data-nav="moving" data-i18n="menu.moving">Moving provinces</button>
-              <button class="header-menu-item menu-item" type="button" data-nav="helping" data-i18n="menu.helping">Helping someone apply</button>
-              <button class="header-menu-item menu-item" type="button" data-nav="organizations" data-i18n="menu.organizations">Organizations</button>
-              <button class="header-menu-item menu-item" type="button" data-nav="about" data-i18n="menu.about">About &amp; how we verify</button>
-              <button class="header-menu-item menu-item" type="button" data-nav="coverage">What we don’t cover yet</button>
-              <button class="header-menu-item menu-item" type="button" data-nav="support" data-i18n="menu.support">Support AbilityFinder</button>
-              <button class="header-menu-item menu-item" type="button" data-nav="updates" data-i18n="menu.updates">Data updates</button>
-              <button class="header-menu-item menu-item" type="button" data-nav="privacy" data-i18n="menu.privacy">Privacy &amp; disclaimer</button>
-              <button class="header-menu-item menu-item" type="button" data-nav="professionals" data-i18n="menu.professionals">For professionals</button>
+              <button class="menu-group-btn" type="button" aria-expanded="false" aria-controls="menuGroup-find"><span><b data-i18n="menu.g.find">Find programs</b><small data-i18n="menu.g.findP">Benefits, grants and funds</small></span><svg class="menu-chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 6 8 10.5 12.5 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+              <div class="menu-group" id="menuGroup-find" role="group" aria-label="Find programs" data-i18n-label="menu.g.find" hidden>
+                <button class="header-menu-item menu-item" type="button" data-nav="browse" data-i18n="menu.browse">Browse benefits in our catalog</button>
+                <button class="header-menu-item menu-item" type="button" data-nav="grants" data-i18n="menu.grants">Grants &amp; funds</button>
+                <button class="header-menu-item menu-item" type="button" data-nav="coverage" data-i18n="menu.coverage">What we don’t cover yet</button>
+              </div>
+              <button class="menu-group-btn" type="button" aria-expanded="false" aria-controls="menuGroup-help"><span><b data-i18n="menu.g.help">Get help</b><small data-i18n="menu.g.helpP">Refusals, payments, moving, helping someone</small></span><svg class="menu-chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 6 8 10.5 12.5 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+              <div class="menu-group" id="menuGroup-help" role="group" aria-label="Get help" data-i18n-label="menu.g.help" hidden>
+                <button class="header-menu-item menu-item" type="button" data-nav="appeals" data-i18n="menu.appeals">If a program says no</button>
+                <button class="header-menu-item menu-item" type="button" data-nav="payments" data-i18n="menu.payments">If a payment is late or wrong</button>
+                <button class="header-menu-item menu-item" type="button" data-nav="moving" data-i18n="menu.moving">Moving provinces</button>
+                <button class="header-menu-item menu-item" type="button" data-nav="helping" data-i18n="menu.helping">Helping someone apply</button>
+                <button class="header-menu-item menu-item" type="button" data-nav="organizations" data-i18n="footer.organizations">Organizations that can help</button>
+              </div>
+              <button class="menu-group-btn" type="button" aria-expanded="false" aria-controls="menuGroup-about"><span><b data-i18n="menu.g.about">About this site</b><small data-i18n="menu.g.aboutP">How we check facts, privacy, your backup</small></span><svg class="menu-chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 6 8 10.5 12.5 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+              <div class="menu-group" id="menuGroup-about" role="group" aria-label="About this site" data-i18n-label="menu.g.about" hidden>
+                <button class="header-menu-item menu-item" type="button" data-nav="about" data-i18n="menu.about">About &amp; how we verify</button>
+                <button class="header-menu-item menu-item" type="button" data-nav="updates" data-i18n="menu.updates">Data updates</button>
+                <button class="header-menu-item menu-item" type="button" data-nav="impact" data-i18n="footer.impact">Impact &amp; coverage</button>
+                <button class="header-menu-item menu-item" type="button" data-nav="backup" data-i18n="backup.link">Back up or move</button>
+                <button class="header-menu-item menu-item" type="button" data-nav="privacy" data-i18n="menu.privacy">Privacy &amp; disclaimer</button>
+                <button class="header-menu-item menu-item" type="button" data-nav="support" data-i18n="menu.support">Support AbilityFinder</button>
+                <button class="header-menu-item menu-item" type="button" data-nav="professionals" data-i18n="menu.professionals">For professionals</button>
+              </div>
             </nav>
           </div>
         </div>
@@ -86,7 +97,6 @@
           <span class="brand-name">AbilityFinder</span>
         </a>
         <div class="nav-right">
-          <span class="nav-tag" id="navTag">Canada</span>
           <button class="theme-toggle" id="themeToggle" aria-label="Toggle light or dark theme" title="Toggle theme">
             <span class="tt-track">
               <span class="tt-icons">

@@ -1,6 +1,6 @@
 "use strict";
 const { test, expect } = require("@playwright/test");
-const { gotoReady } = require("./app-ready");
+const { gotoReady, menuGo } = require("./app-ready");
 
 const noOverflow = async page => expect(await page.evaluate(() =>
   document.documentElement.scrollWidth <= document.documentElement.clientWidth)).toBe(true);
@@ -13,8 +13,7 @@ test("menu opens the guide; a pick shows one answer and saves nothing", async ({
   await gotoReady(page);
   expect(await page.evaluate(() => typeof AbilityFinderHelping)).toBe("undefined");
   await page.evaluate(() => { answers.province = "BC"; });
-  await page.locator("#headerMenuToggle").click();
-  await page.locator('[data-nav="helping"]').click();
+  await menuGo(page, "helping");
   await expect(page.locator(".topic-page h1")).toHaveText("Applying for someone else");
   await expect(page.getByLabel("Their province")).toHaveValue("BC");
   const result = page.locator("[data-helping-result]");

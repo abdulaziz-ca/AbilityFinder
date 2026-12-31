@@ -1,7 +1,7 @@
 "use strict";
 const { test, expect } = require("@playwright/test");
 const fs = require("node:fs/promises");
-const { gotoReady } = require("./app-ready");
+const { gotoReady, menuGo } = require("./app-ready");
 const phrase = "north apple été river";
 const file = buffer => ({ name: "local.json", mimeType: "application/json", buffer });
 const snapshot = page => page.evaluate(async () => ({ live: persistentState(), db: await AbilityFinderDB.loadState(), revision: AbilityFinderDB._knownRevision }));
@@ -16,7 +16,7 @@ async function seed(page) {
     document.documentElement.dataset.theme = "light";
     setState("applications");
   });
-  await page.locator('[data-info-nav="backup"]').click();
+  await menuGo(page, "backup");
 }
 async function download(page, protectedFile = true) {
   if (protectedFile) {
@@ -74,7 +74,7 @@ test("protected download moves to a clean browser; consent stays behind; no uplo
     context.on("request", record);
     const other = await context.newPage();
     await gotoReady(other);
-    await other.locator('.site-footer [data-info-nav="backup"]').click();
+    await menuGo(other, "backup");
     await expect(other.locator("#saveFile")).toHaveCount(0);
     await expect(other.locator("#openPass")).toBeHidden();
     await other.setInputFiles("#backupFile", file(buffer));

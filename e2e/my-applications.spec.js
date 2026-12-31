@@ -1,18 +1,16 @@
 "use strict";
 const { test, expect } = require("@playwright/test");
-const { gotoReady } = require("./app-ready");
+const { gotoReady, menuGo } = require("./app-ready");
 
 const at = (page, iso = "2026-12-28T12:00:00") => page.clock.setFixedTime(new Date(iso));
 const openMenuItem = async (page) => {
-  await page.locator("#headerMenuToggle").click();
-  await page.locator('[data-nav="applications"]').click();
+  await menuGo(page, "applications");
 };
 // Wait for the write itself: saving is asynchronous and a reload can overtake it.
 const savedLog = (page, id) => expect.poll(() => page.evaluate(async (x) =>
   ((await AbilityFinderDB.loadState({})).progressLog?.[x] || []).map((e) => e.stage), id));
 async function trackFromCatalog(page, query, id, stage) {
-  await page.locator("#headerMenuToggle").click();
-  await page.locator('[data-nav="browse"]').click();
+  await menuGo(page, "browse");
   await page.locator("#browseInput").fill(query);
   await page.locator(`#browseResults .js-detail[data-id="${id}"]`).click();
   await page.locator(".side-track [data-track]").selectOption(stage);

@@ -14,7 +14,6 @@ test("a guide starts dark in design v2 when nothing is saved, and honours a save
   await page.evaluate(() => window.AbilityFinderDB.saveState({ schemaVersion: 2, answers: {}, view: "landing", progress: {}, ui: { theme: "light" } }));
   await page.reload();
   await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
-  await expect(page.locator(".nav-tag")).toHaveText("Canada");
   await context.close();
 });
 

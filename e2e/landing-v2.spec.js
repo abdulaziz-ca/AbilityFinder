@@ -10,7 +10,6 @@ test("catalog explorer filters by province and topic and opens a guide that retu
   await gotoReady(page);
   const explorer = page.locator(".v2-explore");
   await expect(page.locator(".eyebrow").first()).toHaveText(/Canada-wide/);
-  await expect(page.locator(".nav-tag")).toHaveText("Canada");
   await expect(explorer.locator(".v2-ex-item")).toHaveCount(5);
   const federal = Number(await page.locator("#v2ex-n").getAttribute("data-n"));
 
@@ -212,7 +211,7 @@ test("help topic and partner overview render with the v2 layout", async ({ page 
 });
 
 // The browser session in the comparison: a fictional search played on one clock.
-// The left window only: the AbilityFinder window beside it is read by goodState.
+// The left window only: the plan beside it is read by planState.
 const demoState = (page) => page.locator(".v2-cmp").evaluate((cmp) => { const demo = cmp.querySelector(".v2-cmp-pane.bad"); return {
   scene: cmp.dataset.scene,
   step: cmp.dataset.step,
@@ -333,7 +332,7 @@ test("print holds the transition pointer, search presses a visible suggestion an
   expect(frames.stable).toBe(true);
 });
 
-// The AbilityFinder window beside it, and one window per tab in the two sections below.
+// One window per tab in the two sections below the comparison.
 const windowState = (loc) => loc.evaluate((root) => { const win = root.matches(".bx-win") ? root : root.querySelector(".bx-win"); return {
   scene: win.dataset.scene,
   tabs: [...win.querySelectorAll(".bx-tab")].filter((el) => el.getClientRects().length).length,
@@ -341,36 +340,43 @@ const windowState = (loc) => loc.evaluate((root) => { const win = root.matches("
   pointer: win.querySelector(".bx-ptr").style.transform,
   classes: [...win.querySelectorAll(".bx-body *")].map((el) => el.getAttribute("class")).join(),
 }; });
-const goodState = (page) => windowState(page.locator(".v2-cmp-pane.good"));
 const STAGES = [["v2how", 3], ["v2feat", 4]];
+// The AbilityFinder side is a plan, not a window: which parts have arrived, and its size.
+const planState = (page) => page.locator(".v2-cmp-pane.good").evaluate((pane) => ({
+  steps: pane.querySelectorAll(".pl-step.in").length,
+  ready: pane.querySelectorAll(".pl-ready li.in").length,
+  end: pane.querySelector(".v2-cmp-end").classList.contains("in"),
+  height: Math.round(pane.getBoundingClientRect().height),
+}));
 
-test("the AbilityFinder window keeps one tab and its height, opens the guide and ends on the list", async ({ page }) => {
-  test.slow();
+test("the AbilityFinder side writes one plan, step by step, and never looks like the browser beside it", async ({ page }) => {
   await page.clock.install();
   await gotoReady(page);
   await showDemo(page);
-  // Installed clocks also follow real time; on a slow machine a whole scene could pass between two samples.
-  await page.clock.pauseAt(await page.evaluate(() => Date.now()) + 1000);
+  await expect(page.locator(".v2-cmp-pane.good .bx-win")).toHaveCount(0);
+  await expect(page.locator(".v2-cmp-pane.good .pl-step b")).toHaveText(["Disability Tax Credit", "Ontario Disability Support Program", "Canada Disability Benefit"]);
+  await page.clock.pauseAt(await page.evaluate(() => Date.now()) + 300);
   const seen = [];
   await expect.poll(async () => {
     await page.clock.runFor(450);
-    const { step } = await demoState(page);
-    seen.push(await goodState(page));
-    return step;
-  }, { timeout: 90_000, intervals: [20] }).toBe("4");
-  expect([...new Set(seen.map((s) => s.scene))]).toEqual(["af-home", "af-where", "af-age", "af-work", "af-list", "af-guide", "af-back"]);
-  expect(new Set(seen.map((s) => s.tabs))).toEqual(new Set([1]));
+    const now = await planState(page);
+    seen.push(now);
+    return now.end;
+  }, { timeout: 60_000, intervals: [20] }).toBe(true);
+  expect([...new Set(seen.map((s) => s.steps))]).toEqual(expect.arrayContaining([1, 2, 3]));
+  for (let i = 1; i < seen.length; i++) expect(seen[i].steps).toBeGreaterThanOrEqual(seen[i - 1].steps);
+  expect(seen.at(-1)).toMatchObject({ steps: 3, ready: 3 });
   expect(new Set(seen.map((s) => s.height)).size).toBe(1);
 });
 
 test("one Pause holds both sides of the comparison", async ({ page }) => {
   await gotoReady(page);
   await showDemo(page);
-  await expect.poll(async () => (await goodState(page)).scene, { timeout: 20_000 }).toBe("af-where");
+  await expect.poll(async () => (await planState(page)).steps, { timeout: 20_000 }).toBe(1);
   await page.locator(".v2-compare .v2-pause").click();
-  const held = [await demoState(page), await goodState(page)];
-  await page.waitForTimeout(1000);
-  expect([await demoState(page), await goodState(page)]).toEqual(held);
+  const held = [await demoState(page), await planState(page)];
+  await page.waitForTimeout(2500);
+  expect([await demoState(page), await planState(page)]).toEqual(held);
 });
 
 for (const [id, count] of STAGES) {
@@ -417,8 +423,7 @@ test("the next tab opens only after the scene is over, and waits while the secti
 test("without motion every tab shows its finished frame and nothing runs", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await gotoReady(page);
-  expect((await goodState(page)).scene).toBe("af-back");
-  await expect(page.locator(".v2-cmp-pane.good .bx-row.in")).toHaveCount(3);
+  expect(await planState(page)).toMatchObject({ steps: 3, ready: 3, end: true });
   const done = { v2how: [".bx-prog.on", ".bx-row.open", ".bx-tab.on >> text=Official page"], v2feat: [".bx-row.open", ".bx-toast.on", ".js-ready >> text=5 of 5 ready", ".bx-row.open"] };
   for (const [id, count] of STAGES) {
     await expect(page.locator(".v2-feat", { has: page.locator(`#${id}tab0`) }).locator(".v2-pause")).toBeHidden();
@@ -436,7 +441,7 @@ test("without motion every tab shows its finished frame and nothing runs", async
 test("the demos hold nothing focusable, each panel says what it shows, and Read Aloud skips the windows", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await gotoReady(page);
-  await expect(page.locator(".bx-win")).toHaveCount(9);
+  await expect(page.locator(".bx-win")).toHaveCount(8);
   await expect(page.locator(".bx-win:not([aria-hidden='true'])")).toHaveCount(0);
   await expect(page.locator(".bx-win :is(a, button, input, select, textarea, summary, [href], [tabindex], [contenteditable])")).toHaveCount(0);
   const said = await page.locator('.v2-stage [role="tabpanel"] > .sr-only').allTextContents();

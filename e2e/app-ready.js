@@ -38,4 +38,12 @@ async function gotoReadyAllPrograms(page, path = "/") {
   await loadAllPrograms(page);
 }
 
-module.exports = { waitForAppReady, gotoReady, loadAllPrograms, waitForAppReadyAllPrograms, gotoReadyAllPrograms };
+// Opens the header menu, then the section a link sits in, and follows the link.
+async function menuGo(page, nav) {
+  await page.locator("#headerMenuToggle").click();
+  const link = page.locator(`#headerMenuPanel [data-nav="${nav}"]`);
+  const section = page.locator(".menu-group-btn").and(page.locator(`[aria-controls="${await link.evaluate((el) => el.closest(".menu-group")?.id || "")}"]`));
+  if (await section.count()) await section.click();
+  await link.click();
+}
+module.exports = { menuGo, waitForAppReady, gotoReady, loadAllPrograms, waitForAppReadyAllPrograms, gotoReadyAllPrograms };

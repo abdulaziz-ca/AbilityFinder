@@ -1,0 +1,63 @@
+const { test, expect } = require("@playwright/test");
+const { gotoReady, menuGo } = require("./app-ready");
+
+const visible = (page) => page.locator("#headerMenuPanel .header-menu-item:visible").evaluateAll((els) => els.map((el) => el.dataset.nav));
+
+test("the menu opens short, shows one section at a time and forgets it when closed", async ({ page }) => {
+  await gotoReady(page);
+  const toggle = page.locator("#headerMenuToggle"), panel = page.locator("#headerMenuPanel");
+  await toggle.click();
+  expect(await visible(page)).toEqual(["start", "applications"]);
+  const sections = panel.locator(".menu-group-btn");
+  await expect(sections).toHaveCount(3);
+  const help = panel.getByRole("button", { name: /^Get help/ }), about = panel.getByRole("button", { name: /^About this site/ });
+  // Keyboard only.
+  await help.focus();
+  await page.keyboard.press("Enter");
+  await expect(help).toHaveAttribute("aria-expanded", "true");
+  await expect(page.getByRole("group", { name: "Get help" })).toBeVisible();
+  await page.keyboard.press("Tab");
+  await expect(panel.locator('[data-nav="appeals"]')).toBeFocused();
+  await about.click();
+  await expect(help).toHaveAttribute("aria-expanded", "false");
+  expect(await visible(page)).toEqual(["start", "applications", "about", "updates", "impact", "backup", "privacy", "support", "professionals"]);
+  await about.click();
+  expect(await visible(page)).toEqual(["start", "applications"]);
+  await help.click();
+  await page.keyboard.press("Escape");
+  await expect(panel).toBeHidden();
+  await expect(toggle).toBeFocused();
+  await toggle.click();
+  expect(await visible(page)).toEqual(["start", "applications"]);
+});
+
+test("every menu link opens its page, and the footer keeps four links", async ({ page }) => {
+  test.slow();
+  await gotoReady(page);
+  await expect(page.locator(".site-footer .linklike")).toHaveText(["About & how we verify", "Privacy & disclaimer", "Accessibility statement", "Support AbilityFinder"]);
+  const seen = new Set();
+  for (const nav of ["browse", "grants", "coverage", "appeals", "payments", "moving", "helping", "organizations", "about", "updates", "impact", "backup", "privacy", "support", "professionals"]) {
+    await menuGo(page, nav);
+    await expect(page.locator("#headerMenuPanel")).toBeHidden();
+    const heading = page.locator("#app h1").first();
+    await expect(heading).toBeVisible();
+    await expect.poll(async () => seen.has(await heading.textContent()), nav).toBe(false);
+    seen.add(await heading.textContent());
+  }
+});
+
+test("on a small phone the longest section fits by scrolling, in French too", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 480 });
+  await gotoReady(page);
+  await page.locator("#langBtn").click();
+  await page.locator("#headerMenuToggle").click();
+  await page.locator('[aria-controls="menuGroup-about"]').click();
+  await expect(page.getByRole("group", { name: "À propos du site" })).toBeVisible();
+  const box = await page.locator("#headerMenuPanel").evaluate((el) => ({ bottom: el.getBoundingClientRect().bottom, wide: el.scrollWidth - el.clientWidth, page: document.documentElement.scrollWidth }));
+  expect(box.bottom).toBeLessThanOrEqual(480);
+  expect(box.wide).toBeLessThanOrEqual(0);
+  expect(box.page).toBeLessThanOrEqual(320);
+  const last = page.locator('#headerMenuPanel [data-nav="professionals"]');
+  await last.scrollIntoViewIfNeeded();
+  await expect(last).toBeInViewport();
+});

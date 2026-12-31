@@ -178,7 +178,6 @@ const assetQuery = (/\?v=[^"]+$/.exec(styleHref) || [""])[0];
 // Short scope label for the header tag, e.g. "Alberta + BC + Ontario".
 // Same short form as the app header (_SCOPE_ABBR): ten full province names overflow the nav.
 // The guides say "Canada" like the app header; the province list crowded the bar (owner, 2026-10-21).
-const scopeTag = "Canada";
 
 // Non-breaking spaces stay: French typography uses them before ":" and "$".
 const clean = (value) => String(value ?? "").replace(/[^\S\u00a0\u202f]+/g, " ").trim();
@@ -347,7 +346,6 @@ function header(L = GUIDE_LABELS.en) {
       <div class="nav-inner">
         <a class="brand" href="https://abilityfinder.ca/" aria-label="${L.home}"><span class="brand-name">AbilityFinder</span></a>
         <div class="nav-right">
-          <span class="nav-tag">${scopeTag}</span>
           <a class="guide-link" href="https://abilityfinder.ca/">${L.find}</a>
           <a class="guide-link" href="https://abilityfinder.ca/guides/">${L.guides}</a>
         </div>

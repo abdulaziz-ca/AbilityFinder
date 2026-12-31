@@ -1,6 +1,6 @@
 "use strict";
 const { test, expect } = require("@playwright/test");
-const { gotoReady } = require("./app-ready");
+const { gotoReady, menuGo } = require("./app-ready");
 
 const noOverflow = async page => expect(await page.evaluate(() =>
   document.documentElement.scrollWidth <= document.documentElement.clientWidth)).toBe(true);
@@ -10,8 +10,7 @@ test("menu loads payment help on demand, puts the province first, and reflows op
   await gotoReady(page);
   expect(await page.evaluate(() => typeof AbilityFinderPayments)).toBe("undefined");
   await page.evaluate(() => { answers.province = "AB"; });
-  await page.locator("#headerMenuToggle").click();
-  await page.locator('[data-nav="payments"]').click();
+  await menuGo(page, "payments");
   await expect(page.locator(".topic-page h1")).toHaveText("If a payment is late or wrong");
   await expect(page.locator(".topic-region").first()).toHaveId("topic-ab");
   await expect(page.locator(".topic-region-body[open]")).toHaveCount(1);

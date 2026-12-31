@@ -1,6 +1,6 @@
 "use strict";
 const { test, expect } = require("@playwright/test");
-const { gotoReady } = require("./app-ready");
+const { gotoReady, menuGo } = require("./app-ready");
 
 const noOverflow = async page => expect(await page.evaluate(() =>
   document.documentElement.scrollWidth <= document.documentElement.clientWidth)).toBe(true);
@@ -10,8 +10,7 @@ test("menu loads appeals on demand, puts the province first, and reflows open de
   await gotoReady(page);
   expect(await page.evaluate(() => typeof AbilityFinderAppeals)).toBe("undefined");
   await page.evaluate(() => { answers.province = "NS"; });
-  await page.locator("#headerMenuToggle").click();
-  await page.locator('[data-nav="appeals"]').click();
+  await menuGo(page, "appeals");
   await expect(page.locator(".topic-page h1")).toHaveText("If a program says no");
   await expect(page.locator("#topic-dtc")).toBeVisible();
   await expect(page.locator(".topic-region").first()).toHaveId("topic-ns");

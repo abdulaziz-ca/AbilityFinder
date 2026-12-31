@@ -1,7 +1,7 @@
 "use strict";
 const { test, expect } = require("@playwright/test");
 const AxeSource = require("node:fs");
-const { gotoReady } = require("./app-ready");
+const { gotoReady, menuGo } = require("./app-ready");
 
 const noOverflow = async page => expect(await page.evaluate(() =>
   document.documentElement.scrollWidth <= document.documentElement.clientWidth)).toBe(true);
@@ -14,8 +14,7 @@ test("menu opens the guide; a pick shows one plan and saves nothing", async ({ p
   await gotoReady(page);
   expect(await page.evaluate(() => typeof AbilityFinderMoving)).toBe("undefined");
   await page.evaluate(() => { answers.province = "AB"; });
-  await page.locator("#headerMenuToggle").click();
-  await page.locator('[data-nav="moving"]').click();
+  await menuGo(page, "moving");
   await expect(page.locator(".topic-page h1")).toHaveText("Moving to another province");
   await expect(page.getByLabel("I’m leaving")).toHaveValue("AB");
   const before = await page.evaluate(() => [JSON.stringify(answers), location.href, localStorage.length, JSON.stringify(history.state)]);
