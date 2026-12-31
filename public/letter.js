@@ -60,10 +60,12 @@
     const cfg = options(route, "en");
     return [...personal.filter(key => key !== "dob"), ...common, ...cfg.needs, ...(cfg.noLate ? [] : ["delay"])];
   }
-  const fieldKey = (route, key) => personal.includes(key) ? key : `${route.key}.${key}`;
+  const shared = ["name", "address", "phone", "email"];
+  const fieldKey = (route, key, id = route.ids[0]) => shared.includes(key) ? key : `case.${id}.${key}`;
+  const tribunalKey = (id, field, doc) => shared.includes(field) ? field : `paper.${id}.${doc === "notes" ? "private." : ""}${field}`;
   // Tribunal page fields (tribunal.js). Listed here so this page never drops them.
   const tribunalFields = ["doc", "file", "decision", "received", "decided", "r1", "r2", "r3", "r4", "r5", "daily", "asking", "sending", "facts",
-    "docs", "shows", "copyTo", "delay", "stopped", "helpFrom", "grounds", "confirmLimit", "hearing", "why", "dates", "agree", "told",
+    "self", "person", "relationship", "docs", "notesDocs", "shows", "copyTo", "copySent", "moveCopyTo", "moveCopySent", "informal", "delay", "stopped", "helpFrom", "grounds", "confirmLimit", "hearing", "why", "dates", "agree", "told",
     "interpreter", "interpreterLang", "sign", "signLang", "captions", "wheelchair", "breaks", "remote", "support", "other", "accDetail",
     "repName", "repRel", "repContact", "repCan", "badDay", "missed", "questions"];
   const dateText = (iso, lang) => new Date(`${iso}T12:00:00`).toLocaleDateString(`${lang}-CA`, { dateStyle: "long" });
@@ -71,20 +73,39 @@
   function readDraft(raw) {
     const fields = {};
     if (raw?.v !== 1 || !raw.fields || typeof raw.fields !== "object") return { v: 1, fields, lang: "" };
+    const read = key => {
+      if (typeof raw.fields[key] === "string") fields[key] = raw.fields[key].slice(0, 5000);
+    };
     for (const route of appeals.routes.filter(r => r.kind)) {
+      // Never assign ambiguous route drafts or old private notes to a new paper.
       for (const field of fieldsFor(route)) {
-        const key = fieldKey(route, field);
-        if (typeof raw.fields[key] === "string") fields[key] = raw.fields[key].slice(0, 5000);
+        const legacy = `${route.key}.${field}`;
+        read(legacy);
+        for (const id of route.ids) {
+          const key = fieldKey(route, field, id);
+          read(key);
+          if (route.ids.length === 1 && fields[legacy] && !shared.includes(field)) fields[key] ??= fields[legacy];
+        }
       }
-    }
-    for (const key of new Set(appeals.routes.filter(r => r.kind).map(r => r.key))) for (const field of tribunalFields) {
-      const name = `tribunal.${key}.${field}`;
-      if (typeof raw.fields[name] === "string") fields[name] = raw.fields[name].slice(0, 5000);
+      for (const id of route.ids) for (const field of tribunalFields) {
+        read(tribunalKey(id, field));
+        read(tribunalKey(id, field, "notes"));
+      }
+      // Papers saved before private notes had their own place. Anything the notes page also
+      // used could be private, so it returns there only; the old checkbox meant something else.
+      for (const field of tribunalFields.filter(f => f !== "confirmLimit")) {
+        const old = `tribunal.${route.key}.${field}`;
+        read(old);
+        if (route.ids.length > 1 || !fields[old]) continue;
+        const notesOnly = ["self", "person", "relationship", "decision", "r1", "r2", "r3", "r4", "r5", "facts", "badDay", "missed", "asking", "questions"].includes(field);
+        if (field === "docs") fields[tribunalKey(route.ids[0], "notesDocs", "notes")] ??= fields[old];
+        else fields[tribunalKey(route.ids[0], field, notesOnly ? "notes" : "")] ??= fields[old];
+      }
     }
     return { v: 1, fields, lang: ["fr", "en"].includes(raw.lang) ? raw.lang : "" };
   }
-  function values(route, draft) {
-    return Object.fromEntries(fieldsFor(route).map(key => [key, draft.fields[fieldKey(route, key)] || ""]));
+  function values(route, draft, id) {
+    return Object.fromEntries(fieldsFor(route).map(key => [key, draft.fields[fieldKey(route, key, id)] || ""]));
   }
   const language = (route, site, draft) => draft.lang || (route.region === "QC" || site === "fr" && ["FED", "NB"].includes(route.region) ? "fr" : "en");
 
@@ -151,5 +172,5 @@
       attach ? line(say("Attached to", "Pièce jointe au formulaire"), cfg.form) : say("Sincerely,", "Salutations distinguées,"), sign].filter(Boolean).join("\n\n");
     return { text, missing };
   }
-  return { pick, personal, dateText, lines, tribunalFields, options, programName, fieldsFor, fieldKey, readDraft, values, language, build };
+  return { pick, personal, tribunalKey, dateText, lines, tribunalFields, options, programName, fieldsFor, fieldKey, readDraft, values, language, build };
 });

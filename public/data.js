@@ -918,7 +918,7 @@ const BENEFIT_DATES = {
    official: a lead time or notice the program publishes, if any. Record language applies. */
 const ON_RENEWAL_SOURCE = "https://www.ontario.ca/page/get-accessible-parking-permit";
 const BENEFIT_RENEWALS = {
-  "dtc": { kind: "own-year", ask: "Last year shown on your notice of determination",
+  "dtc": { hint: "With an expiry date, re-apply by the end of that period, or earlier if the CRA asks.", kind: "own-year", ask: "Last year shown on your notice of determination",
     steps: [
       "No expiry date on your notice? You do not need to apply again unless the CRA asks.",
       "With an expiry date, re-apply at the end of that period, or earlier if the CRA asks.",
@@ -926,14 +926,14 @@ const BENEFIT_RENEWALS = {
     ],
     official: "The CRA says it tells you one year ahead, and again in the year it expires, on your notice of assessment. You may re-apply at any time in the year.",
     source: "https://www.canada.ca/en/revenue-agency/services/tax/individuals/segments/tax-credits-deductions-persons-disabilities/disability-tax-credit/cra-decision-dtc.html", verified: "2026-12" },
-  "cdb-adult": { kind: "yearly", month: 4, day: 30, ask: "Yearly date: April 30, for your tax return",
+  "cdb-adult": { hint: "File your tax return by April 30. If payments pause for more than 24 months, you must reapply.", kind: "yearly", month: 4, day: 30, ask: "Yearly date: April 30, for your tax return",
     steps: [
       "File your tax return by April 30. Your spouse or common-law partner files too, if you have one.",
       "Your eligibility is reviewed every year. You do not have to reapply.",
       "Payments paused for more than 24 months? You will need to reapply.",
     ],
     source: "https://www.canada.ca/en/services/benefits/disability/canada-disability-benefit/payments.html", verified: "2026-12" },
-  "rdsp": { kind: "yearly", month: 12, day: 31, ask: "Yearly date: December 31, the end of the calendar year",
+  "rdsp": { hint: "Contributions by December 31 count for that year. Your financial institution may have an earlier cut-off.", kind: "yearly", month: 12, day: 31, ask: "Yearly date: December 31, the end of the calendar year",
     steps: [
       "Contributions made by December 31 count toward that year’s grant, if you can get one.",
       "Ask your financial institution about its own cut-off date. It is not published.",
@@ -941,7 +941,7 @@ const BENEFIT_RENEWALS = {
       "File tax returns for the past two years and every year after.",
     ],
     source: "https://www.canada.ca/en/employment-social-development/programs/disability/savings/how-much.html", verified: "2026-12" },
-  "odsp": { kind: "own-date", ask: "Date on your medical review letter or package. Leave empty if you have neither.",
+  "odsp": { hint: "Medical review: you have 90 days to send the forms. You can ask for more time.", kind: "own-date", ask: "Date on your medical review letter or package. Leave empty if you have neither.",
     steps: [
       "A medical review date is set when your condition may improve over time.",
       "When it is time, you are told and sent a Medical Review Package.",
@@ -962,7 +962,7 @@ const BENEFIT_RENEWALS = {
       "Income is updated at least once a year, or monthly if you have job income. Alberta may ask for a review at any time.",
     ],
     source: "https://manuals.alberta.ca/dia-policy-manual/aish-adap-program-policy/income/income-reporting/", verified: "2026-12" },
-  "on-parking-permit": { kind: "own-date", ask: "Expiry date printed on your permit",
+  "on-parking-permit": { hint: "Permits last up to 5 years. A temporary permit lasts up to 12 months.", kind: "own-date", ask: "Expiry date printed on your permit",
     steps: [
       "Permanent permit: valid 5 years. You can renew without being re-certified.",
       "Subject-to-change permit: valid 5 years. A healthcare practitioner must re-certify you to renew.",
@@ -977,7 +977,7 @@ const BENEFIT_RENEWALS = {
       "Already expired? You can renew it at a registry agent.",
     ],
     source: "https://www.alberta.ca/renew-parking-placard-disabilities", verified: "2026-12" },
-  "sparc-parking-permit": { kind: "own-date", ask: "Expiry date on your permit. If it shows only a month, choose the first day of that month.",
+  "sparc-parking-permit": { hint: "If a permanent permit expired more than 24 months ago, you must reapply.", kind: "own-date", ask: "Expiry date on your permit. If it shows only a month, choose the first day of that month.",
     steps: [
       "Permanent permit: you can renew as early as 5 weeks before it expires.",
       "Temporary or conditional permit: reapply and be assessed by a medical physician.",
@@ -985,7 +985,7 @@ const BENEFIT_RENEWALS = {
     ],
     official: "SPARC BC says it mails a renewal form one month before a permanent permit expires.",
     source: "https://www.sparc.bc.ca/parking-permits/frequently-asked-questions/", verified: "2026-12" },
-  "sk-accessible-parking": { kind: "own-date", ask: "Expiry date on your permit",
+  "sk-accessible-parking": { hint: "A completed professional form must reach SaskAbilities within 3 months.", kind: "own-date", ask: "Expiry date on your permit",
     steps: [
       "Short-term or long-term permit: reapply, with the form completed by your healthcare professional.",
       "Permanent permit: fill in Section 1 only. You do not resubmit medical information.",
@@ -993,13 +993,13 @@ const BENEFIT_RENEWALS = {
     ],
     official: "SaskAbilities says it sends reminders to permanent permit holders when it is time to renew.",
     source: "https://www.saskabilities.ca/services/independent-living/accessible-parking/", verified: "2026-12" },
-  "saskatoon-accessible-parking-permit-subsidy": { kind: "yearly", month: 10, day: 31, ask: "Yearly date: the permit ends October 31",
+  "saskatoon-accessible-parking-permit-subsidy": { hint: "Permits expire every year at the end of October.", kind: "yearly", month: 10, day: 31, ask: "Yearly date: the permit ends October 31",
     steps: [
       "Permits expire every year at the end of October.",
       "New permits are on sale from the beginning of October.",
     ],
     source: "https://www.saskatoon.ca/moving-around/parking/parking-programs-permits/parking-people-disability/accessible-parking-permit", verified: "2026-12" },
-  "mb-accessible-parking": { kind: "own-date", ask: "Month printed on your permit. Choose the last day of that month.",
+  "mb-accessible-parking": { hint: "The permit expires at the end of the month printed on it.", kind: "own-date", ask: "Month printed on your permit. Choose the last day of that month.",
     steps: [
       "The permit expires at the end of the month printed on it.",
       "Permanent permit: you renew without seeing a healthcare provider.",
@@ -1024,7 +1024,7 @@ const BENEFIT_RENEWALS = {
       "Le document de la SAAQ ne décrit pas le renouvellement. Communiquez avec la SAAQ.",
     ],
     source: "https://saaq.gouv.qc.ca/blob/saaq/documents/publications/vignette-stationnement-handicapees.pdf", verified: "2026-12" },
-  "ns-accessible-parking": { kind: "none",
+  "ns-accessible-parking": { hint: "A temporary certification covers six months at most.", kind: "none",
     steps: [
       "How long a permit lasts is not published. Confirm with the program.",
       "The application form has a renewal section for permanent permits.",

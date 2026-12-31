@@ -124,3 +124,27 @@ test("steps keep the conditions that change what someone should do", () => {
   assert.match(byId["on-ontario-works"].help.join(" "), /after 5 p\.m\./);
   assert.match(byId["qc-solidarite-sociale"].payments, /10 jours ouvrables, elle est rétablie/);
 });
+
+test("the closed row shows the deadline, the cutoff and the limits", () => {
+  const A = require("../public/appeals.js");
+  const hint = key => A.deadlineHint(A.routes.find(r => r.key === key));
+  for (const r of A.routes.filter(x => x.published)) assert.ok(A.deadlineHint(r), r.key);
+  assert.match(hint("odsp"), /30 days.*after 5 p\.m\..*1 year after review/);
+  for (const r of A.routes.filter(x => x.published)) assert.ok(A.deadlineHint(r).length <= 240, r.key);
+  assert.match(hint("said"), /right away.*15 days.*30 days/);
+  assert.match(hint("nl-income"), /does not accept late/);
+  const html = A.cardsHtml({ lang: "en", cards: [A.routes.find(r => r.key === "odsp")] }, x => x);
+  const summary = html.slice(html.indexOf("<summary>"), html.indexOf("</summary>"));
+  assert.match(summary, /k-more-h.*after 5 p\.m\./);
+  // Exceptions sit in the open card, not in a second closed row.
+  assert.ok(html.indexOf("What you cannot appeal") < html.indexOf('<details class="topic-more"'));
+});
+
+test("guide rows carry the deadline hint, in the app and on the static pages", () => {
+  assert.match(read("public/app.js"), /row\("denied"[^\n]+hint: [^\n]+deadlineHint\(/);
+  assert.match(read("public/app.js"), /row\("renew"[^\n]+BENEFIT_RENEWALS\[b\.id\]\.hint/);
+  const gen = read("scripts/gen-guide-pages.js");
+  assert.match(gen, /hint: appeals\.deadlineHint\(/);
+  assert.match(gen, /hint: benefitRenewals\[b\.id\]\.hint/);
+  assert.match(read("public/data.js"), /"odsp": \{ hint: "Medical review: you have 90 days/);
+});
