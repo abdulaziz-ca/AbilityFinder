@@ -18,7 +18,7 @@ test("a guide starts dark in design v2 when nothing is saved, and honours a save
 });
 
 test("a saved theme, contrast and text size apply on a guide", async ({ browser }) => {
-  const context = await browser.newContext({ colorScheme: "light" });
+  const context = await browser.newContext({ colorScheme: "light", viewport: { width: 1280, height: 800 } });
   const page = await context.newPage();
   await page.goto("/guides/aadl.html");
   await page.evaluate(() => window.AbilityFinderDB.saveState({
@@ -28,7 +28,9 @@ test("a saved theme, contrast and text size apply on a guide", async ({ browser 
   await page.reload();
   await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
   await expect(page.locator("body")).toHaveClass(/a11y-contrast/);
-  await expect.poll(() => page.evaluate(() => document.documentElement.style.fontSize)).toBe("20px");
+  await expect.poll(() => page.evaluate(() => getComputedStyle(document.documentElement).fontSize)).toBe("20px");
+  await page.setViewportSize({ width: 1728, height: 800 });
+  await expect(page.locator("html")).toHaveCSS("font-size", "22.5px");
   await context.close();
 });
 

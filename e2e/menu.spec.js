@@ -21,7 +21,7 @@ test("the menu opens short, shows one section at a time and forgets it when clos
   await expect(panel.locator('[data-nav="appeals"]')).toBeFocused();
   await about.click();
   await expect(help).toHaveAttribute("aria-expanded", "false");
-  expect(await visible(page)).toEqual(["start", "applications", "about", "updates", "impact", "backup", "privacy", "support", "professionals"]);
+  expect(await visible(page)).toEqual(["start", "applications", "about", "updates", "impact", "professionals", "support", "backup", "privacy"]);
   await about.click();
   expect(await visible(page)).toEqual(["start", "applications"]);
   await help.click();
@@ -149,7 +149,28 @@ test("the coverage page's list buttons open their pages", async ({ page }) => {
 
 test("the example plan is readable without the animation", async ({ page }) => {
   await gotoReady(page);
-  const plan = page.locator("#app .sr-only ol").first();
-  await expect(plan.locator("li")).toHaveCount(3);
-  await expect(plan).toContainText("File your taxes");
+  const text = await page.locator(".v2-compare .sr-only").first().innerText();
+  const order = ["Start today", "Disability Tax Credit", "Ontario Disability Support Program", "Apply at the same time",
+    "Once the tax credit is approved", "Canada Disability Benefit", "Needs the tax credit first", "Next step"].map((part) => text.indexOf(part));
+  expect(order.every((at) => at >= 0)).toBe(true);
+  expect(order).toEqual([...order].sort((a, b) => a - b));
+});
+
+
+test("on wide screens About groups work and data in two roomy columns", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await gotoReady(page);
+  await page.locator("#headerMenuToggle").click();
+  await page.locator('[aria-controls="menuGroup-about"]').press("Enter");
+  const work = page.getByRole("group", { name: "Our work" });
+  const data = page.getByRole("group", { name: "Your data" });
+  await expect(work.getByRole("button")).toHaveCount(5);
+  await expect(data.getByRole("button")).toHaveCount(2);
+  const [a, b] = await Promise.all([work.boundingBox(), data.boundingBox()]);
+  expect(b.x).toBeGreaterThan(a.x + a.width);
+  expect(Math.abs(a.y - b.y)).toBeLessThan(1);
+  for (const item of await work.getByRole("button").all()) {
+    expect((await item.boundingBox()).height).toBeGreaterThanOrEqual(64);
+    await expect(item.locator(".menu-icon")).toHaveCSS("width", "40px");
+  }
 });

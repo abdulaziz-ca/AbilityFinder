@@ -58,6 +58,7 @@ test("turning on less motion in the accessibility menu stops the landing demos a
   await expect(page.locator("html")).not.toHaveClass(/\bmotion\b/);
   await expect(page.locator(".v2-compare .v2-pause")).toBeHidden();
   await expect(page.locator(".v2-cmp")).toHaveAttribute("data-step", "4");
+  expect(await planState(page)).toMatchObject({ bars: 3, chips: 4, dot: 17, arrow: 1, next: true });
 });
 
 test("results overview counts match the lists and its tiles jump to their sections", async ({ page }) => {
@@ -251,9 +252,10 @@ test("pausing the search demo holds the typing, the scene and the pointer", asyn
   // The demo advances slowly on a busy runner, so allow it time to reach mid-typing.
   await expect.poll(async () => (await demoState(page)).typed[0].length, { timeout: 15_000 }).toBeGreaterThan(3);
   await page.locator(".v2-compare .v2-pause").click();
-  const held = await demoState(page);
+  const held = await demoState(page), heldPlan = await planState(page);
   await page.waitForTimeout(1200);
   expect(await demoState(page)).toEqual(held);
+  expect(await planState(page)).toEqual(heldPlan);
   await page.locator(".v2-compare .v2-pause").click();
   await showDemo(page);
   await expect.poll(async () => JSON.stringify(await demoState(page))).not.toBe(JSON.stringify(held));
@@ -351,72 +353,80 @@ const windowState = (loc) => loc.evaluate((root) => { const win = root.matches("
   classes: [...win.querySelectorAll(".bx-body *")].map((el) => el.getAttribute("class")).join(),
 }; });
 const STAGES = [["v2how", 3], ["v2feat", 4]];
-// The AbilityFinder side is a plan, not a window: which parts are highlighted, and its size.
 const planState = (page) => page.locator(".v2-cmp-pane.good").evaluate((pane) => ({
-  steps: pane.querySelectorAll(".pl-step.in").length,
-  ready: pane.querySelectorAll(".pl-ready li.in").length,
-  end: pane.querySelector(".v2-cmp-end").classList.contains("in"),
+  bars: pane.querySelectorAll(".pl-bar.in").length,
+  chips: pane.querySelectorAll(".pl-chip.in").length,
+  dot: Number(pane.querySelector(".pl-feed circle").getAttribute("cy")),
+  arrow: 1 - Number(pane.querySelector(".pl-draw").getAttribute("stroke-dashoffset")),
+  next: pane.querySelector(".pl-next").classList.contains("in"),
   height: Math.round(pane.getBoundingClientRect().height),
 }));
 
-test("the AbilityFinder side highlights a complete plan without resizing", async ({ page }) => {
+test("the roadmap highlights chips, bars and the dependency without resizing", async ({ page }) => {
   await page.clock.install();
   await gotoReady(page);
   await showDemo(page);
-  await expect(page.locator(".v2-cmp-pane.good .bx-win")).toHaveCount(0);
-  await expect(page.locator(".v2-cmp-pane.good .pl-step b")).toHaveText(["Disability Tax Credit", "Ontario Disability Support Program", "Canada Disability Benefit"]);
+  await expect(page.locator(".v2-cmp-pane.good .bx-win, .v2-plan ol")).toHaveCount(0);
+  await expect(page.locator(".pl-bar b")).toHaveText(["Disability Tax Credit", "Ontario Disability Support Program", "Canada Disability Benefit"]);
+  await expect(page.locator(".pl-chip > span")).toHaveText(["Adult", "Ontario", "Long-term disability", "Low income"]);
   await page.clock.pauseAt(await page.evaluate(() => Date.now()) + 300);
-  const seen = [];
+  const seen = [await planState(page)];
   await expect.poll(async () => {
-    await page.clock.runFor(450);
+    await page.clock.runFor(300);
     const now = await planState(page);
     seen.push(now);
-    return now.end;
+    return now.next;
   }, { timeout: 60_000, intervals: [20] }).toBe(true);
-  expect([...new Set(seen.map((s) => s.steps))]).toEqual(expect.arrayContaining([1, 2, 3]));
-  for (let i = 1; i < seen.length; i++) expect(seen[i].steps).toBeGreaterThanOrEqual(seen[i - 1].steps);
-  expect(seen.at(-1)).toMatchObject({ steps: 3, ready: 3 });
+  expect([...new Set(seen.map((s) => s.bars))]).toEqual(expect.arrayContaining([1, 2, 3]));
+  expect(seen.some((s) => s.dot > 3 && s.dot < 17)).toBe(true);
+  expect(seen.some((s) => s.arrow > 0 && s.arrow < 1)).toBe(true);
+  for (let i = 1; i < seen.length; i++) for (const key of ["bars", "chips", "dot", "arrow"]) {
+    expect(seen[i][key], key).toBeGreaterThanOrEqual(seen[i - 1][key]);
+  }
+  expect(seen.at(-1)).toMatchObject({ bars: 3, chips: 4, arrow: 1, dot: 17 });
   expect(new Set(seen.map((s) => s.height)).size).toBe(1);
 });
 
-test("the first and finished plan frames keep all text readable and align with the browser", async ({ page }) => {
+test("every roadmap frame is readable, with concurrent starts and a later bar on desktop", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
   await gotoReady(page);
   const frames = await page.locator(".v2-compare").evaluate((section) => {
     const plan = section.querySelector(".v2-plan"), browser = section.querySelector(".bx-win");
-    const text = [...section.querySelectorAll(".pl-detail > b, .pl-detail > span, .pl-when, .pl-ready li, .good .v2-cmp-end")];
-    return [0, 500, 1900, 3300, 4300, 4800, 5300, 6199, 6200].map(time => {
+    const wideArrow = plan.querySelector(".pl-curve");
+    const text = [...section.querySelectorAll(".pl-label, .pl-chip > span, .pl-detail > *, .pl-next b, .good .v2-cmp-end")];
+    const schedule = [300, 700, 1100, 1500, 2200, 2900, 3600, 4300, 5200];
+    return [0, ...schedule.flatMap(at => [at - 1, at])].map(time => {
       v2Observers.forEach(io => io.disconnect());
       v2Observers.clear();
       v2DemoResume = { paused: true, time };
       v2Demo(section);
       const p = plan.getBoundingClientRect(), b = browser.getBoundingClientRect();
+      const [credit, ontario, benefit] = [...plan.querySelectorAll(".pl-bar")].map(el => el.getBoundingClientRect());
       const visible = text.every(el => {
-        if (!el.getClientRects().length || getComputedStyle(el).visibility !== "visible") return false;
+        const r = el.getBoundingClientRect();
+        if (!r.width || !r.height || getComputedStyle(el).visibility !== "visible") return false;
+        if (r.left < p.left - 1 || r.right > p.right + 1) return false;
         for (let item = el; item !== section; item = item.parentElement) if (getComputedStyle(item).opacity !== "1") return false;
         return true;
       });
-      return [plan.dataset.reached, plan.querySelectorAll(".pl-ready li.in").length,
-        section.querySelector(".good .v2-cmp-end").classList.contains("in"),
-        plan.querySelector(".pl-progress span").textContent,
-        visible, p.top === b.top && p.bottom === b.bottom];
+      const aligned = Math.abs(p.top - b.top) < 1 && Math.abs(p.bottom - b.bottom) < 1;
+      const columns = Math.abs(credit.left - ontario.left) < 1 && Math.abs(credit.right - ontario.right) < 1 &&
+        credit.bottom <= ontario.top && ontario.bottom <= benefit.top && benefit.left > credit.right && wideArrow.getBoundingClientRect().width > 0;
+      return { active: [...plan.querySelectorAll("[data-at].in")].map(el => Number(el.dataset.at)), expected: schedule.filter(at => at <= time), visible, aligned, columns };
     });
   });
-  expect(frames).toEqual([
-    ["0", 0, false, "Step 1 of 3", true, true], ["1", 0, false, "Step 1 of 3", true, true],
-    ["2", 0, false, "Step 2 of 3", true, true], ["3", 0, false, "Step 3 of 3", true, true],
-    ["3", 1, false, "Step 3 of 3", true, true], ["3", 2, false, "Step 3 of 3", true, true],
-    ["3", 3, false, "Step 3 of 3", true, true], ["3", 3, false, "Step 3 of 3", true, true],
-    ["3", 3, true, "Step 3 of 3", true, true],
-  ]);
-  await expect(page.locator(".pl-ready li")).toHaveCount(3);
+  for (const frame of frames) {
+    expect(frame.active).toEqual(frame.expected);
+    expect(frame).toMatchObject({ visible: true, aligned: true, columns: true });
+  }
+  await expect(page.locator(".v2-compare > .sr-only")).toContainText(/Disability Tax Credit.*Ontario Disability Support Program.*Apply at the same time\..*Once the tax credit is approved: Canada Disability Benefit\. Needs the tax credit first\./s);
   const withoutClock = await page.evaluate(() => {
     const template = document.createElement("template");
     template.innerHTML = v2Plan();
-    const plan = template.content.querySelector(".v2-plan");
-    return [plan.dataset.reached, plan.querySelectorAll(".pl-step.in").length,
-      plan.querySelectorAll(".pl-ready li.in").length, plan.querySelector(".pl-progress span").textContent];
+    return [template.content.querySelectorAll("[data-at].in").length, template.content.querySelector(".pl-link").classList.contains("pl-linked"),
+      template.content.querySelector(".pl-draw").getAttribute("stroke-dashoffset"), template.content.querySelector(".pl-feed circle").getAttribute("cy")];
   });
-  expect(withoutClock).toEqual(["3", 3, 3, "Step 3 of 3"]);
+  expect(withoutClock).toEqual([9, true, "0", "17"]);
 });
 
 test("Safari chrome centers the address, keeps crowded tabs equal, and omits single-tab strips", async ({ page }) => {
@@ -456,7 +466,7 @@ test("Safari chrome centers the address, keeps crowded tabs equal, and omits sin
 test("one Pause holds both sides of the comparison", async ({ page }) => {
   await gotoReady(page);
   await showDemo(page);
-  await expect.poll(async () => (await planState(page)).steps, { timeout: 20_000 }).toBe(1);
+  await expect.poll(async () => (await planState(page)).bars, { timeout: 20_000, intervals: [100] }).toBe(1);
   await page.locator(".v2-compare .v2-pause").click();
   const held = [await demoState(page), await planState(page)];
   await page.waitForTimeout(2500);
@@ -507,7 +517,7 @@ test("the next tab opens only after the scene is over, and waits while the secti
 test("without motion every tab shows its finished frame and nothing runs", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await gotoReady(page);
-  expect(await planState(page)).toMatchObject({ steps: 3, ready: 3, end: true });
+  expect(await planState(page)).toMatchObject({ bars: 3, chips: 4, dot: 17, arrow: 1, next: true });
   const done = { v2how: [".bx-prog.on", ".bx-row.open", ".bx-tab.on >> text=Official page"], v2feat: [".bx-row.open", ".bx-toast.on", ".js-ready >> text=5 of 5 ready", ".bx-row.open"] };
   for (const [id, count] of STAGES) {
     await expect(page.locator(".v2-feat", { has: page.locator(`#${id}tab0`) }).locator(".v2-pause")).toBeHidden();
@@ -540,13 +550,24 @@ test("at 320px the page and every demo fit, in English and French", async ({ pag
   await gotoReady(page);
   for (const lang of ["en", "fr"]) {
     if (lang === "fr") await page.evaluate(() => toggleLang());
-    await expect(page.locator(".pl-progress span")).toHaveText(lang === "fr" ? "Étape 3 sur 3" : "Step 3 of 3");
-    const fits = await page.locator(".v2-cmp").evaluate(cmp => {
+    expect(await planState(page)).toMatchObject({ bars: 3, chips: 4, dot: 17, arrow: 1, next: true });
+    await expect(page.locator(".pl-next .pl-label")).toHaveText(lang === "fr" ? "Prochaine étape" : "Next step");
+    const fits = () => page.locator(".v2-cmp").evaluate(cmp => {
       const plan = cmp.querySelector(".v2-plan"), win = cmp.querySelector(".bx-win");
-      return plan.offsetHeight === win.offsetHeight && plan.scrollHeight === plan.clientHeight && plan.scrollWidth === plan.clientWidth &&
-        [...plan.querySelectorAll(".pl-step")].every(row => row.querySelector(".pl-when").getBoundingClientRect().bottom < row.querySelector("b").getBoundingClientRect().top);
+      const group = [...plan.querySelectorAll(".pl-start, .pl-bar, .pl-down, .pl-later")].map(el => el.getBoundingClientRect());
+      return Math.abs(plan.offsetHeight - win.offsetHeight) <= 1 &&
+        plan.scrollHeight === plan.clientHeight && plan.scrollWidth === plan.clientWidth &&
+        group.every((r, i) => r.height > 0 && (!i || group[i - 1].bottom <= r.top)) &&
+        [...plan.querySelectorAll(".pl-bar")].every(bar => {
+          const box = bar.getBoundingClientRect(), text = bar.querySelector(".pl-detail").getBoundingClientRect();
+          return text.right <= box.right && text.bottom <= box.bottom;
+        });
     });
-    expect(fits, `${lang} plan`).toBe(true);
+    expect(await fits(), `${lang} roadmap`).toBe(true);
+    await page.evaluate(() => { document.documentElement.style.fontSize = "200%"; });
+    expect(await fits(), `${lang} roadmap with 200% text`).toBe(true);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+    await page.evaluate(() => { document.documentElement.style.fontSize = ""; });
     for (const [id, count] of STAGES) for (let i = 0; i < count; i++) {
       await page.locator(`#${id}tab${i}`).click();
       expect(await page.evaluate(() => document.documentElement.scrollWidth), `${lang} ${id} ${i}`).toBeLessThanOrEqual(320);

@@ -15,7 +15,8 @@ var DESIGN_V2 = true;
     if (ui.theme === "light" || ui.theme === "dark") root.setAttribute("data-theme", ui.theme);
     var a = ui.a11y || {};
     if (typeof a.fontScale === "number" && a.fontScale >= 0.9 && a.fontScale <= 1.6) {
-      root.style.fontSize = Math.round(16 * a.fontScale) + "px";
+      if (DESIGN_V2) root.style.setProperty("--text-scale", String(a.fontScale));
+      else root.style.fontSize = Math.round(16 * a.fontScale) + "px";
     }
     var classes = { spacing: "a11y-spacing", contrast: "a11y-contrast", links: "a11y-links", motion: "a11y-nomotion" };
     function apply() {
@@ -121,28 +122,40 @@ document.addEventListener("DOMContentLoaded", function () {
 (function () {
   if (!DESIGN_V2) return;
   function build() {
-    var main = document.querySelector(".detail-main"), side = document.querySelector(".detail-side");
+    var main = document.querySelector(".detail-main"), topic = document.querySelector(".topic-page");
+    var side = topic || document.querySelector(".detail-side");
     if (!main || !side || side.querySelector(".v2-toc")) return;
-    var heads = Array.prototype.slice.call(main.querySelectorAll(":scope > section > .guide-h"));
+    var heads = Array.prototype.slice.call(main.querySelectorAll(topic
+      ? ":scope > .topic-section > .guide-h, :scope > .topic-section > details > summary h2"
+      : ":scope > section > .guide-h"));
     if (heads.length < 3) return;
     var fr = (document.documentElement.lang || "").indexOf("fr") === 0;
     var nav = document.createElement("nav");
     nav.className = "v2-toc";
     nav.setAttribute("aria-label", fr ? "Sur cette page" : "On this page");
-    var html = "<p>" + (fr ? "Sur cette page" : "On this page") + "</p><ol>";
+    var label = document.createElement("p"), list = document.createElement("ol");
+    label.textContent = nav.getAttribute("aria-label");
+    nav.append(label, list);
     heads.forEach(function (h, i) {
       if (!h.id) { var id = "af-guide-sec-" + (i + 1), n = 1; while (document.getElementById(id)) id = "af-guide-sec-" + (i + 1) + "-" + (++n); h.id = id; }
-      html += '<li><a href="#' + h.id + '">' + h.textContent.trim().replace(/[<>&]/g, "") + "</a></li>";
+      var item = document.createElement("li"), link = document.createElement("a");
+      link.setAttribute("href", "#" + h.id);
+      link.textContent = h.textContent.trim();
+      item.appendChild(link);
+      list.appendChild(item);
     });
-    nav.innerHTML = html + "</ol>";
-    side.appendChild(nav);
+    if (topic) {
+      topic.insertBefore(nav, main);
+      topic.classList.add("has-toc");
+    } else side.appendChild(nav);
     // Current section = the last heading above the reading line.
     var links = nav.querySelectorAll("ol a"), queued = false;
     // A link moves keyboard focus to its section too, not only the scroll position.
     Array.prototype.forEach.call(links, function (a, i) {
       a.addEventListener("click", function (e) {
         e.preventDefault();
-        var h = heads[i];
+        var h = heads[i], card = topic && h.closest("details");
+        if (card) card.open = true;
         h.scrollIntoView({ block: "start" });
         if (history.replaceState) history.replaceState(null, "", "#" + h.id);
         h.setAttribute("tabindex", "-1"); h.focus({ preventScroll: true });

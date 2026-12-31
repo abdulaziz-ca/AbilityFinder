@@ -5508,7 +5508,8 @@ function persistA11y() {
   notifyStateChange("accessibility-change");
 }
 function applyA11y() {
-  document.documentElement.style.fontSize = `${Math.round(16 * a11y.fontScale)}px`;
+  if (isDesignV2()) document.documentElement.style.setProperty("--text-scale", String(a11y.fontScale));
+  else document.documentElement.style.fontSize = `${Math.round(16 * a11y.fontScale)}px`;
   document.body.classList.toggle("a11y-spacing", a11y.spacing);
   document.body.classList.toggle("a11y-contrast", a11y.contrast);
   document.body.classList.toggle("a11y-links", a11y.links);
@@ -5930,8 +5931,7 @@ function render() {
     });
     return;
   }
-  // The v2 design sizes each view differently (wide landing/results/guides,
-  // a focused column for questions); the stylesheet keys off this attribute.
+  // The stylesheet uses this attribute for view-specific layout.
   document.documentElement.dataset.view = view;
   const app = document.getElementById("app");
   // Discard the picker and fields even if read-aloud still holds a DOM node.
@@ -6158,6 +6158,7 @@ function v2Enhance(currentView, app) {
   v2LastView = currentView;
   if (currentView === "landing") v2Landing(app);
   if (currentView === "detail") v2GuideToc(app);
+  if (currentView === "topic") v2TopicToc(app);
   if (["about", "coverage", "support", "privacy", "updates", "impact", "professionals", "accessibility"].includes(currentView)) v2InfoToc(app);
 }
 /* Guide page: an "On this page" list in the side column, built from the section
@@ -6177,18 +6178,28 @@ function v2InfoToc(app) {
   const heads = [...page.querySelectorAll(":scope > .legal-block > h2")];
   if (v2BuildToc(heads, page)) page.classList.add("has-toc");
 }
-function v2BuildToc(heads, side) {
+function v2TopicToc(app) {
+  const page = app.querySelector(".topic-page"), main = page?.querySelector(".detail-main");
+  if (!main) return;
+  const heads = [...main.querySelectorAll(":scope > .topic-section > .guide-h, :scope > .topic-section > details > summary h2")];
+  if (v2BuildToc(heads, page, main)) page.classList.add("has-toc");
+}
+function v2BuildToc(heads, side, topicMain = null) {
   if (heads.length < 3) return false;
   const nav = document.createElement("nav");
   nav.className = "v2-toc"; nav.setAttribute("aria-label", t("l2g.toc"));
   // Unique ids (another element may already use a short one); links resolve through `heads`, not by id lookup.
   heads.forEach((h, i) => { if (!h.id) { let id = `af-guide-sec-${i + 1}`, n = 1; while (document.getElementById(id)) id = `af-guide-sec-${i + 1}-${++n}`; h.id = id; } });
-  nav.innerHTML = `<p>${t("l2g.toc")}</p><ol>${heads.map((h) => `<li><a href="#${h.id}">${reqEscape(h.textContent.trim())}</a></li>`).join("")}</ol>`;
-  side.appendChild(nav);
+  nav.innerHTML = `<p>${t("l2g.toc")}</p><ol>${heads.map((h) => {
+    const lang = h.closest("[lang]")?.lang;
+    return `<li><a href="#${reqEscape(h.id)}"${lang ? ` lang="${reqEscape(lang)}"` : ""}>${reqEscape(h.textContent.trim())}</a></li>`;
+  }).join("")}</ol>`;
+  side.insertBefore(nav, topicMain);
   const links = [...nav.querySelectorAll("ol a")];
   links.forEach((a, i) => a.addEventListener("click", (e) => {
     e.preventDefault();
     const h = heads[i];
+    if (topicMain && h.closest("details")) h.closest("details").open = true;
     h.scrollIntoView({ behavior: v2MotionAllowed() ? "smooth" : "auto", block: "start" });
     h.setAttribute("tabindex", "-1"); h.focus({ preventScroll: true });
   }));
@@ -6357,7 +6368,7 @@ function renderLandingV2() {
   const compare = `
     <section class="v2-sec v2-compare" aria-labelledby="v2cmp-h">
       <div class="v2-sec-head"><h2 class="v2-h2" id="v2cmp-h">${t("prob.title")}</h2>${pause}</div>
-      <div class="sr-only"><h3>${t("prob.badH")}</h3><ul>${[1, 2, 3, 4].map((i) => `<li>${t("prob.bad" + i)}</li>`).join("")}</ul><h3>${t("prob.goodH")}</h3><ul>${[1, 2, 3, 4].map((i) => `<li>${t("prob.good" + i)}</li>`).join("")}</ul><h3>${t("l2.plH")} (${t("l2.example")})</h3><ol>${[1, 2, 3].map((i) => `<li>${t(`l2.plWhen${i}`)}: ${t(`l2.cmpP${i}`)}. ${t(`l2.plDo${i}`)}</li>`).join("")}</ol><p>${t("l2.plReady")}</p><ul>${[1, 2, 3].map((i) => `<li>${t(`l2.hg${i}`)}</li>`).join("")}</ul></div>
+      <div class="sr-only"><h3>${t("prob.badH")}</h3><ul>${[1, 2, 3, 4].map((i) => `<li>${t("prob.bad" + i)}</li>`).join("")}</ul><h3>${t("prob.goodH")}</h3><ul>${[1, 2, 3, 4].map((i) => `<li>${t("prob.good" + i)}</li>`).join("")}</ul><h3>${esc(t("l2.cmpAfH"))} (${esc(t("l2.example"))})</h3>${v2PlanText()}</div>
       <div class="v2-demo v2-cmp" data-step="0" aria-hidden="true">
         <div class="v2-cmp-pane bad">
           <div class="v2-cmp-h"><span>${t("l2.cmpSelfH")}</span><span class="v2-tabcount"><b class="js-tabs">1</b> <span class="js-tabword">${t("l2.cmpTab1")}</span></span></div>
@@ -6365,9 +6376,9 @@ function renderLandingV2() {
           <p class="v2-cmp-end">${t("l2.cmpSelfEnd")}</p>
         </div>
         <div class="v2-cmp-pane good">
-          <div class="v2-cmp-h"><span>${icon("compass")}${t("l2.cmpAfH")}</span><span class="v2-tabcount">${t("l2.plOne")}</span></div>
+          <div class="v2-cmp-h"><span>${icon("compass")}${esc(t("l2.cmpAfH"))}</span><span class="pl-example">${esc(t("l2.example"))}</span></div>
           ${v2Plan()}
-          <p class="v2-cmp-end in" data-at="6200">${t("l2.cmpAfEnd")}</p>
+          <p class="v2-cmp-end">${esc(t("l2.cmpAfEnd"))}</p>
         </div>
       </div>
     </section>`;
@@ -6598,18 +6609,42 @@ const v2Guide = (id, extra) => v2Page(id, `<p class="bx-kick">${t("l2.fdFed")}</
   <p class="bx-sub"><b>${t("guide.need")}</b><small class="js-ready">${v2Ready(0, 3)}</small></p>${v2Checks(["hg1", "hg2", "hg3"])}${extra}`);
 
 /* The plan is complete before the clock starts. data-at marks when to highlight each item. */
-const v2PlanProgress = (n) => t("l2.plProgress").replace("{n}", n);
+const V2_PLAN_ANSWERS = [["cmpA2", "access", 300], ["cmpA1", "globe", 700], ["plLong", "chronic", 1100], ["plIncome", "money", 1500]];
+const v2PlanCopy = (key) => reqEscape(t(`l2.${key}`));
+function v2PlanText() {
+  const copy = v2PlanCopy;
+  return `<p>${copy("plAnswers")}: ${V2_PLAN_ANSWERS.map(([key]) => copy(key)).join(", ")}.</p>
+    <p>${copy("plStart")}. ${copy("plFirst")}: ${copy("cmpP1")}. ${copy("plDo1")} ${copy("cmpP2")}: ${copy("plDo2")}</p>
+    <p>${copy("plLater")}: ${copy("cmpP3")}. ${copy("plDo3")}</p>
+    <p>${copy("plNext")}: ${copy("plBook")}.</p><p>${copy("cmpAfEnd")}</p>`;
+}
 function v2Plan() {
-  const papers = `<div class="pl-ready"><small>${t("l2.plReady")}</small><ul>${["hg1", "hg2", "hg3"].map((key, k) => `<li class="in" data-at="${4300 + k * 500}"><i>${icon("check")}</i>${t("l2." + key)}</li>`).join("")}</ul></div>`;
-  const step = (n, at) => `<li class="pl-step in" data-at="${at}">
-    <span class="pl-n">${n}</span><small class="pl-when">${t(`l2.plWhen${n}`)}</small>
-    <div class="pl-detail"><b>${t(`l2.cmpP${n}`)}</b><span>${t(`l2.plDo${n}`)}</span>${n === 1 ? papers : ""}</div>
-  </li>`;
-  return `<div class="v2-plan" data-reached="3">
-    <div class="pl-head"><div class="pl-title"><b>${t("l2.plH")}</b><span class="v2-ex-tag">${t("l2.example")}</span></div>
-      <div class="pl-progress"><span>${reqEscape(v2PlanProgress(3))}</span><i></i></div>
+  const copy = v2PlanCopy;
+  const bar = (n, tone, symbol, at) => `<div class="pl-bar ${tone} in" data-at="${at}">
+    <span class="pl-tile">${icon(symbol)}</span><div class="pl-detail">
+      ${n === 1 ? `<small class="pl-flag">${copy("plFirst")}</small>` : ""}
+      <b>${copy(`cmpP${n}`)}</b><span>${copy(`plDo${n}`)}</span>
+    </div></div>`;
+  const arrow = (shape, view, path, head) => `<svg class="pl-arrow ${shape}" viewBox="${view}" preserveAspectRatio="none" aria-hidden="true">
+    <path d="${path}"/><path d="${head}"/>
+    <path class="pl-draw" d="${path}" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="0"/><path class="pl-tip" d="${head}"/>
+  </svg>`;
+  return `<div class="v2-plan">
+    <div class="pl-answers"><span class="pl-label">${copy("plAnswers")}</span><div class="pl-chips">
+      ${V2_PLAN_ANSWERS.map(([key, symbol, at]) => `<span class="pl-chip in" data-at="${at}">${icon(symbol)}<span>${copy(key)}</span>${icon("check", "pl-tick")}</span>`).join("")}
+    </div></div>
+    <svg class="pl-feed" viewBox="0 0 12 20" aria-hidden="true"><path d="M6 0V20"/><circle cx="6" cy="17" r="2.5"/></svg>
+    <div class="pl-map">
+      <div class="pl-label pl-start">${copy("plStart")}</div>
+      ${bar(1, "pl-credit", "list", 2200)}${bar(2, "pl-ontario", "health", 2900)}
+      <div class="pl-link in pl-linked" data-at="3600">
+        ${arrow("pl-curve", "0 0 40 100", "M0 2C33 2 7 98 37 98", "m32 96 5 2-5 2")}
+        ${arrow("pl-down", "0 0 16 24", "M8 1V22", "m4 18 4 4 4-4")}
+      </div>
+      <div class="pl-label pl-later">${copy("plLater")}</div>
+      ${bar(3, "pl-benefit", "money", 4300)}
     </div>
-    <ol class="pl-steps">${step(1, 500)}${step(2, 1900)}${step(3, 3300)}</ol>
+    <div class="pl-next in" data-at="5200"><div><span class="pl-label">${copy("plNext")}</span><b>${copy("plBook")}</b></div>${icon("arrowRight")}</div>
   </div>`;
 }
 
@@ -6972,20 +7007,21 @@ function v2Demo(section) {
       if (word.textContent !== noun) word.textContent = noun;
     },
   });
-  const plan = demo.querySelector(".v2-plan"), items = [...demo.querySelectorAll(".good [data-at]")];
-  const rows = items.filter((el) => el.classList.contains("pl-step")), progress = plan.querySelector(".pl-progress span");
-  const labels = [1, 2, 3].map(v2PlanProgress);
+  const plan = demo.querySelector(".v2-plan"), items = [...plan.querySelectorAll("[data-at]")];
+  const dot = plan.querySelector(".pl-feed circle"), link = plan.querySelector(".pl-link"), paths = [...link.querySelectorAll(".pl-draw")];
+  const fraction = (time, at, length) => Math.max(0, Math.min(1, (time - at) / length));
+  const setSvg = (el, name, value) => { if (el.getAttribute(name) !== value) el.setAttribute(name, value); };
   v2Player({
     section, box: demo, end: () => V2_DEMO_END, saved: v2DemoResume, save: (state) => { v2DemoResume = state; },
     measure() { own.measure(); },
     draw(time) {
       own.draw(time);
       items.forEach((el) => el.classList.toggle("in", time >= Number(el.dataset.at)));
-      const reached = rows.filter((el) => el.classList.contains("in")).length;
-      if (plan.dataset.reached !== String(reached)) {
-        plan.dataset.reached = reached;
-        progress.textContent = labels[Math.max(0, reached - 1)];
-      }
+      // Drive the dot and the arrow from the same clock as the bars, including Pause and print.
+      const flow = fraction(time, 1500, 700), draw = fraction(time, Number(link.dataset.at), 500);
+      setSvg(dot, "cy", (3 + 14 * flow).toFixed(3));
+      paths.forEach((path) => setSvg(path, "stroke-dashoffset", (1 - draw).toFixed(3)));
+      link.classList.toggle("pl-linked", draw === 1);
       const step = V2_DEMO_STEPS.filter((at) => time >= at).length;
       demo.dataset.step = step; demo.dataset.scene = demo.querySelector(".bad .bx-win").dataset.scene;
       V2_DEMO_STEPS.forEach((_, k) => demo.classList.toggle(`s${k + 1}`, step > k));
@@ -8684,6 +8720,8 @@ function renderLetter() {
       ${key === "aadl" ? `<p>${label("aadl")}</p>` : ""}
       ${kit.actions(rows)}
     </section>
+    <div class="letter-workspace">
+    <div class="letter-fields">
     <section><h2>${label("about")}</h2>
       ${radio("self", ["yes", "no"])}
       <div id="letter-proxy" hidden>${field("person")}${field("relationship", "text", "off", false, label("permission"))}</div>
@@ -8704,11 +8742,15 @@ function renderLetter() {
       ${cfg.noLate ? `<p lang="${sourceLang}">${reqEscape(route.late)}</p>` : `<div id="letter-lateInfo" hidden>${field("delay", "area", "off", false, route.late)}</div>`}
     </section>
     ${radio("lang", ["en", "fr"])}
-    <h2>${label("preview")}</h2><div id="letter-preview"></div>
+    </div>
+    <div class="letter-preview" role="region" aria-labelledby="letter-preview-title" tabindex="0">
+    <h2 id="letter-preview-title">${label("preview")}</h2><div id="letter-preview"></div>
     <div id="letter-missing"></div>
     <div class="apps-actions">${["copy", "print", "download", "clear"].map(button).join("")}</div>
     <div id="letter-confirm" hidden><p>${label("confirm")}</p>${button("yes")} ${button("cancel")}</div>
     <p role="status" id="letter-status"></p>
+    </div>
+    </div>
     <section><h2>${label("send")}</h2>
       <div lang="${sourceLang}">${first ? `<p>${reqEscape(first.how)}</p>` : AbilityFinderAppeals.stepsHtml(route)}
       ${kit.more({ title: sourceLang === "fr" ? "Formulaires, pages et téléphones" : "Forms, pages and phone numbers", body: kit.actions(route.links.map(link => kit.action({ href: reqEscape(link.url), title: reqEscape(link.label), icon: link.url.startsWith("tel:") ? "phone" : "list", attrs: 'rel="noopener noreferrer" target="_blank"' }))) })}</div>
@@ -8858,14 +8900,20 @@ function renderTribunal() {
       ${kit.more({ title: label("sources"), body: `${note.more.length ? list(note.more) : ""}${kit.actions(T.sources(id).map(s => kit.action({ href: reqEscape(s.url), title: reqEscape(s.label), attrs: 'rel="noopener noreferrer" target="_blank"' })))}` })}
       ${kit.actions([kit.action({ href: `/guides/appeals#topic-${route.key}`, title: t("appeals.steps"), attrs: 'id="trib-steps"' })])}
     </section>
+    <div class="letter-workspace">
+    <div class="letter-fields">
     <section><h2>${label("fill")}</h2>${form}</section>
     <fieldset><legend>${shared("lang")}</legend>${["en", "fr"].map(c => `<label><input type="radio" name="trib-lang" data-field="lang" value="${c}">${shared(c)}</label>`).join("")}</fieldset>
     ${names.includes("copySent") || names.includes("moveCopySent") ? `<p id="trib-reminder">${label("copyReminder")}</p>` : ""}
-    <h2>${label("preview")}</h2><div id="trib-preview"></div>
+    </div>
+    <div class="letter-preview" role="region" aria-labelledby="trib-preview-title" tabindex="0">
+    <h2 id="trib-preview-title">${label("preview")}</h2><div id="trib-preview"></div>
     <div id="trib-missing"></div>
     <div class="apps-actions">${["copy", "print", "download", "clear"].map(button).join("")}</div>
     <div id="trib-confirm" hidden><p>${shared("confirm")}</p>${button("yes")} ${button("cancel")}</div>
     <p role="status" id="trib-status"></p>
+    </div>
+    </div>
     <section>${to ? `<h2>${shared("send")}</h2>${formName ? `<p>${label("form")} ${reqEscape(formName)}</p>` : ""}<p>${reqEscape(to)}</p><p>${label("keep")}</p>` : ""}
       <p>${shared("help")}</p>
       ${kit.actions([kit.action({ href: helpUrl, title: t("fh.apps.appeals"), icon: "person", attrs: `id="trib-help"${hasHelp ? "" : ` data-province="${province}"`}` })])}

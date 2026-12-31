@@ -6,6 +6,17 @@ Each entry: **Shipped** (commit + live version) · **Verified how** · **Decisio
 
 > Dates corrected 2026-10-16: earlier headings counted work sessions as days and ran ahead of the calendar. They now follow the real commit dates.
 
+## 2026-12-31 — Wider, bigger pages, roomier menu, new home timeline (`?v=281`)
+
+- Home page: "With AbilityFinder" is now a small timeline. It shows which programs start today and which one waits for the tax credit.
+- All pages use more of the screen and share one left edge. Text is larger on big screens. Phones keep their size.
+- Browse: three cards in a row on large screens, and a normal-sized "View guide" button.
+- Letter and tribunal papers: the preview sits beside the form on wide screens.
+- Help pages have an "On this page" list on wide screens.
+- Menu: larger rows and icons. "About this site" is split into two small groups.
+- **Verified how:** 521 unit, 536 browser and 11 worker tests; Safari engine tests for the menu, widths, letter and tribunal pages.
+- **Owed:** Codex wrote most of this and ran out of usage; Claude finished and checked it. A second review is still owed.
+
 ## 2026-12-31 — Design round: plan card, menu, guide box, checklists (`?v=280`)
 
 - Home page: "Your plan, in order" shows all three steps from the start. The animation only moves the highlight.

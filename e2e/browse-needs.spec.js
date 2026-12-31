@@ -26,7 +26,7 @@ test("browse cards keep an unboxed full-width value and align their guide button
     const box = el => el.getBoundingClientRect();
     const value = card.querySelector('.benefit-value');
     const button = box(card.querySelector('.apply'));
-    return { x: box(card).x, bottom: button.bottom, under: button.top >= box(value).bottom, width: box(value).width, rowWidth: box(card.querySelector('.benefit-row')).width, border: getComputedStyle(value).borderTopWidth, background: getComputedStyle(value).backgroundColor };
+    return { x: box(card).x, bottom: button.bottom, under: button.top >= box(value).bottom, width: box(value).width, rowWidth: card.clientWidth - parseFloat(getComputedStyle(card).paddingLeft) - parseFloat(getComputedStyle(card).paddingRight), border: getComputedStyle(value).borderTopWidth, background: getComputedStyle(value).backgroundColor };
   }));
   expect(firstPair[0].x).toBeLessThan(firstPair[1].x);
   expect(firstPair[0].bottom).toBeCloseTo(firstPair[1].bottom, 0);

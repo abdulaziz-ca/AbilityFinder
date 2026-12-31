@@ -27,16 +27,16 @@
     <meta name="theme-color" content="#14110e" media="(prefers-color-scheme: dark)" />
     <meta name="theme-color" content="#f7f2e9" media="(prefers-color-scheme: light)" />
 
-    <script src="dbManager.js?v=280"></script>
-    <script src="stateManager.js?v=280"></script>
-    <script src="theme-init.js?v=280"></script>
+    <script src="dbManager.js?v=281"></script>
+    <script src="stateManager.js?v=281"></script>
+    <script src="theme-init.js?v=281"></script>
 
     <!-- Fonts are self-hosted (see styles.css @font-face), so loading them does
          not contact an external font CDN. -->
     <link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="styles.css?v=280" />
-    <link rel="icon" href="favicon.svg?v=280" type="image/svg+xml" />
+    <link rel="stylesheet" href="styles.css?v=281" />
+    <link rel="icon" href="favicon.svg?v=281" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="apple-touch-icon.png" />
   </head>
   <body>
@@ -51,37 +51,45 @@
             </button>
             <nav class="header-menu-panel" id="headerMenuPanel" aria-label="Main navigation" data-i18n-label="menu.nav" hidden>
               <div class="menu-layout">
-                <button class="header-menu-item menu-item primary" type="button" data-nav="start" aria-labelledby="menu-name-start" aria-describedby="menu-desc-start"><span class="menu-icon" data-menu-icon="compass" aria-hidden="true"></span><span class="menu-copy"><b id="menu-name-start" data-i18n="menu.find">Find my benefits</b><small id="menu-desc-start" data-i18n="menu.desc.start">See what may fit your needs.</small></span></button>
+                <button class="header-menu-item menu-item primary" type="button" data-nav="start" aria-labelledby="menu-name-start" aria-describedby="menu-desc-start"><span class="menu-icon" data-menu-icon="compass" aria-hidden="true"></span><span class="menu-copy"><b id="menu-name-start" data-i18n="menu.find">Find my benefits</b><small id="menu-desc-start" data-i18n="menu.desc.start">See what may fit.</small></span><span class="menu-chev" data-menu-icon="arrowRight" aria-hidden="true"></span></button>
                 <button class="header-menu-item menu-item" type="button" data-nav="applications" aria-labelledby="menu-name-applications" aria-describedby="menu-desc-applications"><span class="menu-icon" data-menu-icon="bookmark" aria-hidden="true"></span><span class="menu-copy"><b id="menu-name-applications" data-i18n="menu.applications">My applications</b><small id="menu-desc-applications" data-i18n="menu.desc.applications">Track forms and renewals.</small></span></button>
                 <button class="menu-group-btn" type="button" aria-expanded="false" aria-controls="menuGroup-find" aria-labelledby="menu-section-find" aria-describedby="menu-section-desc-find"><span class="menu-icon" data-menu-icon="search" aria-hidden="true"></span><span class="menu-copy"><b id="menu-section-find" data-i18n="menu.g.find">Find programs</b><small id="menu-section-desc-find" data-i18n="menu.g.findP">Benefits, grants and funds</small></span><svg class="menu-chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
                 <div class="menu-group" id="menuGroup-find" role="group" aria-label="Find programs" data-i18n-label="menu.g.find" hidden>
                   <button class="menu-back" type="button"><span data-menu-icon="arrowLeft" aria-hidden="true"></span><span data-i18n="menu.back">Back</span></button>
                   <h2 class="menu-group-heading" data-i18n="menu.g.find">Find programs</h2>
-                  <button class="header-menu-item menu-item" type="button" data-nav="browse" aria-labelledby="menu-name-browse" aria-describedby="menu-desc-browse"><span class="menu-icon" data-menu-icon="list" aria-hidden="true"></span><span class="menu-copy"><b id="menu-name-browse" data-i18n="menu.browse">Browse benefits in our catalog</b><small id="menu-desc-browse" data-i18n="menu.desc.browse">See all the benefits we list.</small></span></button>
+                  <button class="header-menu-item menu-item" type="button" data-nav="browse" aria-labelledby="menu-name-browse" aria-describedby="menu-desc-browse"><span class="menu-icon" data-menu-icon="list" aria-hidden="true"></span><span class="menu-copy"><b id="menu-name-browse" data-i18n="menu.browse">Browse benefits in our catalog</b><small id="menu-desc-browse" data-i18n="menu.desc.browse">See all listed benefits.</small></span></button>
                   <button class="header-menu-item menu-item" type="button" data-nav="grants" aria-labelledby="menu-name-grants" aria-describedby="menu-desc-grants"><span class="menu-icon" data-menu-icon="money" aria-hidden="true"></span><span class="menu-copy"><b id="menu-name-grants" data-i18n="menu.grants">Grants &amp; funds</b><small id="menu-desc-grants" data-i18n="menu.desc.grants">Find help with costs.</small></span></button>
                   <button class="header-menu-item menu-item" type="button" data-nav="coverage" aria-labelledby="menu-name-coverage" aria-describedby="menu-desc-coverage"><span class="menu-icon" data-menu-icon="info" aria-hidden="true"></span><span class="menu-copy"><b id="menu-name-coverage" data-i18n="menu.coverage">What we don’t cover yet</b><small id="menu-desc-coverage" data-i18n="menu.desc.coverage">See where our list has gaps.</small></span></button>
                 </div>
-                <button class="menu-group-btn" type="button" aria-expanded="false" aria-controls="menuGroup-help" aria-labelledby="menu-section-help" aria-describedby="menu-section-desc-help"><span class="menu-icon" data-menu-icon="help" aria-hidden="true"></span><span class="menu-copy"><b id="menu-section-help" data-i18n="menu.g.help">Get help</b><small id="menu-section-desc-help" data-i18n="menu.g.helpP">Refusals, payments and more</small></span><svg class="menu-chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+                <button class="menu-group-btn" type="button" aria-expanded="false" aria-controls="menuGroup-help" aria-labelledby="menu-section-help" aria-describedby="menu-section-desc-help"><span class="menu-icon" data-menu-icon="help" aria-hidden="true"></span><span class="menu-copy"><b id="menu-section-help" data-i18n="menu.g.help">Get help</b><small id="menu-section-desc-help" data-i18n="menu.g.helpP">Refusals and payments</small></span><svg class="menu-chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
                 <div class="menu-group" id="menuGroup-help" role="group" aria-label="Get help" data-i18n-label="menu.g.help" hidden>
                   <button class="menu-back" type="button"><span data-menu-icon="arrowLeft" aria-hidden="true"></span><span data-i18n="menu.back">Back</span></button>
                   <h2 class="menu-group-heading" data-i18n="menu.g.help">Get help</h2>
                   <button class="header-menu-item menu-item" type="button" data-nav="appeals" aria-labelledby="menu-name-appeals" aria-describedby="menu-desc-appeals"><span class="menu-icon" data-menu-icon="scale" aria-hidden="true"></span><span class="menu-copy"><b id="menu-name-appeals" data-i18n="menu.appeals">If a program says no</b><small id="menu-desc-appeals" data-i18n="menu.desc.appeals">Learn how to ask for a review.</small></span></button>
-                  <button class="header-menu-item menu-item" type="button" data-nav="payments" aria-labelledby="menu-name-payments" aria-describedby="menu-desc-payments"><span class="menu-icon" data-menu-icon="clock" aria-hidden="true"></span><span class="menu-copy"><b id="menu-name-payments" data-i18n="menu.payments">If a payment is late or wrong</b><small id="menu-desc-payments" data-i18n="menu.desc.payments">See who to call and what to check.</small></span></button>
-                  <button class="header-menu-item menu-item" type="button" data-nav="moving" aria-labelledby="menu-name-moving" aria-describedby="menu-desc-moving"><span class="menu-icon" data-menu-icon="globe" aria-hidden="true"></span><span class="menu-copy"><b id="menu-name-moving" data-i18n="menu.moving">Moving provinces</b><small id="menu-desc-moving" data-i18n="menu.desc.moving">Plan what to do before and after a move.</small></span></button>
-                  <button class="header-menu-item menu-item" type="button" data-nav="helping" aria-labelledby="menu-name-helping" aria-describedby="menu-desc-helping"><span class="menu-icon" data-menu-icon="family" aria-hidden="true"></span><span class="menu-copy"><b id="menu-name-helping" data-i18n="menu.helping">Helping someone apply</b><small id="menu-desc-helping" data-i18n="menu.desc.helping">See how to help with forms and next steps.</small></span></button>
+                  <button class="header-menu-item menu-item" type="button" data-nav="payments" aria-labelledby="menu-name-payments" aria-describedby="menu-desc-payments"><span class="menu-icon" data-menu-icon="clock" aria-hidden="true"></span><span class="menu-copy"><b id="menu-name-payments" data-i18n="menu.payments">If a payment is late or wrong</b><small id="menu-desc-payments" data-i18n="menu.desc.payments">See who to call.</small></span></button>
+                  <button class="header-menu-item menu-item" type="button" data-nav="moving" aria-labelledby="menu-name-moving" aria-describedby="menu-desc-moving"><span class="menu-icon" data-menu-icon="globe" aria-hidden="true"></span><span class="menu-copy"><b id="menu-name-moving" data-i18n="menu.moving">Moving provinces</b><small id="menu-desc-moving" data-i18n="menu.desc.moving">Plan your move.</small></span></button>
+                  <button class="header-menu-item menu-item" type="button" data-nav="helping" aria-labelledby="menu-name-helping" aria-describedby="menu-desc-helping"><span class="menu-icon" data-menu-icon="family" aria-hidden="true"></span><span class="menu-copy"><b id="menu-name-helping" data-i18n="menu.helping">Helping someone apply</b><small id="menu-desc-helping" data-i18n="menu.desc.helping">Help with forms.</small></span></button>
                   <button class="header-menu-item menu-item" type="button" data-nav="organizations" aria-labelledby="menu-name-organizations" aria-describedby="menu-desc-organizations"><span class="menu-icon" data-menu-icon="link" aria-hidden="true"></span><span class="menu-copy"><b id="menu-name-organizations" data-i18n="footer.organizations">Organizations that can help</b><small id="menu-desc-organizations" data-i18n="menu.desc.organizations">Find free help near you.</small></span></button>
                 </div>
-                <button class="menu-group-btn" type="button" aria-expanded="false" aria-controls="menuGroup-about" aria-labelledby="menu-section-about" aria-describedby="menu-section-desc-about"><span class="menu-icon" data-menu-icon="info" aria-hidden="true"></span><span class="menu-copy"><b id="menu-section-about" data-i18n="menu.g.about">About this site</b><small id="menu-section-desc-about" data-i18n="menu.g.aboutP">Sources, privacy and backups</small></span><svg class="menu-chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+                <button class="menu-group-btn" type="button" aria-expanded="false" aria-controls="menuGroup-about" aria-labelledby="menu-section-about" aria-describedby="menu-section-desc-about"><span class="menu-icon" data-menu-icon="info" aria-hidden="true"></span><span class="menu-copy"><b id="menu-section-about" data-i18n="menu.g.about">About this site</b><small id="menu-section-desc-about" data-i18n="menu.g.aboutP">Sources and privacy</small></span><svg class="menu-chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
                 <div class="menu-group" id="menuGroup-about" role="group" aria-label="About this site" data-i18n-label="menu.g.about" hidden>
                   <button class="menu-back" type="button"><span data-menu-icon="arrowLeft" aria-hidden="true"></span><span data-i18n="menu.back">Back</span></button>
                   <h2 class="menu-group-heading" data-i18n="menu.g.about">About this site</h2>
-                  <button class="header-menu-item menu-item" type="button" data-nav="about" aria-labelledby="menu-name-about" aria-describedby="menu-desc-about"><span class="menu-icon" data-menu-icon="check" aria-hidden="true"></span><span class="menu-copy"><b id="menu-name-about" data-i18n="menu.about">About &amp; how we verify</b><small id="menu-desc-about" data-i18n="menu.desc.about">See how we check our facts.</small></span></button>
-                  <button class="header-menu-item menu-item" type="button" data-nav="updates" aria-labelledby="menu-name-updates" aria-describedby="menu-desc-updates"><span class="menu-icon" data-menu-icon="clock" aria-hidden="true"></span><span class="menu-copy"><b id="menu-name-updates" data-i18n="menu.updates">Data updates</b><small id="menu-desc-updates" data-i18n="menu.desc.updates">See what changed and when.</small></span></button>
-                  <button class="header-menu-item menu-item" type="button" data-nav="impact" aria-labelledby="menu-name-impact" aria-describedby="menu-desc-impact"><span class="menu-icon" data-menu-icon="grid" aria-hidden="true"></span><span class="menu-copy"><b id="menu-name-impact" data-i18n="footer.impact">Impact &amp; coverage</b><small id="menu-desc-impact" data-i18n="menu.desc.impact">See who we reach and what we cover.</small></span></button>
-                  <button class="header-menu-item menu-item" type="button" data-nav="backup" aria-labelledby="menu-name-backup" aria-describedby="menu-desc-backup"><span class="menu-icon" data-menu-icon="key" aria-hidden="true"></span><span class="menu-copy"><b id="menu-name-backup" data-i18n="backup.link">Back up or move</b><small id="menu-desc-backup" data-i18n="menu.desc.backup">Save or move your answers.</small></span></button>
-                  <button class="header-menu-item menu-item" type="button" data-nav="privacy" aria-labelledby="menu-name-privacy" aria-describedby="menu-desc-privacy"><span class="menu-icon" data-menu-icon="lock" aria-hidden="true"></span><span class="menu-copy"><b id="menu-name-privacy" data-i18n="menu.privacy">Privacy &amp; disclaimer</b><small id="menu-desc-privacy" data-i18n="menu.desc.privacy">See what we keep and what we send.</small></span></button>
-                  <button class="header-menu-item menu-item" type="button" data-nav="support" aria-labelledby="menu-name-support" aria-describedby="menu-desc-support"><span class="menu-icon" data-menu-icon="help" aria-hidden="true"></span><span class="menu-copy"><b id="menu-name-support" data-i18n="menu.support">Support AbilityFinder</b><small id="menu-desc-support" data-i18n="menu.desc.support">Help keep the site free.</small></span></button>
-                  <button class="header-menu-item menu-item" type="button" data-nav="professionals" aria-labelledby="menu-name-professionals" aria-describedby="menu-desc-professionals"><span class="menu-icon" data-menu-icon="working" aria-hidden="true"></span><span class="menu-copy"><b id="menu-name-professionals" data-i18n="menu.professionals">For professionals</b><small id="menu-desc-professionals" data-i18n="menu.desc.professionals">Find forms and tools for your work.</small></span></button>
+                  <div class="menu-subgroups">
+                    <div class="menu-subgroup" role="group" aria-labelledby="menu-work">
+                      <h3 id="menu-work" data-i18n="menu.g.work">Our work</h3>
+                      <button class="header-menu-item menu-item" type="button" data-nav="about" aria-labelledby="menu-name-about" aria-describedby="menu-desc-about"><span class="menu-icon" data-menu-icon="check" aria-hidden="true"></span><span class="menu-copy"><b id="menu-name-about" data-i18n="menu.about">About &amp; how we verify</b><small id="menu-desc-about" data-i18n="menu.desc.about">How we check facts.</small></span></button>
+                      <button class="header-menu-item menu-item" type="button" data-nav="updates" aria-labelledby="menu-name-updates" aria-describedby="menu-desc-updates"><span class="menu-icon" data-menu-icon="clock" aria-hidden="true"></span><span class="menu-copy"><b id="menu-name-updates" data-i18n="menu.updates">Data updates</b><small id="menu-desc-updates" data-i18n="menu.desc.updates">See what changed.</small></span></button>
+                      <button class="header-menu-item menu-item" type="button" data-nav="impact" aria-labelledby="menu-name-impact" aria-describedby="menu-desc-impact"><span class="menu-icon" data-menu-icon="grid" aria-hidden="true"></span><span class="menu-copy"><b id="menu-name-impact" data-i18n="footer.impact">Impact &amp; coverage</b><small id="menu-desc-impact" data-i18n="menu.desc.impact">See our reach.</small></span></button>
+                      <button class="header-menu-item menu-item" type="button" data-nav="professionals" aria-labelledby="menu-name-professionals" aria-describedby="menu-desc-professionals"><span class="menu-icon" data-menu-icon="working" aria-hidden="true"></span><span class="menu-copy"><b id="menu-name-professionals" data-i18n="menu.professionals">For professionals</b><small id="menu-desc-professionals" data-i18n="menu.desc.professionals">Find forms and tools.</small></span></button>
+                      <button class="header-menu-item menu-item" type="button" data-nav="support" aria-labelledby="menu-name-support" aria-describedby="menu-desc-support"><span class="menu-icon" data-menu-icon="help" aria-hidden="true"></span><span class="menu-copy"><b id="menu-name-support" data-i18n="menu.support">Support AbilityFinder</b><small id="menu-desc-support" data-i18n="menu.desc.support">Help keep the site free.</small></span></button>
+                    </div>
+                    <div class="menu-subgroup" role="group" aria-labelledby="menu-data">
+                      <h3 id="menu-data" data-i18n="menu.g.data">Your data</h3>
+                      <button class="header-menu-item menu-item" type="button" data-nav="backup" aria-labelledby="menu-name-backup" aria-describedby="menu-desc-backup"><span class="menu-icon" data-menu-icon="key" aria-hidden="true"></span><span class="menu-copy"><b id="menu-name-backup" data-i18n="backup.link">Back up or move</b><small id="menu-desc-backup" data-i18n="menu.desc.backup">Save or move answers.</small></span></button>
+                      <button class="header-menu-item menu-item" type="button" data-nav="privacy" aria-labelledby="menu-name-privacy" aria-describedby="menu-desc-privacy"><span class="menu-icon" data-menu-icon="lock" aria-hidden="true"></span><span class="menu-copy"><b id="menu-name-privacy" data-i18n="menu.privacy">Privacy &amp; disclaimer</b><small id="menu-desc-privacy" data-i18n="menu.desc.privacy">How we use data.</small></span></button>
+                    </div>
+                  </div>
                 </div>
               </div>
             </nav>
@@ -168,7 +176,7 @@
       </div>
     </div>
 
-    <!-- Assistant. Bottom-LEFT so it never collides with the a11y FAB (bottom-right).
+    <!-- Assistant. On wide screens it sits opposite the accessibility button.
 
          KILL SWITCH: add `hidden` to the div below to disable the assistant
          entirely (it was off briefly on 2026-07-14 while the model was
@@ -219,19 +227,19 @@
       </div>
     </div>
 
-    <script src="icons.js?v=280"></script>
-    <script src="i18n.js?v=280"></script>
-    <script src="data-core.js?v=280" data-full-source="data.js?v=280"></script>
-    <script src="changelog.js?v=280"></script>
-    <script src="grants-data.js?v=280"></script>
-    <script src="orgs-data.js?v=280"></script>
-    <script src="programStatus.js?v=280"></script>
-    <script src="applications.js?v=280"></script>
-    <script src="backup.js?v=280"></script>
-    <script src="resultsGroups.js?v=280"></script>
-    <script src="topicIndex.js?v=280"></script>
-    <script src="freeHelp.js?v=280"></script>
-    <script src="app.js?v=280"></script>
+    <script src="icons.js?v=281"></script>
+    <script src="i18n.js?v=281"></script>
+    <script src="data-core.js?v=281" data-full-source="data.js?v=281"></script>
+    <script src="changelog.js?v=281"></script>
+    <script src="grants-data.js?v=281"></script>
+    <script src="orgs-data.js?v=281"></script>
+    <script src="programStatus.js?v=281"></script>
+    <script src="applications.js?v=281"></script>
+    <script src="backup.js?v=281"></script>
+    <script src="resultsGroups.js?v=281"></script>
+    <script src="topicIndex.js?v=281"></script>
+    <script src="freeHelp.js?v=281"></script>
+    <script src="app.js?v=281"></script>
     <!-- Cloudflare Web Analytics: cookieless visit counts (owner decision 2026-10-20). See the privacy page. -->
     <script defer src="/analytics.js"></script>
   </body>
