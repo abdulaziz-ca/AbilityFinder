@@ -223,20 +223,19 @@
 
   /* One row: a short label, the lines shown, the lines behind "More". */
   const row = (label, src, lines, more = []) => ({ label, src: src.split(" "), lines: [].concat(lines), more: [].concat(more) });
-  const onlyMore = (label, src, more) => row(label, src, [], more);
   const licence = (src, time) => row("Driver’s licence", src, time);
 
   const provinces = [
     { code: "AB", name: "Alberta", leave: [
       row("AISH and ADAP", "abkeep abres", ["Report the move as soon as you can.", "They stop once Alberta decides you no longer live there."]),
       row("Income Support", "about", "Only for people in Alberta."),
-      row("Moving help", "abmoving abreloc", ["AISH, ADAP and Income Support may help with a move to another province for money or family support.", "Ask before you book."], "Income Support: you may have to repay the moving costs if you apply in Alberta again within 12 months."),
+      row("Moving help", "abmoving abreloc", ["AISH, ADAP and Income Support may help with a move to another province for money or family support.", "Ask before you book.", "Income Support: you may have to repay the moving costs if you apply in Alberta again within 12 months."]),
       row("Health card", "abcancel", ["Cancel it.", "You are covered for the month you leave and the next 2 months."]),
       row("Equipment", "aadlguide", "Return beds, lifts, wheelchairs and children’s equipment owned by AADL."),
-      onlyMore("Trips", "abres", "AISH and ADAP can approve time away for up to six months in a year."),
+      row("Trips", "abres", "AISH and ADAP can approve time away for up to six months in a year."),
     ], arrive: [
       row("AISH and ADAP", "abapply abres", ["You must already live in Alberta to apply.", "A new medical report is part of it."]),
-      row("Income Support", "abother", "Not for a month another province already paid.", "Exceptions include leaving abuse or moving for a job."),
+      row("Income Support", "abother", ["Alberta normally won’t pay for a month another province already paid.", "Exceptions include leaving abuse or moving for a job."]),
       row("Emergency help", "abemerg", "Open 24 hours."),
       row("Health card", "abmove", ["Apply within 3 months.", "It starts on the first day of the third month."]),
       row("Drug plan (Non-Group)", "abdrug", ["Apply within 4 months and it starts with your health card.", "There is a monthly premium."]),
@@ -250,11 +249,11 @@
       row("Health card", "bcleave", ["Tell Health Insurance BC.", "You are covered for the rest of the month and two more months."]),
       row("PharmaCare", "bcleave", "It stops when you move for good."),
     ], arrive: [
-      row("Disability assistance", "bcpwd", "You need B.C.’s own PWD designation.", "On CPP disability? There is a shorter form."),
+      row("Disability assistance", "bcpwd", ["You need B.C.’s own PWD designation.", "On CPP disability? There is a shorter form."]),
       row("While you apply", "bcpwd bcapply bcmove", ["You can ask for income assistance while you apply, and faster help if it is urgent.", "B.C. does not pay for a move to B.C."]),
       row("Health card", "bcwait", ["Apply as soon as you arrive.", "The wait is the rest of the month plus two months."]),
       row("Fair PharmaCare", "bcfair", "Needs active MSP coverage."),
-      row("Home support", "bchome", "Three months in B.C. for some subsidized care.", ["Nursing and rehabilitation at home have no such rule.", "The wait can be waived in some cases."]),
+      row("Home support", "bchome", ["Three months in B.C. for some subsidized care.", "Nursing and rehabilitation at home have no such rule.", "The wait can be waived in some cases."]),
       row("CLBC", "clbc", ["You can apply before you move.", "Services start once you live in B.C."]),
       row("Autism", "bcautism", ["Bring the diagnosis report.", "B.C. may ask for a new one."]),
       licence("icbc", "Switch to a B.C. licence within 90 days."),
@@ -266,7 +265,7 @@
       row("Health card", "skhealth", "Covered for the rest of the month and the next two full months."),
       row("Equipment", "sail skloan", "Return SAIL and SaskAbilities loans."),
     ], arrive: [
-      row("SAID", "said saidmanual", "It needs its own disability assessment.", ["A 2018 manual says people on CPP disability skip it.", "SAID changed in 2026, so ask."]),
+      row("SAID", "said saidmanual", ["It needs its own disability assessment.", "A 2018 manual says people on CPP disability skip it.", "SAID changed in 2026, so ask."]),
       row("SIS", "sismanual", "It can pay while you wait for SAID."),
       row("Health card", "skhealth", "It may start on the first day of the third month."),
       row("Drug plan", "skdrug", "Needs Saskatchewan health coverage."),
@@ -293,12 +292,12 @@
     { code: "ON", name: "Ontario", leave: [
       row("ODSP and Ontario Works", "onodsp onows", ["Report the move.", "The last payment date is not published."]),
       row("Overpayments", "onows", "You must repay an overpayment even after you leave."),
-      row("Health card", "onout", "Covered to the end of the second full month after you leave.", "Not drugs outside hospital, ambulances, home care or devices."),
+      row("Health card", "onout", ["Covered to the end of the second full month after you leave.", "Not drugs outside hospital, ambulances, home care or devices."]),
       row("Drug plan", "ondrug", "It does not pay for prescriptions filled outside Ontario."),
     ], arrive: [
       row("ODSP", "onpresc", ["On CPP or QPP disability? The disability test is skipped.", "The money rules still apply."]),
       row("Ontario Works", "owres owemerg", ["No minimum time in the area.", "You can ask for emergency help on first contact."]),
-      row("Health card", "onin", ["No waiting period.", "Apply in person with three documents."], "You must be in Ontario for 153 of your first 183 days."),
+      row("Health card", "onin", ["No waiting period.", "You must be in Ontario for 153 of your first 183 days.", "Apply in person with three documents."]),
       row("Equipment (ADP)", "onadp", ["You need an Ontario health card.", "It does not pay for repairs."]),
       licence("onlic", "Your valid old licence works for 60 days."),
     ] },
@@ -306,15 +305,15 @@
       row("Allocation famille", "qcfam", ["Elle prend fin si vous quittez le Québec pour de bon.", "Appelez Retraite Québec dès que possible."]),
       row("Assurance maladie", "cha", "Jusqu’à trois mois après votre départ."),
       row("Assurance médicaments publique", "cha", "Elle prend fin le jour du départ."),
-      row("Aide sociale et solidarité sociale", "qcassist qclaw", ["Il faut habiter au Québec.", "La date du dernier versement n’est pas publiée. Demandez-la."], "Même sans déménager, une absence de plus de 7 jours de suite ou de plus de 15 jours dans un mois compte comme ne plus résider au Québec, sauf exceptions."),
+      row("Aide sociale et solidarité sociale", "qcassist qclaw", ["Il faut habiter au Québec.", "La date du dernier versement n’est pas publiée. Demandez-la.", "Absence de plus de 7 jours consécutifs au cours du même mois civil ou de plus de 15 jours au total dans ce mois ?", "Sauf exceptions, le programme considère alors que vous ne résidez plus au Québec."]),
     ], arrive: [
       row("Aide sociale et solidarité sociale", "qcassist", ["Il faut habiter au Québec. Appelez le 1 877 767-8773.", "Pour la solidarité sociale, il faut un rapport médical."]),
       row("Assurance maladie", "qcramq qcinscr", ["Inscrivez-vous à la RAMQ dès votre arrivée.", "Elle commence après un délai de 3 mois maximum.", "Votre ancienne province vous couvre pendant ce temps."]),
       row("Assurance médicaments", "qcmed", ["Elle est obligatoire si vous vous établissez au Québec.", "Le régime public est pour les personnes sans accès à un régime privé."]),
-      onlyMore("Revenu de base", "qcbase", "Il faut en général 66 mois de solidarité sociale au cours des 72 derniers mois. Les mois de rente d’invalidité reçue en résidant au Québec comptent aussi."),
+      row("Revenu de base", "qcbase", "Il faut en général 66 mois de solidarité sociale au cours des 72 derniers mois. Les mois de rente d’invalidité reçue en résidant au Québec comptent aussi."),
       row("Supplément pour enfant handicapé", "qcseh", "Il faut d’abord recevoir l’Allocation famille."),
       row("Rente d’invalidité", "qcrente", "La décision d’un autre organisme ne donne pas droit automatiquement à la rente du RRQ."),
-      onlyMore("Vignette de stationnement", "qcpark", "Celle d’une autre province est reconnue pour les visiteurs si elle porte le symbole du fauteuil roulant."),
+      row("Vignette de stationnement", "qcpark", "Celle d’une autre province est reconnue pour les visiteurs si elle porte le symbole du fauteuil roulant."),
       row("Permis de conduire", "qclic", "Vous pouvez conduire avec votre permis actuel, s’il est valide, jusqu’à 6 mois consécutifs."),
       row("HLM à Montréal", "qchlm", "12 mois dans la région au cours des deux dernières années."),
     ] },
@@ -338,22 +337,22 @@
     ], arrive: [
       row("Income Assistance", "nsia", ["You must live in and be in Nova Scotia.", "Urgent help may come before all papers are in."]),
       row("Health card", "nsin", ["It usually starts on the first day of the third month.", "Example: arrive September 27, covered December 1."]),
-      row("Disability Support Program", "nsdsp", "Needs a Nova Scotia health card.", ["You can write to the Minister to ask for a waiver, in some cases before you move.", "You then pay for the move and your interim coverage."]),
+      row("Disability Support Program", "nsdsp", ["Needs a Nova Scotia health card.", "You can write to the Minister to ask for a waiver, in some cases before you move.", "You then pay for the move and your interim coverage."]),
       row("Family Pharmacare", "nsfam", "Needs a current health card."),
       licence("nslic", "Get a Nova Scotia licence within 90 days."),
     ] },
     { code: "PE", name: "Prince Edward Island", leave: [
       row("Social Assistance", "pehand pereg", ["Report the move right away.", "It may be paid for the month you stop qualifying."]),
-      row("Health card", "pecard", ["You stay covered until your new province’s coverage starts, on the first day of the third month.", "Register in your new province within 30 days."]),
+      row("Health card", "pecard", ["PEI covers you until your new coverage starts, at most until the first day of the third month after you move.", "Register in your new province within 30 days."]),
     ], arrive: [
       row("Social Assistance", "pesa pereg", ["Call 1-877-569-0546.", "Bring proof you live in PEI.", "Emergency help for up to one month is possible before approval."]),
-      row("Health card", "pecardnew", ["Apply as soon as you arrive.", "It starts on the first day of the third month.", "Example: arrive July 4, covered October 1."], "Moving from another province? An Access PEI office can approve it the same day."),
+      row("Health card", "pecardnew", ["Apply as soon as you arrive.", "It starts on the first day of the third month.", "Moving from another province? An Access PEI office can approve it the same day."], "Example: arrive July 4, covered October 1."),
       row("AccessAbility Supports", "peaas", ["You need a PEI health number, so apply for the health card first.", "PEI does its own assessment.", "You must be under 65 when you apply."]),
-      onlyMore("Autism funding", "peautism", "School-age funding goes through AccessAbility Supports. Preschool funding starts with the Early Years Autism Service."),
+      row("Autism funding", "peautism", "School-age funding goes through AccessAbility Supports. Preschool funding starts with the Early Years Autism Service."),
       licence("pelic", ["Your old licence works for up to four months after you become a resident.", "No written or road test if you come from another province."]),
     ] },
     { code: "NL", name: "Newfoundland and Labrador", leave: [
-      row("Income Support", "nlres", ["It stops at the end of the pay period when you leave.", "Anything after that must be repaid."], "Leaving for a confirmed job: 30 more days may be paid."),
+      row("Income Support", "nlres", ["It normally stops at the end of the pay period when you leave.", "If you leave for a confirmed job, you may get 30 more days.", "You must repay anything paid beyond the allowed period."]),
       row("Health card", "nlmcp", "You stay covered for the month you arrive in your new province plus two more months."),
     ], arrive: [
       row("Income Support", "nlis", "Call 1-877-729-7888."),
@@ -367,20 +366,25 @@
   const federal = [
     row("Disability Tax Credit", "dtc", "Your approval stays until any end date on your notice."),
     row("Canada Disability Benefit", "cdb cdpay", ["Tell both Service Canada and the CRA your new address.", "Payments may stop if you do not."]),
-    row("CPP disability", "cpppay cppq", "Tell Service Canada your new address.", "Applying for the first time? If you live in Quebec and have worked there, you apply for the Quebec plan (QPP) instead."),
+    row("CPP disability", "cpppay cppq", ["Tell Service Canada your new address.", "If you live in Quebec and have worked there, apply for the Quebec plan (QPP) instead on your first application."]),
     row("Old Age Security and GIS", "oas", "Tell Service Canada."),
     row("Canada Child Benefit and the child disability benefit", "ccb", "Tell the CRA right away, or payments may stop."),
-    row("Groceries and essentials benefit (the old GST/HST credit)", "cgeb", "Tell the CRA."),
+    row("Groceries and essentials benefit (the old GST/HST credit)", "cgeb", "Tell the CRA your new address right away."),
     row("Dental plan (CDCP)", "change", "Tell Service Canada your new address."),
-    row("RDSP", "rdsp rdspout", "Money in the plan does not affect provincial benefits.", "In Quebec, New Brunswick and Prince Edward Island, taking money out may. Ask first."),
+    row("RDSP", "rdsp rdspout", ["Money in the plan does not affect provincial benefits.", "Withdrawals may affect benefits in Quebec, New Brunswick and Prince Edward Island.", "Ask first."]),
     row("Taxes", "ties taxpack", "Where you live on December 31 decides your province for that tax year."),
-    row("Provincial credits", "otb pecra nlcra acfb", "Those paid by the CRA can change after a move.", [
+    row("Provincial credits", "otb pecra nlcra acfb", [
+      "Those paid by the CRA can change after a move.",
       "Ontario: energy and property tax payments stop after the month you leave.",
       "PEI essentials benefit: you must live there on the first day of the quarter.",
       "Newfoundland and Labrador Disability Benefit: you must live there on the first day of the month.",
       "Alberta child and family benefit: starts the month after you become a resident.",
     ]),
-    row("Moving costs", "move medical", "You may claim them if you move at least 40 km closer to work or school.", "Moving to a more accessible home: up to $2,000 can count as a medical expense for a person with a severe and prolonged mobility impairment, or who lacks normal physical development."),
+    row("Moving costs", "move medical", [
+      "You may claim costs if you move at least 40 km closer to work or school by the shortest public route.",
+      "For a move to a more accessible home, up to $2,000 may count as a medical expense.",
+      "This is for someone with a severe and prolonged mobility impairment or who lacks normal physical development.",
+    ]),
     row("Health coverage", "cha care", ["Your old province covers hospital and doctor care for up to three months.", "Drugs and ambulances may not be covered."]),
     row("Social assistance waits", "fin", "Provinces can lose federal money if they set a waiting period for social assistance for Canadian citizens, permanent residents and some others."),
   ];
@@ -388,7 +392,7 @@
   const sourcesFor = rows => [...new Set(rows.flatMap(r => r.src))].map(id => pages[id]);
   const byCode = Object.fromEntries(provinces.map(p => [p.code, p]));
 
-  const PHONE = /\b1-\d{3}-\d{3}-\d{4}\b/g;
+  const PHONE = /\b1[- ]\d{3}[- ]\d{3}-\d{4}\b/g;
   const line = text => esc(text).replace(PHONE, n => `<a class="pay-tel" href="tel:${n.replace(/\D/g, "")}">${n}</a>`);
   const paras = lines => lines.map(x => `<p>${line(x)}</p>`).join("");
   const linkTo = (label, url) => `<a href="${esc(url)}" rel="noopener">${esc(label)}</a>`;

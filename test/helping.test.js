@@ -17,6 +17,68 @@ const TASKS = ["help", "talk", "sign", "money", "adult"];
 const text = html => html.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
 const BANNED = /you qualify|\bundefined\b|\bnull\b|\(more\)/i;
 
+// Read an answer or an opened navigation card without expanding its sources.
+const visible = html => html.replace(/<details class="topic-more">[\s\S]*?<\/details>/g, "");
+const answer = (code, task) => visible(helping.resultHtml(code, task));
+
+test("the RDSP guide shows the family rule and deadline before Show more", () => {
+  const { lead, items } = ctx.records.find(b => b.id === "rdsp").detail.aboutList;
+  assert.ok(lead.length <= 240);
+  assert.match(lead, /Grants.*December 31 of the year the beneficiary turns 49.*Bonds.*that year/);
+  const first = items.slice(0, 5);
+  assert.match(first.join(" "), /December 31, 2026.*family member.*open an adult’s plan/);
+  assert.ok(first.every(item => item.length <= 120));
+  assert.match(first.join(" "), /parent, blood or adopted sibling, spouse or common-law partner/);
+});
+
+test("both RDSP answers show the CRA capacity, relationship and successor limits", () => {
+  const items = ctx.records.find(b => b.id === "rdsp").detail.aboutList.items;
+  for (const body of [items.slice(0, 5).join(" "), answer("AB", "sign")]) {
+    assert.match(body, /no one is legally authorized/);
+    assert.match(body, /reasonable inquiry, the issuer must doubt.*contract/);
+    assert.match(body, /blood or adopted sibling, spouse or common-law partner/);
+    assert.match(body, /living apart because their relationship broke down/);
+    assert.match(body, /existing RDSP.*unless.*qualifying family member.*successor holder/);
+  }
+});
+
+test("federal consent and signing limits are in the answer, not the sources", () => {
+  const talk = answer("AB", "talk");
+  assert.match(talk, /AUT-01.*not online.*within six months of signing/);
+  assert.match(talk, /ISP-1603.*within one year of signing.*cancelled in writing/);
+  const sign = answer("AB", "sign");
+  assert.match(sign, /INS3280.*doctor fills in Part 3.*Two witnesses.*with an X/);
+  assert.match(sign, /December 31, 2026.*Bill C-43.*not law/);
+  assert.match(answer("AB", "money"), /relative cannot certify.*not paid.*yearly records/);
+});
+
+test("Veterans consent does not let a helper apply", () => {
+  assert.match(answer("ON", "talk"), /VAC 520.*does not let you apply for benefits/);
+});
+
+test("Quebec consent and termination rules and PEI fee ban are visible", () => {
+  assert.match(answer("QC", "sign"), /CRQ-002 prend fin si un rapport médical/);
+  assert.match(answer("QC", "money"), /SR-0014.*pas payé.*par écrit.*ne peut pas consentir.*l’atteste/);
+  assert.match(answer("PE", "money"), /agent cannot charge a fee/);
+});
+
+test("provincial answers show notice, retention, age and trustee exceptions", () => {
+  assert.match(answer("AB", "money"), /30 days’ written notice/);
+  assert.match(answer("BC", "talk"), /12 months.*cannot change direct deposit/);
+  assert.match(answer("BC", "adult"), /children’s ministry services.*six months before 19/);
+  assert.match(answer("SK", "money"), /receipts for five years.*closing statement.*within 30 days/);
+  assert.match(answer("ON", "money"), /not used if a guardian or power of attorney for property already acts/);
+  assert.match(answer("NB", "money"), /Report changes within 15 days/);
+});
+
+test("one navigation card reveals the rules, including guide-only legal rows", () => {
+  const link = label => label;
+  const provinces = helping.sectionHtml({ id: "provinces" }, link);
+  assert.match(provinces, /<details class="k-more moving-card"><summary>/);
+  assert.match(visible(provinces), /Mesure d’assistance.*Elle dure trois ans/);
+  assert.match(visible(helping.sectionHtml({ id: "federal" }, link)), /AUT-01.*within six months/);
+});
+
 test("all ten provinces, in the site’s order, with complete rows", () => {
   assert.deepEqual(helping.provinces.map(p => p.code), CODES);
   assert.deepEqual(helping.tasks.map(([id]) => id), TASKS);

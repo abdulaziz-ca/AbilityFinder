@@ -4608,19 +4608,19 @@ const BENEFITS = [
       about:
         "A long-term savings account for people approved for the DTC. The government may pay in grants (matching what you put in) and bonds (for lower incomes), depending on family income and contributions — potentially tens of thousands of dollars over time.",
       aboutList: {
-        lead: "A long-term savings account for people approved for the DTC. The government may pay in grants (matching what you put in) and bonds (for lower incomes), depending on family income and contributions — potentially tens of thousands of dollars over time.",
+        lead: "Savings for people approved for the DTC. Canada may pay grants and bonds depending on family income and contributions. Grants can match deposits until December 31 of the year the beneficiary turns 49. Bonds can be paid through that year.",
         items: [
+          // CRA RC4460, read 2026-12-30. Keep these conditions together before the five-item cutoff.
+          "Until December 31, 2026, a family member may open an adult’s plan only if no one is legally authorized to act for them.",
+          "After reasonable inquiry, the issuer must doubt the adult’s ability to enter the plan contract.",
+          "Only a parent, blood or adopted sibling, spouse or common-law partner can use this rule.",
+          "Spouses and partners living apart because their relationship broke down cannot use it.",
+          "An existing RDSP rules this out unless its holder is a qualifying family member who took over as successor holder.",
+          "Bill C-43 would make the rule permanent from January 1, 2027.", // parl.ca/legisinfo/en/bill/45-1/c-43
+          "It was not law on December 30, 2026, so check with the bank.",
           "Grants and bonds follow a different, earlier deadline than contributions.",
-          "A beneficiary's RDSP can receive a grant on contributions made until December 31 of the year in which the beneficiary turns 49.",
-          "A bond can be paid into an RDSP until the year in which the beneficiary turns 49.",
-          "Check which of the two windows applies to you. <a href=\"https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/registered-disability-savings-plan-rdsp/canada-disability-savings-grant-canada-disability-savings-bond.html\">Grant and bond rules</a>.",
-          "Some family members can open a plan for an adult who may not be able to sign a contract.",
-          "They can be a parent, brother, sister, spouse or partner.",
-          "The adult must have no plan yet and no legal representative.",
-          // CRA "Opening an RDSP" (topics/registered-disability-savings-plan-rdsp/opening-rdsp.html) and RC4460, read 2026-12-30. Re-check when Bill C-43 passes or dies.
-          "The CRA says this rule ends December 31, 2026.",
-          "Bill C-43 would make it permanent from January 1, 2027.", // parl.ca/legisinfo/en/bill/45-1/c-43
-          "The bill was not law on December 30, 2026, so ask the bank what it accepts now.",
+          "Bonds are for people with lower incomes.",
+          "Check the <a href=\"https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/registered-disability-savings-plan-rdsp/canada-disability-savings-grant-canada-disability-savings-bond.html\">grant and bond rules</a>.",
         ],
       },
       steps: [
