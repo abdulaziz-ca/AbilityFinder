@@ -814,8 +814,11 @@ test("home Back reuses the original entry after a deep link, reload, language sw
   const origin = page.locator('#v2-life-panel-turning18 [data-home-return]').first();
   await origin.click();
   await expect(route).toHaveAttribute("data-view", "detail");
+  expect(new URL(page.url()).search).toBe("");
+  await page.waitForTimeout(500); // Firefox hands the new entry to its parent process a moment later.
   await page.reload();
   await expect(route).toHaveAttribute("data-view", "detail");
+  expect(await page.evaluate(() => history.state.homeFrom)).toBeTruthy();
   await page.locator("#langBtn").click();
   await expect(route).toHaveAttribute("lang", "fr");
   await page.locator("#d-back").click();

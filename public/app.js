@@ -5629,6 +5629,8 @@ function wireAccessibility() {
 
   const scroller = panel.querySelector(".a11y-scroll");
   const status = document.getElementById("a11yStatus");
+  // Firefox leaves a control that is already half in view where it is.
+  panel.addEventListener("focusin", (e) => { if (e.target !== panel && e.target !== scroller) e.target.scrollIntoView({ block: "nearest", behavior: "instant" }); });
   let lastFocus = null;
   let madeInert = [];
   const openPanel = (open) => {
@@ -5947,7 +5949,8 @@ function setState(nextView, opts = {}, push = true) {
   if (editingReturn && view === "wizard") snap.editing = true;
   if (opts.fromStep != null) snap.fromStep = opts.fromStep;
   if (push && opts.homeFrom) snap.homeFrom = opts.homeFrom;
-  if (push) history.pushState(snap, "");
+  // A deep link names one page only. Moving on drops it, so a reload keeps the page in view.
+  if (push) history.pushState(snap, "", window.location.search ? window.location.pathname : "");
   else history.replaceState(snap, "");
   notifyStateChange("navigation");
   render();
