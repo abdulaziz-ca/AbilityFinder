@@ -633,9 +633,9 @@ test.describe("data-change procedure stays enforced", () => {
         continue;
       }
       // Check every expected asset exactly once. Checklist guides also need the
-      // state manager, at the same shared version as the other four assets.
+      // state manager, at the same shared version as the other assets.
       if (file.startsWith("public/guides/")) {
-        const assets = ["styles.css", "dbManager.js", "programStatus.js", "guide-prefs.js"];
+        const assets = ["favicon.svg", "styles.css", "dbManager.js", "programStatus.js", "guide-prefs.js"];
         if (source.includes("data-doc-tick=")) assets.push("stateManager.js");
         if (markers.length !== assets.length || assets.some(asset => source.split(`/${asset}?v=${currentVersion}\"`).length !== 2)) {
           markerProblems.push(`${file} (expected one current marker for each of ${assets.join(", ")})`);
