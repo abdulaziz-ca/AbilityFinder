@@ -2331,6 +2331,26 @@
     "who": ["you"],
     "reason": "Beaumont local record beaumont-recreation-inclusion-subsidy (2026-12-30)"
   },
+  "hintonFreedomExpressRoute": {
+    "short": "Check the physical or cognitive disability rule",
+    "who": ["you"],
+    "reason": "Hinton Freedom Express disability criteria"
+  },
+  "northBayParabusRoute": {
+    "short": "Check whether a disability stops you boarding regular buses",
+    "who": ["you"],
+    "reason": "North Bay ParaBus boarding rule"
+  },
+  "saultSteMarieParabusRoute": {
+    "short": "Check the physical disability or vision loss rules",
+    "who": ["you"],
+    "reason": "Sault Ste. Marie Parabus criteria"
+  },
+  "timminsParatransitRoute": {
+    "short": "Check the rules for steps or walking distance",
+    "who": ["you"],
+    "reason": "Timmins walking and stair criteria"
+  },
   "brooksRecreationFeeAssistanceRoute": {
     "short": "Check your income or benefits",
     "who": ["you"],
@@ -2552,7 +2572,7 @@
     "reason": "Pickering local record pickering-snow-clearing-program (2026-12-30)"
   },
   "pickeringPropertyTaxGrantRoute": {
-    "short": "Check you get or qualify for ODSP or GIS",
+    "short": "Check the Pickering grant or deferral benefit rules",
     "who": ["you"],
     "reason": "Pickering local record pickering-property-tax-grant (2026-12-30)"
   },
@@ -2617,17 +2637,17 @@
     "reason": "North Bay local record north-bay-disability-transit-pass (2026-12-30)"
   },
   "northBayPropertyTaxDeferralRoute": {
-    "short": "Check you get ODSP, or GIS as a senior",
+    "short": "Check your benefits or your spouse's benefits",
     "who": ["you"],
     "reason": "North Bay local record north-bay-property-tax-deferral (2026-12-30)"
   },
   "saultSteMariePropertyTaxDeferralRoute": {
-    "short": "Check you get ODSP, or GIS as a senior",
+    "short": "Check your benefits or your spouse's benefits",
     "who": ["you"],
     "reason": "Sault Ste. Marie local record sault-ste-marie-property-tax-deferral (2026-12-30)"
   },
   "thunderBayAffordableAccessRoute": {
-    "short": "Check Thunder Bay's income limits",
+    "short": "Check age, household income and other transit help",
     "who": ["you", "program"],
     "reason": "Thunder Bay local record thunder-bay-affordable-access (2026-12-30)"
   },
