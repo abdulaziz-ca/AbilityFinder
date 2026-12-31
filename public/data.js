@@ -157,7 +157,7 @@ const PROVINCE_NOTICES = {
 };
 /* New Brunswick municipalities offered in the questionnaire. */
 const NB_CITIES = [
-  "Bathurst", "Campbellton", "Dieppe", "Edmundston", "Fredericton", "Miramichi", "Moncton",
+  "Bathurst", "Campbellton", "Dieppe", "Edmundston", "Fredericton", "Grand Bay-Westfield", "Memramcook", "Miramichi", "Moncton",
   "Oromocto", "Quispamsis", "Riverview", "Rothesay", "Saint John", "Other / my town isn't listed",
 ];
 /* Nova Scotia municipalities offered in the questionnaire. */
@@ -185,6 +185,8 @@ const QC_CITIES = [
   "Montr\u00e9al", "Ville de Qu\u00e9bec", "Laval", "Gatineau", "Longueuil", "Sherbrooke",
   "Saguenay", "L\u00e9vis", "Trois-Rivi\u00e8res", "Terrebonne", "Saint-Jean-sur-Richelieu", "Repentigny",
   "Brossard", "Drummondville", "Saint-J\u00e9r\u00f4me", "Granby",
+  "Saint-Lambert-de-Lauzon", "Saint-Cyrille-de-Wendover", "Roxton Pond", "Saint-Alphonse-de-Granby",
+  "Sainte-C\u00e9cile-de-Milton", "Saint-Paul-d'Abbotsford",
   "Other / my town isn't listed",
 ];
 const CITIES_BY_PROVINCE = { AB: ALBERTA_CITIES, BC: BC_CITIES, ON: ON_CITIES, SK: SK_CITIES, MB: MB_CITIES, NB: NB_CITIES, NS: NS_CITIES, PE: PE_CITIES, NL: NL_CITIES, QC: QC_CITIES };
@@ -17898,11 +17900,11 @@ const BENEFITS = [
     "category": "Transit",
     "amount": "$4.00 per one-way trip; up to 50 subsidized trips a month",
     "summary": "Door-to-door shared rides for Riverview residents who need a wheelchair or scooter, permanently or for a time. The Town subsidizes the service in the Greater Moncton area.",
-    "note": "Temporary users get 40 subsidized trips a month. Going over the limit means no subsidized trips until next month. The $4.00 fare and rules are from 2023 documents.",
+    "note": "Temporary users get 40 subsidized trips a month. Going over the limit means no subsidized trips until next month. The $4.00 fare and rules are from 2023 documents. Trips outside service hours are not subsidized.",
     "requires": [
       "nb",
       "riverview",
-      "transitBarrier"
+      "riverviewWheelchairRoute"
     ],
     "eligibility": {
       "mode": "all",
@@ -17931,6 +17933,7 @@ const BENEFITS = [
         "Fill in the application and have your physician complete their statement.",
         "Send it to Town of Riverview, 30 Honour House Court, by email (info@townofriverview.ca) or fax 506-387-2033.",
         "Complete an interview with a committee member.",
+        "If you are refused, you can ask for a review.",
         "The form says completed applications are reviewed and finalized within 30 days.",
         "Once approved, call 506-384-0969 or 506-384-8974 to book, at least 24 hours ahead."
       ],
@@ -17939,9 +17942,8 @@ const BENEFITS = [
         "Physician statement"
       ],
       "tips": [
-        "Trips outside service hours are not subsidized. You pay the provider's full fare.",
-        "A booking 24 hours ahead can still be unavailable at busy times.",
-        "If you are refused, you can ask for a review."
+        "Outside service hours you pay the provider's full fare.",
+        "A booking 24 hours ahead can still be unavailable at busy times."
       ],
       "phone": "506-387-2020"
     }
@@ -18000,7 +18002,8 @@ const BENEFITS = [
     "note": "You must apply within the season's dates. The page does not publish how much help you get.",
     "requires": [
       "nb",
-      "dieppe",
+      "dieppeArea",
+      "under19",
       "dieppeProKidsRoute"
     ],
     "eligibility": {
@@ -18053,7 +18056,7 @@ const BENEFITS = [
     "requires": [
       "nb",
       "edmundston",
-      "child",
+      "under19",
       "edmundstonProKidsRoute"
     ],
     "eligibility": {
@@ -18099,11 +18102,12 @@ const BENEFITS = [
     "category": "Transit",
     "amount": "Adult fare $5.00; 10 rides $45; monthly pass $100",
     "summary": "Shared door-to-door rides in the Bathurst area for people whose disability stops them from using public transit. You must register and be approved first.",
-    "note": "The page gives two schedules: Monday to Saturday, and Monday to Friday 6 a.m. to 6 p.m. Confirm Saturday service. Book by 6 p.m. the day before.",
+    "note": "The page gives two schedules: Monday to Saturday, and Monday to Friday 6 a.m. to 6 p.m. Confirm Saturday service. Book by 6 p.m. the day before. The rates page does not list adapted rides separately.",
     "requires": [
       "nb",
       "bathurst",
-      "transitBarrier"
+      "transitBarrier",
+      "adaptedTransitAdmission"
     ],
     "eligibility": {
       "mode": "all",
@@ -18135,8 +18139,7 @@ const BENEFITS = [
       ],
       "tips": [
         "Rides are usually shared, so times may vary.",
-        "Paying cash? Bring the exact amount. No change is given.",
-        "These are FlexGo's posted fares. The rates page does not list adapted rides separately."
+        "Paying cash? Bring the exact amount. No change is given."
       ],
       "phone": "866-355-3539"
     }
@@ -18148,11 +18151,12 @@ const BENEFITS = [
     "category": "Transit",
     "amount": "Adult fare $5.00; 10 rides $45; monthly pass $100",
     "summary": "Shared door-to-door rides in the Edmundston area for people whose disability stops them from using public transit. You must register and be approved first.",
-    "note": "Rides run Monday to Friday, 6 a.m. to 6 p.m. Book at least 24 hours before you leave.",
+    "note": "Rides run Monday to Friday, 6 a.m. to 6 p.m. Book at least 24 hours before you leave. The rates page does not list adapted rides separately.",
     "requires": [
       "nb",
       "edmundston",
-      "transitBarrier"
+      "transitBarrier",
+      "adaptedTransitAdmission"
     ],
     "eligibility": {
       "mode": "all",
@@ -18184,8 +18188,7 @@ const BENEFITS = [
       ],
       "tips": [
         "Rides are usually shared, so times may vary.",
-        "Paying cash? Bring the exact amount. No change is given.",
-        "These are FlexGo's posted fares. The rates page does not list adapted rides separately."
+        "Paying cash? Bring the exact amount. No change is given."
       ],
       "phone": "866-355-3539"
     }
@@ -18201,7 +18204,6 @@ const BENEFITS = [
     "requires": [
       "nb",
       "riverview",
-      "child",
       "riverviewProKidsRoute"
     ],
     "eligibility": {
@@ -18209,9 +18211,9 @@ const BENEFITS = [
       "items": [
         "Your child lives in Riverview",
         "Your child is not in another paid program that season",
-        "You give 2 references who are not family, or your Canada Child Benefit notice"
+        "You give 2 non-family references who can confirm your financial need, or a Canada Child Benefit notice"
       ],
-      "note": "Call the Town about any other rules."
+      "note": "Ask the Town which ages it covers and about other rules."
     },
     "applyText": "See Riverview P.R.O. Kids",
     "applyUrl": "https://www.townofriverview.ca/parks-and-recreation/riverview-pro-kids",
@@ -18227,11 +18229,11 @@ const BENEFITS = [
         ]
       },
       "steps": [
-        "Gather 2 non-family references or your Canada Child Benefit notice.",
+        "Ask two people outside your family to vouch that money is tight, or find your Canada Child Benefit notice.",
         "Apply during the window for your season."
       ],
       "documents": [
-        "2 references who are not family, or a Canada Child Benefit notice"
+        "Names of 2 non-relatives able to verify financial need, or the Canada Child Benefit notice"
       ],
       "tips": [
         "Ask about the program at 506-387-2028."
@@ -18246,7 +18248,7 @@ const BENEFITS = [
     "category": "Tax",
     "amount": "Up to $300 a year off municipal property tax",
     "summary": "Cape Breton Regional Municipality homeowners in all its communities, including Sydney and Glace Bay, with household income under $41,664 can apply for a tax reduction.",
-    "note": "The 2026 form must be sworn or affirmed and sent in by December 31, 2026. Apply again each year. No back-dated exemptions. 2027 figures are not published.",
+    "note": "The 2026 form must be sworn or affirmed and sent in by December 31, 2026. Apply again each year. No back-dated exemptions. 2027 figures are not published. Tax returns and T4 slips are not accepted.",
     "requires": [
       "ns",
       "sydneyArea",
@@ -18279,12 +18281,9 @@ const BENEFITS = [
         "Send it by December 31, 2026 to 320 Esplanade, Sydney, or taxbill@cbrm.ns.ca."
       ],
       "documents": [
-        "Last year's CRA Notice of Assessment for each household member"
+        "Last year's CRA Notice of Assessment for each household member; without them you are not eligible"
       ],
-      "tips": [
-        "Tax returns and T4 slips are not accepted.",
-        "A missing Notice of Assessment makes the application ineligible."
-      ],
+      "tips": [],
       "phone": "902-563-5025"
     }
   },
@@ -18299,7 +18298,8 @@ const BENEFITS = [
     "requires": [
       "ns",
       "sydneyArea",
-      "transitBarrier"
+      "transitBarrier",
+      "adaptedTransitAdmission"
     ],
     "eligibility": {
       "mode": "all",
@@ -18340,7 +18340,7 @@ const BENEFITS = [
     "category": "Tax",
     "amount": "$650 or $450 a year off municipal property tax",
     "summary": "Tax relief on your main home in Kentville if your total household income is $37,000 or less.",
-    "note": "Apply every year by July 31. The 2026 date has passed. Amounts and income limits are adjusted each year. It does not cover area rates, interest or other charges.",
+    "note": "Apply every year by July 31. The 2026 date has passed. Amounts and income limits are adjusted each year. It does not cover area rates, interest or other charges. Some veterans' allowances and pensions are not income.",
     "requires": [
       "ns",
       "kentville",
@@ -18377,9 +18377,7 @@ const BENEFITS = [
       "documents": [
         "CRA Notice of Assessment for all household members"
       ],
-      "tips": [
-        "Some veterans' allowances and pensions do not count as income."
-      ]
+      "tips": []
     }
   },
   {
@@ -18392,7 +18390,7 @@ const BENEFITS = [
     "note": "The page does not publish the amount, deadlines, income rules or documents.",
     "requires": [
       "ns",
-      "kentville",
+      "kentvilleServingArea",
       "kentvilleSpikeFundRoute"
     ],
     "eligibility": {
@@ -18480,7 +18478,7 @@ const BENEFITS = [
     "note": "Only if you do not qualify for other funding, such as KidSport or Jumpstart, because of the activity or your age. Deadlines: January 1, March 1, June 1, September 1 and November 1.",
     "requires": [
       "ns",
-      "truro",
+      "colchesterArea",
       "truroCommunityActionFundRoute"
     ],
     "eligibility": {
@@ -18573,7 +18571,6 @@ const BENEFITS = [
     "requires": [
       "ns",
       "wolfville",
-      "child",
       "wolfvilleMudleyFundRoute"
     ],
     "eligibility": {
@@ -18582,7 +18579,7 @@ const BENEFITS = [
         "The child or youth is from the Town of Wolfville",
         "You need financial help to take part"
       ],
-      "note": ""
+      "note": "Ask the Town what ages it covers."
     },
     "applyText": "See recreation financial assistance",
     "applyUrl": "https://wolfville.ca/parks-and-recreation/recreation-programs/financial-assistance",
@@ -18610,7 +18607,7 @@ const BENEFITS = [
     "category": "Tax",
     "amount": "$750, $350 or $200 off property tax, by income",
     "summary": "For Yarmouth owners who live in a single-family home and have low household income.",
-    "note": "The 2026/27 deadline, August 7, 2026, has passed. Last year's taxes must be paid in full when you apply.",
+    "note": "The 2026/27 deadline, 5 p.m. on August 7, 2026, has passed. Last year's taxes must be paid in full when you apply. War Veterans Allowance and Pension Act income is left out.",
     "requires": [
       "ns",
       "yarmouth",
@@ -18645,9 +18642,7 @@ const BENEFITS = [
       "documents": [
         "2025 Notice of Assessment for you and everyone living in the home"
       ],
-      "tips": [
-        "War Veterans Allowance and Pension Act income is left out."
-      ],
+      "tips": [],
       "phone": "902-742-2521 ext. 226"
     }
   },
@@ -18669,7 +18664,7 @@ const BENEFITS = [
       "items": [
         "You live in Amherst and are assessed for the property",
         "It is your primary residence, year-round",
-        "Household income for the year before is $32,000 or less",
+        "Household income for the year before is within the $32,000 limit, not counting War Veterans Allowance or Pension Act pay",
         "Last year's rates and taxes are paid in full, or you have a payment plan"
       ],
       "note": "With taxes in arrears, you need a signed Payment Arrangement and at least 12 payments in a row made."
@@ -18694,9 +18689,7 @@ const BENEFITS = [
         "Notice of Assessment for the prior year",
         "Affidavit about your income"
       ],
-      "tips": [
-        "War Veterans Allowance and Pension Act payments are not counted."
-      ]
+      "tips": []
     }
   },
   {
@@ -20860,11 +20853,10 @@ const BENEFITS = [
         "Présentez-vous en personne avec vos preuves."
       ],
       "documents": [
-        "Preuve de revenu annuel, par exemple un avis de cotisation",
+        "Preuve de revenu annuel, comme un avis de cotisation (talons de paie refusés dans certains arrondissements)",
         "Preuve d’adresse à Montréal"
       ],
       "tips": [
-        "Selon l’arrondissement, les talons de paie ne sont pas acceptés.",
         "Arrivez tôt : les places partent selon l’ordre d’arrivée."
       ]
     }
@@ -20886,10 +20878,9 @@ const BENEFITS = [
     "eligibility": {
       "mode": "all",
       "items": [
-        "Vous avez 18 ans ou plus et vous n’êtes pas aux études (sauf preuve d’émancipation par le tribunal).",
-        "Et une de ces situations : aide sociale ou solidarité sociale.",
-        "Ou nouvel arrivant depuis moins de 12 mois et sans emploi.",
-        "Ou revenu familial sous le seuil de faible revenu avant impôt."
+        "Vous avez 18 ans ou plus, sauf si vous fournissez une preuve d’émancipation par le tribunal.",
+        "Vous n’êtes pas aux études.",
+        "Une situation : aide ou solidarité sociale, nouvel arrivant sans emploi (moins de 12 mois) ou faible revenu."
       ],
       "note": "Le tableau des documents parle d’un seuil après impôt : confirmez avec l’organisme partenaire."
     },
@@ -20935,7 +20926,8 @@ const BENEFITS = [
     "requires": [
       "qc",
       "saguenay",
-      "transitBarrier"
+      "transitBarrier",
+      "transportAdapteAdmission"
     ],
     "eligibility": {
       "mode": "all",
@@ -21013,13 +21005,13 @@ const BENEFITS = [
       "steps": [
         "Choisissez un lieu d’inscription : Chicoutimi, Jonquière ou La Baie.",
         "Présentez-vous en personne avec une preuve de revenu familial.",
+        "Un remplaçant peut s’inscrire pour vous avec une procuration signée et votre preuve de revenu.",
         "Choisissez une activité."
       ],
       "documents": [
         "Preuve de revenu familial (obligatoire)"
       ],
       "tips": [
-        "Une autre personne peut vous remplacer avec une procuration signée et votre preuve de revenu.",
         "Du matériel du Coffre aux sports est gratuit pour les personnes admissibles."
       ],
       "phone": "418 698-3057 (Chicoutimi), 418 542-7536 (Jonquière), 418 544-5611 (La Baie)"
@@ -21085,8 +21077,9 @@ const BENEFITS = [
     "note": "Tarifs au 1er juillet 2026 : comptant 4,00 $ en semaine et 3,00 $ la fin de semaine; mensuel 102,50 $ (77,00 $ aux 23 ans et moins, étudiants à temps plein et 65 ans et plus). Un diagnostic seul ne suffit pas.",
     "requires": [
       "qc",
-      "levis",
-      "transitBarrier"
+      "levisTransitArea",
+      "transitBarrier",
+      "transportAdapteAdmission"
     ],
     "eligibility": {
       "mode": "all",
@@ -21112,14 +21105,15 @@ const BENEFITS = [
       },
       "steps": [
         "Remplissez la partie 1 du formulaire de demande d’admission.",
-        "Faites remplir la partie 2 par un médecin ou un professionnel de la santé.",
-        "Envoyez par la poste au 1100, rue Saint-Omer, Lévis G6V 6N4, ou par télécopieur au 581-500-9858."
+        "Faites remplir la partie 2 par un médecin ou un professionnel du réseau de la santé et des services sociaux.",
+        "Vérifiez que ce professionnel est sur la liste des professionnels autorisés de la STLévis.",
+        "Envoyez par la poste au 1100, rue Saint-Omer, Lévis G6V 6N4, ou par télécopieur au 581-500-9858.",
+        "Une fois admis, utilisez les cartes à poinçons : les cartes de passages OPUS électroniques sont refusées."
       ],
       "documents": [
         "Formulaire de demande d’admission et ses annexes"
       ],
       "tips": [
-        "Les cartes de passages OPUS électroniques ne sont pas acceptées : utilisez les cartes à poinçons.",
         "Un formulaire incomplet est retourné."
       ],
       "phone": "418 837-9552"
@@ -21332,7 +21326,8 @@ const BENEFITS = [
     "requires": [
       "qc",
       "saintJeanSurRichelieu",
-      "transitBarrier"
+      "transitBarrier",
+      "transportAdapteAdmission"
     ],
     "eligibility": {
       "mode": "all",
@@ -21426,8 +21421,9 @@ const BENEFITS = [
     "note": "Il faut être admis. L’accompagnateur exigé par le transporteur ne paie pas; un accompagnateur facultatif paie et dépend des places. Une absence non annulée à temps peut entraîner une pénalité.",
     "requires": [
       "qc",
-      "drummondville",
-      "transitBarrier"
+      "drummondvilleTransitArea",
+      "transitBarrier",
+      "transportAdapteAdmission"
     ],
     "eligibility": {
       "mode": "all",
@@ -21476,16 +21472,18 @@ const BENEFITS = [
     "note": "La grille de prix en ligne date du 1er août 2014 : 3,25 $ le passage à Granby, 3,00 $ à 60 ans et plus, gratuit avant 12 ans (résidents de Granby). Confirmez le prix actuel avant de voyager.",
     "requires": [
       "qc",
-      "granby",
-      "transitBarrier"
+      "amiBusArea",
+      "transitBarrier",
+      "transportAdapteAdmission"
     ],
     "eligibility": {
       "mode": "all",
       "items": [
+        "Vous habitez à Granby, Roxton Pond, Saint-Alphonse-de-Granby, Sainte-Cécile-de-Milton ou Saint-Paul-d’Abbotsford.",
         "Vous avez une déficience qui cause une incapacité significative et persistante.",
         "Vos limitations de mobilité justifient le transport adapté."
       ],
-      "note": "La grille nomme Granby, Roxton Pond, Saint-Alphonse, Sainte-Cécile-de-Milton et Saint-Paul-d’Abbotsford."
+      "note": ""
     },
     "applyText": "Voir la demande d’admission d’Ami-Bus",
     "applyUrl": "https://amibus.org/transport-adapte/admission/demande-dadmission/",
@@ -21575,8 +21573,7 @@ const BENEFITS = [
     "note": "You pay for each ride. In Greater Charlottetown, Cornwall and Stratford: $17.50 one way or $35 return, plus $2.50 fuel surcharge per trip. Outside that area: $2.30 per km. The page does not say if tax is extra.",
     "requires": [
       "pe",
-      "charlottetownArea",
-      "transitBarrier"
+      "patElephantTripRoute"
     ],
     "eligibility": {
       "mode": "all",
@@ -21584,7 +21581,7 @@ const BENEFITS = [
         "You need accessible transportation because of a mobility challenge.",
         "The page does not publish a formal eligibility rule or an application."
       ],
-      "note": "Ask the service if it can meet your needs."
+      "note": "Ask the service if it can meet your needs and serve your trip."
     },
     "applyText": "See rates and contact the service",
     "applyUrl": "https://patandtheelephant.org/rates/",
@@ -22012,6 +22009,7 @@ const BENEFITS = [
     "requires": [
       "nb",
       "saintJohnArea",
+      "under19",
       "saintJohnProKidsRoute"
     ],
     "eligibility": {
@@ -29300,7 +29298,8 @@ const BENEFITS = [
     "requires": [
       "qc",
       "terrebonneArea",
-      "transitBarrier"
+      "transitBarrier",
+      "transportAdapteAdmission"
     ],
     "eligibility": {
       "mode": "all",
