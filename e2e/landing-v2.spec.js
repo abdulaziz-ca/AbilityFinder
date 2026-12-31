@@ -815,8 +815,9 @@ test("home Back reuses the original entry after a deep link, reload, language sw
   await origin.click();
   await expect(route).toHaveAttribute("data-view", "detail");
   expect(new URL(page.url()).search).toBe("");
-  await page.waitForTimeout(500); // Firefox hands the new entry to its parent process a moment later.
-  await page.reload();
+  // Playwright's own reload() opens a new history entry in Firefox. A page reload, like the browser button, keeps it.
+  await Promise.all([page.waitForEvent("load"), page.evaluate(() => { setTimeout(() => location.reload(), 0); })]);
+  await page.waitForFunction(() => history.state !== null);
   await expect(route).toHaveAttribute("data-view", "detail");
   expect(await page.evaluate(() => history.state.homeFrom)).toBeTruthy();
   await page.locator("#langBtn").click();
