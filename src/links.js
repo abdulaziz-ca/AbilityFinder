@@ -192,7 +192,7 @@ export const LINKS = [
   },
   {
     "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/registered-disability-savings-plan-rdsp/canada-disability-savings-grant-canada-disability-savings-bond.html",
-    "label": "Registered Disability Savings Plan (RDSP) — Grant and bond rules",
+    "label": "Registered Disability Savings Plan (RDSP) — grant and bond rules",
     "kind": "source"
   },
   {
@@ -1702,17 +1702,17 @@ export const LINKS = [
   },
   {
     "url": "https://www.slavelake.ca/DocumentCenter/View/11017",
-    "label": "Leisure Economic Assistance Program, LEAP (Slave Lake) — apply",
+    "label": "LEAP recreation help (Slave Lake and MD of Lesser Slave River) — apply",
     "kind": "apply"
   },
   {
-    "url": "https://www.slavelake.ca/2421/Facilities---MRC-and-NLAC",
-    "label": "Leisure Economic Assistance Program, LEAP (Slave Lake) — official source",
+    "url": "https://www.slavelake.ca/DocumentCenter/View/11012",
+    "label": "LEAP recreation help (Slave Lake and MD of Lesser Slave River) — official source",
     "kind": "source"
   },
   {
     "url": "https://www.olds.ca/living-in-olds/accessible-transportation/",
-    "label": "Sunshine Bus accessible rides (Olds) — apply",
+    "label": "Sunshine Bus rides within Olds — apply",
     "kind": "apply"
   },
   {
@@ -1722,12 +1722,12 @@ export const LINKS = [
   },
   {
     "url": "https://www.stettlerfcss.com/handi-bus",
-    "label": "Stettler and District Handi Bus — apply",
+    "label": "Handi Bus (Stettler and the surrounding county) — apply",
     "kind": "apply"
   },
   {
     "url": "https://minburncounty.ab.ca/transportation-services",
-    "label": "Taxi vouchers and Handivan (Vegreville) — apply",
+    "label": "Taxi vouchers and Handivan (Vegreville and surrounding areas) — apply",
     "kind": "apply"
   },
   {
@@ -1982,7 +1982,7 @@ export const LINKS = [
   },
   {
     "url": "https://guelph.ca/living/getting-around/bus/mobility-service/eligibility-and-application/",
-    "label": "Guelph Transit Mobility Services — apply",
+    "label": "Guelph Transit Mobility Services for residents and visitors — apply",
     "kind": "apply"
   },
   {
@@ -2022,7 +2022,7 @@ export const LINKS = [
   },
   {
     "url": "https://www.thunderbay.ca/city-services/transit/liftplus-specialized-transit/",
-    "label": "Lift+ Specialized Transit (Thunder Bay) — apply",
+    "label": "Lift+ Specialized Transit for Thunder Bay residents and visitors — apply",
     "kind": "apply"
   },
   {
@@ -2062,22 +2062,22 @@ export const LINKS = [
   },
   {
     "url": "https://www.vernon.ca/parks-recreation/registration-rentals/discounts",
-    "label": "Vernon recreation Affordable Access and disability discounts — apply",
+    "label": "Vernon recreation discounts and Affordable Access (Vernon, Coldstream and areas B and C) — apply",
     "kind": "apply"
   },
   {
     "url": "https://www.salmonarmrecreation.ca/admission-rates/access-pass/",
-    "label": "Salmon Arm Recreation Access Pass — apply",
+    "label": "Recreation Access Pass (Salmon Arm and some nearby areas) — apply",
     "kind": "apply"
   },
   {
     "url": "https://www.williamslake.ca/409/Affordable-Recreation-Card",
-    "label": "Cariboo Memorial Complex recreation card and Disability Pass — apply",
+    "label": "Recreation card and Disability Pass (Williams Lake and Central Cariboo) — apply",
     "kind": "apply"
   },
   {
     "url": "https://www.rdn.ca/recreation-programs-registration",
-    "label": "Oceanside recreation financial assistance (RDN) — apply",
+    "label": "RDN recreation assistance (Parksville and the Oceanside area) — apply",
     "kind": "apply"
   },
   {

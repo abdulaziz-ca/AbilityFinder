@@ -102,8 +102,8 @@ test("papers saved before private notes existed come back, and only in the priva
   const draft = L.readDraft({ v: 1, fields: { name: "Test Person", "tribunal.cdb.r1": "PRIVATE REASON", "tribunal.cdb.docs": "PRIVATE DOC", "tribunal.cdb.dates": "January 5", "tribunal.cdb.confirmLimit": "1", "tribunal.odsp.r1": "WHICH PROGRAM" } });
   const id = A.routes.find((r) => r.key === "cdb").ids;
   assert.equal(id.length, 1);
-  assert.match(build(id[0], "notes", T.values(id[0], draft, "notes")).text, /PRIVATE REASON[^]*PRIVATE DOC/);
-  for (const doc of T.docsFor(id[0]).filter((d) => d !== "notes")) assert.doesNotMatch(build(id[0], doc, T.values(id[0], draft, doc)).text, /PRIVATE/, doc);
+  assert.match(build(id[0], "notes", T.values(id[0], "notes", draft)).text, /PRIVATE REASON[^]*PRIVATE DOC/);
+  for (const doc of T.docsFor(id[0]).filter((d) => d !== "notes")) assert.doesNotMatch(build(id[0], doc, T.values(id[0], doc, draft)).text, /PRIVATE/, doc);
   assert.equal(draft.fields["tribunal.odsp.r1"], "WHICH PROGRAM");
   assert.ok(!Object.keys(draft.fields).some((k) => /confirmLimit/.test(k)));
 });
