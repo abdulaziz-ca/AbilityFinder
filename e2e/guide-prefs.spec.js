@@ -36,5 +36,5 @@ test("a saved theme, contrast and text size apply on a guide", async ({ browser 
 
 test("the guides index is labelled Canada-wide", async ({ page }) => {
   await page.goto("/guides/");
-  await expect(page.locator(".eyebrow").first()).toHaveText("Canada-wide · federal, provincial and local programs");
+  await expect(page.locator(".eyebrow").first()).toHaveText("Canada-wide · federal, provincial, territorial and local programs");
 });
