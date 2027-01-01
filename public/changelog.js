@@ -1,5 +1,19 @@
 /* Public record of material catalog and guide changes. Keep newest entries first. */
 const DATA_CHANGELOG = [
+  { date: "2027-01-01", text: "Checks before our launch. Some income programs no longer show as a match from income alone. The Home Accessibility Tax Credit guide has the new rule for 2026. Three guides show only the 2027 amounts.",
+    revision: 38,
+    changes: [
+      { recordId: "home-accessibility-tax-credit", kind: "rule", summary: "The same cost can no longer also be claimed as a medical expense." },
+      { recordId: "aish", kind: "amount", summary: "Now shows only the current monthly amount." },
+      { recordId: "adap", kind: "amount", summary: "Now shows only the current monthly amount." },
+      { recordId: "peace-river-taxi-pass", kind: "amount", summary: "Now shows only the current price." },
+      { recordId: "ab-income-support", kind: "rule", summary: "Now asks you to check basic needs, income and assets." },
+      { recordId: "on-ontario-works", kind: "rule", summary: "Now asks you to check financial need." },
+      { recordId: "qc-aide-sociale", kind: "rule", summary: "Now asks you to check income, assets and health limits." },
+      { recordId: "qc-solidarite-sociale", kind: "rule", summary: "Now asks you to check health limits, income and assets." },
+      { recordId: "ns-childrens-oral-health", kind: "rule", summary: "No longer shown for people over the age limit." },
+    ],
+  },
   { date: "2027-01-01", text: "Fixed more results that were too sure, and some that said no too soon. Six programs now ask you to check a rule we never asked about. Three city recreation programs no longer rule out higher incomes, because their pages list other routes or higher limits.",
     revision: 37,
     changes: [

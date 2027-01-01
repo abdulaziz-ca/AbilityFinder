@@ -16,7 +16,7 @@ test("every permanent page is current in both languages", () => {
   for (const entry of SITE_PAGES) {
     const html = read(`public${entry.path}.html`);
     assert.equal(html, sitePage(entry).replace(/[ \t]+$/gm, ""), `${entry.path} is stale: run npm run gen:guides`);
-    assert.match(html, entry.lang === "fr" ? /<html lang="fr-CA">/ : /<html lang="en">/);
+    assert.match(html, entry.lang === "fr" ? /<html lang="fr-CA"(?: class="share-page")?>/ : /<html lang="en"(?: class="share-page")?>/);
     assert.ok(html.includes(`<link rel="canonical" href="https://abilityfinder.ca${entry.path}" />`));
     for (const lang of ["en", "fr"]) assert.ok(html.includes(`hreflang="${lang}" href="https://abilityfinder.ca${PERMANENT.PATHS[entry.id][lang]}"`), entry.path);
     const refs = assetRefs(html);

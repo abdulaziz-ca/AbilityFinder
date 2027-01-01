@@ -1182,7 +1182,7 @@
     "reason": "Provincial-sweep record on-healthy-smiles (2026-10-17)"
   },
   "onOntarioWorksRoute": {
-    "short": "Check the program's income test",
+    "short": "Check financial need",
     "who": ["you", "program"],
     "reason": "Provincial-sweep record on-ontario-works (2026-10-17)"
   },
@@ -1287,7 +1287,7 @@
     "reason": "Provincial-sweep record ab-home-care (2026-10-17)"
   },
   "abIncomeSupportRoute": {
-    "short": "Check the program's income test",
+    "short": "Check basic needs, income and assets",
     "who": ["you", "program"],
     "reason": "Provincial-sweep record ab-income-support (2026-10-17)"
   },
@@ -2097,12 +2097,12 @@
     "reason": "Provincial-sweep record nl-caregiver-benefit (2026-10-17)"
   },
   "qcSolidariteSocialeRoute": {
-    "short": "Vérifiez vos contraintes sévères de santé et vos revenus",
-    "who": ["you", "professional"],
+    "short": "Vérifiez la santé, les revenus et les biens",
+    "who": ["you", "professional", "program"],
     "reason": "Provincial-sweep record qc-solidarite-sociale (2026-10-17)"
   },
   "qcAideSocialeRoute": {
-    "short": "Vérifiez le critère de revenu du programme",
+    "short": "Vérifiez les revenus, les biens et la santé",
     "who": ["you", "program"],
     "reason": "Provincial-sweep record qc-aide-sociale (2026-10-17)"
   },

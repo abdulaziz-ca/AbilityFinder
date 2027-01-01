@@ -77,19 +77,20 @@ test('changelog is newest-first, has no future dates, and October review count m
   const ctx = context();
   vm.runInContext(fs.readFileSync('public/changelog.js', 'utf8') + '\nglobalThis.entries = DATA_CHANGELOG;', ctx);
   assert.equal(ctx.entries[0].date, '2027-01-01');
-  assert.equal(ctx.entries[1].date, '2026-12-31');
+  assert.equal(ctx.entries[1].date, '2027-01-01');
   assert.equal(ctx.entries[2].date, '2026-12-31');
   assert.equal(ctx.entries[3].date, '2026-12-31');
   assert.equal(ctx.entries[4].date, '2026-12-31');
   assert.equal(ctx.entries[5].date, '2026-12-31');
   assert.equal(ctx.entries[6].date, '2026-12-31');
-  for (let i = 7; i <= 10; i++) assert.equal(ctx.entries[i].date, '2026-12-30');
-  for (let i = 11; i <= 20; i++) assert.equal(ctx.entries[i].date, '2026-12-29');
-  for (let i = 21; i <= 35; i++) assert.equal(ctx.entries[i].date, '2026-12-28');
-  assert.equal(ctx.entries[36].date, '2026-10-22');
+  assert.equal(ctx.entries[7].date, '2026-12-31');
+  for (let i = 8; i <= 11; i++) assert.equal(ctx.entries[i].date, '2026-12-30');
+  for (let i = 12; i <= 21; i++) assert.equal(ctx.entries[i].date, '2026-12-29');
+  for (let i = 22; i <= 36; i++) assert.equal(ctx.entries[i].date, '2026-12-28');
+  assert.equal(ctx.entries[37].date, '2026-10-22');
   // New-page notes have no record revision.
-  assert.deepEqual(Array.from(ctx.entries.slice(0, 33), e => e.revision), [
-    37, 36, undefined, undefined, 35, 34, 33, 32, 31, 30, 29, 28, undefined, 27, 26, undefined, undefined, 25, 24, 23, undefined, 22, 21, 20, 19, undefined, undefined, undefined, 18, undefined, 17, undefined, 16,
+  assert.deepEqual(Array.from(ctx.entries.slice(0, 34), e => e.revision), [
+    38, 37, 36, undefined, undefined, 35, 34, 33, 32, 31, 30, 29, 28, undefined, 27, 26, undefined, undefined, 25, 24, 23, undefined, 22, 21, 20, 19, undefined, undefined, undefined, 18, undefined, 17, undefined, 16,
   ]);
   for (let i = 0; i < ctx.entries.length; i++) {
     assert.ok(ctx.entries[i].date <= '2027-01-01');

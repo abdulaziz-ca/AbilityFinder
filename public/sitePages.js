@@ -50,7 +50,8 @@
         ["Liens vers d’autres sites", `<p>Les liens officiels ouvrent d’autres sites. Leurs propres règles de confidentialité s’appliquent.</p>`],
         ["Effacer vos données", `<p>Choisissez <b>Recommencer</b> dans l’application pour effacer vos réponses, ou effacez les données de ce site dans votre navigateur. Nous ne pouvons pas les récupérer ensuite.</p>`],
         ["Avis important", `<p>AbilityFinder est un outil gratuit. Il ne donne <b>pas</b> de conseils juridiques, médicaux ou financiers et n’est affilié à aucun gouvernement.</p><p>Les montants sont des montants ou des limites publiés, pas une estimation de ce que vous recevrez. Les règles changent. Vérifiez toujours la page officielle avant de faire une demande.</p>`],
-        ["Une question sur la confidentialité?", `<p>Écrivez à ${mail}.</p>`],
+        ["Les commentaires que vous envoyez, et vos choix", `<p>Nous gardons les courriels de commentaires pendant <b>12 mois</b> au maximum, puis nous les supprimons. Vous pouvez demander en tout temps de voir, de corriger ou de supprimer ce que vous nous avez envoyé.</p><p>Cloudflare et notre fournisseur de courriel peuvent traiter les commentaires et les messages à l’assistant sur des ordinateurs situés hors de votre province ou hors du Canada.</p>`],
+        ["Une question ou une plainte sur la confidentialité?", `<p>La personne qui gère AbilityFinder est responsable de la protection des renseignements personnels. Écrivez à ${mail}.</p><p>Si notre réponse ne règle pas le problème, vous pouvez aussi vous adresser au commissariat à la protection de la vie privée du Canada ou à l’organisme responsable de votre province. Au Québec, c’est la Commission d’accès à l’information.</p>`],
       ],
     } : {
       kicker: "Privacy & disclaimer",
@@ -67,7 +68,8 @@
         ["Links to other sites", `<p>Official links open other websites. Their own privacy policies apply there.</p>`],
         ["Clearing your data", `<p>Choose <b>Start over</b> in the app to wipe your answers, or clear this site's data in your browser. We can't get them back afterwards.</p>`],
         ["Important disclaimer", `<p>AbilityFinder is a free helper tool. It is <b>not</b> legal, medical, or financial advice, and it is not affiliated with any government.</p><p>Dollar figures are published amounts or limits, not an estimate of what you will get. Rules change. Always check the official page before you apply.</p>`],
-        ["A privacy question?", `<p>Write to ${mail}.</p>`],
+        ["Feedback you send us, and your choices", `<p>We keep feedback emails for up to <b>12 months</b>, then delete them. You can ask to see, correct or delete what you sent us at any time.</p><p>Cloudflare and our email provider may handle feedback and assistant messages on computers outside your province or outside Canada.</p>`],
+        ["A privacy question or complaint?", `<p>The person who runs AbilityFinder is responsible for privacy. Write to ${mail}.</p><p>If our answer does not settle it, you can also contact the privacy commissioner for Canada or for your province.</p>`],
       ],
     };
 

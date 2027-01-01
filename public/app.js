@@ -1410,6 +1410,7 @@ const REQS = {
     unmet: "A professional assessment of unmet care needs decides access.",
   },
   abIncomeSupportRoute: {
+    short: "Check basic needs, income and assets",
     who: ["you", "program"],
     met: () => false,
     fixed: false,
@@ -2755,8 +2756,8 @@ const REQS = {
   nsChildrensOralHealthRoute: {
     short: "Check your child's age",
     who: ["you", "program"],
-    met: () => ageIn("under6", "6to11", "12to15"),
-    fixed: false,
+    met: () => ageIn("under6", "6to11"),
+    fixed: () => Boolean(answers.ageBand) && !ageIn("under6", "6to11", "12to15"),
     unmet: "Your child is 14 or younger with a valid Nova Scotia health card; no income test is stated.",
   },
   nsCommunityBusPassRoute: {
@@ -3259,6 +3260,7 @@ const REQS = {
     unmet: "The senior you care for must be under the household income limit and have high care needs.",
   },
   qcSolidariteSocialeRoute: {
+    short: "Vérifiez la santé, les revenus et les biens",
     who: ["you", "professional", "program"],
     lang: "fr",
     met: () => false,
@@ -3266,6 +3268,7 @@ const REQS = {
     unmet: "Le programme vérifie les contraintes sévères de santé, les revenus et les biens.",
   },
   qcAideSocialeRoute: {
+    short: "Vérifiez les revenus, les biens et la santé",
     who: ["you", "program"],
     lang: "fr",
     met: () => false,

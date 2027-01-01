@@ -4512,6 +4512,7 @@ const BENEFITS = [
         "Real examples of how it limits you (focus, memory, walking, self-care, etc.)",
       ],
       tips: [
+        "You can apply yourself for free. If a company offers to apply for you, get its fee in writing before you sign.",
         "Ask your practitioner to describe the effects on your daily life, with examples. The CRA uses that information to decide eligibility.",
         "Your practitioner may charge you to complete the form. You pay that fee, but you may be able to claim it as a medical expense.",
         "List the everyday activities affected, and whether they fall under walking, mental functions, dressing, feeding, eliminating, hearing, speaking or vision.",
