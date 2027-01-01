@@ -90,3 +90,13 @@ test("long odd input stays fast", () => {
   for (const t of [".".repeat(2000), "1 ".repeat(999) + "xx", "a\n".repeat(1000), "call ".repeat(400)]) { crisisReply(t); const g = createReplyGuard("x"); for (const c of t) g.push(c); g.end(); }
   assert.ok(process.cpuUsage().user - start < 1_500_000);
 });
+
+test("the wider message set: every crisis is caught and every ordinary question goes on", () => {
+  const set = require("./fixtures/crisis-messages.json");
+  assert.deepEqual(set.crisis.filter((q) => !crisisReply(q)), [], "missed");
+  assert.deepEqual(set.ordinary.filter((q) => crisisReply(q)), [], "wrongly stopped");
+});
+
+test("a safe line after a replaced line is kept", () => {
+  assert.match(run("Do I qualify?", "You qualify\nplease submit the form online."), /Only the program can decide[\s\S]*please submit the form online\./);
+});

@@ -419,17 +419,17 @@
   route("NT", "nt-ehb", "Extended Health Benefits", "nt-extended-health-benefits", "nt-ehb-appeal nt-travel-form",
     step("Send the Extended Health Benefits Appeal Request Form with your papers.", "60 days from when you received the decision.", "Email ehbappeals@gov.nt.ca or fax 867-777-3197.", "nt-ehb-appeal"), null, {
       kind: "attach", cannot: ["This decision is final. There is no second appeal in this program."], help: ["Someone you authorize can send it for you.", "Add letters from your health care provider if you can.", "If the Medical Travel Office refused your trip, use the medical travel form instead. If you are not sure, check your letter or call 800-661-0830."],
-      timing: "For a medical travel appeal: 10 business days if the trip is coming up, or 30 business days if it already happened. This counts from when they have enough information. No time is published for other appeals.",
+      timing: "For a medical travel appeal: 10 business days if the trip is coming up, or 30 business days if it already happened. This counts from when they have enough information. The form gives 30 business days for other appeals.",
     });
   route("NT", "nt-travel", "Medical travel", "nt-medical-travel", "nt-travel-page nt-travel-form",
     step("Send the medical travel Appeal Request Form.", "60 days from the Medical Travel Office's decision.", "Attach the decision. Email medtravappeal@gov.nt.ca or fax 867-873-0266.", "nt-travel-page"), null, {
-      kind: "attach", help: ["This form is for a decision by the Medical Travel Office. Extended Health Benefits has its own form for its other decisions."], timing: "10 business days if the trip is coming up. 30 business days if it already happened.",
+      kind: "attach", help: ["This form is for a decision by the Medical Travel Office. Extended Health Benefits has its own form for its other decisions."], timing: "10 business days if the trip is coming up, or 30 business days if it already happened. This counts from when they have all the papers they need.",
     });
   route("NT", "nt-housing", "Housing NWT programs", "nt-public-housing nt-mobility-modifications nt-seniors-home-repair nt-seniors-aging-in-place", "nt-housing-appeal nt-housing-form",
     step("Appeal in writing to the office that decided.", unknown, "For public housing, write to your Local Housing Organization, or the District Office if your community has none. For home repair programs, write to the District Office.", "nt-housing-appeal"),
-    step("Appeal to the next level.", "20 business days from when you get the decision, if this goes to the Housing Appeal Committee. No limit is published for the District Office, so ask right away.", "Public housing: write to the District Office. Home repair programs, or a community with no Local Housing Organization: send the Appeal Form and the decision to NWTHCAppealCommittee@gov.nt.ca.", "nt-housing-appeal"), {
+    step("Appeal to the next level.", "20 business days from when you get the decision, if this goes to the Housing Appeal Committee. No limit is published for the District Office, so ask right away.", "If a Local Housing Organization decided, write to the District Office. If the District Office decided, send the Appeal Form and the decision to NWTHCAppealCommittee@gov.nt.ca.", "nt-housing-appeal"), {
       cannot: ["Applications that were incomplete or refused because the budget ran out.", "Issues under the Residential Tenancies Act. The official page has the full list."],
-      help: ["Public housing has a third level: the Housing Appeal Committee. You have 20 business days from when you get the decision. Send the Appeal Form and the decision to NWTHCAppealCommittee@gov.nt.ca."],
+      help: ["If you started with a Local Housing Organization, there is a third level: the Housing Appeal Committee. You have 20 business days from when you get the decision. Send the Appeal Form and the decision to NWTHCAppealCommittee@gov.nt.ca."],
     });
   route("NT", "nt-sfa", "Student Financial Assistance", "nt-student-disability-grants", "nt-sfa-appeal nt-sfa-form",
     step("Ask for an internal review in writing.", "30 days from when you were told of the decision.", "Fill out Form C and check the internal review box. Send it to nwtsfa@gov.nt.ca. Questions: 1-800-661-0793.", "nt-sfa-appeal"),
@@ -438,7 +438,7 @@
       help: ["The first 30 days can start before you read the decision: the same day for a call or voicemail, 2 days after an email, 10 days after a letter is mailed."],
     });
   route("NT", "nt-heat", "Senior Home Heating Subsidy", "nt-senior-home-heating", "nt-heat-policy",
-    step("Appeal in writing after you get a refusal letter.", "30 days from the date of the letter.", "Send it to the Registrar of Appeals or take it to your local ECE Service Centre. Give your name, address and phone number, and say why you disagree.", "nt-heat-policy"));
+    step("Appeal in writing after you get a refusal letter.", "30 days from the date of the letter.", "Send it to the Registrar of Appeals or take it to your local ECE Service Centre. Include the decision, such as a copy of the refusal letter. Give your name, address and phone number, and say why you disagree.", "nt-heat-policy"));
   route("NU", "nu-ia", "Income Assistance", "nu-income-assistance", "nu-ia-appeal",
     step("Appeal to the Income Assistance Appeal Committee.", "7 days from the date of the assessment.", "Get the Appeal Form from your Income Assistance Worker, fill it out and give it back to them.", "nu-ia-appeal"),
     step("Appeal to the Income Assistance Appeal Board.", "7 days. The page does not say from when, so act as soon as you get the decision.", "Give the second appeal form to your Income Assistance Worker. This decision is final.", "nu-ia-appeal"), {

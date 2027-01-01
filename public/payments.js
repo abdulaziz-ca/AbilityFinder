@@ -187,16 +187,16 @@
   const fiveTen = "If it has not come, wait **5 to 10 business days** after the payment date, then call.";
 
   route("FED", "ei-sickness", "EI Sickness Benefits", "ei-sickness", "launch-ei-sickness launch-ei-contact", {
-    late: late("launch-ei-sickness", "The first payment is about 28 days after you apply.", ["Ask Service Canada if your payment has not arrived."]),
+    late: late("launch-ei-sickness", "If Service Canada approves you and has everything it asked for, the first payment is about 28 days after you apply.", ["Ask Service Canada if your payment has not arrived."]),
     phones: [tel("Service Canada", "1-800-206-7218", "launch-ei-contact"), tel("TTY", "1-800-529-3742", "launch-ei-contact")],
-    paid: block("launch-ei-sickness", "There is one unpaid week. The first payment is about 28 days after you apply."),
+    paid: block("launch-ei-sickness", "There is one unpaid week. If Service Canada approves you and has everything it asked for, the first payment is about 28 days after you apply."),
     report: block("launch-ei-sickness", "File reports every two weeks."),
     overpaid: owed("launch-ei-sickness", [], [], { appeal: "ei-special" }),
   });
   route("FED", "ei-caregiving", "EI Caregiving Benefits", "ei-caregiving", "launch-ei-caregiving launch-ei-contact", {
-    late: late("launch-ei-caregiving", "The first payment is about 28 days after you apply.", ["Ask Service Canada if your payment has not arrived."]),
+    late: late("launch-ei-caregiving", "If Service Canada approves you and has everything it asked for, the first payment is about 28 days after you apply.", ["Ask Service Canada if your payment has not arrived."]),
     phones: [tel("Service Canada", "1-800-206-7218", "launch-ei-contact"), tel("TTY", "1-800-529-3742", "launch-ei-contact")],
-    paid: block("launch-ei-caregiving", "There is one unpaid week. Only one caregiver serves it if you share the benefit. The first payment is about 28 days after you apply."),
+    paid: block("launch-ei-caregiving", "There is one unpaid week. Only one caregiver serves it if you share the benefit. If Service Canada approves you and has everything it asked for, the first payment is about 28 days after you apply."),
     report: block("launch-ei-caregiving", "File reports every two weeks."),
     overpaid: owed("launch-ei-caregiving", [], [], { appeal: "ei-special" }),
   });

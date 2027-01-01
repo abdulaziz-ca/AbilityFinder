@@ -32156,7 +32156,7 @@ const BENEFITS = [
       "mode": "all",
       "items": [
         "You own the home, and you or a household member has a disability.",
-        "You are over 19 years old.",
+        "You are 19 or older when you apply.",
         "You have lived in the NWT for three years and in your home for over a year.",
         "Your home is within municipal boundaries, with power, water, heat and working sewage.",
         "Household income is within the limit for your community."
@@ -32797,7 +32797,7 @@ const BENEFITS = [
       },
       "steps": [
         "Read the program guide on the official page.",
-        "For the loan, apply before you start. For the rebate, apply within 60 days of finishing the work.",
+        "For the loan, wait for approval before you start work. For the rebate, apply within 60 days of finishing the work.",
         "Phone 844-413-9355 or email homeownership@nunavuthousing.ca."
       ],
       "documents": [
@@ -32848,7 +32848,7 @@ const BENEFITS = [
       "tips": [
         "Repairs must cost at least $1,000. Money is limited.",
         "You can use it along with the Home Renovation Program.",
-        "If you are refused, you can ask for a review. It goes to the Nunavut Housing Corporation Executive Committee. The guide gives no deadline, so ask right away."
+        "If you are refused, you can ask for a review. It goes to the Nunavut Housing Corporation Corporate Executive Committee. The guide gives no deadline, so ask right away."
       ]
     }
   },
@@ -32916,7 +32916,7 @@ const BENEFITS = [
       ],
       "tips": [
         "Main tenants aged 60 or older pay only on income above a limit for their community.",
-        "Full-time students may pay no rent, and every unit has a maximum rent.",
+        "Primary tenants who are full-time students may pay no rent, and every unit has a maximum rent.",
         "If your income drops for a long time, ask for lower rent right away.",
         "The public page does not list the age and residency rules. Ask the local housing organization."
       ]

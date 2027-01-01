@@ -282,11 +282,12 @@ function searchTurn(content) {
     if (isCode) explicitCodes.add(found[0].code);
   }
   // "I moved from Ontario to Nunavut" asks about Nunavut.
-  if (/\b(?:mov(?:e|ed|ing)|relocat\w+|demenag\w+)\b/.test(words.join(" "))) {
+  if (/\b(?:mov(?:e|ed|ing)|relocat\w+|demenag\w+)\b/.test(words.join(" ")) && !/\b(?:until|before|keep|jusqu|avant|garder)\b/.test(words.join(" "))) {
     const before = (code, pattern) => placeSpans.some(([start, , found]) => found.some(p => p.code === code) && pattern.test(words[start - 1] || ""));
     const to = places.filter(p => before(p.code, /^(?:to|a|au|en|vers)$/));
     const left = places.filter(p => before(p.code, /^(?:from|de|du)$/) && !to.includes(p));
     if (to.length && left.length) places.splice(0, places.length, ...places.filter(p => !left.includes(p)));
+    if (to.length) for (const p of left) explicitCodes.delete(p.code);
   }
   const inPlace = (start, end) => placeSpans.some(([a, b]) => a <= start && end <= b);
   const topics = new Set(topicSpans.flatMap(([start, end, terms]) => inPlace(start, end) ? [] : terms));
@@ -350,7 +351,7 @@ function retrieveMatches(messages) {
   const topics = new Set(query?.topics);
   const moved = placeTurn && placeTurn < topicTurn;
   const latest = messages[messages.length - 1].content;
-  const federalOnly = /\b(?:federal|f[ée]d[ée]ra(?:l|le|ux|les))\b/i.test(latest) && !/\b(?:provinc|territor|territoire|local|municipal)/i.test(latest);
+  const federalOnly = /\bfederal(?:[- ]only)?(?: [\w-]+){0,3} (?:programs?|benefits?|supports?|credits?)\b|\b(?:programmes?|prestations?|aides?|crédits?) fédéra(?:l|le|ux|les)\b/i.test(latest) && !/\b(?:provinc|territor|territoire|local|municipal)/i.test(latest);
   // A named program can establish the topic of a move or a comparison, but
   // moving does not carry over permission to show the old area's program.
   if (!topics.size && places.length) {
@@ -728,7 +729,8 @@ async function limitOr503(env, key) {
 }
 
 // After a message about danger, words that show the next question is about a benefit.
-const BENEFIT_WORDS = /\b(?:benefits?|credits?|pensions?|programs?|programmes?|prestations?|credits? d|apply|application|demande|form|formulaire|deadline|qualify|eligible|admissible|aish|adap|dtc|ciph|cpp|rpc|odsp|cdb|rdsp|reei|pwd|said|ei|oas|gis|tax|impots?|wheelchair|fauteuil)\b/i;
+const BENEFIT_WORDS = /\b(?:benefits?|credits?|crédits?|pensions?|programs?|programmes?|prestations?|aish|adap|dtc|ciph|cpp|rpc|odsp|cdb|rdsp|reei|pwd|tax|impôts?|wheelchair|fauteuil)\b/i;
+const STILL_IN_DANGER = /\b(?:tonight|tomorrow|goodbye|getting worse|help me now|won[’']?t be here|no ?body|no one|ce soir|demain|adieu|personne ne|aidez-moi)\b/i;
 
 async function handleAsk(request, env) {
   const originError = rejectNonSameOrigin(request);
@@ -754,11 +756,11 @@ async function handleAsk(request, env) {
   const lang = parsed.body?.lang === "fr" ? "fr" : "en";
   let urgent = crisisReply(question, lang);
   if (!urgent && !invalid) {
-    // "It is getting worse" after such a message is still about it. A question
-    // that names a benefit goes on, but without the earlier message.
-    const earlier = messages.slice(0, -1).filter(m => m.role === "user").map(m => crisisReply(m.content, lang)).find(Boolean);
-    if (earlier && !BENEFIT_WORDS.test(question)) urgent = earlier;
-    else if (earlier) messages = messages.filter((m, i) => !(m.role === "user" ? crisisReply(m.content) : i > 0 && crisisReply(messages[i - 1].content)));
+    // "It is getting worse" after such a message is still about it. Only a clear
+    // question about a benefit goes on, and then by itself, without the history.
+    const earlier = parsed.body.messages.slice(0, -1).filter(m => m.role === "user").map(m => crisisReply(m.content, lang)).find(Boolean);
+    if (earlier && (!BENEFIT_WORDS.test(question) && !/\bSAID\b/.test(question) || STILL_IN_DANGER.test(question))) urgent = earlier;
+    else if (earlier) messages = messages.slice(-1);
   }
   if (urgent) {
     return new Response(`event: delta\ndata: ${JSON.stringify({ text: urgent })}\n\nevent: done\ndata: {}\n\n`, {

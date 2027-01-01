@@ -699,6 +699,12 @@ test("after a crisis message, the model never sees it, and the help shows even w
   assert.match(await (await ask(on, "I want to die.", "Please call or text 988.", "I am safe now. How do I apply for AISH?")).text(), /Open the guide/);
   assert.equal(seen.length, 1);
   assert.doesNotMatch(JSON.stringify(seen[0].slice(1)), /want to die|988/);
+  for (const last of ["I already said I won’t be here tomorrow.", "I already told you I won’t be here tomorrow. Nobody will apply for me."]) {
+    assert.match(await (await ask(on, "I want to die.", "Please call or text 988.", last)).text(), /call or text 988/);
+  }
+  assert.equal(seen.length, 1);
+  await (await ask(on, "I want to die.", "Fixed help 988.", "It is getting worse.", "Fixed help 988.", "I am safe now. How do I apply for AISH?")).text();
+  assert.deepEqual(Array.from(seen[1].slice(1), m => m.content), ["I am safe now. How do I apply for AISH?"]);
   for (const env of [{}, { ...on, AI: undefined }, { ...on, ASK_LIMIT: { limit: async () => ({ success: false }) } }]) {
     const res = await ask(env, "I want to die.");
     assert.equal(res.status, 200);
