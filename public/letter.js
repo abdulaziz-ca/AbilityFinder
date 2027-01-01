@@ -5,6 +5,12 @@
 })(typeof globalThis !== "undefined" ? globalThis : this, function (appeals) {
   "use strict";
   const names = {
+    "ei-sickness": ["EI sickness benefits","Prestations de maladie de l’assurance-emploi"],
+    "ei-caregiving": ["EI caregiving benefits","Prestations pour proches aidants de l’assurance-emploi"],
+    "oas-gis": ["Old Age Security and Guaranteed Income Supplement","Sécurité de la vieillesse et Supplément de revenu garanti"],
+    "veterans-disability": ["Veterans Affairs Canada disability benefits","Prestations d’invalidité d’Anciens Combattants Canada"],
+    "nihb": ["Non-Insured Health Benefits","Services de santé non assurés"],
+    "jordans-principle": ["Jordan's Principle","Principe de Jordan"],
     dtc: ["Disability Tax Credit", "Crédit d’impôt pour personnes handicapées"],
     "cpp-disability": ["Canada Pension Plan disability benefit", "Prestation d’invalidité du Régime de pensions du Canada"],
     "cpp-childrens-benefit": ["Canada Pension Plan children’s benefit", "Prestation d’enfant du Régime de pensions du Canada"],
@@ -22,6 +28,10 @@
   const alberta = { request: ["Notice of appeal", "Avis d’appel"], to: "Appeals Secretariat", needs: ["toldDate"], must: ["received"], copy: true };
   const ontario = { request: internal, to: ["The office that sent the decision", "Le bureau qui a envoyé la décision"], needs: ["dob"], number: ["Member ID number", "Numéro de membre"] };
   const table = {
+    "ei-special": {"request":["reconsideration","révision"],"form":"INS5210"},
+    "oas": {"request":["reconsideration","révision"],"to":"Service Canada"},
+    "nihb": {"request":["appeal","appel"],"to":["NIHB program","Programme des SSNA"]},
+    "jordan": {"request":["appeal","appel"],"to":["Regional focal point","Point de contact régional"]},
     dtc: { request: ["Notice of objection", "Avis d’opposition"], to: ["Chief of Appeals, Canada Revenue Agency", "Chef des Appels, Agence du revenu du Canada"], hand: ["Social Insurance Number", "Numéro d’assurance sociale"], needs: ["taxYears"], copy: true },
     cpp: { request: reconsider, to: "Service Canada", hand: client },
     cdb: { request: reconsider, form: "CDB0006" },

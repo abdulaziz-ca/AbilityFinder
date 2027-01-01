@@ -239,6 +239,12 @@ const EMPLOYMENT = {
    official source). These are ESTIMATES — actual amounts depend on the person.
    ========================================================================== */
 const BENEFIT_VALUES = {
+  "ei-sickness": {"kind":"cash","excludeFromEstimate":true,"year":2027},
+  "ei-caregiving": {"kind":"cash","excludeFromEstimate":true,"year":2027},
+  "oas-gis": {"kind":"cash","excludeFromEstimate":true,"year":2027},
+  "veterans-disability": {"kind":"cash","excludeFromEstimate":true,"year":2026},
+  "nihb": {"kind":"coverage","excludeFromEstimate":true},
+  "jordans-principle": {"kind":"coverage","excludeFromEstimate":true},
   "beaumont-recreation-inclusion-subsidy": { kind: "discount", note: "$150 per person a year, or free access with AISH" },
   "brooks-recreation-fee-assistance": { kind: "discount", note: "50% off an annual City recreation membership" },
   "hinton-freedom-express": { kind: "access", note: "Door-to-door accessible rides, Tuesday to Thursday" },
@@ -853,6 +859,7 @@ const BENEFIT_VALUES = {
  * does not publish an exhaustive profession list.
  */
 const BENEFIT_SIGNERS = {
+  "ei-caregiving": ["family doctor","nurse practitioner"],
   "cpp-disability": ["family doctor", "nurse practitioner"],
   "parking-placard": ["family doctor", "occupational therapist", "physiotherapist", "surgeon", "podiatrist", "nurse practitioner", "chiropractor"],
 };
@@ -1067,6 +1074,12 @@ const BENEFIT_RENEWALS = {
 };
 
 const BENEFIT_META = {
+  "ei-sickness": {"effort":"Online form: about one hour, plus a medical certificate","wait":"First payment about 28 days after you apply"},
+  "ei-caregiving": {"effort":"Online form and medical certificate","wait":"First payment about 28 days after you apply"},
+  "oas-gis": {"effort":"Check your enrolment letter first","wait":"About 14 days online or 120 days by mail"},
+  "veterans-disability": {"effort":"Apply online or on paper","wait":"Not stated on the apply page"},
+  "nihb": {"effort":"Show client ID to your provider","wait":"Prior approval wait not stated"},
+  "jordans-principle": {"effort":"Request form, cost list and support letter","wait":"The program warns of delays"},
   "beaumont-recreation-inclusion-subsidy": { difficulty: 1, effort: "Application form", wait: "Not published" },
   "brooks-recreation-fee-assistance": { difficulty: 2, effort: "Form plus proof", wait: "Not published" },
   "hinton-freedom-express": { difficulty: 2, effort: "Form and possible assessment", wait: "Contact within 5 business days" },
@@ -1652,6 +1665,12 @@ const BENEFIT_META = {
    related  → other benefits that stack with / are unlocked by this one (ids)
    ========================================================================== */
 const BENEFIT_EXTRA = {
+  "ei-sickness": {"confirm":"A medical reason you cannot work, at least 600 insured hours, and a drop in weekly pay of more than 40% for at least one week. Otherwise, you must be able to work.","faqs":[{"q":"When should I apply?","a":"Apply as soon as you stop work. You may lose benefits if you apply more than four weeks after your last day of work."}],"related":[]},
+  "ei-caregiving": {"confirm":"The caregiver's work or earnings record, a family or family-like tie, and the medical certificate.","faqs":[{"q":"Who signs the medical certificate?","a":"A doctor or nurse practitioner. If the person is abroad, a medical practitioner in that country can sign."}],"related":[]},
+  "oas-gis": {"confirm":"Age 65 or older for OAS and GIS. Service Canada checks status, residence and income. GIS also needs OAS.","faqs":[{"q":"Do I need to apply?","a":"Many people are enrolled in OAS without applying. Call Service Canada if you have no letter a month after you turn 64."}],"related":[]},
+  "veterans-disability": {"confirm":"The type of service and the link between service and the diagnosed condition.","faqs":[{"q":"Can I get help with the form?","a":"The Royal Canadian Legion and The War Amps offer free help."}],"related":[]},
+  "nihb": {"confirm":"Residence in Canada and registration, recognition, or coverage through a parent for a child under two.","faqs":[{"q":"Who runs this coverage for BC First Nations?","a":"The First Nations Health Authority runs the coverage."}],"related":["bc-fnha-health-benefits"]},
+  "jordans-principle": {"confirm":"The child's age, permanent residence in Canada, link to a First Nation, and the gap, delay or denial of a service.","faqs":[{"q":"Should I pay first?","a":"No. Wait for the program to approve the request before you pay."}],"related":[]},
   dtc: {
     /* What "severe and prolonged" actually means, in practice.
      *
@@ -2710,6 +2729,403 @@ const HELP_ORGS = [
 ];
 
 const BENEFITS = [
+  {
+    "id": "ei-sickness",
+    "needsPractitioner": true,
+    "name": "EI Sickness Benefits",
+    "level": "Federal",
+    "category": "Money",
+    "amount": "Up to $749 a week in 2027, for up to 26 weeks",
+    "summary": "Short-term pay if you cannot work for a medical reason.",
+    "requires": [
+      "eiSicknessWork"
+    ],
+    "note": "This benefit is only if you have worked and paid into EI. Service Canada checks your insured hours, drop in pay and medical reason. The site does not ask about insured hours.",
+    "applyText": "Apply for EI sickness benefits",
+    "applyUrl": "https://www.canada.ca/en/services/benefits/ei/ei-sickness/apply.html",
+    "source": "https://www.canada.ca/en/services/benefits/ei/ei-sickness/qualify.html",
+    "detail": {
+      "about": "Employment Insurance (EI) pays 55% of earnings, up to the weekly cap. You need 600 insured hours in the 52 weeks before the claim starts. Your weekly earnings must drop by more than 40% for at least one week. You must still be available for work if not for the medical condition.",
+      "steps": [
+        "Apply online as soon as you stop work. You can resume a saved form for 72 hours.",
+        "Send any records Service Canada asks for online, by mail or at a Service Canada office.",
+        "Watch for a statement in the mail with a four-digit code. Check your claim status and file reports every two weeks."
+      ],
+      "documents": [
+        "Social Insurance Number, addresses, a parent's last name at birth and bank details",
+        "Employers and reasons for leaving in the past 52 weeks, including details if you quit or were let go",
+        "Records of Employment (ROEs)",
+        "Medical certificate INS5140 or your treating health professional's own signed form"
+      ],
+      "tips": [
+        "If you apply more than four weeks after your last day of work, you may lose benefits.",
+        "You pay any fee for the medical certificate. Keep it for six years if Service Canada does not ask for it.",
+        "Ask for a free review with form INS5210 within 30 days of when Service Canada told you its decision. Take it in or mail it. For a late request, explain why.",
+        "If you still disagree, appeal to the EI Board of Appeal within 30 days of getting the review decision.",
+        "The official pages used here do not say how this affects disability income."
+      ],
+      "time": "One unpaid week. The first payment is about 28 days after you apply.",
+      "phone": "Service Canada: 1-800-206-7218. TTY: 1-800-529-3742."
+    },
+    "fr": {
+      "name": "Prestations de maladie de l’assurance-emploi",
+      "summary": "Une aide de courte durée si vous ne pouvez pas travailler pour des raisons médicales.",
+      "amount": "Jusqu’à 749 $ par semaine en 2027, pendant un maximum de 26 semaines",
+      "note": "Cette prestation est réservée aux personnes qui ont travaillé et cotisé à l’assurance-emploi. Service Canada vérifie vos heures assurables, votre baisse de revenu et votre motif médical. Le site ne demande pas vos heures assurables.",
+      "applyText": "Demander des prestations de maladie de l’assurance-emploi",
+      "detail": {
+        "about": "L’assurance-emploi verse 55 % de votre rémunération, jusqu’au maximum par semaine. Il faut 600 heures assurables dans les 52 semaines avant le début de la demande. Votre rémunération par semaine doit baisser de plus de 40 % pendant au moins une semaine. Sans ce problème de santé, vous devez être en mesure de travailler.",
+        "steps": [
+          "Faites votre demande en ligne dès que vous cessez de travailler. Vous avez 72 heures pour reprendre un formulaire sauvegardé.",
+          "Envoyez les documents demandés en ligne, par la poste ou à un bureau de Service Canada.",
+          "Surveillez votre courrier : vous recevrez un relevé avec un code à quatre chiffres. Suivez votre demande et faites vos déclarations toutes les deux semaines."
+        ],
+        "documents": [
+          "Numéro d’assurance sociale, adresses, nom de famille à la naissance d’un de vos parents et renseignements bancaires",
+          "Employeurs des 52 dernières semaines et motifs de départ, avec des détails si vous avez démissionné ou perdu votre emploi",
+          "Relevés d’emploi",
+          "Certificat médical INS5140 ou formulaire signé de la personne qui vous soigne"
+        ],
+        "tips": [
+          "Vous pourriez perdre des prestations si vous attendez plus de quatre semaines après votre dernier jour de travail.",
+          "Vous payez les frais du certificat médical. Si Service Canada ne le demande pas, gardez-le six ans.",
+          "Demandez une révision gratuite avec le formulaire INS5210. Remettez-le en personne ou postez-le dans les 30 jours suivant l’annonce de la décision. Expliquez tout retard.",
+          "Si vous contestez encore la décision, faites appel au Conseil d’appel de l’assurance-emploi dans les 30 jours suivant la réception de la décision de révision.",
+          "Les pages officielles consultées ne disent pas comment ces prestations touchent les prestations d’invalidité."
+        ],
+        "time": "Une semaine sans paiement. Le premier versement arrive environ 28 jours après la demande.",
+        "phone": "Service Canada : 1-800-206-7218. ATS : 1-800-529-3742."
+      }
+    }
+  },
+  {
+    "id": "ei-caregiving",
+    "needsPractitioner": true,
+    "name": "EI Caregiving Benefits",
+    "level": "Federal",
+    "category": "Money",
+    "amount": "Up to $749 a week in 2027",
+    "summary": "Pay while you care for or support a loved one who is critically ill, injured or near the end of life.",
+    "requires": [
+      "eiCaregivingWork"
+    ],
+    "note": "This benefit is only if you have worked and paid into EI. The claim is for the caregiver. The site does not ask about insured hours or check the care needs.",
+    "applyText": "Apply for EI caregiving benefits",
+    "applyUrl": "https://www.canada.ca/en/services/benefits/ei/caregiving/apply.html",
+    "source": "https://www.canada.ca/en/services/benefits/ei/caregiving.html",
+    "detail": {
+      "about": "Employment Insurance (EI) pays 55% of earnings, up to the weekly cap. It pays up to 35 weeks for a critically ill or injured child, 15 weeks for an adult, or 26 weeks for end-of-life care.",
+      "steps": [
+        "Apply online as soon as you can. You may lose benefits if you wait. You can resume a saved form for 72 hours.",
+        "Check which records Service Canada got. Send missing ones online, by mail or in person.",
+        "File reports every two weeks."
+      ],
+      "documents": [
+        "Records of Employment (ROEs) or line 4 of Schedule 13 for self-employment",
+        "Medical certificate from a doctor or nurse practitioner: INS5242B for critical illness or injury, or INS5216B for end-of-life care",
+        "Signed consent to release medical details (INS5257)",
+        "If treated like family, a signed form that says so (INS5223)"
+      ],
+      "tips": [
+        "Employees need at least 600 insured hours and a drop in weekly earnings of more than 40% for at least one week.",
+        "If self-employed, check your EI agreement. It must have been active at least 12 months. You need at least $9,515 in net self-employment income in 2026 and a drop of more than 40% in the time you spend on your business.",
+        "If you fish for work, check the $3,760 earnings rule for your claim period.",
+        "Ask for a free review within 30 days of when Service Canada told you its decision. Use INS5210. If you still disagree, appeal to the EI Board of Appeal within 30 days of getting the review decision.",
+        "The official apply page tells you to apply right away. It does not state a four-week cutoff for this benefit."
+      ],
+      "time": "One unpaid week. If caregivers share the benefit, only one serves it. The first payment is about 28 days after you apply.",
+      "phone": "Service Canada: 1-800-206-7218. TTY: 1-800-529-3742."
+    },
+    "fr": {
+      "name": "Prestations pour proches aidants de l’assurance-emploi",
+      "summary": "Une aide pendant que vous prenez soin d’un proche gravement malade ou blessé, ou en fin de vie.",
+      "amount": "Jusqu’à 749 $ par semaine en 2027",
+      "note": "Cette prestation est réservée aux personnes qui ont travaillé et cotisé à l’assurance-emploi. La personne qui donne les soins fait la demande. Le site ne vérifie ni les heures assurables ni les besoins de soins.",
+      "applyText": "Demander des prestations pour proches aidants",
+      "detail": {
+        "about": "L’assurance-emploi verse 55 % de votre rémunération, jusqu’au maximum par semaine. Elle verse jusqu’à 35 semaines pour un enfant gravement malade ou blessé et 15 semaines pour un adulte. Pour les soins de fin de vie, le maximum est de 26 semaines.",
+        "steps": [
+          "Faites votre demande en ligne sans tarder pour ne pas perdre de prestations. Vous avez 72 heures pour reprendre un formulaire sauvegardé.",
+          "Vérifiez quels documents Service Canada a reçus. Envoyez les autres en ligne, par la poste ou en personne.",
+          "Faites vos déclarations toutes les deux semaines."
+        ],
+        "documents": [
+          "Relevés d’emploi ou ligne 4 de l’annexe 13 pour le travail autonome",
+          "Certificat d’un médecin ou d’une infirmière praticienne ou d’un infirmier praticien : INS5242B pour une maladie ou blessure grave, ou INS5216B pour la fin de vie",
+          "Autorisation signée de transmettre les renseignements médicaux (INS5257)",
+          "Attestation signée si vous êtes considéré comme un membre de la famille (INS5223)"
+        ],
+        "tips": [
+          "Si vous êtes à l’emploi, il faut au moins 600 heures assurables et une baisse de rémunération de plus de 40 % pendant au moins une semaine.",
+          "Si vous êtes à votre compte, vérifiez votre entente d’assurance-emploi. Elle doit être en vigueur depuis au moins 12 mois. Il faut un revenu net de travail autonome d’au moins 9 515 $ en 2026. Le temps consacré à votre entreprise doit baisser de plus de 40 %.",
+          "Si vous travaillez dans la pêche, vérifiez la règle des 3 760 $ de rémunération pour la période visée.",
+          "Demandez une révision gratuite avec le formulaire INS5210 dans les 30 jours suivant l’annonce de la décision. Si vous contestez encore la décision, faites appel au Conseil d’appel de l’assurance-emploi dans les 30 jours suivant la réception de la décision de révision.",
+          "La page officielle dit de faire la demande sans tarder. Elle ne donne pas de délai de quatre semaines pour ces prestations."
+        ],
+        "time": "Une semaine sans paiement. Si plusieurs proches se partagent les prestations, une seule personne attend cette semaine. Le premier versement arrive environ 28 jours après la demande.",
+        "phone": "Service Canada : 1-800-206-7218. ATS : 1-800-529-3742."
+      }
+    }
+  },
+  {
+    "id": "oas-gis",
+    "name": "Old Age Security and Guaranteed Income Supplement",
+    "level": "Federal",
+    "category": "Money",
+    "amount": "Jan to Mar 2027: OAS up to $842.11 a month. GIS up to $1,143.46 a month, based on income and family status.",
+    "summary": "A pension from age 65 and extra monthly help for people on it with low income.",
+    "requires": [
+      "oasGisAge",
+      "oasGisIncomeResidence"
+    ],
+    "note": "If you are 19 to 59, read ahead about the Allowance. It is for ages 60 to 64, not for your current age.",
+    "applyText": "Learn how to apply for Old Age Security",
+    "applyUrl": "https://www.canada.ca/en/services/benefits/publicpensions/old-age-security/apply.html",
+    "source": "https://www.canada.ca/en/services/benefits/publicpensions/old-age-security/eligibility.html",
+    "detail": {
+      "about": "OAS starts at age 65 or later. If you live in Canada, check your citizenship or legal residence and whether you have lived here at least 10 years since age 18. If you live abroad, check the 20-year rule. GIS needs OAS, residence in Canada and income below the limit. A sponsorship agreement can block GIS, with some exceptions.",
+      "steps": [
+        "Watch for an OAS letter around your 64th birthday. If none comes within a month after your birthday, call Service Canada.",
+        "If you need to apply, use My Service Canada Account at least one month after you turn 64 or mail form ISP-3550. Use ISP-3025 for GIS only.",
+        "File your taxes by April 30 each year to keep GIS up to date. Watch for the July letter."
+      ],
+      "documents": [
+        "Social Insurance Number and date of birth for you and your spouse or partner",
+        "Where you lived since age 18 and when you want payments to start",
+        "Income details if you have not filed your taxes, and bank details",
+        "Certified copies if needed for a paper claim"
+      ],
+      "tips": [
+        "For Jan to Mar 2027, the OAS maximum is $765.55 a month at 65 to 74 and $842.11 at 75 or older. Check the limits on 2025 net world income.",
+        "Use the official payment table to check the GIS limit for your income and family status.",
+        "Ages 60 to 64: check the Allowance if your spouse gets OAS and meets the GIS rules. Check the income, status, residence and sponsorship rules. If your spouse died, see the Allowance for the Survivor in the payment table.",
+        "Ask for a review within 90 days of getting your decision letter. Use My Service Canada Account, form ISP-3134 or a signed letter.",
+        "The official apply page used here does not state a back payment limit."
+      ],
+      "time": "About 14 days online or 120 days by mail. It may take longer.",
+      "phone": "Service Canada: 1-800-277-9914. TTY: 1-800-255-4786."
+    },
+    "fr": {
+      "name": "Sécurité de la vieillesse et Supplément de revenu garanti",
+      "summary": "Une pension dès 65 ans et un supplément mensuel pour les personnes qui la reçoivent et ont un faible revenu.",
+      "amount": "De janvier à mars 2027 : jusqu’à 842,11 $ par mois pour la SV et jusqu’à 1 143,46 $ pour le SRG, selon le revenu et la situation familiale.",
+      "note": "Si vous avez de 19 à 59 ans, vous pouvez vous renseigner sur l’Allocation. Elle s’adresse aux personnes de 60 à 64 ans, pas à votre groupe d’âge.",
+      "applyText": "Voir comment demander la pension de la Sécurité de la vieillesse",
+      "detail": {
+        "about": "La pension de la SV commence à partir de 65 ans. Si vous vivez au Canada, vérifiez votre citoyenneté ou votre statut de résident légal et vos années de résidence. Il faut y avoir vécu au moins 10 ans depuis l’âge de 18 ans. Si vous vivez à l’étranger, vérifiez la règle des 20 ans. Pour le SRG, il faut recevoir la SV, vivre au Canada et avoir un revenu sous la limite. Une entente de parrainage peut vous priver du SRG, sauf exception.",
+        "steps": [
+          "Surveillez l’arrivée d’une lettre sur la SV autour de votre 64e anniversaire. Si vous n’avez rien reçu un mois après votre anniversaire, appelez Service Canada.",
+          "Si vous devez faire une demande, utilisez Mon dossier Service Canada au moins un mois après vos 64 ans. Vous pouvez aussi poster le formulaire ISP-3550. Pour le SRG seulement, utilisez le formulaire ISP-3025.",
+          "Pour le SRG, produisez votre déclaration de revenus au plus tard le 30 avril chaque année. Surveillez l’arrivée de la lettre en juillet."
+        ],
+        "documents": [
+          "Numéro d’assurance sociale et date de naissance, pour vous et votre époux ou conjoint de fait",
+          "Lieux de résidence depuis l’âge de 18 ans et date souhaitée du premier versement",
+          "Renseignements sur vos revenus si vous n’avez pas produit de déclaration, et renseignements bancaires",
+          "Copies certifiées si nécessaires pour une demande papier"
+        ],
+        "tips": [
+          "De janvier à mars 2027, le maximum mensuel de la SV est de 765,55 $ de 65 à 74 ans et de 842,11 $ dès 75 ans. Vérifiez les limites de revenu net mondial de 2025.",
+          "Consultez le tableau officiel des paiements pour vérifier la limite du SRG selon votre revenu et votre situation familiale.",
+          "De 60 à 64 ans, renseignez-vous sur l’Allocation si votre conjoint reçoit la SV et répond aux critères du SRG. Vérifiez les règles de revenu, de statut, de résidence et de parrainage. Si votre conjoint est décédé, voyez l’Allocation au survivant dans le tableau des paiements.",
+          "Demandez une révision dans les 90 jours suivant la réception de la lettre de décision. Utilisez Mon dossier Service Canada, le formulaire ISP-3134 ou une lettre signée.",
+          "La page officielle de demande consultée ne donne pas de limite pour les paiements rétroactifs."
+        ],
+        "time": "Environ 14 jours en ligne ou 120 jours par la poste. Le délai peut être plus long.",
+        "phone": "Service Canada : 1-800-277-9914. ATS : 1-800-255-4786."
+      }
+    }
+  },
+  {
+    "id": "veterans-disability",
+    "needsPractitioner": true,
+    "name": "Veterans Affairs Canada Disability Benefits",
+    "level": "Federal",
+    "category": "Money",
+    "amount": "Varies by award. Rates shown are from January 1, 2026.",
+    "summary": "Payment for a diagnosed health condition linked to military or other service listed by Veterans Affairs Canada.",
+    "requires": [
+      "vacServiceCheck"
+    ],
+    "note": "Check if this is you: you have a health condition linked to service. The site does not ask about service.",
+    "applyText": "Learn how to apply through Veterans Affairs Canada",
+    "applyUrl": "https://www.veterans.gc.ca/en/financial-programs-and-services/compensation-illness-or-injury/disability-benefits",
+    "source": "https://www.veterans.gc.ca/en/financial-programs-and-services/compensation-illness-or-injury/disability-benefits",
+    "detail": {
+      "about": "Check the list of service groups. It includes Canadian Armed Forces members and veterans, and current and former RCMP members. It also includes Second World War and Korea veterans, including the Merchant Navy, and certain Second World War civilians. The condition must be linked to service.",
+      "steps": [
+        "Apply through My VAC Account, or use form PEN-923 by mail or in person.",
+        "Take a paper form to a VAC office, CAF Transition Centre or Service Canada office. The Royal Canadian Legion and The War Amps offer free help.",
+        "If you have left service and VAC sends you a medical form, ask your health professional to complete and sign it."
+      ],
+      "documents": [
+        "Form PEN-923 if applying on paper",
+        "Medical questionnaire if VAC sends one",
+        "VAC 928 consent form if VAC needs to contact your doctor"
+      ],
+      "tips": [
+        "From January 1, 2026, Pain and Suffering Compensation at 100% was $1,419.82 a month or $461,956.71 as a lump sum. The class 1 Disability Pension for a single person was $3,513.48 a month.",
+        "If you have new evidence, ask for a departmental review. The Veterans Review and Appeal Board can hold a review hearing and then an appeal hearing.",
+        "For a free lawyer, call the Bureau of Pensions Advocates at 1-877-228-2250. The Federal Court time limit is 30 days.",
+        "The official rates table used here did not show 2027 rates."
+      ],
+      "time": "The official apply page used here does not give a decision time.",
+      "phone": "Veterans Affairs Canada: 1-866-522-2122."
+    },
+    "fr": {
+      "name": "Prestations d’invalidité d’Anciens Combattants Canada",
+      "summary": "Un paiement pour un problème de santé diagnostiqué et lié à un service reconnu par Anciens Combattants Canada.",
+      "amount": "Le montant dépend de la prestation. Les taux affichés datent du 1er janvier 2026.",
+      "note": "À vérifier si vous avez un problème de santé lié à votre service. Le site ne pose pas de question sur votre service.",
+      "applyText": "Voir comment faire une demande à Anciens Combattants Canada",
+      "detail": {
+        "about": "Renseignez-vous si vous êtes militaire ou vétéran des Forces armées canadiennes, ou membre actuel ou ancien de la GRC. La liste comprend aussi les vétérans de la Seconde Guerre mondiale ou de la guerre de Corée, dont ceux de la marine marchande. Certains civils de la Seconde Guerre mondiale sont aussi visés. Le problème de santé doit être lié au service.",
+        "steps": [
+          "Faites votre demande dans Mon dossier ACC ou utilisez le formulaire PEN-923 par la poste ou en personne.",
+          "Remettez le formulaire papier à un bureau d’ACC, à un centre de transition des FAC ou à Service Canada. La Légion royale canadienne et Les Amputés de guerre offrent de l’aide gratuite.",
+          "Si vous avez quitté le service et qu’ACC vous envoie un questionnaire médical, faites-le remplir et signer par votre professionnel de la santé."
+        ],
+        "documents": [
+          "Formulaire PEN-923 pour une demande papier",
+          "Questionnaire médical si ACC vous l’envoie",
+          "Formulaire de consentement VAC 928 si ACC doit joindre votre médecin"
+        ],
+        "tips": [
+          "Au 1er janvier 2026, l’indemnité pour douleur et souffrance à 100 % était de 1 419,82 $ par mois ou de 461 956,71 $ en un seul versement. La pension d’invalidité de catégorie 1 pour une personne seule était de 3 513,48 $ par mois.",
+          "Si vous avez de nouvelles preuves, demandez une révision ministérielle. Le Tribunal des anciens combattants (révision et appel) peut tenir une audience de révision, puis une audience d’appel.",
+          "Pour obtenir l’aide gratuite d’un avocat, appelez le Bureau de services juridiques des pensions au 1-877-228-2250. Le délai pour saisir la Cour fédérale est de 30 jours.",
+          "Le tableau officiel consulté n’affichait pas les taux de 2027."
+        ],
+        "time": "La page officielle de demande consultée ne donne pas de délai de décision.",
+        "phone": "Anciens Combattants Canada : 1-866-522-2122."
+      }
+    }
+  },
+  {
+    "id": "nihb",
+    "name": "Non-Insured Health Benefits (NIHB)",
+    "level": "Federal",
+    "category": "Health",
+    "amount": "Covers listed health goods and services. No set cash amount.",
+    "summary": "Health coverage for registered First Nations people, recognized Inuit and some children under two.",
+    "requires": [
+      "nihbClientCheck"
+    ],
+    "note": "Check if this is you: the site does not ask about First Nations registration or Inuit recognition.",
+    "applyText": "Check how to use NIHB",
+    "applyUrl": "https://www.sac-isc.gc.ca/eng/1574187596083/1576511384063",
+    "source": "https://www.sac-isc.gc.ca/eng/1572537161086/1572537234517",
+    "detail": {
+      "about": "NIHB covers listed drugs, dental and vision care, medical supplies and equipment, mental health counselling and medical travel in Canada.",
+      "steps": [
+        "Check that you live in Canada and are registered under the Indian Act, are an Inuk recognized by an Inuit land claim organization, or are under two with a parent who meets the rules.",
+        "Show your client ID to the health care provider. Ask your regional office about coverage or how to claim costs you paid.",
+        "For BC First Nations, the First Nations Health Authority runs the coverage. Some other communities also handle their own coverage."
+      ],
+      "documents": [
+        "Client ID to show your provider",
+        "Signed letter for an appeal",
+        "Written permission if someone appeals for you"
+      ],
+      "tips": [
+        "If a child under two has coverage through a parent, apply early for the child's own status.",
+        "There are three levels of appeal. You cannot appeal items the program excludes. Send the signed letter by mail, fax or the NIHB web account, not email. For medical travel, use mail or fax only.",
+        "The official appeal page does not list a general appeal deadline."
+      ],
+      "time": "NIHB aims to decide appeals within 30 business days 80% of the time. The official pages used here do not state a wait for prior approval.",
+      "phone": "Ask your NIHB regional office. The official eligibility page points to regional contacts."
+    },
+    "fr": {
+      "name": "Services de santé non assurés (SSNA)",
+      "summary": "Une couverture pour les membres inscrits des Premières Nations, les Inuit reconnus et certains enfants de moins de deux ans.",
+      "amount": "Couvre les produits et services de santé prévus. Aucun paiement fixe.",
+      "note": "À vérifier si cette situation vous concerne. Le site ne demande pas si vous êtes inscrit comme membre d’une Première Nation ou reconnu par une organisation inuite.",
+      "applyText": "Voir comment utiliser les SSNA",
+      "detail": {
+        "about": "Les SSNA couvrent certains médicaments, soins dentaires et de la vue, fournitures et équipements médicaux, services de counseling en santé mentale et déplacements médicaux au Canada.",
+        "steps": [
+          "Vérifiez si vous vivez au Canada et êtes inscrit en vertu de la Loi sur les Indiens ou reconnu comme Inuk par une organisation inuite de revendication territoriale. Pour un enfant de moins de deux ans, un parent doit répondre aux critères.",
+          "Présentez votre identifiant de client au fournisseur de soins. Renseignez-vous auprès de votre bureau régional sur la couverture ou le remboursement des frais payés.",
+          "En Colombie-Britannique, la Régie de la santé des Premières Nations gère la couverture pour les Premières Nations. Certaines autres communautés gèrent aussi leur propre couverture."
+        ],
+        "documents": [
+          "Carte de client à présenter au fournisseur",
+          "Lettre signée pour faire appel",
+          "Autorisation écrite si une personne fait appel en votre nom"
+        ],
+        "tips": [
+          "Si un enfant de moins de deux ans est couvert par un parent, faites tôt la demande pour son propre statut.",
+          "Il y a trois niveaux d’appel. Vous ne pouvez pas contester une exclusion du programme. Envoyez la lettre signée par la poste, par télécopieur ou par le compte Web des SSNA, pas par courriel. Pour les déplacements médicaux, utilisez seulement la poste ou le télécopieur.",
+          "La page officielle sur les appels ne fixe pas de délai général pour faire appel."
+        ],
+        "time": "Les SSNA visent une décision d’appel dans les 30 jours ouvrables dans 80 % des cas. Les pages officielles consultées ne donnent pas de délai pour l’autorisation préalable.",
+        "phone": "Communiquez avec le bureau régional des SSNA. La page officielle sur l’admissibilité donne accès aux coordonnées régionales."
+      }
+    }
+  },
+  {
+    "id": "jordans-principle",
+    "name": "Jordan's Principle",
+    "level": "Federal",
+    "category": "Health",
+    "amount": "Depends on the child's approved needs. No set cash amount.",
+    "summary": "Help with gaps or delays in health, social or school services for First Nations children.",
+    "requires": [
+      "jordanChildProfile",
+      "jordanFirstNationCheck"
+    ],
+    "note": "Check if this is you: you are seeking help for a First Nations child. The site does not ask what links the child to a First Nation.",
+    "applyText": "Learn how to send a request",
+    "applyUrl": "https://www.sac-isc.gc.ca/eng/1568396296543/1582657596387",
+    "source": "https://www.sac-isc.gc.ca/eng/1568396296543/1582657596387",
+    "detail": {
+      "about": "The child must be under the age of majority and live in Canada on a permanent basis. Check whether the child or a parent or guardian is registered or can register under the Indian Act, the child's Nation recognizes them for this purpose, or the child usually lives on reserve.",
+      "steps": [
+        "Contact the call centre or regional focal point. Help with the form is free.",
+        "Explain the gap, delay or denial. Send the form and papers. The PDF form will not open on a phone.",
+        "Wait for approval. Do not pay for the service or item before approval."
+      ],
+      "documents": [
+        "Request form, proof of the child's link to a First Nation, list of costs and any assessments",
+        "Letter from a Canadian health or education professional, Elder or Knowledge Keeper who knows the child",
+        "Consent if you act for the parent or guardian"
+      ],
+      "tips": [
+        "Requests can be for things like speech therapy, mobility aids, medical supplies, respite for medical needs, tutoring or travel to appointments.",
+        "If you get a denial, write to the regional focal point within one year. The program aims to review appeals in 30 business days. The time limit to go to Federal Court after that is 30 days.",
+        "For Inuit children, see the Inuit Child First Initiative. Pirutsiagutiit replaces it on April 1, 2027. Indigenous Services Canada keeps taking requests during the change. The announcement does not say how to apply after April 1."
+      ],
+      "time": "The official page warns of delays. The ordered times after all papers are in are 12 hours for urgent requests and 48 hours for other requests. These are not promises.",
+      "phone": "Call 1-855-572-4453 any time. TTY: 1-866-553-0554. This is not an emergency line."
+    },
+    "fr": {
+      "name": "Principe de Jordan",
+      "summary": "De l’aide si un enfant des Premières Nations a du mal à obtenir des soins ou des services sociaux ou scolaires.",
+      "amount": "Selon les besoins approuvés de l’enfant. Aucun paiement fixe.",
+      "note": "À vérifier si vous cherchez de l’aide pour un enfant des Premières Nations. Le site ne demande pas quel est le lien de l’enfant avec une Première Nation.",
+      "applyText": "Voir comment envoyer une demande",
+      "detail": {
+        "about": "L’enfant doit être mineur et vivre au Canada de façon permanente. Vérifiez si l’enfant, son parent ou son tuteur est inscrit ou peut être inscrit en vertu de la Loi sur les Indiens. Vérifiez aussi si la Première Nation reconnaît l’enfant à cette fin ou si l’enfant vit habituellement dans une réserve.",
+        "steps": [
+          "Appelez le centre d’appels ou le point de contact régional. L’aide pour remplir le formulaire est gratuite.",
+          "Expliquez ce qui manque, ce qui tarde ou ce qui a été refusé. Envoyez le formulaire et les documents. Le formulaire PDF ne s’ouvre pas sur un téléphone.",
+          "Attendez l’approbation. Ne payez pas le produit ou le service avant de l’avoir reçue."
+        ],
+        "documents": [
+          "Formulaire de demande, preuve du lien de l’enfant avec une Première Nation, liste des coûts et évaluations",
+          "Lettre d’un professionnel de la santé ou de l’éducation au Canada, d’un Aîné ou d’un gardien du savoir qui connaît l’enfant",
+          "Consentement si vous agissez au nom du parent ou du tuteur"
+        ],
+        "tips": [
+          "Vous pouvez faire une demande pour de l’orthophonie, une aide à la mobilité, des fournitures médicales, du répit pour des besoins médicaux, du tutorat ou le transport aux rendez-vous.",
+          "En cas de refus, écrivez au point de contact régional dans l’année qui suit. Le programme vise à traiter les appels en 30 jours ouvrables. Vous avez ensuite 30 jours pour vous adresser à la Cour fédérale.",
+          "Pour les enfants inuit, voyez l’Initiative : Les enfants inuits d’abord. Pirutsiagutiit la remplace le 1er avril 2027. Services aux Autochtones Canada continue de recevoir les demandes pendant la transition. L’annonce ne dit pas comment faire une demande après le 1er avril."
+        ],
+        "time": "La page officielle signale des retards. Une fois le dossier complet, les délais ordonnés sont de 12 heures pour une demande urgente et de 48 heures pour les autres demandes. Ces délais ne sont pas garantis.",
+        "phone": "Appelez le 1-855-572-4453 en tout temps. ATS : 1-866-553-0554. Ce n’est pas un numéro d’urgence."
+      }
+    }
+  },
   {
     id: "waterloo-ontario-renovates",
     name: "Ontario Renovates home repair and accessibility funding (Region of Waterloo)",
@@ -30860,6 +31276,12 @@ const BENEFIT_STATUS = {
 };
 
 const BENEFIT_VERIFIED = {
+  "ei-sickness": "2027-01",
+  "ei-caregiving": "2027-01",
+  "oas-gis": "2027-01",
+  "veterans-disability": "2027-01",
+  "nihb": "2027-01",
+  "jordans-principle": "2027-01",
   "beaumont-recreation-inclusion-subsidy": "2026-12", // official page read 2026-12-31 (beaumont.ab.ca, 2027 intakes)
   "brooks-recreation-fee-assistance": "2026-12", // read 2026-12-30 on the official page (research/2026-12-communities)
   "hinton-freedom-express": "2026-12", // read 2026-12-30 on the official page (research/2026-12-communities)

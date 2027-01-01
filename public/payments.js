@@ -28,6 +28,12 @@
   const pei = "https://www.princeedwardisland.ca/";
 
   const pages = {
+    "launch-ei-sickness": ["Official payment instructions", "https://www.canada.ca/en/services/benefits/ei/ei-sickness/after-applying.html"],
+    "launch-ei-caregiving": ["Official payment instructions", "https://www.canada.ca/en/services/benefits/ei/caregiving/after-applying.html"],
+    "launch-oas-gis": ["Official payment instructions", "https://www.canada.ca/en/services/benefits/publicpensions/old-age-security/guaranteed-income-supplement/while-receiving.html"],
+    "launch-ei-contact": ["Contact Service Canada about EI", "https://www.canada.ca/en/employment-social-development/corporate/contact/ei-individual.html"],
+    "launch-oas-contact": ["Contact Service Canada about OAS and GIS", "https://www.canada.ca/en/employment-social-development/corporate/contact/oas.html"],
+
     "cal": ["Federal benefit payment dates", `${gov}services/benefits/calendar.html`],
     "lost": ["Lost or missing federal payments", `${gov}public-services-procurement/services/payments-to-from-government/frequently-asked-questions.html`],
     "cpp-contact": ["Contact Canada Pension Plan", `${sc}cpp.html`],
@@ -163,7 +169,7 @@
   /* late.wait is null when no wait is published; **...** marks the waiting time.
      disagree: { ask: true } or { appeal: appeals.js key }, with optional own text. */
   function route(region, key, name, ids, refs, data) {
-    const sources = refs.split(" ").map(id => ({ id, label: pages[id][0], url: pages[id][1], verified: "2026-12" }));
+    const sources = refs.split(" ").map(id => ({ id, label: pages[id][0], url: pages[id][1], verified: id.startsWith("launch-") ? "2027-01" : "2026-12" }));
     const datesUrl = data.dates ? pages[data.dates][1] : "";
     routes.push({ key, region, name, ids: ids ? ids.split(" ") : [], sources,
       late: data.late, phones: data.phones || [], paid: { ...data.paid, datesUrl }, wrong: data.wrong || null,
@@ -181,6 +187,28 @@
     tel("Outside Canada and the U.S. (collect)", "1-613-957-1954", contact),
   ];
   const fiveTen = "If it has not come, wait **5 to 10 business days** after the payment date, then call.";
+
+  route("FED", "ei-sickness", "EI Sickness Benefits", "ei-sickness", "launch-ei-sickness launch-ei-contact", {
+    late: late("launch-ei-sickness", null, ["Ask Service Canada if your payment has not arrived."]),
+    phones: [tel("Service Canada", "1-800-206-7218", "launch-ei-contact"), tel("TTY", "1-800-529-3742", "launch-ei-contact")],
+    paid: block("launch-ei-sickness", "There is one unpaid week. The first payment is about 28 days after you apply."),
+    report: block("launch-ei-sickness", "File reports every two weeks."),
+    overpaid: owed("launch-ei-sickness"),
+  });
+  route("FED", "ei-caregiving", "EI Caregiving Benefits", "ei-caregiving", "launch-ei-caregiving launch-ei-contact", {
+    late: late("launch-ei-caregiving", null, ["Ask Service Canada if your payment has not arrived."]),
+    phones: [tel("Service Canada", "1-800-206-7218", "launch-ei-contact"), tel("TTY", "1-800-529-3742", "launch-ei-contact")],
+    paid: block("launch-ei-caregiving", "There is one unpaid week. Only one caregiver serves it if you share the benefit. The first payment is about 28 days after you apply."),
+    report: block("launch-ei-caregiving", "File reports every two weeks."),
+    overpaid: owed("launch-ei-caregiving"),
+  });
+  route("FED", "oas-gis", "Old Age Security and Guaranteed Income Supplement", "oas-gis", "launch-oas-gis launch-oas-contact", {
+    late: late("launch-oas-gis", null, ["Ask Service Canada if your payment has not arrived."]),
+    phones: [tel("Service Canada", "1-800-277-9914", "launch-oas-contact"), tel("TTY", "1-800-255-4786", "launch-oas-contact")],
+    paid: block("launch-oas-gis", "Check monthly rates on the official payment table. File your taxes by April 30 for GIS and watch for the July letter."),
+    report: block("launch-oas-gis", "GIS is not paid if you are outside Canada for more than six months."),
+    overpaid: owed("launch-oas-gis"),
+  });
 
   route("FED", "cpp", "CPP disability and CPP children’s benefit", "cpp-disability cpp-childrens-benefit",
     "cal lost cpp-contact cppd cpp-child esdc-repay", {

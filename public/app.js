@@ -535,6 +535,68 @@ const ACHB_DEPENDENT_DECLARATION_URL = "https://cfr.forms.gov.ab.ca/Form/AEHB365
 const APPLY_BEFORE_18 = "You can apply up to about six months before you turn 18.";
 
 const REQS = {
+  eiSicknessWork: {
+    get lang() { return LANG; },
+    met: () => false,
+    fixed: () => ageIn("under6", "6to11"),
+    unmet: () => ageIn("under6", "6to11")
+      ? (LANG === "fr" ? "Cette tranche d’âge est trop jeune pour ces prestations." : "This age band is too young for this benefit.")
+      : (LANG === "fr"
+        ? "Vérifiez les heures assurables, la baisse de revenu et le certificat médical."
+        : "Check insured hours, the drop in pay and the medical certificate."),
+  },
+  eiCaregivingWork: {
+    get lang() { return LANG; },
+    met: () => false,
+    unmet: () => LANG === "fr"
+      ? "Vérifiez les règles de travail, le lien avec la personne et le certificat médical."
+      : "Check the work rules, the family tie and the medical certificate.",
+  },
+  oasGisAge: {
+    get lang() { return LANG; },
+    met: () => answers.ageBand === "65plus",
+    fixed: () => Boolean(answers.ageBand) && answers.ageBand !== "65plus",
+    unmet: () => LANG === "fr"
+      ? "La pension et le supplément sont pour les personnes de 65 ans ou plus."
+      : "The pension and supplement are for people aged 65 or older.",
+  },
+  oasGisIncomeResidence: {
+    get lang() { return LANG; },
+    met: () => false,
+    unmet: () => LANG === "fr"
+      ? "Vérifiez les règles de revenu, de statut et de résidence."
+      : "Check income, status and years of residence.",
+  },
+  vacServiceCheck: {
+    get lang() { return LANG; },
+    met: () => false,
+    unmet: () => LANG === "fr"
+      ? "Vérifiez si le lien entre le problème de santé et le service répond aux règles."
+      : "Check whether the health condition is linked to service under the program rules.",
+  },
+  nihbClientCheck: {
+    get lang() { return LANG; },
+    met: () => false,
+    unmet: () => LANG === "fr"
+      ? "Vérifiez la résidence et les règles d’inscription ou de reconnaissance."
+      : "Check residence and the registration or recognition rules.",
+  },
+  jordanChildProfile: {
+    get lang() { return LANG; },
+    met: () => answers.forWho === "child",
+    fixed: () => Boolean(answers.forWho) && answers.forWho !== "child",
+    unmet: () => LANG === "fr"
+      ? "Ce guide s’affiche dans les résultats pour votre enfant."
+      : "This guide appears in results for your child.",
+  },
+  jordanFirstNationCheck: {
+    get lang() { return LANG; },
+    met: () => false,
+    unmet: () => LANG === "fr"
+      ? "Vérifiez l’âge de l’enfant, son lieu de résidence et son lien avec une Première Nation."
+      : "Check the child's age, residence and link to a First Nation.",
+  },
+
   dtc: {
     met: () => answers.dtc === "yes",
     fixed: false,
@@ -11159,6 +11221,28 @@ function resultsDtcNotice() {
   return answers.dtc === "no" ? `<p class="callout">${t("res.noDtc")} <a href="/guides/dtc">${t("res.dtcGuide")}</a></p>` : "";
 }
 
+function renderFederalChecks(catalog, model) {
+  const fr = LANG === "fr";
+  const checks = [
+    ["veterans-disability", "Check if you have a health condition linked to military or other service.",
+      "À vérifier si vous avez un problème de santé lié à votre service militaire ou à un autre service."],
+    ["nihb", "Check the rules for registered First Nations people, recognized Inuit and children under two.",
+      "Vérifiez les règles pour les membres inscrits des Premières Nations, les Inuit reconnus et les enfants de moins de deux ans."],
+    ...(model.forWho === "child" ? [["jordans-principle", "Check if your First Nations child needs help to get a service.",
+      "À vérifier si votre enfant des Premières Nations a besoin d’aide pour obtenir un service."]] : []),
+  ];
+  const rows = checks.flatMap(([id, en, ca]) => {
+    const b = catalog.find(record => record.id === id);
+    if (!b) return [];
+    return [`<li class="compact-row"><b${recAttr(b)}>${reqEscape(b.name)}</b> ${reqEscape(fr ? ca : en)} ${guideLink(b)}</li>`];
+  });
+  if (!rows.length) return "";
+  return `<details class="result-group result-group-later">
+    <summary>${fr ? "Vérifiez si ces programmes vous concernent" : "Check if this is you"}</summary>
+    <ul class="compact-rows">${rows.join("")}</ul>
+  </details>`;
+}
+
 function renderResults() {
   const evaluated = browseCatalog().filter((b) => benefitInResultsScope(b, answers)).map((b) => ({ b, r: evaluate(b) }));
   const groups = resultGroups(evaluated);
@@ -11208,6 +11292,7 @@ function renderResults() {
   html += renderOtherPrograms(groups.g2);
   html += renderPaused(groups.paused);
   html += renderNotNow(groups.g3);
+  html += renderFederalChecks(browseCatalog(), answers);
   html += renderScenarioPanel(evaluated);
   const documents = buildDocumentChecklist(actionPlanBenefits(groups.g1));
   if (documents.length) html += `<details class="document-checklist-details" lang="en"><summary>Documents several programs ask for (${splitDocumentChecklist(documents).shared.length})</summary>${renderDocumentChecklist(documents)}</details>`;
@@ -11237,6 +11322,8 @@ function renderResults() {
 
 /* which province a benefit belongs to (federal / nationwide → null) */
 function benefitInResultsScope(b, model) {
+  if (b.id === "oas-gis" && model.ageBand !== "65plus") return false;
+  if (["veterans-disability", "nihb", "jordans-principle"].includes(b.id)) return false;
   const provinces = benefitProvinces(b);
   if (provinces.length && !provinces.includes(model.province)) return false;
   if (b.requires.includes("okotoksArea")) {
@@ -12043,6 +12130,9 @@ function skippedAnswersLine() {
 
 /* which form a practitioner has to sign, per benefit (for the doctor-finder) */
 const PRACTITIONER_FORMS = {
+  "ei-sickness": "the EI sickness medical certificate (INS5140 or your provider's own form)",
+  "ei-caregiving": "the EI caregiving medical certificate (INS5242B or INS5216B)",
+  "veterans-disability": "the medical questionnaire VAC sends you",
   dtc: "the Disability Tax Credit certificate (Form T2201)",
   "cpp-disability": "the CPP disability medical report (ISP-2519)",
   aish: "the Disability Assistance Medical Report (for the combined AISH/ADAP application)",
@@ -12614,6 +12704,13 @@ function benefitIsNewfoundlandandLabrador(b) {
 function benefitIsQuebec(b) {
   return b.level === "Quebec" || QC_CITIES.includes(b.level);
 }
+const frenchRecordCache = new WeakMap();
+function displayBenefit(b) {
+  if (LANG !== "fr" || !b.fr) return b;
+  if (!frenchRecordCache.has(b)) frenchRecordCache.set(b, { ...b, ...b.fr, lang: "fr" });
+  return frenchRecordCache.get(b);
+}
+
 function browseCatalog(records = BENEFITS) {
   let list = records;
   if (!BC_ENABLED) list = list.filter((b) => !benefitIsBritishColumbia(b));
@@ -12625,12 +12722,18 @@ function browseCatalog(records = BENEFITS) {
   if (!PE_ENABLED) list = list.filter((b) => !benefitIsPrinceEdwardIsland(b));
   if (!NL_ENABLED) list = list.filter((b) => !benefitIsNewfoundlandandLabrador(b));
   if (!QC_ENABLED) list = list.filter((b) => !benefitIsQuebec(b));
-  return list;
+  return list.map(displayBenefit);
 }
 /* Search ignores accents and punctuation, reads an apostrophe as a space, and knows the common short names. */
 const searchFold = (text) => String(text || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "")
   .replace(/[^a-z0-9$%+&]+/g, " ").trim();
 const SEARCH_ALIASES = {
+  "ei-sickness": ["ei sick leave","assurance-emploi","prestations de maladie de l’assurance-emploi"],
+  "ei-caregiving": ["ei caregiver","assurance-emploi","prestations pour proches aidants de l’assurance-emploi","prestations de compassion"],
+  "oas-gis": ["oas","gis","sécurité de la vieillesse","supplément de revenu garanti","sv","srg","allocation au survivant"],
+  "veterans-disability": ["vac","anciens combattants canada","prestations d’invalidité","indemnité pour douleur et souffrance"],
+  "nihb": ["nihb","ssna","services de santé non assurés"],
+  "jordans-principle": ["jordan principle","principe de jordan","initiative : les enfants inuits d’abord"],
   "dtc": ["ciph", "credit d'impot pour personnes handicapees"],
   "rdsp": ["reei", "regime enregistre d'epargne invalidite"],
   "cdb-adult": ["cdb", "pcph", "prestation canadienne pour les personnes handicapees"],

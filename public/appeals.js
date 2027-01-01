@@ -7,6 +7,12 @@
   "use strict";
 
   const pages = {
+    "launch-ei-special": ["Official appeal instructions", "https://www.canada.ca/en/services/benefits/ei/ei-reconsideration.html"],
+    "launch-oas-gis": ["Official appeal instructions", "https://www.canada.ca/en/services/benefits/publicpensions/old-age-security/request-reconsideration.html"],
+    "launch-vac-disability": ["Official appeal instructions", "https://www.veterans.gc.ca/en/veterans-rights/how-appeal"],
+    "launch-nihb": ["Official appeal instructions", "https://www.sac-isc.gc.ca/eng/1579792696583/1579792732972"],
+    "launch-jordan": ["Official appeal instructions", "https://www.sac-isc.gc.ca/eng/1568396296543/1582657596387"],
+
     "cra-p148": ["CRA guide: objections and Tax Court", "https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/p148/p148-resolving-your-dispute-objection-appeal-rights-under-income-tax-act.html"],
     "sst-cpp-ad-when": ["Tribunal Appeal Division deadline", "https://www.sst-tss.gc.ca/en/your-appeal/canada-pension-plan-disability-appeal-division-when-appeal"],
     "ab-notice": ["Notice of Appeal form AAS13358", "https://cfr.forms.gov.ab.ca/Form/AAS13358.pdf"],
@@ -142,13 +148,29 @@
   const unknown = "Not published on the pages we read. Ask right away.";
   const phone = (label, number) => ({ label: `${label}: ${number}`, url: `tel:${number.replace(/\D/g, "")}` });
   function route(region, key, name, ids, refs, first = null, next = null, extra = {}) {
-    const sources = refs.split(" ").map(id => ({ id, label: pages[id][0], url: pages[id][1], verified: "2026-12" }));
+    const sources = refs.split(" ").map(id => ({ id, label: pages[id][0], url: pages[id][1], verified: id.startsWith("launch-") ? "2027-01" : "2026-12" }));
     const kind = !ids ? null : !first || ["at-home", "on-home", "nl-home"].includes(key) ? "ask"
       : ["cdb", "fscd", "pdd", "aadl", "assistance", "mb-home", "autism-review", "aide", "nb-assistance", "pe-board", "nl-income"].includes(key) ? "attach" : "letter";
     routes.push({ key, kind, region, name, ids: ids ? ids.split(" ") : [], published: !!first,
       first, next, late: "", payments: "", cannot: [], help: [], timing: "", ...extra, sources,
       links: [...(extra.phones || []), ...sources.map(({ label, url }) => ({ label, url }))] });
   }
+
+  route("FED", "ei-special", "EI sickness and caregiving benefits", "ei-sickness ei-caregiving", "launch-ei-special",
+    step("Ask Service Canada for a review.", "Within 30 days of when Service Canada told you its decision.", "Mail INS5210 or take it in person. It is free. Explain why if your request is late.", "launch-ei-special"),
+    step("Appeal to the EI Board of Appeal.", "Within 30 days of getting the review decision.", "Follow the steps on the official page.", "launch-ei-special"), {"kind":"attach"});
+  route("FED", "oas-gis", "Old Age Security, GIS and Allowance", "oas-gis", "launch-oas-gis",
+    step("Ask Service Canada for a review.", "Within 90 days of getting your decision letter.", "Use My Service Canada Account, form ISP-3134 or a signed letter.", "launch-oas-gis"),
+    null, {"kind":"letter"});
+  route("FED", "vac-disability", "Veterans Affairs Canada disability benefits", "veterans-disability", "launch-vac-disability",
+    step("Ask for a departmental review if you have new evidence.", "No time limit stated on the page used here for this step.", "Ask the Bureau of Pensions Advocates for a free lawyer: 1-877-228-2250.", "launch-vac-disability"),
+    step("Ask the Veterans Review and Appeal Board for a review hearing, then an appeal hearing if needed.", "Federal Court: 30 days.", "Use the official page to check the steps with the Board.", "launch-vac-disability"), {"kind":null});
+  route("FED", "nihb", "Non-Insured Health Benefits", "nihb", "launch-nihb",
+    step("Send a signed appeal letter.", "The official page does not state a general deadline.", "Use mail, fax or the NIHB web account, not email. For medical travel use mail or fax only.", "launch-nihb"),
+    null, {"kind":"letter","help":["There are three levels. NIHB aims to decide appeals within 30 business days 80% of the time.","If someone appeals for you, give them written permission."],"cannot":["You cannot appeal items the program excludes."]});
+  route("FED", "jordan", "Jordan's Principle", "jordans-principle", "launch-jordan",
+    step("Send a written appeal.", "Within one year of the denial.", "Send it to the regional focal point. The program aims to review it in 30 business days.", "launch-jordan"),
+    step("Ask the Federal Court to review the decision.", "Within 30 days.", "Check the official request page for the next step.", "launch-jordan"), {"kind":"letter"});
 
   route("FED", "dtc", "Disability Tax Credit", "dtc",
     "dtc-decision cra-rc592 cra-t400a cra-obj-it cra-rc4443 cra-p148",

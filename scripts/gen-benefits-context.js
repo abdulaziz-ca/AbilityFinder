@@ -268,6 +268,12 @@ function keysFor(b) {
 
 // Alternate names used in French for federal programs whose records are English.
 const frenchNames = {
+  "ei-sickness": ["prestations de maladie de l’assurance-emploi"],
+  "ei-caregiving": ["prestations pour proches aidants de l’assurance-emploi","prestations de compassion"],
+  "oas-gis": ["sécurité de la vieillesse","supplément de revenu garanti"],
+  "veterans-disability": ["prestations d’invalidité d’anciens combattants canada"],
+  "nihb": ["services de santé non assurés"],
+  "jordans-principle": ["principe de jordan"],
   dtc: ["ciph", "crédit d'impôt pour personnes handicapées", "crédit d'impôt pour les personnes handicapées"],
   "cdb-adult": ["prestation canadienne pour les personnes handicapées"],
   "child-disability-benefit": ["prestation pour enfants handicapés"],
