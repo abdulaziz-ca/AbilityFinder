@@ -35,6 +35,11 @@ function loadWorkerForTest(generated = generatedContext(), logger = console) {
       /import\s*\{\s*runLinkCheck,\s*REPORT_KEY\s*\}\s*from\s*"\.\/link-check\.js";/,
       "const { runLinkCheck, REPORT_KEY } = globalThis.__linkCheck;"
     )
+    // The real guard, loaded in place of its import.
+    .replace(
+      /import\s*\{\s*createReplyGuard,\s*crisisReply\s*\}\s*from\s*"\.\/assistant-guard\.js";/,
+      () => fs.readFileSync(path.join(ROOT, "src", "assistant-guard.js"), "utf8").replace(/\bexport function /g, "function ")
+    )
     .replace(/\bexport default\s*\{/, "globalThis.__worker = {");
 
   const context = {
@@ -427,7 +432,7 @@ test("cancelling the client stream cancels a pending upstream read without loggi
   let pulls = 0;
   const upstream = new ReadableStream({
     pull(controller) {
-      if (++pulls === 1) controller.enqueue(encode('data: {"response":"First. "}\n'));
+      if (++pulls === 1) controller.enqueue(encode('data: {"response":"First sentence. "}\n'));
       else {
         started();
         // Leave read() pending until cancellation.
@@ -442,7 +447,7 @@ test("cancelling the client stream cancels a pending upstream read without loggi
   const stream = await ask(worker, async () => upstream);
   const reader = stream.body.getReader();
   const first = await reader.read();
-  assert.equal(new TextDecoder().decode(first.value), frame("delta", { text: "First." }));
+  assert.equal(new TextDecoder().decode(first.value), frame("delta", { text: "First sentence. " }));
   const pending = reader.read();
   await reading;
   await reader.cancel("visitor stopped");
@@ -478,8 +483,8 @@ test("Worker preserves zero-valued fragmented AI tokens instead of dropping them
   const response = await worker.fetch(request, env);
   const body = await response.text();
 
-  assert.match(body, /Form T/);
-  assert.match(body, /"0"/);
+  // Text is released by whole sentence, so the fragments arrive joined.
+  assert.match(body, /"Form T0 is only an SSE fixture\."/);
   assert.match(body, /event: done/);
 });
 

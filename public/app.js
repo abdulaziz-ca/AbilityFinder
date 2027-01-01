@@ -7090,7 +7090,7 @@ function renderLandingV2() {
           <span>${icon("check")}${t("trust.free")}</span>
           <span>${icon("link")}${t("trust.official")}</span>
         </div>
-        <p class="hero-today">${t("today.ask")} <a class="linklike" href="${LANG === "fr" ? "/fr/aide-maintenant#food" : "/help-today#food"}">${t("today.link")}</a></p>
+        <p class="hero-today">${t("today.ask")} <a class="linklike" href="${LANG === "fr" ? "/fr/aide-maintenant" : "/help-today"}">${t("today.link")}</a></p>
         <button class="linklike hero-motion" id="heroMotion" type="button">${t(a11y.motion ? "display.motionPlay" : "display.motionPause")}</button>
       </div>
     </section>

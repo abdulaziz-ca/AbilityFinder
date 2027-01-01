@@ -17,6 +17,7 @@ import {
   PRACTITIONER_FORM_CONTEXT,
 } from "./benefits-context.js";
 import { runLinkCheck, REPORT_KEY } from "./link-check.js";
+import { createReplyGuard, crisisReply } from "./assistant-guard.js";
 
 // Llama 4 Scout: 131k context, current (the llama-3.1 builds are past their
 // 2026-05-30 deprecation). Roughly 60 Neurons per question, so the free
@@ -583,62 +584,16 @@ function recentConversation(messages) {
   return messages.slice(start).map(({ role, content }) => ({ role, content }));
 }
 
-const CHECK_OFFICIAL = {
-  en: "Check the official program page or the program guide for amounts and rules.",
-  fr: "Consultez la page officielle du programme ou son guide pour les montants et les règles.",
-};
-const EN_SUBJECT = "(?:you|they|he|she|i|(?:the|this|your) (?:person|applicant|application|child|parent|partner|family member|family))";
-const EN_VERDICT = new RegExp(
-  `\\b${EN_SUBJECT}(?: (?:(?:do|does) not |don['’]t |doesn['’]t )?(?:(?:already|definitely) )?qualif(?:y|ies|ied)|(?: (?:are|is|am|were|was|will|won['’]t|aren['’]t|isn['’]t|have|has)|['’](?:re|s|m|ll|ve)) (?:(?:not|now|already|definitely|automatically|be|been|still|going to) )*(?:eligible|approved|receive|get))\\b`, "i"
-);
-const FR_SUBJECT = "(?:vous|tu|il|elle|ils|elles|(?:la|cette) personne|votre (?:enfant|proche|famille|partenaire|demande))";
-const FR_VERDICT = new RegExp(
-  `\\b${FR_SUBJECT} (?:n['’])?(?:(?:êtes|serez|avez été|es|seras|as été|est|sont|sera|seront|a été|ont été|serait|seraient)(?: (?:pas|déjà|bien|maintenant|certainement|automatiquement))* (?:admissibles?|éligibles?|approuvées?|approuvés?|acceptées?|acceptés?)|(?:recevrez|obtiendrez|recevras|obtiendras|recevra|recevront|obtiendra|obtiendront|allez (?:recevoir|obtenir)|va (?:recevoir|obtenir))|(?:remplissez|remplis|remplit|répondez|réponds|répond) (?:aux|les) (?:conditions|critères))(?=$|[^\\p{L}])`, "iu"
-);
-const DOLLAR_AMOUNT = /(?:\$|\b(?:cad|usd)\b)\s*\d|\d[\d\s.,]*\s*(?:\$|(?:cad|usd)\b)|\b(?:\d[\d\s.,]*|one|two|three|four|five|six|seven|eight|nine|ten|hundred|thousand|million|un|une|deux|trois|quatre|cinq|sept|huit|neuf|dix|cent|cents|mille|millions)\s+(?:canadian\s+)?dollars?\b/i;
-
-function guardReply(sentence, language) {
-  // Check plain text too: emphasis and Markdown links can split a claim.
-  const text = sentence.normalize("NFKC").replace(/\[([^\]]+)\]\([^)]*\)/g, "$1")
-    .replace(/[*_`​-‍﻿]/g, "").replace(/\s+/g, " ");
-  const french = FR_VERDICT.exec(text), english = EN_VERDICT.exec(text);
-  // Questions reported as questions are not verdicts. Check each hit, so an
-  // indirect question does not excuse a later claim in the same sentence.
-  const verdict = (pattern) => [...text.matchAll(new RegExp(pattern.source, `${pattern.flags}g`))].some(hit =>
-    !/\b(?:if|whether|si)\s*$/i.test(text.slice(0, hit.index)));
-  if (!DOLLAR_AMOUNT.test(text) && !verdict(EN_VERDICT) && !verdict(FR_VERDICT)) return sentence;
-  const lang = french && !english || !english && /(?:\b(?:vous|votre|montant|dollars? canadiens)\b|\d\s+\$)/i.test(text) ? "fr" : english ? "en" : language;
-  return /^\s*/.exec(sentence)[0] + CHECK_OFFICIAL[lang];
-}
-
 /**
  * Workers AI streams its own SSE (`data: {"response":"..."}` ... `data: [DONE]`).
  * Re-emit it as our own delta/done/error events so the client contract stays
  * stable if the model or provider is ever swapped.
  */
-function toClientStream(aiStream, language = "en") {
+function toClientStream(aiStream, guard) {
   const reader = aiStream.getReader();
   const decoder = new TextDecoder();
   const encoder = new TextEncoder();
   let buffer = "";
-  let sentence = "";
-  const emitSentences = (send, final = false) => {
-    // Look past punctuation before emitting; a period may be part of a number
-    // or an abbreviation split across tokens. Check the tail on normal EOF.
-    const end = /[.!?…]+["'’”»)*_`\]]*(?=\s)/g;
-    let boundary;
-    while ((boundary = end.exec(sentence))) {
-      const part = sentence.slice(0, end.lastIndex);
-      if (/^\s*\d+\.$|(?:\b(?:mr|mrs|ms|dr|mme|m|etc|no)|\b(?:[a-z]\.)+[a-z])\.$/i.test(part)) continue;
-      send("delta", { text: guardReply(part, language) });
-      sentence = sentence.slice(end.lastIndex);
-      end.lastIndex = 0;
-    }
-    if (final && sentence) {
-      send("delta", { text: guardReply(sentence, language) });
-      sentence = "";
-    }
-  };
   let cancelled = false;
   let lengthLimited = false;
 
@@ -681,15 +636,16 @@ function toClientStream(aiStream, language = "en") {
             const t = parsed?.response;
             // Workers AI streams numeric tokens as JSON numbers, including 0.
             if (t !== undefined && t !== null && t !== "") {
-              sentence += String(t);
-              emitSentences(send);
+              const safe = guard.push(String(t));
+              if (safe) send("delta", { text: safe });
             }
           }
 
           if (ended || lengthLimited) {
-            emitSentences(send, true);
             // A token cap is a normal completion. The page keeps and announces
             // the partial answer it received, instead of showing an error.
+            const rest = guard.end();
+            if (rest) send("delta", { text: rest });
             send("done", lengthLimited ? { finish_reason: "length" } : {});
             controller.close();
             if (done) reader.releaseLock();
@@ -790,14 +746,26 @@ async function handleAsk(request, env) {
   if (invalid) return invalid;
   const messages = recentConversation(parsed.body.messages);
 
+  // A message about danger or suicide gets a fixed, checked answer. It is never
+  // sent to the model, and it still works when the daily AI allowance is gone.
+  const question = messages[messages.length - 1].content;
+  const lang = parsed.body.lang === "fr" ? "fr" : "en";
+  const urgent = crisisReply(question, lang);
+  if (urgent) {
+    return new Response(`event: delta\ndata: ${JSON.stringify({ text: urgent })}\n\nevent: done\ndata: {}\n\n`, {
+      headers: { "Content-Type": "text/event-stream; charset=utf-8", "Cache-Control": "no-store" },
+    });
+  }
+
+  const system = buildSystemPrompt(messages);
   let clientStream;
   try {
     const aiStream = await env.AI.run(MODEL, {
       stream: true,
       max_tokens: MAX_TOKENS,
-      messages: [{ role: "system", content: buildSystemPrompt(messages) }, ...messages],
+      messages: [{ role: "system", content: system }, ...messages],
     });
-    clientStream = toClientStream(aiStream, parsed.body.lang === "fr" ? "fr" : "en");
+    clientStream = toClientStream(aiStream, createReplyGuard(question, system, lang));
   } catch (err) {
     // Failed before streaming started, so we can still return a real status.
     const code = aiErrorCode(err);
