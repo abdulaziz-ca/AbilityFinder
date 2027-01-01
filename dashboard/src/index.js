@@ -1,6 +1,7 @@
 import { collect } from "./collect.js";
+import { fill, readHistory, historyCsv, saveHistory } from "./history.js";
 
-const COOKIE = "__Host-traffic", KEEP = 90 * 86400, FRESH = 5 * 60e3, MIN_PASSWORD = 12;
+const COOKIE = "__Host-traffic", KEEP = 180 * 86400, FRESH = 5 * 60e3, MIN_PASSWORD = 12;
 const enc = new TextEncoder();
 const json = (status, body, headers = {}) => new Response(JSON.stringify(body), { status, headers: { "Content-Type": "application/json", "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff", ...headers } });
 const ready = env => !!(env.ANALYTICS_TOKEN && env.ACCOUNT_ID && env.ZONE_ID && env.DASH_PASSWORD?.length >= MIN_PASSWORD);
@@ -37,18 +38,34 @@ async function shortBody(request) {
   return text;
 }
 
-let latest = null, running = null;
-async function numbers(env, now) {
-  if (latest && now - Date.parse(latest.at) < FRESH) return latest;
+function analytics(env, now) {
+  return { now, accountId: env.ACCOUNT_ID, zoneId: env.ZONE_ID, async gql(query, variables) {
+    const response = await fetch("https://api.cloudflare.com/client/v4/graphql", { method: "POST", headers: { Authorization: `Bearer ${env.ANALYTICS_TOKEN}`, "Content-Type": "application/json" }, body: JSON.stringify({ query, variables }) });
+    const body = await response.json();
+    if (!response.ok || body.errors?.length) throw new Error("Cloudflare analytics failed");
+    return body.data;
+  } };
+}
+
+let latest = null, running = null, lastFill = -Infinity;
+async function numbers(env, now, ctx) {
+  if (latest && now - Date.parse(latest.at) < FRESH && latest.at.slice(0, 10) === new Date(now).toISOString().slice(0, 10)) return latest;
   running ||= (async () => {
-    const gql = async (query, variables) => {
-      const response = await fetch("https://api.cloudflare.com/client/v4/graphql", { method: "POST", headers: { Authorization: `Bearer ${env.ANALYTICS_TOKEN}`, "Content-Type": "application/json" }, body: JSON.stringify({ query, variables }) });
-      const body = await response.json();
-      if (!response.ok || body.errors?.length) throw new Error(body.errors?.[0]?.message || `Cloudflare answered ${response.status}`);
-      return body.data;
-    };
-    const links = await env.LINK_HEALTH?.get("latest", "json").catch(() => null);
-    const result = await collect({ gql, accountId: env.ACCOUNT_ID, zoneId: env.ZONE_ID, links, now });
+    const linkCalls = Number(!!env.LINK_HEALTH);
+    const [links, snapshot] = await Promise.all([
+      env.LINK_HEALTH?.get("latest", "json").catch(() => null),
+      readHistory(env.HISTORY, now, 27 - linkCalls)
+    ]);
+    const { days: history, failed: historyFailed, reads, unread } = snapshot;
+    const canSave = ctx && env.HISTORY && now - lastFill >= 3600e3;
+    if (canSave) lastFill = now;
+    const result = await collect({ ...analytics(env, now), links, history, historyFailed, unread,
+      // Reserve the limits query and the two live queries. Reuse the final-day
+      // results for both the response and the background writes.
+      backfillBudget: 27 - linkCalls - reads,
+      save: canSave ? results => ctx.waitUntil(saveHistory(env.HISTORY, history, results, now)
+        .catch(() => console.warn("Some traffic history could not be saved"))) : undefined
+    });
     if (!result.failed.length) latest = result;
     return result;
   })().finally(() => { running = null; });
@@ -56,17 +73,27 @@ async function numbers(env, now) {
 }
 
 export default {
-  async fetch(request, env) {
+  async scheduled(_event, env) {
+    if (ready(env)) await fill({ ...analytics(env, Date.now()), kv: env.HISTORY });
+  },
+  async fetch(request, env, ctx) {
     const { pathname, origin } = new URL(request.url), now = Date.now();
     if (!pathname.startsWith("/api/")) return new Response("Not found", { status: 404 });
     if (!ready(env)) return json(503, { error: "setup" });
 
     if (pathname === "/api/numbers" && request.method === "GET") {
-      const until = await signedIn(request, env, now);
-      if (!until) return json(401, { error: "signin" });
-      // Renewed only in its last month, so a late answer in another tab cannot undo a sign-out.
-      const renew = until * 1000 - now < 30 * 86400e3 ? { "Set-Cookie": await session(env, now) } : {};
-      return json(200, await numbers(env, now), renew);
+      if (!await signedIn(request, env, now)) return json(401, { error: "signin" });
+      return json(200, await numbers(env, now, ctx));
+    }
+    if (pathname === "/api/export" && request.method === "GET") {
+      if (!await signedIn(request, env, now)) return json(401, { error: "signin" });
+      if (!env.HISTORY) return json(503, { error: "history" });
+      const { days, unread } = await readHistory(env.HISTORY, now, 30);
+      if (unread.size) return json(503, { error: "history" });
+      return new Response(historyCsv(days), { headers: {
+        "Content-Type": "text/csv; charset=utf-8", "Content-Disposition": 'attachment; filename="traffic-history.csv"',
+        "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff"
+      } });
     }
     if (request.method !== "POST" || request.headers.get("Origin") !== origin) return json(403, { error: "refused" });
     if (pathname === "/api/sign-out") return json(200, {}, { "Set-Cookie": `${COOKIE}=; Path=/; Max-Age=0; HttpOnly; Secure; SameSite=Lax` });

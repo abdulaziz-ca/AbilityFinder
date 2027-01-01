@@ -10,6 +10,10 @@
   // ACCOUNT_ID and ZONE_ID are set at the first deploy and kept after that.
   "keep_vars": true,
   "assets": { "directory": "./site" },
-  "kv_namespaces": [{ "binding": "LINK_HEALTH", "id": "740b98e5b839410588e2001debec6b79" }],
+  "kv_namespaces": [
+    { "binding": "LINK_HEALTH", "id": "740b98e5b839410588e2001debec6b79" },
+    { "binding": "HISTORY", "id": "740b98e5b839410588e2001debec6b79" }
+  ],
+  "triggers": { "crons": ["17 3 * * *"] },
   "ratelimits": [{ "name": "SIGN_IN_LIMIT", "namespace_id": "1002", "simple": { "limit": 5, "period": 60 } }]
 }
