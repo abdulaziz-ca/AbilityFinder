@@ -31,7 +31,7 @@ test("ordinary benefit questions reach the model", () => {
 
 test("crisis numbers are the ones on the help page", () => {
   const page = readFileSync(path.join(__dirname, "../public/helpToday.js"), "utf8");
-  for (const n of ["1-867-979-1111", "988", "911"]) for (const q of ["suicide", "je veux mourir"]) {
+  for (const n of ["1-867-979-1111", "988", "911", "1-800-668-6868", "686868"]) for (const q of ["suicide", "je veux mourir"]) {
     assert.ok(crisisReply(q).includes(n)); assert.ok(page.includes(n));
   }
 });
@@ -53,4 +53,17 @@ test("useful answers pass through unchanged", () => {
   for (const t of ["You may qualify. It is worth applying.", "Ask the office if you qualify.", "Check whether you are eligible on the guide page.", "Form T2201 has 2 parts:\n\n1. Your part\n2. The doctor's part\n\nSee /guides/dtc for 2026 and 2027.", "Vous pourriez être admissible. Vérifiez si vous êtes admissible.", "Call 2-1-1 or 988.", ""]) assert.equal(run("What is this?", t), t);
   assert.equal(run("phone", "Call 1-800-959-8281.", "CRA: 1-800-959-8281"), "Call 1-800-959-8281.");
   assert.doesNotMatch(run("phone", "Call 1-800-959-8281."), /8281/);
+});
+
+test("slang, typos, third person and abuse by a caregiver are caught", () => {
+  for (const q of ["kms","i wanna kms","my sister wants to kill herself","my son says he wants to kill himself","i took too many pills","i took all my pills","i cant go on anymore","i can't do this anymore i want it to be over","thinking about ending it","i wish i was dead","i wish i wasnt here","nothing to live for","my caregiver slaps me","my dad punched me","he is going to kill me","he pushed me down the stairs","my support worker touches me and i dont want it","i dont feel safe at home with my husband","my mom is being abused by her caregiver","i have been raped","help me im going to jump","im not safe","someone broke into my house","he wont let me leave","he took my wheelchair and wont let me leave","my child is not breathing","ma fille veut mourir","ma soeur veut se suicider","mon fils parle de se tuer","jveux mourir","je vais me pendre","j'ai pris trop de pilules","il m'a frappée","on me bat","je me sens en danger chez moi","je n'en peux plus de vivre","il va me tuer","je veux disparaitre","j'ai été violée"]) assert.ok(crisisReply(q), q);
+});
+
+test("questions that only sound urgent still reach the model", () => {
+  for (const q of ["Can I get a disability benefit while on suicide bereavement leave?","The bills are killing me, what help is there?","How do I end my AISH application?","Can I die without a will?","What happens to CPP disability when I die?","I was hit by a car and can't work","I can't breathe well because of COPD, do I get home oxygen?","Does the survivor pension pay when my husband dies?","My landlord is threatening to evict me","Is there help for breathing equipment?","Je veux mettre fin à ma demande","Comment en finir avec ma demande?","I hurt my back at work","I hurt myself at work, what benefits?","I cut myself off EI by mistake","My condition is life threatening"]) assert.equal(crisisReply(q), null, q);
+});
+
+test("softer verdicts and bare amounts are replaced too", () => {
+  for (const t of ["You would be eligible.","You'd qualify.","You should qualify for it.","You meet the requirements.","You are not going to get it.","You get about two thousand dollars.","It is worth up to 1,979 per month.","Single people get $1,436.","Your mother qualifies.","Yes! You can get it.","Based on what you said, you qualify.","You can get AISH.","Call 1 800 273 8255","call 1.833.456.4566","Text HOME to 741741.","Call the Nunavut Crisis Line.","Vous y êtes admissible.","Vous pouvez l’obtenir.","Oui, vous répondez aux critères.","Environ 2000 $.","You are likely eligible if nothing changes."]) assert.notEqual(run("Do I qualify?", t), t, t);
+  for (const t of ["You can get help with the form at a free clinic.", "The line is open 24 hours a day, 7 days a week.", "You can have someone help you.", "If you meet the rules, you can apply."]) assert.equal(run("Can I apply?", t), t);
 });

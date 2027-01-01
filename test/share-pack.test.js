@@ -115,11 +115,13 @@ test("facts shared with the rest of the site have not drifted", () => {
     assert.ok(html(lang).includes(`<b>${t("restart", lang)}</b>`));
   }
   // Start over and the site name both clear the same things; the program-list search is not among them.
-  const start = app.indexOf('const r = document.getElementById("restart")');
-  const restart = app.slice(start, app.indexOf("setState(", start));
-  const at = app.indexOf('const brand = document.getElementById("brandHome")');
-  const brand = app.slice(at, app.indexOf("setState(", at));
-  for (const handler of [restart, brand]) {
+  const start = app.indexOf("async function startOver()");
+  const reset = app.slice(start, app.indexOf("\n}\n", start));
+  for (const opener of ["const r = document.getElementById(\"restart\")", "const brand = document.getElementById(\"brandHome\")"]) {
+    const at = app.indexOf(opener);
+    assert.ok(at > 0 && /startOver\b/.test(app.slice(at, app.indexOf("setState(", at) + 200)), opener);
+  }
+  for (const handler of [reset]) {
     for (const part of ["answers = BLANK()", "progress = {}", "renewals = {}", "topicTicks = []", "clearLetterDraft()"]) assert.ok(handler.includes(part), part);
     assert.ok(handler.includes("clearProgramSearch()"), "Start over also clears the program search and filters");
   }

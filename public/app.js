@@ -1472,6 +1472,7 @@ const REQS = {
     unmet: "A professional assessment of unmet care needs decides access.",
   },
   abIncomeSupportRoute: {
+    short: "Check basic needs, income and assets",
     who: ["you", "program"],
     met: () => false,
     fixed: false,
@@ -2817,8 +2818,8 @@ const REQS = {
   nsChildrensOralHealthRoute: {
     short: "Check your child's age",
     who: ["you", "program"],
-    met: () => ageIn("under6", "6to11", "12to15"),
-    fixed: false,
+    met: () => ageIn("under6", "6to11"),
+    fixed: () => Boolean(answers.ageBand) && !ageIn("under6", "6to11", "12to15"),
     unmet: "Your child is 14 or younger with a valid Nova Scotia health card; no income test is stated.",
   },
   nsCommunityBusPassRoute: {
@@ -3321,6 +3322,7 @@ const REQS = {
     unmet: "The senior you care for must be under the household income limit and have high care needs.",
   },
   qcSolidariteSocialeRoute: {
+    short: "Vérifiez la santé, les revenus et les biens",
     who: ["you", "professional", "program"],
     lang: "fr",
     met: () => false,
@@ -3328,6 +3330,7 @@ const REQS = {
     unmet: "Le programme vérifie les contraintes sévères de santé, les revenus et les biens.",
   },
   qcAideSocialeRoute: {
+    short: "Vérifiez les revenus, les biens et la santé",
     who: ["you", "program"],
     lang: "fr",
     met: () => false,
@@ -11214,11 +11217,11 @@ function resultsTerritoryNotice(code) {
   const indigenous = typeof HELP_ORGS !== "undefined" && HELP_ORGS.find(o => o.id === "idc-nins");
   const help = LANG === "fr" ? "/fr/aide-maintenant" : "/help-today";
   const twoOneOne = LANG === "fr" ? "https://211.ca/fr/" : "https://211.ca/";
-  return `<p class="callout" role="note">${t("res.territories")} <a href="${help}">${t("menu.helpToday")}</a> · <a href="${twoOneOne}">${t("fh.211")}</a>${indigenous ? ` · <a href="${reqEscape(indigenous.url)}">${t("res.indigenousHelp")}</a>` : ""}</p>`;
+  return `<p class="callout" role="note"><span>${t("res.territories")} <a class="linklike" href="${help}">${t("menu.helpToday")}</a> · <a class="linklike" href="${twoOneOne}">${t("fh.211")}</a>${indigenous ? ` · <a class="linklike" href="${reqEscape(indigenous.url)}">${t("res.indigenousHelp")}</a>` : ""}</span></p>`;
 }
 
 function resultsDtcNotice() {
-  return answers.dtc === "no" ? `<p class="callout">${t("res.noDtc")} <a href="/guides/dtc">${t("res.dtcGuide")}</a></p>` : "";
+  return answers.dtc === "no" ? `<p class="callout"><span>${t("res.noDtc")} <a class="linklike" href="/guides/dtc">${t("res.dtcGuide")}</a></span></p>` : "";
 }
 
 function renderFederalChecks(catalog, model) {

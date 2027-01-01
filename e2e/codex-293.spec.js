@@ -20,7 +20,7 @@ test("Start over says so when another tab stopped it, and the answers are still 
   await other.evaluate(() => saveState());
   page.on("dialog", (dialog) => dialog.accept());
   await page.locator("#brandHome").click();
-  await expect(page.locator("#storageNote")).toContainText("Your saved answers were not cleared");
+  await expect(page.locator("#storageNote")).toContainText("Older saved answers may still be on this device");
   await page.locator("#storageNote button").click();
   await expect(page.locator("#storageNote")).toHaveCount(0);
   await expect.poll(() => page.evaluate(() => typeof answers !== "undefined" && answers.province)).toBe("AB");

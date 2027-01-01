@@ -219,11 +219,11 @@ test("both daily-limit responses use the selected language", async ({ page }) =>
   const errors = page.locator("#askLog .ask-msg.err");
   await ask(page, "Un programme au Québec?");
   await expect(errors).toHaveCount(1);
-  await expect(errors.last()).toContainText("L’assistant a atteint sa limite gratuite");
+  await expect(errors.last()).toContainText("L’assistant a atteint sa petite limite quotidienne");
   streamed = true;
   await ask(page, "Un programme au Manitoba?");
   await expect(errors).toHaveCount(2);
-  await expect(errors.last()).toContainText("L’assistant a atteint sa limite gratuite");
+  await expect(errors.last()).toContainText("L’assistant a atteint sa petite limite quotidienne");
 });
 
 test("the privacy page shows the IP and log disclosures in both languages", async ({ page }) => {
