@@ -11240,7 +11240,7 @@ function renderFederalChecks(catalog, model) {
     return [`<li class="compact-row"><b${recAttr(b)}>${reqEscape(b.name)}</b> ${reqEscape(fr ? ca : en)} ${guideLink(b)}</li>`];
   });
   if (!rows.length) return "";
-  return `<details class="result-group result-group-later">
+  return `<details class="result-group result-group-if">
     <summary>${fr ? "Vérifiez si ces programmes vous concernent" : "Check if this is you"}</summary>
     <ul class="compact-rows">${rows.join("")}</ul>
   </details>`;

@@ -1652,8 +1652,9 @@ const GATES = {
   nihbClientCheck: external("Registration or recognition is never asked."),
   jordanChildProfile: {
     evidence: "answers",
-    satisfy: { set: { forWho: "child" } },
-    violations: [{ name: "not for a child", fragment: { set: { forWho: "self" } }, expect: "no" }],
+    // The builder sets forWho from the age band, so a child's band means "my child".
+    satisfy: { set: { ageBand: "6to11" } },
+    violations: [{ name: "not for a child", fragment: { set: { ageBand: "19to59" } }, expect: "no" }],
   },
   jordanFirstNationCheck: external("A link to a First Nation is never asked."),
   nsBeforeGradePrimary: external("The wizard never asks whether the child has started grade primary."),

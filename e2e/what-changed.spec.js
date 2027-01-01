@@ -62,7 +62,7 @@ test('older marker lists exactly current matches plus tracked programs; one keyb
   await expect(panel(page)).toHaveAttribute('lang', 'en');
   await expect(panel(page).getByRole('button')).toHaveCount(1);
   const expected = await page.evaluate((changedIds) => browseCatalog()
-    .filter(b => changedIds.includes(b.id) && (['ready', 'almost'].includes(evaluate(b).status) || !!STAGE[progress[b.id]]))
+    .filter(b => changedIds.includes(b.id) && ((benefitInResultsScope(b, answers) && ['ready', 'almost'].includes(evaluate(b).status)) || !!STAGE[progress[b.id]]))
     .map(b => b.id), [...new Set(data.changes.map(change => change.recordId))]);
   const actual = await panel(page).locator('[data-updated-program]').evaluateAll(items => items.map(item => item.dataset.updatedProgram));
   expect(actual).toEqual(expected);
@@ -265,7 +265,7 @@ for (const forWho of ['child', 'family']) test(`returning ${forWho} results use 
   await gotoReady(page);
   await expect(panel(page)).toBeVisible();
   const expected = await page.evaluate(changedIds => browseCatalog()
-    .filter(b => changedIds.includes(b.id) && ['ready', 'almost'].includes(evaluate(b).status)).map(b => b.id),
+    .filter(b => changedIds.includes(b.id) && benefitInResultsScope(b, answers) && ['ready', 'almost'].includes(evaluate(b).status)).map(b => b.id),
     [...new Set(data.changes.map(change => change.recordId))]);
   expect(await panel(page).locator('[data-updated-program]').evaluateAll(items => items.map(el => el.dataset.updatedProgram))).toEqual(expected);
 });
