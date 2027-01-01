@@ -3,13 +3,63 @@
 // Sources of truth: public/data.js (BENEFITS.applyUrl/.source, HELP_ORGS),
 // public/grants-data.js (GRANTS_DIRECTORY), public/orgs-data.js (ORGS_DIRECTORY)
 //
-// 750 links. The monitor checks a bounded rotating batch every
+// 760 links. The monitor checks a bounded rotating batch every
 // three hours, so this catalog can grow past the Workers FREE plan's 50
 // external-subrequest per-invocation limit without dropping coverage.
 // 4 dynamic (function) URLs are skipped — they depend on the
 // user's answers and expose no safe static URL to check.
 
 export const LINKS = [
+  {
+    "url": "https://www.canada.ca/en/services/benefits/ei/ei-sickness/apply.html",
+    "label": "EI Sickness Benefits — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://www.canada.ca/en/services/benefits/ei/ei-sickness/qualify.html",
+    "label": "EI Sickness Benefits — official source",
+    "kind": "source"
+  },
+  {
+    "url": "https://www.canada.ca/en/services/benefits/ei/caregiving/apply.html",
+    "label": "EI Caregiving Benefits — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://www.canada.ca/en/services/benefits/ei/caregiving.html",
+    "label": "EI Caregiving Benefits — official source",
+    "kind": "source"
+  },
+  {
+    "url": "https://www.canada.ca/en/services/benefits/publicpensions/old-age-security/apply.html",
+    "label": "Old Age Security and Guaranteed Income Supplement — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://www.canada.ca/en/services/benefits/publicpensions/old-age-security/eligibility.html",
+    "label": "Old Age Security and Guaranteed Income Supplement — official source",
+    "kind": "source"
+  },
+  {
+    "url": "https://www.veterans.gc.ca/en/financial-programs-and-services/compensation-illness-or-injury/disability-benefits",
+    "label": "Veterans Affairs Canada Disability Benefits — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://www.sac-isc.gc.ca/eng/1574187596083/1576511384063",
+    "label": "Non-Insured Health Benefits (NIHB) — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://www.sac-isc.gc.ca/eng/1572537161086/1572537234517",
+    "label": "Non-Insured Health Benefits (NIHB) — official source",
+    "kind": "source"
+  },
+  {
+    "url": "https://www.sac-isc.gc.ca/eng/1568396296543/1582657596387",
+    "label": "Jordan's Principle — apply",
+    "kind": "apply"
+  },
   {
     "url": "https://www.regionofwaterloo.ca/programs-and-services/employment-and-financial-supports/financial-support-for-renters-and-homeowners/funding-for-home-repairs/",
     "label": "Ontario Renovates home repair and accessibility funding (Region of Waterloo) — apply",
