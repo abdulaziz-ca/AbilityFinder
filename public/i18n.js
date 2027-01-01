@@ -1014,7 +1014,7 @@ const I18N = {
     "l2.catBrowse": "Browse",
     "land.eyebrow": "{scopeBenefits}",
     "land.title": "Answer a few questions. See which disability benefits you may qualify for.",
-    "land.sub": "Answer a few questions to find federal and provincial programs and selected local programs to check. In the territories, we list only Canada-wide programs. Get plain-language guides and links to official pages.",
+    "land.sub": "Answer a few questions to find federal, provincial and territorial programs and selected local programs to check. Get plain-language guides and links to official pages.",
     "land.find": "Find my benefits",
     "land.how": "See how it works",
     "life.title": "Where are you starting from?",
@@ -1265,7 +1265,7 @@ const I18N = {
     "grp.almostOnly": "More to check",
     "res.acknowledgement": "We did not ask about every requirement. Each program decides if you qualify.",
     "res.nationalOnly": "Canada-wide programs only",
-    "res.territories": "For the territories, these results list only Canada-wide programs. For other help:",
+    "res.territories": "We list Canada-wide and territorial programs, but not city programs here yet. For other help:",
     "res.indigenousHelp": "Indigenous Disability Canada navigation service",
     "res.noDtc": "Without Disability Tax Credit approval, start here:",
     "res.dtcGuide": "Disability Tax Credit guide",
@@ -2497,7 +2497,7 @@ const I18N = {
     "l2.catBrowse": "Parcourir",
     "land.eyebrow": "{scopeBenefits}",
     "land.title": "Répondez à quelques questions. Voyez les prestations d'invalidité auxquelles vous pourriez être admissible.",
-    "land.sub": "Répondez à quelques questions pour trouver des programmes fédéraux, provinciaux et certains programmes locaux à vérifier. Pour les territoires, nous listons seulement les programmes offerts partout au Canada. Consultez les guides et les pages officielles.",
+    "land.sub": "Répondez à quelques questions pour trouver des programmes fédéraux, provinciaux et territoriaux et certains programmes locaux à vérifier. Consultez les guides et les pages officielles.",
     "land.find": "Trouver mes prestations",
     "land.how": "Voir comment ça marche",
     "life.title": "Quelle est votre situation de départ?",
@@ -2743,7 +2743,7 @@ const I18N = {
     "grp.ready": "Correspond à vos réponses",
     "res.acknowledgement": "Nous n’avons pas posé de question sur chaque exigence. Chaque programme décide si vous êtes admissible.",
     "res.nationalOnly": "Programmes pancanadiens seulement",
-    "res.territories": "Pour les territoires, ces résultats présentent seulement les programmes offerts partout au Canada. Pour obtenir d’autre aide :",
+    "res.territories": "Nous présentons les programmes pancanadiens et territoriaux, mais pas encore les programmes municipaux ici. Pour obtenir d’autre aide :",
     "res.indigenousHelp": "Service d’accompagnement d’Indigenous Disability Canada",
     "res.noDtc": "Sans approbation du crédit d’impôt pour personnes handicapées, commencez ici :",
     "res.dtcGuide": "Guide du crédit d’impôt pour personnes handicapées",
@@ -2991,6 +2991,7 @@ const STEP_I18N = {
         "nb-social-assistance": "Aide sociale (y compris les prestations prolongées)", "nb-disability-support-program": "Programme de soutien aux personnes ayant un handicap",
         "ns-income-assistance": "Soutien à l’emploi et aide au revenu (ESIA)", "ns-disability-support-program": "Programme de soutien aux personnes handicapées (Flex ou soutien à la vie autonome)",
         "pe-social-assistance": "Aide sociale", "pe-accessability-supports": "Soutien à l’accessibilité (y compris le revenu assuré)",
+        "yt-social-assistance": "Aide sociale", "yt-supplementary-allowance": "Allocation supplémentaire du Yukon", "nt-income-assistance-disability": "Aide au revenu pour les aînés et les personnes handicapées", "nt-income-assistance": "Aide au revenu", "nu-income-assistance": "Aide au revenu",
         "nl-income-support": "Soutien du revenu", "nl-disability-benefit": "Prestation pour personnes handicapées de Terre-Neuve-et-Labrador",
         "cpp-disability": "Prestation d’invalidité du Régime de pensions du Canada (RPC)",
       } },
@@ -3024,17 +3025,17 @@ function t(key, language = LANG) {
   const qc = typeof QC_ENABLED !== "undefined" && QC_ENABLED;
   const scope = language === "fr"
     ? {
-        scopeBenefits: ["Alberta", ...(bc ? ["C.-B."] : []), ...(on ? ["Ontario"] : []), ...(sk ? ["Saskatchewan"] : []), ...(mb ? ["Manitoba"] : []), ...(nb ? ["N.-B."] : []), ...(ns ? ["N.-É."] : []), ...(pe ? ["Î.-P.-É."] : []), ...(nl ? ["T.-N.-L."] : []), ...(qc ? ["QC"] : [])].join(" · ") + " + prestations fédérales",
-        scopeResidents: ["Albertains", ...(bc ? ["Britanno-Colombiens"] : []), ...(on ? ["Ontariens"] : []), ...(sk ? ["Saskatchewanais"] : []), ...(mb ? ["Manitobains"] : []), ...(nb ? ["Néo-Brunswickois"] : []), ...(ns ? ["Néo-Écossais"] : []), ...(pe ? ["Insulaires"] : []), ...(nl ? ["Terre-Neuviens et Labradoriens"] : []), ...(qc ? ["Québécois"] : [])].join(" et "),
-        scopeResidentsPrep: ["de l’Alberta", ...(bc ? ["de la Colombie-Britannique"] : []), ...(on ? ["de l’Ontario"] : []), ...(sk ? ["de la Saskatchewan"] : []), ...(mb ? ["du Manitoba"] : []), ...(nb ? ["du Nouveau-Brunswick"] : []), ...(ns ? ["de la Nouvelle-Écosse"] : []), ...(pe ? ["de l’Île-du-Prince-Édouard"] : []), ...(nl ? ["de Terre-Neuve-et-Labrador"] : []), ...(qc ? ["du Québec"] : [])].join(" et "),
-        scopeProgramList: ["albertains", ...(bc ? ["britanno-colombiens"] : []), ...(on ? ["ontariens"] : []), ...(sk ? ["saskatchewanais"] : []), ...(mb ? ["manitobains"] : []), ...(nb ? ["néo-brunswickois"] : []), ...(ns ? ["néo-écossais"] : []), ...(pe ? ["prince-édouardiens"] : []), ...(nl ? ["terre-neuviens"] : []), ...(qc ? ["québécois"] : []), "fédéraux et municipaux"].join(", "),
-        scopeDestination: ["Alberta", ...(bc ? ["Colombie-Britannique"] : []), ...(on ? ["Ontario"] : []), ...(sk ? ["Saskatchewan"] : []), ...(mb ? ["Manitoba"] : []), ...(nb ? ["Nouveau-Brunswick"] : []), ...(ns ? ["Nouvelle-Écosse"] : []), ...(pe ? ["Île-du-Prince-Édouard"] : []), ...(nl ? ["Terre-Neuve-et-Labrador"] : []), ...(qc ? ["Québec"] : [])].join(" ou "),
+        scopeBenefits: ["Alberta", ...(bc ? ["C.-B."] : []), ...(on ? ["Ontario"] : []), ...(sk ? ["Saskatchewan"] : []), ...(mb ? ["Manitoba"] : []), ...(nb ? ["N.-B."] : []), ...(ns ? ["N.-É."] : []), ...(pe ? ["Î.-P.-É."] : []), ...(nl ? ["T.-N.-L."] : []), ...(qc ? ["QC"] : []), "Yn", "T.N.-O.", "Nt"].join(" · ") + " + prestations fédérales",
+        scopeResidents: ["Albertains", ...(bc ? ["Britanno-Colombiens"] : []), ...(on ? ["Ontariens"] : []), ...(sk ? ["Saskatchewanais"] : []), ...(mb ? ["Manitobains"] : []), ...(nb ? ["Néo-Brunswickois"] : []), ...(ns ? ["Néo-Écossais"] : []), ...(pe ? ["Insulaires"] : []), ...(nl ? ["Terre-Neuviens et Labradoriens"] : []), ...(qc ? ["Québécois"] : []), "Yukonnais", "Ténois", "Nunavummiut"].join(" et "),
+        scopeResidentsPrep: ["de l’Alberta", ...(bc ? ["de la Colombie-Britannique"] : []), ...(on ? ["de l’Ontario"] : []), ...(sk ? ["de la Saskatchewan"] : []), ...(mb ? ["du Manitoba"] : []), ...(nb ? ["du Nouveau-Brunswick"] : []), ...(ns ? ["de la Nouvelle-Écosse"] : []), ...(pe ? ["de l’Île-du-Prince-Édouard"] : []), ...(nl ? ["de Terre-Neuve-et-Labrador"] : []), ...(qc ? ["du Québec"] : []), "du Yukon", "des Territoires du Nord-Ouest", "du Nunavut"].join(" et "),
+        scopeProgramList: ["albertains", ...(bc ? ["britanno-colombiens"] : []), ...(on ? ["ontariens"] : []), ...(sk ? ["saskatchewanais"] : []), ...(mb ? ["manitobains"] : []), ...(nb ? ["néo-brunswickois"] : []), ...(ns ? ["néo-écossais"] : []), ...(pe ? ["prince-édouardiens"] : []), ...(nl ? ["terre-neuviens"] : []), ...(qc ? ["québécois"] : []), "territoriaux", "fédéraux et municipaux"].join(", "),
+        scopeDestination: ["Alberta", ...(bc ? ["Colombie-Britannique"] : []), ...(on ? ["Ontario"] : []), ...(sk ? ["Saskatchewan"] : []), ...(mb ? ["Manitoba"] : []), ...(nb ? ["Nouveau-Brunswick"] : []), ...(ns ? ["Nouvelle-Écosse"] : []), ...(pe ? ["Île-du-Prince-Édouard"] : []), ...(nl ? ["Terre-Neuve-et-Labrador"] : []), ...(qc ? ["Québec"] : []), "Yukon", "Territoires du Nord-Ouest", "Nunavut"].join(" ou "),
       }
     : {
         scopeBenefits: typeof SCOPE_LABEL !== "undefined" ? `${SCOPE_LABEL} benefits` : "Alberta + federal benefits",
         scopeResidents: typeof SCOPE_RESIDENTS !== "undefined" ? SCOPE_RESIDENTS : "Albertans",
         scopeResidentsPrep: "",
-        scopeProgramList: ["Alberta", ...(bc ? ["British Columbia"] : []), ...(on ? ["Ontario"] : []), ...(sk ? ["Saskatchewan"] : []), ...(mb ? ["Manitoba"] : []), ...(nb ? ["New Brunswick"] : []), ...(ns ? ["Nova Scotia"] : []), ...(pe ? ["Prince Edward Island"] : []), ...(nl ? ["Newfoundland and Labrador"] : []), ...(qc ? ["Quebec"] : []), "federal, and municipal"].join(", "),
+        scopeProgramList: ["Alberta", ...(bc ? ["British Columbia"] : []), ...(on ? ["Ontario"] : []), ...(sk ? ["Saskatchewan"] : []), ...(mb ? ["Manitoba"] : []), ...(nb ? ["New Brunswick"] : []), ...(ns ? ["Nova Scotia"] : []), ...(pe ? ["Prince Edward Island"] : []), ...(nl ? ["Newfoundland and Labrador"] : []), ...(qc ? ["Quebec"] : []), "territorial", "federal, and municipal"].join(", "),
         scopeDestination: typeof SCOPE_DESTINATION !== "undefined" ? SCOPE_DESTINATION : "Alberta",
       };
   return String(raw).replace(/\{(scopeBenefits|scopeResidents|scopeResidentsPrep|scopeProgramList|scopeDestination)\}/g, (_, name) => scope[name]);
@@ -3081,7 +3082,7 @@ const WIZARD_HELP_FR = {
   ], "Si rien ne s’applique, choisissez « Aucune de ces réponses ». En cas de doute, choisissez « Je ne sais pas »."],
   dtc: ["Un crédit d’impôt fédéral", "Comment vérifier l’approbation du CIPH", "Plusieurs programmes demandent le crédit d’impôt pour personnes handicapées (CIPH). Voici où vérifier.", [
     ["Une demande doit avoir été faite", "L’Agence du revenu du Canada (ARC) doit avoir reçu le <b>formulaire T2201</b> rempli en partie par un professionnel et avoir approuvé la demande."],
-    ["Vérifiez auprès de l’ARC", "Consultez les prestations et crédits dans Mon dossier de l’ARC pour voir les années couvertes. Sans compte, appelez l’ARC au <b>1-800-959-8281</b>."],
+    ["Vérifiez auprès de l’ARC", "Consultez les prestations et crédits dans Mon dossier de l’ARC pour voir les années couvertes. Sans compte, appelez l’ARC au <b>1-800-959-8281</b> (dans les territoires, <b>1-866-426-1527</b>)."],
     ["Vérifiez une ancienne déclaration", "Le montant pour personnes handicapées peut figurer dans une déclaration de revenus, y compris celle d’un proche si le montant lui a été transféré."],
     ["L’approbation peut prendre fin", "Mon dossier de l’ARC indique la dernière année couverte."],
     ["La demande n’a pas été approuvée?", "Répondez « Non, pas encore » pour voir le guide du CIPH dans vos résultats."],

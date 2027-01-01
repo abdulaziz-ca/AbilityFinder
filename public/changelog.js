@@ -1,5 +1,6 @@
 /* Public record of material catalog and guide changes. Keep newest entries first. */
 const DATA_CHANGELOG = [
+  { date: "2027-01-01", text: "Yukon, the Northwest Territories and Nunavut are now covered. Choose your territory to see 40 territorial programs: 13 in Yukon, 15 in the Northwest Territories and 12 in Nunavut. City programs there are not listed yet. Tax credit guides now also show the tax phone line for the territories." },
   { date: "2027-01-01", text: "Six new Canada-wide guides, in English and French: EI sickness, EI caregiving, Old Age Security, Veterans Affairs disability benefits, Non-Insured Health Benefits and Jordan's Principle.",
     revision: 39,
     changes: [

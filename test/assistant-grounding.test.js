@@ -121,18 +121,18 @@ test("generated narrative grounding contains no prohibited numeric or contact fa
   }
 });
 
-const PROVINCES = ["Alberta", "British Columbia", "Ontario", "Saskatchewan", "Manitoba", "New Brunswick", "Nova Scotia", "Prince Edward Island", "Newfoundland and Labrador", "Quebec"];
+const PROVINCES = ["Alberta", "British Columbia", "Ontario", "Saskatchewan", "Manitoba", "New Brunswick", "Nova Scotia", "Prince Edward Island", "Newfoundland and Labrador", "Quebec", "Yukon", "Northwest Territories", "Nunavut"];
 const user = (content) => ({ role: "user", content });
 const MATCH_HEADER = "## MATCHED PROGRAMS (name, place, guide ID if published)";
 
-test("assistant scope includes every live province and clearly separates federal-only territory listings", () => {
+test("assistant scope includes every live province and says the territories have no city listings", () => {
   const generated = generatedContext();
   assert.deepEqual(Array.from(generated.BENEFITS_SCOPE.provinces), PROVINCES);
   const worker = loadWorkerForTest(generated);
   const scope = worker.prompt([user("Hello")]).match(/^Scope: (.+)$/m)[1];
   for (const province of PROVINCES) assert.ok(scope.includes(province), province);
   assert.match(scope, /listed cities/);
-  assert.match(scope, /territories.*federal programs only/);
+  assert.match(scope, /territories.*territorial programs, but no city programs/);
   assert.match(scope, /Federal programs across Canada/);
 });
 
@@ -199,7 +199,8 @@ test("bilingual retrieval uses names, aliases, categories and local everyday ter
     assert.ok(hits.matches.length <= 24);
   }
   const territory = worker.retrieve([user("Mes dents au Yukon")]);
-  assert.ok(territory.matches.every(hit => hit.place === "Federal"));
+  assert.ok(territory.matches.every(hit => ["Federal", "Yukon"].includes(hit.place)));
+  assert.ok(territory.matches.some(hit => hit.id === "canadian-dental-care-plan"));
   const city = worker.retrieve([user("bus pass in Winnipeg")]);
   assert.equal(city.details[0].id, "winnipeg-winnpass");
 });
@@ -219,10 +220,10 @@ const retrievalCases = [
   ["Fauteuil roulant au Québec", ["qc-appareils-deficience-physique"], ["qc-aides-communication", "on-adp"]],
   ["How can an adult get hearing aids in Toronto?", ["on-adp"], ["acsd", "on-dso-adult-services", "dtc"]],
   ["Funding for a wheelchair in PE", null, ["pe-autism-funding", "charlottetown-pat-and-the-elephant", "on-adp"]],
-  ["Student grants in Nunavut", null, ["csg-disability", "csg-dse"]],
+  ["Student grants in Nunavut", ["nu-student-disability-grant"], ["csg-disability", "csg-dse"]],
   ["Student grants in NWT", null, ["csg-disability", "csg-dse"]],
-  ["Student disability grants in Yellowknife", null, ["csg-disability", "csg-dse"]],
-  ["Bourse étudiante pour personne handicapée à Iqaluit", null, ["csg-disability", "csg-dse"]],
+  ["Student disability grants in Yellowknife", ["nt-student-disability-grants"], ["csg-disability", "csg-dse"]],
+  ["Bourse étudiante pour personne handicapée à Iqaluit", ["nu-student-disability-grant"], ["csg-disability", "csg-dse"]],
   ["Des bourses d’études au Québec?", null, ["csg-disability", "csg-dse", "bc-csg-students-disabilities"]],
   ["Student grants in Whitehorse", ["csg-disability", "csg-dse"], ["bc-csg-services-equipment"]],
   ["Canada Student Grant for Students with Disabilities in Quebec", null, ["csg-disability", "csg-dse"]],
@@ -255,10 +256,10 @@ const retrievalCases = [
   ["Can I get a bus pass in Edmonton?", ["edmonton-fare-assistance"], ["calgary-fair-entry"]],
   ["Low income bus pass in Calgary", ["calgary-fair-entry"], ["edmonton-fare-assistance"]],
   [["How do I get a bus pass in Saskatoon?", "And in Winnipeg?"], ["winnipeg-winnpass"], ["saskatoon-low-income-bus-pass", "moose-jaw-discounted-monthly-pass"]],
-  ["Dentiste au Yukon", ["canadian-dental-care-plan"], ["qc-services-dentaires", "pe-dental-care"]],
+  ["Dentiste au Yukon", ["yt-dental-program"], ["qc-services-dentaires", "pe-dental-care"]],
   ["Hearing aids in the Northwest Territories", null, ["on-adp", "nb-hearing-aid-program"]],
   ["What is Alberta Income Support in Ontario?", ["odsp"], ["nl-income-support"], ["ab-income-support", "Alberta"]],
-  ["Home care in Nunavut", null, ["mb-home-care", "pe-home-care", "ns-home-care"]],
+  ["Home care in Nunavut", ["nu-home-care"], ["mb-home-care", "pe-home-care", "ns-home-care"]],
   ["Assured Income for the Severely Handicapped in Ontario", ["odsp"], ["ab-income-support"], ["aish", "Alberta"]],
   ["Can I use HandyDART (TransLink) in Victoria?", ["handydart-bctransit"], ["handycard-translink"], ["handydart-translink", "Metro Vancouver, British Columbia"]],
   ["Accessible transit across Waterloo Region", null, ["grt-mobilityplus", "grt-taxi-coupons"]],

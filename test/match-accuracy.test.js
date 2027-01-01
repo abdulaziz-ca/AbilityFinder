@@ -289,7 +289,7 @@ test("guard: the list of programs that are ready on a minimal profile is reviewe
   const ready = E.BENEFITS.filter((b) => {
     const level = E.benefitProvince(b);
     const provinces = level ? [level] : Object.keys(E.CITIES_BY_PROVINCE);
-    for (const province of provinces) for (const city of [null, ...E.CITIES_BY_PROVINCE[province]])
+    for (const province of provinces) for (const city of [null, ...(E.CITIES_BY_PROVINCE[province] || [])])
       for (const ageBand of AGES) for (const income of ["low", "moderate", "high"])
         if (run(b.id, { province, city, ageBand, income, disabilityVerified: "yes" }).status === "ready") return true;
     return false;

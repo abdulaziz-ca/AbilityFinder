@@ -19,7 +19,7 @@ function immutablePaths() {
   return out.filter((p) => p !== "/fonts/*").flatMap(p => {
     if (p !== "/data-pack-*") return [p];
     const packs = fs.readdirSync(path.join(ROOT, "public")).filter(name => /^data-pack-[A-Z]{2}\.js$/.test(name));
-    assert.equal(packs.length, 10, "all ten province packs are immutable-cached");
+    assert.equal(packs.length, 13, "all thirteen province and territory packs are immutable-cached");
     return packs.map(name => `/${name}`);
   });
 }

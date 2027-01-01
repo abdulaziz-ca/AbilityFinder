@@ -3,7 +3,7 @@
 // Sources of truth: public/data.js (BENEFITS.applyUrl/.source, HELP_ORGS),
 // public/grants-data.js (GRANTS_DIRECTORY), public/orgs-data.js (ORGS_DIRECTORY)
 //
-// 760 links. The monitor checks a bounded rotating batch every
+// 798 links. The monitor checks a bounded rotating batch every
 // three hours, so this catalog can grow past the Workers FREE plan's 50
 // external-subrequest per-invocation limit without dropping coverage.
 // 4 dynamic (function) URLs are skipped — they depend on the
@@ -3033,6 +3033,196 @@ export const LINKS = [
   {
     "url": "https://morden.ca/community-handi-van",
     "label": "Community Handi-Van — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://yukon.ca/en/legal-and-social-supports/supports-adults-and-seniors/apply-social-assistance",
+    "label": "Social Assistance — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://yukon.ca/en/legal-and-social-supports/supports-adults-and-seniors/apply-allowance-supplement-your-social",
+    "label": "Yukon Supplementary Allowance — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://yukon.ca/en/legal-and-social-supports/supports-adults-and-seniors/apply-low-income-seniors-income-supplement",
+    "label": "Yukon Seniors Income Supplement — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://yukon.ca/en/pioneer-utility-grant",
+    "label": "Pioneer Utility Grant — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://yukon.ca/en/health-and-wellness/care-services/get-help-costs-if-you-have-chronic-disease-or-disability",
+    "label": "Chronic Disease and Disability Benefits Program — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://yukon.ca/en/health-and-wellness/care-services/apply-extended-health-care-benefits-and-pharmacare-seniors",
+    "label": "Pharmacare and Extended Health Care Benefits for Seniors — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://yukon.ca/en/health-and-wellness/care-services/apply-yukon-dental-program",
+    "label": "Yukon Dental Program — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://yukon.ca/en/medical-treatment-travel",
+    "label": "Medical Travel Program — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://yukon.ca/en/health-and-wellness/babies-and-childrens-health/find-supports-your-child-disability",
+    "label": "Children's Disability Services — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://yukon.ca/en/health-and-wellness/care-services/find-services-if-you-have-disability",
+    "label": "Adult's Disability Services — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://yukon.ca/en/health-and-wellness/care-services/learn-about-home-care-program",
+    "label": "Yukon Home Care Program — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://yukon.ca/en/housing-and-property/funding-and-loans/apply-loan-repair-your-home",
+    "label": "Home Repair Program — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://yukon.ca/en/health-and-wellness/care-services/get-hearing-tests-and-supports",
+    "label": "Hearing Services — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://gnwt.ca/family-and-social-supports/income-support/income-assistance-seniors-and-persons-disabilities",
+    "label": "Income Assistance for Seniors and Persons with Disabilities — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://gnwt.ca/family-and-social-supports/income-security/income-assistance-program",
+    "label": "Income Assistance — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://gnwt.ca/family-and-social-supports/income-security/nwt-senior-citizen-supplementary-benefit",
+    "label": "NWT Senior Citizen Supplementary Benefit — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://gnwt.ca/family-and-social-supports/income-security/senior-home-heating-subsidy",
+    "label": "Senior Home Heating Subsidy — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://gnwt.ca/family-and-social-supports/income-security/nwt-child-benefit",
+    "label": "NWT Child Benefit — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://gnwt.ca/health-and-wellness/health-care-card-and-benefits/extended-health-benefits/apply-or-renew-extended-health-benefits",
+    "label": "Extended Health Benefits — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://gnwt.ca/health-and-wellness/health-care-card-and-benefits/medical-travel",
+    "label": "Medical Travel — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://gnwt.ca/health-and-wellness/health-care-services/home-and-community-care",
+    "label": "Home and Community Care — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://gnwt.ca/housing-tenancy-and-land/homeowners-and-home-maintenance/mobility-modifications",
+    "label": "Mobility Modifications Program — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://gnwt.ca/housing-tenancy-and-land/homeowners-and-home-maintenance/seniors-home-repair",
+    "label": "Seniors Home Repair Program — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://gnwt.ca/housing-tenancy-and-land/homeowners-and-home-maintenance/seniors-aging-place",
+    "label": "Seniors Aging in Place — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://gnwt.ca/housing-tenancy-and-land/property-tax/seniors-and-disabled-persons-property-tax-relief",
+    "label": "Seniors and Disabled Persons Property Tax Relief — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://gnwt.ca/housing-tenancy-and-land/social-housing/Social-Housing-Program",
+    "label": "Public Housing Program — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://gnwt.ca/housing-tenancy-and-land/residential-tenancies-and-rental-agreements/canada-nwt-housing-benefit-cnhb",
+    "label": "Canada-NWT Housing Benefit — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://www.ece.gov.nt.ca/en/services/student-financial-assistance",
+    "label": "Student Financial Assistance: Grants for Students with Disabilities — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://www.gov.nu.ca/en/social-supports/income-assistance-program",
+    "label": "Income Assistance — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://www.gov.nu.ca/en/social-supports/senior-citizen-supplementary-benefit-scsb",
+    "label": "Senior Citizen Supplementary Benefit — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://www.gov.nu.ca/en/social-supports/seniors-fuel-subsidy",
+    "label": "Senior Fuel Subsidy — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://www.gov.nu.ca/en/social-supports/nunavut-child-benefit-nucb",
+    "label": "Nunavut Child Benefit — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://www.gov.nu.ca/en/health/extended-health-benefits",
+    "label": "Extended Health Benefits — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://www.gov.nu.ca/en/health/medical-travel-non-inuit-nunavummiut",
+    "label": "Medical Travel for Non-Inuit Nunavummiut — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://www.gov.nu.ca/en/health/home-community-and-continuing-care",
+    "label": "Home and Community Care — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://www.nunavuthousing.ca/programs/homeownership",
+    "label": "Elders Housing Program — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://www.gov.nu.ca/en/social-supports/homelessness-initiatives-canada-nunavut-housing-benefit",
+    "label": "Canada-Nunavut Housing Benefit — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://www.gov.nu.ca/en/education-and-schools/financial-assistance-nunavut-students-fans",
+    "label": "FANS Disability Grant — apply",
     "kind": "apply"
   },
   {

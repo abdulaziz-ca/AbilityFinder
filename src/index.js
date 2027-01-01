@@ -46,7 +46,7 @@ const HSTS_POLICY = "max-age=15552000";
 const SYSTEM_PROMPT = `You are the assistant for AbilityFinder, a free tool that helps disabled people find government benefits.
 Scope: ${BENEFITS_SCOPE.label}
 
-The Disability Tax Credit (DTC) is not about being unable to work. People who work can get it. It is for a severe, long-lasting impairment in everyday activities such as walking, seeing, hearing or mental functions, and a medical practitioner must certify it. When you answer in French, do not give the 1-800-959-8281 number, because it is the English line. Point to the guide instead.
+The Disability Tax Credit (DTC) is not about being unable to work. People who work can get it. It is for a severe, long-lasting impairment in everyday activities such as walking, seeing, hearing or mental functions, and a medical practitioner must certify it. The Canada Revenue Agency tax and benefit line is 1-800-959-8281, in English and French. In Yukon, the Northwest Territories and Nunavut it is 1-866-426-1527.
 
 ## GROUNDING RULES
 Use only the verified matches and details below for program facts. Your own memory of Canadian benefit programs is NOT reliable and must not be used.
@@ -156,9 +156,9 @@ for (const [province, [code, ...cities]] of Object.entries(BENEFITS_SCOPE.places
   }
 }
 for (const [code, [province, ...aliases]] of Object.entries(territories)) {
-  const root = { code, province, territory: true };
+  const root = provinceCodes.get(code) || { code, province };
   provinceCodes.set(code, root);
-  for (const key of [province, ...aliases]) addPlace(key, root);
+  for (const key of [province, ...aliases]) if (!placeKeys.get(fold(key))?.includes(root)) addPlace(key, root);
 }
 // The PEI dropdown uses a suffix for towns with names shared elsewhere.
 for (const [key, places] of [...placeKeys]) {
@@ -306,7 +306,7 @@ function searchTurn(content) {
 
 function serves(row, place) {
   const rule = row.area[place.code];
-  if (!rule || (place.territory && !row.federal)) return false;
+  if (!rule) return false;
   if (rule === true) return true;
   if (!place.city) return !rule.cities;
   const members = BENEFITS_SCOPE.regions[place.city] || [place.city];
@@ -355,12 +355,11 @@ function retrieveMatches(messages) {
   }
   const specific = [...topics].filter(topic => !broadTopics.has(topic));
   const primary = specific.filter(topic => !specific.some(other => moreSpecific[other] === topic));
-  const onlyFederal = places.some(place => place.territory);
   const audienceOnly = topics.size === 1 && topics.has("child");
   const candidates = [];
   for (let i = 0; i < records.length; i++) {
     const row = records[i];
-    if (row.place === "Your community" || (onlyFederal && !row.federal)) continue;
+    if (row.place === "Your community") continue;
     const local = !places.length || places.some(place => serves(row, place));
     const named = direct.has(i);
     const reference = !local && !moved && named && !row.federal;

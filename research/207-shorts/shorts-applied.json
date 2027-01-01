@@ -2877,5 +2877,205 @@
   "peCatastrophicDrugRoute": {
     "short": "Check your PEI Health Card, tax return and drug costs",
     "who": ["you"]
+  },
+  "ytSocialAssistanceRoute": {
+    "short": "Check your income and needs",
+    "who": ["you", "program"],
+    "reason": "Territorial record, its own rule (2027-01-01)"
+  },
+  "ytSupplementaryAllowanceRoute": {
+    "short": "Check social assistance, and the disability or Old Age Security rule",
+    "who": ["you", "program"],
+    "reason": "Territorial record, its own rule (2027-01-01)"
+  },
+  "ytSeniorsIncomeSupplementRoute": {
+    "short": "Check that you get the federal supplement or allowance",
+    "who": ["you", "program"],
+    "reason": "Territorial record, its own rule (2027-01-01)"
+  },
+  "ytPioneerUtilityGrantRoute": {
+    "short": "Check your income and the application dates",
+    "who": ["you", "program"],
+    "reason": "Territorial record, its own rule (2027-01-01)"
+  },
+  "ytChronicDiseaseDisabilityRoute": {
+    "short": "Check that your condition is covered and a health practitioner supports it",
+    "who": ["you", "program"],
+    "reason": "Territorial record, its own rule (2027-01-01)"
+  },
+  "ytSeniorsPharmacareRoute": {
+    "short": "Check the age rule and your Yukon health card",
+    "who": ["you", "program"],
+    "reason": "Territorial record, its own rule (2027-01-01)"
+  },
+  "ytDentalProgramRoute": {
+    "short": "Check your household income and that you have no other dental plan",
+    "who": ["you", "program"],
+    "reason": "Territorial record, its own rule (2027-01-01)"
+  },
+  "ytMedicalTravelRoute": {
+    "short": "Check that your health care provider can apply before you travel",
+    "who": ["you", "program"],
+    "reason": "Territorial record, its own rule (2027-01-01)"
+  },
+  "ytChildrensDisabilityServicesRoute": {
+    "short": "Check that a report shows how the disability limits daily life",
+    "who": ["you", "program"],
+    "reason": "Territorial record, its own rule (2027-01-01)"
+  },
+  "ytAdultDisabilityServicesRoute": {
+    "short": "Check that you have an intellectual or developmental disability",
+    "who": ["you", "program"],
+    "reason": "Territorial record, its own rule (2027-01-01)"
+  },
+  "ytHomeCareRoute": {
+    "short": "Check that an assessment shows you need home care",
+    "who": ["you", "program"],
+    "reason": "Territorial record, its own rule (2027-01-01)"
+  },
+  "ytHomeRepairRoute": {
+    "short": "Check that you own your home and your household income is under the limit",
+    "who": ["you", "program"],
+    "reason": "Territorial record, its own rule (2027-01-01)"
+  },
+  "ytHearingServicesRoute": {
+    "short": "Phone to ask about your appointment and costs",
+    "who": ["you", "program"],
+    "reason": "Territorial record, its own rule (2027-01-01)"
+  },
+  "ntIncomeAssistanceDisabilityRoute": {
+    "short": "Check that your needs are greater than your income",
+    "who": ["you", "program"],
+    "reason": "Territorial record, its own rule (2027-01-01)"
+  },
+  "ntIncomeAssistanceRoute": {
+    "short": "Check that your needs are greater than your income",
+    "who": ["you", "program"],
+    "reason": "Territorial record, its own rule (2027-01-01)"
+  },
+  "ntSeniorSupplementaryBenefitRoute": {
+    "short": "Check that you get the federal supplement or allowance",
+    "who": ["you", "program"],
+    "reason": "Territorial record, its own rule (2027-01-01)"
+  },
+  "ntSeniorHomeHeatingRoute": {
+    "short": "Check your income, and that you pay for your own heat",
+    "who": ["you", "program"],
+    "reason": "Territorial record, its own rule (2027-01-01)"
+  },
+  "ntChildBenefitRoute": {
+    "short": "Check that family net income is under the limit",
+    "who": ["you", "program"],
+    "reason": "Territorial record, its own rule (2027-01-01)"
+  },
+  "ntExtendedHealthBenefitsRoute": {
+    "short": "Check that you have no other health plan you could use",
+    "who": ["you", "program"],
+    "reason": "Territorial record, its own rule (2027-01-01)"
+  },
+  "ntMedicalTravelRoute": {
+    "short": "Check which plan covers your travel",
+    "who": ["you", "program"],
+    "reason": "Territorial record, its own rule (2027-01-01)"
+  },
+  "ntHomeCareRoute": {
+    "short": "Check your needs with your local home care program",
+    "who": ["you", "program"],
+    "reason": "Territorial record, its own rule (2027-01-01)"
+  },
+  "ntMobilityModificationsRoute": {
+    "short": "Check your income, your home and the next intake",
+    "who": ["you", "program"],
+    "reason": "Territorial record, its own rule (2027-01-01)"
+  },
+  "ntSeniorsHomeRepairRoute": {
+    "short": "Check your income, your home and the next intake",
+    "who": ["you", "program"],
+    "reason": "Territorial record, its own rule (2027-01-01)"
+  },
+  "ntSeniorsAgingInPlaceRoute": {
+    "short": "Check your income, your home and the next intake",
+    "who": ["you", "program"],
+    "reason": "Territorial record, its own rule (2027-01-01)"
+  },
+  "ntPropertyTaxReliefRoute": {
+    "short": "Check your age, pension or medical certificate",
+    "who": ["you", "program"],
+    "reason": "Territorial record, its own rule (2027-01-01)"
+  },
+  "ntPublicHousingRoute": {
+    "short": "Check your household income and your local housing list",
+    "who": ["you", "program"],
+    "reason": "Territorial record, its own rule (2027-01-01)"
+  },
+  "ntHousingBenefitRoute": {
+    "short": "Check your rent, income and approved landlord",
+    "who": ["you", "program"],
+    "reason": "Territorial record, its own rule (2027-01-01)"
+  },
+  "ntStudentDisabilityGrantsRoute": {
+    "short": "Check the residency, school and disability rules",
+    "who": ["you", "program"],
+    "reason": "Territorial record, its own rule (2027-01-01)"
+  },
+  "nuIncomeAssistanceRoute": {
+    "short": "Check your income and needs with a worker",
+    "who": ["you", "program"],
+    "reason": "Territorial record, its own rule (2027-01-01)"
+  },
+  "nuSeniorSupplementaryBenefitRoute": {
+    "short": "Check that you get the federal supplement or allowance",
+    "who": ["you", "program"],
+    "reason": "Territorial record, its own rule (2027-01-01)"
+  },
+  "nuSeniorFuelSubsidyRoute": {
+    "short": "Check that you own your home and your income is under the limit",
+    "who": ["you", "program"],
+    "reason": "Territorial record, its own rule (2027-01-01)"
+  },
+  "nuChildBenefitRoute": {
+    "short": "Check that family net income is under the limit",
+    "who": ["you", "program"],
+    "reason": "Territorial record, its own rule (2027-01-01)"
+  },
+  "nuExtendedHealthBenefitsRoute": {
+    "short": "Check which group you are in and what other plan you have",
+    "who": ["you", "program"],
+    "reason": "Territorial record, its own rule (2027-01-01)"
+  },
+  "nuMedicalTravelRoute": {
+    "short": "Check which plan covers your travel",
+    "who": ["you", "program"],
+    "reason": "Territorial record, its own rule (2027-01-01)"
+  },
+  "nuHomeCareRoute": {
+    "short": "Check your needs with your health centre",
+    "who": ["you", "program"],
+    "reason": "Territorial record, its own rule (2027-01-01)"
+  },
+  "nuEldersHousingRoute": {
+    "short": "Check the age or disability benefit rule, and that you own your home",
+    "who": ["you", "program"],
+    "reason": "Territorial record, its own rule (2027-01-01)"
+  },
+  "nuHomeRenovationRoute": {
+    "short": "Check your income and that you own your home",
+    "who": ["you", "program"],
+    "reason": "Territorial record, its own rule (2027-01-01)"
+  },
+  "nuEmergencyRepairRoute": {
+    "short": "Check your income and that you own your home",
+    "who": ["you", "program"],
+    "reason": "Territorial record, its own rule (2027-01-01)"
+  },
+  "nuHousingBenefitRoute": {
+    "short": "Check your rent, and ask a worker for a referral",
+    "who": ["you", "program"],
+    "reason": "Territorial record, its own rule (2027-01-01)"
+  },
+  "nuStudentDisabilityGrantRoute": {
+    "short": "Check that you get, or can get, Nunavut student aid",
+    "who": ["you", "program"],
+    "reason": "Territorial record, its own rule (2027-01-01)"
   }
 }

@@ -306,13 +306,13 @@ const NL_ENABLED = true;
 const QC_ENABLED = true;
 // Scope labels compose from the enabled-province set, so flipping a flag updates them everywhere.
 // Invariant: with ON_ENABLED=false (and BC_ENABLED=true) these produce exactly the prior Alberta+BC strings.
-const _SCOPE_FULL = ["Alberta", ...(BC_ENABLED ? ["British Columbia"] : []), ...(ON_ENABLED ? ["Ontario"] : []), ...(SK_ENABLED ? ["Saskatchewan"] : []), ...(MB_ENABLED ? ["Manitoba"] : []), ...(NB_ENABLED ? ["New Brunswick"] : []), ...(NS_ENABLED ? ["Nova Scotia"] : []), ...(PE_ENABLED ? ["Prince Edward Island"] : []), ...(NL_ENABLED ? ["Newfoundland and Labrador"] : []), ...(QC_ENABLED ? ["Quebec"] : [])];
-const _SCOPE_DEMONYM = ["Albertans", ...(BC_ENABLED ? ["British Columbians"] : []), ...(ON_ENABLED ? ["Ontarians"] : []), ...(SK_ENABLED ? ["Saskatchewanians"] : []), ...(MB_ENABLED ? ["Manitobans"] : []), ...(NB_ENABLED ? ["New Brunswickers"] : []), ...(NS_ENABLED ? ["Nova Scotians"] : []), ...(PE_ENABLED ? ["Islanders"] : []), ...(NL_ENABLED ? ["Newfoundlanders and Labradorians"] : []), ...(QC_ENABLED ? ["Quebecers"] : [])];
-const _SCOPE_ABBR = ["Alberta", ...(BC_ENABLED ? ["BC"] : []), ...(ON_ENABLED ? ["ON"] : []), ...(SK_ENABLED ? ["SK"] : []), ...(MB_ENABLED ? ["MB"] : []), ...(NB_ENABLED ? ["NB"] : []), ...(NS_ENABLED ? ["NS"] : []), ...(PE_ENABLED ? ["PEI"] : []), ...(NL_ENABLED ? ["NL"] : []), ...(QC_ENABLED ? ["QC"] : [])];
+const _SCOPE_FULL = ["Alberta", ...(BC_ENABLED ? ["British Columbia"] : []), ...(ON_ENABLED ? ["Ontario"] : []), ...(SK_ENABLED ? ["Saskatchewan"] : []), ...(MB_ENABLED ? ["Manitoba"] : []), ...(NB_ENABLED ? ["New Brunswick"] : []), ...(NS_ENABLED ? ["Nova Scotia"] : []), ...(PE_ENABLED ? ["Prince Edward Island"] : []), ...(NL_ENABLED ? ["Newfoundland and Labrador"] : []), ...(QC_ENABLED ? ["Quebec"] : []), "Yukon", "Northwest Territories", "Nunavut"];
+const _SCOPE_DEMONYM = ["Albertans", ...(BC_ENABLED ? ["British Columbians"] : []), ...(ON_ENABLED ? ["Ontarians"] : []), ...(SK_ENABLED ? ["Saskatchewanians"] : []), ...(MB_ENABLED ? ["Manitobans"] : []), ...(NB_ENABLED ? ["New Brunswickers"] : []), ...(NS_ENABLED ? ["Nova Scotians"] : []), ...(PE_ENABLED ? ["Islanders"] : []), ...(NL_ENABLED ? ["Newfoundlanders and Labradorians"] : []), ...(QC_ENABLED ? ["Quebecers"] : []), "Yukoners", "N.W.T. residents", "Nunavummiut"];
+const _SCOPE_ABBR = ["Alberta", ...(BC_ENABLED ? ["BC"] : []), ...(ON_ENABLED ? ["ON"] : []), ...(SK_ENABLED ? ["SK"] : []), ...(MB_ENABLED ? ["MB"] : []), ...(NB_ENABLED ? ["NB"] : []), ...(NS_ENABLED ? ["NS"] : []), ...(PE_ENABLED ? ["PEI"] : []), ...(NL_ENABLED ? ["NL"] : []), ...(QC_ENABLED ? ["QC"] : []), "YT", "NT", "NU"];
 const _joinAnd = (a) => (a.length <= 1 ? (a[0] || "") : `${a.slice(0, -1).join(", ")} and ${a[a.length - 1]}`);
 const _joinOrComma = (a) => (a.length <= 1 ? (a[0] || "") : `${a.slice(0, -1).join(", ")}, or ${a[a.length - 1]}`);
 const _joinOr = (a) => (a.length <= 1 ? (a[0] || "") : `${a.slice(0, -1).join(", ")} or ${a[a.length - 1]}`);
-const SCOPE_LABEL = `Alberta${BC_ENABLED ? ", BC" : ""}${ON_ENABLED ? ", ON" : ""}${SK_ENABLED ? ", SK" : ""}${MB_ENABLED ? ", MB" : ""}${NB_ENABLED ? ", NB" : ""}${NS_ENABLED ? ", NS" : ""}${PE_ENABLED ? ", PEI" : ""}${NL_ENABLED ? ", NL" : ""}${QC_ENABLED ? ", QC" : ""} + federal`;
+const SCOPE_LABEL = `Alberta${BC_ENABLED ? ", BC" : ""}${ON_ENABLED ? ", ON" : ""}${SK_ENABLED ? ", SK" : ""}${MB_ENABLED ? ", MB" : ""}${NB_ENABLED ? ", NB" : ""}${NS_ENABLED ? ", NS" : ""}${PE_ENABLED ? ", PEI" : ""}${NL_ENABLED ? ", NL" : ""}${QC_ENABLED ? ", QC" : ""}, YT, NT, NU + federal`;
 const SCOPE_LABEL_LONG = _joinAnd(_SCOPE_FULL);
 const SCOPE_RESIDENTS = _joinAnd(_SCOPE_DEMONYM);
 const SCOPE_ORGANIZATIONS = `${_SCOPE_FULL.join(", ")}, and national`;
@@ -322,8 +322,8 @@ const SCOPE_DESTINATION = _joinOr(_SCOPE_FULL);
 // programs, not every provincial or municipal benefit. Both languages keep the
 // residency explanation, which is the whole point of help on a residency question
 // and was never a completeness claim.
-const SCOPE_RESIDENCY_HELP = "Pick where the person lives. In the territories, we list only Canada-wide programs.";
-const SCOPE_RESIDENCY_HELP_FR = "Indiquez où la personne habite. Pour les territoires, seuls les programmes offerts partout au Canada sont listés.";
+const SCOPE_RESIDENCY_HELP = "Pick where the person lives. Programs differ by province and territory.";
+const SCOPE_RESIDENCY_HELP_FR = "Indiquez où la personne habite. Les programmes varient selon la province et le territoire.";
 
 /* -------------------------------------------------- answer state (defaults) */
 const BLANK = () => ({
@@ -3110,6 +3110,287 @@ const REQS = {
     fixed: false,
     unmet: "This program is for seniors; a coordinator assesses your eligibility.",
   },
+// Territories: every route is a rule the questions do not settle, so results say "check".
+  ytSocialAssistanceRoute: {
+    short: "Check your income and needs",
+    who: ["you", "program"],
+    met: () => false,
+    fixed: false,
+    unmet: "Our questions do not cover this rule, so check it with the program before you apply.",
+  },
+  ytSupplementaryAllowanceRoute: {
+    short: "Check social assistance, and the disability or Old Age Security rule",
+    who: ["you", "program"],
+    met: () => false,
+    fixed: false,
+    unmet: "Our questions do not cover this rule, so check it with the program before you apply.",
+  },
+  ytSeniorsIncomeSupplementRoute: {
+    short: "Check that you get the federal supplement or allowance",
+    who: ["you", "program"],
+    met: () => false,
+    fixed: false,
+    unmet: "Our questions do not cover this rule, so check it with the program before you apply.",
+  },
+  ytPioneerUtilityGrantRoute: {
+    short: "Check your income and the application dates",
+    who: ["you", "program"],
+    met: () => false,
+    fixed: false,
+    unmet: "Our questions do not cover this rule, so check it with the program before you apply.",
+  },
+  ytChronicDiseaseDisabilityRoute: {
+    short: "Check that your condition is covered and a health practitioner supports it",
+    who: ["you", "program"],
+    met: () => false,
+    fixed: false,
+    unmet: "Our questions do not cover this rule, so check it with the program before you apply.",
+  },
+  ytSeniorsPharmacareRoute: {
+    short: "Check the age rule and your Yukon health card",
+    who: ["you", "program"],
+    met: () => false,
+    fixed: false,
+    unmet: "Our questions do not cover this rule, so check it with the program before you apply.",
+  },
+  ytDentalProgramRoute: {
+    short: "Check your household income and that you have no other dental plan",
+    who: ["you", "program"],
+    met: () => false,
+    fixed: false,
+    unmet: "Our questions do not cover this rule, so check it with the program before you apply.",
+  },
+  ytMedicalTravelRoute: {
+    short: "Check that your health care provider can apply before you travel",
+    who: ["you", "program"],
+    met: () => false,
+    fixed: false,
+    unmet: "Our questions do not cover this rule, so check it with the program before you apply.",
+  },
+  ytChildrensDisabilityServicesRoute: {
+    short: "Check that a report shows how the disability limits daily life",
+    who: ["you", "program"],
+    met: () => false,
+    fixed: false,
+    unmet: "Our questions do not cover this rule, so check it with the program before you apply.",
+  },
+  ytAdultDisabilityServicesRoute: {
+    short: "Check that you have an intellectual or developmental disability",
+    who: ["you", "program"],
+    met: () => false,
+    fixed: false,
+    unmet: "Our questions do not cover this rule, so check it with the program before you apply.",
+  },
+  ytHomeCareRoute: {
+    short: "Check that an assessment shows you need home care",
+    who: ["you", "program"],
+    met: () => false,
+    fixed: false,
+    unmet: "Our questions do not cover this rule, so check it with the program before you apply.",
+  },
+  ytHomeRepairRoute: {
+    short: "Check that you own your home and your household income is under the limit",
+    who: ["you", "program"],
+    met: () => false,
+    fixed: false,
+    unmet: "Our questions do not cover this rule, so check it with the program before you apply.",
+  },
+  ytHearingServicesRoute: {
+    short: "Phone to ask about your appointment and costs",
+    who: ["you", "program"],
+    met: () => false,
+    fixed: false,
+    unmet: "Our questions do not cover this rule, so check it with the program before you apply.",
+  },
+  ntIncomeAssistanceDisabilityRoute: {
+    short: "Check that your needs are greater than your income",
+    who: ["you", "program"],
+    met: () => false,
+    fixed: false,
+    unmet: "Our questions do not cover this rule, so check it with the program before you apply.",
+  },
+  ntIncomeAssistanceRoute: {
+    short: "Check that your needs are greater than your income",
+    who: ["you", "program"],
+    met: () => false,
+    fixed: false,
+    unmet: "Our questions do not cover this rule, so check it with the program before you apply.",
+  },
+  ntSeniorSupplementaryBenefitRoute: {
+    short: "Check that you get the federal supplement or allowance",
+    who: ["you", "program"],
+    met: () => false,
+    fixed: false,
+    unmet: "Our questions do not cover this rule, so check it with the program before you apply.",
+  },
+  ntSeniorHomeHeatingRoute: {
+    short: "Check your income, and that you pay for your own heat",
+    who: ["you", "program"],
+    met: () => false,
+    fixed: false,
+    unmet: "Our questions do not cover this rule, so check it with the program before you apply.",
+  },
+  ntChildBenefitRoute: {
+    short: "Check that family net income is under the limit",
+    who: ["you", "program"],
+    met: () => false,
+    fixed: false,
+    unmet: "Our questions do not cover this rule, so check it with the program before you apply.",
+  },
+  ntExtendedHealthBenefitsRoute: {
+    short: "Check that you have no other health plan you could use",
+    who: ["you", "program"],
+    met: () => false,
+    fixed: false,
+    unmet: "Our questions do not cover this rule, so check it with the program before you apply.",
+  },
+  ntMedicalTravelRoute: {
+    short: "Check which plan covers your travel",
+    who: ["you", "program"],
+    met: () => false,
+    fixed: false,
+    unmet: "Our questions do not cover this rule, so check it with the program before you apply.",
+  },
+  ntHomeCareRoute: {
+    short: "Check your needs with your local home care program",
+    who: ["you", "program"],
+    met: () => false,
+    fixed: false,
+    unmet: "Our questions do not cover this rule, so check it with the program before you apply.",
+  },
+  ntMobilityModificationsRoute: {
+    short: "Check your income, your home and the next intake",
+    who: ["you", "program"],
+    met: () => false,
+    fixed: false,
+    unmet: "Our questions do not cover this rule, so check it with the program before you apply.",
+  },
+  ntSeniorsHomeRepairRoute: {
+    short: "Check your income, your home and the next intake",
+    who: ["you", "program"],
+    met: () => false,
+    fixed: false,
+    unmet: "Our questions do not cover this rule, so check it with the program before you apply.",
+  },
+  ntSeniorsAgingInPlaceRoute: {
+    short: "Check your income, your home and the next intake",
+    who: ["you", "program"],
+    met: () => false,
+    fixed: false,
+    unmet: "Our questions do not cover this rule, so check it with the program before you apply.",
+  },
+  ntPropertyTaxReliefRoute: {
+    short: "Check your age, pension or medical certificate",
+    who: ["you", "program"],
+    met: () => false,
+    fixed: false,
+    unmet: "Our questions do not cover this rule, so check it with the program before you apply.",
+  },
+  ntPublicHousingRoute: {
+    short: "Check your household income and your local housing list",
+    who: ["you", "program"],
+    met: () => false,
+    fixed: false,
+    unmet: "Our questions do not cover this rule, so check it with the program before you apply.",
+  },
+  ntHousingBenefitRoute: {
+    short: "Check your rent, income and approved landlord",
+    who: ["you", "program"],
+    met: () => false,
+    fixed: false,
+    unmet: "Our questions do not cover this rule, so check it with the program before you apply.",
+  },
+  ntStudentDisabilityGrantsRoute: {
+    short: "Check the residency, school and disability rules",
+    who: ["you", "program"],
+    met: () => false,
+    fixed: false,
+    unmet: "Our questions do not cover this rule, so check it with the program before you apply.",
+  },
+  nuIncomeAssistanceRoute: {
+    short: "Check your income and needs with a worker",
+    who: ["you", "program"],
+    met: () => false,
+    fixed: false,
+    unmet: "Our questions do not cover this rule, so check it with the program before you apply.",
+  },
+  nuSeniorSupplementaryBenefitRoute: {
+    short: "Check that you get the federal supplement or allowance",
+    who: ["you", "program"],
+    met: () => false,
+    fixed: false,
+    unmet: "Our questions do not cover this rule, so check it with the program before you apply.",
+  },
+  nuSeniorFuelSubsidyRoute: {
+    short: "Check that you own your home and your income is under the limit",
+    who: ["you", "program"],
+    met: () => false,
+    fixed: false,
+    unmet: "Our questions do not cover this rule, so check it with the program before you apply.",
+  },
+  nuChildBenefitRoute: {
+    short: "Check that family net income is under the limit",
+    who: ["you", "program"],
+    met: () => false,
+    fixed: false,
+    unmet: "Our questions do not cover this rule, so check it with the program before you apply.",
+  },
+  nuExtendedHealthBenefitsRoute: {
+    short: "Check which group you are in and what other plan you have",
+    who: ["you", "program"],
+    met: () => false,
+    fixed: false,
+    unmet: "Our questions do not cover this rule, so check it with the program before you apply.",
+  },
+  nuMedicalTravelRoute: {
+    short: "Check which plan covers your travel",
+    who: ["you", "program"],
+    met: () => false,
+    fixed: false,
+    unmet: "Our questions do not cover this rule, so check it with the program before you apply.",
+  },
+  nuHomeCareRoute: {
+    short: "Check your needs with your health centre",
+    who: ["you", "program"],
+    met: () => false,
+    fixed: false,
+    unmet: "Our questions do not cover this rule, so check it with the program before you apply.",
+  },
+  nuEldersHousingRoute: {
+    short: "Check the age or disability benefit rule, and that you own your home",
+    who: ["you", "program"],
+    met: () => false,
+    fixed: false,
+    unmet: "Our questions do not cover this rule, so check it with the program before you apply.",
+  },
+  nuHomeRenovationRoute: {
+    short: "Check your income and that you own your home",
+    who: ["you", "program"],
+    met: () => false,
+    fixed: false,
+    unmet: "Our questions do not cover this rule, so check it with the program before you apply.",
+  },
+  nuEmergencyRepairRoute: {
+    short: "Check your income and that you own your home",
+    who: ["you", "program"],
+    met: () => false,
+    fixed: false,
+    unmet: "Our questions do not cover this rule, so check it with the program before you apply.",
+  },
+  nuHousingBenefitRoute: {
+    short: "Check your rent, and ask a worker for a referral",
+    who: ["you", "program"],
+    met: () => false,
+    fixed: false,
+    unmet: "Our questions do not cover this rule, so check it with the program before you apply.",
+  },
+  nuStudentDisabilityGrantRoute: {
+    short: "Check that you get, or can get, Nunavut student aid",
+    who: ["you", "program"],
+    met: () => false,
+    fixed: false,
+    unmet: "Our questions do not cover this rule, so check it with the program before you apply.",
+  },
   nlIncomeSupportRoute: {
     short: "Check the program's income test",
     who: ["you", "program"],
@@ -4984,7 +5265,7 @@ function cityHasOwnProgram(city) {
 /* Communities and regions with at least one listed local program, from the catalogue
    index (no pack download needed). Used for the coverage counts. */
 function localProgramAreas() {
-  const provinceLevels = new Set(["Federal", "Your community", "Alberta", "British Columbia", "Ontario", "Saskatchewan", "Manitoba", "New Brunswick", "Nova Scotia", "Prince Edward Island", "Newfoundland and Labrador", "Quebec"]);
+  const provinceLevels = new Set(["Federal", "Your community", "Alberta", "British Columbia", "Ontario", "Saskatchewan", "Manitoba", "New Brunswick", "Nova Scotia", "Prince Edward Island", "Newfoundland and Labrador", "Quebec", "Yukon", "Northwest Territories", "Nunavut"]);
   return [...new Set(CATALOGUE_INDEX.map((row) => row[1]).filter((level) => level && !provinceLevels.has(level)))];
 }
 /* Provinces whose catalogue has no local (city or regional) program yet. */
@@ -5495,7 +5776,7 @@ const STEPS = [
       ...(PE_ENABLED ? [{ value: "PE", label: "Prince Edward Island" }] : []),
       ...(NL_ENABLED ? [{ value: "NL", label: "Newfoundland and Labrador" }] : []),
       ...(QC_ENABLED ? [{ value: "QC", label: "Quebec" }] : []),
-      ...[["YT", "Yukon"], ["NT", "Northwest Territories"], ["NU", "Nunavut"]].map(([value, label]) => ({ value, label, sub: t("res.nationalOnly") })),
+      ...[["YT", "Yukon"], ["NT", "Northwest Territories"], ["NU", "Nunavut"]].map(([value, label]) => ({ value, label })),
       // Kept for an older save, so the answer still shows until the person names the territory.
       ...(answers.province === "other" ? [{ value: "other", label: "Another province or territory", sub: t("res.nationalOnly") }] : []),
     ],
@@ -5729,6 +6010,11 @@ const RECEIVES_OPTIONS = [
   { value: "qc-solidarite-sociale", province: "QC", label: "Programme de solidarité sociale" },
   { value: "qc-revenu-base", province: "QC", label: "Programme de revenu de base" },
   { value: "qc-aide-sociale", province: "QC", label: "Programme d’aide sociale" },
+  { value: "yt-social-assistance", province: "YT", label: "Social Assistance" },
+  { value: "yt-supplementary-allowance", province: "YT", label: "Yukon Supplementary Allowance" },
+  { value: "nt-income-assistance-disability", province: "NT", label: "Income Assistance for Seniors and Persons with Disabilities" },
+  { value: "nt-income-assistance", province: "NT", label: "Income Assistance" },
+  { value: "nu-income-assistance", province: "NU", label: "Income Assistance" },
   { value: "cpp-disability", label: "CPP disability benefit" },
 ];
 const receivesChoices = (province) => RECEIVES_OPTIONS.filter((o) => !o.province || o.province === province);
@@ -5755,6 +6041,9 @@ const BROWSE_LEVELS = [
   ...(PE_ENABLED ? [{ key: "Prince Edward Island", label: "Prince Edward Island" }] : []),
   ...(NL_ENABLED ? [{ key: "Newfoundland and Labrador", label: "Newfoundland and Labrador" }] : []),
   ...(QC_ENABLED ? [{ key: "Quebec", label: "Quebec" }] : []),
+  { key: "Yukon", label: "Yukon" },
+  { key: "Northwest Territories", label: "Northwest Territories" },
+  { key: "Nunavut", label: "Nunavut" },
   { key: "local", label: "Local / city" },
 ];
 
@@ -6985,7 +7274,7 @@ function v2Ribbon(canvas, still) {
    Live demos instead of static lists. Everything shown as an example is labelled
    as one; the catalog explorer and the topic counts read the real catalogue index,
    never a person's answers, so nothing here is a match verdict. */
-const V2_PROVINCES = [["AB", "Alberta", "Alberta"], ["BC", "British Columbia", "Colombie-Britannique"], ["MB", "Manitoba", "Manitoba"], ["NB", "New Brunswick", "Nouveau-Brunswick"], ["NL", "Newfoundland and Labrador", "Terre-Neuve-et-Labrador"], ["NS", "Nova Scotia", "Nouvelle-Écosse"], ["ON", "Ontario", "Ontario"], ["PE", "Prince Edward Island", "Île-du-Prince-Édouard"], ["QC", "Quebec", "Québec"], ["SK", "Saskatchewan", "Saskatchewan"]];
+const V2_PROVINCES = [["AB", "Alberta", "Alberta"], ["BC", "British Columbia", "Colombie-Britannique"], ["MB", "Manitoba", "Manitoba"], ["NB", "New Brunswick", "Nouveau-Brunswick"], ["NL", "Newfoundland and Labrador", "Terre-Neuve-et-Labrador"], ["NS", "Nova Scotia", "Nouvelle-Écosse"], ["ON", "Ontario", "Ontario"], ["PE", "Prince Edward Island", "Île-du-Prince-Édouard"], ["QC", "Quebec", "Québec"], ["SK", "Saskatchewan", "Saskatchewan"], ["YT", "Yukon", "Yukon"], ["NT", "Northwest Territories", "Territoires du Nord-Ouest"], ["NU", "Nunavut", "Nunavut"]];
 let v2ExploreProv; // undefined follows the profile on first visit; null = federal only
 let v2CatsProv = null; // null = the full national catalogue
 let v2ExploreTheme = "all";
@@ -8465,7 +8754,7 @@ const HELP_PAGES = {
       },
       {
         h: "The reliable way to check",
-        p: "Sign in to <b>CRA My Account</b> and look under benefits and credits — an active DTC shows there, with the years it covers. No account? Call the CRA at <b>1-800-959-8281</b> and ask “am I approved for the disability tax credit?”. They'll tell you.",
+        p: "Sign in to <b>CRA My Account</b> and look under benefits and credits — an active DTC shows there, with the years it covers. No account? Call the CRA at <b>1-800-959-8281</b> (in the territories, <b>1-866-426-1527</b>) and ask “am I approved for the disability tax credit?”. They'll tell you.",
       },
       {
         h: "It might be on an old tax return",
@@ -8613,7 +8902,7 @@ function wireAbout() { wireInfoPage(["a-back", "a-back2"], leaveSitePage); }
 /* "What we don't cover yet" (task #206). Honest limits, so people know where
    else to look. The city lists use the same rule as the note on the results page
    (cityHasOwnProgram), so the two can never disagree or drift from the catalogue. */
-const LOCAL_LEVELS_EXCLUDED = new Set(["Federal", "Alberta", "British Columbia", "Ontario", "Saskatchewan", "Manitoba", "New Brunswick", "Nova Scotia", "Prince Edward Island", "Newfoundland and Labrador", "Quebec"]);
+const LOCAL_LEVELS_EXCLUDED = new Set(["Federal", "Alberta", "British Columbia", "Ontario", "Saskatchewan", "Manitoba", "New Brunswick", "Nova Scotia", "Prince Edward Island", "Newfoundland and Labrador", "Quebec", "Yukon", "Northwest Territories", "Nunavut"]);
 function citiesWithoutLocalPrograms() {
   const saved = answers.province;
   try {
@@ -8636,7 +8925,7 @@ function renderCoverage() {
     <p class="section-label">Our limits</p>
     <h1 class="legal-title">What we don’t cover yet</h1>
     <p class="legal-lede">AbilityFinder does not list every program. This page says plainly what is missing, so you know where else to look.</p>
-    ${block("Where we cover", `<p>We cover Canada-wide federal programs and provincial programs in ${SCOPE_LABEL_LONG}, plus ${localCount} city and regional programs. If you live in another province or territory, you will only see federal programs.</p>`)}
+    ${block("Where we cover", `<p>We cover Canada-wide federal programs and provincial and territorial programs in ${SCOPE_LABEL_LONG}, plus ${localCount} city and regional programs. We do not list city programs in the territories yet.</p>`)}
     ${block("Communities with no local program in our catalogue yet", `<p>These communities are in our list, but we have not added a city or regional program for them. They may still have one: ask your city hall or recreation centre.</p>${cityRows}`)}
     ${block("Kinds of help we do not list", `<ul class="cred-list">
       <li>${icon("info")}<span>Programs for one medical condition rather than disability, such as condition-specific drug programs.</span></li>
@@ -11414,7 +11703,7 @@ function renderHelpDirectory(province = answers.province, standalone = false) {
   const F = AbilityFinderFreeHelp;
   const shown = HELP_ORGS.filter((o) => coverageApplies(o, province));
   const territories = TERRITORY_CODES.filter(code => HELP_ORGS.some(o => hasCoverage(o, code) && !hasCoverage(o, "CA")));
-  const places = [...COVERED_PROVINCES, ...territories];
+  const places = [...COVERED_PROVINCES.filter(code => !TERRITORY_CODES.includes(code)), ...territories];
   const selection = places.includes(province) ? province : knownDirectoryPlace(province) || province === "CA" ? "CA" : "";
   const option = (code, label) => `<option value="${code}"${code === selection ? " selected" : ""}>${label}</option>`;
   const match = (o, kind, way) => (!kind || F.kindsOf(o).includes(kind)) && (!way || F.waysOf(o).includes(way));
@@ -11600,7 +11889,7 @@ const TYPE_BY_ID = {
   "qc-deficience-grave-prolongee": "tax", "qc-credit-maintien-domicile": "tax",
   "bc-autism-funding-under-6": "grant", "bc-autism-funding-6-18": "grant", "sk-autism-individualized-funding": "grant", "pe-autism-funding": "grant",
   "ns-harp": "grant", "ns-direct-family-support-children": "grant", "ns-seniors-property-tax-rebate": "grant", "sk-active-families-benefit": "grant",
-  "qc-artistes-handicap": "grant", "qc-prets-bourses-dfm": "service", "pe-severe-permanent-disability-benefit": "loan", "ns-student-loan-forgiveness-disabilities": "loan", "ab-sharp": "loan", "qc-prestations-speciales": "grant",
+  "qc-artistes-handicap": "grant", "qc-prets-bourses-dfm": "service", "pe-severe-permanent-disability-benefit": "loan", "nt-mobility-modifications": "loan", "nt-seniors-home-repair": "loan", "nt-seniors-aging-in-place": "loan", "nu-home-renovation": "loan", "nt-child-benefit": "income", "nu-child-benefit": "income", "ns-student-loan-forgiveness-disabilities": "loan", "ab-sharp": "loan", "qc-prestations-speciales": "grant",
   "nb-childcare-assistance": "service", "ns-child-care-subsidy": "service", "pe-child-care-subsidy": "service", "nl-child-care-subsidy": "service",
   "on-odsp-employment-supports": "service", "bc-pwd-designation": "service", "bc-work-able-internship": "service", "qc-supplement-loyer": "service", "qc-hlm": "service",
   "qc-objectif-emploi": "income",
@@ -11654,7 +11943,7 @@ function typeBadge(b) {
   return `<span class="program-kind ${benefitType(b)}">${type ? icon(type.icon) : ""}${benefitTypeLabel(b)}</span>`;
 }
 const PROVINCE_LEVELS = new Map([["Alberta", "Alberta"], ["British Columbia", "Colombie-Britannique"], ["Manitoba", "Manitoba"], ["New Brunswick", "Nouveau-Brunswick"],
-  ["Newfoundland and Labrador", "Terre-Neuve-et-Labrador"], ["Nova Scotia", "Nouvelle-Écosse"], ["Ontario", "Ontario"], ["Prince Edward Island", "Île-du-Prince-Édouard"], ["Quebec", "Québec"], ["Saskatchewan", "Saskatchewan"]]);
+  ["Newfoundland and Labrador", "Terre-Neuve-et-Labrador"], ["Nova Scotia", "Nouvelle-Écosse"], ["Ontario", "Ontario"], ["Prince Edward Island", "Île-du-Prince-Édouard"], ["Quebec", "Québec"], ["Saskatchewan", "Saskatchewan"], ["Yukon", "Yukon"], ["Northwest Territories", "Territoires du Nord-Ouest"], ["Nunavut", "Nunavut"]]);
 function levelBadge(b) {
   const tone = b.level === "Federal" ? "federal" : PROVINCE_LEVELS.has(b.level) ? "provincial" : "local";
   const name = LANG !== "fr" ? b.level : tone === "federal" ? "Fédéral" : b.level === "Your community" ? "Votre collectivité" : PROVINCE_LEVELS.get(b.level) || b.level;
@@ -12673,7 +12962,7 @@ function printResults() {
    BROWSE / SEARCH — explore every benefit without doing the wizard
    ========================================================================== */
 function benefitIsLocal(b) {
-  return !["Federal", "Alberta", "British Columbia", "Ontario", "Saskatchewan", "Manitoba", "New Brunswick", "Nova Scotia", "Prince Edward Island", "Newfoundland and Labrador", "Quebec"].includes(b.level);
+  return !["Federal", "Alberta", "British Columbia", "Ontario", "Saskatchewan", "Manitoba", "New Brunswick", "Nova Scotia", "Prince Edward Island", "Newfoundland and Labrador", "Quebec", "Yukon", "Northwest Territories", "Nunavut"].includes(b.level);
 }
 function benefitIsBritishColumbia(b) {
   return b.level === "British Columbia" || b.level === "Metro Vancouver" || BC_CITIES.includes(b.level);

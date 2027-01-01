@@ -71,7 +71,7 @@ test("ensurePacks shares in-flight requests, validates packs, retries errors and
   });
   vm.runInContext(read("data-core.js"), ctx);
   vm.runInContext(loader, ctx);
-  const first = vm.runInContext('ensurePacks(["ON", "ON", "YT"])', ctx);
+  const first = vm.runInContext('ensurePacks(["ON", "ON", "other"])', ctx);
   const second = vm.runInContext('ensurePacks(["ON"])', ctx);
   assert.equal(scripts.length, 1);
   assert.equal(scripts[0].src, "data-pack-ON.js?v=231");

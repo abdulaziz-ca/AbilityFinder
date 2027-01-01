@@ -190,7 +190,7 @@ const QC_CITIES = [
   "Other / my town isn't listed",
 ];
 const CITIES_BY_PROVINCE = { AB: ALBERTA_CITIES, BC: BC_CITIES, ON: ON_CITIES, SK: SK_CITIES, MB: MB_CITIES, NB: NB_CITIES, NS: NS_CITIES, PE: PE_CITIES, NL: NL_CITIES, QC: QC_CITIES };
-const COVERED_PROVINCES = ["AB", "BC", "ON", "SK", "MB", "NB", "NS", "PE", "NL", "QC"];
+const COVERED_PROVINCES = ["AB", "BC", "ON", "SK", "MB", "NB", "NS", "PE", "NL", "QC", "YT", "NT", "NU"];
 
 /* national fallbacks (used when a jurisdiction isn't in the maps yet) */
 const FED_STUDENT_AID = "https://www.canada.ca/en/employment-social-development/services/education/grants/disabilities.html";
@@ -239,6 +239,46 @@ const EMPLOYMENT = {
    official source). These are ESTIMATES — actual amounts depend on the person.
    ========================================================================== */
 const BENEFIT_VALUES = {
+  "yt-social-assistance": { kind: "grant", note: "Helps pay for basic living costs when you do not have enough money to live on." },
+  "yt-supplementary-allowance": { kind: "grant", note: "Extra monthly money for people who get, or could get, social assistance and have a severe or long-term disability, or are at Old Age Security age." },
+  "yt-seniors-income-supplement": { kind: "grant", note: "Extra monthly money for Yukon seniors with a low income who get the Guaranteed Income Supplement." },
+  "yt-pioneer-utility-grant": { kind: "grant", note: "A yearly grant that helps Yukon seniors heat their homes, whether they own or rent." },
+  "yt-chronic-disease-disability": { kind: "coverage", note: "Helps pay for things you need to manage a chronic disease or a disability." },
+  "yt-seniors-pharmacare": { kind: "coverage", note: "Helps Yukon seniors pay for prescriptions, dental care, eye care and medical supplies and equipment." },
+  "yt-dental-program": { kind: "coverage", note: "Pays for basic dental care for Yukoners with no dental insurance and a lower income." },
+  "yt-medical-travel": { kind: "coverage", note: "Helps pay for travel to medical care you cannot get in your community." },
+  "yt-childrens-disability-services": { kind: "access", note: "Helps families care for a child with a disability, with respite, therapy and inclusion support." },
+  "yt-adult-disability-services": { kind: "access", note: "Support for adults with intellectual or developmental disabilities, including day programs and supported living." },
+  "yt-home-care": { kind: "access", note: "Nursing, therapy, home support and respite at home, for Yukoners of any age." },
+  "yt-home-repair": { kind: "grant", note: "Grants and loans to repair your home or make it accessible." },
+  "yt-hearing-services": { kind: "access", note: "Hearing tests, hearing aid fitting and repairs in Yukon." },
+  "nt-income-assistance-disability": { kind: "grant", note: "Yearly income help for people with a permanent or long-term disability, and for seniors aged 60 or older." },
+  "nt-income-assistance": { kind: "grant", note: "Monthly help with basic needs when your income is too low." },
+  "nt-senior-supplementary-benefit": { kind: "grant", note: "Extra monthly money for NWT seniors with a low income." },
+  "nt-senior-home-heating": { kind: "grant", note: "Helps NWT seniors with a low or modest income pay to heat their homes." },
+  "nt-child-benefit": { kind: "grant", note: "Monthly money for NWT families with a low or modest income." },
+  "nt-extended-health-benefits": { kind: "coverage", note: "A public plan for NWT residents who have no other health benefits." },
+  "nt-medical-travel": { kind: "coverage", note: "Helps when you must leave your community for insured medical care." },
+  "nt-home-care": { kind: "access", note: "Nursing, personal care, equipment loans and respite so you can stay at home." },
+  "nt-mobility-modifications": { kind: "grant", note: "Money to make your home accessible for a person with a disability." },
+  "nt-seniors-home-repair": { kind: "grant", note: "Money for health and safety repairs for homeowners aged 60 or older." },
+  "nt-seniors-aging-in-place": { kind: "grant", note: "Money for small repairs, grab bars and lower energy costs for homeowners aged 60 or older." },
+  "nt-property-tax-relief": { kind: "grant", note: "Lowers or removes property tax for seniors and people with a disability." },
+  "nt-public-housing": { kind: "access", note: "Homes with rent based on household income, in 31 NWT communities." },
+  "nt-housing-benefit": { kind: "grant", note: "Helps renters who pay more than 30% of their income for rent and utilities." },
+  "nt-student-disability-grants": { kind: "grant", note: "Extra school money for NWT students with a disability." },
+  "nu-income-assistance": { kind: "grant", note: "Last-resort help with basic needs when you cannot provide for yourself, including because of a disability." },
+  "nu-senior-supplementary-benefit": { kind: "grant", note: "Extra monthly money for Nunavut seniors with a low income." },
+  "nu-senior-fuel-subsidy": { kind: "grant", note: "Pays back heating fuel costs for seniors who own and live in their homes." },
+  "nu-child-benefit": { kind: "grant", note: "Money for Nunavut families with a low income and children under 18." },
+  "nu-extended-health-benefits": { kind: "coverage", note: "Extra health coverage for some Nunavut residents." },
+  "nu-medical-travel": { kind: "coverage", note: "Helps pay for flights when you must leave your community for medical care." },
+  "nu-home-care": { kind: "access", note: "Health care and support at home when you are ill or have a disability." },
+  "nu-elders-housing": { kind: "grant", note: "Helps Elders and people with disabilities look after their homes and make them easier to live in." },
+  "nu-home-renovation": { kind: "grant", note: "Helps Nunavut homeowners pay for major repairs and changes to their homes." },
+  "nu-emergency-repair": { kind: "grant", note: "Pays for urgent home repairs that affect your health or safety." },
+  "nu-housing-benefit": { kind: "grant", note: "Temporary rent help for people in private rentals who are in crisis or leaving a shelter." },
+  "nu-student-disability-grant": { kind: "grant", note: "Extra school money for Nunavut students with a disability." },
   "ei-sickness": {"kind":"cash","excludeFromEstimate":true,"year":2027},
   "ei-caregiving": {"kind":"cash","excludeFromEstimate":true,"year":2027},
   "oas-gis": {"kind":"cash","excludeFromEstimate":true,"year":2027},
@@ -1074,6 +1114,46 @@ const BENEFIT_RENEWALS = {
 };
 
 const BENEFIT_META = {
+  "yt-social-assistance": { difficulty: 3, effort: "Application and review of your needs", wait: "Not published" },
+  "yt-supplementary-allowance": { difficulty: 2, effort: "Talk to your case manager", wait: "Not published" },
+  "yt-seniors-income-supplement": { difficulty: 1, effort: "No separate form if you get the federal supplement", wait: "Not published" },
+  "yt-pioneer-utility-grant": { difficulty: 2, effort: "Yearly form and Notice of Assessment", wait: "Not published" },
+  "yt-chronic-disease-disability": { difficulty: 2, effort: "Your doctor or nurse applies", wait: "Not published" },
+  "yt-seniors-pharmacare": { difficulty: 1, effort: "Sign-up papers come by mail", wait: "Not published" },
+  "yt-dental-program": { difficulty: 2, effort: "Online or paper form", wait: "Within 5 business days online, 10 by mail" },
+  "yt-medical-travel": { difficulty: 2, effort: "Your provider applies first", wait: "Not published" },
+  "yt-childrens-disability-services": { difficulty: 2, effort: "Referral, meeting and a report", wait: "4 to 6 weeks to set up funding once eligible" },
+  "yt-adult-disability-services": { difficulty: 2, effort: "Phone or email to start", wait: "Not published" },
+  "yt-home-care": { difficulty: 1, effort: "One phone call to start", wait: "Not published" },
+  "yt-home-repair": { difficulty: 3, effort: "Application with documents", wait: "Not published" },
+  "yt-hearing-services": { difficulty: 1, effort: "One phone call", wait: "Not published" },
+  "nt-income-assistance-disability": { difficulty: 3, effort: "Yearly application at an ECE Service Centre", wait: "Not published" },
+  "nt-income-assistance": { difficulty: 3, effort: "New application each month", wait: "Not published" },
+  "nt-senior-supplementary-benefit": { difficulty: 1, effort: "No separate form", wait: "Paid with your federal pension" },
+  "nt-senior-home-heating": { difficulty: 2, effort: "Yearly application at an ECE Service Centre", wait: "Not published" },
+  "nt-child-benefit": { difficulty: 1, effort: "File your taxes", wait: "Not published" },
+  "nt-extended-health-benefits": { difficulty: 2, effort: "Form and Notice of Assessment", wait: "Not published" },
+  "nt-medical-travel": { difficulty: 2, effort: "Your provider makes the request", wait: "Not published" },
+  "nt-home-care": { difficulty: 1, effort: "Contact your health centre", wait: "Not published" },
+  "nt-mobility-modifications": { difficulty: 3, effort: "Application with Housing NWT staff", wait: "Within 60 days of the intake deadline" },
+  "nt-seniors-home-repair": { difficulty: 3, effort: "Application with Housing NWT staff", wait: "Within 60 days of the intake deadline" },
+  "nt-seniors-aging-in-place": { difficulty: 3, effort: "Application with Housing NWT staff", wait: "Within 60 days of the intake deadline" },
+  "nt-property-tax-relief": { difficulty: 2, effort: "Yearly form", wait: "Not published" },
+  "nt-public-housing": { difficulty: 3, effort: "Application and proof of income", wait: "Not published" },
+  "nt-housing-benefit": { difficulty: 3, effort: "Application with documents", wait: "Not published" },
+  "nt-student-disability-grants": { difficulty: 3, effort: "Application and disability form", wait: "Not published" },
+  "nu-income-assistance": { difficulty: 3, effort: "Appointment and monthly check", wait: "About 3 business days for the check, if nothing is missing" },
+  "nu-senior-supplementary-benefit": { difficulty: 1, effort: "No separate form", wait: "Paid with your federal pension" },
+  "nu-senior-fuel-subsidy": { difficulty: 2, effort: "Yearly form with a worker", wait: "Not published" },
+  "nu-child-benefit": { difficulty: 1, effort: "File your taxes", wait: "Not published" },
+  "nu-extended-health-benefits": { difficulty: 2, effort: "Contact the office to apply", wait: "Not published" },
+  "nu-medical-travel": { difficulty: 2, effort: "Your doctor or nurse starts it", wait: "Not published" },
+  "nu-home-care": { difficulty: 1, effort: "Ask at your health centre", wait: "Not published" },
+  "nu-elders-housing": { difficulty: 3, effort: "Repair Program application", wait: "Not published" },
+  "nu-home-renovation": { difficulty: 3, effort: "Repair Program application", wait: "Not published" },
+  "nu-emergency-repair": { difficulty: 3, effort: "Repair Program application", wait: "Not published" },
+  "nu-housing-benefit": { difficulty: 2, effort: "Referral from a worker", wait: "Not published" },
+  "nu-student-disability-grant": { difficulty: 2, effort: "Student aid form and disability papers", wait: "Not published" },
   "ei-sickness": {"difficulty":2,"effort":"Online form: about one hour, plus a medical certificate","wait":"First payment about 28 days after you apply"},
   "ei-caregiving": {"difficulty":2,"effort":"Online form and medical certificate","wait":"First payment about 28 days after you apply"},
   "oas-gis": {"difficulty":1,"effort":"Check your enrolment letter first","wait":"About 14 days online or 120 days by mail"},
@@ -4943,7 +5023,7 @@ const BENEFITS = [
         "A medical practitioner familiar with your condition",
       ],
       time: "Processing time varies; check the CRA processing-times tool for a current estimate.",
-      phone: "CRA: 1-800-959-8281",
+      phone: "CRA: 1-800-959-8281. In Yukon, N.W.T. and Nunavut: 1-866-426-1527",
     },
   },
   {
@@ -5125,7 +5205,7 @@ const BENEFITS = [
         "Free volunteer tax clinics can file this for you if money is tight.",
       ],
       time: "Received with your tax refund (or as advance payments).",
-      phone: "CRA: 1-800-959-8281",
+      phone: "CRA: 1-800-959-8281. In Yukon, N.W.T. and Nunavut: 1-866-426-1527",
     },
   },
   {
@@ -8060,7 +8140,7 @@ const BENEFITS = [
       "documents": ["Receipts from suppliers and contractors (with GST/HST numbers where applicable)", "Disability tax credit eligibility (if claiming as a person with a disability)"],
       "tips": ["Family members who live with a senior or a person with a disability can claim the credit for work on the shared home.", "The main purpose of the renovation cannot be to increase your property value. Keep documents that show the accessibility purpose.", "You can pair this with the federal Home Accessibility Tax Credit and Multigenerational Home Renovation Credit on the same expenses where the rules allow. Ask your tax preparer."],
       "time": "Claimed annually at tax time",
-      "phone": "1-800-959-8281"
+      "phone": "1-800-959-8281. In Yukon, N.W.T. and Nunavut: 1-866-426-1527"
     }
   },
   {
@@ -8316,7 +8396,7 @@ const BENEFITS = [
       "documents": ["Tax slips and income information for the year", "Spouse or common-law partner income information when applicable", "Form BC479"],
       "tips": ["File even if you owe no income tax, because this credit is refundable", "The credit depends on your income and is not only for people with disabilities", "Ask the CRA if you have questions about the tax return and refund"],
       "time": "Claimed with the annual tax return",
-      "phone": "Canada Revenue Agency: 1-800-959-8281"
+      "phone": "Canada Revenue Agency: 1-800-959-8281. In Yukon, N.W.T. and Nunavut: 1-866-426-1527"
     }
   },
   {
@@ -14345,7 +14425,7 @@ const BENEFITS = [
         "There is no need to apply for this credit.",
         "It is paid with the federal Goods and Services Tax Credit."
       ],
-      "phone": "1-800-959-8281"
+      "phone": "1-800-959-8281. In Yukon, N.W.T. and Nunavut: 1-866-426-1527"
     }
   },
   {
@@ -31062,7 +31142,1571 @@ const BENEFITS = [
       "phone": "204-822-5047"
     }
   }
-
+,
+  {
+    "id": "yt-social-assistance",
+    "name": "Social Assistance",
+    "level": "Yukon",
+    "category": "Income support",
+    "amount": "Depends on your situation, household size and where you live",
+    "summary": "Helps pay for basic living costs when you do not have enough money to live on.",
+    "note": "This is a last resort, after other possible income.",
+    "requires": [
+      "yt",
+      "ytSocialAssistanceRoute"
+    ],
+    "eligibility": {
+      "mode": "all",
+      "items": [
+        "You live in the Yukon.",
+        "You do not have enough money for basic living costs.",
+        "You have looked at other possible sources of income."
+      ]
+    },
+    "applyText": "Read how to apply for social assistance.",
+    "applyUrl": "https://yukon.ca/en/legal-and-social-supports/supports-adults-and-seniors/apply-social-assistance",
+    "source": "https://yukon.ca/en/legal-and-social-supports/supports-adults-and-seniors/apply-social-assistance",
+    "detail": {
+      "aboutList": {
+        "lead": "It can help with:",
+        "items": [
+          "Food, clothing, utilities and shelter.",
+          "Extra costs such as transportation, phone, winter clothing and household items, if you meet the rules.",
+          "Low-cost generic prescriptions, if no other program covers you."
+        ]
+      },
+      "steps": [
+        "Read the official page.",
+        "Phone 867-667-5674. You can also visit 3168 3rd Avenue in Whitehorse or email incomesupport@yukon.ca."
+      ],
+      "tips": [
+        "Get approval before you buy prescription drugs.",
+        "Ask about the Yukon Supplementary Allowance if you have a severe or long-term disability.",
+        "You are not eligible if you leave the Yukon, except for approved medical travel or treatment for up to 6 months."
+      ]
+    }
+  },
+  {
+    "id": "yt-supplementary-allowance",
+    "name": "Yukon Supplementary Allowance",
+    "level": "Yukon",
+    "category": "Income support",
+    "amount": "$250 a month",
+    "summary": "Extra monthly money for people who get, or could get, social assistance and have a severe or long-term disability, or are at Old Age Security age.",
+    "note": "Ask your case manager. It is tied to social assistance.",
+    "requires": [
+      "yt",
+      "age19plus",
+      "ytSupplementaryAllowanceRoute"
+    ],
+    "eligibility": {
+      "mode": "all",
+      "items": [
+        "You are a Yukon resident aged 19 or older.",
+        "You get social assistance, or are eligible for it.",
+        "You are assessed as unemployed because of a severe or long-term disability, or you are old enough for Old Age Security."
+      ]
+    },
+    "applyText": "Read about the allowance.",
+    "applyUrl": "https://yukon.ca/en/legal-and-social-supports/supports-adults-and-seniors/apply-allowance-supplement-your-social",
+    "source": "https://yukon.ca/en/legal-and-social-supports/supports-adults-and-seniors/apply-allowance-supplement-your-social",
+    "detail": {
+      "about": "The allowance is added to your social assistance. If you are eligible, you can earn up to $3,900 a year that is not counted as part of your annual income.",
+      "steps": [
+        "Speak with your case manager at the Adult Services Unit.",
+        "Or phone the Yukon Supplementary Allowance line at 867-667-5674."
+      ]
+    }
+  },
+  {
+    "id": "yt-seniors-income-supplement",
+    "name": "Yukon Seniors Income Supplement",
+    "level": "Yukon",
+    "category": "Income support",
+    "amount": "Up to $323.26 a month",
+    "summary": "Extra monthly money for Yukon seniors with a low income who get the Guaranteed Income Supplement.",
+    "note": "It is based on your Guaranteed Income Supplement. The federal government sends your name to the Yukon.",
+    "requires": [
+      "yt",
+      "age60plus",
+      "ytSeniorsIncomeSupplementRoute"
+    ],
+    "eligibility": {
+      "mode": "all",
+      "items": [
+        "You are a Yukon resident.",
+        "You are 65 or older and get Old Age Security and the Guaranteed Income Supplement in Yukon.",
+        "People aged 60 to 64 who get the federal Allowance should ask. The page also names the Spouse's and Survivor's Allowance."
+      ]
+    },
+    "applyText": "Read about the supplement.",
+    "applyUrl": "https://yukon.ca/en/legal-and-social-supports/supports-adults-and-seniors/apply-low-income-seniors-income-supplement",
+    "source": "https://yukon.ca/en/legal-and-social-supports/supports-adults-and-seniors/apply-low-income-seniors-income-supplement",
+    "detail": {
+      "about": "The amount depends on your Guaranteed Income Supplement, which is based on last year's tax return.",
+      "steps": [
+        "Apply for Old Age Security and the Guaranteed Income Supplement.",
+        "File your taxes every year to keep the supplement."
+      ],
+      "tips": [
+        "Update your address, bank and marriage status to avoid delays.",
+        "Questions: ysis@yukon.ca or 867-667-5674."
+      ]
+    }
+  },
+  {
+    "id": "yt-pioneer-utility-grant",
+    "name": "Pioneer Utility Grant",
+    "level": "Yukon",
+    "category": "Money",
+    "amount": "2026 maximum: $1,382.58 in Whitehorse, $1,466.50 elsewhere in Yukon",
+    "summary": "A yearly grant that helps Yukon seniors heat their homes, whether they own or rent.",
+    "note": "Applications for 2026 ran from July 1 to December 31, 2026. Check the page for 2027.",
+    "requires": [
+      "yt",
+      "age65plus",
+      "ytPioneerUtilityGrantRoute"
+    ],
+    "eligibility": {
+      "mode": "all",
+      "items": [
+        "You were 65 or older in 2026.",
+        "Your net income was not more than $154,206 if single, or $217,470 as a couple."
+      ]
+    },
+    "applyText": "Read about the grant.",
+    "applyUrl": "https://yukon.ca/en/pioneer-utility-grant",
+    "source": "https://yukon.ca/en/pioneer-utility-grant",
+    "detail": {
+      "about": "Your grant depends on your income, marital status and address. You must apply every year.",
+      "steps": [
+        "Check when applications open.",
+        "Apply online, in person or by mail."
+      ],
+      "documents": [
+        "Your Notice of Assessment from the Canada Revenue Agency"
+      ],
+      "tips": [
+        "Helpline: 867-667-8772, or 1-800-661-0408, extension 4."
+      ]
+    }
+  },
+  {
+    "id": "yt-chronic-disease-disability",
+    "name": "Chronic Disease and Disability Benefits Program",
+    "level": "Yukon",
+    "category": "Health",
+    "amount": "Help with drugs, supplies, equipment and prostheses, after a yearly deductible",
+    "summary": "Helps pay for things you need to manage a chronic disease or a disability.",
+    "note": "It pays last, after any other insurance.",
+    "requires": [
+      "yt",
+      "ytChronicDiseaseDisabilityRoute"
+    ],
+    "eligibility": {
+      "mode": "all",
+      "items": [
+        "You have a chronic disease or disability that the program covers.",
+        "The items help you manage it and your health practitioner recommends them.",
+        "Your other insurance does not pay for them."
+      ]
+    },
+    "applyText": "Read about the program.",
+    "applyUrl": "https://yukon.ca/en/health-and-wellness/care-services/get-help-costs-if-you-have-chronic-disease-or-disability",
+    "source": "https://yukon.ca/en/health-and-wellness/care-services/get-help-costs-if-you-have-chronic-disease-or-disability",
+    "detail": {
+      "aboutList": {
+        "lead": "It may help pay for:",
+        "items": [
+          "Prescription drugs and food supplements.",
+          "Medical supplies, such as dressings, oxygen and ostomy supplies.",
+          "Equipment, such as grab bars, manual wheelchairs and walking aids.",
+          "Prostheses.",
+          "Hearing aids for children under 16 with permanent hearing loss."
+        ]
+      },
+      "steps": [
+        "Ask your doctor to apply for you before you buy anything.",
+        "If your community has no resident doctor, a community health nurse can apply."
+      ],
+      "tips": [
+        "The page says a disability here does not include sensory impairment such as poor vision.",
+        "Equipment you can borrow from a hospital or the Red Cross is not covered.",
+        "For things bought outside Yukon without approval, claim within 1 year."
+      ]
+    }
+  },
+  {
+    "id": "yt-seniors-pharmacare",
+    "name": "Pharmacare and Extended Health Care Benefits for Seniors",
+    "level": "Yukon",
+    "category": "Health",
+    "amount": "Help with drugs, dental, eye care, supplies and equipment",
+    "summary": "Helps Yukon seniors pay for prescriptions, dental care, eye care and medical supplies and equipment.",
+    "note": "The page says eligible seniors are enrolled automatically.",
+    "requires": [
+      "yt",
+      "age60plus",
+      "ytSeniorsPharmacareRoute"
+    ],
+    "eligibility": {
+      "mode": "all",
+      "items": [
+        "You are registered with the Yukon Health Care Insurance Plan.",
+        "You are 65 or older. Or you are 60 to 64 and married to a Yukon resident who is 65 or older."
+      ]
+    },
+    "applyText": "Read about seniors' health benefits.",
+    "applyUrl": "https://yukon.ca/en/health-and-wellness/care-services/apply-extended-health-care-benefits-and-pharmacare-seniors",
+    "source": "https://yukon.ca/en/health-and-wellness/care-services/apply-extended-health-care-benefits-and-pharmacare-seniors",
+    "detail": {
+      "about": "The programs help with prescription drugs, dental care, eye care, and medical and surgical supplies and equipment.",
+      "steps": [
+        "Watch for the sign-up papers in the mail.",
+        "Phone 867-667-5403 to ask how to send a claim."
+      ],
+      "tips": [
+        "Seniors on Pharmacare can get up to $600 for 1 hearing aid.",
+        "New residents wait 3 months for coverage to begin.",
+        "Benefits stop if you are away more than 183 days in a row, with some exceptions."
+      ]
+    }
+  },
+  {
+    "id": "yt-dental-program",
+    "name": "Yukon Dental Program",
+    "level": "Yukon",
+    "category": "Health",
+    "amount": "Up to $1,300 a year",
+    "summary": "Pays for basic dental care for Yukoners with no dental insurance and a lower income.",
+    "note": "You could get up to $600 a year if you are eligible for the seniors' health benefits.",
+    "requires": [
+      "yt",
+      "ytDentalProgramRoute"
+    ],
+    "eligibility": {
+      "mode": "all",
+      "items": [
+        "You are enrolled in the Yukon Health Care Insurance Plan.",
+        "Gross income is $60,000 or less for one person, or $90,000 or less for a person with two children. It rises with family size.",
+        "You cannot get dental coverage from any other program or plan."
+      ]
+    },
+    "applyText": "Read about the dental program.",
+    "applyUrl": "https://yukon.ca/en/health-and-wellness/care-services/apply-yukon-dental-program",
+    "source": "https://yukon.ca/en/health-and-wellness/care-services/apply-yukon-dental-program",
+    "detail": {
+      "aboutList": {
+        "lead": "It covers care such as:",
+        "items": [
+          "Exams, cleanings and X-rays.",
+          "Fillings and getting teeth pulled.",
+          "Dentures, in some cases."
+        ]
+      },
+      "steps": [
+        "Apply online or print and mail the form.",
+        "Apply again each year. Coverage ends on June 30."
+      ],
+      "documents": [
+        "Notice of Assessment from the Canada Revenue Agency",
+        "Names of the dependents in your household"
+      ],
+      "tips": [
+        "Children who can use the Children's Dental Program use that program.",
+        "Questions: 867-667-5006."
+      ]
+    }
+  },
+  {
+    "id": "yt-medical-travel",
+    "name": "Medical Travel Program",
+    "level": "Yukon",
+    "category": "Health",
+    "amount": "$184 a day for overnight outpatient travel, $93 for same-day travel",
+    "summary": "Helps pay for travel to medical care you cannot get in your community.",
+    "note": "These rates are in place until March 31, 2027. Get approval before you book.",
+    "requires": [
+      "yt",
+      "ytMedicalTravelRoute"
+    ],
+    "eligibility": {
+      "mode": "all",
+      "items": [
+        "You are enrolled in the Yukon Health Insurance Plan.",
+        "The care is insured, medically necessary and not available in your community.",
+        "Your health care provider applies, and the trip is approved, before you travel."
+      ]
+    },
+    "applyText": "Read about medical travel.",
+    "applyUrl": "https://yukon.ca/en/medical-treatment-travel",
+    "source": "https://yukon.ca/en/medical-treatment-travel",
+    "detail": {
+      "aboutList": {
+        "lead": "It can cover:",
+        "items": [
+          "Flights, or mileage at 30 cents a kilometre.",
+          "A daily amount for meals and a place to stay, up to 16 days for overnight outpatient travel.",
+          "An approved escort if you cannot travel alone.",
+          "Emergency air ambulance."
+        ]
+      },
+      "steps": [
+        "Print the medical travel subsidy form before you travel.",
+        "Ask your health care provider to sign it at your appointment.",
+        "Send in the completed form."
+      ],
+      "documents": [
+        "Signed medical travel subsidy form"
+      ],
+      "tips": [
+        "People with Non-Insured Health Benefits or a work plan may need to use that plan."
+      ]
+    }
+  },
+  {
+    "id": "yt-childrens-disability-services",
+    "name": "Children's Disability Services",
+    "level": "Yukon",
+    "category": "Family supports",
+    "amount": "Services and funding based on your child's needs",
+    "summary": "Helps families care for a child with a disability, with respite, therapy and inclusion support.",
+    "note": "Use private insurance or work benefits first.",
+    "requires": [
+      "yt",
+      "under19",
+      "ytChildrensDisabilityServicesRoute"
+    ],
+    "eligibility": {
+      "mode": "all",
+      "items": [
+        "You are a Yukon resident.",
+        "Your child is under 19.",
+        "Your child has a disability that makes typical daily activities difficult.",
+        "You have used other resources first, such as private insurance."
+      ]
+    },
+    "applyText": "Read how to get services.",
+    "applyUrl": "https://yukon.ca/en/health-and-wellness/babies-and-childrens-health/find-supports-your-child-disability",
+    "source": "https://yukon.ca/en/health-and-wellness/babies-and-childrens-health/find-supports-your-child-disability",
+    "detail": {
+      "aboutList": {
+        "lead": "Services include:",
+        "items": [
+          "Respite care, with a caregiver you choose and hire.",
+          "An inclusion worker.",
+          "Behaviour consulting and applied behaviour analysis.",
+          "Occupational, physical and speech-language therapy."
+        ]
+      },
+      "steps": [
+        "Ask for a referral, or refer your child yourself. Phone 867-393-7464.",
+        "Meet with a social worker for about 1 hour.",
+        "Send a report or assessment of your child's disability."
+      ],
+      "documents": [
+        "Your child's name and date of birth",
+        "Type of disability, if known",
+        "Relevant reports or assessments"
+      ],
+      "tips": [
+        "Services are available in all Yukon communities."
+      ]
+    }
+  },
+  {
+    "id": "yt-adult-disability-services",
+    "name": "Adult's Disability Services",
+    "level": "Yukon",
+    "category": "Community supports",
+    "amount": "Services based on your needs",
+    "summary": "Support for adults with intellectual or developmental disabilities, including day programs and supported living.",
+    "note": "The page does not list how decisions are made. Phone to ask.",
+    "requires": [
+      "yt",
+      "age19plus",
+      "ytAdultDisabilityServicesRoute"
+    ],
+    "eligibility": {
+      "mode": "all",
+      "items": [
+        "You are 19 or older.",
+        "You live with an intellectual or developmental disability."
+      ]
+    },
+    "applyText": "Read about disability services.",
+    "applyUrl": "https://yukon.ca/en/health-and-wellness/care-services/find-services-if-you-have-disability",
+    "source": "https://yukon.ca/en/health-and-wellness/care-services/find-services-if-you-have-disability",
+    "detail": {
+      "aboutList": {
+        "lead": "It offers:",
+        "items": [
+          "Case management.",
+          "Respite funding for families who care for a loved one.",
+          "Community supports, such as day programs.",
+          "A range of supported living services."
+        ]
+      },
+      "steps": [
+        "Phone 867-393-7464 or email disabilityservicessubmissions@yukon.ca."
+      ]
+    }
+  },
+  {
+    "id": "yt-home-care",
+    "name": "Yukon Home Care Program",
+    "level": "Yukon",
+    "category": "Home support",
+    "amount": "Care at home based on your needs",
+    "summary": "Nursing, therapy, home support and respite at home, for Yukoners of any age.",
+    "note": "You can refer yourself.",
+    "requires": [
+      "yt",
+      "ytHomeCareRoute"
+    ],
+    "eligibility": {
+      "mode": "all",
+      "items": [
+        "You have an assessed need for home care.",
+        "You have, or have applied for, the Yukon Health Care Insurance Plan."
+      ]
+    },
+    "applyText": "Read about home care.",
+    "applyUrl": "https://yukon.ca/en/health-and-wellness/care-services/learn-about-home-care-program",
+    "source": "https://yukon.ca/en/health-and-wellness/care-services/learn-about-home-care-program",
+    "detail": {
+      "aboutList": {
+        "lead": "Services can include:",
+        "items": [
+          "Nursing and care coordination.",
+          "Home support and social work in Whitehorse, and regional home support workers in communities.",
+          "Occupational therapy, physiotherapy and speech-language therapy.",
+          "Respite care."
+        ]
+      },
+      "steps": [
+        "Phone 867-667-5774 in Whitehorse, or 1-877-667-5774 in Yukon.",
+        "Staff fill out a referral form with you and arrange a visit."
+      ],
+      "tips": [
+        "Dawson City: 867-993-5029. Haines Junction: 867-634-7510. Watson Lake: 867-536-5256."
+      ]
+    }
+  },
+  {
+    "id": "yt-home-repair",
+    "name": "Home Repair Program",
+    "level": "Yukon",
+    "category": "Home",
+    "amount": "Accessibility grant up to $30,000",
+    "summary": "Grants and loans to repair your home or make it accessible.",
+    "note": "Wait for written approval. Work finished before approval is not funded.",
+    "requires": [
+      "yt",
+      "ytHomeRepairRoute"
+    ],
+    "eligibility": {
+      "mode": "all",
+      "items": [
+        "You have been a Yukon resident for at least 90 days.",
+        "You own the home and it is your main home. Homes on First Nations land can count.",
+        "Household income is below $135,750.",
+        "The home needs work for accessibility, health, safety, air quality, energy use or overcrowding."
+      ]
+    },
+    "applyText": "Read about the Home Repair Program.",
+    "applyUrl": "https://yukon.ca/en/housing-and-property/funding-and-loans/apply-loan-repair-your-home",
+    "source": "https://yukon.ca/en/housing-and-property/funding-and-loans/apply-loan-repair-your-home",
+    "detail": {
+      "aboutList": {
+        "lead": "There are four kinds of funding:",
+        "items": [
+          "Accessibility grant: up to $30,000 for homeowners with mobility challenges.",
+          "Emergency repair grant: up to $10,000.",
+          "Wildfire grant: up to $1,500 for cleaner air at home.",
+          "Home repair loan: up to $70,000."
+        ]
+      },
+      "steps": [
+        "Fill out the application and, if needed, the employment form.",
+        "Send it with all documents to Yukon Housing, 410 Jarvis Street, Whitehorse, or ykhouse@yukon.ca.",
+        "Wait for written approval before you finish the work."
+      ],
+      "documents": [
+        "Signed application",
+        "Verification of employment form, if it applies",
+        "Other documents the application asks for"
+      ],
+      "tips": [
+        "You can get only 1 grant per household a year, and conditions apply.",
+        "Applications are open all year, or until the money runs out.",
+        "Questions: 867-667-5759."
+      ]
+    }
+  },
+  {
+    "id": "yt-hearing-services",
+    "name": "Hearing Services",
+    "level": "Yukon",
+    "category": "Health",
+    "amount": "Hearing tests and hearing aid help, no referral needed",
+    "summary": "Hearing tests, hearing aid fitting and repairs in Yukon.",
+    "note": "The page does not say what a hearing aid costs. Ask about funding.",
+    "requires": [
+      "yt",
+      "ytHearingServicesRoute"
+    ],
+    "eligibility": {
+      "mode": "all",
+      "items": [
+        "You can refer yourself. No referral is needed for these services."
+      ]
+    },
+    "applyText": "Read about Hearing Services.",
+    "applyUrl": "https://yukon.ca/en/health-and-wellness/care-services/get-hearing-tests-and-supports",
+    "source": "https://yukon.ca/en/health-and-wellness/care-services/get-hearing-tests-and-supports",
+    "detail": {
+      "aboutList": {
+        "lead": "Services include:",
+        "items": [
+          "Hearing tests, including for newborns.",
+          "Hearing aid consultation, fitting and repairs.",
+          "Assistive listening devices."
+        ]
+      },
+      "steps": [
+        "Phone 867-667-5913 and answer a short screening."
+      ],
+      "tips": [
+        "Drop-in hearing aid clean and check: Monday to Thursday, 1 pm to 1:45 pm.",
+        "Seniors on Pharmacare can get up to $600 for 1 hearing aid."
+      ]
+    }
+  },
+  {
+    "id": "nt-income-assistance-disability",
+    "name": "Income Assistance for Seniors and Persons with Disabilities",
+    "level": "Northwest Territories",
+    "category": "Income support",
+    "amount": "Depends on family income and community",
+    "summary": "Yearly income help for people with a permanent or long-term disability, and for seniors aged 60 or older.",
+    "note": "You apply once a year, not every month.",
+    "requires": [
+      "nt",
+      "age19plus",
+      "ntIncomeAssistanceDisabilityRoute"
+    ],
+    "eligibility": {
+      "mode": "all",
+      "items": [
+        "You are an NWT resident.",
+        "You are 19 to 59 with a permanent or long-term disability, or you are 60 or older.",
+        "Your needs are greater than your income."
+      ]
+    },
+    "applyText": "Read how to apply.",
+    "applyUrl": "https://gnwt.ca/family-and-social-supports/income-support/income-assistance-seniors-and-persons-disabilities",
+    "source": "https://gnwt.ca/family-and-social-supports/income-support/income-assistance-seniors-and-persons-disabilities",
+    "detail": {
+      "about": "The program helps with basic needs. It pays actual amounts for shelter and utilities.",
+      "steps": [
+        "Fill out the application.",
+        "Take it, with your ID and money details, to your local ECE Service Centre. A Client Navigator can help you."
+      ],
+      "documents": [
+        "Identification",
+        "Information on your finances"
+      ],
+      "tips": [
+        "Applications open July 1 each year. You can also apply later.",
+        "You may need to send in your utility bills each month."
+      ]
+    }
+  },
+  {
+    "id": "nt-income-assistance",
+    "name": "Income Assistance",
+    "level": "Northwest Territories",
+    "category": "Income support",
+    "amount": "Depends on family income and community",
+    "summary": "Monthly help with basic needs when your income is too low.",
+    "note": "You apply month to month. Seniors and people with a long-term disability have their own yearly program.",
+    "requires": [
+      "nt",
+      "age19plus",
+      "ntIncomeAssistanceRoute"
+    ],
+    "eligibility": {
+      "mode": "all",
+      "items": [
+        "You are an NWT resident aged 19 or older.",
+        "Your needs are greater than your income."
+      ]
+    },
+    "applyText": "Read how to apply.",
+    "applyUrl": "https://gnwt.ca/family-and-social-supports/income-security/income-assistance-program",
+    "source": "https://gnwt.ca/family-and-social-supports/income-security/income-assistance-program",
+    "detail": {
+      "about": "The program helps with basic needs. It pays actual amounts for shelter and utilities.",
+      "steps": [
+        "Fill out the application.",
+        "Take it, with your ID and money details, to your local ECE Service Centre."
+      ],
+      "documents": [
+        "Identification",
+        "Information on your finances"
+      ],
+      "tips": [
+        "Your application must arrive by the end of the month."
+      ]
+    }
+  },
+  {
+    "id": "nt-senior-supplementary-benefit",
+    "name": "NWT Senior Citizen Supplementary Benefit",
+    "level": "Northwest Territories",
+    "category": "Income support",
+    "amount": "$196 a month",
+    "summary": "Extra monthly money for NWT seniors with a low income.",
+    "note": "You do not apply separately. It comes with your federal pension payment.",
+    "requires": [
+      "nt",
+      "age60plus",
+      "ntSeniorSupplementaryBenefitRoute"
+    ],
+    "eligibility": {
+      "mode": "all",
+      "items": [
+        "You get Old Age Security and the Guaranteed Income Supplement, or the Spouse's Allowance, from the federal government."
+      ]
+    },
+    "applyText": "Read about the benefit.",
+    "applyUrl": "https://gnwt.ca/family-and-social-supports/income-security/nwt-senior-citizen-supplementary-benefit",
+    "source": "https://gnwt.ca/family-and-social-supports/income-security/nwt-senior-citizen-supplementary-benefit",
+    "detail": {
+      "about": "The benefit is paid with your Old Age Security and Guaranteed Income Supplement. It is not taxable, but you must report it on your tax return.",
+      "steps": [
+        "Apply for the federal Guaranteed Income Supplement.",
+        "File your taxes every year."
+      ],
+      "tips": [
+        "Direct deposit puts the money in your bank account on the third-last banking day of each month."
+      ]
+    }
+  },
+  {
+    "id": "nt-senior-home-heating",
+    "name": "Senior Home Heating Subsidy",
+    "level": "Northwest Territories",
+    "category": "Money",
+    "amount": "$530, $685 or $1,090 a month from September to April",
+    "summary": "Helps NWT seniors with a low or modest income pay to heat their homes.",
+    "note": "For the 2026-2027 season, apply by March 15, 2027.",
+    "requires": [
+      "nt",
+      "age60plus",
+      "ntSeniorHomeHeatingRoute"
+    ],
+    "eligibility": {
+      "mode": "all",
+      "items": [
+        "You are an NWT resident aged 60 or older.",
+        "You own and live in your home, or you rent and heat is not part of the rent.",
+        "Household income is $90,000 or less.",
+        "You do not get Income Assistance."
+      ]
+    },
+    "applyText": "Read about the subsidy.",
+    "applyUrl": "https://gnwt.ca/family-and-social-supports/income-security/senior-home-heating-subsidy",
+    "source": "https://gnwt.ca/family-and-social-supports/income-security/senior-home-heating-subsidy",
+    "detail": {
+      "aboutList": {
+        "lead": "The monthly amount depends on your community:",
+        "items": [
+          "Zone 1, such as Yellowknife, Hay River and Fort Smith: $530.",
+          "Zone 2, such as Inuvik, Fort Liard and Whatì: $685.",
+          "Zone 3, such as Norman Wells, Aklavik and Tuktoyaktuk: $1,090."
+        ]
+      },
+      "steps": [
+        "Fill out the application.",
+        "Take it to your local ECE Service Centre. A family member or advocate can come with you."
+      ],
+      "documents": [
+        "Proof of age",
+        "Proof of household income",
+        "Proof that you own or rent your home"
+      ],
+      "tips": [
+        "Money you do not use one month can carry over to the next.",
+        "You pay any heating costs above the subsidy."
+      ]
+    }
+  },
+  {
+    "id": "nt-child-benefit",
+    "name": "NWT Child Benefit",
+    "level": "Northwest Territories",
+    "category": "Money (for parents)",
+    "amount": "Depends on income, and on the number and ages of children",
+    "summary": "Monthly money for NWT families with a low or modest income.",
+    "note": "You do not apply separately if you get the Canada Child Benefit.",
+    "requires": [
+      "nt",
+      "ntChildBenefitRoute"
+    ],
+    "eligibility": {
+      "mode": "all",
+      "items": [
+        "You are the parent or main caregiver of a child under 18 who lives with you.",
+        "Family net income is less than $80,000 a year.",
+        "You and your spouse file taxes every year."
+      ]
+    },
+    "applyText": "Read about the child benefit.",
+    "applyUrl": "https://gnwt.ca/family-and-social-supports/income-security/nwt-child-benefit",
+    "source": "https://gnwt.ca/family-and-social-supports/income-security/nwt-child-benefit",
+    "detail": {
+      "about": "Families with net income under $30,000 get the full amount. Between $30,000 and $80,000 you may get part of it. For two children, the yearly maximum is $1,467 if they are under 6, or $1,174 if they are 6 to 17.",
+      "steps": [
+        "Sign up for the Canada Child Benefit.",
+        "File your taxes every year."
+      ],
+      "tips": [
+        "It is paid with the Canada Child Benefit, usually on the 20th of the month."
+      ]
+    }
+  },
+  {
+    "id": "nt-extended-health-benefits",
+    "name": "Extended Health Benefits",
+    "level": "Northwest Territories",
+    "category": "Health",
+    "amount": "Help with medical needs the NWT Health Care Plan does not cover",
+    "summary": "A public plan for NWT residents who have no other health benefits.",
+    "note": "Apply before you need medical travel.",
+    "requires": [
+      "nt",
+      "ntExtendedHealthBenefitsRoute"
+    ],
+    "eligibility": {
+      "mode": "all",
+      "items": [
+        "You have a valid NWT Health Care Card.",
+        "You filed last year's taxes, or you filled out the other proof of income section.",
+        "You do not have access to another benefits plan that you chose not to use."
+      ]
+    },
+    "applyText": "Read how to apply or renew.",
+    "applyUrl": "https://gnwt.ca/health-and-wellness/health-care-card-and-benefits/extended-health-benefits/apply-or-renew-extended-health-benefits",
+    "source": "https://gnwt.ca/health-and-wellness/health-care-card-and-benefits/extended-health-benefits/apply-or-renew-extended-health-benefits",
+    "detail": {
+      "about": "The plan helps with medical needs that the NWT Health Care Plan does not cover. You may need it to get help with medical travel. What is covered depends on your income and age.",
+      "steps": [
+        "Fill out the form. There is a separate form for people 60 and older.",
+        "Email it to healthcarecard@gov.nt.ca, mail it, or fax it to 1-867-777-3197."
+      ],
+      "documents": [
+        "NWT Health Care Card number",
+        "Notice of Assessment for you and your spouse",
+        "Details of any other health plan",
+        "Last year's Registered Disability Savings Plan income, if any"
+      ],
+      "tips": [
+        "Most people must apply again each year by September 1.",
+        "People 60 and older do not reapply each year once approved."
+      ]
+    }
+  },
+  {
+    "id": "nt-medical-travel",
+    "name": "Medical Travel",
+    "level": "Northwest Territories",
+    "category": "Health",
+    "amount": "Help with travel for medical care",
+    "summary": "Helps when you must leave your community for insured medical care.",
+    "note": "Your health care provider sets it up. Do not book it yourself.",
+    "requires": [
+      "nt",
+      "ntMedicalTravelRoute"
+    ],
+    "eligibility": {
+      "mode": "all",
+      "items": [
+        "The care is insured and not available in your home community.",
+        "You have coverage through Extended Health Benefits, Métis Health Benefits or Non-Insured Health Benefits."
+      ]
+    },
+    "applyText": "Read about medical travel.",
+    "applyUrl": "https://gnwt.ca/health-and-wellness/health-care-card-and-benefits/medical-travel",
+    "source": "https://gnwt.ca/health-and-wellness/health-care-card-and-benefits/medical-travel",
+    "detail": {
+      "about": "If you have cover from work, private insurance or workers' compensation, you must use that plan's own process.",
+      "steps": [
+        "Ask your health care provider to send the referral to the regional Medical Travel Office.",
+        "If you have no benefits plan, apply for Extended Health Benefits now."
+      ],
+      "documents": [
+        "NWT Health Care Card"
+      ],
+      "tips": [
+        "The official page explains how to appeal a decision."
+      ]
+    }
+  },
+  {
+    "id": "nt-home-care",
+    "name": "Home and Community Care",
+    "level": "Northwest Territories",
+    "category": "Home support",
+    "amount": "Care at home based on your needs",
+    "summary": "Nursing, personal care, equipment loans and respite so you can stay at home.",
+    "note": "Contact your local home care program to ask.",
+    "requires": [
+      "nt",
+      "ntHomeCareRoute"
+    ],
+    "eligibility": {
+      "mode": "all",
+      "items": [
+        "You need nursing care or help with daily activities because of age, disability, injury or illness."
+      ]
+    },
+    "applyText": "Read about home care.",
+    "applyUrl": "https://gnwt.ca/health-and-wellness/health-care-services/home-and-community-care",
+    "source": "https://gnwt.ca/health-and-wellness/health-care-services/home-and-community-care",
+    "detail": {
+      "aboutList": {
+        "lead": "Home care includes:",
+        "items": [
+          "Help with bathing and meals.",
+          "Wound care, health checks and help with medications.",
+          "Equipment loans, such as a walker or bathroom equipment.",
+          "Respite, so caregivers can get a break."
+        ]
+      },
+      "steps": [
+        "Contact your local home care program or community health centre."
+      ]
+    }
+  },
+  {
+    "id": "nt-mobility-modifications",
+    "name": "Mobility Modifications Program",
+    "level": "Northwest Territories",
+    "category": "Home",
+    "amount": "Forgivable loan up to $50,000",
+    "summary": "Money to make your home accessible for a person with a disability.",
+    "note": "The 2026 intake closed on October 31, 2026. Ask when the next one opens.",
+    "requires": [
+      "nt",
+      "ntMobilityModificationsRoute"
+    ],
+    "eligibility": {
+      "mode": "all",
+      "items": [
+        "You own the home, and you or a household member has a disability.",
+        "You have lived in the NWT for three years and in your home for over a year.",
+        "Your home is within municipal boundaries, with power, water, heat and working sewage.",
+        "Household income is within the limit for your community."
+      ]
+    },
+    "applyText": "Read about the program.",
+    "applyUrl": "https://gnwt.ca/housing-tenancy-and-land/homeowners-and-home-maintenance/mobility-modifications",
+    "source": "https://gnwt.ca/housing-tenancy-and-land/homeowners-and-home-maintenance/mobility-modifications",
+    "detail": {
+      "about": "Only changes related to the disability count. The loan is forgiven over one to five years, depending on the amount. Housing NWT pays for freight and contractor travel.",
+      "steps": [
+        "Contact your Housing NWT District Office by phone.",
+        "Fill out the application with Housing NWT staff. You cannot complete it alone."
+      ],
+      "documents": [
+        "Letter or medical certificate from a doctor, occupational therapist, physiotherapist or other listed professional"
+      ],
+      "tips": [
+        "Money is limited. Not everyone who is eligible is chosen.",
+        "Do not start work or buy materials before you are approved."
+      ]
+    }
+  },
+  {
+    "id": "nt-seniors-home-repair",
+    "name": "Seniors Home Repair Program",
+    "level": "Northwest Territories",
+    "category": "Home",
+    "amount": "Forgivable loan up to $50,000",
+    "summary": "Money for health and safety repairs for homeowners aged 60 or older.",
+    "note": "The 2026 intake closed on October 31, 2026. Ask when the next one opens.",
+    "requires": [
+      "nt",
+      "age60plus",
+      "ntSeniorsHomeRepairRoute"
+    ],
+    "eligibility": {
+      "mode": "all",
+      "items": [
+        "You are 60 or older and one of the homeowners.",
+        "You have lived in the NWT for three years and in your home for over a year.",
+        "Your home is within municipal boundaries, with power, water, heat and working sewage.",
+        "Household income is within the limit for your community."
+      ]
+    },
+    "applyText": "Read about the program.",
+    "applyUrl": "https://gnwt.ca/housing-tenancy-and-land/homeowners-and-home-maintenance/seniors-home-repair",
+    "source": "https://gnwt.ca/housing-tenancy-and-land/homeowners-and-home-maintenance/seniors-home-repair",
+    "detail": {
+      "about": "The program pays for needed health and safety repairs. If household income is over $59,999, you pay 10% of the cost before work starts.",
+      "steps": [
+        "Contact your Housing NWT District Office by phone.",
+        "Fill out the application with Housing NWT staff. You cannot complete it alone."
+      ],
+      "tips": [
+        "Money is limited. Not everyone who is eligible is chosen.",
+        "Smaller repairs, under $15,000, fit Seniors Aging in Place."
+      ]
+    }
+  },
+  {
+    "id": "nt-seniors-aging-in-place",
+    "name": "Seniors Aging in Place",
+    "level": "Northwest Territories",
+    "category": "Home",
+    "amount": "Forgivable loan up to $15,000 a year",
+    "summary": "Money for small repairs, grab bars and lower energy costs for homeowners aged 60 or older.",
+    "note": "The 2026 intake closed on October 31, 2026. Ask when the next one opens.",
+    "requires": [
+      "nt",
+      "age60plus",
+      "ntSeniorsAgingInPlaceRoute"
+    ],
+    "eligibility": {
+      "mode": "all",
+      "items": [
+        "You are 60 or older and one of the homeowners.",
+        "You have lived in the NWT for three years and in your home for over a year.",
+        "Your home is within municipal boundaries, with power, water, heat and working sewage.",
+        "Household income is within the limit for your community."
+      ]
+    },
+    "applyText": "Read about the program.",
+    "applyUrl": "https://gnwt.ca/housing-tenancy-and-land/homeowners-and-home-maintenance/seniors-aging-place",
+    "source": "https://gnwt.ca/housing-tenancy-and-land/homeowners-and-home-maintenance/seniors-aging-place",
+    "detail": {
+      "about": "It pays for repairs that lower heating, power and water costs, and for small changes such as grab bars. If household income is over $59,999, you pay 10% of the cost before work starts.",
+      "steps": [
+        "Contact your Housing NWT District Office by phone.",
+        "Fill out the application with Housing NWT staff. You cannot complete it alone."
+      ],
+      "tips": [
+        "You can also apply to the Seniors Home Repair Program."
+      ]
+    }
+  },
+  {
+    "id": "nt-property-tax-relief",
+    "name": "Seniors and Disabled Persons Property Tax Relief",
+    "level": "Northwest Territories",
+    "category": "Tax",
+    "amount": "100% rebate in the General Taxation Area. Amount varies in larger towns.",
+    "summary": "Lowers or removes property tax for seniors and people with a disability.",
+    "note": "You must apply every year.",
+    "requires": [
+      "nt",
+      "ntPropertyTaxReliefRoute"
+    ],
+    "eligibility": {
+      "mode": "all",
+      "items": [
+        "You own the home, alone or with others.",
+        "You are 65 or older by December 31. Or you get a pension or allowance for a disability the program accepts.",
+        "Without that pension, you can send a medical certificate that shows a severe or prolonged disability."
+      ]
+    },
+    "applyText": "Read about property tax relief.",
+    "applyUrl": "https://gnwt.ca/housing-tenancy-and-land/property-tax/seniors-and-disabled-persons-property-tax-relief",
+    "source": "https://gnwt.ca/housing-tenancy-and-land/property-tax/seniors-and-disabled-persons-property-tax-relief",
+    "detail": {
+      "aboutList": {
+        "lead": "Where you apply depends on where you live:",
+        "items": [
+          "Fort Simpson, Fort Smith, Hay River, Inuvik, Norman Wells and Yellowknife: ask your community government.",
+          "Everywhere else: use the territorial form."
+        ]
+      },
+      "steps": [
+        "Ask your community government, or fill out the territorial form.",
+        "Send the form to your MACA Regional Office or Local Government Service Officer."
+      ],
+      "documents": [
+        "Application and declaration form",
+        "Medical certificate, if you do not get a listed disability pension"
+      ]
+    }
+  },
+  {
+    "id": "nt-public-housing",
+    "name": "Public Housing Program",
+    "level": "Northwest Territories",
+    "category": "Housing",
+    "amount": "Rent from $70 to $1,625 a month, based on income",
+    "summary": "Homes with rent based on household income, in 31 NWT communities.",
+    "note": "Applications are open all year.",
+    "requires": [
+      "nt",
+      "ntPublicHousingRoute"
+    ],
+    "eligibility": {
+      "mode": "all",
+      "items": [
+        "Your household is in need of housing.",
+        "Everyone aged 19 or older in the home shows their income."
+      ]
+    },
+    "applyText": "Read about public housing.",
+    "applyUrl": "https://gnwt.ca/housing-tenancy-and-land/social-housing/Social-Housing-Program",
+    "source": "https://gnwt.ca/housing-tenancy-and-land/social-housing/Social-Housing-Program",
+    "detail": {
+      "about": "Your rent depends on the income of everyone over 19 in the home. Seniors can have up to $1,000 a month taken off their income when rent is set.",
+      "steps": [
+        "Get an application from your Local Housing Organization or District Office.",
+        "Show proof of income for each person aged 19 or older."
+      ],
+      "documents": [
+        "Proof of income for each person aged 19 or older"
+      ],
+      "tips": [
+        "Rent is checked once a year."
+      ]
+    }
+  },
+  {
+    "id": "nt-housing-benefit",
+    "name": "Canada-NWT Housing Benefit",
+    "level": "Northwest Territories",
+    "category": "Housing",
+    "amount": "Up to $800 a month",
+    "summary": "Helps renters who pay more than 30% of their income for rent and utilities.",
+    "note": "It depends on federal money being available.",
+    "requires": [
+      "nt",
+      "age19plus",
+      "ntHousingBenefitRoute"
+    ],
+    "eligibility": {
+      "mode": "all",
+      "items": [
+        "You are a citizen or permanent resident aged 19 or older.",
+        "You have lived in the NWT for 12 months.",
+        "Household income is below the limit for your community.",
+        "You rent from an approved landlord and get no other housing help.",
+        "You pay more than 30% of your income for rent and utilities, and you file taxes."
+      ]
+    },
+    "applyText": "Read about the housing benefit.",
+    "applyUrl": "https://gnwt.ca/housing-tenancy-and-land/residential-tenancies-and-rental-agreements/canada-nwt-housing-benefit-cnhb",
+    "source": "https://gnwt.ca/housing-tenancy-and-land/residential-tenancies-and-rental-agreements/canada-nwt-housing-benefit-cnhb",
+    "detail": {
+      "about": "The benefit is not taxable, but it counts as part of household income. The page also lists which kinds of income count, such as employment insurance and pensions.",
+      "steps": [
+        "Fill out the application.",
+        "Send it to Housing NWT with your documents."
+      ],
+      "documents": [
+        "Signed lease",
+        "Proof of income and last year's Notice of Assessment",
+        "Government ID for each person aged 19 or older",
+        "A utility bill, if you pay for utilities",
+        "Proof of citizenship or permanent residence"
+      ],
+      "tips": [
+        "Applications are open all year."
+      ]
+    }
+  },
+  {
+    "id": "nt-student-disability-grants",
+    "name": "Student Financial Assistance: Grants for Students with Disabilities",
+    "level": "Northwest Territories",
+    "category": "Education",
+    "amount": "Up to $4,000 a year, plus up to $20,000 a year for services and equipment",
+    "summary": "Extra school money for NWT students with a disability.",
+    "note": "The NWT has its own student aid instead of the Canada Student Grants.",
+    "requires": [
+      "nt",
+      "ntStudentDisabilityGrantsRoute"
+    ],
+    "eligibility": {
+      "mode": "all",
+      "items": [
+        "You are an NWT resident under the program's rules.",
+        "You are a citizen, permanent resident or protected person.",
+        "You are in an approved post-secondary program.",
+        "You do not get student aid from another government."
+      ]
+    },
+    "applyText": "Read about Student Financial Assistance.",
+    "applyUrl": "https://www.ece.gov.nt.ca/en/services/student-financial-assistance",
+    "source": "https://www.ece.gov.nt.ca/en/services/student-financial-assistance",
+    "detail": {
+      "aboutList": {
+        "lead": "There are two grants:",
+        "items": [
+          "Up to $4,000 per academic year for tuition, books, travel and a place to stay.",
+          "Up to $20,000 per academic year for costs such as a tutor, interpreter or special equipment."
+        ]
+      },
+      "steps": [
+        "Fill out the Student Financial Assistance application.",
+        "Fill out Form G, the disability assessment form.",
+        "Email nwtsfa@gov.nt.ca."
+      ],
+      "documents": [
+        "Form G, Disability Assessment Form",
+        "Form H, for services and equipment"
+      ],
+      "tips": [
+        "A 40% course load can count as full time if you have a permanent, persistent or prolonged disability.",
+        "Apply by June 30 for programs that start in August or September.",
+        "Apply by October 31 for programs that start in December or January."
+      ]
+    }
+  },
+  {
+    "id": "nu-income-assistance",
+    "name": "Income Assistance",
+    "level": "Nunavut",
+    "category": "Income support",
+    "amount": "Depends on a monthly check of your needs and income",
+    "summary": "Last-resort help with basic needs when you cannot provide for yourself, including because of a disability.",
+    "note": "You must apply for other programs first.",
+    "requires": [
+      "nu",
+      "age18plus",
+      "nuIncomeAssistanceRoute"
+    ],
+    "eligibility": {
+      "mode": "all",
+      "items": [
+        "You live in Nunavut and are 18 or older.",
+        "You are in financial need.",
+        "You have applied for other programs you may be entitled to.",
+        "You file your taxes every year."
+      ]
+    },
+    "applyText": "Read about Income Assistance.",
+    "applyUrl": "https://www.gov.nu.ca/en/social-supports/income-assistance-program",
+    "source": "https://www.gov.nu.ca/en/social-supports/income-assistance-program",
+    "detail": {
+      "about": "A worker checks your finances each month. Most people must agree to an activity such as training or work. People with a disability, or over 60, do not have to.",
+      "steps": [
+        "Contact your community Income Assistance Worker for an appointment.",
+        "Bring your papers to the first meeting."
+      ],
+      "documents": [
+        "Birth certificates for all family members",
+        "Social insurance numbers",
+        "Health care plan numbers"
+      ],
+      "tips": [
+        "South Qikiqtani: 867-975-6580. North Qikiqtani: 867-473-2607.",
+        "Kivalliq: 867-645-5040. Kitikmeot: 867-983-4032."
+      ]
+    }
+  },
+  {
+    "id": "nu-senior-supplementary-benefit",
+    "name": "Senior Citizen Supplementary Benefit",
+    "level": "Nunavut",
+    "category": "Income support",
+    "amount": "$300 a month",
+    "summary": "Extra monthly money for Nunavut seniors with a low income.",
+    "note": "You do not apply separately. It comes with your Old Age Security.",
+    "requires": [
+      "nu",
+      "age60plus",
+      "nuSeniorSupplementaryBenefitRoute"
+    ],
+    "eligibility": {
+      "mode": "all",
+      "items": [
+        "You are 60 or older and live in Nunavut.",
+        "You get the Guaranteed Income Supplement or the Spouse's Allowance."
+      ]
+    },
+    "applyText": "Read about the benefit.",
+    "applyUrl": "https://www.gov.nu.ca/en/social-supports/senior-citizen-supplementary-benefit-scsb",
+    "source": "https://www.gov.nu.ca/en/social-supports/senior-citizen-supplementary-benefit-scsb",
+    "detail": {
+      "about": "The benefit is added to your monthly Old Age Security payment.",
+      "steps": [
+        "Apply for the federal Guaranteed Income Supplement or the Allowance.",
+        "File your taxes every year."
+      ],
+      "tips": [
+        "Ask a support worker or government liaison officer if you need help reaching Service Canada."
+      ]
+    }
+  },
+  {
+    "id": "nu-senior-fuel-subsidy",
+    "name": "Senior Fuel Subsidy",
+    "level": "Nunavut",
+    "category": "Money",
+    "amount": "Heating fuel paid back, up to 4,000 litres",
+    "summary": "Pays back heating fuel costs for seniors who own and live in their homes.",
+    "note": "You must apply each year.",
+    "requires": [
+      "nu",
+      "age60plus",
+      "nuSeniorFuelSubsidyRoute"
+    ],
+    "eligibility": {
+      "mode": "all",
+      "items": [
+        "You live in Nunavut permanently and are 60 or older.",
+        "You own and live in the home.",
+        "You do not get social assistance.",
+        "Net income up to $100,000 may get the full subsidy."
+      ]
+    },
+    "applyText": "Read about the fuel subsidy.",
+    "applyUrl": "https://www.gov.nu.ca/en/social-supports/seniors-fuel-subsidy",
+    "source": "https://www.gov.nu.ca/en/social-supports/seniors-fuel-subsidy",
+    "detail": {
+      "about": "Your income is checked to see if it is within the limit. Your local Income Assistance Worker helps you apply.",
+      "steps": [
+        "Contact your local Income Assistance Worker.",
+        "Fill out the application and the statement and authorization form."
+      ],
+      "documents": [
+        "Birth certificate and social insurance number for each owner",
+        "Proof that you own the home",
+        "Last year's Notice of Assessment for each owner"
+      ],
+      "tips": [
+        "Kivalliq: 1-800-953-8516. Qikiqtani: 1-800-567-1514. Kitikmeot: 1-800-661-0845."
+      ]
+    }
+  },
+  {
+    "id": "nu-child-benefit",
+    "name": "Nunavut Child Benefit",
+    "level": "Nunavut",
+    "category": "Money (for parents)",
+    "amount": "$348 a year for each child",
+    "summary": "Money for Nunavut families with a low income and children under 18.",
+    "note": "You do not apply separately. It comes with the federal child benefit.",
+    "requires": [
+      "nu",
+      "nuChildBenefitRoute"
+    ],
+    "eligibility": {
+      "mode": "all",
+      "items": [
+        "Your child is under 18 and lives with you.",
+        "Family net income is $22,065 or less.",
+        "You file your taxes every year."
+      ]
+    },
+    "applyText": "Read about the child benefit.",
+    "applyUrl": "https://www.gov.nu.ca/en/social-supports/nunavut-child-benefit-nucb",
+    "source": "https://www.gov.nu.ca/en/social-supports/nunavut-child-benefit-nucb",
+    "detail": {
+      "about": "Working families can get an extra amount, the Territorial Worker's Supplement. It is up to $290 a year for the first child and $79 for the second. You need at least $3,955 of earned income in the previous year.",
+      "steps": [
+        "File your taxes every year."
+      ],
+      "tips": [
+        "The Canada Revenue Agency pays it together with the federal child benefit."
+      ]
+    }
+  },
+  {
+    "id": "nu-extended-health-benefits",
+    "name": "Extended Health Benefits",
+    "level": "Nunavut",
+    "category": "Health",
+    "amount": "Help with health costs the Nunavut Health Care Plan does not cover",
+    "summary": "Extra health coverage for some Nunavut residents.",
+    "note": "Contact the office to ask what is covered.",
+    "requires": [
+      "nu",
+      "nuExtendedHealthBenefitsRoute"
+    ],
+    "eligibility": {
+      "mode": "all",
+      "items": [
+        "You have a valid Nunavut Health Care Card.",
+        "You are a non-Indigenous resident with a listed condition, or a non-Indigenous resident aged 65 or older. Or you are any resident who has used up other insurance or has no medical travel benefits."
+      ]
+    },
+    "applyText": "Read about Extended Health Benefits.",
+    "applyUrl": "https://www.gov.nu.ca/en/health/extended-health-benefits",
+    "source": "https://www.gov.nu.ca/en/health/extended-health-benefits",
+    "detail": {
+      "about": "You cannot get it if you chose not to join another plan, or if another plan already covers these benefits. Inuit and First Nations people can check Non-Insured Health Benefits first.",
+      "steps": [
+        "Phone 1-800-661-0833 or email ehb@gov.nu.ca."
+      ],
+      "documents": [
+        "Nunavut Health Care Card"
+      ]
+    }
+  },
+  {
+    "id": "nu-medical-travel",
+    "name": "Medical Travel for Non-Inuit Nunavummiut",
+    "level": "Nunavut",
+    "category": "Health",
+    "amount": "Airfare paid, less $250 per round trip",
+    "summary": "Helps pay for flights when you must leave your community for medical care.",
+    "note": "Inuit use a different plan. See the page for Nunavut Inuit on the same site.",
+    "requires": [
+      "nu",
+      "nuMedicalTravelRoute"
+    ],
+    "eligibility": {
+      "mode": "all",
+      "items": [
+        "A doctor or nurse sends you out for treatment.",
+        "You are covered by the Nunavut Health Care Plan."
+      ]
+    },
+    "applyText": "Read about medical travel.",
+    "applyUrl": "https://www.gov.nu.ca/en/health/medical-travel-non-inuit-nunavummiut",
+    "source": "https://www.gov.nu.ca/en/health/medical-travel-non-inuit-nunavummiut",
+    "detail": {
+      "about": "The Nunavut Health Care Plan pays the airfare to the nearest centre with treatment, less $250 per round trip. Extended Health Benefits may cover more if you are eligible.",
+      "steps": [
+        "Your doctor or nurse sets up the appointment outside your community.",
+        "Ask which plan covers your trip before you go."
+      ],
+      "documents": [
+        "Nunavut Health Care Card"
+      ]
+    }
+  },
+  {
+    "id": "nu-home-care",
+    "name": "Home and Community Care",
+    "level": "Nunavut",
+    "category": "Home support",
+    "amount": "Care at home based on your needs",
+    "summary": "Health care and support at home when you are ill or have a disability.",
+    "note": "You can ask for it yourself. You do not need a referral from a health professional.",
+    "requires": [
+      "nu",
+      "nuHomeCareRoute"
+    ],
+    "eligibility": {
+      "mode": "all",
+      "items": [
+        "You are enrolled in the Nunavut Health Care Plan.",
+        "An assessment shows what support you need."
+      ]
+    },
+    "applyText": "Read about home care.",
+    "applyUrl": "https://www.gov.nu.ca/en/health/home-community-and-continuing-care",
+    "source": "https://www.gov.nu.ca/en/health/home-community-and-continuing-care",
+    "detail": {
+      "about": "The program brings health care and support into your home, and includes your family in your care.",
+      "steps": [
+        "Ask at your community health centre or local home care office.",
+        "A health professional assesses what you need."
+      ]
+    }
+  },
+  {
+    "id": "nu-elders-housing",
+    "name": "Elders Housing Program",
+    "level": "Nunavut",
+    "category": "Home",
+    "amount": "Up to $5,000 a year for upkeep, and up to $30,000 once for repairs",
+    "summary": "Helps Elders and people with disabilities look after their homes and make them easier to live in.",
+    "note": "There is no income limit, but the amount of help depends on income.",
+    "requires": [
+      "nu",
+      "nuEldersHousingRoute"
+    ],
+    "eligibility": {
+      "mode": "all",
+      "items": [
+        "You are a resident of Nunavut.",
+        "You or a co-applicant is 60 or older, or gets a disability benefit.",
+        "You own the home and it is your main home."
+      ]
+    },
+    "applyText": "Read about the program.",
+    "applyUrl": "https://www.nunavuthousing.ca/programs/homeownership",
+    "source": "https://www.nunavuthousing.ca/programs/homeownership",
+    "detail": {
+      "aboutList": {
+        "lead": "It can help with:",
+        "items": [
+          "Yearly upkeep, such as heating, plumbing and water systems.",
+          "Checks and repairs of ramps, grab bars and other equipment for people with disabilities.",
+          "Repairs that help you stay in your home.",
+          "One-on-one advice about your housing choices."
+        ]
+      },
+      "steps": [
+        "Read the program guide on the official page.",
+        "Fill out the Repair Program application.",
+        "Phone 844-413-9355 or email homeownership@nunavuthousing.ca."
+      ],
+      "documents": [
+        "Repair Program application"
+      ],
+      "tips": [
+        "You can also use the Home Renovation Program."
+      ]
+    }
+  },
+  {
+    "id": "nu-home-renovation",
+    "name": "Home Renovation Program",
+    "level": "Nunavut",
+    "category": "Home",
+    "amount": "Forgivable loan up to $100,000, or half your costs back up to $20,000",
+    "summary": "Helps Nunavut homeowners pay for major repairs and changes to their homes.",
+    "note": "The loan is forgiven over ten years if you stay in the home.",
+    "requires": [
+      "nu",
+      "nuHomeRenovationRoute"
+    ],
+    "eligibility": {
+      "mode": "all",
+      "items": [
+        "You live in Nunavut, and you own and live in the home.",
+        "For the loan, income must be below the program's limit."
+      ]
+    },
+    "applyText": "Read about the program.",
+    "applyUrl": "https://www.nunavuthousing.ca/programs/homeownership",
+    "source": "https://www.nunavuthousing.ca/programs/homeownership",
+    "detail": {
+      "about": "The loan amount depends on income. Above the income limit, only the rebate is available. The rebate pays 50% of eligible costs after the work is done, up to $20,000.",
+      "steps": [
+        "Read the program guide on the official page.",
+        "Fill out the Repair Program application.",
+        "Phone 844-413-9355 or email homeownership@nunavuthousing.ca."
+      ],
+      "documents": [
+        "Repair Program application"
+      ],
+      "tips": [
+        "You can also use the Emergency Repair Program."
+      ]
+    }
+  },
+  {
+    "id": "nu-emergency-repair",
+    "name": "Emergency Repair Program",
+    "level": "Nunavut",
+    "category": "Home",
+    "amount": "Grant up to $15,000",
+    "summary": "Pays for urgent home repairs that affect your health or safety.",
+    "note": "Repairs must cost at least $1,000. Money is limited.",
+    "requires": [
+      "nu",
+      "nuEmergencyRepairRoute"
+    ],
+    "eligibility": {
+      "mode": "all",
+      "items": [
+        "You live in Nunavut, and you own and live in the home.",
+        "The repair is urgent for health or safety.",
+        "Your income is below the program's limit."
+      ]
+    },
+    "applyText": "Read about the program.",
+    "applyUrl": "https://www.nunavuthousing.ca/programs/homeownership",
+    "source": "https://www.nunavuthousing.ca/programs/homeownership",
+    "detail": {
+      "about": "Housing staff look at the home before and after the repair.",
+      "steps": [
+        "Phone 844-413-9355 or email homeownership@nunavuthousing.ca.",
+        "Fill out the Repair Program application."
+      ],
+      "documents": [
+        "Repair Program application"
+      ],
+      "tips": [
+        "You can use it along with the Home Renovation Program."
+      ]
+    }
+  },
+  {
+    "id": "nu-housing-benefit",
+    "name": "Canada-Nunavut Housing Benefit",
+    "level": "Nunavut",
+    "category": "Housing",
+    "amount": "Rent help based on your situation",
+    "summary": "Temporary rent help for people in private rentals who are in crisis or leaving a shelter.",
+    "note": "You need a referral. Priority goes to Family Services and shelter workers.",
+    "requires": [
+      "nu",
+      "nuHousingBenefitRoute"
+    ],
+    "eligibility": {
+      "mode": "all",
+      "items": [
+        "You are a resident of Nunavut.",
+        "You live in, or want to live in, a private rental and get no other housing help.",
+        "Rent is more than 24% of household income."
+      ]
+    },
+    "applyText": "Read about the housing benefit.",
+    "applyUrl": "https://www.gov.nu.ca/en/social-supports/homelessness-initiatives-canada-nunavut-housing-benefit",
+    "source": "https://www.gov.nu.ca/en/social-supports/homelessness-initiatives-canada-nunavut-housing-benefit",
+    "detail": {
+      "about": "It supports people in crisis, people leaving a shelter and youth leaving care. The program runs until 2028.",
+      "steps": [
+        "Ask a social worker, Income Assistance staff, a shelter or the housing corporation for a referral.",
+        "Or phone the coordinator at 1-867-975-5261 or email CNHB@gov.nu.ca."
+      ],
+      "tips": [
+        "The page lists no age rule. Young people leaving care can ask."
+      ]
+    }
+  },
+  {
+    "id": "nu-student-disability-grant",
+    "name": "FANS Disability Grant",
+    "level": "Nunavut",
+    "category": "Education",
+    "amount": "Up to $20,000",
+    "summary": "Extra school money for Nunavut students with a disability.",
+    "note": "You can ask for it at any time in the school year.",
+    "requires": [
+      "nu",
+      "nuStudentDisabilityGrantRoute"
+    ],
+    "eligibility": {
+      "mode": "all",
+      "items": [
+        "You are approved for Financial Assistance for Nunavut Students.",
+        "Your form and papers support the disability grant."
+      ]
+    },
+    "applyText": "Read about Nunavut student aid.",
+    "applyUrl": "https://www.gov.nu.ca/en/education-and-schools/financial-assistance-nunavut-students-fans",
+    "source": "https://www.gov.nu.ca/en/education-and-schools/financial-assistance-nunavut-students-fans",
+    "detail": {
+      "about": "Nunavut has its own student aid instead of the Canada Student Grants. Non-Inuit students with a permanent disability can also get half of tuition and books as a grant and half as a loan.",
+      "steps": [
+        "Apply to Financial Assistance for Nunavut Students. You can apply before a school accepts you.",
+        "Apply for the disability grant.",
+        "Phone 1-877-860-0680 or email fans@gov.nu.ca for help."
+      ],
+      "documents": [
+        "Disability grant form and supporting papers"
+      ],
+      "tips": [
+        "Apply again every school year."
+      ]
+    }
+  },
 ];
 
 /* Time-limited programs: one plain status line, shown as a badge on result
@@ -31277,6 +32921,46 @@ const BENEFIT_STATUS = {
 };
 
 const BENEFIT_VERIFIED = {
+  "yt-social-assistance": "2027-01", // official page read 2027-01-01 (research/2027-01-territories)
+  "yt-supplementary-allowance": "2027-01", // official page read 2027-01-01 (research/2027-01-territories)
+  "yt-seniors-income-supplement": "2027-01", // official page read 2027-01-01 (research/2027-01-territories)
+  "yt-pioneer-utility-grant": "2027-01", // official page read 2027-01-01 (research/2027-01-territories)
+  "yt-chronic-disease-disability": "2027-01", // official page read 2027-01-01 (research/2027-01-territories)
+  "yt-seniors-pharmacare": "2027-01", // official page read 2027-01-01 (research/2027-01-territories)
+  "yt-dental-program": "2027-01", // official page read 2027-01-01 (research/2027-01-territories)
+  "yt-medical-travel": "2027-01", // official page read 2027-01-01 (research/2027-01-territories)
+  "yt-childrens-disability-services": "2027-01", // official page read 2027-01-01 (research/2027-01-territories)
+  "yt-adult-disability-services": "2027-01", // official page read 2027-01-01 (research/2027-01-territories)
+  "yt-home-care": "2027-01", // official page read 2027-01-01 (research/2027-01-territories)
+  "yt-home-repair": "2027-01", // official page read 2027-01-01 (research/2027-01-territories)
+  "yt-hearing-services": "2027-01", // official page read 2027-01-01 (research/2027-01-territories)
+  "nt-income-assistance-disability": "2027-01", // official page read 2027-01-01 (research/2027-01-territories)
+  "nt-income-assistance": "2027-01", // official page read 2027-01-01 (research/2027-01-territories)
+  "nt-senior-supplementary-benefit": "2027-01", // official page read 2027-01-01 (research/2027-01-territories)
+  "nt-senior-home-heating": "2027-01", // official page read 2027-01-01 (research/2027-01-territories)
+  "nt-child-benefit": "2027-01", // official page read 2027-01-01 (research/2027-01-territories)
+  "nt-extended-health-benefits": "2027-01", // official page read 2027-01-01 (research/2027-01-territories)
+  "nt-medical-travel": "2027-01", // official page read 2027-01-01 (research/2027-01-territories)
+  "nt-home-care": "2027-01", // official page read 2027-01-01 (research/2027-01-territories)
+  "nt-mobility-modifications": "2027-01", // official page read 2027-01-01 (research/2027-01-territories)
+  "nt-seniors-home-repair": "2027-01", // official page read 2027-01-01 (research/2027-01-territories)
+  "nt-seniors-aging-in-place": "2027-01", // official page read 2027-01-01 (research/2027-01-territories)
+  "nt-property-tax-relief": "2027-01", // official page read 2027-01-01 (research/2027-01-territories)
+  "nt-public-housing": "2027-01", // official page read 2027-01-01 (research/2027-01-territories)
+  "nt-housing-benefit": "2027-01", // official page read 2027-01-01 (research/2027-01-territories)
+  "nt-student-disability-grants": "2027-01", // official page read 2027-01-01 (research/2027-01-territories)
+  "nu-income-assistance": "2027-01", // official page read 2027-01-01 (research/2027-01-territories)
+  "nu-senior-supplementary-benefit": "2027-01", // official page read 2027-01-01 (research/2027-01-territories)
+  "nu-senior-fuel-subsidy": "2027-01", // official page read 2027-01-01 (research/2027-01-territories)
+  "nu-child-benefit": "2027-01", // official page read 2027-01-01 (research/2027-01-territories)
+  "nu-extended-health-benefits": "2027-01", // official page read 2027-01-01 (research/2027-01-territories)
+  "nu-medical-travel": "2027-01", // official page read 2027-01-01 (research/2027-01-territories)
+  "nu-home-care": "2027-01", // official page read 2027-01-01 (research/2027-01-territories)
+  "nu-elders-housing": "2027-01", // official page read 2027-01-01 (research/2027-01-territories)
+  "nu-home-renovation": "2027-01", // official page read 2027-01-01 (research/2027-01-territories)
+  "nu-emergency-repair": "2027-01", // official page read 2027-01-01 (research/2027-01-territories)
+  "nu-housing-benefit": "2027-01", // official page read 2027-01-01 (research/2027-01-territories)
+  "nu-student-disability-grant": "2027-01", // official page read 2027-01-01 (research/2027-01-territories)
   "ei-sickness": "2027-01",
   "ei-caregiving": "2027-01",
   "oas-gis": "2027-01",

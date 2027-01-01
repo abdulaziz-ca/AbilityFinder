@@ -4,8 +4,8 @@ const fs = require("node:fs");
 const path = require("node:path");
 const vm = require("node:vm");
 const ROOT = path.join(__dirname, "..");
-const PACKS = ["AB", "BC", "ON", "SK", "MB", "NB", "NS", "PE", "NL", "QC"];
-const NAMES = ["Alberta", "British Columbia", "Ontario", "Saskatchewan", "Manitoba", "New Brunswick", "Nova Scotia", "Prince Edward Island", "Newfoundland and Labrador", "Quebec"];
+const PACKS = ["AB", "BC", "ON", "SK", "MB", "NB", "NS", "PE", "NL", "QC", "YT", "NT", "NU"];
+const NAMES = ["Alberta", "British Columbia", "Ontario", "Saskatchewan", "Manitoba", "New Brunswick", "Nova Scotia", "Prince Edward Island", "Newfoundland and Labrador", "Quebec", "Yukon", "Northwest Territories", "Nunavut"];
 const read = name => fs.readFileSync(path.join(ROOT, "public", name), "utf8");
 // Keep executable fields (URLs chosen from answers) as code, never JSON strings.
 function serialize(value) {
@@ -36,7 +36,7 @@ function generate() {
   const { BENEFITS, CITIES_BY_PROVINCE, ON_REGIONS } = ctx.catalogue;
   const packs = Object.fromEntries(PACKS.map(p => [p, []]));
   const index = BENEFITS.map(b => {
-    const owners = ["Federal", "Your community"].includes(b.level) ? [] : PACKS.filter((p, i) => b.level === NAMES[i] || CITIES_BY_PROVINCE[p].includes(b.level) || (p === "BC" && b.level === "Metro Vancouver") || (p === "ON" && ON_REGIONS.includes(b.level)) || (p === "AB" && b.level === "Spruce Grove area"));
+    const owners = ["Federal", "Your community"].includes(b.level) ? [] : PACKS.filter((p, i) => b.level === NAMES[i] || (CITIES_BY_PROVINCE[p] || []).includes(b.level) || (p === "BC" && b.level === "Metro Vancouver") || (p === "ON" && ON_REGIONS.includes(b.level)) || (p === "AB" && b.level === "Spruce Grove area"));
     if (!["Federal", "Your community"].includes(b.level) && !owners.length) throw new Error(`No pack for ${b.id}: ${b.level}`);
     for (const p of owners) packs[p].push(b);
     // The category lets the landing page count programs by topic without loading every pack.
