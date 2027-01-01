@@ -46,7 +46,8 @@ for (const leave of ["back", "reload"]) {
     await page.evaluate(() => applyWizardSelection(STEPS.find((s) => s.key === "disabilities"), "learning"));
     if (leave === "back") await page.goBack();
     else {
-      await page.reload();
+      // Playwright's own reload opens a new history entry in Firefox; a person's does not.
+      await Promise.all([page.waitForEvent("load"), page.evaluate(() => { location.reload(); })]);
       await expect(page.locator("#back")).toHaveText("Cancel");
       await page.locator("#back").click();
     }
