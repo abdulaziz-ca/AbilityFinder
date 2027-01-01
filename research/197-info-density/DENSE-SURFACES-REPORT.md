@@ -6,8 +6,8 @@ Bullet surfaces (gate.unmet, eligibility.note, detail.aboutList.items) are flagg
 |---|---:|---:|---|---:|
 | gate.unmet | 815 | 113 | cwbEligibility.unmet | 626 |
 | eligibility.note | 464 | 44 | surrey-leisure-access.eligibility.note | 684 |
-| detail.about | 167 | 95 | dtc.detail.about | 1697 |
-| detail.aboutList.items | 1921 | 129 | dtc.detail.aboutList.items[1] | 636 |
+| detail.about | 166 | 95 | dtc.detail.about | 1697 |
+| detail.aboutList.items | 1923 | 131 | dtc.detail.aboutList.items[1] | 636 |
 | summary | 623 | 26 | bc-clbc.summary | 377 |
 | note | 623 | 65 | surrey-leisure-access.note | 690 |
 
@@ -428,6 +428,7 @@ Bullet surfaces (gate.unmet, eligibility.note, detail.aboutList.items) are flagg
 - **detail.aboutList.items** — `bc-raha.detail.aboutList.items[0]` (142 chars, 1 sentences): The lifetime maximum is $20,000 per household, and individual adaptations have their own caps set out in BC Housing's Maximum Rebate Schedule.
 - **detail.aboutList.items** — `ontario-autism-program.detail.aboutList.items[3]` (142 chars, 1 sentences): There are also core clinical services, an entry to school program for children starting kindergarten or Grade 1, and urgent response services.
 - **detail.aboutList.items** — `ssah.detail.aboutList.items[1]` (142 chars, 1 sentences): Support for the child's growth and development — building a skill, joining family and social activities, fitness, and planning for the future.
+- **detail.aboutList.items** — `nu-home-renovation.detail.aboutList.items[1]` (141 chars, 2 sentences): Rebate: 50% of eligible costs after the work is done, up to $20,000 over your lifetime. Above the income limit, only the rebate is available.
 - **gate.unmet** — `yorkRecreationAge.unmet` (141 chars, 2 sentences): PLAY assists children ages four to 18 and single parents. Summer day camp is for ages four to 12, and youth overnight camp for ages 12 to 17.
 - **detail.aboutList.items** — `bc-additional-home-owner-grant.detail.aboutList.items[5]` (140 chars, 1 sentences): If your assessed value is above the threshold, a separate low income grant supplement may apply when adjusted net income is $32,000 or less.
 - **detail.aboutList.items** — `bc-pwd-designation.detail.aboutList.items[3]` (140 chars, 1 sentences): People determined as disabled by the Government of Canada and eligible for the CPP Disability Benefit or Post-Retirement Disability Benefit.
@@ -437,6 +438,7 @@ Bullet surfaces (gate.unmet, eligibility.note, detail.aboutList.items) are flagg
 - **detail.aboutList.items** — `bc-medical-transportation.detail.aboutList.items[2]` (138 chars, 1 sentences): Costs may only be considered when accompanying a child under 19 or an adult incapable of travelling alone due to verified medical reasons.
 - **detail.aboutList.items** — `bc-pharmacare-plan-p.detail.aboutList.items[1]` (137 chars, 1 sentences): Medications are only part of it — eligible patients can also receive medical supplies and equipment through their local health authority.
 - **gate.unmet** — `disabilityMedicalExpensesPaid.unmet` (137 chars, 1 sentences): This is claimed on your tax return for money you have already spent, so it applies once you have paid the expenses and have the receipts.
+- **detail.aboutList.items** — `nu-home-renovation.detail.aboutList.items[0]` (137 chars, 3 sentences): Forgivable loan: the amount depends on your income. Nothing is forgiven in the first 5 years. Then 20% is forgiven each year for 5 years.
 - **detail.aboutList.items** — `waterloo-ontario-renovates.detail.aboutList.items[1]` (137 chars, 1 sentences): Up to and including $25,000 must be secured by a promissory note; if funding exceeds $25,000, a mortgage registered on title is required.
 - **detail.aboutList.items** — `bc-workbc-employment-services.detail.aboutList.items[1]` (136 chars, 1 sentences): Funding support for training and employment-related disability supports may be available, typically for clients with an employment plan.
 - **gate.unmet** — `excisePermanentMobilityCertified.unmet` (136 chars, 1 sentences): A qualified medical practitioner must certify that you have a permanent mobility impairment and cannot safely use public transportation.

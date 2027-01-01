@@ -259,7 +259,7 @@ const BENEFIT_VALUES = {
   "nt-senior-supplementary-benefit": { kind: "grant", note: "Extra monthly money for NWT seniors with a low income." },
   "nt-senior-home-heating": { kind: "grant", note: "Helps NWT seniors with a low or modest income pay to heat their homes." },
   "nt-child-benefit": { kind: "grant", note: "Monthly money for NWT families with a low or modest income." },
-  "nt-extended-health-benefits": { kind: "coverage", note: "A public plan for NWT residents who have no other health benefits." },
+  "nt-extended-health-benefits": { kind: "coverage", note: "A public plan for NWT health costs your other coverage does not pay." },
   "nt-medical-travel": { kind: "coverage", note: "Helps when you must leave your community for insured medical care." },
   "nt-home-care": { kind: "access", note: "Nursing, personal care, equipment loans and respite so you can stay at home." },
   "nt-mobility-modifications": { kind: "grant", note: "Money to make your home accessible for a person with a disability." },
@@ -267,7 +267,7 @@ const BENEFIT_VALUES = {
   "nt-seniors-aging-in-place": { kind: "grant", note: "Money for small repairs, grab bars and lower energy costs for homeowners aged 60 or older." },
   "nt-property-tax-relief": { kind: "grant", note: "Lowers or removes property tax for seniors and people with a disability." },
   "nt-public-housing": { kind: "access", note: "Homes with rent based on household income, in 31 NWT communities." },
-  "nt-housing-benefit": { kind: "grant", note: "Helps renters who pay more than 30% of their income for rent and utilities." },
+  "nt-housing-benefit": { kind: "grant", note: "Helps renters who pay more than 30% of their income before tax for rent and utilities." },
   "nt-student-disability-grants": { kind: "grant", note: "Extra school money for NWT students with a disability." },
   "nu-income-assistance": { kind: "grant", note: "Last-resort help with basic needs when you cannot provide for yourself, including because of a disability." },
   "nu-senior-supplementary-benefit": { kind: "grant", note: "Extra monthly money for Nunavut seniors with a low income." },
@@ -31292,8 +31292,7 @@ const BENEFITS = [
       "mode": "all",
       "items": [
         "You are a Yukon resident.",
-        "You are 65 or older and get Old Age Security and the Guaranteed Income Supplement in Yukon.",
-        "People aged 60 to 64 who get the federal Allowance should ask. The page also names the Spouse's and Survivor's Allowance."
+        "You are 65 or older and get Old Age Security and the Guaranteed Income Supplement in Yukon. Or you are 60 to 64 and get the federal Allowance: check with the program."
       ]
     },
     "applyText": "Read about the supplement.",
@@ -31307,7 +31306,8 @@ const BENEFITS = [
       ],
       "tips": [
         "Update your address, bank and marriage status to avoid delays.",
-        "Questions: ysis@yukon.ca or 867-667-5674."
+        "Questions: ysis@yukon.ca or 867-667-5674.",
+        "The page also names the Spouse's and Survivor's Allowance."
       ]
     }
   },
@@ -31957,8 +31957,8 @@ const BENEFITS = [
       "mode": "all",
       "items": [
         "You are an NWT resident aged 60 or older.",
-        "You own and live in your home, or you rent and heat is not part of the rent.",
-        "Household income is $90,000 or less.",
+        "You own the home and it is your main home. Or you rent a self-contained unit and heat is not part of the rent.",
+        "Household income is $90,000 or less, the way the program counts it.",
         "You do not get Income Assistance."
       ]
     },
@@ -31984,6 +31984,8 @@ const BENEFITS = [
         "Proof that you own or rent your home"
       ],
       "tips": [
+        "You must apply each year.",
+        "The program takes the subsidy and any CPP disability benefit off your net income before it checks the limit.",
         "Money you do not use one month can carry over to the next.",
         "You pay any heating costs above the subsidy."
       ]
@@ -32029,7 +32031,7 @@ const BENEFITS = [
     "level": "Northwest Territories",
     "category": "Health",
     "amount": "Help with medical needs the NWT Health Care Plan does not cover",
-    "summary": "A public plan for NWT residents who have no other health benefits.",
+    "summary": "A public plan for NWT health costs your other coverage does not pay.",
     "note": "Apply before you need medical travel.",
     "requires": [
       "nt",
@@ -32047,7 +32049,7 @@ const BENEFITS = [
     "applyUrl": "https://gnwt.ca/health-and-wellness/health-care-card-and-benefits/extended-health-benefits/apply-or-renew-extended-health-benefits",
     "source": "https://gnwt.ca/health-and-wellness/health-care-card-and-benefits/extended-health-benefits/apply-or-renew-extended-health-benefits",
     "detail": {
-      "about": "The plan helps with medical needs that the NWT Health Care Plan does not cover. You may need it to get help with medical travel. What is covered depends on your income and age.",
+      "about": "If you have another plan, use it first. This plan may pay eligible costs that are left, up to its limits. You may need it to get help with medical travel. What is covered depends on your income and age.",
       "steps": [
         "Fill out the form. There is a separate form for people 60 and older.",
         "Email it to healthcarecard@gov.nt.ca, mail it, or fax it to 1-867-777-3197."
@@ -32115,7 +32117,9 @@ const BENEFITS = [
     "eligibility": {
       "mode": "all",
       "items": [
-        "You need nursing care or help with daily activities because of age, disability, injury or illness."
+        "You have a valid NWT Health Care Card.",
+        "You need nursing care or help with daily activities because of age, disability, injury or illness.",
+        "Home Care assessed you and found it is the best way to meet your needs."
       ]
     },
     "applyText": "Read about home care.",
@@ -32152,6 +32156,7 @@ const BENEFITS = [
       "mode": "all",
       "items": [
         "You own the home, and you or a household member has a disability.",
+        "You are over 19 years old.",
         "You have lived in the NWT for three years and in your home for over a year.",
         "Your home is within municipal boundaries, with power, water, heat and working sewage.",
         "Household income is within the limit for your community."
@@ -32264,8 +32269,8 @@ const BENEFITS = [
       "mode": "all",
       "items": [
         "You own the home, alone or with others.",
-        "You are 65 or older by December 31. Or you get a pension or allowance for a disability the program accepts.",
-        "Without that pension, you can send a medical certificate that shows a severe or prolonged disability."
+        "You are 65 or older by December 31, or you have a disability.",
+        "For the disability path, you get a pension or allowance the program accepts, or you send a medical certificate. It must show a severe or prolonged disability, and its nature and extent."
       ]
     },
     "applyText": "Read about property tax relief.",
@@ -32285,7 +32290,7 @@ const BENEFITS = [
       ],
       "documents": [
         "Application and declaration form",
-        "Medical certificate, if you do not get a listed disability pension"
+        "Medical certificate, if you apply because of a disability and do not get a listed pension or allowance"
       ]
     }
   },
@@ -32331,7 +32336,7 @@ const BENEFITS = [
     "level": "Northwest Territories",
     "category": "Housing",
     "amount": "Up to $800 a month",
-    "summary": "Helps renters who pay more than 30% of their income for rent and utilities.",
+    "summary": "Helps renters who pay more than 30% of their income before tax for rent and utilities.",
     "note": "It depends on federal money being available.",
     "requires": [
       "nt",
@@ -32344,8 +32349,8 @@ const BENEFITS = [
         "You are a citizen or permanent resident aged 19 or older.",
         "You have lived in the NWT for 12 months.",
         "Household income is below the limit for your community.",
-        "You rent from an approved landlord and get no other housing help.",
-        "You pay more than 30% of your income for rent and utilities, and you file taxes."
+        "You do not own a home. You rent from an approved landlord and get no other housing help.",
+        "You pay more than 30% of your income before tax for rent and utilities, and you file taxes."
       ]
     },
     "applyText": "Read about the housing benefit.",
@@ -32365,7 +32370,8 @@ const BENEFITS = [
         "Proof of citizenship or permanent residence"
       ],
       "tips": [
-        "Applications are open all year."
+        "Applications are open all year.",
+        "Some places do not count, such as a room in the owner's home, staff housing and student housing."
       ]
     }
   },
@@ -32387,7 +32393,8 @@ const BENEFITS = [
         "You are an NWT resident under the program's rules.",
         "You are a citizen, permanent resident or protected person.",
         "You are in an approved post-secondary program.",
-        "You do not get student aid from another government."
+        "You do not get student aid from another government.",
+        "You have a disability that meets the rules on Form G."
       ]
     },
     "applyText": "Read about Student Financial Assistance.",
@@ -32403,7 +32410,7 @@ const BENEFITS = [
       },
       "steps": [
         "Fill out the Student Financial Assistance application.",
-        "Fill out Form G, the disability assessment form.",
+        "Fill out section 1 of Form G, the disability assessment form. Ask your health professional to fill out section 2.",
         "Email nwtsfa@gov.nt.ca."
       ],
       "documents": [
@@ -32413,7 +32420,8 @@ const BENEFITS = [
       "tips": [
         "A 40% course load can count as full time if you have a permanent, persistent or prolonged disability.",
         "Apply by June 30 for programs that start in August or September.",
-        "Apply by October 31 for programs that start in December or January."
+        "Apply by October 31 for programs that start in December or January.",
+        "For any other start month, apply one month before the program starts. Full-time students can apply late, but the money may not come by the start."
       ]
     }
   },
@@ -32625,7 +32633,7 @@ const BENEFITS = [
       "mode": "all",
       "items": [
         "You have a valid Nunavut Health Care Card.",
-        "You are a non-Indigenous resident with a listed condition, or a non-Indigenous resident aged 65 or older. Or you are any resident who has used up other insurance or has no medical travel benefits."
+        "You are a non-Indigenous resident with a listed condition, or a non-Indigenous resident aged 65 or older."
       ]
     },
     "applyText": "Read about Extended Health Benefits.",
@@ -32638,6 +32646,9 @@ const BENEFITS = [
       ],
       "documents": [
         "Nunavut Health Care Card"
+      ],
+      "tips": [
+        "If you used up other insurance, or your plan has no medical travel benefit, ask which costs this plan can pay."
       ]
     }
   },
@@ -32755,9 +32766,9 @@ const BENEFITS = [
     "name": "Home Renovation Program",
     "level": "Nunavut",
     "category": "Home",
-    "amount": "Forgivable loan up to $100,000, or half your costs back up to $20,000",
+    "amount": "Forgivable loan up to $100,000, or half your costs back up to $20,000 in your lifetime",
     "summary": "Helps Nunavut homeowners pay for major repairs and changes to their homes.",
-    "note": "The loan is forgiven over ten years if you stay in the home.",
+    "note": "For the rebate, send your papers within 60 days of finishing the work.",
     "requires": [
       "nu",
       "nuHomeRenovationRoute"
@@ -32765,7 +32776,9 @@ const BENEFITS = [
     "eligibility": {
       "mode": "all",
       "items": [
-        "You live in Nunavut, and you own and live in the home.",
+        "You are 19 or older and have lived in Nunavut for at least two years.",
+        "You own the home, or hold its land lease, and live in it.",
+        "The home is at least 5 years old, within municipal boundaries and connected to the power grid.",
         "For the loan, income must be below the program's limit."
       ]
     },
@@ -32773,16 +32786,25 @@ const BENEFITS = [
     "applyUrl": "https://www.nunavuthousing.ca/programs/homeownership",
     "source": "https://www.nunavuthousing.ca/programs/homeownership",
     "detail": {
-      "about": "The loan amount depends on income. Above the income limit, only the rebate is available. The rebate pays 50% of eligible costs after the work is done, up to $20,000.",
+      "aboutList": {
+        "lead": "There are two kinds of help:",
+        "items": [
+          "Forgivable loan: the amount depends on your income. Nothing is forgiven in the first 5 years. Then 20% is forgiven each year for 5 years.",
+          "Rebate: 50% of eligible costs after the work is done, up to $20,000 over your lifetime. Above the income limit, only the rebate is available."
+        ]
+      },
       "steps": [
         "Read the program guide on the official page.",
-        "Fill out the Repair Program application.",
+        "For the loan, apply before you start. For the rebate, apply within 60 days of finishing the work.",
         "Phone 844-413-9355 or email homeownership@nunavuthousing.ca."
       ],
       "documents": [
-        "Repair Program application"
+        "Repair Program application",
+        "For the rebate: receipts, paid invoices, proof the contract is complete and photos"
       ],
       "tips": [
+        "You must stay in the home and be in good standing with your bank and the Housing Corporation. If you move out, you must pay back what is left.",
+        "Rebate money is taken off any later loan from this program.",
         "You can also use the Emergency Repair Program."
       ]
     }
@@ -32794,7 +32816,7 @@ const BENEFITS = [
     "category": "Home",
     "amount": "Grant up to $15,000",
     "summary": "Pays for urgent home repairs that affect your health or safety.",
-    "note": "Repairs must cost at least $1,000. Money is limited.",
+    "note": "Apply before you start the work, or within 14 days of finishing it.",
     "requires": [
       "nu",
       "nuEmergencyRepairRoute"
@@ -32802,7 +32824,9 @@ const BENEFITS = [
     "eligibility": {
       "mode": "all",
       "items": [
-        "You live in Nunavut, and you own and live in the home.",
+        "You are 19 or older and have lived in Nunavut for at least two years.",
+        "You own the home, or hold its land lease, and live in it. Some Nunavut Housing clients with an occupancy agreement can apply too.",
+        "The home is within municipal boundaries and connected to the power grid.",
         "The repair is urgent for health or safety.",
         "Your income is below the program's limit."
       ]
@@ -32814,13 +32838,15 @@ const BENEFITS = [
       "about": "Housing staff look at the home before and after the repair.",
       "steps": [
         "Phone 844-413-9355 or email homeownership@nunavuthousing.ca.",
-        "Fill out the Repair Program application."
+        "Send the Repair Program application before the work starts, or within 14 days of finishing it."
       ],
       "documents": [
         "Repair Program application"
       ],
       "tips": [
-        "You can use it along with the Home Renovation Program."
+        "Repairs must cost at least $1,000. Money is limited.",
+        "You can use it along with the Home Renovation Program.",
+        "If you are refused, you can ask for a review. It goes to the Nunavut Housing Corporation Executive Committee. The guide gives no deadline, so ask right away."
       ]
     }
   },
@@ -32881,12 +32907,15 @@ const BENEFITS = [
     "applyUrl": "https://www.nunavuthousing.ca/programs/public-housing",
     "source": "https://www.nunavuthousing.ca/programs/public-housing",
     "detail": {
-      "about": "Rent uses the yearly income, before tax, of the one or two main tenants. It is $60 a month for income under $33,280, then 20%, 25% or 30% of income as income goes up.",
+      "about": "Rent uses the yearly income, before tax, of the one or two main tenants. The general scale is $60 a month for income under $33,280, then 20%, 25% or 30% of income as income goes up.",
       "steps": [
         "Contact the local housing organization in your community.",
         "Ask if you can apply and fill out their application."
       ],
       "tips": [
+        "Main tenants aged 60 or older pay only on income above a limit for their community.",
+        "Full-time students may pay no rent, and every unit has a maximum rent.",
+        "If your income drops for a long time, ask for lower rent right away.",
         "The public page does not list the age and residency rules. Ask the local housing organization."
       ]
     }

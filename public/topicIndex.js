@@ -137,6 +137,7 @@
     "nt-seniors-home-repair": "nt-housing",
     "nt-seniors-aging-in-place": "nt-housing",
     "nt-student-disability-grants": "nt-sfa",
+    "nt-senior-home-heating": "nt-heat",
     "nu-income-assistance": "nu-ia",
   };
 

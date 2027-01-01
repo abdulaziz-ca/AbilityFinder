@@ -61,8 +61,9 @@
     "nt-ia": { request: appeal, form: ["Form O, Application to Appeal", "formulaire O"] },
     "nt-ehb": { request: appeal, form: ["Extended Health Benefits Appeal Request Form", "formulaire de demande d’appel"] },
     "nt-travel": { request: appeal, form: ["Medical Travel Appeal Request Form", "formulaire de demande d’appel"] },
-    "nt-housing": { request: appeal, to: "The housing office that made the decision" },
-    "nt-sfa": { request: internal, form: ["Request for Appeal, Internal Review form", "formulaire de demande d’appel"] },
+    "nt-housing": { request: appeal, to: "Local Housing Organization or District Office that made the decision" },
+    "nt-sfa": { request: internal, form: ["Form C, Request for Appeal", "formulaire C"] },
+    "nt-heat": { request: appeal, to: "Registrar of Appeals, Education, Culture and Employment" },
     "nu-ia": { request: appeal, form: ["Income Assistance Appeal Form", "formulaire d’appel"] },
   };
   function options(route, lang) {
