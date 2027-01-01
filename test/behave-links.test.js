@@ -130,7 +130,7 @@ test("3: only the current pack is required; an old program's pack is set apart w
   assert.match(html, /data-pack-retry/);
   assert.match(html, /Nova Scotia/);
   assert.match(html, /still saved on this device/);
-  run('packRequests.set("NS", 1); render = () => {}; retryPacks()');
+  await run('packRequests.set("NS", 1); render = () => {}; retryPacks()');
   assert.equal(run('packRequests.has("NS") || packsSetAside.has("NS")'), false, "retry asks for the file again");
   assert.match(run('progress = { "' + row + '": "waiting" }; renderApplications()'), /data-pack-retry/);
   assert.doesNotMatch(run("renderApplications()"), new RegExp(t("apps.empty", "en").slice(0, 30)));

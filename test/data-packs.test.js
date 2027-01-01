@@ -61,6 +61,7 @@ test("ensurePacks shares in-flight requests, validates packs, retries errors and
   const loader = app.slice(app.indexOf("const DATA_PACKS ="), app.indexOf("const BC_ENABLED ="));
   const scripts = [];
   const ctx = vm.createContext({
+    setTimeout: () => 0, clearTimeout() {},
     document: {
       createElement: () => ({ remove() {} }),
       head: { appendChild: script => scripts.push(script) },

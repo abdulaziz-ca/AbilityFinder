@@ -13,21 +13,50 @@ const CATALOGUE_INDEX = typeof BENEFIT_INDEX !== "undefined"
   ? BENEFIT_INDEX : BENEFITS.map(b => [b.id, b.level, null, b.category || ""]);
 const catalogueById = new Map(CATALOGUE_INDEX.map(row => [row[0], row]));
 const packRequests = new Map();
-function loadDataScript(src) {
+const LOAD_LIMIT = 60000; // a download that never answers must end, so Try again can ask anew
+function addDataScript(src, integrity) {
   return new Promise((resolve, reject) => {
     const script = document.createElement("script");
+    const fail = () => { clearTimeout(timer); script.remove(); reject(new Error("Program data could not be downloaded. Please try again.")); };
+    const timer = setTimeout(fail, LOAD_LIMIT);
     script.src = src;
-    script.onload = () => resolve();
-    script.onerror = () => { script.remove(); reject(new Error("Program data could not be downloaded. Please try again.")); };
+    if (integrity) script.integrity = integrity;
+    script.onload = () => { clearTimeout(timer); resolve(); };
+    script.onerror = fail;
     document.head.appendChild(script);
   });
+}
+/* A tab left open across an update would otherwise run new data with old code. The browser
+   refuses a file whose bytes are not the ones this page was built with. A wrong copy may also
+   sit in the browser's cache, so it is asked for once more, past the cache. */
+function loadDataScript(src) {
+  const integrity = assetList("assetIntegrity")[src.split("?")[0]];
+  return addDataScript(src, integrity).catch(async error => {
+    if (!integrity) throw error;
+    const response = await fetch(src, { cache: "reload", signal: AbortSignal.timeout?.(LOAD_LIMIT) }).catch(() => null);
+    if (!response?.ok) throw error;
+    await response.arrayBuffer();
+    return addDataScript(src, integrity);
+  });
+}
+/* Try again after a failed download. When the site was updated since this page opened, only
+   a fresh page can load: answers are saved, and the address and history stay as they are. */
+async function reloadIfUpdated() {
+  try {
+    const page = await (await fetch("/", { cache: "no-store", signal: AbortSignal.timeout?.(5000) })).text();
+    const now = new DOMParser().parseFromString(page, "text/html").getElementById("assetVersions")?.textContent;
+    if (!now || now === document.getElementById("assetVersions")?.textContent) return false;
+    window.location.reload();
+    return true;
+  } catch (_) { return false; }
+}
+function assetList(id) {
+  try { return JSON.parse(document.getElementById(id).textContent) || {}; } catch (_) { return {}; /* an older page without the list */ }
 }
 /* Each file's address carries a hash of its bytes (npm run gen:guides writes the list into
    index.html), so an update only downloads the files that changed. */
 function assetUrl(name) {
-  let versions = {};
-  try { versions = JSON.parse(document.getElementById("assetVersions").textContent); } catch (_) { /* an older page without the list */ }
-  return `${name}?v=${versions[name] || document.querySelector('script[src*="app.js?v="]')?.getAttribute("src").split("?v=")[1] || "291"}`;
+  return `${name}?v=${assetList("assetVersions")[name] || document.querySelector('script[src*="app.js?v="]')?.getAttribute("src").split("?v=")[1] || "291"}`;
 }
 function ensurePacks(provs) {
   if (!DATA_PACKS || typeof AF_ADD_PACK === "undefined") return Promise.resolve();
@@ -85,7 +114,9 @@ function missingPacksHtml(ids = Object.keys(progress), key = "packs.saved") {
   return `<div class="callout packs-missing" role="note" data-missing-packs="${missing.join(" ")}"><div><p>${t(key).replace("{places}", missing.map(v2PlaceName).join(", "))}</p><button class="btn btn-secondary" type="button" data-pack-retry>${t("load.retry")}</button></div></div>`;
 }
 let packRetryFocus = false;
-function retryPacks() {
+async function retryPacks() {
+  if (await reloadIfUpdated()) return;
+  if (grantsSetAside) { grantsSetAside = false; routeFileRequests.delete("grants-data.js"); }
   missingPacks([...packsSetAside]).forEach(p => packRequests.delete(p)); // a stalled download is asked for again
   packsSetAside.clear();
   if (updatesSetAside) { updatesSetAside = false; routeFileRequests.delete("changelog.js"); }
@@ -171,7 +202,7 @@ function ensureTopicModule() {
    message with Try again, never an empty list. */
 const ROUTE_FILES = {
   "orgs-data.js": { views: ["organizations"], ready: () => typeof ORGS_DIRECTORY !== "undefined" },
-  "grants-data.js": { views: ["grants", "results"], ready: () => typeof GRANTS_DIRECTORY !== "undefined" },
+  "grants-data.js": { views: ["grants"], ready: () => typeof GRANTS_DIRECTORY !== "undefined" },
   "resultsGroups.js": { views: ["results"], ready: () => typeof AbilityFinderResultsGroups !== "undefined" },
   "backup.js": { views: ["backup"], ready: () => typeof AbilityFinderBackup !== "undefined" },
   "changelog.js": { views: ["updates"], ready: () => typeof AbilityFinderProgramChanges !== "undefined" },
@@ -578,6 +609,14 @@ const REQS = {
     fixed: false,
     unmet: "This service is for children with autism. If you have concerns about your child's development, talk to your care provider.",
   },
+  // The "Under 6" answer cannot tell whether a five-year-old has started school.
+  nsBeforeGradePrimary: {
+    short: "Check that your child has not started grade primary",
+    who: ["you"],
+    met: () => false,
+    fixed: false,
+    unmet: "This is for children of preschool age. Services end when your child enters grade primary.",
+  },
   nsSeniorsPharmacareCoverage: {
     short: "Check that you have no other drug coverage",
     who: ["you"],
@@ -778,11 +817,20 @@ const REQS = {
       ? "This is for lower-income households."
       : "Check the program's income limit. Some limits are higher for bigger families.",
   },
+  // The page lists another way in, or a limit above the "Higher income" line for big families.
+  lowIncomeOrOtherRoute: {
+    short: "Check the income limit or the other ways to qualify",
+    who: ["you", "program"],
+    met: () => lowIncome(),
+    fixed: false,
+    unmet: "Check the income limit, which may rise with family size, and any other way in that the guide lists.",
+  },
   // The B.C. credit is gone well below the "Middle income" answer, for singles and couples.
+  // "Lower income" goes up to about $35,000, so it does not show that any credit is left.
   bcStcIncome: {
     short: "Check your net income against the credit's limits",
     who: ["you"],
-    met: () => lowIncome(),
+    met: () => false,
     fixed: () => ["moderate", "high"].includes(answers.income),
     unmet: () => ["moderate", "high"].includes(answers.income)
       ? "This credit phases out at a low income."
@@ -2620,11 +2668,11 @@ const REQS = {
     unmet: "You meet Disability Support Program policy, including a functional and financial assessment.",
   },
   nsDirectFamilySupportChildrenRoute: {
-    short: "Check the disability documents and the income guidelines",
+    short: "Check the listed disabilities and the income guidelines",
     who: ["you", "professional"],
-    met: () => lowIncome() && answers.disabilityVerified === "yes",
+    met: () => false,
     fixed: false,
-    unmet: "Your child under 19 has a documented disability and your family net income meets guidelines.",
+    unmet: "Your child lives with family, has a diagnosed disability the program lists, and family income meets the guidelines.",
   },
   nsCaregiverBenefitRoute: {
     short: "Ask Continuing Care about an assessment",
@@ -2844,11 +2892,18 @@ const REQS = {
     unmet: "You need an active PEI Health Card and either qualifying assistance or income within the limit for your family size.",
   },
   peHomeEnergyLowIncomeRoute: {
-    short: "Check that you own the home or pay its heating, and the income limit",
+    short: "Check that you own the home or pay its heating, and the income routes",
     who: ["you", "program"],
     met: () => false,
     fixed: false,
-    unmet: "The home must be in your name, or a rental where you pay all heating, with income of $35,000 or less.",
+    unmet: "You own the home, or rent and pay all heating, and have income of $35,000 or less or a supplement the guide lists.",
+  },
+  peCatastrophicDrugRoute: {
+    short: "Check your PEI Health Card, tax return and drug costs",
+    who: ["you"],
+    met: () => false,
+    fixed: false,
+    unmet: "You need a valid PEI Health Card, a tax return filed in PEI, income checks, and drug costs above your yearly cap.",
   },
   peAccessabilitySupportsRoute: {
     short: "Check the diagnosis and that you apply before age sixty-five",
@@ -3055,9 +3110,9 @@ const REQS = {
     unmet: "You need home support and pass a functional and financial assessment.",
   },
   nlSpecialChildWelfareAllowanceRoute: {
-    short: "Check the disability documents and the financial needs test",
+    short: "Check the type of disability and the financial needs test",
     who: ["you", "professional"],
-    met: () => lowIncome() && answers.disabilityVerified === "yes",
+    met: () => false,
     fixed: false,
     unmet: "Your child has a physical or intellectual disability and lives at home, and you pass a financial needs test.",
   },
@@ -5677,6 +5732,11 @@ function persistentState() {
 // Another tab saved a newer full snapshot. Never overwrite it with stale answers: this
 // tab stops saving and says so, until the person reloads to get the newer record.
 let saveConflict = false;
+let resetConflict = false; // the change that was not saved was Start over, so nothing was cleared
+function saveReset() {
+  resetConflict = true;
+  void saveState().then(() => { if (!saveConflict) resetConflict = false; });
+}
 async function saveState() {
   const saved = !saveConflict && await AbilityFinderDB.saveState(persistentState());
   if (!saved && AbilityFinderDB.lastWriteConflict) saveConflict = true;
@@ -5705,7 +5765,7 @@ function storageNotice(blocked = storageBlocked) {
     document.getElementById("app")?.before(note);
   }
   const say = (el, text) => { if (el && el.textContent !== text) el.textContent = text; };
-  say(note.querySelector("p"), t(saveConflict ? "storage.conflict" : "storage.blocked"));
+  say(note.querySelector("p"), t(saveConflict ? (resetConflict ? "storage.resetConflict" : "storage.conflict") : "storage.blocked"));
   say(note.querySelector("button"), t("storage.reload"));
 }
 
@@ -5951,7 +6011,7 @@ function splitSentences(text) {
 function buildTtsUnits() {
   ttsUnits = [];
   const app = document.getElementById("app");
-  const selector = "h1, h2, h3, p, li, dt, .amount, .step-kicker, .eyebrow, .group-title, .st-card, .v2-life-panel [data-nav], .opt .label, .opt .sub";
+  const selector = "h1, h2, h3, p, li, dt, dd, .amount, .step-kicker, .eyebrow, .group-title, .st-card, .v2-life-panel [data-nav], .opt .label, .opt .sub";
   const select = app.querySelector("#selInput");
   const selectLabel = select && document.getElementById(select.getAttribute("aria-labelledby"));
   let run = null;
@@ -6368,7 +6428,7 @@ function render() {
         <div class="re-actions"><button class="btn btn-primary" id="reRetry" type="button">${t("load.retry")}</button></div></section>`;
       lastRenderKey = null; // trying again is a new page, so it gets its own heading and focus
       announcePage();
-      document.getElementById("reRetry")?.addEventListener("click", () => render());
+      document.getElementById("reRetry")?.addEventListener("click", async () => { if (!await reloadIfUpdated()) render(); });
       document.getElementById("reReset")?.addEventListener("click", () => {
         endEdit(); answers = BLANK(); confirmedFacts = {}; progress = {}; progressDates = {}; progressLog = {}; renewals = {}; topicTicks = []; clearLetterDraft(); clearAskWhyForm(); clearProgramSearch(); stepIndex = 0; detailId = null;
         setState("landing");
@@ -6376,8 +6436,9 @@ function render() {
     });
     return;
   }
-  if (!updatesSetAside && updatesNotLoaded()) {
-    void settleUpdates().then(() => { if (revision === packRenderRevision) render(); });
+  const late = [!updatesSetAside && updatesNotLoaded() && settleUpdates(), !grantsSetAside && grantsNotLoaded() && settleGrants()].filter(Boolean);
+  if (late.length) {
+    void Promise.all(late).then(() => { if (revision === packRenderRevision) render(); });
     return;
   }
   // The stylesheet uses this attribute for view-specific layout.
@@ -8684,7 +8745,7 @@ function renderDtcPrep() {
         <section class="dtc-prep-section" aria-labelledby="dtc-before">
           <div class="dtc-prep-row"><h2 id="dtc-before">${t("dtcPrep.before.h")}</h2><p class="dtc-prep-count" role="status" id="dtcPrepCount">${dtcSheetCount()}</p></div>
           <ul class="dtc-prep-checklist" role="list">${DTC_TICKS.map(check).join("")}</ul>
-          ${kit.actions([kit.action({ href: `/guides/find-practitioner${LANG === "fr" ? "?lang=fr" : ""}`, title: t("dtcPrep.find"), icon: "person", attrs: "data-dtc-find" })])}
+          ${kit.actions([kit.action({ href: LANG === "fr" ? "/?view=topic&amp;for=find-practitioner&amp;lang=fr" : "/guides/find-practitioner", title: t("dtcPrep.find"), icon: "person", attrs: "data-dtc-find" })])}
         </section>
         <section class="dtc-prep-section" aria-labelledby="dtc-notes">
           <h2 id="dtc-notes">${t("dtcPrep.notes.h")}</h2>
@@ -9909,7 +9970,9 @@ function wireBackup() {
       // A denied program also needs the appeal steps. Without them the page redraws later
       // and wipes out the message that says whether the file was saved.
       const denied = ids.some(id => next.progress[id] === "denied" && AbilityFinderTopicIndex.APPEAL_KEYS[id]);
-      await Promise.all([ensurePacks(packsForIds(ids)), denied ? ensureAppeals() : null]);
+      // A province that does not load is no reason to refuse the file: My applications says
+      // which programs are missing and offers to try again.
+      await Promise.all([settleExtraPacks(missingPacks(packsForIds(ids))), denied ? ensureAppeals() : null]);
     } catch {
       if (pending?.restored === next && root.isConnected) error("openError", "retry");
       return;
@@ -10045,8 +10108,15 @@ function renderPhoneSummary() {
 }
 function wirePhoneSummary() {
   watchAppsDay();
-  document.getElementById("phonePrint")?.addEventListener("click", () => window.print());
+  // Left open overnight, the sheet still shows yesterday. Redraw it before it is used.
+  const freshen = (id) => {
+    if (!appsShownDay || appsShownDay === isoToday()) return;
+    render();
+    document.getElementById(id)?.focus();
+  };
+  document.getElementById("phonePrint")?.addEventListener("click", () => { freshen("phonePrint"); window.print(); });
   document.getElementById("phoneCopy")?.addEventListener("click", async () => {
+    freshen("phoneCopy");
     const status = document.getElementById("copyStatus");
     const blocks = document.querySelectorAll(".phone-sheet h1, .phone-sheet > p, .phone-sheet article");
     const text = Array.from(blocks, block => block.matches("article")
@@ -10243,7 +10313,7 @@ function renderStep(step) {
           ${selected ? "checked" : ""}>
         <label class="opt ${selected ? "selected" : ""}" for="${inputId}">
           ${o.icon ? icon(o.icon) : ""}
-          <span class="label">${optionText(step, o)}${o.sub ? `<span class="sub">${o.sub}</span>` : ""}</span>
+          <span class="label">${optionText(step, o)}${o.sub ? `<span class="sub">${(LANG === "fr" && STEP_I18N.fr[step.id]?.subs?.[o.value]) || o.sub}</span>` : ""}</span>
           <span class="tick" aria-hidden="true"></span>
         </label></div>`;
       })
@@ -10251,7 +10321,7 @@ function renderStep(step) {
     // Design v2: long lists (the disability list has 12) sit in two columns on wide screens.
     const twoCol = stepOpts.length === 2 ? "two" : isDesignV2() && stepOpts.length > 6 ? "many" : "";
     controlHtml = `
-      <fieldset class="wizard-options-fieldset" aria-describedby="wizard-help${step.type === "multi" ? "" : " wizard-tap-next"}">
+      <fieldset class="wizard-options-fieldset" aria-describedby="wizard-help${step.type === "multi" || editingReturn ? "" : " wizard-tap-next"}">
         <legend class="sr-only">${T.q}</legend>
         <div class="options ${twoCol}">${optionsHtml}</div>
       </fieldset>`;
@@ -10285,7 +10355,7 @@ function renderStep(step) {
           </span>
           <span class="sn-go">${icon("arrowRight")}</span>
         </button>` : ""}
-      ${step.type !== "multi" && step.type !== "select" ? `<p class="step-help wizard-tap-next" id="wizard-tap-next">${t("wiz.tapNext")}</p>` : ""}
+      ${step.type !== "multi" && step.type !== "select" && !editingReturn ? `<p class="step-help wizard-tap-next" id="wizard-tap-next">${t("wiz.tapNext")}</p>` : ""}
       ${controlHtml}
     </div>
     <div class="nav-row"><div class="nav-row-in">
@@ -10452,16 +10522,19 @@ function wireStep(step) {
     choice.addEventListener("click", () => {
       const pointerActivation = performance.now() < pointerIntentUntil;
       pointerIntentUntil = 0;
-      if (step.type !== "multi" && pointerActivation && !advancePending) {
+      // An edit is saved by Done, so a tap there only chooses.
+      if (step.type !== "multi" && pointerActivation && !advancePending && !editingReturn) {
         advancePending = true;
         const idx = stepIndex;
         advanceTimer = setTimeout(() => {
-          if (stepIndex !== idx) return;
+          if (stepIndex !== idx || view !== "wizard") return;
           goNext();
         }, 200);
       }
     });
     choice.addEventListener("change", () => {
+      // This question stays on screen while the next page downloads, but it is already closed.
+      if (view !== "wizard") return;
       const value = JSON.parse(choice.dataset.value);
       if (!applyWizardSelection(step, value)) {
         // The person chose to keep their answers: stay here and show the saved choice.
@@ -10478,8 +10551,8 @@ function wireStep(step) {
 
   const back = document.getElementById("back");
   const next = document.getElementById("next");
-  if (back) back.addEventListener("click", goBack);
-  if (next) next.addEventListener("click", goNext);
+  if (back) back.addEventListener("click", () => { if (view === "wizard") goBack(); });
+  if (next) next.addEventListener("click", () => { if (view === "wizard") goNext(); });
 }
 /* Design v2 step rail: reopen a question. */
 function v2WireRail() {
@@ -10677,6 +10750,17 @@ function updatesNotLoaded() {
 /* Results never wait long for the updates. Without them a note offers Try again, and
    nothing is marked as read. */
 let updatesSetAside = false;
+// Charitable funds are a small part of the results, so they never hold back the programs.
+let grantsSetAside = false;
+const grantsNotLoaded = () => view === "results" && !ROUTE_FILES["grants-data.js"].ready();
+function settleGrants() {
+  let timer;
+  const limit = new Promise(resolve => { timer = setTimeout(resolve, EXTRA_PACK_WAIT); });
+  return Promise.race([ensureRouteFile("grants-data.js").catch(() => {}), limit]).then(() => {
+    clearTimeout(timer);
+    grantsSetAside = !ROUTE_FILES["grants-data.js"].ready();
+  });
+}
 function settleUpdates() {
   let timer;
   const limit = new Promise(resolve => { timer = setTimeout(resolve, EXTRA_PACK_WAIT); });
@@ -11265,6 +11349,7 @@ function grantMatchesAnswers(grant) {
 }
 
 function renderMatchedGrants() {
+  const missing = !ROUTE_FILES["grants-data.js"].ready();
   const directory = typeof GRANTS_DIRECTORY !== "undefined" && Array.isArray(GRANTS_DIRECTORY)
     ? GRANTS_DIRECTORY
     : [];
@@ -11277,7 +11362,8 @@ function renderMatchedGrants() {
   return `<section class="matched-grants" aria-labelledby="matched-grants-title">
     <p class="section-label">Separate from government programs</p>
     <h2 id="matched-grants-title">Charitable funds worth checking</h2>
-    <p>${grants.length ? "These leads fit the broad answers you gave, but charities use their own detailed rules, budgets and deadlines." : "No charitable fund in the current directory closely matched every broad answer you gave. The full directory may still contain a diagnosis-specific or local fund the questionnaire cannot safely identify."} These are not confirmed eligibility and are not included in the benefit count above.</p>
+    ${missing ? `<div class="callout packs-missing" role="note" data-missing-grants${LANG === "fr" ? ' lang="fr"' : ""}><div><p>${t("grants.notLoaded")}</p><button class="btn btn-secondary" type="button" data-pack-retry>${t("load.retry")}</button></div></div>` : `
+    <p>${grants.length ? "These leads fit the broad answers you gave, but charities use their own detailed rules, budgets and deadlines." : "No charitable fund in the current directory closely matched every broad answer you gave. The full directory may still contain a diagnosis-specific or local fund the questionnaire cannot safely identify."} These are not confirmed eligibility and are not included in the benefit count above.</p>`}
     ${grants.length ? `<div class="result-grants-grid">${cards}</div>` : ""}
     <button class="linklike" type="button" data-info-nav="grants">Browse the full grants and charitable funds directory ${icon("arrowRight")}</button>
   </section>`;
@@ -12171,6 +12257,7 @@ function wireResults() {
       stepIndex = 0;
       detailId = null;
       setState("landing", {}, true);
+      saveReset();
     });
 }
 
@@ -13792,6 +13879,12 @@ document.addEventListener("DOMContentLoaded", async () => {
       history.replaceState(null, "", window.location.pathname);
     }
     if (["privacy", "about"].includes(params.get("view"))) view = params.get("view");
+    // The guide pages are in English, so a French link to a topic opens it here.
+    if (params.get("view") === "topic" && AbilityFinderTopicIndex.IDS.includes(params.get("for"))) {
+      view = "topic";
+      topicId = params.get("for");
+      history.replaceState(null, "", window.location.pathname);
+    }
     // "Feedback form" on a permanent page: the form is on the home page.
     if (params.get("view") === "feedback") {
       view = "landing";
@@ -13823,7 +13916,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     settleExtraPacks(missingPacks([answers.province, ...extraPacksForView()])),
   ]);
   await routeFiles;
-  if (!routeFilesFor(view).length && updatesNotLoaded()) await settleUpdates();
+  if (!routeFilesFor(view).length) await Promise.all([updatesNotLoaded() && settleUpdates(), grantsNotLoaded() && settleGrants()]);
   applyA11y();
   applyStaticI18n();
   wireAccessibility();
@@ -13895,6 +13988,7 @@ document.addEventListener("DOMContentLoaded", async () => {
       stepIndex = 0;
       detailId = null;
       setState("landing");
+      saveReset();
     });
 
   document.getElementById("app").addEventListener("click", event => {

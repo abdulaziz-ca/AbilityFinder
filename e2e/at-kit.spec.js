@@ -32,8 +32,9 @@ for (const persona of personas) {
       // 2026-12-31: one rent or electricity program in each of AB, BC and ON moved from ready to
       // check, because nobody is asked who rents or whose name is on the bill. Lloydminster
       // recreation is a check across Alberta: its residency rule has an exception.
+      // 2027-01-01: the BC Sales Tax Credit is a check, because it ends well inside "Lower income".
       'ab-self': [2, 25], 'bc-child': [4, 29], 'on-family': [5, 23],
-      'bc-self': [11, 24], 'no-matches': [0, 11], returning: [2, 25],
+      'bc-self': [10, 25], 'no-matches': [0, 11], returning: [2, 25],
     };
     const [ready, almost] = counts[persona.id];
     await expect(page.locator('.benefit.ready')).toHaveCount(ready);

@@ -88,8 +88,8 @@ export default {
     if (pathname === "/api/export" && request.method === "GET") {
       if (!await signedIn(request, env, now)) return json(401, { error: "signin" });
       if (!env.HISTORY) return json(503, { error: "history" });
-      const { days, unread } = await readHistory(env.HISTORY, now, 30);
-      if (unread.size) return json(503, { error: "history" });
+      const { days, unread, failed } = await readHistory(env.HISTORY, now, 30);
+      if (unread.size || failed) return json(503, { error: "history" });
       return new Response(historyCsv(days), { headers: {
         "Content-Type": "text/csv; charset=utf-8", "Content-Disposition": 'attachment; filename="traffic-history.csv"',
         "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff"

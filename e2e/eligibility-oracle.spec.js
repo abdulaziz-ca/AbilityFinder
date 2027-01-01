@@ -203,8 +203,10 @@ test.describe("eligibility oracle", () => {
     // 277/296 on 2026-12-31: Guelph and Thunder Bay transit approve each rider themselves.
     // 226/347 on 2026-12-31: programs whose own record names a fact we never ask (renting,
     // owning, pregnancy, work, another benefit) are checks, never ready.
-    expect(results.filter(r => r.status === "ready")).toHaveLength(226);
-    expect(results.filter(r => r.status === "almost")).toHaveLength(347);
+    // 221/352 on 2027-01-01: the BC Sales Tax Credit, PEI Catastrophic Drug, two child
+    // disability programs (NS, NL) and NS preschool autism each name a fact we never ask.
+    expect(results.filter(r => r.status === "ready")).toHaveLength(221);
+    expect(results.filter(r => r.status === "almost")).toHaveLength(352);
   });
 
   test("every program's best-case persona lands on its specified outcome", async ({ page }) => {

@@ -4398,7 +4398,7 @@ html.v2 .storage-note { width: var(--page-width); margin: 16px auto 0; padding: 
 @media (max-width: 1000px) {
   html.v2 .back-link, html.v2 .v2-filters .browse-chip { min-height: 44px; }
 }
-@media print { html.v2 .storage-note { display: none; } }
+@media print { html.v2 .storage-note, html.v2 .storage-note.save-conflict { display: none; } }
 html.v2 .storage-note p { margin: 0; }
 html.v2 #app > .no-script-home { display: none; }
 html.v2 .storage-note.save-conflict { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 20px; border: 2px solid var(--accent); }

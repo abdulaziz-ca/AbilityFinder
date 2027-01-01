@@ -121,7 +121,7 @@ test("every colour-coded label and home block is readable in both themes, with a
     // One of each label, on both backgrounds they appear on.
     await page.evaluate(async () => {
       answers = { ...BLANK(), province: "AB", city: "Edmonton", forWho: "self", ageBand: "19to59", ageGroup: "adult", citizenPR: true, dtc: "yes", disabilities: ["adhd"], income: "low" };
-      await ensurePacks(["AB"]); await ensureRouteFiles("results"); setState("results");
+      await ensurePacks(["AB"]); await ensureRouteFiles("results"); await ensureRouteFile("grants-data.js"); setState("results");
       const kinds = [...PROGRAM_TYPES.map((x) => `program-kind ${x.key}`), "program-kind charity", "tag lvl lvl-federal", "tag lvl lvl-provincial", "tag lvl lvl-local"];
       document.querySelectorAll(".os-tags").forEach((el) => { el.innerHTML = kinds.map((k) => `<span class="${k}">Label</span>`).join(""); });
       document.querySelector(".benefit .top").innerHTML += kinds.map((k) => `<span class="${k}">Label</span>`).join("");

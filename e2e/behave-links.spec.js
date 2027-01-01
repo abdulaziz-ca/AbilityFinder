@@ -30,6 +30,7 @@ test("an old program's missing pack never blocks the results, and Retry brings i
   const note = page.locator("[data-missing-packs]");
   await expect(note).toContainText("Nova Scotia");
   await note.getByRole("button").click();
+  await expect(page.locator("body")).toContainText("We still could not load them"); // this try is over
   await expect(note.getByRole("button")).toBeFocused();
   offline = false;
   await note.getByRole("button").click();

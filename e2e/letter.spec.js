@@ -99,7 +99,7 @@ test("blocked storage, retry, conditional fields and missing-field focus", async
   await page.addInitScript(() => Object.defineProperty(window, "sessionStorage", {
     get() { throw new Error("blocked"); },
   }));
-  await page.route("**/letter.js*", route => route.abort(), { times: 1 });
+  await page.route("**/letter.js*", route => route.abort(), { times: 2 }); // the first failure is tried again by itself
   await open(page, "fscd");
   await page.locator("#reRetry").click();
   await page.locator('[data-missing="name"]').click();

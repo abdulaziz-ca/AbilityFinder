@@ -159,7 +159,7 @@ test("updates that cannot load say so, offer Try again and stay unread", async (
 
 test("a page waits for its own files, retries a failed one, and never counts a broken file as loaded", async () => {
   const { run, load, asked, json } = page();
-  for (const [view, files] of [["organizations", ["orgs-data.js"]], ["grants", ["grants-data.js"]], ["results", ["grants-data.js", "resultsGroups.js"]],
+  for (const [view, files] of [["organizations", ["orgs-data.js"]], ["grants", ["grants-data.js"]], ["results", ["resultsGroups.js"]],
     ["backup", ["backup.js"]], ["updates", ["changelog.js"]], ["browse", ["data-browse.js"]], ["landing", []], ["detail", []]])
     assert.deepEqual(json(`routeFilesFor("${view}")`), files, view);
   const failed = run('ensureRouteFiles("organizations")');

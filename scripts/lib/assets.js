@@ -15,6 +15,8 @@ function versionedAssets() {
     ? fs.readdirSync(PUBLIC).filter(file => file.startsWith(name.slice(0, -1))) : [name]).sort();
 }
 const assetHash = name => crypto.createHash("sha256").update(fs.readFileSync(path.join(PUBLIC, name))).digest("hex").slice(0, 10);
+/** The full hash, in the form a script tag's integrity attribute wants. */
+const assetIntegrity = name => "sha256-" + crypto.createHash("sha256").update(fs.readFileSync(path.join(PUBLIC, name))).digest("base64");
 const assetRef = name => `${name}?v=${assetHash(name)}`;
 
 /** Every versioned file a page names, in a tag or in index.html's list for app.js: [[name, version]]. */
@@ -25,4 +27,4 @@ function assetRefs(html) {
 }
 const releaseOf = html => /<meta name="release" content="(\d+)"/.exec(html)?.[1] || null;
 
-module.exports = { PUBLIC, GUIDE_ONLY, versionedAssets, assetHash, assetRef, assetRefs, releaseOf };
+module.exports = { PUBLIC, GUIDE_ONLY, versionedAssets, assetHash, assetIntegrity, assetRef, assetRefs, releaseOf };

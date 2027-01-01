@@ -79,6 +79,7 @@
     ottawaOdspReceipt: (s) => `${s.subj} ${verb(s, "get", "gets")} ODSP`,
     // Only for the "Middle income" answer (see groupOf): family size was never asked.
     lowIncome: () => "your income is under the limit for your family size",
+    lowIncomeOrOtherRoute: () => "your income is under the limit for your family size, or you fit another route the guide lists",
     lloydminster: (s) => `${s.subj} ${verb(s, "live", "lives")} in Lloydminster, or ${verb(s, "are", "is")} First Nations, Métis or Inuit`,
     caregiverSupportClaim: (s) => (s.self
       ? "someone who supports you claims it on their tax return"
@@ -106,6 +107,7 @@
     disabilityMedicalExpensesPaid: () => "vous avez payé des frais médicaux ou de soutien liés au handicap et gardé les reçus",
     ottawaOdspReceipt: (s) => `${s.subj} ${verb(s, "recevez", "reçoit")} le POSPH`,
     lowIncome: () => "votre revenu est sous la limite pour la taille de votre famille",
+    lowIncomeOrOtherRoute: () => "votre revenu est sous la limite pour la taille de votre famille, ou vous répondez à un autre critère indiqué dans le guide",
     lloydminster: (s) => `${s.subj} ${verb(s, "vivez", "vit")} à Lloydminster, ou ${verb(s, "êtes", "est")} membre d’une Première Nation, Métis ou Inuit`,
     caregiverSupportClaim: (s) => (s.self
       ? "une personne qui vous aide le demande dans sa déclaration de revenus"
@@ -183,7 +185,8 @@
     const unasked = (n) => Object.prototype.hasOwnProperty.call(UNASKED_FACT_GATES, n.key)
       && !(RECEIPT_GATES[n.key] && received.includes(RECEIPT_GATES[n.key]))
       // "Not sure" or unanswered income keeps its full card.
-      && !(n.key === "lowIncome" && !(answers && answers.income === "moderate"));
+      && !(n.key === "lowIncome" && !(answers && answers.income === "moderate"))
+      && !(n.key === "lowIncomeOrOtherRoute" && !(answers && ["moderate", "high"].includes(answers.income)));
     if (r.needs.length && r.needs.every(unasked)) return "g2";
     return "g1";
   }

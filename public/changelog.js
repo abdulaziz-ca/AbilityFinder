@@ -1,5 +1,19 @@
 /* Public record of material catalog and guide changes. Keep newest entries first. */
 const DATA_CHANGELOG = [
+  { date: "2027-01-01", text: "Fixed more results that were too sure, and some that said no too soon. Six programs now ask you to check a rule we never asked about. Three city recreation programs no longer rule out higher incomes, because their pages list other routes or higher limits.",
+    revision: 37,
+    changes: [
+      { recordId: "mississauga-activeassist", kind: "rule", summary: "Higher incomes are no longer ruled out, because newcomers with refugee status have their own route." },
+      { recordId: "toronto-welcome-policy", kind: "rule", summary: "Higher incomes are no longer ruled out, because the limit for big families is above our top income choice." },
+      { recordId: "saanich-life", kind: "rule", summary: "Higher incomes are no longer ruled out, because the page lists other routes." },
+      { recordId: "bc-sales-tax-credit", kind: "rule", summary: "Now asks you to check your net income, because the credit ends at a low income." },
+      { recordId: "ns-direct-family-support-children", kind: "rule", summary: "Now asks you to check the listed disabilities and the income guidelines." },
+      { recordId: "nl-special-child-welfare-allowance", kind: "rule", summary: "Now asks you to check the type of disability and the financial needs test." },
+      { recordId: "ns-preschool-autism", kind: "rule", summary: "Now asks you to check that your child has not started grade primary." },
+      { recordId: "pe-catastrophic-drug", kind: "rule", summary: "Now asks you to check your health card, tax return and drug costs." },
+      { recordId: "pe-home-energy-low-income", kind: "rule", summary: "The check now mentions the other income routes on the form." },
+    ],
+  },
   { date: "2026-12-31", text: "Fixed results that were too sure. Some programs said they matched your answers when we had not asked the main rule. Others said no to middle incomes or ages 16 and 17 too soon. We also marked deadlines that have passed.",
     revision: 36,
     changes: [

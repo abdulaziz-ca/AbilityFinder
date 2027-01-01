@@ -4,7 +4,7 @@ Bullet surfaces (gate.unmet, eligibility.note, detail.aboutList.items) are flagg
 
 | Surface | Total | Flagged | Longest id | Chars |
 |---|---:|---:|---|---:|
-| gate.unmet | 769 | 112 | cwbEligibility.unmet | 626 |
+| gate.unmet | 772 | 113 | cwbEligibility.unmet | 626 |
 | eligibility.note | 464 | 44 | surrey-leisure-access.eligibility.note | 684 |
 | detail.about | 135 | 95 | dtc.detail.about | 1697 |
 | detail.aboutList.items | 1857 | 129 | dtc.detail.aboutList.items[1] | 636 |
@@ -479,6 +479,7 @@ Bullet surfaces (gate.unmet, eligibility.note, detail.aboutList.items) are flagg
 - **gate.unmet** — `bcAssistanceStatus.unmet` (102 chars, 3 sentences): This requires a qualifying B.C. assistance, care, or protected-status category; check the guide first.
 - **detail.aboutList.items** — `ab-special-needs-housing.detail.aboutList.items[4]` (96 chars, 2 sentences): Alberta.ca refers to an income thresholds document rather than publishing a single income limit.
 - **gate.unmet** — `outsideMetroVancouver.unmet` (91 chars, 3 sentences): Use the TransLink program in Metro Vancouver; this listing is for B.C. Transit communities.
+- **gate.unmet** — `nsBeforeGradePrimary.unmet` (89 chars, 2 sentences): This is for children of preschool age. Services end when your child enters grade primary.
 - **eligibility.note** — `disability-supports-deduction.eligibility.note` (83 chars, 2 sentences): Some expenses need a certification from a medical practitioner. Keep every receipt.
 - **gate.unmet** — `autismDiagnosis.unmet` (73 chars, 3 sentences): BC Autism Funding requires an autism diagnosis that meets B.C. standards.
 - **gate.unmet** — `bcPwdStatus.unmet` (66 chars, 3 sentences): This requires B.C. PWD designation or disability assistance first.

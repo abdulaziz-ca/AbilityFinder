@@ -22,7 +22,7 @@
  */
 const fs = require("fs");
 const path = require("path");
-const { assetHash, assetRef, assetRefs, releaseOf } = require("./lib/assets");
+const { assetHash, assetRef, assetRefs, releaseOf, versionedAssets } = require("./lib/assets");
 
 const ROOT = path.join(__dirname, "..");
 const DEFAULT_ORIGIN = "https://abilityfinder.ca";
@@ -317,6 +317,17 @@ async function checkLiveVersion(origin, guide, release) {
   }
 }
 
+/** The names can match while a file itself is missing or old, so read every one and hash it. */
+async function checkAssetBytes(origin) {
+  const wrong = [];
+  await Promise.all(versionedAssets().map(async (name) => {
+    const response = await fetch(`${origin}/${assetRef(name)}`).catch(() => null);
+    const bytes = response?.ok ? Buffer.from(await response.arrayBuffer()) : null;
+    if (!bytes || !bytes.equals(fs.readFileSync(path.join(ROOT, "public", name)))) wrong.push(`${name} ${response?.status ?? "no answer"}`);
+  }));
+  record(wrong.length === 0, `all ${versionedAssets().length} versioned files are served with the committed bytes`, wrong.join(", ") || "every byte matches");
+}
+
 /** Step 3: the changed content itself, not just the version string. */
 async function checkContent(origin, asset, present, absent) {
   const url = `${origin}/${assetRef(asset)}`;
@@ -547,6 +558,7 @@ async function main() {
 
   const guideSlugs = checkGuidesLocal();
   await checkLiveVersion(args.origin, args.guide, release);
+  await checkAssetBytes(args.origin);
   if (guideSlugs) await checkAllGuidesLive(args.origin, guideSlugs);
   if (args.asset) await checkContent(args.origin, args.asset, args.present, args.absent);
   await checkLinkHealth(args.origin, counts);

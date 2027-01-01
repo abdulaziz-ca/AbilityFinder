@@ -3729,7 +3729,7 @@ const BENEFITS = [
     summary:
       "Fee assistance that helps Mississauga residents in low-income households, and newcomers with refugee status, join City recreation and culture programs. Each eligible person on the application gets a credit for the year.",
     note: "The credit cannot be refunded and is good for one year. You re-apply with supporting documents every year. You cannot get ActiveAssist at the same time as another City fee assistance program, such as the Jerry Love Children's Fund.",
-    requires: ["mississauga", "lowIncome"],
+    requires: ["mississauga", "lowIncomeOrOtherRoute"],
     eligibility: {
       mode: "any",
       items: [
@@ -3895,7 +3895,7 @@ const BENEFITS = [
     summary:
       "A yearly credit toward City of Toronto recreation programs for lower-income residents. It covers registered programs, instructional swim and sport, camps, after-school care, memberships and multi-use passes.",
     note: "The credit is valid for 12 months from the date your application is approved, does not carry over into the next year, and is not transferable between family members. You must re-apply and submit documents each year.",
-    requires: ["toronto", "lowIncome"],
+    requires: ["toronto", "lowIncomeOrOtherRoute"],
     eligibility: {
       mode: "all",
       items: [
@@ -8223,7 +8223,7 @@ const BENEFITS = [
     "category": "Recreation",
     "amount": "Choose one of two options for two years. Option 1: free drop-ins at Saanich facilities, 52 regional drop-in visits a year, and a one-time grant of $80 to $120 (by age) toward registered programs at Saanich centres. Option 2: 50% off an annual Regional Recreation Pass.",
     "summary": "Saanich's version of the regional L.I.F.E. program. Approval lasts two years. You pick one of two benefit options.",
-    "requires": ["bc", "saanich", "lowIncome"],
+    "requires": ["bc", "saanich", "lowIncomeOrOtherRoute"],
     "eligibility": {
       "mode": "all",
       "items": [
@@ -23429,7 +23429,8 @@ const BENEFITS = [
     "requires": [
       "ns",
       "under6",
-      "nsPreschoolAutismRoute"
+      "nsPreschoolAutismRoute",
+        "nsBeforeGradePrimary"
     ],
     "eligibility": {
       "mode": "all",
@@ -24666,7 +24667,8 @@ const BENEFITS = [
     "summary": "Caps your yearly prescription costs at a share of household income. Once you reach the cap, eligible medications are covered for the rest of the year.",
     "note": "Percentages are effective July 1, 2023. Coverage runs July 1 to June 30; you must re-apply each year.",
     "requires": [
-      "pe"
+      "pe",
+        "peCatastrophicDrugRoute"
     ],
     "eligibility": {
       "mode": "all",

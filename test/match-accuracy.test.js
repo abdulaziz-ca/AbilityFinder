@@ -35,12 +35,12 @@ function run(id, answers) {
 const needs = (r) => r.needs.map((n) => n.text).join(" ");
 const status = (id, day) => programStatus(id, day, STATUS[id], DATES[id]);
 
-test("1: the preschool autism service is ready only when autism is chosen", () => {
+test("1: the preschool autism service needs autism, and a child who has not started grade primary", () => {
   const base = { province: "NS", ageBand: "under6" };
   const other = run("ns-preschool-autism", { ...base, disabilities: ["physical"] });
   assert.equal(other.status, "almost");
   assert.match(needs(other), /concerns about your child's development, talk to your care provider/);
-  assert.equal(run("ns-preschool-autism", { ...base, disabilities: ["autism"] }).status, "ready");
+  assert.equal(run("ns-preschool-autism", { ...base, disabilities: ["autism"] }).needs.map((n) => n.key).join(), "nsBeforeGradePrimary");
 });
 
 test("2: middle income is a limit to check wherever the limit rises with family size or is unknown", () => {
@@ -50,23 +50,25 @@ test("2: middle income is a limit to check wherever the limit rises with family 
     ["victoria-life", "BC", "Victoria"], ["saanich-life", "BC", "Saanich"], ["calgary-fair-entry", "AB", "Calgary"],
     ["leduc-subsidies", "AB", "Leduc"], ["cochrane-connect-card", "AB", "Cochrane"], ["canmore-affordable-services", "AB", "Canmore"],
     ["okotoks-fee-assistance", "AB", "Okotoks"], ["sprucegrove-low-income-transit", "AB", "Spruce Grove"], ["lloydminster-recreation-access", "AB", "Lloydminster"]];
+  const otherRoute = ["toronto-welcome-policy", "mississauga-activeassist", "saanich-life"];
   for (const [id, province, city] of cases) {
     const at = (income) => run(id, { province, city, ageBand: "19to59", income });
     assert.equal(at("moderate").status, "almost", id);
-    assert.match(needs(at("moderate")), /Some limits are higher for bigger families/, id);
-    assert.equal(at("high").status, "no", `${id}: higher income`);
+    assert.match(needs(at("moderate")), /Some limits are higher for bigger families|may rise with family size/, id);
+    // These pages list another way in, or a limit above the "Higher income" line.
+    assert.equal(at("high").status, otherRoute.includes(id) ? "almost" : "no", `${id}: higher income`);
   }
   assert.equal(run("child-health-benefit", { province: "AB", ageBand: "6to11", citizenPR: true, income: "moderate" }).status, "almost");
   // The record's own text ends this credit far below the "Middle income" answer.
   const credit = (income) => run("bc-sales-tax-credit", { province: "BC", ageBand: "19to59", income }).status;
-  assert.deepEqual(["low", "moderate", "high", "unsure"].map(credit), ["ready", "no", "no", "almost"]);
+  assert.deepEqual(["low", "moderate", "high", "unsure"].map(credit), ["almost", "no", "no", "almost"]);
   // Every record on the shared gate is listed above, so a new one is a decision, not an accident.
-  const users = E.BENEFITS.filter((b) => b.requires.includes("lowIncome")).map((b) => b.id).sort();
+  const users = E.BENEFITS.filter((b) => b.requires.some((key) => ["lowIncome", "lowIncomeOrOtherRoute"].includes(key))).map((b) => b.id).sort();
   assert.deepEqual([...users], [...cases.map(([id]) => id), "child-health-benefit", "bc-monthly-nutritional-supplement"].sort());
 });
 
 test("2: middle-income rows sit in the later group; an unsure income keeps its card", () => {
-  for (const [income, group] of [["moderate", "g2"], ["unsure", "g1"]]) {
+  for (const [income, group] of [["moderate", "g2"], ["high", "g2"], ["unsure", "g1"]]) {
     const answers = profile({ province: "ON", city: "Toronto", ageBand: "19to59", income });
     const entry = { b: byId("toronto-welcome-policy"), r: run("toronto-welcome-policy", answers) };
     assert.equal(groupOf(entry, answers), group, income);
@@ -243,7 +245,7 @@ test("round 2: answers we do ask decide the rest", () => {
   assert.equal(at("halton-split", "ON", "Oakville", {}), "ready");
   assert.equal(at("halton-split", "ON", "Halton Hills", {}), "almost");
   for (const [id, province] of [["ns-direct-family-support-children", "NS"], ["nl-special-child-welfare-allowance", "NL"]]) {
-    assert.equal(at(id, province, null, { ageBand: "6to11" }), "ready", id);
+    assert.equal(at(id, province, null, { ageBand: "6to11" }), "almost", `${id}: the kind of disability is not enough on its own`);
     assert.equal(at(id, province, null, { ageBand: "6to11", income: "high" }), "almost", id);
   }
   assert.equal(at("bc-bus-pass", "BC", null, { bcAssistance: "pwd" }), "ready");

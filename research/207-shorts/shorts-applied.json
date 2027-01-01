@@ -1697,7 +1697,7 @@
     "reason": "Provincial-sweep record ns-disability-support-program (2026-10-17)"
   },
   "nsDirectFamilySupportChildrenRoute": {
-    "short": "Check the disability documents and the income guidelines",
+    "short": "Check the listed disabilities and the income guidelines",
     "who": ["you", "professional"],
     "reason": "Provincial-sweep record ns-direct-family-support-children (2026-10-17)"
   },
@@ -1857,7 +1857,7 @@
     "reason": "Provincial-sweep record pe-dental-care (2026-10-17)"
   },
   "peHomeEnergyLowIncomeRoute": {
-    "short": "Check that you own the home or pay its heating, and the income limit",
+    "short": "Check that you own the home or pay its heating, and the income routes",
     "who": ["you", "program"],
     "reason": "Provincial-sweep record pe-home-energy-low-income (2026-10-17)"
   },
@@ -2002,7 +2002,7 @@
     "reason": "Provincial-sweep record nl-home-support (2026-10-17)"
   },
   "nlSpecialChildWelfareAllowanceRoute": {
-    "short": "Check the disability documents and the financial needs test",
+    "short": "Check the type of disability and the financial needs test",
     "who": ["you", "professional"],
     "reason": "Provincial-sweep record nl-special-child-welfare-allowance (2026-10-17)"
   },
@@ -2865,5 +2865,17 @@
     "short": "Ask the service if it can meet your needs and trip",
     "who": ["you", "program"],
     "reason": "Admission or trip check the wizard does not collect (2026-12-30)"
+  },
+  "lowIncomeOrOtherRoute": {
+    "short": "Check the income limit or the other ways to qualify",
+    "who": ["you", "program"]
+  },
+  "nsBeforeGradePrimary": {
+    "short": "Check that your child has not started grade primary",
+    "who": ["you"]
+  },
+  "peCatastrophicDrugRoute": {
+    "short": "Check your PEI Health Card, tax return and drug costs",
+    "who": ["you"]
   }
 }

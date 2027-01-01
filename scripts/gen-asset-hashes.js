@@ -4,7 +4,7 @@
 // after the packs are written and before the guide pages, which add their own.
 const fs = require("node:fs");
 const path = require("node:path");
-const { PUBLIC, GUIDE_ONLY, versionedAssets, assetHash, assetRef } = require("./lib/assets");
+const { PUBLIC, GUIDE_ONLY, versionedAssets, assetHash, assetIntegrity, assetRef } = require("./lib/assets");
 
 function stamp(html) {
   const names = versionedAssets();
@@ -14,8 +14,9 @@ function stamp(html) {
   });
   const tagged = new Set([...stamped.matchAll(/ src="([A-Za-z0-9._-]+)\?v=/g)].map(m => m[1]));
   const later = names.filter(name => name.endsWith(".js") && !tagged.has(name) && !GUIDE_ONLY.includes(name));
-  return stamped.replace(/(<script type="application\/json" id="assetVersions">)[^<]*/,
-    (_, open) => open + JSON.stringify(Object.fromEntries(later.map(name => [name, assetHash(name)]))));
+  const list = (html, id, value) => html.replace(new RegExp(`(<script type="application/json" id="${id}">)[^<]*`),
+    (_, open) => open + JSON.stringify(Object.fromEntries(later.map(name => [name, value(name)]))));
+  return list(list(stamped, "assetVersions", assetHash), "assetIntegrity", assetIntegrity);
 }
 if (require.main === module) for (const page of ["index.html", "404.html", "embed.html"]) {
   const file = path.join(PUBLIC, page);

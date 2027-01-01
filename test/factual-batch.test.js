@@ -264,7 +264,7 @@ test("batch two: HATC and Richmond use isolated gates", () => {
   assert.deepEqual(Array.from(benefitById("home-accessibility-tax-credit").requires),
     ["hatcQualifyingPerson", "hatcEligibleDwelling", "hatcQualifyingRenovationSpend"]);
   assert.ok(benefitById("richmond-rec-fee-subsidy").requires.includes("richmondFinancialHardship"));
-  assert.ok(benefitById("saanich-life").requires.includes("lowIncome"));
+  assert.ok(benefitById("saanich-life").requires.includes("lowIncomeOrOtherRoute"));
   assert.ok(benefitById("bc-home-reno-tax-credit").requires.includes("bcHomeRenoSpend"));
   assert.ok(benefitById("multigenerational-home-renovation-tax-credit").requires.includes("mhrtcQualifyingIndividual"));
 });
