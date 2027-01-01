@@ -8,7 +8,6 @@
     "ei-sickness": ["EI sickness benefits","Prestations de maladie de l’assurance-emploi"],
     "ei-caregiving": ["EI caregiving benefits","Prestations pour proches aidants de l’assurance-emploi"],
     "oas-gis": ["Old Age Security and Guaranteed Income Supplement","Sécurité de la vieillesse et Supplément de revenu garanti"],
-    "veterans-disability": ["Veterans Affairs Canada disability benefits","Prestations d’invalidité d’Anciens Combattants Canada"],
     "nihb": ["Non-Insured Health Benefits","Services de santé non assurés"],
     "jordans-principle": ["Jordan's Principle","Principe de Jordan"],
     dtc: ["Disability Tax Credit", "Crédit d’impôt pour personnes handicapées"],

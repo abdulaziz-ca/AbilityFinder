@@ -1639,6 +1639,23 @@ const GATES = {
       { name: "moderate income: family size and its limit are not asked", fragment: { set: { income: "moderate" } }, expect: "almost" },
     ],
   },
+  // Federal guides added 2027-01-01.
+  eiSicknessWork: external("Insured hours, the drop in pay and the medical certificate are never asked."),
+  eiCaregivingWork: external("Work, earnings, the family tie and the medical certificate are never asked."),
+  oasGisAge: {
+    evidence: "answers",
+    satisfy: { set: { ageBand: "65plus" } },
+    violations: [{ name: "under 65", fragment: { set: { ageBand: "19to59" } }, expect: "no" }],
+  },
+  oasGisIncomeResidence: external("Years of residence and the exact income are never asked."),
+  vacServiceCheck: external("Military or other listed service is never asked."),
+  nihbClientCheck: external("Registration or recognition is never asked."),
+  jordanChildProfile: {
+    evidence: "answers",
+    satisfy: { set: { forWho: "child" } },
+    violations: [{ name: "not for a child", fragment: { set: { forWho: "self" } }, expect: "no" }],
+  },
+  jordanFirstNationCheck: external("A link to a First Nation is never asked."),
   nsBeforeGradePrimary: external("The wizard never asks whether the child has started grade primary."),
   peCatastrophicDrugRoute: external("The health card, tax return and drug costs are never asked."),
   // The record's phase-out ends far below the "Middle income" answer.
@@ -2117,6 +2134,12 @@ const GATES = {
 // No status changes: CDB retains tax/status checks; RDSP retains opening and
 // contribution checks. BC intake is unchanged. See research/216-misfiled/PROPOSAL.md.
 const PROGRAM_BEST_CASE = {
+  "ei-sickness": "almost",
+  "ei-caregiving": "almost",
+  "oas-gis": "almost",
+  "veterans-disability": "almost",
+  "nihb": "almost",
+  "jordans-principle": "almost",
   "beaumont-recreation-inclusion-subsidy":        "almost",
   "brooks-recreation-fee-assistance":             "almost",
   "hinton-freedom-express":                       "almost",
