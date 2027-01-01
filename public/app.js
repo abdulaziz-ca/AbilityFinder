@@ -98,6 +98,18 @@ function ensureHelping() {
 function needsHelpingForView() {
   return view === "topic" && topicId === "helping" && typeof AbilityFinderHelping === "undefined";
 }
+let sitePagesRequest = null;
+function ensureSitePages() {
+  if (typeof AbilityFinderSitePages !== "undefined") return Promise.resolve();
+  if (!sitePagesRequest) {
+    sitePagesRequest = loadDataScript(`sitePages.js?v=${dataAssetVersion()}`)
+      .catch(error => { sitePagesRequest = null; throw error; });
+  }
+  return sitePagesRequest;
+}
+function needsSitePagesForView() {
+  return (view === "privacy" || view === "about") && typeof AbilityFinderSitePages === "undefined";
+}
 let movingRequest = null;
 function ensureMoving() {
   if (typeof AbilityFinderMoving !== "undefined") return Promise.resolve();
@@ -163,7 +175,6 @@ const _joinOr = (a) => (a.length <= 1 ? (a[0] || "") : `${a.slice(0, -1).join(",
 const SCOPE_LABEL = `Alberta${BC_ENABLED ? ", BC" : ""}${ON_ENABLED ? ", ON" : ""}${SK_ENABLED ? ", SK" : ""}${MB_ENABLED ? ", MB" : ""}${NB_ENABLED ? ", NB" : ""}${NS_ENABLED ? ", NS" : ""}${PE_ENABLED ? ", PEI" : ""}${NL_ENABLED ? ", NL" : ""}${QC_ENABLED ? ", QC" : ""} + federal`;
 const SCOPE_LABEL_LONG = _joinAnd(_SCOPE_FULL);
 const SCOPE_RESIDENTS = _joinAnd(_SCOPE_DEMONYM);
-const SCOPE_GOVERNMENTS = `Canada, ${_joinOrComma(_SCOPE_FULL)}`;
 const SCOPE_ORGANIZATIONS = `${_SCOPE_FULL.join(", ")}, and national`;
 const SCOPE_REGION_LABEL = _SCOPE_ABBR.join(" + ");
 const SCOPE_DESTINATION = _joinOr(_SCOPE_FULL);
@@ -6066,10 +6077,11 @@ function render() {
   const needsPayments = needsPaymentsForView();
   const needsMoving = needsMovingForView();
   const needsHelping = needsHelpingForView();
-  if (needsLetter || needsTribunal || needsTopics || needsAppeals || needsPayments || needsMoving || needsHelping || DATA_PACKS && typeof AF_LOADED_PACKS !== "undefined" && required.some(p => COVERED_PROVINCES.includes(p) && !AF_LOADED_PACKS.has(p))) {
+  const needsSitePages = needsSitePagesForView();
+  if (needsLetter || needsTribunal || needsTopics || needsAppeals || needsPayments || needsMoving || needsHelping || needsSitePages || DATA_PACKS && typeof AF_LOADED_PACKS !== "undefined" && required.some(p => COVERED_PROVINCES.includes(p) && !AF_LOADED_PACKS.has(p))) {
     // Keep the current page visible while its successor downloads. A newer
     // navigation wins over an older in-flight render (including Back/Forward).
-    void Promise.all([needsTopics ? ensureTopics() : null, needsAppeals ? ensureAppeals() : null, needsPayments ? ensurePayments() : null, needsMoving ? ensureMoving() : null, needsHelping ? ensureHelping() : null, needsLetter ? ensureLetter() : null, needsTribunal ? ensureTribunal() : null, ensurePacks(required)]).then(() => {
+    void Promise.all([needsTopics ? ensureTopics() : null, needsAppeals ? ensureAppeals() : null, needsPayments ? ensurePayments() : null, needsMoving ? ensureMoving() : null, needsHelping ? ensureHelping() : null, needsSitePages ? ensureSitePages() : null, needsLetter ? ensureLetter() : null, needsTribunal ? ensureTribunal() : null, ensurePacks(required)]).then(() => {
       if (revision === packRenderRevision) render();
     }).catch(error => {
       if (revision !== packRenderRevision) return;
@@ -7435,8 +7447,9 @@ function landingTailHtml() {
     <footer class="site-footer">
       <div class="sf-brand">${icon("compass")} AbilityFinder</div>
       <div class="sf-links">
-        <button class="linklike js-about">${t("menu.about")}</button>
-        <button class="linklike js-privacy">${t("menu.privacy")}</button>
+        <a class="linklike js-about" href="${LANG === "fr" ? "/fr/a-propos" : "/about"}">${t("menu.about")}</a>
+        <a class="linklike js-privacy" href="${LANG === "fr" ? "/fr/confidentialite" : "/privacy"}">${t("menu.privacy")}</a>
+        <a class="linklike" href="${LANG === "fr" ? "/fr/contact" : "/contact"}">${t("footer.contact")}</a>
         <button class="linklike" type="button" data-info-nav="accessibility">${t("footer.accessibility")}</button>
         <button class="linklike js-support">${t("menu.support")}</button>
         <span class="sf-note">${t("l2.eyebrow")} · ${t("footer.checked")}</span>
@@ -7627,12 +7640,21 @@ function showTopicSection(id) {
   heading.focus({ preventScroll: true });
 }
 
+/* A real link to a permanent page: a plain click stays in the app, and opening it
+   in a new tab, copying it or following it from search uses the permanent page. */
+function inAppLink(go) {
+  return (event) => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    go();
+  };
+}
 /* Shared by the landing-page footer and content CTAs. */
 function wireNavigation(root) {
   root.querySelectorAll(".js-start").forEach((el) => el.addEventListener("click", navigateStart));
   root.querySelectorAll(".js-browse").forEach((el) => el.addEventListener("click", navigateBrowse));
-  root.querySelectorAll(".js-privacy").forEach((el) => el.addEventListener("click", navigatePrivacy));
-  root.querySelectorAll(".js-about").forEach((el) => el.addEventListener("click", navigateAbout));
+  root.querySelectorAll(".js-privacy").forEach((el) => el.addEventListener("click", inAppLink(navigatePrivacy)));
+  root.querySelectorAll(".js-about").forEach((el) => el.addEventListener("click", inAppLink(navigateAbout)));
   root.querySelectorAll(".js-support").forEach((el) => el.addEventListener("click", navigateSupport));
   root.querySelectorAll(".js-updates").forEach((el) => el.addEventListener("click", navigateUpdates));
   const infoNavigation = { backup: () => setState("backup"), summary: () => setState("summary"), applications: () => setState("applications"), accessibility: navigateAccessibility, professionals: navigateProfessionals, impact: navigateImpact, grants: navigateGrants, organizations: navigateOrganizations };
@@ -8000,33 +8022,28 @@ function wireHelpPage() {
 /* =============================================================================
    PRIVACY & DISCLAIMER
    ========================================================================== */
-function renderPrivacy() {
-  const block = (h, body) => `<div class="legal-block"><h2>${h}</h2>${body}</div>`;
+/* Wording shared with the permanent pages: public/sitePages.js. */
+function renderSitePage(id, back) {
+  const P = AbilityFinderSitePages, lang = LANG === "fr" ? "fr" : "en";
+  const own = CATALOGUE_INDEX.filter(([rowId]) => !verifiedFor({ id: rowId }).inherited).length;
+  const page = P.page(id, lang, { t, inApp: true, review: { checked: own, rest: CATALOGUE_INDEX.length - own, month: sitePageReviewMonth() } });
+  const path = P.PATHS[id][lang];
   return `
   <section class="legal">
-    <button class="back-link" id="p-back">${icon("arrowLeft")} Back</button>
-    <p class="section-label">Privacy &amp; disclaimer</p>
-    <h1 class="legal-title">Your information stays with you</h1>
-    <p class="legal-lede">AbilityFinder is built to be private by default. Here's exactly how it works — in plain language.</p>
-
-    ${block("What stays on your device", `<p>AbilityFinder has no accounts, sign-up, or advertising. By default, your wizard answers, progress, checklist ticks, bookmarks, browse search, and settings live only in <b>your own browser</b>, in this site's IndexedDB database. We can't see that local state, and it is not sent to our Worker. Renewal dates you type stay in your browser too. ${t("letter.storage")}</p>`)}
-    ${block(t("backup.title"), `<p>${t("backup.privacy")}</p><button class="btn btn-ghost" type="button" data-info-nav="backup">${t("backup.link")}</button>`)}
-    ${block("Two optional ways information leaves your browser", `<p><b>Assistant:</b> The Ask a question button opens an optional assistant. Before you type, you must agree to send data. Each time you send, the entire current in-memory conversation (up to 20 messages) is sent through our Worker to <b>Cloudflare's AI service</b>. It is not saved in IndexedDB or linked to an AbilityFinder account, but the words leave your browser, so <b>please don't type your name, address, or health details you would rather not send</b>.</p><p><b>Feedback:</b> Choosing “Send feedback” posts the type, message, and optional reply email to our Worker. The feedback is emailed to AbilityFinder's pinned inbox and the emailed copy may be retained by the mail provider. Choosing “Open my email app instead” does not submit the form through our Worker.</p><p>The assistant can be <b>wrong</b>. It can explain confusing wording, explain what a form asks for, and point to a guide. It cannot tell you whether you qualify or quote dollar amounts — the checked guides and official pages are the final word.</p>`)}
-    ${block(t("privacy.technical"), `<p>${t("privacy.rateLimit")} ${t("privacy.serverLogs")}</p><p>AbilityFinder uses <b>Cloudflare Web Analytics</b> to count visits and see which pages and guides are viewed, so we can tell whether the site is helping people. It does not use cookies, does not follow you to other websites, and never sees your answers to the questions, which stay on your device. It records things like the page address, the website that sent you here, your country, your type of device and browser, and how fast the page loaded.</p>`)}
-    ${block("No tracking cookies, no ads", `<p>There is no advertising and no tracking across other websites. We don't set tracking cookies.</p>`)}
-    ${block("Fonts and files", `<p>All fonts and core app files are served from this site itself. The one outside script is Cloudflare's visit counter, described above.</p>`)}
-    ${block("Location", `<p>The “Use my location” button only asks your browser for your location when <b>you tap it</b>. A postal code stays in current-page memory; neither it nor your coordinates are saved in IndexedDB or sent to AbilityFinder. If you open a practitioner-search link, the postal code or coordinates are included in a user-initiated Google Maps URL and are then sent to Google under its privacy policy.</p>`)}
-    ${block("Links to other sites", `<p>Every “Apply” and official link opens the relevant government website in a new tab. Once you're on those sites, their own privacy policies apply — not ours.</p>`)}
-    ${block("Clearing your data", `<p>Click the <b>AbilityFinder</b> logo (or “Start over”) to wipe your answers, or clear your browser's site data at any time. IndexedDB is still browser-owned storage: if you clear this site's data or delete your browser profile, your saved progress is deleted and AbilityFinder cannot recover it.</p>`)}
-
-    <div class="legal-block">
-      <h2>Important disclaimer</h2>
-      <p>AbilityFinder is a free helper tool, <b>not</b> legal, medical, or financial advice, and it is not affiliated with the Government of ${SCOPE_GOVERNMENTS}. Dollar figures show published amounts or limits, not a personal payment estimate — your actual amount depends on your situation. Eligibility rules and amounts change; always confirm the current details on each official government page before you apply. Each guide shows when it was last checked.</p>
-    </div>
-
-    <button class="back-link bottom" id="p-back2">${icon("arrowLeft")} Back</button>
+    <button class="back-link" id="${back}-back">${icon("arrowLeft")} ${t("menu.back")}</button>
+    <p class="section-label">${page.kicker}</p>
+    <h1 class="legal-title">${page.title}</h1>
+    <p class="legal-lede">${page.lede}</p>
+    ${P.blocksHtml(page)}
+    <p class="cred-reviewed">${t("site.permanent")} <a href="${path}">abilityfinder.ca${path}</a></p>
+    <button class="back-link bottom" id="${back}-back2">${icon("arrowLeft")} ${t("menu.back")}</button>
   </section>`;
 }
+function sitePageReviewMonth() {
+  const [year, month] = DATA_VERIFIED_MONTH.split("-").map(Number);
+  return `${(LANG === "fr" ? MONTHS_FR : MONTHS_EN)[month - 1]} ${year}`;
+}
+function renderPrivacy() { return renderSitePage("privacy", "p"); }
 function wirePrivacy() {
   ["p-back", "p-back2"].forEach((id) => {
     const el = document.getElementById(id);
@@ -8037,24 +8054,7 @@ function wirePrivacy() {
 /* =============================================================================
    ABOUT & METHODOLOGY
    ========================================================================== */
-function renderAbout() {
-  const block = (h, body) => `<div class="legal-block"><h2>${h}</h2>${body}</div>`;
-  return `
-  <section class="legal">
-    <button class="back-link" id="a-back">${icon("arrowLeft")} Back</button>
-    <p class="section-label">About &amp; how we verify</p>
-    <h1 class="legal-title">Clear help, checked against official sources</h1>
-    <p class="legal-lede">AbilityFinder makes it easier to find disability benefits and understand what to do next.</p>
-
-    ${block("What AbilityFinder is", `<p>AbilityFinder is a free, independent tool that helps ${SCOPE_RESIDENTS} with disabilities find benefits in our catalog that may match their situation. It is not affiliated with any government. There is no login and there are no ads.</p>`)}
-    ${block("How we verify facts", `<p>Every benefit links to an official government source. ${CATALOGUE_INDEX.filter(([id]) => !verifiedFor({ id }).inherited).length} programs were individually re-checked against their official source; the remaining ${CATALOGUE_INDEX.filter(([id]) => verifiedFor({ id }).inherited).length} were last checked in the ${verifiedFor(null).label} catalogue review.</p><p>Every few hours, automated monitoring checks a rotating set of official links and flags pages that break or move. A working link does not mean the rules or amounts are unchanged. Each guide shows its review date and warns when the numbers are worth re-confirming.</p>`)}
-    ${block("What we never do", `<p>We do not create accounts, show ads, or set tracking cookies. Your answers stay on your device. We never sell your data. We count visits with Cloudflare Web Analytics, which does not use cookies.</p>`)}
-    ${block("Found a mistake?", `<p>Please tell us through the <button class="linklike js-feedback">feedback form</button>. Corrections help everyone who uses AbilityFinder.</p>`)}
-    ${block("Who runs this", `<p>AbilityFinder is an independent project built in Alberta by a small team. It is not a government service.</p>`)}
-
-    <button class="back-link bottom" id="a-back2">${icon("arrowLeft")} Back</button>
-  </section>`;
-}
+function renderAbout() { return renderSitePage("about", "a"); }
 
 function renderSupport() {
   const donation = DONATION_URL ? `
@@ -8085,6 +8085,16 @@ function renderSupport() {
   </section>`;
 }
 
+/* Scrolls to the form on the home page and puts keyboard focus on its heading. */
+function showFeedbackForm() {
+  requestAnimationFrame(() => {
+    const area = document.getElementById("feedback");
+    if (!area) return;
+    area.scrollIntoView({ block: "start" });
+    const heading = area.querySelector("h2, h3");
+    if (heading) { heading.tabIndex = -1; heading.focus({ preventScroll: true }); }
+  });
+}
 function wireInfoPage(backIds) {
   backIds.forEach((id) => {
     const el = document.getElementById(id);
@@ -8093,7 +8103,7 @@ function wireInfoPage(backIds) {
   document.querySelectorAll(".js-feedback").forEach((el) => {
     el.addEventListener("click", () => {
       setState("landing");
-      requestAnimationFrame(() => document.getElementById("feedback")?.scrollIntoView({ block: "start" }));
+      showFeedbackForm();
     });
   });
 }
@@ -13184,7 +13194,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   // A topic that cannot download is reported by render(), with a retry.
   // Only known deep links. Consume tool links so a reload after import
   // opens the saved destination rather than returning to the file picker.
-  let pendingFix = null;
+  let pendingFix = null, pendingFeedback = false;
   const entry = history.state;
   const homeEntry = entry?.homeFrom || (entry?.view === "landing" && entry.homeControls) ? entry : null;
   if (homeEntry) {
@@ -13205,7 +13215,13 @@ document.addEventListener("DOMContentLoaded", async () => {
       view = params.get("view");
       history.replaceState(null, "", window.location.pathname);
     }
-    if (params.get("view") === "privacy") view = "privacy";
+    if (["privacy", "about"].includes(params.get("view"))) view = params.get("view");
+    // "Feedback form" on a permanent page: the form is on the home page.
+    if (params.get("view") === "feedback") {
+      view = "landing";
+      pendingFeedback = true;
+      history.replaceState(null, "", window.location.pathname);
+    }
     // The questionnaire button on a static guide opens the first question.
     if (params.get("view") === "wizard") {
       view = "wizard";
@@ -13240,6 +13256,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   history.replaceState({ ...homeEntry, view, stepIndex, detailId, topicId }, "");
   render();
   if (!document.querySelector(".render-error")) baselineProgramChanges();
+  if (pendingFeedback) showFeedbackForm();
   if (pendingFix) {
     const id = pendingFix;
     const pack = CATALOGUE_INDEX.find((row) => row[0] === id);

@@ -32,10 +32,10 @@ test("the menu opens short, shows one section at a time and forgets it when clos
   expect(await visible(page)).toEqual(["start", "applications"]);
 });
 
-test("every menu link opens its page, and the footer keeps four links", async ({ page }) => {
+test("every menu link opens its page, and the footer keeps five links", async ({ page }) => {
   test.slow();
   await gotoReady(page);
-  await expect(page.locator(".site-footer .linklike")).toHaveText(["About & how we verify", "Privacy & disclaimer", "Accessibility statement", "Support AbilityFinder"]);
+  await expect(page.locator(".site-footer .linklike")).toHaveText(["About & how we verify", "Privacy & disclaimer", "Contact", "Accessibility statement", "Support AbilityFinder"]);
   const seen = new Set();
   for (const nav of ["browse", "grants", "coverage", "appeals", "payments", "moving", "helping", "organizations", "about", "updates", "impact", "backup", "privacy", "support", "professionals"]) {
     await menuGo(page, nav);

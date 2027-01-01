@@ -117,7 +117,7 @@ test('verification and money labels do not make the former site-wide claims', ()
   const card = id => vm.runInContext(`cardValue(BENEFITS.find(b => b.id === ${JSON.stringify(id)}))`, ctx);
   assert.match(card('cdb-adult'), /How much[\s\S]*amount-money[\s\S]*Maximum\. You may get less\.[\s\S]*amount-sub/);
   assert.match(card('adult-health-benefit'), /What you get[\s\S]*Prescriptions, dental, optical, ambulance and diabetes supplies<\/span><\/span>[\s\S]*>Alberta publishes no annual dollar value<\/span>/);
-  assert.match(app, /Every few hours.*rotating set/);
+  assert.match(fs.readFileSync('public/sitePages.js', 'utf8'), /Every few hours.*rotating set/);
 });
 
 test('the old CSIL rate, the two dead PDFs and the dead portal are gone from public/ and src/', () => {

@@ -7,6 +7,12 @@ const path = require("node:path");
 
 const ROOT = path.join(__dirname, "..");
 const source = (name) => fs.readFileSync(path.join(ROOT, name), "utf8");
+// The privacy page's wording lives in public/sitePages.js, shared by the app and /privacy.
+const sitePages = require("../public/sitePages.js");
+const privacyPage = (lang) => {
+  const { t } = require("../public/i18n.js");
+  return sitePages.blocksHtml(sitePages.page("privacy", lang, { t: (key) => t(key, lang), review: {} }));
+};
 
 test("user-facing privacy copy discloses assistant and feedback submissions", () => {
   const app = source("public/app.js");
@@ -16,8 +22,11 @@ test("user-facing privacy copy discloses assistant and feedback submissions", ()
   const archive = source("ARCHIVAL_KNOWLEDGE_BASE.md");
 
   assert.doesNotMatch(app, /There is <b>one exception<\/b>|assistant — the one exception|only part of AbilityFinder that sends/i);
-  assert.match(app, /two optional ways information leaves your browser/i);
-  assert.match(app, /feedback.*emailed to AbilityFinder/i);
+  assert.doesNotMatch(source("public/sitePages.js"), /one exception|only part of AbilityFinder that sends/i);
+  assert.match(privacyPage("en"), /two optional ways information leaves your browser/i);
+  assert.match(privacyPage("en"), /feedback.*emailed to AbilityFinder/i);
+  assert.match(privacyPage("fr"), /Deux façons facultatives/);
+  assert.match(privacyPage("fr"), /envoyé par courriel à AbilityFinder/);
   assert.doesNotMatch(html, /only part of AbilityFinder that sends anything over the internet/i);
   assert.match(html, /feedback form is the other optional submission/i);
   assert.match(i18n, /Send feedback.*sends this form to AbilityFinder/i);
@@ -28,12 +37,13 @@ test("user-facing privacy copy discloses assistant and feedback submissions", ()
 });
 
 test("assistant disclosures describe the full in-memory conversation sent", () => {
-  const app = source("public/app.js");
   const html = source("public/index.html");
   const readme = source("README.md");
   const handoff = source("HANDOFF.md");
 
-  for (const [name, text] of [["app", app], ["html", html], ["README", readme], ["HANDOFF", handoff]]) {
+  assert.match(privacyPage("en"), /entire current conversation \(up to 20 messages\).*Cloudflare's AI service/);
+  assert.match(privacyPage("fr"), /toute la conversation en cours \(jusqu’à 20 messages\).*service d’IA de Cloudflare/);
+  for (const [name, text] of [["html", html], ["README", readme], ["HANDOFF", handoff]]) {
     assert.match(text, /entire current in-memory conversation.*up to 20 messages/i, name);
   }
 });
@@ -64,8 +74,9 @@ test("analytics is cookieless Cloudflare Web Analytics only, disclosed, and noth
   const embed = source("public/embed.html");
   const guidesDir = path.join(ROOT, "public", "guides");
 
-  assert.match(app, /uses <b>Cloudflare Web Analytics<\/b> to count visits/i);
-  assert.match(app, /does not use cookies, does not follow you to other websites, and never sees your answers/i);
+  assert.match(privacyPage("en"), /uses <b>Cloudflare Web Analytics<\/b> to count visits/i);
+  assert.match(privacyPage("en"), /does not use cookies, does not follow you to other websites, and never sees your answers/i);
+  assert.match(privacyPage("fr"), /n’utilise pas de témoins, ne vous suit pas sur d’autres sites et ne voit jamais vos réponses/);
   assert.doesNotMatch(app, /does not run client-side analytics|use third-party trackers/i);
   assert.match(i18n, /cookieless Cloudflare Web Analytics/i);
   assert.match(i18n, /Cloudflare Web Analytics, sans témoins/i);
@@ -136,9 +147,8 @@ test("source comments link to current headings and schedules", () => {
 
 test("privacy page explains both the IP limiter and technical logs in both languages", () => {
   const { t } = require("../public/i18n.js");
-  const app = source("public/app.js");
   const worker = source("src/index.js");
-  assert.match(app, /\$\{t\("privacy.rateLimit"\)\} \$\{t\("privacy.serverLogs"\)\}/);
+  for (const lang of ["en", "fr"]) assert.ok(privacyPage(lang).includes(`${t("privacy.rateLimit", lang)} ${t("privacy.serverLogs", lang)}`), lang);
   assert.equal([...worker.matchAll(/headers\.get\("CF-Connecting-IP"\)/g)].length, 2);
   assert.match(source("wrangler.jsonc"), /"observability":\s*{\s*"enabled": true/);
   assert.match(t("privacy.rateLimit", "en"), /IP address.*repeated requests/);

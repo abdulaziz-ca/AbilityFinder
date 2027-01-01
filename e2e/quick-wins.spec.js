@@ -176,7 +176,7 @@ test('UX-01 "the guide privacy link deep-links to the privacy view"', async ({ p
   expect(checkedLinks.length).toBeGreaterThanOrEqual(10);
   expect(bareRootLinks).toEqual([]);
   for (const { file, href } of checkedLinks) {
-    expect(href, `${path.basename(file)} privacy footer href`).toContain("?view=privacy");
+    expect(["/privacy", "/fr/confidentialite"], `${path.basename(file)} privacy footer href`).toContain(href);
   }
 
   await page.goto("/");

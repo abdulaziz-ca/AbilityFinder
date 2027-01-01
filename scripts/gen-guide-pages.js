@@ -12,6 +12,7 @@ const appeals = require("../public/appeals.js");
 const payments = require("../public/payments.js");
 const moving = require("../public/moving.js");
 const helping = require("../public/helping.js");
+const sitePages = require("../public/sitePages.js");
 const freeHelp = require("../public/freeHelp.js");
 // The build day comes from the changelog, not the clock, so the same sources give
 // the same files on any day. The visitor's browser refreshes each status badge.
@@ -71,7 +72,7 @@ const freshnessConstants = ["DATA_VERIFIED_MONTH", "STALE_MONTHS", "MONTHS_EN"]
   .map(name => appSource.match(new RegExp(`^const ${name} = .*;$`, "m"))?.[0]);
 const freshnessFunction = appSource.match(/function verifiedFor\([^]*?\n\}/)?.[0];
 if (freshnessConstants.some(x => !x) || !freshnessFunction) throw new Error("Missing app freshness helper");
-vm.runInContext(freshnessConstants.join("\n") + "\n" + freshnessFunction + "\nglobalThis.guideFreshness = verifiedFor; globalThis.guideStaleMonths = STALE_MONTHS;", ctx);
+vm.runInContext(freshnessConstants.join("\n") + "\n" + freshnessFunction + "\nglobalThis.guideFreshness = verifiedFor; globalThis.guideStaleMonths = STALE_MONTHS; globalThis.guideReviewMonth = DATA_VERIFIED_MONTH;", ctx);
 // Reuse the app's list and property markup on both guide surfaces.
 vm.runInContext(fs.readFileSync(path.join(ROOT, "public", "icons.js"), "utf8"), ctx);
 for (const name of ["guideItem", "valueLabelKey", "guideList", "guidePaperCount", "guidePapers", "guidePaperProperty", "guideVerifiedProperty"]) {
@@ -213,7 +214,6 @@ const GUIDE_LABELS = {
   en: {
     level: (x) => x, category: (x) => x, verified: (x) => x,
     html: "en", home: "AbilityFinder home", find: "Find benefits", guides: "Program guides",
-    privacy: "Privacy &amp; disclaimer",
     independent: "AbilityFinder is independent and not affiliated with any government. Always confirm details with the official source.",
     whatItIs: "What it is", goodToKnow: "Good to know", mustMeet: "What you must meet",
     mustAny: "The program requires at least one of these:", mustAll: "You must meet all of these:",
@@ -245,7 +245,6 @@ const GUIDE_LABELS = {
       return m[1] === "Info verified" ? `Information vérifiée en ${when}` : `Revue du catalogue de ${when}`;
     },
     html: "fr-CA", home: "Accueil AbilityFinder", find: "Trouver des prestations", guides: "Guides des programmes",
-    privacy: "Confidentialité et avis",
     independent: "AbilityFinder est indépendant et n’est affilié à aucun gouvernement. Confirmez toujours les détails auprès de la source officielle.",
     whatItIs: "En quoi consiste le programme", goodToKnow: "Bon à savoir", mustMeet: "Conditions à remplir",
     mustAny: "Le programme exige au moins une de ces conditions :", mustAll: "Vous devez remplir toutes ces conditions :",
@@ -306,7 +305,8 @@ const SITE = "https://abilityfinder.ca";
 const GUIDES_URL = `${SITE}/guides/`;
 
 function breadcrumbJson(name, canonical, lang) {
-  const crumbs = [[t("l2b.home", lang), `${SITE}/`], [t("topic.related", lang), GUIDES_URL]];
+  const crumbs = [[t("l2b.home", lang), `${SITE}/`]];
+  if (canonical.startsWith(GUIDES_URL)) crumbs.push([t("topic.related", lang), GUIDES_URL]);
   if (canonical !== GUIDES_URL) crumbs.push([name, canonical]);
   return JSON.stringify({
     "@context": "https://schema.org",
@@ -315,7 +315,7 @@ function breadcrumbJson(name, canonical, lang) {
   }).replace(/</g, "\\u003c"); // Prevent HTML parsing from closing the data block.
 }
 
-function head({ title, desc, canonical, name, lang = "en", papers = false }) {
+function head({ title, desc, canonical, name, lang = "en", papers = false, alternates = null }) {
   return `  <head>
     <!-- template r2 -->
     <meta charset="UTF-8" />
@@ -323,7 +323,8 @@ function head({ title, desc, canonical, name, lang = "en", papers = false }) {
     <meta name="color-scheme" content="dark light" />
     <title>${esc(title)}</title>
     <meta name="description" content="${esc(desc)}" />
-    <link rel="canonical" href="${esc(canonical)}" />
+    <link rel="canonical" href="${esc(canonical)}" />${alternates ? Object.entries(alternates).map(([code, href]) => `
+    <link rel="alternate" hreflang="${code}" href="${SITE}${href}" />`).join("") : ""}
     <meta property="og:type" content="website" />
     <meta property="og:title" content="${esc(title)}" />
     <meta property="og:description" content="${esc(desc)}" />
@@ -376,7 +377,7 @@ function footer(L = GUIDE_LABELS.en) {
   return `      <footer class="site-footer">
         <div class="sf-brand">AbilityFinder</div>
         <div class="sf-links">
-          <a class="guide-link" href="https://abilityfinder.ca/?view=privacy">${L.privacy}</a>
+          ${["privacy", "about", "contact"].map((id) => `<a class="guide-link" href="${sitePages.PATHS[id][L.html === "en" ? "en" : "fr"]}">${esc(sitePages.NAMES[id][L.html === "en" ? "en" : "fr"])}</a>`).join("\n          ")}
           <span class="sf-note">${L.independent}</span>
         </div>
       </footer>`;
@@ -569,6 +570,41 @@ ${footer()}
 `;
 }
 
+/* Privacy, About and Contact as permanent pages, in both languages. */
+const SITE_PAGES = Object.keys(sitePages.PATHS).flatMap((id) => ["en", "fr"].map((lang) => ({ id, lang, path: sitePages.PATHS[id][lang] })));
+function sitePage({ id, lang, path: route }) {
+  const L = GUIDE_LABELS[lang];
+  const own = allBenefits.filter((b) => !ctx.guideFreshness(b).inherited).length;
+  const [year, month] = ctx.guideReviewMonth.split("-").map(Number);
+  const page = sitePages.page(id, lang, {
+    t: (key) => t(key, lang),
+    inApp: false,
+    review: { checked: own, rest: allBenefits.length - own, month: new Intl.DateTimeFormat(`${lang}-CA`, { month: "long", year: "numeric" }).format(new Date(year, month - 1, 1)) },
+  });
+  const other = lang === "en" ? "fr" : "en";
+  const name = sitePages.NAMES[id][lang];
+  return `<!DOCTYPE html>
+<html lang="${L.html}">
+${head({ title: `${name} — AbilityFinder`, name, desc: page.lede, canonical: SITE + route, lang, alternates: sitePages.PATHS[id] })}
+  <body>
+${header(L)}
+    <div class="wrap">
+      <main class="detail site-page">
+        <section class="legal">
+          <p class="section-label">${page.kicker}</p>
+          <h1 class="legal-title">${page.title}</h1>
+          <p class="legal-lede">${page.lede}</p>
+          <p class="site-lang"><a class="guide-link" href="${sitePages.PATHS[id][other]}" lang="${other === "fr" ? "fr-CA" : "en"}" hreflang="${other}">${t("site.otherLang", lang)}</a></p>
+${sitePages.blocksHtml(page)}
+        </section>
+      </main>
+${footer(L)}
+    </div>
+  </body>
+</html>
+`;
+}
+
 const skippedIds = [];
 const publishableBenefits = benefits.filter((b) => {
   if (officialLinks(b).length) return true;
@@ -650,8 +686,9 @@ function reviewedDate(raw) {
 function renderSitemap(previous) {
   const preserved = [...previous.matchAll(/  <url>\n[\s\S]*?  <\/url>/g)]
     .map(m => m[0])
-    .filter(block => !/<loc>https:\/\/abilityfinder\.ca\/guides(?:\/|<)/.test(block));
+    .filter(block => !/<loc>https:\/\/abilityfinder\.ca\/guides(?:\/|<)/.test(block) && !SITE_PAGES.some(p => block.includes(`<loc>${SITE}${p.path}</loc>`)));
   const guideUrls = [
+    ...SITE_PAGES.map(p => [SITE + p.path, ""]),
     [GUIDES_URL, ""],
     ...TOPICS.map(topic => [`${GUIDES_URL}${topic.id}`, reviewedDate(topic.updated)]),
     ...publishableBenefits.map(b => {
@@ -665,7 +702,7 @@ ${preserved.join("\n")}
 ${guideUrls.map(([url, lastmod]) => `  <url>
     <loc>${url}</loc>${lastmod ? `\n    <lastmod>${lastmod}</lastmod>` : ""}
     <changefreq>monthly</changefreq>
-    <priority>${url === GUIDES_URL ? "0.8" : "0.7"}</priority>
+    <priority>${url === GUIDES_URL ? "0.8" : url.startsWith(GUIDES_URL) ? "0.7" : "0.5"}</priority>
   </url>`).join("\n")}
 </urlset>
 `;
@@ -684,6 +721,11 @@ function writeGuides() {
     fs.writeFileSync(path.join(OUT_DIR, `${topic.id}.html`), cleanGeneratedWhitespace(topicPage(topic)));
   }
   fs.writeFileSync(path.join(OUT_DIR, "index.html"), cleanGeneratedWhitespace(guideIndex));
+  for (const entry of SITE_PAGES) {
+    const file = path.join(ROOT, "public", `${entry.path.slice(1)}.html`);
+    fs.mkdirSync(path.dirname(file), { recursive: true });
+    fs.writeFileSync(file, cleanGeneratedWhitespace(sitePage(entry)));
+  }
   const oldSitemap = fs.existsSync(SITEMAP) ? fs.readFileSync(SITEMAP, "utf8") : "";
   fs.writeFileSync(SITEMAP, renderSitemap(oldSitemap));
   console.log(`gen:guides — wrote ${publishableBenefits.length} benefit pages + public/guides/index.html and public/sitemap.xml`);
@@ -691,4 +733,4 @@ function writeGuides() {
 }
 
 if (require.main === module) writeGuides();
-module.exports = { benefitPage, publishableBenefits, guideIndex, topicPage, renderSitemap, reviewedDate, writeGuides };
+module.exports = { benefitPage, publishableBenefits, guideIndex, topicPage, renderSitemap, reviewedDate, writeGuides, sitePage, SITE_PAGES };

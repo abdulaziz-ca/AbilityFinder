@@ -4523,4 +4523,11 @@ html.v2 body.a11y-contrast-light .final-cta { background: var(--panel); }
   html.v2 .a11y-expand .sw::after { background: ButtonText; forced-color-adjust: none; }
 }
 @media print { html.v2 .a11y-panel, html.v2 .reading-guide { display: none !important; } }
+
+/* Permanent privacy, about and contact pages (public/sitePages.js). */
+html.v2 section.legal .site-lang { margin: 0; }
+html.v2 section.legal .site-lang a, html.v2 section.legal .cred-reviewed a { display: inline-flex; align-items: center; min-height: 44px; }
+html.v2 .site-page .guide-link { overflow-wrap: anywhere; }
+html.v2 a.linklike { display: inline-flex; align-items: center; }
+html.v2 section.legal > .legal-block > ul:last-child { margin-bottom: 0; }
 /* === DESIGN V2 END === */
