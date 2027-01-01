@@ -1074,12 +1074,12 @@ const BENEFIT_RENEWALS = {
 };
 
 const BENEFIT_META = {
-  "ei-sickness": {"effort":"Online form: about one hour, plus a medical certificate","wait":"First payment about 28 days after you apply"},
-  "ei-caregiving": {"effort":"Online form and medical certificate","wait":"First payment about 28 days after you apply"},
-  "oas-gis": {"effort":"Check your enrolment letter first","wait":"About 14 days online or 120 days by mail"},
-  "veterans-disability": {"effort":"Apply online or on paper","wait":"Not stated on the apply page"},
-  "nihb": {"effort":"Show client ID to your provider","wait":"Prior approval wait not stated"},
-  "jordans-principle": {"effort":"Request form, cost list and support letter","wait":"The program warns of delays"},
+  "ei-sickness": {"difficulty":2,"effort":"Online form: about one hour, plus a medical certificate","wait":"First payment about 28 days after you apply"},
+  "ei-caregiving": {"difficulty":2,"effort":"Online form and medical certificate","wait":"First payment about 28 days after you apply"},
+  "oas-gis": {"difficulty":1,"effort":"Check your enrolment letter first","wait":"About 14 days online or 120 days by mail"},
+  "veterans-disability": {"difficulty":1,"effort":"Apply online or on paper","wait":"Not stated on the apply page"},
+  "nihb": {"difficulty":2,"effort":"Show client ID to your provider","wait":"Prior approval wait not stated"},
+  "jordans-principle": {"difficulty":3,"effort":"Request form, cost list and support letter","wait":"The program warns of delays"},
   "beaumont-recreation-inclusion-subsidy": { difficulty: 1, effort: "Application form", wait: "Not published" },
   "brooks-recreation-fee-assistance": { difficulty: 2, effort: "Form plus proof", wait: "Not published" },
   "hinton-freedom-express": { difficulty: 2, effort: "Form and possible assessment", wait: "Contact within 5 business days" },
@@ -2745,7 +2745,7 @@ const BENEFITS = [
     "applyUrl": "https://www.canada.ca/en/services/benefits/ei/ei-sickness/apply.html",
     "source": "https://www.canada.ca/en/services/benefits/ei/ei-sickness/qualify.html",
     "detail": {
-      "about": "Employment Insurance (EI) pays 55% of earnings, up to the weekly cap. You need 600 insured hours in the 52 weeks before the claim starts. Your weekly earnings must drop by more than 40% for at least one week. You must still be available for work if not for the medical condition.",
+      "aboutList": {"lead": "Employment Insurance (EI) pays 55% of earnings, up to the weekly cap. To get it", "items": ["You need 600 insured hours in the 52 weeks before the claim starts.", "Your weekly earnings must drop by more than 40% for at least one week.", "You must still be available for work if not for the medical condition."]},
       "steps": [
         "Apply online as soon as you stop work. You can resume a saved form for 72 hours.",
         "Send any records Service Canada asks for online, by mail or at a Service Canada office.",
@@ -2760,8 +2760,8 @@ const BENEFITS = [
       "tips": [
         "If you apply more than four weeks after your last day of work, you may lose benefits.",
         "You pay any fee for the medical certificate. Keep it for six years if Service Canada does not ask for it.",
-        "Ask for a free review with form INS5210 within 30 days of when Service Canada told you its decision. Take it in or mail it. For a late request, explain why.",
-        "If you still disagree, appeal to the EI Board of Appeal within 30 days of getting the review decision.",
+        "Ask for a free review with form INS5210. Take it in or mail it. For a late request, explain why.",
+        "If you still disagree, appeal to the EI Board of Appeal.",
         "The official pages used here do not say how this affects disability income."
       ],
       "time": "One unpaid week. The first payment is about 28 days after you apply.",
@@ -2789,8 +2789,8 @@ const BENEFITS = [
         "tips": [
           "Vous pourriez perdre des prestations si vous attendez plus de quatre semaines après votre dernier jour de travail.",
           "Vous payez les frais du certificat médical. Si Service Canada ne le demande pas, gardez-le six ans.",
-          "Demandez une révision gratuite avec le formulaire INS5210. Remettez-le en personne ou postez-le dans les 30 jours suivant l’annonce de la décision. Expliquez tout retard.",
-          "Si vous contestez encore la décision, faites appel au Conseil d’appel de l’assurance-emploi dans les 30 jours suivant la réception de la décision de révision.",
+          "Demandez une révision gratuite avec le formulaire INS5210. Remettez-le en personne ou postez-le. Expliquez tout retard.",
+          "Si vous contestez encore la décision, faites appel au Conseil d’appel de l’assurance-emploi.",
           "Les pages officielles consultées ne disent pas comment ces prestations touchent les prestations d’invalidité."
         ],
         "time": "Une semaine sans paiement. Le premier versement arrive environ 28 jours après la demande.",
@@ -2830,7 +2830,7 @@ const BENEFITS = [
         "Employees need at least 600 insured hours and a drop in weekly earnings of more than 40% for at least one week.",
         "If self-employed, check your EI agreement. It must have been active at least 12 months. You need at least $9,515 in net self-employment income in 2026 and a drop of more than 40% in the time you spend on your business.",
         "If you fish for work, check the $3,760 earnings rule for your claim period.",
-        "Ask for a free review within 30 days of when Service Canada told you its decision. Use INS5210. If you still disagree, appeal to the EI Board of Appeal within 30 days of getting the review decision.",
+        "Ask for a free review with form INS5210. If you still disagree, appeal to the EI Board of Appeal.",
         "The official apply page tells you to apply right away. It does not state a four-week cutoff for this benefit."
       ],
       "time": "One unpaid week. If caregivers share the benefit, only one serves it. The first payment is about 28 days after you apply.",
@@ -2859,7 +2859,7 @@ const BENEFITS = [
           "Si vous êtes à l’emploi, il faut au moins 600 heures assurables et une baisse de rémunération de plus de 40 % pendant au moins une semaine.",
           "Si vous êtes à votre compte, vérifiez votre entente d’assurance-emploi. Elle doit être en vigueur depuis au moins 12 mois. Il faut un revenu net de travail autonome d’au moins 9 515 $ en 2026. Le temps consacré à votre entreprise doit baisser de plus de 40 %.",
           "Si vous travaillez dans la pêche, vérifiez la règle des 3 760 $ de rémunération pour la période visée.",
-          "Demandez une révision gratuite avec le formulaire INS5210 dans les 30 jours suivant l’annonce de la décision. Si vous contestez encore la décision, faites appel au Conseil d’appel de l’assurance-emploi dans les 30 jours suivant la réception de la décision de révision.",
+          "Demandez une révision gratuite avec le formulaire INS5210. Si vous contestez encore la décision, faites appel au Conseil d’appel de l’assurance-emploi.",
           "La page officielle dit de faire la demande sans tarder. Elle ne donne pas de délai de quatre semaines pour ces prestations."
         ],
         "time": "Une semaine sans paiement. Si plusieurs proches se partagent les prestations, une seule personne attend cette semaine. Le premier versement arrive environ 28 jours après la demande.",
@@ -2883,7 +2883,7 @@ const BENEFITS = [
     "applyUrl": "https://www.canada.ca/en/services/benefits/publicpensions/old-age-security/apply.html",
     "source": "https://www.canada.ca/en/services/benefits/publicpensions/old-age-security/eligibility.html",
     "detail": {
-      "about": "OAS starts at age 65 or later. If you live in Canada, check your citizenship or legal residence and whether you have lived here at least 10 years since age 18. If you live abroad, check the 20-year rule. GIS needs OAS, residence in Canada and income below the limit. A sponsorship agreement can block GIS, with some exceptions.",
+      "aboutList": {"lead": "OAS starts at age 65 or later. Check these rules", "items": ["If you live in Canada: citizenship or legal residence, and at least 10 years here since age 18.", "If you live abroad: the 20-year rule.", "For GIS: you get OAS, live in Canada and have income below the limit.", "A sponsorship agreement can block GIS, with some exceptions."]},
       "steps": [
         "Watch for an OAS letter around your 64th birthday. If none comes within a month after your birthday, call Service Canada.",
         "If you need to apply, use My Service Canada Account at least one month after you turn 64 or mail form ISP-3550. Use ISP-3025 for GIS only.",
@@ -2899,7 +2899,7 @@ const BENEFITS = [
         "For Jan to Mar 2027, the OAS maximum is $765.55 a month at 65 to 74 and $842.11 at 75 or older. Check the limits on 2025 net world income.",
         "Use the official payment table to check the GIS limit for your income and family status.",
         "Ages 60 to 64: check the Allowance if your spouse gets OAS and meets the GIS rules. Check the income, status, residence and sponsorship rules. If your spouse died, see the Allowance for the Survivor in the payment table.",
-        "Ask for a review within 90 days of getting your decision letter. Use My Service Canada Account, form ISP-3134 or a signed letter.",
+        "Ask for a review if you disagree. Use My Service Canada Account, form ISP-3134 or a signed letter.",
         "The official apply page used here does not state a back payment limit."
       ],
       "time": "About 14 days online or 120 days by mail. It may take longer.",
@@ -2928,7 +2928,7 @@ const BENEFITS = [
           "De janvier à mars 2027, le maximum mensuel de la SV est de 765,55 $ de 65 à 74 ans et de 842,11 $ dès 75 ans. Vérifiez les limites de revenu net mondial de 2025.",
           "Consultez le tableau officiel des paiements pour vérifier la limite du SRG selon votre revenu et votre situation familiale.",
           "De 60 à 64 ans, renseignez-vous sur l’Allocation si votre conjoint reçoit la SV et répond aux critères du SRG. Vérifiez les règles de revenu, de statut, de résidence et de parrainage. Si votre conjoint est décédé, voyez l’Allocation au survivant dans le tableau des paiements.",
-          "Demandez une révision dans les 90 jours suivant la réception de la lettre de décision. Utilisez Mon dossier Service Canada, le formulaire ISP-3134 ou une lettre signée.",
+          "Demandez une révision si vous n’êtes pas d’accord. Utilisez Mon dossier Service Canada, le formulaire ISP-3134 ou une lettre signée.",
           "La page officielle de demande consultée ne donne pas de limite pour les paiements rétroactifs."
         ],
         "time": "Environ 14 jours en ligne ou 120 jours par la poste. Le délai peut être plus long.",
@@ -2952,7 +2952,7 @@ const BENEFITS = [
     "applyUrl": "https://www.veterans.gc.ca/en/financial-programs-and-services/compensation-illness-or-injury/disability-benefits",
     "source": "https://www.veterans.gc.ca/en/financial-programs-and-services/compensation-illness-or-injury/disability-benefits",
     "detail": {
-      "about": "Check the list of service groups. It includes Canadian Armed Forces members and veterans, and current and former RCMP members. It also includes Second World War and Korea veterans, including the Merchant Navy, and certain Second World War civilians. The condition must be linked to service.",
+      "aboutList": {"lead": "The condition must be linked to service. The service groups include", "items": ["Canadian Armed Forces members and veterans.", "Current and former RCMP members.", "Second World War and Korea veterans, including the Merchant Navy.", "Certain Second World War civilians."]},
       "steps": [
         "Apply through My VAC Account, or use form PEN-923 by mail or in person.",
         "Take a paper form to a VAC office, CAF Transition Centre or Service Canada office. The Royal Canadian Legion and The War Amps offer free help.",
@@ -2993,7 +2993,7 @@ const BENEFITS = [
         "tips": [
           "Au 1er janvier 2026, l’indemnité pour douleur et souffrance à 100 % était de 1 419,82 $ par mois ou de 461 956,71 $ en un seul versement. La pension d’invalidité de catégorie 1 pour une personne seule était de 3 513,48 $ par mois.",
           "Si vous avez de nouvelles preuves, demandez une révision ministérielle. Le Tribunal des anciens combattants (révision et appel) peut tenir une audience de révision, puis une audience d’appel.",
-          "Pour obtenir l’aide gratuite d’un avocat, appelez le Bureau de services juridiques des pensions au 1-877-228-2250. Le délai pour saisir la Cour fédérale est de 30 jours.",
+          "Pour obtenir l’aide gratuite d’un avocat, appelez le Bureau de services juridiques des pensions au 1-877-228-2250.",
           "Le tableau officiel consulté n’affichait pas les taux de 2027."
         ],
         "time": "La page officielle de demande consultée ne donne pas de délai de décision.",
@@ -3032,7 +3032,7 @@ const BENEFITS = [
         "There are three levels of appeal. You cannot appeal items the program excludes. Send the signed letter by mail, fax or the NIHB web account, not email. For medical travel, use mail or fax only.",
         "The official appeal page does not list a general appeal deadline."
       ],
-      "time": "NIHB aims to decide appeals within 30 business days 80% of the time. The official pages used here do not state a wait for prior approval.",
+      "time": "The official pages used here do not state a wait for prior approval.",
       "phone": "Ask your NIHB regional office. The official eligibility page points to regional contacts."
     },
     "fr": {
@@ -3058,7 +3058,7 @@ const BENEFITS = [
           "Il y a trois niveaux d’appel. Vous ne pouvez pas contester une exclusion du programme. Envoyez la lettre signée par la poste, par télécopieur ou par le compte Web des SSNA, pas par courriel. Pour les déplacements médicaux, utilisez seulement la poste ou le télécopieur.",
           "La page officielle sur les appels ne fixe pas de délai général pour faire appel."
         ],
-        "time": "Les SSNA visent une décision d’appel dans les 30 jours ouvrables dans 80 % des cas. Les pages officielles consultées ne donnent pas de délai pour l’autorisation préalable.",
+        "time": "Les pages officielles consultées ne donnent pas de délai pour l’autorisation préalable.",
         "phone": "Communiquez avec le bureau régional des SSNA. La page officielle sur l’admissibilité donne accès aux coordonnées régionales."
       }
     }
@@ -3079,7 +3079,7 @@ const BENEFITS = [
     "applyUrl": "https://www.sac-isc.gc.ca/eng/1568396296543/1582657596387",
     "source": "https://www.sac-isc.gc.ca/eng/1568396296543/1582657596387",
     "detail": {
-      "about": "The child must be under the age of majority and live in Canada on a permanent basis. Check whether the child or a parent or guardian is registered or can register under the Indian Act, the child's Nation recognizes them for this purpose, or the child usually lives on reserve.",
+      "aboutList": {"lead": "The child must be under the age of majority and live in Canada on a permanent basis. One of these must also be true", "items": ["The child is registered or can register under the Indian Act.", "A parent or guardian is registered or can register under the Indian Act.", "The child's Nation recognizes them for this purpose.", "The child usually lives on reserve."]},
       "steps": [
         "Contact the call centre or regional focal point. Help with the form is free.",
         "Explain the gap, delay or denial. Send the form and papers. The PDF form will not open on a phone.",
@@ -3092,7 +3092,7 @@ const BENEFITS = [
       ],
       "tips": [
         "Requests can be for things like speech therapy, mobility aids, medical supplies, respite for medical needs, tutoring or travel to appointments.",
-        "If you get a denial, write to the regional focal point within one year. The program aims to review appeals in 30 business days. The time limit to go to Federal Court after that is 30 days.",
+        "If you get a denial, write to the regional focal point to appeal. After that, you can go to Federal Court.",
         "For Inuit children, see the Inuit Child First Initiative. Pirutsiagutiit replaces it on April 1, 2027. Indigenous Services Canada keeps taking requests during the change. The announcement does not say how to apply after April 1."
       ],
       "time": "The official page warns of delays. The ordered times after all papers are in are 12 hours for urgent requests and 48 hours for other requests. These are not promises.",
@@ -3118,7 +3118,7 @@ const BENEFITS = [
         ],
         "tips": [
           "Vous pouvez faire une demande pour de l’orthophonie, une aide à la mobilité, des fournitures médicales, du répit pour des besoins médicaux, du tutorat ou le transport aux rendez-vous.",
-          "En cas de refus, écrivez au point de contact régional dans l’année qui suit. Le programme vise à traiter les appels en 30 jours ouvrables. Vous avez ensuite 30 jours pour vous adresser à la Cour fédérale.",
+          "En cas de refus, écrivez au point de contact régional pour faire appel. Vous pouvez ensuite vous adresser à la Cour fédérale.",
           "Pour les enfants inuit, voyez l’Initiative : Les enfants inuits d’abord. Pirutsiagutiit la remplace le 1er avril 2027. Services aux Autochtones Canada continue de recevoir les demandes pendant la transition. L’annonce ne dit pas comment faire une demande après le 1er avril."
         ],
         "time": "La page officielle signale des retards. Une fois le dossier complet, les délais ordonnés sont de 12 heures pour une demande urgente et de 48 heures pour les autres demandes. Ces délais ne sont pas garantis.",

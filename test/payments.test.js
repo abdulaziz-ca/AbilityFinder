@@ -20,6 +20,7 @@ const PHONE = /\b1[- ]\d{3}[- ]\d{3}-\d{4}\b|\b\d{3}[- ]\d{3}-\d{4}\b/g;
 
 // Each was read on the saved official page named by the entry's source.
 const NUMBERS = new Set([
+  "1-800-206-7218", "1-800-529-3742", // EI, read on canada.ca 2027-01-01
   "1-800-277-9914", "1-800-255-4786", "1-613-957-1954", "1-866-864-5823", "1-833-486-3007", "1-833-467-2700", "1-833-486-2919",
   "1-800-387-1193", "1-800-665-0354", "1-888-863-8662", "1-877-644-9992", "711", "1-866-644-5135", "1-866-232-0214",
   "1-866-866-0800", "1-888-567-7243", "1-866-995-0099", "1-866-221-5200", "306-798-0660", "1-800-633-5326",
@@ -39,7 +40,7 @@ test("every entry is complete and points at real records and official pages", ()
     for (const s of r.sources) {
       assert.match(s.url, /^https:\/\//, s.id);
       assert.ok(s.label, s.id);
-      assert.equal(s.verified, "2026-12", s.id);
+      assert.equal(s.verified, s.id.startsWith("launch-") ? "2027-01" : "2026-12", s.id);
     }
     const known = new Set(r.sources.map(s => s.id));
     // Every block, so every wait, dollar amount and percentage, names a listed source.

@@ -42,7 +42,7 @@ const { BENEFITS, BENEFIT_VERIFIED, HELP_ORGS } = loadDataForTest();
      confirmed or corrected, with no unchecked amount, threshold, age or date.
    - 2026-12: the 2026-12-28 refresh (research/2026-12-refresh/), only for a
      record whose whole visible copy was checked. */
-const REVIEWED_MONTHS = new Set(["2026-07", "2026-09", "2026-10", "2026-12"]);
+const REVIEWED_MONTHS = new Set(["2026-07", "2026-09", "2026-10", "2026-12", "2027-01"]);
 
 test("benefit review dates use month granularity", () => {
   assert.equal(typeof BENEFIT_VERIFIED, "object");

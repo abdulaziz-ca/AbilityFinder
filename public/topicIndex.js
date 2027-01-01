@@ -52,7 +52,7 @@
   const APPEAL_KEYS = {
     "ei-sickness": "ei-special",
     "ei-caregiving": "ei-special",
-    "oas-gis": "oas-gis",
+    "oas-gis": "oas",
     "veterans-disability": "vac-disability",
     "nihb": "nihb",
     "jordans-principle": "jordan",
@@ -130,7 +130,7 @@
   const PAYMENT_KEYS = {
     "ei-sickness": "ei-sickness",
     "ei-caregiving": "ei-caregiving",
-    "oas-gis": "oas-gis",
+    "oas-gis": "oas",
     "cpp-disability": "cpp",
     "cpp-childrens-benefit": "cpp",
     "cdb-adult": "cdb",

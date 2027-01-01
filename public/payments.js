@@ -30,9 +30,7 @@
   const pages = {
     "launch-ei-sickness": ["Official payment instructions", "https://www.canada.ca/en/services/benefits/ei/ei-sickness/after-applying.html"],
     "launch-ei-caregiving": ["Official payment instructions", "https://www.canada.ca/en/services/benefits/ei/caregiving/after-applying.html"],
-    "launch-oas-gis": ["Official payment instructions", "https://www.canada.ca/en/services/benefits/publicpensions/old-age-security/guaranteed-income-supplement/while-receiving.html"],
     "launch-ei-contact": ["Contact Service Canada about EI", "https://www.canada.ca/en/employment-social-development/corporate/contact/ei-individual.html"],
-    "launch-oas-contact": ["Contact Service Canada about OAS and GIS", "https://www.canada.ca/en/employment-social-development/corporate/contact/oas.html"],
 
     "cal": ["Federal benefit payment dates", `${gov}services/benefits/calendar.html`],
     "lost": ["Lost or missing federal payments", `${gov}public-services-procurement/services/payments-to-from-government/frequently-asked-questions.html`],
@@ -202,13 +200,6 @@
     report: block("launch-ei-caregiving", "File reports every two weeks."),
     overpaid: owed("launch-ei-caregiving"),
   });
-  route("FED", "oas-gis", "Old Age Security and Guaranteed Income Supplement", "oas-gis", "launch-oas-gis launch-oas-contact", {
-    late: late("launch-oas-gis", null, ["Ask Service Canada if your payment has not arrived."]),
-    phones: [tel("Service Canada", "1-800-277-9914", "launch-oas-contact"), tel("TTY", "1-800-255-4786", "launch-oas-contact")],
-    paid: block("launch-oas-gis", "Check monthly rates on the official payment table. File your taxes by April 30 for GIS and watch for the July letter."),
-    report: block("launch-oas-gis", "GIS is not paid if you are outside Canada for more than six months."),
-    overpaid: owed("launch-oas-gis"),
-  });
 
   route("FED", "cpp", "CPP disability and CPP children’s benefit", "cpp-disability cpp-childrens-benefit",
     "cal lost cpp-contact cppd cpp-child esdc-repay", {
@@ -227,7 +218,7 @@
       bank: block("cppd", "Contact Service Canada to sign up for or update direct deposit."),
     });
 
-  route("FED", "oas", "Old Age Security, GIS and Allowance", "", "cal lost oas-contact oas-while esdc-repay", {
+  route("FED", "oas", "Old Age Security, GIS and Allowance", "oas-gis", "cal lost oas-contact oas-while esdc-repay", {
     dates: "cal",
     late: late("cal oas-while oas-contact lost",
       "If it has not come, wait **5 to 10 business days** after the payment date, then call.",

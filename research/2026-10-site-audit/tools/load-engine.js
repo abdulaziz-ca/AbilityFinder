@@ -4,7 +4,7 @@
 const fs = require("fs"), vm = require("vm"), path = require("path");
 function loadEngine(root = path.resolve(__dirname, "../../..")) {
   const app = fs.readFileSync(path.join(root, "public/app.js"), "utf8");
-  const ctx = vm.createContext({ console, AbilityFinderState: require(path.join(root, "public/stateManager.js")) });
+  const ctx = vm.createContext({ console, LANG: "en", AbilityFinderState: require(path.join(root, "public/stateManager.js")) });
   vm.runInContext(fs.readFileSync(path.join(root, "public/data.js"), "utf8"), ctx);
   const stepsAt = app.indexOf("/* =============================================================================\n   WIZARD STEPS");
   const stepsEnd = app.indexOf("\n];\n", stepsAt) + 4;

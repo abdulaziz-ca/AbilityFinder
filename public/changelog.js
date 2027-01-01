@@ -1,5 +1,16 @@
 /* Public record of material catalog and guide changes. Keep newest entries first. */
 const DATA_CHANGELOG = [
+  { date: "2027-01-01", text: "Six new Canada-wide guides, in English and French: EI sickness, EI caregiving, Old Age Security, Veterans Affairs disability benefits, Non-Insured Health Benefits and Jordan's Principle.",
+    revision: 39,
+    changes: [
+      { recordId: "ei-sickness", kind: "coverage", summary: "New guide when you cannot work for a medical reason." },
+      { recordId: "ei-caregiving", kind: "coverage", summary: "New guide when you care for someone who is seriously ill." },
+      { recordId: "oas-gis", kind: "coverage", summary: "New guide for people near retirement age or older." },
+      { recordId: "veterans-disability", kind: "coverage", summary: "New guide for health conditions linked to service." },
+      { recordId: "nihb", kind: "coverage", summary: "New guide for registered First Nations people and recognized Inuit." },
+      { recordId: "jordans-principle", kind: "coverage", summary: "New guide for First Nations children who need a service." },
+    ],
+  },
   { date: "2027-01-01", text: "Checks before our launch. Some income programs no longer show as a match from income alone. The Home Accessibility Tax Credit guide has the new rule for 2026. Three guides show only the 2027 amounts.",
     revision: 38,
     changes: [

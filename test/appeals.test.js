@@ -26,7 +26,7 @@ test("every route has a unique key, a known region and dated official sources", 
     for (const s of r.sources) {
       assert.match(s.url, /^https:\/\//, `${r.key} ${s.id}`);
       assert.ok(s.label, `${r.key} ${s.id}`);
-      assert.equal(s.verified, "2026-12");
+      assert.equal(s.verified, s.id.startsWith("launch-") ? "2027-01" : "2026-12");
     }
     assert.equal(r.published, !!r.first, r.key);
     if (!r.published) assert.equal(r.next, null, r.key);

@@ -40,8 +40,9 @@ test('priority is descending and deterministic', () => {
 });
 
 test('injecting a later day increases every age by elapsed UTC days', () => {
-  const queue = buildQueue({ rootDir, today });
-  const later = buildQueue({ rootDir, today: '2027-01-07' });
+  // Both days fall after the newest review month, so no age is held at zero.
+  const queue = buildQueue({ rootDir, today: '2027-01-10' });
+  const later = buildQueue({ rootDir, today: '2027-01-20' });
   for (const entry of queue) assert.equal(later.find(b => b.id === entry.id).ageDays, entry.ageDays + 10);
 });
 
