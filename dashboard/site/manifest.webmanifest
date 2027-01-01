@@ -1,1 +1,1 @@
-{"name":"AbilityFinder traffic","short_name":"Traffic","start_url":"/","display":"standalone","background_color":"#07080b","theme_color":"#07080b","icons":[{"src":"/icon.svg","sizes":"any","type":"image/svg+xml"},{"src":"/icon.png","sizes":"180x180","type":"image/png"}]}
+{"name":"AbilityFinder traffic","short_name":"Traffic","start_url":"/","display":"standalone","background_color":"#07080b","theme_color":"#07080b","icons":[{"src":"/icon.svg","sizes":"any","type":"image/svg+xml"},{"src":"https://abilityfinder.ca/apple-touch-icon.png","sizes":"180x180","type":"image/png"}]}
