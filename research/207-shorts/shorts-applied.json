@@ -3682,5 +3682,120 @@
     "short": "Vérifiez que vous habitez à Anjou",
     "who": ["you"],
     "reason": "City record, its own rule (2027-01-01)"
+  },
+  "nipawinParatransitRoute": {
+    "short": "Check the rider rules with the town",
+    "who": ["you"],
+    "reason": "City record, its own rule (2027-01-01)"
+  },
+  "whistlerPlayCreditRoute": {
+    "short": "Check how long you have lived there, and your income",
+    "who": ["you"],
+    "reason": "City record, its own rule (2027-01-01)"
+  },
+  "hayRiverDisabilityTaxReliefRoute": {
+    "short": "Check home ownership, and age or disability",
+    "who": ["you"],
+    "reason": "City record, its own rule (2027-01-01)"
+  },
+  "kenoraHanditransitRoute": {
+    "short": "Check that one of the city's reasons fits you",
+    "who": ["you"],
+    "reason": "City record, its own rule (2027-01-01)"
+  },
+  "bracebridgeMobilityRoute": {
+    "short": "Check the walking and address rules",
+    "who": ["you"],
+    "reason": "City record, its own rule (2027-01-01)"
+  },
+  "drydenMyliftRoute": {
+    "short": "Check the rider rules with the City",
+    "who": ["you"],
+    "reason": "City record, its own rule (2027-01-01)"
+  },
+  "meafordMovesPlusRoute": {
+    "short": "Check your home address and proof of disability",
+    "who": ["you"],
+    "reason": "City record, its own rule (2027-01-01)"
+  },
+  "princeEdwardCountySpecializedTransitRoute": {
+    "short": "Check that one of the client groups fits you",
+    "who": ["you"],
+    "reason": "City record, its own rule (2027-01-01)"
+  },
+  "norfolkSupportPersonRoute": {
+    "short": "Check that a support person travels with you",
+    "who": ["you"],
+    "reason": "City record, its own rule (2027-01-01)"
+  },
+  "shelburneLowIncomeTaxExemptionRoute": {
+    "short": "Check home ownership, household income and paid taxes",
+    "who": ["you"],
+    "reason": "City record, its own rule (2027-01-01)"
+  },
+  "regimTransportAdapteRoute": {
+    "short": "Vérifiez les critères d’admission du service",
+    "who": ["you"],
+    "reason": "City record, its own rule (2027-01-01)"
+  },
+  "bromeMissisquoiTransportAdapteRoute": {
+    "short": "Vérifiez les critères d’admission du service",
+    "who": ["you"],
+    "reason": "City record, its own rule (2027-01-01)"
+  },
+  "nouvelleBeauceTransportAdapteRoute": {
+    "short": "Vérifiez votre municipalité et les critères d’admission",
+    "who": ["you"],
+    "reason": "City record, its own rule (2027-01-01)"
+  },
+  "montmagnyTransportAdapteRoute": {
+    "short": "Vérifiez les critères d’admission du service",
+    "who": ["you"],
+    "reason": "City record, its own rule (2027-01-01)"
+  },
+  "lacSaintJeanEstTransportAdapteRoute": {
+    "short": "Vérifiez les critères d’admission du service",
+    "who": ["you"],
+    "reason": "City record, its own rule (2027-01-01)"
+  },
+  "montcalmTransportAdapteRoute": {
+    "short": "Vérifiez les critères d’admission du service",
+    "who": ["you"],
+    "reason": "City record, its own rule (2027-01-01)"
+  },
+  "argenteuilTransportAdapteRoute": {
+    "short": "Vérifiez votre adresse et les critères d’admission",
+    "who": ["you"],
+    "reason": "City record, its own rule (2027-01-01)"
+  },
+  "bellechasseTransportAdapteRoute": {
+    "short": "Vérifiez les critères d’admission du service",
+    "who": ["you"],
+    "reason": "City record, its own rule (2027-01-01)"
+  },
+  "amosTransportAdapteRoute": {
+    "short": "Vérifiez les critères d’admission du service",
+    "who": ["you"],
+    "reason": "City record, its own rule (2027-01-01)"
+  },
+  "matawinieTransportAdapteRoute": {
+    "short": "Vérifiez les critères d’admission du service",
+    "who": ["you"],
+    "reason": "City record, its own rule (2027-01-01)"
+  },
+  "charlevoixTransportAdapteRoute": {
+    "short": "Vérifiez les critères d’admission du service",
+    "who": ["you"],
+    "reason": "City record, its own rule (2027-01-01)"
+  },
+  "laurentidesTaclTransportAdapteRoute": {
+    "short": "Vérifiez les critères d’admission du service",
+    "who": ["you"],
+    "reason": "City record, its own rule (2027-01-01)"
+  },
+  "plumobileTransportAdapteRoute": {
+    "short": "Vérifiez les critères d’admission du service",
+    "who": ["you"],
+    "reason": "City record, its own rule (2027-01-01)"
   }
 }

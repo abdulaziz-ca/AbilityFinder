@@ -1,0 +1,384 @@
+{
+ "records": [
+  {
+   "id": "melfort-special-needs-transit",
+   "cities": [
+    "Melfort"
+   ],
+   "province": "SK",
+   "level": "Melfort",
+   "name": "Special Needs Transit (Melfort)",
+   "category": "Transit",
+   "amount": "Door-to-door rides, $6 one way or $9 return in the city",
+   "summary": "For Melfort residents who cannot use regular transportation because of a disability.",
+   "note": "Book by 6 pm the day before. Trips out of town cost more and stay within 40 km. Taxes are extra.",
+   "gate": "transitBarrier",
+   "eligibility": {
+    "mode": "all",
+    "items": [
+     "You live in Melfort, or are in a Melfort hospital or nursing home.",
+     "A permanent or temporary disability stops you from using regular transportation."
+    ]
+   },
+   "applyText": "Read about the service and apply",
+   "applyUrl": "https://melfort.ca/p/special-needs-transit",
+   "source": "https://melfort.ca/p/special-needs-transit",
+   "detail": {
+    "aboutList": {
+     "lead": "What to know:",
+     "items": [
+      "It runs every day from 8 am to 8 pm.",
+      "You pay the operator when you board.",
+      "Cancel at least 3 hours before your pick-up."
+     ]
+    },
+    "steps": [
+     "Fill out the whole application form.",
+     "Wait for the City to approve it.",
+     "Call to book your rides, up to one week ahead."
+    ],
+    "documents": [
+     "Special Needs Transit Application Form"
+    ],
+    "tips": [],
+    "phone": "306-752-5600"
+   },
+   "quotes": [
+    {
+     "claim": "amount",
+     "text": "$6.00 per passenger",
+     "url": "https://melfort.ca/p/special-needs-transit"
+    },
+    {
+     "claim": "amount",
+     "text": "$9.00 per passenger",
+     "url": "https://melfort.ca/p/special-needs-transit"
+    },
+    {
+     "claim": "eligibility",
+     "text": "The City provides special needs transit for residents unable to use regular transportation because of a permanent or temporary disability.",
+     "url": "https://melfort.ca/p/special-needs-transit"
+    },
+    {
+     "claim": "note",
+     "text": "All requests for service must be made by 6:00pm of the previous day.",
+     "url": "https://melfort.ca/p/special-needs-transit"
+    },
+    {
+     "claim": "note",
+     "text": "*Trips are limited to within 40kms of the City of Melfort.",
+     "url": "https://melfort.ca/p/special-needs-transit"
+    },
+    {
+     "claim": "note",
+     "text": "*Fees and charges do not include GST and PST.",
+     "url": "https://melfort.ca/p/special-needs-transit"
+    },
+    {
+     "claim": "detail",
+     "text": "8:00am to 8:00pm seven days per week.",
+     "url": "https://melfort.ca/p/special-needs-transit"
+    },
+    {
+     "claim": "detail",
+     "text": "Cancellations must be made 3 or more hours ahead of the pick-up time.",
+     "url": "https://melfort.ca/p/special-needs-transit"
+    },
+    {
+     "claim": "steps",
+     "text": "Calls will be booked no more than one week in advance.",
+     "url": "https://melfort.ca/p/special-needs-transit"
+    },
+    {
+     "claim": "phone",
+     "text": "306-752-5600",
+     "url": "https://melfort.ca/p/special-needs-transit"
+    }
+   ]
+  },
+  {
+   "id": "nipawin-paratransit",
+   "cities": [
+    "Nipawin"
+   ],
+   "province": "SK",
+   "level": "Nipawin",
+   "name": "Nipawin Paratransit (Nipawin)",
+   "category": "Transit",
+   "amount": "Door-to-door rides in an accessible van",
+   "summary": "A town van with a ramp for people with mobility challenges.",
+   "note": "The town page does not list the fare, the hours or how to register. Ask when you call.",
+   "gate": "route",
+   "eligibility": {
+    "mode": "all",
+    "items": [
+     "You have a mobility challenge."
+    ]
+   },
+   "applyText": "Read about the service",
+   "applyUrl": "https://nipawin.com/para-transit/",
+   "source": "https://nipawin.com/para-transit/",
+   "detail": {
+    "aboutList": {
+     "lead": "How it works:",
+     "items": [
+      "The van has a ramp and room for wheelchairs and mobility aids.",
+      "Book early, above all for busy times and appointments."
+     ]
+    },
+    "steps": [
+     "Call the town's paratransit line.",
+     "Ask about the fare and what you need to register.",
+     "Book your ride by phone."
+    ],
+    "documents": [],
+    "tips": [],
+    "phone": "306-862-7901"
+   },
+   "quotes": [
+    {
+     "claim": "amount",
+     "text": "We offer door-to-door transportation",
+     "url": "https://nipawin.com/para-transit/"
+    },
+    {
+     "claim": "eligibility",
+     "text": "accessible transportation services for individuals with mobility challenges",
+     "url": "https://nipawin.com/para-transit/"
+    },
+    {
+     "claim": "detail",
+     "text": "featuring ramps, securement systems, and ample space to accommodate wheelchairs and mobility aids",
+     "url": "https://nipawin.com/para-transit/"
+    },
+    {
+     "claim": "steps",
+     "text": "You can book a ride by phone",
+     "url": "https://nipawin.com/para-transit/"
+    },
+    {
+     "claim": "phone",
+     "text": "306-862-7901",
+     "url": "https://nipawin.com/para-transit/"
+    }
+   ],
+   "route": {
+    "short": "Check the rider rules with the town",
+    "unmet": "The town page does not give exact rules, so the service confirms if you can ride."
+   }
+  },
+  {
+   "id": "whistler-play-credit",
+   "cities": [
+    "Whistler"
+   ],
+   "province": "BC",
+   "level": "Whistler",
+   "name": "PLAY Recreation Credit (Whistler)",
+   "category": "Recreation",
+   "amount": "A yearly credit of about $155 to $163 for recreation",
+   "summary": "Helps Whistler residents with a lower income pay for the gym, pool, skating and some classes.",
+   "note": "The town page says $163 and the partner page says $155, so ask which applies. You can apply once a year.",
+   "gate": "route",
+   "eligibility": {
+    "mode": "all",
+    "items": [
+     "You have lived in Whistler for at least 6 months.",
+     "Your gross household income is under the program limit, which is $40,000 for one person."
+    ],
+    "note": "Ask about the limit for a larger household, because the page lists only the amount for one person."
+   },
+   "applyText": "Book an appointment to apply",
+   "applyUrl": "https://mywcss.org/legal-and-financial-support/play-credit/",
+   "source": "https://mywcss.org/legal-and-financial-support/play-credit/",
+   "detail": {
+    "aboutList": {
+     "lead": "What it covers:",
+     "items": [
+      "Use it at the Meadow Park Sports Centre for passes, swim lessons and children's programs.",
+      "It also covers a single membership at Lost Lake Nordic Trails.",
+      "It does not cover summer camps, Kids on the Go or family memberships."
+     ]
+    },
+    "steps": [
+     "Gather your ID, proof of address and proof of income.",
+     "Book an appointment with an outreach worker by phone or online."
+    ],
+    "documents": [
+     "Photo ID for each adult in the home",
+     "Lease, hydro bill or T4 that shows 6 months in Whistler",
+     "Notice of Assessment, T4, 6 months of pay stubs or a subsidy notice"
+    ],
+    "tips": [],
+    "phone": "604-932-0113"
+   },
+   "quotes": [
+    {
+     "claim": "amount",
+     "text": "$155 to cover the 20 session pass.",
+     "url": "https://mywcss.org/legal-and-financial-support/play-credit/"
+    },
+    {
+     "claim": "amount",
+     "text": "Eligible individuals and families qualify for $163 credit per person towards eligible programs offered by the RMOW Recreation Department.",
+     "url": "https://www.whistler.ca/parks-recreation-culture/meadow-park-sports-centre/recreation-promotions/"
+    },
+    {
+     "claim": "note",
+     "text": "applicants can apply once per year.",
+     "url": "https://mywcss.org/legal-and-financial-support/play-credit/"
+    },
+    {
+     "claim": "eligibility",
+     "text": "Available to Whistler Residents who have lived here for 6 months plus.",
+     "url": "https://mywcss.org/legal-and-financial-support/play-credit/"
+    },
+    {
+     "claim": "eligibility",
+     "text": "Gross household income is under the program threshold ($40,000 for a single person)",
+     "url": "https://mywcss.org/legal-and-financial-support/play-credit/"
+    },
+    {
+     "claim": "detail",
+     "text": "Licensed programs: Kids on the Go (KOTG) and summer camps",
+     "url": "https://mywcss.org/legal-and-financial-support/play-credit/"
+    },
+    {
+     "claim": "detail",
+     "text": "MPSC and Lost Lake Nordic Trails (LLNT) individual memberships",
+     "url": "https://mywcss.org/legal-and-financial-support/play-credit/"
+    },
+    {
+     "claim": "documents",
+     "text": "Government issued photo ID for each adult (19 years+) in the household.",
+     "url": "https://mywcss.org/legal-and-financial-support/play-credit/"
+    },
+    {
+     "claim": "phone",
+     "text": "604-932-0113",
+     "url": "https://mywcss.org/legal-and-financial-support/play-credit/"
+    }
+   ],
+   "route": {
+    "short": "Check how long you have lived there, and your income",
+    "unmet": "You need 6 months in Whistler and a household income under the program limit."
+   }
+  },
+  {
+   "id": "hay-river-disability-tax-relief",
+   "cities": [
+    "Hay River"
+   ],
+   "province": "NT",
+   "level": "Hay River",
+   "name": "Property Tax Relief for Seniors and Persons with Disabilities (Hay River)",
+   "category": "Tax",
+   "amount": "A possible 50% cut in your property taxes",
+   "summary": "Lower property taxes for Hay River homeowners who are 65 or older, or who have a disability.",
+   "note": "You must apply every year. It does not cover arrears, local improvement charges or interest.",
+   "gate": "route",
+   "eligibility": {
+    "mode": "all",
+    "items": [
+     "You own or part own the home, and usually live in it.",
+     "You are 65 or older, or you have a disability the town accepts.",
+     "Any other owners are also seniors or disabled, or depend on you."
+    ],
+    "note": "Ask the town which rule fits if one owner is a senior and another has a disability."
+   },
+   "applyText": "Read the rules and call the town",
+   "applyUrl": "https://hayriver.com/financial-administration/property-taxes/",
+   "source": "https://hayriver.com/financial-administration/property-taxes/",
+   "detail": {
+    "aboutList": {
+     "lead": "Ways to show a disability:",
+     "items": [
+      "You get a disability pension from the Canada Pension Plan.",
+      "You get a workers' compensation disability pension or allowance.",
+      "You have a medical certificate for a severe or prolonged disability."
+     ]
+    },
+    "steps": [
+     "Call or email the town's tax office for the form.",
+     "Add your proof of age or disability.",
+     "Apply again each year."
+    ],
+    "documents": [
+     "Proof of age, or proof of your disability pension or a medical certificate"
+    ],
+    "tips": [],
+    "phone": "867-874-6522"
+   },
+   "quotes": [
+    {
+     "claim": "amount",
+     "text": "the taxpayer may be eligible for a 50% exemption of property taxes.",
+     "url": "https://hayriver.com/financial-administration/property-taxes/"
+    },
+    {
+     "claim": "note",
+     "text": "Applications must be made annually.",
+     "url": "https://hayriver.com/financial-administration/property-taxes/"
+    },
+    {
+     "claim": "note",
+     "text": "Tax exemptions do not include arrears, local improvement charges or interest charges.",
+     "url": "https://hayriver.com/financial-administration/property-taxes/"
+    },
+    {
+     "claim": "eligibility",
+     "text": "If you are 65 years of age or disabled, you may qualify for a property tax relief.",
+     "url": "https://hayriver.com/financial-administration/property-taxes/"
+    },
+    {
+     "claim": "eligibility",
+     "text": "is in receipt of a pension or allowance for disability under the Workers Compensation Act or Canada Pension Plan;",
+     "url": "https://hayriver.com/financial-administration/property-taxes/"
+    },
+    {
+     "claim": "eligibility",
+     "text": "indicating that the person suffers from a severe or prolonged disability;",
+     "url": "https://hayriver.com/financial-administration/property-taxes/"
+    },
+    {
+     "claim": "eligibility",
+     "text": "All other part owners are Senior Citizens or are dependent on the Senior Citizen.",
+     "url": "https://hayriver.com/financial-administration/property-taxes/"
+    },
+    {
+     "claim": "phone",
+     "text": "867-874-6522",
+     "url": "https://hayriver.com/financial-administration/property-taxes/"
+    }
+   ],
+   "route": {
+    "short": "Check home ownership, and age or disability",
+    "unmet": "You must own and live in the home, and be 65 or older or meet the disability rules."
+   }
+  }
+ ],
+ "blocked": [
+  {
+   "city": "Tofield",
+   "program": "Tofield Bus",
+   "url": "https://tofieldalberta.ca/residents/community-resources/tofield-bus",
+   "status": "403"
+  }
+ ],
+ "none": [
+  {
+   "city": "Port Alberni, Kitimat, Sunshine Coast, Cranbrook, Creston, Revelstoke, Trail, Castlegar",
+   "checked": [
+    "https://www.bctransit.com/port-alberni/riderinfo/handydart/"
+   ],
+   "why": "handyDART is already on the site for all of B.C. outside Metro Vancouver"
+  },
+  {
+   "city": "Flin Flon",
+   "checked": [
+    "https://cityofflinflon.ca/p/transit"
+   ],
+   "why": "a Lions Club van the city does not run"
+  }
+ ]
+}

@@ -207,7 +207,7 @@ test.describe("eligibility oracle", () => {
     // disability programs (NS, NL) and NS preschool autism each name a fact we never ask.
     // 217/356 after the launch check: four last-resort income programs became checks.
     expect(results.filter(r => r.status === "ready")).toHaveLength(217);
-    expect(results.filter(r => r.status === "almost")).toHaveLength(536); // 2027-01-01: six federal guides, 44 territorial and 130 city programs, all checks
+    expect(results.filter(r => r.status === "almost")).toHaveLength(568); // 2027-01-01: six federal guides, 44 territorial and 162 city programs, all checks
   });
 
   test("every program's best-case persona lands on its specified outcome", async ({ page }) => {

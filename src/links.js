@@ -3,7 +3,7 @@
 // Sources of truth: public/data.js (BENEFITS.applyUrl/.source, HELP_ORGS),
 // public/grants-data.js (GRANTS_DIRECTORY), public/orgs-data.js (ORGS_DIRECTORY)
 //
-// 968 links. The monitor checks a bounded rotating batch every
+// 1003 links. The monitor checks a bounded rotating batch every
 // three hours, so this catalog can grow past the Workers FREE plan's 50
 // external-subrequest per-invocation limit without dropping coverage.
 // 4 dynamic (function) URLs are skipped — they depend on the
@@ -4023,6 +4023,181 @@ export const LINKS = [
   {
     "url": "https://montreal.ca/articles/integration-en-loisirs-de-personnes-ayant-des-besoins-particuliers-44689",
     "label": "Accompagnement en loisirs (arrondissement d’Anjou) — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://melfort.ca/p/special-needs-transit",
+    "label": "Special Needs Transit (Melfort) — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://nipawin.com/para-transit/",
+    "label": "Nipawin Paratransit (Nipawin) — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://mywcss.org/legal-and-financial-support/play-credit/",
+    "label": "PLAY Recreation Credit (Whistler) — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://hayriver.com/financial-administration/property-taxes/",
+    "label": "Property Tax Relief for Seniors and Persons with Disabilities (Hay River) — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://www.kawarthalakes.ca/media/ttxfjxou/limo-application.pdf",
+    "label": "LIMO Specialized Transit (Kawartha Lakes) — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://www.kawarthalakes.ca/property-environment/transportation-and-transit/accessible-and-specialized-transit/",
+    "label": "LIMO Specialized Transit (Kawartha Lakes) — official source",
+    "kind": "source"
+  },
+  {
+    "url": "https://www.cobourg.ca/parks-recreation-community/public-transit/wheelchair-accessible-transit/",
+    "label": "WHEELS accessible transit (Cobourg) — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://www.porthope.ca/your-municipal-government/accessible-transportation",
+    "label": "ROLLS Specialized Bus (Port Hope) — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://www.owensound.ca/living-here/public-transit/mobility-bus-service/",
+    "label": "Mobility Bus Service (Owen Sound) — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://www.collingwood.ca/media/file/specialized-transit-application-form",
+    "label": "Transit PLUS Specialized Transit (Collingwood, Wasaga Beach, Clearview) — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://www.kenora.ca/living-here/accessibility-and-inclusion/handi-transit/",
+    "label": "Kenora HandiTransit (Kenora) — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://www.bracebridge.ca/live-here/bracebridge-transit/bracebridge-mobility/",
+    "label": "Bracebridge Mobility (Bracebridge) — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://www.dryden.ca/public-services/transportation/",
+    "label": "MyLift Accessible Transportation (Dryden) — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://www.meaford.ca/transit/",
+    "label": "Meaford Moves+ (Meaford) — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://www.dysartetal.ca/living-in-our-community/accessibility/accessible-transportation/",
+    "label": "DYMO Bus (Dysart et al, Haliburton) — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://saugeenmobility.ca/getting-started/",
+    "label": "Saugeen Mobility and Regional Transit — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://simcoe.ca/residents/linx-transit/accessible-transit/",
+    "label": "LINX PLUS+ accessible transit (Simcoe County) — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://www.thecounty.ca/wp-content/uploads/2026/06/Accessible-Transit-Application-Revised-June-2026.pdf",
+    "label": "County Transit Specialized Service (Prince Edward County) — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://www.thecounty.ca/public-and-specialized-transit/",
+    "label": "County Transit Specialized Service (Prince Edward County) — official source",
+    "kind": "source"
+  },
+  {
+    "url": "https://www.norfolkcounty.ca/home-property-and-neighbourhood/public-transit-ride-norfolk/riding-with-us/public-transit-accessibility/",
+    "label": "Free ride for a support person, Ride Norfolk (Norfolk County) — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://www.municipalityofshelburne.ca/wp-content/uploads/2026/04/Low-Income-Application-2026-2027.pdf",
+    "label": "Low Income Property Tax Exemption (Municipality of Shelburne) — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://regim.info/admission-transport-adapte/",
+    "label": "Transport adapté de la RÉGÎM (Gaspésie) — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://www.mrcbm.qc.ca/transport/transport-adapte",
+    "label": "Transport adapté de la MRC Brome-Missisquoi — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://www.nouvellebeauce.com/wp-content/uploads/2025/03/011-3002-Guide-usager-Transport-adapte-2025-12-31.pdf",
+    "label": "Transport adapté de la MRC de La Nouvelle-Beauce — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://tcamontmagny.ca/transport-adapte/",
+    "label": "Transport adapté de la MRC de Montmagny (TCA) — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://mrclacsaintjeanest.qc.ca/wp-content/uploads/2025/04/Formulaire_admission_transport_adapte2026.pdf",
+    "label": "Transport adapté Lac-Saint-Jean-Est (Alma) — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://mrclacsaintjeanest.qc.ca/le-transport-adapte/",
+    "label": "Transport adapté Lac-Saint-Jean-Est (Alma) — official source",
+    "kind": "source"
+  },
+  {
+    "url": "https://www.mrcmontcalm.com/services/citoyens/transport-collectif-et-adapte",
+    "label": "Transport adapté de la MRC de Montcalm — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://argenteuil.qc.ca/services/transport-adapte-et-collectif/transport-adapte/",
+    "label": "Transport adapté de la MRC d’Argenteuil — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://www.bellechasse.ca/fr/vivre-dans-bellechasse/pour-y-vivre/service-en-transport/",
+    "label": "Transport adapté de la MRC de Bellechasse — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://amos.quebec/services/services-aux-citoyens/transport-adapte-amos",
+    "label": "Transport adapté Amos inc. (Amos) — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://mrcmatawinie.org/services/services-aux-citoyens/transport-collectif",
+    "label": "Transport adapté de la MRC de Matawinie — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://mobilitecharlevoix.ca/transport-adapte/",
+    "label": "Transport adapté de Mobilité Collective Charlevoix — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://www.transportlaurentides.ca/wp-content/uploads/2026/12/2027-Guide-usager-transport-adapte.pdf",
+    "label": "Transport adapté des Laurentides (TACL) — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://plumobile.ca/transport-adapte-reserve/",
+    "label": "Transport adapté de PLUmobile (Côte-de-Beaupré) — apply",
     "kind": "apply"
   },
   {

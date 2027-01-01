@@ -172,3 +172,59 @@ Alberton, Amherst, Antigonish, Bonnyville, Camrose, Clarenville, Cochrane, Colds
 
 ## Still to research
 Smaller towns that are not in the city list yet, and a second reader for chrome.json and east.json.
+
+## Second round, smaller towns (same day)
+
+32 programs read on official pages by one reader, with every quote and number checked against the page by script. No second reader yet.
+
+- Special Needs Transit (Melfort), SK: https://melfort.ca/p/special-needs-transit
+- Nipawin Paratransit (Nipawin), SK: https://nipawin.com/para-transit/
+- PLAY Recreation Credit (Whistler), BC: https://mywcss.org/legal-and-financial-support/play-credit/
+- Property Tax Relief for Seniors and Persons with Disabilities (Hay River), NT: https://hayriver.com/financial-administration/property-taxes/
+- LIMO Specialized Transit (Kawartha Lakes), ON: https://www.kawarthalakes.ca/property-environment/transportation-and-transit/accessible-and-specialized-transit/
+- WHEELS accessible transit (Cobourg), ON: https://www.cobourg.ca/parks-recreation-community/public-transit/wheelchair-accessible-transit/
+- ROLLS Specialized Bus (Port Hope), ON: https://www.porthope.ca/your-municipal-government/accessible-transportation
+- Mobility Bus Service (Owen Sound), ON: https://www.owensound.ca/living-here/public-transit/mobility-bus-service/
+- Transit PLUS Specialized Transit (Collingwood, Wasaga Beach, Clearview), ON: https://www.collingwood.ca/media/file/specialized-transit-application-form
+- Kenora HandiTransit (Kenora), ON: https://www.kenora.ca/living-here/accessibility-and-inclusion/handi-transit/
+- Bracebridge Mobility (Bracebridge), ON: https://www.bracebridge.ca/live-here/bracebridge-transit/bracebridge-mobility/
+- MyLift Accessible Transportation (Dryden), ON: https://www.dryden.ca/public-services/transportation/
+- Meaford Moves+ (Meaford), ON: https://www.meaford.ca/transit/
+- DYMO Bus (Dysart et al, Haliburton), ON: https://www.dysartetal.ca/living-in-our-community/accessibility/accessible-transportation/
+- Saugeen Mobility and Regional Transit, ON: https://saugeenmobility.ca/getting-started/
+- LINX PLUS+ accessible transit (Simcoe County), ON: https://simcoe.ca/residents/linx-transit/accessible-transit/
+- County Transit Specialized Service (Prince Edward County), ON: https://www.thecounty.ca/public-and-specialized-transit/
+- Free ride for a support person, Ride Norfolk (Norfolk County), ON: https://www.norfolkcounty.ca/home-property-and-neighbourhood/public-transit-ride-norfolk/riding-with-us/public-transit-accessibility/
+- Low Income Property Tax Exemption (Municipality of Shelburne), NS: https://www.municipalityofshelburne.ca/wp-content/uploads/2026/04/Low-Income-Application-2026-2027.pdf
+- Transport adapté de la RÉGÎM (Gaspésie), QC: https://regim.info/admission-transport-adapte/
+- Transport adapté de la MRC Brome-Missisquoi, QC: https://www.mrcbm.qc.ca/transport/transport-adapte
+- Transport adapté de la MRC de La Nouvelle-Beauce, QC: https://www.nouvellebeauce.com/wp-content/uploads/2025/03/011-3002-Guide-usager-Transport-adapte-2025-12-31.pdf
+- Transport adapté de la MRC de Montmagny (TCA), QC: https://tcamontmagny.ca/transport-adapte/
+- Transport adapté Lac-Saint-Jean-Est (Alma), QC: https://mrclacsaintjeanest.qc.ca/le-transport-adapte/
+- Transport adapté de la MRC de Montcalm, QC: https://www.mrcmontcalm.com/services/citoyens/transport-collectif-et-adapte
+- Transport adapté de la MRC d’Argenteuil, QC: https://argenteuil.qc.ca/services/transport-adapte-et-collectif/transport-adapte/
+- Transport adapté de la MRC de Bellechasse, QC: https://www.bellechasse.ca/fr/vivre-dans-bellechasse/pour-y-vivre/service-en-transport/
+- Transport adapté Amos inc. (Amos), QC: https://amos.quebec/services/services-aux-citoyens/transport-adapte-amos
+- Transport adapté de la MRC de Matawinie, QC: https://mrcmatawinie.org/services/services-aux-citoyens/transport-collectif
+- Transport adapté de Mobilité Collective Charlevoix, QC: https://mobilitecharlevoix.ca/transport-adapte/
+- Transport adapté des Laurentides (TACL), QC: https://www.transportlaurentides.ca/wp-content/uploads/2026/12/2027-Guide-usager-transport-adapte.pdf
+- Transport adapté de PLUmobile (Côte-de-Beaupré), QC: https://plumobile.ca/transport-adapte-reserve/
+
+### Not added: the page would not open for us
+
+- Tofield, Tofield Bus (403): https://tofieldalberta.ca/residents/community-resources/tofield-bus
+- Fort Frances, Handi-van (403): https://fortfrances.ca/town/community-services/handi-van-dial-ride
+- La Jacques-Cartier, Transport adapté (403): https://www.mrc.jacques-cartier.com/transport
+- Sorel-Tracy, Transport adapté STC (page text does not load without a browser): https://stcpierredesaurel.ca/transport-adapte/
+- Chelsea and area, Transcollines transport adapté (404 to our reader): https://transcollines.ca/en/?p=2049
+- No connection or a missing page, with no official copy found: Rivière-du-Loup (Vas-Y), Portneuf, Témiscouata, Papineau, D'Autray, Maskinongé, Lotbinière, Rivière-du-Nord, L'Érable, La Mitis, Loyalist Township.
+
+### Not added: closed, covered already, or not a city program
+
+- Port Alberni, Kitimat, Sunshine Coast, Cranbrook, Creston, Revelstoke, Trail, Castlegar: handyDART is already on the site for all of B.C. outside Metro Vancouver. https://www.bctransit.com/port-alberni/riderinfo/handydart/
+- Flin Flon: a Lions Club van the city does not run. https://cityofflinflon.ca/p/transit
+- Municipality of Digby: 2026/27 applications closed December 31, 2026. https://digbymun.ca/images/Low_Income_Exemption_Application_2026-2027.pdf
+- Annapolis County: only last year's form is online. https://annapoliscounty.ca/images/2024/tax_and_finance/Low_Income_Property_Tax_Reduction_Application.pdf
+- Cumberland County, Nova Scotia: applications closed December 31, 2026.
+- No official program page found: The Pas, Neepawa, Gimli, Humboldt, Meadow Lake, Drumheller, Claresholm, Crowsnest Pass, Westlock, Barrhead, Marystown, Carbonear, Bay Roberts, Deer Lake, Orangeville, Tillsonburg, Huntsville, Kapuskasing, Clare, Kings County, East Hants, Colchester.
+- Partial information only: Quinte West (no official rules), Elliot Lake, Stonewall, Brant.
