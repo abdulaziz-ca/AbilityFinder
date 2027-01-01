@@ -1,7 +1,8 @@
 const { test, expect } = require("@playwright/test");
 
 async function renderOrganizationsView(page) {
-  await page.evaluate(() => {
+  await page.evaluate(async () => {
+    await ensureRouteFile("orgs-data.js"); // its own download since v291
     document.getElementById("app").innerHTML = window.renderSafely(
       window.renderOrganizations,
       "orgs"
@@ -22,6 +23,7 @@ test("DATA-15: each organization card shows its own verified date", async ({ pag
   const cardCount = await cards.count();
   const lineCount = await verifiedLines.count();
 
+  expect(cardCount).toBeGreaterThanOrEqual(10);
   expect(lineCount).toBe(cardCount);
   const texts = await verifiedLines.allTextContents();
   for (const rawText of texts) {
@@ -76,8 +78,6 @@ test("no page errors and the view renders", async ({ page }) => {
   await page.waitForFunction(() => typeof window.renderOrganizations === "function");
   await renderOrganizationsView(page);
 
-  // The list is its own download now.
-  await expect(page.locator("#app article.org-card").first()).toBeVisible();
   const cardCount = await page.locator("#app article.org-card").count();
   expect(cardCount).toBeGreaterThanOrEqual(10);
   expect(pageErrors).toEqual([]);
