@@ -98,6 +98,20 @@ function ensureHelping() {
 function needsHelpingForView() {
   return view === "topic" && topicId === "helping" && typeof AbilityFinderHelping === "undefined";
 }
+const topicModuleRequests = new Map();
+function ensureTopicModule() {
+  const [file, name] = AbilityFinderTopicIndex.MODULES[topicId] || [];
+  if (view !== "topic" || !file || typeof globalThis[name] !== "undefined") return null;
+  if (!topicModuleRequests.has(file)) {
+    // ask-why reads its time limits from appeals.js, so that loads first.
+    topicModuleRequests.set(file, (topicId === "ask-why" ? ensureAppeals() : Promise.resolve())
+      .then(() => loadDataScript(`${file}.js?v=${dataAssetVersion()}`))
+      // A file that arrives but does not run would otherwise make render() wait on it for ever.
+      .then(() => { if (typeof globalThis[name] === "undefined") throw new Error(`${file}.js did not start`); })
+      .catch(error => { topicModuleRequests.delete(file); throw error; }));
+  }
+  return topicModuleRequests.get(file);
+}
 let sitePagesRequest = null;
 function ensureSitePages() {
   if (typeof AbilityFinderSitePages !== "undefined") return Promise.resolve();
@@ -298,6 +312,11 @@ const scenarioChanges = new Map(); // hypothetical answer overrides; memory only
 
 /* browse/search view state (explore all benefits without doing the wizard) */
 let browseQuery = "";
+/* Starting over also forgets the last program search and filters: they can say as much
+   about a person as their answers do, and the next person may share the computer. */
+function clearProgramSearch() {
+  browseQuery = ""; browseTheme = "all"; browseLevel = "all"; browseDis = "all"; browseNeed = "all";
+}
 let browseTheme = "all"; // a THEMES key, or "all"
 let browseLevel = "all"; // "all" | "Federal" | "Alberta" | "local"
 let browseDis = "all";   // a DISABILITIES value, or "all" — sorts, never hides
@@ -5783,6 +5802,7 @@ function persistLang() { notifyStateChange("language-change"); }
 function applyStaticI18n() {
   document.documentElement.lang = LANG;
   document.querySelectorAll("[data-i18n]").forEach((el) => { el.textContent = t(el.dataset.i18n); });
+  document.querySelectorAll("[data-href-fr]").forEach((el) => { el.setAttribute("href", LANG === "fr" ? el.dataset.hrefFr : el.dataset.hrefEn); });
   document.querySelectorAll("[data-i18n-label]").forEach((el) => { el.setAttribute("aria-label", t(el.dataset.i18nLabel)); });
   document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => { el.placeholder = t(el.dataset.i18nPlaceholder); });
   syncA11yPanel();
@@ -5820,6 +5840,10 @@ function wireHeaderMenu() {
     payments: () => navigateTopic("payments"),
     moving: () => navigateTopic("moving"),
     helping: () => navigateTopic("helping"),
+    "find-practitioner": () => navigateTopic("find-practitioner"),
+    "after-dtc": () => navigateTopic("after-dtc"),
+    "turning-65": () => navigateTopic("turning-65"),
+    "ask-why": () => navigateTopic("ask-why"),
     organizations: navigateOrganizations,
     about: navigateAbout,
     support: navigateSupport,
@@ -5943,7 +5967,7 @@ function focusLandingOrigin(app) {
 // Ask before clearing anything a person would lose (site audit 2026-10, D-ENGINEERING P3).
 function confirmStartOver() {
   const hasWork = JSON.stringify(answers) !== JSON.stringify(BLANK()) || Object.keys(progress).length > 0 || topicTicks.length > 0;
-  return !(hasWork || hasLetterDraft()) || window.confirm(t("brand.confirmStartOver"));
+  return !(hasWork || hasLetterDraft() || hasAskWhyForm()) || window.confirm(t("brand.confirmStartOver"));
 }
 
 function setState(nextView, opts = {}, push = true) {
@@ -5957,9 +5981,11 @@ function setState(nextView, opts = {}, push = true) {
   if ("detailId" in opts) detailId = opts.detailId;
   if ("topicId" in opts) topicId = opts.topicId;
   const snap = { view, stepIndex, detailId, topicId };
+  if (push) snap.inApp = true; // the page before this one is ours, so Back can go there
   if (editingReturn && view === "wizard") snap.editing = true;
   if (opts.fromStep != null) snap.fromStep = opts.fromStep;
   if (push && opts.homeFrom) snap.homeFrom = opts.homeFrom;
+  if (push && nextView === "topic" && pendingTopicSection) snap.section = pendingTopicSection;
   // A deep link names one page only. Moving on drops it, so a reload keeps the page in view.
   if (push) history.pushState(snap, "", window.location.search ? window.location.pathname : "");
   else history.replaceState(snap, "");
@@ -5977,7 +6003,9 @@ window.addEventListener("popstate", (e) => {
     detailId = s.detailId ?? null;
     topicId = s.topicId ?? null;
     if (view === "topic" && !AbilityFinderTopicIndex.IDS.includes(topicId)) view = "landing";
+    pendingTopicSection = view === "topic" ? s.section || null : null;
   } else {
+    pendingTopicSection = null;
     view = "landing";
   }
   // Forward into a question opened from the results: it is still an edit, with Cancel and Done.
@@ -6078,10 +6106,11 @@ function render() {
   const needsMoving = needsMovingForView();
   const needsHelping = needsHelpingForView();
   const needsSitePages = needsSitePagesForView();
-  if (needsLetter || needsTribunal || needsTopics || needsAppeals || needsPayments || needsMoving || needsHelping || needsSitePages || DATA_PACKS && typeof AF_LOADED_PACKS !== "undefined" && required.some(p => COVERED_PROVINCES.includes(p) && !AF_LOADED_PACKS.has(p))) {
+  const topicModule = ensureTopicModule();
+  if (needsLetter || needsTribunal || needsTopics || needsAppeals || needsPayments || needsMoving || needsHelping || needsSitePages || topicModule || DATA_PACKS && typeof AF_LOADED_PACKS !== "undefined" && required.some(p => COVERED_PROVINCES.includes(p) && !AF_LOADED_PACKS.has(p))) {
     // Keep the current page visible while its successor downloads. A newer
     // navigation wins over an older in-flight render (including Back/Forward).
-    void Promise.all([needsTopics ? ensureTopics() : null, needsAppeals ? ensureAppeals() : null, needsPayments ? ensurePayments() : null, needsMoving ? ensureMoving() : null, needsHelping ? ensureHelping() : null, needsSitePages ? ensureSitePages() : null, needsLetter ? ensureLetter() : null, needsTribunal ? ensureTribunal() : null, ensurePacks(required)]).then(() => {
+    void Promise.all([needsTopics ? ensureTopics() : null, needsAppeals ? ensureAppeals() : null, needsPayments ? ensurePayments() : null, needsMoving ? ensureMoving() : null, needsHelping ? ensureHelping() : null, needsSitePages ? ensureSitePages() : null, topicModule, needsLetter ? ensureLetter() : null, needsTribunal ? ensureTribunal() : null, ensurePacks(required)]).then(() => {
       if (revision === packRenderRevision) render();
     }).catch(error => {
       if (revision !== packRenderRevision) return;
@@ -6092,7 +6121,7 @@ function render() {
       announcePage();
       document.getElementById("reRetry")?.addEventListener("click", () => render());
       document.getElementById("reReset")?.addEventListener("click", () => {
-        answers = BLANK(); confirmedFacts = {}; progress = {}; progressDates = {}; progressLog = {}; renewals = {}; topicTicks = []; clearLetterDraft(); stepIndex = 0; detailId = null;
+        answers = BLANK(); confirmedFacts = {}; progress = {}; progressDates = {}; progressLog = {}; renewals = {}; topicTicks = []; clearLetterDraft(); clearAskWhyForm(); clearProgramSearch(); stepIndex = 0; detailId = null;
         setState("landing");
       });
     });
@@ -6233,7 +6262,7 @@ function render() {
   const reReset = document.getElementById("reReset");
   if (reReset)
     reReset.addEventListener("click", () => {
-      answers = BLANK(); confirmedFacts = {}; progress = {}; progressDates = {}; progressLog = {}; renewals = {}; topicTicks = []; clearLetterDraft(); stepIndex = 0; detailId = null;
+      answers = BLANK(); confirmedFacts = {}; progress = {}; progressDates = {}; progressLog = {}; renewals = {}; topicTicks = []; clearLetterDraft(); clearAskWhyForm(); clearProgramSearch(); stepIndex = 0; detailId = null;
       setState("landing");
     });
   // Content CTAs can appear on results and information pages as well as the
@@ -6694,6 +6723,7 @@ function renderLandingV2() {
           <span>${icon("check")}${t("trust.free")}</span>
           <span>${icon("link")}${t("trust.official")}</span>
         </div>
+        <p class="hero-today">${t("today.ask")} <a class="linklike" href="${LANG === "fr" ? "/fr/aide-maintenant" : "/help-today"}">${t("today.link")}</a></p>
       </div>
     </section>
 
@@ -7447,6 +7477,7 @@ function landingTailHtml() {
     <footer class="site-footer">
       <div class="sf-brand">${icon("compass")} AbilityFinder</div>
       <div class="sf-links">
+        <a class="linklike" href="${LANG === "fr" ? "/fr/aide-maintenant" : "/help-today"}">${t("menu.helpToday")}</a>
         <a class="linklike js-about" href="${LANG === "fr" ? "/fr/a-propos" : "/about"}">${t("menu.about")}</a>
         <a class="linklike js-privacy" href="${LANG === "fr" ? "/fr/confidentialite" : "/privacy"}">${t("menu.privacy")}</a>
         <a class="linklike" href="${LANG === "fr" ? "/fr/contact" : "/contact"}">${t("footer.contact")}</a>
@@ -7681,11 +7712,11 @@ function startFromLifeEvent(startingPoint) {
   // Every starting point begins a fresh questionnaire — so, like the logo, ask before
   // clearing answers or tracked applications the person would lose.
   const hasWork = JSON.stringify(answers) !== JSON.stringify(BLANK()) || Object.keys(progress).length > 0 || topicTicks.length > 0;
-  if ((hasWork || hasLetterDraft()) && !window.confirm(t("brand.confirmStartOver"))) return;
+  if ((hasWork || hasLetterDraft() || hasAskWhyForm()) && !window.confirm(t("brand.confirmStartOver"))) return;
   // Preseeds are applied by the same validated selection helper the wizard's own taps use.
   answers = BLANK();
   confirmedFacts = {};
-  progress = {}; progressDates = {}; progressLog = {}; renewals = {}; topicTicks = []; clearLetterDraft();
+  progress = {}; progressDates = {}; progressLog = {}; renewals = {}; topicTicks = []; clearLetterDraft(); clearAskWhyForm(); clearProgramSearch();
   editingReturn = false;
   selections.forEach(([key, value]) => {
     const step = STEPS.find((candidate) => candidate.key === key);
@@ -8047,9 +8078,11 @@ function renderPrivacy() { return renderSitePage("privacy", "p"); }
 function wirePrivacy() {
   ["p-back", "p-back2"].forEach((id) => {
     const el = document.getElementById(id);
-    if (el) el.addEventListener("click", () => setState("landing"));
+    if (el) el.addEventListener("click", leaveSitePage);
   });
 }
+/* Back means the page before this one; someone who arrived here directly goes home. */
+function leaveSitePage() { if (history.state?.inApp) history.back(); else setState("landing"); }
 
 /* =============================================================================
    ABOUT & METHODOLOGY
@@ -8095,10 +8128,10 @@ function showFeedbackForm() {
     if (heading) { heading.tabIndex = -1; heading.focus({ preventScroll: true }); }
   });
 }
-function wireInfoPage(backIds) {
+function wireInfoPage(backIds, back = () => setState("landing")) {
   backIds.forEach((id) => {
     const el = document.getElementById(id);
-    if (el) el.addEventListener("click", () => setState("landing"));
+    if (el) el.addEventListener("click", back);
   });
   document.querySelectorAll(".js-feedback").forEach((el) => {
     el.addEventListener("click", () => {
@@ -8107,7 +8140,7 @@ function wireInfoPage(backIds) {
     });
   });
 }
-function wireAbout() { wireInfoPage(["a-back", "a-back2"]); }
+function wireAbout() { wireInfoPage(["a-back", "a-back2"], leaveSitePage); }
 
 /* "What we don't cover yet" (task #206). Honest limits, so people know where
    else to look. The city lists use the same rule as the note on the results page
@@ -8184,6 +8217,7 @@ function renderProfessionals() {
     ${block(t("pro.not.h"), `<p>${t("pro.not.p")} <button class="linklike" type="button" data-prof-nav="browse">${t("trust.official")}</button></p>`)}
     ${block(t("pro.link.h"), `<p>${t("pro.link.p")}</p><p class="stable-links"><a href="https://abilityfinder.ca/">abilityfinder.ca</a><span>abilityfinder.ca/guides/&lt;program&gt;.html</span></p>`)}
     ${block("Embed AbilityFinder on your site", `<p>Add the private, one-question AbilityFinder card to your organization’s website.</p><div class="embed-snippet"><code id="embedSnippet" tabindex="0">&lt;iframe src=&quot;https://abilityfinder.ca/embed&quot; title=&quot;AbilityFinder benefit check&quot; width=&quot;100%&quot; height=&quot;420&quot; style=&quot;border:0&quot; loading=&quot;lazy&quot;&gt;&lt;/iframe&gt;</code><button class="btn btn-secondary" id="copyEmbedSnippet" type="button">Copy snippet</button></div>`)}
+    ${block(t("pro.share.h"), `<p>${t("pro.share.p")}</p><p><a class="btn btn-primary cred-cta" href="${LANG === "fr" ? "/fr/partager" : "/share"}">${t("pro.share.button")} ${icon("arrowRight")}</a></p>`)}
     ${block(t("pro.partner.h"), `<p>${t("pro.partner.p")}</p><p><button class="btn btn-primary cred-cta" type="button" data-prof-nav="partner">${t("pro.partner.button")} ${icon("arrowRight")}</button></p>`)}
     ${block(t("pro.dtc.h"), `<p>${t("pro.dtc.p")}</p><p><button class="btn btn-primary cred-cta" type="button" data-prof-nav="dtc-prep">${t("pro.dtc.button")} ${icon("arrowRight")}</button></p>`)}
     ${block(t("orgs.pro.h"), `<p>${t("orgs.pro.p")}</p><p><button class="btn btn-primary cred-cta" type="button" data-prof-nav="organizations">${t("orgs.pro.button")} ${icon("arrowRight")}</button></p>`)}
@@ -8346,6 +8380,7 @@ function wireTopic() {
     navigateTopic(el.dataset.topicOpen, null, el.dataset.topicSection);
   }));
   if (topic.id === "moving") AbilityFinderMoving.wire(document, { province: answers.province, lang: LANG });
+  if (topic.id === "ask-why") AbilityFinderReasons.wire(document, { province: answers.province, lang: LANG, openAppeals: (key) => navigateTopic("appeals", null, key) });
   if (topic.id === "helping") AbilityFinderHelping.wire(document, { province: answers.province, lang: LANG });
   document.querySelector("[data-topic-show-all]")?.addEventListener("click", () =>
     document.querySelectorAll(".topic-region .topic-region-body").forEach((el) => { el.open = true; }));
@@ -9003,6 +9038,10 @@ function getLetterDraft() {
 function hasLetterDraft() {
   if (letterDraft) return Object.values(letterDraft.fields).some(Boolean);
   try { return !!sessionStorage.getItem(letterStorageKey); } catch { return false; }
+}
+const hasAskWhyForm = () => typeof AbilityFinderReasons !== "undefined" && AbilityFinderReasons.hasForm();
+function clearAskWhyForm() {
+  if (typeof AbilityFinderReasons !== "undefined") AbilityFinderReasons.clearForm();
 }
 function clearLetterDraft() {
   letterDraft = null;
@@ -11670,7 +11709,7 @@ function wireResults() {
       if (!confirmStartOver()) return;
       answers = BLANK();
       confirmedFacts = {};
-      progress = {}; progressDates = {}; progressLog = {}; renewals = {}; topicTicks = []; clearLetterDraft();
+      progress = {}; progressDates = {}; progressLog = {}; renewals = {}; topicTicks = []; clearLetterDraft(); clearAskWhyForm(); clearProgramSearch();
       stepIndex = 0;
       detailId = null;
       setState("landing", {}, true);
@@ -13203,6 +13242,15 @@ document.addEventListener("DOMContentLoaded", async () => {
     if (view === "landing") ({ v2CatsProv, v2LifeSelected, v2ExploreProv, v2ExploreTheme } = homeEntry.homeControls);
   } else try {
     const params = new URLSearchParams(window.location.search);
+    // A link from a French or English page opens the app in that language. First, so the
+    // handlers below can still clear the rest of the address.
+    const asked = params.get("lang");
+    if (asked === "en" || asked === "fr") {
+      LANG = asked;
+      persistLang();
+      params.delete("lang");
+      history.replaceState(history.state, "", window.location.pathname + (String(params) && `?${params}`) + window.location.hash);
+    }
     const paper = params.has("view") ? params.get("view") : history.state?.view;
     if (paper === "letter" || paper === "tribunal") {
       const id = params.has("view") ? params.get("for") : history.state.detailId;
@@ -13253,7 +13301,10 @@ document.addEventListener("DOMContentLoaded", async () => {
   // wired" (see e2e/app-ready.js waitForAppReady). This MUST stay AFTER
   // wireAccessibility() above; test/app-init-order.test.js guards the order so a
   // future reorder cannot silently disarm the readiness wait.
-  history.replaceState({ ...homeEntry, view, stepIndex, detailId, topicId }, "");
+  // After a reload of the same page, Back and an opened topic section still work.
+  const kept = entry && !homeEntry && entry.view === view && entry.topicId === topicId ? { inApp: entry.inApp, section: entry.section } : null;
+  if (view === "topic" && kept?.section) pendingTopicSection = kept.section;
+  history.replaceState({ ...homeEntry, ...kept, view, stepIndex, detailId, topicId }, "");
   render();
   if (!document.querySelector(".render-error")) baselineProgramChanges();
   if (pendingFeedback) showFeedbackForm();
@@ -13294,7 +13345,7 @@ document.addEventListener("DOMContentLoaded", async () => {
       stopReadAloud();
       answers = BLANK();
       confirmedFacts = {};
-      progress = {}; progressDates = {}; progressLog = {}; renewals = {}; topicTicks = []; clearLetterDraft();
+      progress = {}; progressDates = {}; progressLog = {}; renewals = {}; topicTicks = []; clearLetterDraft(); clearAskWhyForm(); clearProgramSearch();
       stepIndex = 0;
       detailId = null;
       setState("landing");

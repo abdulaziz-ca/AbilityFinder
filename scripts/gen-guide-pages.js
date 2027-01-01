@@ -12,6 +12,8 @@ const appeals = require("../public/appeals.js");
 const payments = require("../public/payments.js");
 const moving = require("../public/moving.js");
 const helping = require("../public/helping.js");
+const helpToday = require("../public/helpToday.js");
+const sharePack = require("../public/sharePack.js");
 const sitePages = require("../public/sitePages.js");
 const freeHelp = require("../public/freeHelp.js");
 // The build day comes from the changelog, not the clock, so the same sources give
@@ -315,7 +317,7 @@ function breadcrumbJson(name, canonical, lang) {
   }).replace(/</g, "\\u003c"); // Prevent HTML parsing from closing the data block.
 }
 
-function head({ title, desc, canonical, name, lang = "en", papers = false, alternates = null }) {
+function head({ title, desc, canonical, name, lang = "en", papers = false, alternates = null, share = false }) {
   return `  <head>
     <!-- template r2 -->
     <meta charset="UTF-8" />
@@ -334,7 +336,9 @@ function head({ title, desc, canonical, name, lang = "en", papers = false, alter
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="/favicon.svg${esc(assetQuery)}" type="image/svg+xml" />
     <script type="application/ld+json">${breadcrumbJson(name, canonical, lang)}</script>
-    <link rel="stylesheet" href="${esc(styleHref)}" />
+    <link rel="stylesheet" href="${esc(styleHref)}" />${share ? `
+    <link rel="stylesheet" href="/share.css${esc(assetQuery)}" />
+    <script defer src="/pageTools.js${esc(assetQuery)}"></script>` : ""}
     <script src="/dbManager.js${esc(assetQuery)}"></script>${papers ? `
     <script defer src="/stateManager.js${esc(assetQuery)}"></script>` : ""}
     <script defer src="/programStatus.js${esc(assetQuery)}"></script>
@@ -377,7 +381,7 @@ function footer(L = GUIDE_LABELS.en) {
   return `      <footer class="site-footer">
         <div class="sf-brand">AbilityFinder</div>
         <div class="sf-links">
-          ${["privacy", "about", "contact"].map((id) => `<a class="guide-link" href="${sitePages.PATHS[id][L.html === "en" ? "en" : "fr"]}">${esc(sitePages.NAMES[id][L.html === "en" ? "en" : "fr"])}</a>`).join("\n          ")}
+          ${["help-today", "privacy", "about", "contact"].map((id) => `<a class="guide-link" href="${PERMANENT.PATHS[id][L.html === "en" ? "en" : "fr"]}">${esc(PERMANENT.NAMES[id][L.html === "en" ? "en" : "fr"])}</a>`).join("\n          ")}
           <span class="sf-note">${L.independent}</span>
         </div>
       </footer>`;
@@ -571,21 +575,32 @@ ${footer()}
 }
 
 /* Privacy, About and Contact as permanent pages, in both languages. */
-const SITE_PAGES = Object.keys(sitePages.PATHS).flatMap((id) => ["en", "fr"].map((lang) => ({ id, lang, path: sitePages.PATHS[id][lang] })));
+const PROVINCE_LEVELS = JSON.parse(appSource.match(/const provinceLevels = new Set\((\[[^\]]+\])\)/)[1]);
+const STATS = {
+  programs: allBenefits.length,
+  // The same list of non-city levels the app's partner overview uses.
+  communities: new Set(allBenefits.map((b) => b.level).filter((level) => level && !PROVINCE_LEVELS.includes(level))).size,
+};
+const PERMANENT = {
+  PATHS: { ...sitePages.PATHS, "help-today": helpToday.PATHS, share: sharePack.PATHS },
+  NAMES: { ...sitePages.NAMES, "help-today": helpToday.NAMES, share: sharePack.NAMES },
+  page: (id, lang, opts) => id === "help-today" ? helpToday.page(lang, opts) : id === "share" ? sharePack.page(lang, { stats: STATS }) : sitePages.page(id, lang, opts),
+};
+const SITE_PAGES = Object.keys(PERMANENT.PATHS).flatMap((id) => ["en", "fr"].map((lang) => ({ id, lang, path: PERMANENT.PATHS[id][lang] })));
 function sitePage({ id, lang, path: route }) {
   const L = GUIDE_LABELS[lang];
   const own = allBenefits.filter((b) => !ctx.guideFreshness(b).inherited).length;
   const [year, month] = ctx.guideReviewMonth.split("-").map(Number);
-  const page = sitePages.page(id, lang, {
+  const page = PERMANENT.page(id, lang, {
     t: (key) => t(key, lang),
     inApp: false,
     review: { checked: own, rest: allBenefits.length - own, month: new Intl.DateTimeFormat(`${lang}-CA`, { month: "long", year: "numeric" }).format(new Date(year, month - 1, 1)) },
   });
   const other = lang === "en" ? "fr" : "en";
-  const name = sitePages.NAMES[id][lang];
+  const name = PERMANENT.NAMES[id][lang];
   return `<!DOCTYPE html>
 <html lang="${L.html}">
-${head({ title: `${name} — AbilityFinder`, name, desc: page.lede, canonical: SITE + route, lang, alternates: sitePages.PATHS[id] })}
+${head({ title: `${name} — AbilityFinder`, name, desc: page.lede, canonical: SITE + route, lang, alternates: PERMANENT.PATHS[id], share: id === "share" })}
   <body>
 ${header(L)}
     <div class="wrap">
@@ -594,8 +609,8 @@ ${header(L)}
           <p class="section-label">${page.kicker}</p>
           <h1 class="legal-title">${page.title}</h1>
           <p class="legal-lede">${page.lede}</p>
-          <p class="site-lang"><a class="guide-link" href="${sitePages.PATHS[id][other]}" lang="${other === "fr" ? "fr-CA" : "en"}" hreflang="${other}">${t("site.otherLang", lang)}</a></p>
-${sitePages.blocksHtml(page)}
+          <p class="site-lang"><a class="guide-link" href="${PERMANENT.PATHS[id][other]}" lang="${other === "fr" ? "fr-CA" : "en"}" hreflang="${other}">${t("site.otherLang", lang)}</a></p>
+${page.blocksHtml || sitePages.blocksHtml(page)}
         </section>
       </main>
 ${footer(L)}
@@ -733,4 +748,4 @@ function writeGuides() {
 }
 
 if (require.main === module) writeGuides();
-module.exports = { benefitPage, publishableBenefits, guideIndex, topicPage, renderSitemap, reviewedDate, writeGuides, sitePage, SITE_PAGES };
+module.exports = { benefitPage, publishableBenefits, guideIndex, topicPage, renderSitemap, reviewedDate, writeGuides, sitePage, SITE_PAGES, PERMANENT };

@@ -108,6 +108,28 @@ document.addEventListener("DOMContentLoaded", function () {
   }, { once: true });
 })();
 
+// The page about asking why has a letter tool. It reads the appeal time limits, so those load first.
+(function () {
+  var own = document.currentScript && document.currentScript.getAttribute("src");
+  if (!own) return;
+  document.addEventListener("DOMContentLoaded", function () {
+    var tool = document.querySelector("[data-reasons-tool]");
+    if (!tool) return;
+    ["appeals.js", "reasons.js"].forEach(function (name) {
+      var script = document.createElement("script");
+      script.async = false; // keep this order
+      script.src = own.replace("guide-prefs.js", name);
+      // Without appeals.js the tool still works and sends people to their letter for the time limit.
+      if (name === "reasons.js") script.onerror = script.onload = function () {
+        if (typeof AbilityFinderReasons !== "undefined") return; // it started
+        tool.textContent = "The letter tool did not load. Reload the page to try again. The rest of this page still works.";
+        tool.hidden = false;
+      };
+      document.body.appendChild(script);
+    });
+  }, { once: true });
+})();
+
 // Design v2: an "On this page" list beside the guide, built from its section headings,
 // with the current section marked while scrolling. The page reads fine without it.
 (function () {

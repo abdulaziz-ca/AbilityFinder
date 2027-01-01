@@ -75,7 +75,7 @@ test("Alberta AISH shows each region, area first", () => {
 });
 
 test("no string pairs Legal Aid Alberta with AISH", () => {
-  const sources = ["data.js", "orgs-data.js", "grants-data.js", "i18n.js", "topics.js", "appeals.js", "payments.js", "moving.js", "helping.js", "letter.js", "tribunal.js", "app.js", "freeHelp.js", "changelog.js"].map((f) => read("public", f));
+  const sources = ["data.js", "orgs-data.js", "grants-data.js", "i18n.js", "topics.js", "appeals.js", "payments.js", "moving.js", "helping.js", "practitioners.js", "afterDtc.js", "turning65.js", "reasons.js", "helpToday.js", "sharePack.js", "letter.js", "tribunal.js", "app.js", "freeHelp.js", "changelog.js"].map((f) => read("public", f));
   sources.push(read("src", "benefits-context.js"), read("src", "index.js"));
   for (const source of sources) {
     for (const line of source.split("\n")) {
@@ -89,13 +89,14 @@ test("no string pairs Legal Aid Alberta with AISH", () => {
   assert.equal(legalAid.costText, "Most services are not free. Ask about the cost first.");
 });
 
-test("Newfoundland and Labrador 211 numbers are labelled as the site labels them", () => {
+test("Newfoundland and Labrador 211 numbers are labelled by what they are", () => {
   // Numbers sit in a no-wrap span; the label around them is what matters here.
   const html = freeHelp.contactLinks(byId.get("nl-211"), t, "en").replace(/<span class="fh-n">([^<]*)<\/span>/g, "$1");
   assert.match(html, /href="tel:18552769072"[^>]*>[^<]*1-855-276-9072 \(also video relay, VRS\)</);
   assert.match(html, />Video relay \(VRS\) on the toll-free line</);
-  assert.match(html, /href="sms:18554057446"[^>]*>Text-based line 1-855-405-7446</);
-  assert.doesNotMatch(html, />Call[^<]*405-7446/);
+  // No official page confirms 1-855-405-7446 for this province, only for others, so it is not listed.
+  assert.doesNotMatch(html, /405-7446/);
+  assert.doesNotMatch(html, /href="sms:/);
 });
 
 test("a notice is hidden once its date has passed", () => {

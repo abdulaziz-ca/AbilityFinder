@@ -77,6 +77,18 @@
   Cache-Control: public, max-age=31536000, immutable
 /sitePages.js
   Cache-Control: public, max-age=31536000, immutable
+/pageTools.js
+  Cache-Control: public, max-age=31536000, immutable
+/practitioners.js
+  Cache-Control: public, max-age=31536000, immutable
+/afterDtc.js
+  Cache-Control: public, max-age=31536000, immutable
+/turning65.js
+  Cache-Control: public, max-age=31536000, immutable
+/reasons.js
+  Cache-Control: public, max-age=31536000, immutable
+/share.css
+  Cache-Control: public, max-age=31536000, immutable
 /helping.js
   Cache-Control: public, max-age=31536000, immutable
 /topics.js

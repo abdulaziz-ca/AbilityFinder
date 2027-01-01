@@ -636,7 +636,7 @@
           MB: ["Family Doctor Finder: 204-786-7111 or 1-866-690-8260."],
           ON: ["Health Care Connect. You need your health card number. Phone 811."],
           QC: ["Join the waiting list with the Québec Family Doctor Finder (GAMF)."],
-          NB: ["NB Health Link keeps a list. We could not confirm its phone number."],
+          NB: ["The province matches people to care from its own records. You no longer sign up with NB Health Link for this."],
           NS: ["Need a Family Practice Registry. No health card yet? Start by calling 811."],
           PE: [UNREAD],
           NL: ["Patient Connect NL: 1-833-913-4679. You can register without an MCP card."],
@@ -647,6 +647,7 @@
           "CPP disability: already get disability benefits from an insurer or a provincial agency? Your medical professional can send their latest report straight to Service Canada.",
           ASK,
         ],
+        links: [{ text: "Find someone to sign your form", topic: "find-practitioner" }],
         sources: [
           canada("CRA: apply for the DTC", "revenue-agency/services/tax/individuals/segments/tax-credits-deductions-persons-disabilities/disability-tax-credit/how-apply-dtc.html"),
           canada("Service Canada: apply for CPP disability", "services/benefits/publicpensions/cpp-disability-benefit/apply.html"),
@@ -1033,6 +1034,7 @@
           "Do not use “Submit documents” in your CRA account for DTC forms.",
           "You can apply yourself. You do not have to pay a company. A medical practitioner may charge a fee.",
         ],
+        links: [{ text: "After your tax credit is approved", topic: "after-dtc" }],
         sources: [ind("CRA: Disability Tax Credit", `${DTC_PAGES}.html`), HOW_DTC],
       },
       {
@@ -1264,8 +1266,10 @@
   const payments = () => typeof module === "object" && module.exports ? require("./payments.js") : globalThis.AbilityFinderPayments;
   const moving = () => typeof module === "object" && module.exports ? require("./moving.js") : globalThis.AbilityFinderMoving;
   const helping = () => typeof module === "object" && module.exports ? require("./helping.js") : globalThis.AbilityFinderHelping;
+  // Pages in their own file (INDEX.MODULES). In the app only the opened one is loaded.
+  const moduleFor = id => typeof module === "object" && module.exports ? require(`./${INDEX.MODULES[id][0]}.js`) : globalThis[INDEX.MODULES[id][1]];
   function allTopics() {
-    const extra = [appeals()?.topic, payments()?.topic, moving()?.topic, helping()?.topic].filter(Boolean);
+    const extra = [appeals()?.topic, payments()?.topic, moving()?.topic, helping()?.topic, ...Object.keys(INDEX.MODULES).map(id => moduleFor(id)?.topic)].filter(Boolean);
     return [...TOPICS, ...extra.map(page => ({ ...page, ...INDEX.META[page.id] }))];
   }
   const topicById = id => allTopics().find(topic => topic.id === id) || null;

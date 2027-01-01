@@ -4,7 +4,7 @@ const fmt = new Intl.NumberFormat("en-CA"), pct = v => Math.round(v * 100) + "%"
 const day = date => new Date(date + "T00:00:00Z").toLocaleDateString("en-CA", { month: "short", day: "numeric", timeZone: "UTC" });
 const regions = new Intl.DisplayNames(["en"], { type: "region" });
 const NICE = { ChromeDerivative: "Chrome-based browser", desktop: "Computer", mobile: "Phone", tablet: "Tablet" };
-let data = null, period = 7, busy = false;
+let data = null, period = 7, busy = false, leaving = false, loading = null;
 try { period = [7, 30, 90].find(p => String(p) === localStorage.getItem("period")) || 7; } catch { /* storage is off */ }
 
 const api = (path, body) => fetch("/api/" + path, body ? { method: "POST", body: JSON.stringify(body) } : {});
@@ -21,8 +21,8 @@ function problem(message) {
   text("problem", message);
 }
 
-async function load() {
-  if (busy) return;
+const load = () => busy || leaving ? loading : (loading = refresh());
+async function refresh() {
   busy = $("refresh").disabled = true;
   try {
     const response = await api("numbers");
@@ -167,8 +167,12 @@ $("sign-in").addEventListener("submit", async e => {
 });
 $("refresh").addEventListener("click", load);
 $("sign-out").addEventListener("click", async () => {
+  // A refresh still under way would sign this device back in, so it finishes first.
+  leaving = true;
+  await loading;
   try { if (!(await api("sign-out", {})).ok) throw new Error(); data = null; gate("You are signed out."); }
   catch { problem("Could not sign out. Check your internet and try again."); }
+  leaving = false;
 });
 let width = innerWidth;
 addEventListener("resize", () => { if (data && innerWidth !== width) { width = innerWidth; draw(); } });

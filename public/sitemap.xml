@@ -36,6 +36,26 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://abilityfinder.ca/help-today</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://abilityfinder.ca/fr/aide-maintenant</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://abilityfinder.ca/share</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://abilityfinder.ca/fr/partager</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://abilityfinder.ca/guides/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -90,6 +110,30 @@
   </url>
   <url>
     <loc>https://abilityfinder.ca/guides/helping</loc>
+    <lastmod>2026-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://abilityfinder.ca/guides/find-practitioner</loc>
+    <lastmod>2026-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://abilityfinder.ca/guides/after-dtc</loc>
+    <lastmod>2026-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://abilityfinder.ca/guides/turning-65</loc>
+    <lastmod>2026-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://abilityfinder.ca/guides/ask-why</loc>
     <lastmod>2026-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>

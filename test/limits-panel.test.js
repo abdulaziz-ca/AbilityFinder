@@ -33,7 +33,7 @@ function appContext() {
   const files = [
     "dbManager.js", "stateManager.js", "icons.js", "i18n.js", "data-core.js",
     ...fs.readdirSync(PUBLIC).filter((name) => /^data-pack-.*\.js$/.test(name)).sort(),
-    "changelog.js", "grants-data.js", "orgs-data.js", "resultsGroups.js", "programStatus.js", "topicIndex.js", "topics.js", "appeals.js", "payments.js", "moving.js", "helping.js", "letter.js", "tribunal.js", "freeHelp.js", "applications.js", "backup.js", "app.js",
+    "changelog.js", "grants-data.js", "orgs-data.js", "resultsGroups.js", "programStatus.js", "topicIndex.js", "topics.js", "appeals.js", "payments.js", "moving.js", "helping.js", "practitioners.js", "afterDtc.js", "turning65.js", "reasons.js", "helpToday.js", "sharePack.js", "letter.js", "tribunal.js", "freeHelp.js", "applications.js", "backup.js", "app.js",
   ];
   for (const file of files) {
     vm.runInContext(fs.readFileSync(path.join(PUBLIC, file), "utf8"), context, { filename: file });

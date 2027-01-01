@@ -22,6 +22,28 @@
     payments: { guideLinks: [] },
     moving: { guideLinks: [] },
     helping: { guideLinks: [] },
+    "find-practitioner": {
+      guideLinks: ["dtc", "cpp-disability", "aish", "adap", "parking-placard", "odsp", "on-parking-permit", "bc-pwd-designation", "bc-disability-assistance-pwd", "sk-said", "mb-eia", "mb-supports-persons-disabilities", "nb-social-assistance", "ns-income-assistance", "qc-solidarite-sociale"],
+      anchors: { dtc: "who", "cpp-disability": "who", aish: "ab", adap: "ab", "parking-placard": "ab", odsp: "on", "on-parking-permit": "on", "bc-pwd-designation": "bc", "bc-disability-assistance-pwd": "bc", "sk-said": "sk", "mb-eia": "mb", "mb-supports-persons-disabilities": "mb", "nb-social-assistance": "nb", "ns-income-assistance": "ns", "qc-solidarite-sociale": "qc" },
+      linkText: { en: "Need someone to sign your form?", fr: "Trouver un professionnel pour remplir votre formulaire (en anglais)" },
+    },
+    "after-dtc": {
+      guideLinks: ["dtc", "rdsp", "child-disability-benefit", "cdb-adult"],
+      linkText: { en: "Approved for the tax credit? See what to do next", fr: "Crédit d’impôt approuvé? Voir la suite (en anglais)" },
+    },
+    "turning-65": {
+      guideLinks: ["cpp-disability", "cdb-adult", "aish", "adap", "bc-disability-assistance-pwd", "sk-said", "mb-supports-persons-disabilities", "odsp", "qc-solidarite-sociale", "qc-revenu-base", "qc-rente-invalidite", "nb-social-assistance", "nb-disability-support-program", "ns-income-assistance", "pe-accessability-supports", "nl-income-support"],
+      anchors: { "cpp-disability": "stops", "cdb-adult": "stops", aish: "ab", adap: "ab", "bc-disability-assistance-pwd": "bc", "sk-said": "sk", "mb-supports-persons-disabilities": "mb", odsp: "on", "qc-solidarite-sociale": "qc", "qc-revenu-base": "qc", "qc-rente-invalidite": "qc", "nb-social-assistance": "nb", "nb-disability-support-program": "nb", "ns-income-assistance": "ns", "pe-accessability-supports": "pe", "nl-income-support": "nl" },
+      linkText: { en: "Turning 65? See what changes", fr: "Bientôt 65 ans? Voir ce qui change (en anglais)" },
+    },
+    "ask-why": { guideLinks: [], linkText: { en: "Ask why a decision was made", fr: "Demander les raisons d’une décision" } },
+  };
+  // Topic pages kept in their own file, downloaded only when opened: file and global name.
+  const MODULES = {
+    "find-practitioner": ["practitioners", "AbilityFinderPractitioners"],
+    "after-dtc": ["afterDtc", "AbilityFinderAfterDtc"],
+    "turning-65": ["turning65", "AbilityFinderTurning65"],
+    "ask-why": ["reasons", "AbilityFinderReasons"],
   };
   // The only ids a saved tick may carry.
   const TICK_IDS = ["t4a-p","t4a-oas","t4a","t5007","t4e","medical-receipts","support-receipts","dtc-notice","last-assessment"];
@@ -285,5 +307,5 @@
 
   const IDS = Object.keys(META);
   const inSeason = (season, isoDay) => !!season && isoDay >= season.from && isoDay <= season.to;
-  return { ui, META, IDS, APPEAL_KEYS, PAYMENT_KEYS, MOVING_IDS, movingLinkHtml, HELPING_IDS, helpingLinkHtml, TICK_IDS, DOC_IDS, DOC_TYPES, DOC_HELP_TITLE, docTypesFor, docHelpHtml, inSeason };
+  return { MODULES, ui, META, IDS, APPEAL_KEYS, PAYMENT_KEYS, MOVING_IDS, movingLinkHtml, HELPING_IDS, helpingLinkHtml, TICK_IDS, DOC_IDS, DOC_TYPES, DOC_HELP_TITLE, docTypesFor, docHelpHtml, inSeason };
 });

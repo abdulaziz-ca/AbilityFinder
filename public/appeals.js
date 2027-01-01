@@ -394,7 +394,7 @@
         "Ask the office what was missing.",
         "Check if it must arrive by the deadline or only be sent by then. Keep a copy and proof of the date.",
         "Get free help early.",
-      ], links: [{ text: "Find free help in the organizations directory", url: "/?view=help" }, { text: "If a payment is late or wrong", topic: "payments" }],
+      ], links: [{ text: "Find free help in the organizations directory", url: "/?view=help" }, { text: "Ask why a decision was made", topic: "ask-why" }, { text: "If a payment is late or wrong", topic: "payments" }],
     },
     introduction: [{
       id: "request", heading: "What to put in your request", kind: "checklist", body: ["Our guidance"], items: [

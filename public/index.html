@@ -27,15 +27,15 @@
     <meta name="theme-color" content="#14110e" media="(prefers-color-scheme: dark)" />
     <meta name="theme-color" content="#f7f2e9" media="(prefers-color-scheme: light)" />
 
-    <script src="dbManager.js?v=287"></script>
-    <script src="stateManager.js?v=287"></script>
-    <script src="theme-init.js?v=287"></script>
+    <script src="dbManager.js?v=288"></script>
+    <script src="stateManager.js?v=288"></script>
+    <script src="theme-init.js?v=288"></script>
 
     <!-- Fonts are self-hosted (see styles.css @font-face), so loading them does
          not contact an external font CDN. -->
     <link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="styles.css?v=287" />
-    <link rel="icon" href="favicon.svg?v=287" type="image/svg+xml" />
+    <link rel="stylesheet" href="styles.css?v=288" />
+    <link rel="icon" href="favicon.svg?v=288" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="apple-touch-icon.png" />
   </head>
   <body>
@@ -60,15 +60,34 @@
                   <button class="header-menu-item menu-item" type="button" data-nav="grants" aria-labelledby="menu-name-grants" aria-describedby="menu-desc-grants"><span class="menu-icon" data-menu-icon="money" aria-hidden="true"></span><span class="menu-copy"><b id="menu-name-grants" data-i18n="menu.grants">Grants &amp; funds</b><small id="menu-desc-grants" data-i18n="menu.desc.grants">Find help with costs.</small></span></button>
                   <button class="header-menu-item menu-item" type="button" data-nav="coverage" aria-labelledby="menu-name-coverage" aria-describedby="menu-desc-coverage"><span class="menu-icon" data-menu-icon="info" aria-hidden="true"></span><span class="menu-copy"><b id="menu-name-coverage" data-i18n="menu.coverage">What we don’t cover yet</b><small id="menu-desc-coverage" data-i18n="menu.desc.coverage">See where our list has gaps.</small></span></button>
                 </div>
-                <button class="menu-group-btn" type="button" aria-expanded="false" aria-controls="menuGroup-help" aria-labelledby="menu-section-help" aria-describedby="menu-section-desc-help"><span class="menu-icon" data-menu-icon="help" aria-hidden="true"></span><span class="menu-copy"><b id="menu-section-help" data-i18n="menu.g.help">Get help</b><small id="menu-section-desc-help" data-i18n="menu.g.helpP">Refusals and payments</small></span><svg class="menu-chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+                <button class="menu-group-btn" type="button" aria-expanded="false" aria-controls="menuGroup-help" aria-labelledby="menu-section-help" aria-describedby="menu-section-desc-help"><span class="menu-icon" data-menu-icon="help" aria-hidden="true"></span><span class="menu-copy"><b id="menu-section-help" data-i18n="menu.g.help">Get help</b><small id="menu-section-desc-help" data-i18n="menu.g.helpP">Urgent help, forms and refusals</small></span><svg class="menu-chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
                 <div class="menu-group" id="menuGroup-help" role="group" aria-label="Get help" data-i18n-label="menu.g.help" hidden>
                   <button class="menu-back" type="button"><span data-menu-icon="arrowLeft" aria-hidden="true"></span><span data-i18n="menu.back">Back</span></button>
                   <h2 class="menu-group-heading" data-i18n="menu.g.help">Get help</h2>
-                  <button class="header-menu-item menu-item" type="button" data-nav="appeals" aria-labelledby="menu-name-appeals" aria-describedby="menu-desc-appeals"><span class="menu-icon" data-menu-icon="scale" aria-hidden="true"></span><span class="menu-copy"><b id="menu-name-appeals" data-i18n="menu.appeals">If a program says no</b><small id="menu-desc-appeals" data-i18n="menu.desc.appeals">Learn how to ask for a review.</small></span></button>
-                  <button class="header-menu-item menu-item" type="button" data-nav="payments" aria-labelledby="menu-name-payments" aria-describedby="menu-desc-payments"><span class="menu-icon" data-menu-icon="clock" aria-hidden="true"></span><span class="menu-copy"><b id="menu-name-payments" data-i18n="menu.payments">If a payment is late or wrong</b><small id="menu-desc-payments" data-i18n="menu.desc.payments">See who to call.</small></span></button>
-                  <button class="header-menu-item menu-item" type="button" data-nav="moving" aria-labelledby="menu-name-moving" aria-describedby="menu-desc-moving"><span class="menu-icon" data-menu-icon="globe" aria-hidden="true"></span><span class="menu-copy"><b id="menu-name-moving" data-i18n="menu.moving">Moving provinces</b><small id="menu-desc-moving" data-i18n="menu.desc.moving">Plan your move.</small></span></button>
-                  <button class="header-menu-item menu-item" type="button" data-nav="helping" aria-labelledby="menu-name-helping" aria-describedby="menu-desc-helping"><span class="menu-icon" data-menu-icon="family" aria-hidden="true"></span><span class="menu-copy"><b id="menu-name-helping" data-i18n="menu.helping">Helping someone apply</b><small id="menu-desc-helping" data-i18n="menu.desc.helping">Help with forms.</small></span></button>
-                  <button class="header-menu-item menu-item" type="button" data-nav="organizations" aria-labelledby="menu-name-organizations" aria-describedby="menu-desc-organizations"><span class="menu-icon" data-menu-icon="link" aria-hidden="true"></span><span class="menu-copy"><b id="menu-name-organizations" data-i18n="footer.organizations">Organizations that can help</b><small id="menu-desc-organizations" data-i18n="menu.desc.organizations">Find free help near you.</small></span></button>
+                  <div class="menu-subgroups">
+                    <div class="menu-subgroup" role="group" aria-labelledby="menu-h-now">
+                      <h3 id="menu-h-now" data-i18n="menu.h.now">Talk to someone</h3>
+                      <a class="header-menu-item menu-item" href="/help-today" data-href-en="/help-today" data-href-fr="/fr/aide-maintenant" data-nav="help-today" aria-labelledby="menu-name-help-today" aria-describedby="menu-desc-help-today"><span class="menu-icon" data-menu-icon="phone" aria-hidden="true"></span><span class="menu-copy"><b id="menu-name-help-today" data-i18n="menu.helpToday">Help today</b><small id="menu-desc-help-today" data-i18n="menu.desc.helpToday">Food, shelter or a crisis line.</small></span></a>
+                      <button class="header-menu-item menu-item" type="button" data-nav="organizations" aria-labelledby="menu-name-organizations" aria-describedby="menu-desc-organizations"><span class="menu-icon" data-menu-icon="link" aria-hidden="true"></span><span class="menu-copy"><b id="menu-name-organizations" data-i18n="footer.organizations">Organizations that can help</b><small id="menu-desc-organizations" data-i18n="menu.desc.organizations">Find free help near you.</small></span></button>
+                    </div>
+                    <div class="menu-subgroup" role="group" aria-labelledby="menu-h-apply">
+                      <h3 id="menu-h-apply" data-i18n="menu.h.apply">Applying</h3>
+                      <button class="header-menu-item menu-item" type="button" data-nav="find-practitioner" aria-labelledby="menu-name-find-practitioner" aria-describedby="menu-desc-find-practitioner"><span class="menu-icon" data-menu-icon="health" aria-hidden="true"></span><span class="menu-copy"><b id="menu-name-find-practitioner" data-i18n="menu.practitioner">Find someone to sign</b><small id="menu-desc-find-practitioner" data-i18n="menu.desc.practitioner">Who can fill in your form.</small></span></button>
+                      <button class="header-menu-item menu-item" type="button" data-nav="helping" aria-labelledby="menu-name-helping" aria-describedby="menu-desc-helping"><span class="menu-icon" data-menu-icon="family" aria-hidden="true"></span><span class="menu-copy"><b id="menu-name-helping" data-i18n="menu.helping">Helping someone apply</b><small id="menu-desc-helping" data-i18n="menu.desc.helping">Help with forms.</small></span></button>
+                      <button class="header-menu-item menu-item" type="button" data-nav="after-dtc" aria-labelledby="menu-name-after-dtc" aria-describedby="menu-desc-after-dtc"><span class="menu-icon" data-menu-icon="check" aria-hidden="true"></span><span class="menu-copy"><b id="menu-name-after-dtc" data-i18n="menu.afterDtc">After tax credit approval</b><small id="menu-desc-after-dtc" data-i18n="menu.desc.afterDtc">What to claim next.</small></span></button>
+                    </div>
+                    <div class="menu-subgroup" role="group" aria-labelledby="menu-h-fix">
+                      <h3 id="menu-h-fix" data-i18n="menu.h.fix">Decisions and payments</h3>
+                      <button class="header-menu-item menu-item" type="button" data-nav="appeals" aria-labelledby="menu-name-appeals" aria-describedby="menu-desc-appeals"><span class="menu-icon" data-menu-icon="scale" aria-hidden="true"></span><span class="menu-copy"><b id="menu-name-appeals" data-i18n="menu.appeals">If a program says no</b><small id="menu-desc-appeals" data-i18n="menu.desc.appeals">Learn how to ask for a review.</small></span></button>
+                      <button class="header-menu-item menu-item" type="button" data-nav="ask-why" aria-labelledby="menu-name-ask-why" aria-describedby="menu-desc-ask-why"><span class="menu-icon" data-menu-icon="speech" aria-hidden="true"></span><span class="menu-copy"><b id="menu-name-ask-why" data-i18n="menu.askWhy">Ask why</b><small id="menu-desc-ask-why" data-i18n="menu.desc.askWhy">Get the reasons for a decision.</small></span></button>
+                      <button class="header-menu-item menu-item" type="button" data-nav="payments" aria-labelledby="menu-name-payments" aria-describedby="menu-desc-payments"><span class="menu-icon" data-menu-icon="clock" aria-hidden="true"></span><span class="menu-copy"><b id="menu-name-payments" data-i18n="menu.payments">If a payment is late or wrong</b><small id="menu-desc-payments" data-i18n="menu.desc.payments">See who to call.</small></span></button>
+                    </div>
+                    <div class="menu-subgroup" role="group" aria-labelledby="menu-h-change">
+                      <h3 id="menu-h-change" data-i18n="menu.h.change">Life changes</h3>
+                      <button class="header-menu-item menu-item" type="button" data-nav="moving" aria-labelledby="menu-name-moving" aria-describedby="menu-desc-moving"><span class="menu-icon" data-menu-icon="globe" aria-hidden="true"></span><span class="menu-copy"><b id="menu-name-moving" data-i18n="menu.moving">Moving provinces</b><small id="menu-desc-moving" data-i18n="menu.desc.moving">Plan your move.</small></span></button>
+                      <button class="header-menu-item menu-item" type="button" data-nav="turning-65" aria-labelledby="menu-name-turning-65" aria-describedby="menu-desc-turning-65"><span class="menu-icon" data-menu-icon="clock" aria-hidden="true"></span><span class="menu-copy"><b id="menu-name-turning-65" data-i18n="menu.turning65">Turning 65</b><small id="menu-desc-turning-65" data-i18n="menu.desc.turning65">See what changes.</small></span></button>
+                    </div>
+                  </div>
                 </div>
                 <button class="menu-group-btn" type="button" aria-expanded="false" aria-controls="menuGroup-about" aria-labelledby="menu-section-about" aria-describedby="menu-section-desc-about"><span class="menu-icon" data-menu-icon="info" aria-hidden="true"></span><span class="menu-copy"><b id="menu-section-about" data-i18n="menu.g.about">About this site</b><small id="menu-section-desc-about" data-i18n="menu.g.aboutP">Sources and privacy</small></span><svg class="menu-chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
                 <div class="menu-group" id="menuGroup-about" role="group" aria-label="About this site" data-i18n-label="menu.g.about" hidden>
@@ -229,19 +248,19 @@
       </div>
     </div>
 
-    <script src="icons.js?v=287"></script>
-    <script src="i18n.js?v=287"></script>
-    <script src="data-core.js?v=287" data-full-source="data.js?v=287"></script>
-    <script src="changelog.js?v=287"></script>
-    <script src="grants-data.js?v=287"></script>
-    <script src="orgs-data.js?v=287"></script>
-    <script src="programStatus.js?v=287"></script>
-    <script src="applications.js?v=287"></script>
-    <script src="backup.js?v=287"></script>
-    <script src="resultsGroups.js?v=287"></script>
-    <script src="topicIndex.js?v=287"></script>
-    <script src="freeHelp.js?v=287"></script>
-    <script src="app.js?v=287"></script>
+    <script src="icons.js?v=288"></script>
+    <script src="i18n.js?v=288"></script>
+    <script src="data-core.js?v=288" data-full-source="data.js?v=288"></script>
+    <script src="changelog.js?v=288"></script>
+    <script src="grants-data.js?v=288"></script>
+    <script src="orgs-data.js?v=288"></script>
+    <script src="programStatus.js?v=288"></script>
+    <script src="applications.js?v=288"></script>
+    <script src="backup.js?v=288"></script>
+    <script src="resultsGroups.js?v=288"></script>
+    <script src="topicIndex.js?v=288"></script>
+    <script src="freeHelp.js?v=288"></script>
+    <script src="app.js?v=288"></script>
     <!-- Cloudflare Web Analytics: cookieless visit counts (owner decision 2026-10-20). See the privacy page. -->
     <script defer src="/analytics.js"></script>
   </body>

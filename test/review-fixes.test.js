@@ -32,7 +32,7 @@ function appContext() {
   context.globalThis = context;
   vm.createContext(context);
   for (const file of ["dbManager.js", "stateManager.js", "icons.js", "i18n.js", "data.js", "changelog.js", "grants-data.js", "orgs-data.js",
-    "resultsGroups.js", "programStatus.js", "topicIndex.js", "topics.js", "appeals.js", "payments.js", "moving.js", "helping.js", "letter.js", "tribunal.js", "freeHelp.js", "applications.js", "backup.js", "app.js"]) {
+    "resultsGroups.js", "programStatus.js", "topicIndex.js", "topics.js", "appeals.js", "payments.js", "moving.js", "helping.js", "practitioners.js", "afterDtc.js", "turning65.js", "reasons.js", "helpToday.js", "sharePack.js", "letter.js", "tribunal.js", "freeHelp.js", "applications.js", "backup.js", "app.js"]) {
     vm.runInContext(read("public", file), context, { filename: file });
   }
   return context;
@@ -158,7 +158,7 @@ test("13: a guide section waits for the guide to render", () => {
 });
 
 test("14: the boot history entry keeps the topic, and the new views are restorable", () => {
-  assert.ok(app.includes("history.replaceState({ ...homeEntry, view, stepIndex, detailId, topicId }, \"\");"));
+  assert.ok(app.includes("history.replaceState({ ...homeEntry, ...kept, view, stepIndex, detailId, topicId }, \"\");"));
   for (const view of ["backup", "summary", "applications", "topic"]) assert.match(read("public", "stateManager.js"), new RegExp(`const VIEWS = .*"${view}"`));
 });
 

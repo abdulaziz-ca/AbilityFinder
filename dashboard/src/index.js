@@ -21,7 +21,20 @@ const session = async (env, now) => {
 async function signedIn(request, env, now) {
   const value = (request.headers.get("Cookie") || "").split(/;\s*/).find(c => c.startsWith(COOKIE + "="))?.slice(COOKIE.length + 1) || "";
   const [until, signature] = value.split(".");
-  return /^\d{1,12}$/.test(until) && Number(until) * 1000 > now && verify(env, "session:" + until, signature);
+  return /^\d{1,12}$/.test(until) && Number(until) * 1000 > now && await verify(env, "session:" + until, signature) ? Number(until) : 0;
+}
+
+// Stops reading at 2,000 bytes, so nobody can fill the memory before signing in.
+async function shortBody(request) {
+  const reader = request.body?.getReader(), decoder = new TextDecoder();
+  let size = 0, text = "";
+  while (reader) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    if ((size += value.byteLength) > 2000) { await reader.cancel().catch(() => {}); return ""; }
+    text += decoder.decode(value, { stream: true });
+  }
+  return text;
 }
 
 let latest = null, running = null;
@@ -49,17 +62,20 @@ export default {
     if (!ready(env)) return json(503, { error: "setup" });
 
     if (pathname === "/api/numbers" && request.method === "GET") {
-      if (!await signedIn(request, env, now)) return json(401, { error: "signin" });
-      return json(200, await numbers(env, now), { "Set-Cookie": await session(env, now) });
+      const until = await signedIn(request, env, now);
+      if (!until) return json(401, { error: "signin" });
+      // Renewed only in its last month, so a late answer in another tab cannot undo a sign-out.
+      const renew = until * 1000 - now < 30 * 86400e3 ? { "Set-Cookie": await session(env, now) } : {};
+      return json(200, await numbers(env, now), renew);
     }
     if (request.method !== "POST" || request.headers.get("Origin") !== origin) return json(403, { error: "refused" });
     if (pathname === "/api/sign-out") return json(200, {}, { "Set-Cookie": `${COOKIE}=; Path=/; Max-Age=0; HttpOnly; Secure; SameSite=Lax` });
     if (pathname === "/api/sign-in") {
       const { success } = await env.SIGN_IN_LIMIT.limit({ key: request.headers.get("CF-Connecting-IP") || "unknown" });
       if (!success) return json(429, { error: "wait" });
-      const text = await request.text();
+      const text = await shortBody(request);
       let password;
-      try { password = text.length < 2000 ? JSON.parse(text).password : null; } catch { password = null; }
+      try { password = JSON.parse(text).password; } catch { password = null; }
       // Comparing signatures takes the same time however close the guess is.
       if (typeof password !== "string" || !await verify(env, "password:" + password, await sign(env, "password:" + env.DASH_PASSWORD))) return json(401, { error: "password" });
       return json(200, {}, { "Set-Cookie": await session(env, now) });

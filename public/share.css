@@ -1,0 +1,40 @@
+/* Share pack only (/share and /fr/partager). Load after styles.css.
+   The sheet is black on white in every theme, on screen and on paper. */
+.share-copy { display: grid; gap: 8px; margin-top: 16px; }
+.share-copy label { font-weight: 600; color: var(--text); }
+.share-copy textarea { width: 100%; box-sizing: border-box; }
+html.v2 .share-copy .btn, html.v2 .share-actions .btn { justify-self: start; min-height: 44px; }
+/* Kept in place while empty: screen readers miss a status line that appears already filled. */
+.share-copy .share-status:empty { margin: -8px 0 0; }
+.legal .legal-block .share-pack.share-actions { margin: 14px 0; }
+
+.legal .legal-block .share-pack.share-sheet { box-sizing: border-box; max-width: 720px; margin: 18px 0 0; padding: clamp(18px, 5vw, 40px); border: 1px solid #000; background: #fff; color: #000; color-scheme: light; font: 1.1rem/1.4 Arial, Helvetica, sans-serif; letter-spacing: 0; }
+.share-pack.share-sheet * { color: #000 !important; }
+.legal .legal-block .share-pack.share-sheet p { max-width: none; margin: 0 0 0.6em; font-size: inherit; line-height: inherit; }
+.share-pack.share-sheet .share-title { margin: 0 0 0.4em; font: 700 2em/1.12 Arial, Helvetica, sans-serif; letter-spacing: 0; }
+.share-pack.share-sheet h4 { margin: 0.8em 0 0.3em; font: 700 1.25em/1.2 Arial, Helvetica, sans-serif; letter-spacing: 0; }
+.legal .legal-block .share-pack.share-sheet ol { max-width: none; margin: 0 0 0.6em; padding: 0 0 0 1.6em; list-style: decimal; }
+.legal .legal-block .share-pack.share-sheet li { margin: 0 0 0.3em; padding: 0 0 0 0.2em; line-height: inherit; }
+.share-pack.share-sheet .share-scan { display: flex; flex-wrap: wrap; align-items: center; gap: 0.8em; margin: 0.8em 0; border: 2px solid #000; }
+.share-pack.share-sheet .share-scan img { display: block; flex: 0 0 auto; width: 190px; height: 190px; background: #fff; }
+.share-pack.share-sheet .share-scan div { flex: 1 1 200px; min-width: 0; padding: 0.4em 0.8em; }
+.legal .legal-block .share-pack.share-sheet .share-address { margin: 0; font-size: 1.6em; font-weight: 700; line-height: 1.2; overflow-wrap: anywhere; }
+.legal .legal-block .share-pack.share-sheet .share-fix { margin: 0.8em 0 0; padding-top: 0.5em; border-top: 1px solid #000; overflow-wrap: anywhere; }
+
+@media print {
+  @page { margin: 12mm; }
+  /* Only the sheet reaches the paper: hide everything that does not hold it. */
+  html:has(.share-sheet), body:has(.share-sheet) { background: #fff !important; }
+  body:has(.share-sheet) > :not(:has(.share-sheet)),
+  .wrap > :not(:has(.share-sheet)),
+  .legal:has(.share-sheet) > :not(:has(.share-sheet)),
+  .legal-block:has(.share-sheet) > :not(.share-sheet) { display: none !important; }
+  .wrap:has(.share-sheet), .detail:has(.share-sheet), .legal:has(.share-sheet), .legal .legal-block:has(.share-sheet) { display: block !important; width: auto !important; max-width: none !important; margin: 0 !important; padding: 0 !important; border: 0 !important; border-radius: 0 !important; background: none !important; box-shadow: none !important; }
+  .legal .legal-block .share-pack.share-sheet { max-width: none; margin: 0; padding: 0; border: 0; font-size: 14pt; line-height: 1.32; break-inside: avoid; }
+  .share-pack.share-sheet .share-title { font-size: 28pt; }
+  .share-pack.share-sheet h4 { font-size: 17pt; }
+  /* 50 mm with its quiet zone, so the code itself is about 38 mm wide. */
+  .share-pack.share-sheet .share-scan { flex-wrap: nowrap; }
+  .share-pack.share-sheet .share-scan img { width: 50mm; height: 50mm; }
+  .legal .legal-block .share-pack.share-sheet .share-address { font-size: 24pt; }
+}

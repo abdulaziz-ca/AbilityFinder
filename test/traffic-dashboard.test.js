@@ -55,6 +55,11 @@ test("numbers need the password, and a cookie cannot be made up or outlive a new
   assert.equal(globalThis.fetch.mock.callCount(), 0, "nothing is read before sign-in");
   assert.equal((await post({ password: "wrong" })).status, 401);
   assert.equal((await post({})).status, 401);
+  let pulls = 0, stopped = false;
+  const long = new ReadableStream({ pull(c) { if (++pulls > 50) c.close(); else c.enqueue(new Uint8Array(1000)); }, cancel() { stopped = true; } });
+  const flood = await worker.fetch(new Request(at + "/api/sign-in", { method: "POST", headers: { Origin: at }, body: long, duplex: "half" }), env);
+  assert.equal(flood.status, 401);
+  assert.ok(stopped && pulls < 10, "a long body is not read to the end");
   assert.equal((await post({ password: env.DASH_PASSWORD }, "https://other.test")).status, 403);
   const signedIn = await post({ password: env.DASH_PASSWORD });
   assert.equal(signedIn.status, 200);
@@ -64,6 +69,10 @@ test("numbers need the password, and a cookie cannot be made up or outlive a new
   const ok = await get(cookie);
   assert.equal(ok.status, 200);
   assert.equal(ok.headers.get("Cache-Control"), "no-store");
+  assert.equal(ok.headers.get("Set-Cookie"), null, "a late answer cannot sign a device back in");
+  t.mock.method(Date, "now", () => Number(cookie.match(/=(\d+)/)[1]) * 1000 - 5 * 86400e3);
+  assert.match((await get(cookie)).headers.get("Set-Cookie"), /__Host-/, "renewed near its end");
+  Date.now.mock.restore();
   assert.equal((await get(cookie.slice(0, -1) + (cookie.endsWith("0") ? "1" : "0"))).status, 401);
   assert.equal((await get(cookie.replace(/=\d+/, "=99999999999"))).status, 401);
   assert.equal((await get(cookie, { ...env, DASH_PASSWORD: "another long phrase" })).status, 401);

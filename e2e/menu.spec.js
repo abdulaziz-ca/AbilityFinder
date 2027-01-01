@@ -18,7 +18,7 @@ test("the menu opens short, shows one section at a time and forgets it when clos
   await expect(page.getByRole("group", { name: "Get help" })).toBeVisible();
   // Safari moves between buttons with Option+Tab unless full keyboard access is on.
   await page.keyboard.press(browserName === "webkit" ? "Alt+Tab" : "Tab");
-  await expect(panel.locator('[data-nav="appeals"]')).toBeFocused();
+  await expect(panel.locator('[data-nav="help-today"]')).toBeFocused();
   await about.click();
   await expect(help).toHaveAttribute("aria-expanded", "false");
   expect(await visible(page)).toEqual(["start", "applications", "about", "updates", "impact", "professionals", "support", "backup", "privacy"]);
@@ -32,12 +32,12 @@ test("the menu opens short, shows one section at a time and forgets it when clos
   expect(await visible(page)).toEqual(["start", "applications"]);
 });
 
-test("every menu link opens its page, and the footer keeps five links", async ({ page }) => {
+test("every menu link opens its page, and the footer keeps six links", async ({ page }) => {
   test.slow();
   await gotoReady(page);
-  await expect(page.locator(".site-footer .linklike")).toHaveText(["About & how we verify", "Privacy & disclaimer", "Contact", "Accessibility statement", "Support AbilityFinder"]);
+  await expect(page.locator(".site-footer .linklike")).toHaveText(["Help today", "About & how we verify", "Privacy & disclaimer", "Contact", "Accessibility statement", "Support AbilityFinder"]);
   const seen = new Set();
-  for (const nav of ["browse", "grants", "coverage", "appeals", "payments", "moving", "helping", "organizations", "about", "updates", "impact", "backup", "privacy", "support", "professionals"]) {
+  for (const nav of ["browse", "grants", "coverage", "appeals", "ask-why", "payments", "moving", "turning-65", "helping", "find-practitioner", "after-dtc", "organizations", "about", "updates", "impact", "backup", "privacy", "support", "professionals"]) {
     await menuGo(page, nav);
     await expect(page.locator("#headerMenuPanel")).toBeHidden();
     const heading = page.locator("#app h1").first();
@@ -47,18 +47,18 @@ test("every menu link opens its page, and the footer keeps five links", async ({
   }
 });
 
-for (const height of [480, 640]) {
-  test(`at 320 by ${height} every item of the longest section can be reached, in French too`, async ({ page }) => {
+for (const height of [480, 640]) for (const [group, end] of [["about", "professionals"], ["help", "turning-65"]]) {
+  test(`at 320 by ${height} every item of the long ${group} section can be reached, in French too`, async ({ page }) => {
     await page.setViewportSize({ width: 320, height });
     await gotoReady(page);
     await page.locator("#langBtn").click();
     await page.locator("#headerMenuToggle").click();
-    await page.locator('[aria-controls="menuGroup-about"]').click();
-    await expect(page.getByRole("group", { name: "À propos du site" })).toBeVisible();
+    await page.locator(`[aria-controls="menuGroup-${group}"]`).click();
+    await expect(page.locator(`#menuGroup-${group}`)).toBeVisible();
     const size = await page.locator("#headerMenuPanel").evaluate((el) => ({ wide: el.scrollWidth - el.clientWidth, page: document.documentElement.scrollWidth }));
     expect(size.wide).toBeLessThanOrEqual(0);
     expect(size.page).toBeLessThanOrEqual(320);
-    const last = page.locator('#headerMenuPanel [data-nav="professionals"]');
+    const last = page.locator('#headerMenuPanel [data-nav="' + end + '"]');
     await last.scrollIntoViewIfNeeded();
     // Measured, not toBeInViewport: WebKit reports 0 for a fixed panel inside the blurred header. The click below hit-tests it.
     const spot = await last.boundingBox();
@@ -92,9 +92,9 @@ test("at 760px and double text size the right pane opens without moving the left
   const before = await find.boundingBox();
   const closed = await panel.boundingBox();
   await page.keyboard.press("ArrowRight");
-  const first = panel.getByRole("button", { name: "If a program says no", exact: true });
+  const first = panel.getByRole("link", { name: "Help today", exact: true });
   await expect(first).toBeFocused();
-  await expect(first).toHaveAccessibleDescription("Learn how to ask for a review.");
+  await expect(first).toHaveAccessibleDescription("Food, shelter or a crisis line.");
   await expect.poll(async () => (await panel.boundingBox()).width).toBeGreaterThan(closed.width + 300);
   const open = await panel.boundingBox();
   expect(open.x + open.width).toBeLessThanOrEqual(760);
@@ -119,7 +119,7 @@ test("phone drill-in focuses Back and makes the covered list inert", async ({ pa
   await expect(back).toBeFocused();
   expect((await back.boundingBox()).height).toBeGreaterThanOrEqual(44);
   await expect(panel.locator(".menu-layout > button[inert]")).toHaveCount(5);
-  const first = panel.locator('[data-nav="appeals"]');
+  const first = panel.locator('[data-nav="help-today"]');
   // Safari reaches buttons with Option+Tab unless the system setting is on.
   await page.keyboard.press(browserName === "webkit" ? "Alt+Tab" : "Tab");
   await expect(first).toBeFocused();

@@ -1,5 +1,6 @@
 /* Public record of material catalog and guide changes. Keep newest entries first. */
 const DATA_CHANGELOG = [
+  { date: "2026-12-31", text: "New pages: Help today, finding someone to sign your form, what to do after tax credit approval, turning 65, and asking why a decision was made. Clinics and community groups can print a one-page sheet. We removed one 211 TTY number for Newfoundland and Labrador because no official page confirms it there. The privacy page now explains map searches and Read aloud." },
   { date: "2026-12-31", text: "Income support programs are now listed under Money and income. Parking permits and accessible transit are now under Getting around. No program rules changed." },
   { date: "2026-12-31", text: "The Canada Workers Benefit disability supplement now shows the 2026 maximum of $860. The two federal student grants no longer show for people in Quebec, which has its own student aid.",
     revision: 35,

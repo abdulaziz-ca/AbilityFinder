@@ -2607,7 +2607,7 @@ const HELP_ORGS = [
     id: "nl-211", cat: "Find local services near you", name: "211 NL",
     summary: "Live help 24 hours a day finding community, government and social services.",
     serves: "Anyone in Newfoundland and Labrador",
-    channels: { phone: "2-1-1", tollFree: [["1-855-276-9072", "also video relay, VRS"]], relay: "Video relay (VRS) on the toll-free line", text: "1-855-405-7446", textNote: "Text-based line 1-855-405-7446" },
+    channels: { phone: "2-1-1", tollFree: [["1-855-276-9072", "also video relay, VRS"]], relay: "Video relay (VRS) on the toll-free line" },
     hours: "24 hours a day, 7 days a week",
     helps: { navigation: true },
     url: "https://nl.211.ca/", urlText: "211 NL",
