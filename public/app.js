@@ -3195,6 +3195,20 @@ const REQS = {
     fixed: false,
     unmet: "Our questions do not cover this rule, so check it with the program before you apply.",
   },
+  ytRentBenefitRoute: {
+    short: "Check your income source, your rent and the household limit",
+    who: ["you", "program"],
+    met: () => false,
+    fixed: false,
+    unmet: "Our questions do not cover this rule, so check it with the program before you apply.",
+  },
+  ytSocialHousingRoute: {
+    short: "Check your time in Yukon, your income and your assets",
+    who: ["you", "program"],
+    met: () => false,
+    fixed: false,
+    unmet: "Our questions do not cover this rule, so check it with the program before you apply.",
+  },
   ytHearingServicesRoute: {
     short: "Phone to ask about your appointment and costs",
     who: ["you", "program"],
@@ -3335,6 +3349,13 @@ const REQS = {
     fixed: false,
     unmet: "Our questions do not cover this rule, so check it with the program before you apply.",
   },
+  nuDaycareSubsidyRoute: {
+    short: "Check your family income, and your work, school or training",
+    who: ["you", "program"],
+    met: () => false,
+    fixed: false,
+    unmet: "Our questions do not cover this rule, so check it with the program before you apply.",
+  },
   nuExtendedHealthBenefitsRoute: {
     short: "Check which group you are in and what other plan you have",
     who: ["you", "program"],
@@ -3379,6 +3400,13 @@ const REQS = {
   },
   nuHousingBenefitRoute: {
     short: "Check your rent, and ask a worker for a referral",
+    who: ["you", "program"],
+    met: () => false,
+    fixed: false,
+    unmet: "Our questions do not cover this rule, so check it with the program before you apply.",
+  },
+  nuPublicHousingRoute: {
+    short: "Check the rules with your local housing organization",
     who: ["you", "program"],
     met: () => false,
     fixed: false,
@@ -12934,7 +12962,7 @@ function printResults() {
       @media print{.noprint{display:none;} body{margin:0;}}
     </style></head><body>
     <header>
-      <p class="brand">AbilityFinder · Canada-wide · federal, provincial and local programs</p>
+      <p class="brand">AbilityFinder · Canada-wide · federal, provincial, territorial and local programs</p>
       <h1>My disability benefits report</h1>
       ${profile ? `<p class="profile"><b>Based on:</b> ${esc(profile)}</p>` : ""}
       ${total > 0 ? `<p class="total">Estimated value represented by programs under Matches your answers: <b>up to ~$${total.toLocaleString("en-CA")}/year</b>, plus one-time back-pay and lifetime savings where noted. This is not an eligibility or payment estimate, and programs may not stack.</p>` : ""}
@@ -13256,7 +13284,7 @@ function renderBrowse() {
     <button class="back-link" id="b-back">${icon("arrowLeft")} Home</button>
     <div class="browse-head">
       <h1>${t("menu.browse")}</h1>
-      <p>Explore all ${catalog.length} federal, provincial and local programs in our Canada-wide catalog — no questionnaire needed. Want a list tailored to you?
+      <p>Explore all ${catalog.length} federal, provincial, territorial and local programs in our Canada-wide catalog — no questionnaire needed. Want a list tailored to you?
         <button class="linklike" id="b-start">Get my personalized results ${icon("arrowRight")}</button></p>
     </div>
     <div class="browse-search">

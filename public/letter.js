@@ -56,6 +56,14 @@
     "ns-review": { request: ["decision review", "révision de la décision"], to: "Income Assistance / Disability Support Program office", needs: ["dob", "caseworker"], number: ["Case number", "Numéro de dossier"] },
     "pe-board": { request: appeal, form: ["Applicant Appeal Application form", "formulaire « Applicant Appeal Application »"] },
     "nl-income": { request: internal, form: ["form 14-859", "formulaire 14-859"] },
+    "yt-sa": { request: review, to: "Executive Secretary, Social Assistance Review Committee" },
+    "yt-housing": { request: appeal, to: "Director of the program, Yukon Housing Corporation" },
+    "nt-ia": { request: appeal, form: ["Form O, Application to Appeal", "formulaire O"] },
+    "nt-ehb": { request: appeal, form: ["Extended Health Benefits Appeal Request Form", "formulaire de demande d’appel"] },
+    "nt-travel": { request: appeal, form: ["Medical Travel Appeal Request Form", "formulaire de demande d’appel"] },
+    "nt-housing": { request: appeal, to: "The housing office that made the decision" },
+    "nt-sfa": { request: internal, form: ["Request for Appeal, Internal Review form", "formulaire de demande d’appel"] },
+    "nu-ia": { request: appeal, form: ["Income Assistance Appeal Form", "formulaire d’appel"] },
   };
   function options(route, lang) {
     const data = route.kind === "ask" ? { request: ["How to appeal", "Comment faire appel"] } : table[route.key];

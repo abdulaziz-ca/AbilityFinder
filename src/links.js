@@ -3,7 +3,7 @@
 // Sources of truth: public/data.js (BENEFITS.applyUrl/.source, HELP_ORGS),
 // public/grants-data.js (GRANTS_DIRECTORY), public/orgs-data.js (ORGS_DIRECTORY)
 //
-// 808 links. The monitor checks a bounded rotating batch every
+// 812 links. The monitor checks a bounded rotating batch every
 // three hours, so this catalog can grow past the Workers FREE plan's 50
 // external-subrequest per-invocation limit without dropping coverage.
 // 4 dynamic (function) URLs are skipped — they depend on the
@@ -3096,6 +3096,16 @@ export const LINKS = [
     "kind": "apply"
   },
   {
+    "url": "https://yukon.ca/en/housing-and-property/funding-and-loans/apply-rent-subsidy",
+    "label": "Canada-Yukon Housing Rental Benefit — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://yukon.ca/en/housing-and-property/social-housing-tenant-supports/apply-rent-geared-income-housing",
+    "label": "Rent-Geared-to-Income Housing — apply",
+    "kind": "apply"
+  },
+  {
     "url": "https://yukon.ca/en/health-and-wellness/care-services/get-hearing-tests-and-supports",
     "label": "Hearing Services — apply",
     "kind": "apply"
@@ -3196,6 +3206,11 @@ export const LINKS = [
     "kind": "apply"
   },
   {
+    "url": "https://www.gov.nu.ca/en/social-supports/daycare-subsidy",
+    "label": "Daycare Subsidy — apply",
+    "kind": "apply"
+  },
+  {
     "url": "https://www.gov.nu.ca/en/health/extended-health-benefits",
     "label": "Extended Health Benefits — apply",
     "kind": "apply"
@@ -3218,6 +3233,11 @@ export const LINKS = [
   {
     "url": "https://www.gov.nu.ca/en/social-supports/homelessness-initiatives-canada-nunavut-housing-benefit",
     "label": "Canada-Nunavut Housing Benefit — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://www.nunavuthousing.ca/programs/public-housing",
+    "label": "Public Housing Program — apply",
     "kind": "apply"
   },
   {

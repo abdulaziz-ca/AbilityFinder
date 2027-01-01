@@ -21,12 +21,12 @@ const steps = r => [r.first, r.next].filter(Boolean);
 test("every route has a unique key, a known region and dated official sources", () => {
   assert.equal(new Set(routes.map(r => r.key)).size, routes.length);
   for (const r of routes) {
-    assert.match(r.region, /^(FED|AB|BC|SK|MB|ON|QC|NB|NS|PE|NL)$/, r.key);
+    assert.match(r.region, /^(FED|AB|BC|SK|MB|ON|QC|NB|NS|PE|NL|YT|NT|NU)$/, r.key);
     assert.ok(r.name && r.sources.length, r.key);
     for (const s of r.sources) {
       assert.match(s.url, /^https:\/\//, `${r.key} ${s.id}`);
       assert.ok(s.label, `${r.key} ${s.id}`);
-      assert.equal(s.verified, s.id.startsWith("launch-") ? "2027-01" : "2026-12");
+      assert.equal(s.verified, /^(launch|yt|nt|nu)-/.test(s.id) ? "2027-01" : "2026-12");
     }
     assert.equal(r.published, !!r.first, r.key);
     if (!r.published) assert.equal(r.next, null, r.key);
@@ -36,7 +36,7 @@ test("every route has a unique key, a known region and dated official sources", 
 test("every covered id exists, belongs to one route and matches the route's province", () => {
   const all = routes.flatMap(r => r.ids);
   assert.equal(new Set(all).size, all.length);
-  const names = { AB: "Alberta", BC: "British Columbia", SK: "Saskatchewan", MB: "Manitoba", ON: "Ontario", QC: "Quebec", NB: "New Brunswick", NS: "Nova Scotia", PE: "Prince Edward Island", NL: "Newfoundland and Labrador", FED: "Federal" };
+  const names = { AB: "Alberta", BC: "British Columbia", SK: "Saskatchewan", MB: "Manitoba", ON: "Ontario", QC: "Quebec", NB: "New Brunswick", NS: "Nova Scotia", PE: "Prince Edward Island", NL: "Newfoundland and Labrador", YT: "Yukon", NT: "Northwest Territories", NU: "Nunavut", FED: "Federal" };
   const alberta = new Set(["aish", "adap", "aadl", "pdd", "fscd", "adult-health-benefit", "child-health-benefit"]);
   const ontario = new Set(["odsp", "ssah", "on-adp", "ontario-autism-program", "acsd"]);
   for (const r of routes) for (const id of r.ids) {

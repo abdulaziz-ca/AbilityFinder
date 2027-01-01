@@ -1,17 +1,18 @@
 # Territories: what was added and what is missing (2027-01-01)
 
-40 records: Yukon 13, Northwest Territories 15, Nunavut 12. Facts and links are in `records.py`.
+44 records: Yukon 15, Northwest Territories 15, Nunavut 14 (40 in v296, 4 in v298). Facts and links are in `records.py`.
 `apply.py` was run once; do not run it again. Edit `public/data.js` from now on.
 
 Every record is a "check" result: the questions do not settle any of the defining rules.
 
 ## Not added yet
 - City programs: Yellowknife, Whitehorse and Iqaluit accessible transit, recreation discounts and parking permits. Official pages not found or not read.
-- Yukon: child benefit, rent help (Yukon Housing), seniors' housing, children's drug and optical program.
+- Yukon: child benefit, children's drug and optical program.
 - NWT: Metis Health Benefits, supported living, Emergency Repairs and Preventative Maintenance (open to all homeowners).
-- Nunavut: public housing, daycare subsidy, medical travel for Inuit, rehabilitation, Income Assistance appeals, elders' property tax relief.
+- Nunavut: medical travel for Inuit (paid by NIHB, which is listed), rehabilitation, elders' property tax relief.
 - Help directory: five organizations added in v297. NWT Disabilities Council not listed: its site (nwtdc.net) did not resolve on 2027-01-01. NWT Seniors' Society and Yukon seniors groups not read.
-- Appeals and payment pages: no territorial routes yet.
+- Appeals: eight territorial routes added in v298. Not found: Yukon health programs, Nunavut health, housing and student aid. Yukon social assistance: the 30 day limit is from the regulation; the committee page now sends people to a search tool.
+- Payment, moving and helping pages: no territorial routes yet.
 
 ## Re-check
 - 2027-03-15: NWT Senior Home Heating Subsidy closes for 2026-2027.

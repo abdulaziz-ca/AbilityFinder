@@ -251,6 +251,8 @@ const BENEFIT_VALUES = {
   "yt-adult-disability-services": { kind: "access", note: "Support for adults with intellectual or developmental disabilities, including day programs and supported living." },
   "yt-home-care": { kind: "access", note: "Nursing, therapy, home support and respite at home, for Yukoners of any age." },
   "yt-home-repair": { kind: "grant", note: "Grants and loans to repair your home or make it accessible." },
+  "yt-rent-benefit": { kind: "grant", note: "Help with rent, for people with a low to moderate income." },
+  "yt-social-housing": { kind: "access", note: "Yukon Housing homes, with rent based on your income." },
   "yt-hearing-services": { kind: "access", note: "Hearing tests, hearing aid fitting and repairs in Yukon." },
   "nt-income-assistance-disability": { kind: "grant", note: "Yearly income help for people with a permanent or long-term disability, and for seniors aged 60 or older." },
   "nt-income-assistance": { kind: "grant", note: "Monthly help with basic needs when your income is too low." },
@@ -271,6 +273,7 @@ const BENEFIT_VALUES = {
   "nu-senior-supplementary-benefit": { kind: "grant", note: "Extra monthly money for Nunavut seniors with a low income." },
   "nu-senior-fuel-subsidy": { kind: "grant", note: "Pays back heating fuel costs for seniors who own and live in their homes." },
   "nu-child-benefit": { kind: "grant", note: "Money for Nunavut families with a low income and children under 18." },
+  "nu-daycare-subsidy": { kind: "grant", note: "Help with child care costs for families with a low income." },
   "nu-extended-health-benefits": { kind: "coverage", note: "Extra health coverage for some Nunavut residents." },
   "nu-medical-travel": { kind: "coverage", note: "Helps pay for flights when you must leave your community for medical care." },
   "nu-home-care": { kind: "access", note: "Health care and support at home when you are ill or have a disability." },
@@ -278,6 +281,7 @@ const BENEFIT_VALUES = {
   "nu-home-renovation": { kind: "grant", note: "Helps Nunavut homeowners pay for major repairs and changes to their homes." },
   "nu-emergency-repair": { kind: "grant", note: "Pays for urgent home repairs that affect your health or safety." },
   "nu-housing-benefit": { kind: "grant", note: "Temporary rent help for people in private rentals who are in crisis or leaving a shelter." },
+  "nu-public-housing": { kind: "access", note: "Homes with rent based on income, in all 25 Nunavut communities." },
   "nu-student-disability-grant": { kind: "grant", note: "Extra school money for Nunavut students with a disability." },
   "ei-sickness": {"kind":"cash","excludeFromEstimate":true,"year":2027},
   "ei-caregiving": {"kind":"cash","excludeFromEstimate":true,"year":2027},
@@ -1126,6 +1130,8 @@ const BENEFIT_META = {
   "yt-adult-disability-services": { difficulty: 2, effort: "Phone or email to start", wait: "Not published" },
   "yt-home-care": { difficulty: 1, effort: "One phone call to start", wait: "Not published" },
   "yt-home-repair": { difficulty: 3, effort: "Application with documents", wait: "Not published" },
+  "yt-rent-benefit": { difficulty: 3, effort: "Application, ID, proof of income and lease", wait: "Not published. There can be a waitlist." },
+  "yt-social-housing": { difficulty: 3, effort: "Application, ID and tax papers", wait: "Depends on which homes are free" },
   "yt-hearing-services": { difficulty: 1, effort: "One phone call", wait: "Not published" },
   "nt-income-assistance-disability": { difficulty: 3, effort: "Yearly application at an ECE Service Centre", wait: "Not published" },
   "nt-income-assistance": { difficulty: 3, effort: "New application each month", wait: "Not published" },
@@ -1146,6 +1152,7 @@ const BENEFIT_META = {
   "nu-senior-supplementary-benefit": { difficulty: 1, effort: "No separate form", wait: "Paid with your federal pension" },
   "nu-senior-fuel-subsidy": { difficulty: 2, effort: "Yearly form with a worker", wait: "Not published" },
   "nu-child-benefit": { difficulty: 1, effort: "File your taxes", wait: "Not published" },
+  "nu-daycare-subsidy": { difficulty: 3, effort: "Form and proof of costs and income", wait: "Not published" },
   "nu-extended-health-benefits": { difficulty: 2, effort: "Contact the office to apply", wait: "Not published" },
   "nu-medical-travel": { difficulty: 2, effort: "Your doctor or nurse starts it", wait: "Not published" },
   "nu-home-care": { difficulty: 1, effort: "Ask at your health centre", wait: "Not published" },
@@ -1153,6 +1160,7 @@ const BENEFIT_META = {
   "nu-home-renovation": { difficulty: 3, effort: "Repair Program application", wait: "Not published" },
   "nu-emergency-repair": { difficulty: 3, effort: "Repair Program application", wait: "Not published" },
   "nu-housing-benefit": { difficulty: 2, effort: "Referral from a worker", wait: "Not published" },
+  "nu-public-housing": { difficulty: 2, effort: "Application at your local housing organization", wait: "Long waitlists in almost every community" },
   "nu-student-disability-grant": { difficulty: 2, effort: "Student aid form and disability papers", wait: "Not published" },
   "ei-sickness": {"difficulty":2,"effort":"Online form: about one hour, plus a medical certificate","wait":"First payment about 28 days after you apply"},
   "ei-caregiving": {"difficulty":2,"effort":"Online form and medical certificate","wait":"First payment about 28 days after you apply"},
@@ -31694,6 +31702,95 @@ const BENEFITS = [
     }
   },
   {
+    "id": "yt-rent-benefit",
+    "name": "Canada-Yukon Housing Rental Benefit",
+    "level": "Yukon",
+    "category": "Housing",
+    "amount": "Not published",
+    "summary": "Help with rent, for people with a low to moderate income.",
+    "note": "If the program is full, eligible people go on a waitlist.",
+    "requires": [
+      "yt",
+      "ytRentBenefitRoute"
+    ],
+    "eligibility": {
+      "mode": "all",
+      "items": [
+        "You are a Canadian citizen, a permanent resident or a refugee.",
+        "You have lived in Yukon for at least 3 months.",
+        "You rent a home in Yukon and get no other housing benefit or subsidy.",
+        "Household income is under the Yukon limit for your home size.",
+        "You have less than $100,000 in assets that count.",
+        "You file a tax return each year.",
+        "You have income from a source on the program's list."
+      ]
+    },
+    "applyText": "Read about the rent subsidy.",
+    "applyUrl": "https://yukon.ca/en/housing-and-property/funding-and-loans/apply-rent-subsidy",
+    "source": "https://yukon.ca/en/housing-and-property/funding-and-loans/apply-rent-subsidy",
+    "detail": {
+      "about": "This is the Canada-Yukon Housing Rental Benefit, run by Yukon Housing. The income list includes work, Employment Insurance, short-term disability or workers' compensation, Old Age Security, the Guaranteed Income Supplement and pensions.",
+      "steps": [
+        "Fill out the application form.",
+        "Add ID, proof of income from the CRA and your lease.",
+        "Send it to housingbenefit@yukon.ca, fax it to 867-667-3664, or take it to a Yukon Housing office."
+      ],
+      "documents": [
+        "ID for each person in the home",
+        "CRA Proof of Income Statement for each adult",
+        "Your current lease"
+      ],
+      "tips": [
+        "If your income is not on the list, such as social assistance or a long-term disability benefit, ask before you apply: 867-667-5712, or 1-800-661-0408 toll-free in Yukon.",
+        "For the CRA income statement, call 1-866-426-1527."
+      ]
+    }
+  },
+  {
+    "id": "yt-social-housing",
+    "name": "Rent-Geared-to-Income Housing",
+    "level": "Yukon",
+    "category": "Housing",
+    "amount": "Rent is 25% of household income before tax",
+    "summary": "Yukon Housing homes, with rent based on your income.",
+    "note": "There is a waitlist. You can ask for priority because of a health issue.",
+    "requires": [
+      "yt",
+      "ytSocialHousingRoute"
+    ],
+    "eligibility": {
+      "mode": "all",
+      "items": [
+        "You have lived in Yukon for 12 months in a row before you apply.",
+        "You cannot find a suitable home you can afford.",
+        "Household income is under the Yukon housing limit.",
+        "You have less than $100,000 in assets that count.",
+        "You are in good standing with Yukon Housing."
+      ]
+    },
+    "applyText": "Read about social housing.",
+    "applyUrl": "https://yukon.ca/en/housing-and-property/social-housing-tenant-supports/apply-rent-geared-income-housing",
+    "source": "https://yukon.ca/en/housing-and-property/social-housing-tenant-supports/apply-rent-geared-income-housing",
+    "detail": {
+      "about": "This is the Rent-Geared-to-Income program for people, families and seniors with a low income. If you lived in Yukon before and moved back, that time may count.",
+      "steps": [
+        "Fill out the application form.",
+        "Add the priority form if you think you should go first, for example for a health issue.",
+        "Add ID for everyone and each adult's latest tax Notice of Assessment.",
+        "Mail it or take it to 410 Jarvis Street, Whitehorse, or your local housing office. You can also fax 867-393-7597."
+      ],
+      "documents": [
+        "ID for each person in the home",
+        "Latest Notice of Assessment for each person 19 or older",
+        "Priority form, if it applies"
+      ],
+      "tips": [
+        "Tell Yukon Housing if your phone, address or household changes. You can lose your place if they cannot reach you.",
+        "Call 867-667-5759, or 1-800-661-0408 toll-free in Yukon."
+      ]
+    }
+  },
+  {
     "id": "yt-hearing-services",
     "name": "Hearing Services",
     "level": "Yukon",
@@ -32471,6 +32568,48 @@ const BENEFITS = [
     }
   },
   {
+    "id": "nu-daycare-subsidy",
+    "name": "Daycare Subsidy",
+    "level": "Nunavut",
+    "category": "Family supports",
+    "amount": "Not published",
+    "summary": "Help with child care costs for families with a low income.",
+    "note": "You must be working, in school or in training.",
+    "requires": [
+      "nu",
+      "nuDaycareSubsidyRoute"
+    ],
+    "eligibility": {
+      "mode": "all",
+      "items": [
+        "You live in Nunavut and are 18 or older.",
+        "Your child is under 12.",
+        "You work, or you are in school or a training program.",
+        "Your family has a low income."
+      ]
+    },
+    "applyText": "Read about the Daycare Subsidy.",
+    "applyUrl": "https://www.gov.nu.ca/en/social-supports/daycare-subsidy",
+    "source": "https://www.gov.nu.ca/en/social-supports/daycare-subsidy",
+    "detail": {
+      "about": "It can also cover unlicensed child care that passes a standard assessment.",
+      "steps": [
+        "Get the form from your community Income Assistance Worker or a licensed daycare.",
+        "Add proof of your child care costs, income and living costs."
+      ],
+      "documents": [
+        "Name and age of each child, and hours of care each week",
+        "Child care costs, signed by the provider",
+        "Proof of work, school or training",
+        "Proof of family income",
+        "Proof of living costs, such as rent and power"
+      ],
+      "tips": [
+        "Qikiqtani: 1-800-567-1514. Kivalliq: 1-800-953-8516. Kitikmeot: 1-800-661-0845."
+      ]
+    }
+  },
+  {
     "id": "nu-extended-health-benefits",
     "name": "Extended Health Benefits",
     "level": "Nunavut",
@@ -32716,6 +32855,39 @@ const BENEFITS = [
       ],
       "tips": [
         "The page lists no age rule. Young people leaving care can ask."
+      ]
+    }
+  },
+  {
+    "id": "nu-public-housing",
+    "name": "Public Housing Program",
+    "level": "Nunavut",
+    "category": "Housing",
+    "amount": "Rent from $60 a month, based on income",
+    "summary": "Homes with rent based on income, in all 25 Nunavut communities.",
+    "note": "Almost every community has a long waitlist.",
+    "requires": [
+      "nu",
+      "nuPublicHousingRoute"
+    ],
+    "eligibility": {
+      "mode": "all",
+      "items": [
+        "You meet the rules on age, time in Nunavut, income and money owed for housing.",
+        "Your local housing organization uses points to decide who needs a home most."
+      ]
+    },
+    "applyText": "Read about public housing.",
+    "applyUrl": "https://www.nunavuthousing.ca/programs/public-housing",
+    "source": "https://www.nunavuthousing.ca/programs/public-housing",
+    "detail": {
+      "about": "Rent uses the yearly income, before tax, of the one or two main tenants. It is $60 a month for income under $33,280, then 20%, 25% or 30% of income as income goes up.",
+      "steps": [
+        "Contact the local housing organization in your community.",
+        "Ask if you can apply and fill out their application."
+      ],
+      "tips": [
+        "The public page does not list the age and residency rules. Ask the local housing organization."
       ]
     }
   },
@@ -32982,6 +33154,8 @@ const BENEFIT_VERIFIED = {
   "yt-adult-disability-services": "2027-01", // official page read 2027-01-01 (research/2027-01-territories)
   "yt-home-care": "2027-01", // official page read 2027-01-01 (research/2027-01-territories)
   "yt-home-repair": "2027-01", // official page read 2027-01-01 (research/2027-01-territories)
+  "yt-rent-benefit": "2027-01", // official page read 2027-01-01 (research/2027-01-territories)
+  "yt-social-housing": "2027-01", // official page read 2027-01-01 (research/2027-01-territories)
   "yt-hearing-services": "2027-01", // official page read 2027-01-01 (research/2027-01-territories)
   "nt-income-assistance-disability": "2027-01", // official page read 2027-01-01 (research/2027-01-territories)
   "nt-income-assistance": "2027-01", // official page read 2027-01-01 (research/2027-01-territories)
@@ -33002,6 +33176,7 @@ const BENEFIT_VERIFIED = {
   "nu-senior-supplementary-benefit": "2027-01", // official page read 2027-01-01 (research/2027-01-territories)
   "nu-senior-fuel-subsidy": "2027-01", // official page read 2027-01-01 (research/2027-01-territories)
   "nu-child-benefit": "2027-01", // official page read 2027-01-01 (research/2027-01-territories)
+  "nu-daycare-subsidy": "2027-01", // official page read 2027-01-01 (research/2027-01-territories)
   "nu-extended-health-benefits": "2027-01", // official page read 2027-01-01 (research/2027-01-territories)
   "nu-medical-travel": "2027-01", // official page read 2027-01-01 (research/2027-01-territories)
   "nu-home-care": "2027-01", // official page read 2027-01-01 (research/2027-01-territories)
@@ -33009,6 +33184,7 @@ const BENEFIT_VERIFIED = {
   "nu-home-renovation": "2027-01", // official page read 2027-01-01 (research/2027-01-territories)
   "nu-emergency-repair": "2027-01", // official page read 2027-01-01 (research/2027-01-territories)
   "nu-housing-benefit": "2027-01", // official page read 2027-01-01 (research/2027-01-territories)
+  "nu-public-housing": "2027-01", // official page read 2027-01-01 (research/2027-01-territories)
   "nu-student-disability-grant": "2027-01", // official page read 2027-01-01 (research/2027-01-territories)
   "ei-sickness": "2027-01",
   "ei-caregiving": "2027-01",

@@ -36,7 +36,7 @@ test('every record has exactly one honest label, agrees with queue and generated
     const month = new Intl.DateTimeFormat(lang, { month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${f.month}-01T00:00:00Z`));
     assert.ok(html.includes(`<span class="verified"><time datetime="${f.month}" aria-hidden="true">${month}</time><span class="sr-only" lang="${lang}">${label}</span></span>`), record.id);
   }
-  assert.equal(queue.length, 619);
+  assert.equal(queue.length, 623);
   assert.equal(inherited, 4);
   assert.match(app, /guideVerifiedProperty\(\{ \.\.\.vFresh,/);
 });

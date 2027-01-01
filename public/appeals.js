@@ -140,6 +140,17 @@
     "odsp-over": ["ODSP overpayment rules", "https://www.ontario.ca/document/ontario-disability-support-program-policy-directives-income-support/111-recovery"],
     "ow-over": ["Ontario Works overpayment rules", "https://www.ontario.ca/document/ontario-works-policy-directives/93-recovery-overpayments"],
     "nl-over": ["Overpayment rules", "https://www.gov.nl.ca/sswb/policymanual/files/policymanual-pdf-is-uor-overpayments.pdf"],
+    "yt-sa-regs": ["Social Assistance Regulation", "https://laws.yukon.ca/cms/images/LEGISLATION/SUBORDINATE/2012/2012-0083/2012-0083_1.pdf"],
+    "yt-sa-page": ["Social assistance", "https://yukon.ca/en/legal-and-social-supports/supports-adults-and-seniors/apply-social-assistance"],
+    "yt-housing-appeal": ["Appeal a Yukon Housing decision", "https://yukon.ca/en/housing-and-property/social-housing-tenant-supports/appeal-decision-yukon-housing-program"],
+    "nt-ia-regs": ["Social Assistance Appeals Regulations", "https://gnwt.ca/resources/social-assistance-appeals-regulations"],
+    "nt-ia-form": ["Form O: Application to Appeal", "https://gnwt.ca/resources/income-assistance-form-o-application-appeal"],
+    "nt-ia-handbook": ["Income Assistance Handbook", "https://gnwt.ca/sites/default/files/legacy_ece/resources/income_assistance_handbook.pdf"],
+    "nt-ehb-appeal": ["Appeal an Extended Health Benefits decision", "https://gnwt.ca/health-and-wellness/health-care-card-and-benefits/extended-health-benefits/appeal-extended-health-benefits-decision"],
+    "nt-travel-page": ["Medical travel and appeals", "https://gnwt.ca/health-and-wellness/health-care-card-and-benefits/medical-travel"],
+    "nt-housing-appeal": ["Housing appeals", "https://gnwt.ca/housing-tenancy-and-land/social-housing/housing-appeal-committee"],
+    "nt-sfa-appeal": ["Student Financial Assistance appeals", "https://gnwt.ca/education-training-and-employment/post-secondary-education-and-student-financial-assistance/appeals"],
+    "nu-ia-appeal": ["Income Assistance appeals", "https://www.gov.nu.ca/en/social-supports/request-appeals-income-assistance"],
     "nl-db": ["Disability Benefit", "https://www.gov.nl.ca/sswb/newfoundland-and-labrador-disability-benefit/"],
   };
   const routes = [];
@@ -147,7 +158,7 @@
   const unknown = "Not published on the pages we read. Ask right away.";
   const phone = (label, number) => ({ label: `${label}: ${number}`, url: `tel:${number.replace(/\D/g, "")}` });
   function route(region, key, name, ids, refs, first = null, next = null, extra = {}) {
-    const sources = refs.split(" ").map(id => ({ id, label: pages[id][0], url: pages[id][1], verified: id.startsWith("launch-") ? "2027-01" : "2026-12" }));
+    const sources = refs.split(" ").map(id => ({ id, label: pages[id][0], url: pages[id][1], verified: /^(launch|yt|nt|nu)-/.test(id) ? "2027-01" : "2026-12" }));
     const kind = !ids ? null : !first || ["at-home", "on-home", "nl-home"].includes(key) ? "ask"
       : ["cdb", "fscd", "pdd", "aadl", "assistance", "mb-home", "autism-review", "aide", "nb-assistance", "pe-board", "nl-income"].includes(key) ? "attach" : "letter";
     routes.push({ key, kind, region, name, ids: ids ? ids.split(" ") : [], published: !!first,
@@ -384,6 +395,48 @@
   route("NL", "nl-home", "Provincial Home Support Program", "nl-home-support", "nl-hs-handbook",
     step("Ask for a review of your home support assessment.", unknown, "Contact the health professional who assessed you.", "nl-hs-handbook"));
   route("NL", "nl-benefit", "Newfoundland and Labrador Disability Benefit", "nl-disability-benefit", "nl-db");
+  route("YT", "yt-sa", "Social Assistance", "yt-social-assistance", "yt-sa-regs yt-sa-page",
+    step("Ask the Social Assistance Review Committee to review the decision.", "30 days from when you got notice of the decision.", "Send your request by mail or by hand to the committee's executive secretary. Ask your social worker for the address.", "yt-sa-regs"), null, {
+      help: ["You get at least one week's notice of the hearing. If you miss it, the committee can decide without you."],
+    });
+  route("YT", "yt-housing", "Yukon Housing programs", "yt-home-repair yt-rent-benefit yt-social-housing", "yt-housing-appeal",
+    step("Write a letter to the director of the program.", "10 calendar days from when you got the decision.", "Ask Yukon Housing staff for the director's contact details. Say what happened and what you want them to consider.", "yt-housing-appeal"),
+    step("Appeal in writing to the Board of Directors Appeals Committee.", "10 calendar days from when you got the director's answer.", "Email ykhouse@yukon.ca, fax 867-393-7597, or take it to 410 Jarvis Street, Whitehorse.", "yt-housing-appeal"), {
+      cannot: ["The committee may not hear an appeal about the end of a tenancy. Go to the Residential Tenancies Office."],
+      help: ["You can go to the hearing, or name someone in writing to go for you.", "You can ask for a phone or video hearing."],
+      timing: "The director answers within 10 calendar days. The committee decides within 10 calendar days of the hearing.",
+    });
+  route("NT", "nt-ia", "Income Assistance", "nt-income-assistance nt-income-assistance-disability", "nt-ia-regs nt-ia-form nt-ia-handbook",
+    step("Appeal to the Social Assistance Appeal Committee.", "7 days after you receive the decision.", "Send Form O to Appeals_Office@gov.nt.ca or fax 1-867-874-2361.", "nt-ia-regs"),
+    step("Appeal to the Social Assistance Appeal Board.", "7 days after you receive the committee's decision.", "Send Form O again. Say you are appealing to the Board.", "nt-ia-regs"), {
+      kind: "attach", help: ["A Client Navigator can help you appeal.", "You can bring someone to speak for you."],
+      timing: "The committee hears your appeal within 30 days of when you file. The Board takes up to 45 days. Each decides within 10 business days of the hearing.",
+    });
+  route("NT", "nt-ehb", "Extended Health Benefits", "nt-extended-health-benefits", "nt-ehb-appeal",
+    step("Send the Appeal Request Form with your papers.", "60 days from when you received the decision.", "Email ehbappeals@gov.nt.ca or fax 867-777-3197.", "nt-ehb-appeal"), null, {
+      kind: "attach", cannot: ["This decision is final. There is no second appeal in this program."], help: ["Someone you authorize can send it for you.", "Add letters from your health care provider if you can."],
+      timing: "For upcoming travel, 10 business days after they have enough information. For past travel, 30 business days.",
+    });
+  route("NT", "nt-travel", "Medical travel", "nt-medical-travel", "nt-travel-page",
+    step("Send the medical travel Appeal Request Form.", "60 days from the decision.", "Email medtravappeal@gov.nt.ca or fax 867-873-0266.", "nt-travel-page"), null, {
+      kind: "attach", timing: "10 business days if the trip is coming up. 30 business days if it already happened.",
+    });
+  route("NT", "nt-housing", "Housing NWT programs", "nt-public-housing nt-mobility-modifications nt-seniors-home-repair nt-seniors-aging-in-place", "nt-housing-appeal",
+    step("Appeal in writing to the office that decided.", unknown, "For public housing, write to your Local Housing Organization. For home repair programs, write to the District Office.", "nt-housing-appeal"),
+    step("Appeal to the next level.", unknown, "Public housing: write to the District Office. Home repair programs, or a community with no Local Housing Organization: send the Appeal Form and the decision to NWTHCAppealCommittee@gov.nt.ca.", "nt-housing-appeal"), {
+      cannot: ["You cannot appeal if the budget ran out or the application was incomplete."],
+      help: ["Public housing has a third level: the Housing Appeal Committee. Send the Appeal Form and the decision to NWTHCAppealCommittee@gov.nt.ca."],
+    });
+  route("NT", "nt-sfa", "Student Financial Assistance", "nt-student-disability-grants", "nt-sfa-appeal",
+    step("Ask for an internal review in writing.", "30 days from when you were told of the decision.", "Send the appeal form to nwtsfa@gov.nt.ca. Questions: 1-800-661-0793.", "nt-sfa-appeal"),
+    step("Appeal to the Student Financial Assistance Appeal Board.", "30 days from when you were told of the review decision.", "Send the Appeal Board form to the same office. You can take part, or have someone speak for you.", "nt-sfa-appeal"), {
+      kind: "attach", cannot: ["Decisions about paying back loans or loan remission."],
+    });
+  route("NU", "nu-ia", "Income Assistance", "nu-income-assistance", "nu-ia-appeal",
+    step("Appeal to the Income Assistance Appeal Committee.", "7 days from the date of the assessment.", "Get the Appeal Form from your Income Assistance Worker, fill it out and give it back to them.", "nu-ia-appeal"),
+    step("Appeal to the Income Assistance Appeal Board.", "7 days. The page does not say from when, so act as soon as you get the decision.", "Give the second appeal form to your Income Assistance Worker. This decision is final.", "nu-ia-appeal"), {
+      kind: "attach", help: ["You can take part in the hearing. Your worker must tell you how."], timing: "Each appeal is heard within 30 days.",
+    });
 
   const byId = Object.fromEntries(routes.flatMap(r => r.ids.map(id => [id, r])));
   const regions = {
@@ -391,6 +444,7 @@
     SK: ["Saskatchewan"], MB: ["Manitoba"], ON: ["Ontario"], QC: ["Québec"],
     NB: ["New Brunswick", "Nouveau-Brunswick"], NS: ["Nova Scotia", "Nouvelle-Écosse"],
     PE: ["Prince Edward Island", "Île-du-Prince-Édouard"], NL: ["Newfoundland and Labrador", "Terre-Neuve-et-Labrador"],
+    YT: ["Yukon"], NT: ["Northwest Territories", "Territoires du Nord-Ouest"], NU: ["Nunavut"],
   };
   // Shared with payments.js: one section per region, in the same order.
   const regionSections = (list, kind) => Object.entries(regions).map(([code, [en, fr = en]]) => {
@@ -398,10 +452,10 @@
     const sources = [...new Map(cards.flatMap(r => r.sources).map(s => [s.url, s])).values()];
     return { id: code.toLowerCase(), kind, heading: en, lang: code === "QC" ? "fr" : "en",
       region: code === "FED" ? null : code, regionName: { en, fr }, cards, sources };
-  });
+  }).filter(section => section.cards.length);
   const sections = regionSections(routes, "appeals");
   const topic = {
-    id: "appeals", title: "If a program says no", kickerKey: "appeals.kicker", place: "Canada-wide", updated: "2026-12",
+    id: "appeals", title: "If a program says no", kickerKey: "appeals.kicker", place: "Canada-wide", updated: "2027-01",
     lead: "How to challenge a decision. Find your program below and check the deadline first.",
     related: ["dtc", "cpp-disability", "cdb-adult"],
     advice: {

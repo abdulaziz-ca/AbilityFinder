@@ -2938,6 +2938,16 @@
     "who": ["you", "program"],
     "reason": "Territorial record, its own rule (2027-01-01)"
   },
+  "ytRentBenefitRoute": {
+    "short": "Check your income source, your rent and the household limit",
+    "who": ["you", "program"],
+    "reason": "Territorial record, its own rule (2027-01-01)"
+  },
+  "ytSocialHousingRoute": {
+    "short": "Check your time in Yukon, your income and your assets",
+    "who": ["you", "program"],
+    "reason": "Territorial record, its own rule (2027-01-01)"
+  },
   "ytHearingServicesRoute": {
     "short": "Phone to ask about your appointment and costs",
     "who": ["you", "program"],
@@ -3038,6 +3048,11 @@
     "who": ["you", "program"],
     "reason": "Territorial record, its own rule (2027-01-01)"
   },
+  "nuDaycareSubsidyRoute": {
+    "short": "Check your family income, and your work, school or training",
+    "who": ["you", "program"],
+    "reason": "Territorial record, its own rule (2027-01-01)"
+  },
   "nuExtendedHealthBenefitsRoute": {
     "short": "Check which group you are in and what other plan you have",
     "who": ["you", "program"],
@@ -3070,6 +3085,11 @@
   },
   "nuHousingBenefitRoute": {
     "short": "Check your rent, and ask a worker for a referral",
+    "who": ["you", "program"],
+    "reason": "Territorial record, its own rule (2027-01-01)"
+  },
+  "nuPublicHousingRoute": {
+    "short": "Check the rules with your local housing organization",
     "who": ["you", "program"],
     "reason": "Territorial record, its own rule (2027-01-01)"
   },

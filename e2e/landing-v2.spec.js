@@ -9,7 +9,7 @@ test("catalog explorer filters by province and topic and opens a guide that retu
   await page.emulateMedia({ reducedMotion: "reduce" });
   await gotoReady(page);
   const explorer = page.locator(".v2-explore");
-  await expect(page.locator(".eyebrow").first()).toHaveText("Federal, provincial and selected local programs");
+  await expect(page.locator(".eyebrow").first()).toHaveText("Federal, provincial, territorial and selected local programs");
   await expect(explorer.locator(".v2-ex-item")).toHaveCount(5);
   const federal = Number(await page.locator("#v2ex-n").getAttribute("data-n"));
 
@@ -641,7 +641,7 @@ test("the catalog explorer's bars follow the filters and rows show one line of s
   await gotoReady(page);
   await expect(page.locator(".v2-mix-row.p")).toBeHidden();
   await expect(page.locator(".v2-mix-row.l")).toBeHidden();
-  await expect(page.locator(".v2-mix-hint")).toHaveText("Pick a province to add provincial and local programs.");
+  await expect(page.locator(".v2-mix-hint")).toHaveText("Pick a province or territory to add its programs.");
   await page.selectOption("#v2ex-prov", "ON");
   await expect.poll(async () => (await page.locator(".v2-mix-row b").allTextContents()).reduce((a, b) => a + Number(b), 0))
     .toBe(await page.locator("#v2ex-n").getAttribute("data-n").then(Number));
