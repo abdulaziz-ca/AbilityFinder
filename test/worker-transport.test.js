@@ -682,3 +682,26 @@ test("a crisis message is answered without the model, and model text is checked"
   assert.doesNotMatch(text, /1,979|You qualify/);
   assert.match(text, /Open the guide\.$/);
 });
+
+test("after a crisis message, the model never sees it, and the help shows even when the assistant is off or busy", async () => {
+  const worker = loadWorkerForTest();
+  const seen = [];
+  const on = {
+    ASK_LIMIT: { limit: async () => ({ success: true }) },
+    AI: { run: async (model, input) => { seen.push(input.messages); return new Response('data: {"response":"Open the guide."}\n\ndata: [DONE]\n\n').body; } },
+  };
+  const ask = (env, ...turns) => worker.fetch(new Request("https://abilityfinder.ca/api/ask", {
+    method: "POST", headers: { "Content-Type": "application/json", Origin: "https://abilityfinder.ca", "Sec-Fetch-Site": "same-origin" },
+    body: JSON.stringify({ messages: turns.map((content, i) => ({ role: i % 2 ? "assistant" : "user", content })) }),
+  }), env, {});
+  assert.match(await (await ask(on, "I want to die.", "Please call or text 988.", "It is getting worse. What do I do now?")).text(), /call or text 988/);
+  assert.equal(seen.length, 0);
+  assert.match(await (await ask(on, "I want to die.", "Please call or text 988.", "I am safe now. How do I apply for AISH?")).text(), /Open the guide/);
+  assert.equal(seen.length, 1);
+  assert.doesNotMatch(JSON.stringify(seen[0].slice(1)), /want to die|988/);
+  for (const env of [{}, { ...on, AI: undefined }, { ...on, ASK_LIMIT: { limit: async () => ({ success: false }) } }]) {
+    const res = await ask(env, "I want to die.");
+    assert.equal(res.status, 200);
+    assert.match(await res.text(), /call or text 988/);
+  }
+});

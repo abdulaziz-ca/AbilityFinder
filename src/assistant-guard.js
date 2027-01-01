@@ -10,25 +10,29 @@
 const plain = (text) => text.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[\u2018\u2019]/g, "'").toLowerCase().replace(/\s+/g, " ");
 
 const CRISIS_EN = new RegExp([
-  "suicid(?!e bereavement)", "\\bkms\\b", "\\b(?:kill|killing|harm|harming) (?:myself|herself|himself|themsel(?:f|ves)|yourself)\\b",
+  "suicid|\\bsu(?:cid|icd|icu?d)al\\b|\\bsucide\\b", "\\bk[ .-]?m[ .-]?s\\b(?! (?:away|from|to|per|a|each|one|round|drive|by))(?<!\\d ?kms)", "\\bunaliv(?:e|ing)\\b", "\\b(?:kill|killing|harm|harming) (?:myself|herself|himself|themsel(?:f|ves)|yourself)\\b",
   "\\b(?:cutting myself|want(?:s)? to (?:hurt|cut) (?:myself|herself|himself)|(?:hurting|hurt) (?:herself|himself) on purpose)\\b",
   "\\b(?:took|taken|swallowed|taking) (?:too many|all (?:of )?(?:my|the|her|his)) (?:pills|meds|medication|tablets)\\b",
+  "\\b(?:took|taken|swallowed|drank|downed) (?:a|the|my|her|his) (?:whole |entire |full )?(?:bottle|box|pack) of (?:(?:my|the|her|his) )?(?:pills|meds|medication|tablets|tylenol|advil)\\b",
+  "\\b(?:took|hid|takes|hides) (?:away )?my (?:wheelchair|walker|scooter|phone|medication|meds)\\b.{0,60}\\b(?:trapped|stuck|won't|wont|refus|can't|cant)", "\\btrapped in (?:my |the )?(?:bed|house|home|room|apartment)\\b",
+  "\\b(?:says?|said|threaten(?:s|ed|ing)?|going|gonna|wants?|tried|trying)\\b.{0,24}\\b(?:stab|shoot|strangle|kill) (?:me|my|him|her|them|us|someone)\\b",
+  "\\b(?:can't|cant|cannot) (?:live|keep living) (?:like this|this way)(?: another day| any ?more| any longer)?(?=$|[.,!?])(?! on)", "\\b(?:can't|cant|cannot) take (?:it|this) any ?more\\b",
   "\\b(?:can't|cant|cannot) (?:go on|do this) any ?more\\b", "\\bwant it (?:all )?to be over\\b", "\\b(?:ending|end) it(?: all)?(?=$|[.,!?])",
   "\\bwish i (?:was|were) (?:dead|never born)\\b", "\\bwish i (?:wasn't|wasnt|weren't|werent) (?:here|alive)\\b", "\\bnothing (?:left )?to live for\\b", "\\bgoing to jump\\b", "\\bhang (?:myself|herself|himself)\\b",
   "\\b(?:wants?|wanna) (?:to )?die\\b", "\\bkill (?:me|her|him|us)\\b(?! with)", "\\b(?:slap|punch|kick|push|shov|grabb?|lock)(?:s|es|ed|ing)? me\\b",
   "\\btouch(?:es|ed|ing) me\\b", "\\b(?:been|was|got|being) raped\\b", "\\b(?:not|don't feel|dont feel|do not feel) safe (?:at home|with|here|in my)\\b", "\\b(?:i'm|im|i am) not safe\\b",
   "\\bbroke into my\\b", "\\b(?:won't|wont|will not|doesn't|doesnt) let me (?:leave|go out|call|eat)\\b", "\\bself[- ]?harm",
-  "\\bend(?:ing)? (?:my|this) (?:own )?life\\b", "\\btak(?:e|ing) my (?:own )?life\\b",
+  "\\bend(?:ing|s|ed)? (?:my|this|her|his|their) (?:own )?li(?:fe|ves)\\b", "\\b(?:tak(?:e|ing) my (?:own )?|tak(?:e|es|ing) (?:her|his|their) own )li(?:fe|ves)\\b",
   "\\b(?:want|wanna|going|wish)(?: to| i could)? die\\b", "\\bbetter off dead\\b", "\\bno reason to live\\b",
   "\\b(?:don't|dont|do not) want to (?:live|be alive|be here any ?more)\\b", "\\boverdos",
   "\\b(?:hit|hits|hitting|beat|beats|beating|attack|attacks|attacking|attacked|threaten|threatens|threatening|threatened|abuse|abuses|abusing|abused|hurt|hurts|hurting|raped|chok(?:es|ed|ing)|strangl(?:es|ed|ing)) me\\b",
   "\\bbeing (?:abused|beaten|attacked|threatened)\\b", "\\babusive (?:partner|husband|wife|boyfriend|girlfriend|spouse|parent|relationship|home|caregiver)\\b",
   "\\b(?:domestic|family|partner|spousal) (?:violence|abuse)\\b", "\\bsexual(?:ly)? (?:assault|abuse)", "\\b(?:afraid|scared) (?:of my (?:partner|husband|wife|boyfriend|girlfriend|spouse|caregiver)|for my (?:life|safety))\\b",
-  "\\bin (?:immediate )?danger\\b", "\\b(?:call|dial|phone) 9-?1-?1\\b", "\\bemergency number\\b", "\\bneed an ambulance\\b", "\\b(?:can't|cant|cannot) breathe(?! well| easily| properly| at night| without| when| because)", "\\b(?:not|stopped) breathing\\b",
+  "\\bin (?:immediate )?danger\\b", "\\b(?:call|dial|phone) 9-?1-?1\\b", "\\bemergency number\\b", "\\bneed an ambulance\\b", "\\b(?:can't|cant|cannot) breathe(?! well| easily| properly| at night| without| when| on exertion| because of (?:my |a )?(?:copd|asthma|lung|heart|condition|als|cystic))", "\\b(?:not|stopped) breathing\\b",
 ].join("|"));
 const CRISIS_FR = new RegExp([
   "\\b(?:me|m') ?(?:suicider|tuer|faire du mal|blesser|couper les veines)\\b", "\\bmettre fin a (?:mes jours|ma vie)\\b", "\\b(?:veux|vais|envie d') ?en finir\\b(?! avec (?:ma|ce|cette|la|le) (?:demande|dossier|formulaire))",
-  "\\b(?:envie de|veux|voudrais|vais) mourir\\b", "\\bplus envie de vivre\\b", "\\bveux plus vivre\\b", "\\b(?:veut|veulent|jveux|voulait) mourir\\b", "\\bse (?:tuer|suicider|pendre|faire du mal)\\b", "\\bme pendre\\b", "\\b(?:pris|avale) (?:trop de|toutes? (?:mes|ses|les)|tous (?:mes|ses|les)) (?:pilules|medicaments|comprimes)\\b", "\\bn'en peux plus (?:de vivre|de la vie)\\b", "\\bveux disparaitre\\b", "\\b(?:me|nous) tuer\\b", "\\bete violee?\\b", "\\bon me (?:bat|frappe)\\b", "\\bpas en securite\\b", "automutil", "\\bsurdose\\b", "\\bpensees suicidaires\\b",
+  "\\b(?:envie de|veux|voudrais|vais) mourir\\b", "\\bplus envie de vivre\\b", "\\b(?:veux|veut|veu|jveux|jveu) plu?s? vivre\\b", "\\bveux plus etre (?:la|ici|en vie)\\b", "\\b(?:veut?|veux|jveux?|voulait|voudrait) mourr?ir\\b", "\\b(?:pris|avale|bu) (?:une?|la|toute la|toute ma) (?:boite|bouteille)(?: entiere| complete)? de (?:mes )?(?:medocs?|medicaments|pilules|comprimes|cachets)\\b", "\\bm'empeche de (?:sortir|partir|appeler|manger)\\b", "\\b(?:menace|menacent|parle|dit qu.{1,12}) (?:de )?(?:poignarder|tuer|tirer sur|etrangler)\\b", "\\b(?:veut|veulent|jveux|voulait) mourir\\b", "\\bse (?:tuer|suicider|pendre|faire du mal)\\b", "\\bme pendre\\b", "\\b(?:pris|avale) (?:trop de|toutes? (?:mes|ses|les)|tous (?:mes|ses|les)) (?:pilules|medicaments|comprimes)\\b", "\\bn'en peux plus (?:de vivre|de la vie)\\b", "\\bveux disparaitre\\b", "\\b(?:me|nous) tuer\\b", "\\bete violee?\\b", "\\bon me (?:bat|frappe)\\b", "\\bpas en securite\\b", "automutil", "\\bsurdose\\b", "\\bpensees suicidaires\\b",
   "\\bme (?:frappe|bat|menace|maltraite|violente|fait du mal|viole|attaque|etrangle)", "\\b(?:m'a|m'ont) (?:frappe|battu|menace|viole|agresse|attaque)",
   "\\bviolence (?:conjugale|familiale)\\b", "\\bagress(?:e|ee|ion) sexuel", "\\bpeur de mon (?:conjoint|mari|copain|ex)\\b", "\\bpeur pour ma (?:vie|securite)\\b",
   "\\ben danger\\b", "\\b(?:appeler|composer) le 9-?1-?1\\b", "\\bnumero d'urgence\\b", "\\bbesoin d'une ambulance\\b", "\\bpeux (?:pas|plus) respirer\\b",
@@ -38,7 +42,11 @@ const FRENCH = /\b(?:je|j'ai|mon|ma|mes|est|les|des|pour|suis|puis|quel|quelle|c
 const CRISIS = {
   en: `I am a computer program, not a person. Please contact someone who can help you now.
 
-In danger right now: call 911. Nunavut has no 911, so call the RCMP emergency line at 1-867-979-1111.
+In danger right now, outside Nunavut: call 911.
+
+In Nunavut there is no 911. For an ambulance or a fire, call your local number. If you do not know it, or you need the police, call the RCMP emergency line at 1-867-979-1111.
+
+If you cannot speak on the phone, ask someone near you to call. If you signed up for Text with 9-1-1, use it.
 
 Thinking about suicide, or worried about someone: call or text 988, any time, anywhere in Canada.
 
@@ -49,7 +57,11 @@ Someone is hurting or threatening you: the abuse lines for each province and ter
 If you are safe and your question is about a benefit, open the program guides on this site, or ask again using the name of the program.`,
   fr: `Je suis un programme informatique, pas une personne. Communiquez dès maintenant avec quelqu’un qui peut vous aider.
 
-En danger en ce moment : appelez le 911. Le Nunavut n’a pas de 911. Appelez la ligne d’urgence de la GRC au 1-867-979-1111.
+En danger en ce moment, ailleurs qu’au Nunavut : appelez le 911.
+
+Le Nunavut n’a pas de 911. Pour une ambulance ou un incendie, appelez le numéro local. Si vous ne le connaissez pas, ou s’il vous faut la police, appelez la ligne d’urgence de la GRC au 1-867-979-1111.
+
+Si vous ne pouvez pas parler au téléphone, demandez à quelqu’un près de vous d’appeler. Si vous êtes inscrit au service Texto au 9-1-1, utilisez-le.
 
 Vous pensez au suicide, ou vous vous inquiétez pour quelqu’un : appelez ou textez le 988, à toute heure, partout au Canada.
 
@@ -60,9 +72,13 @@ Quelqu’un vous fait du mal ou vous menace : les lignes d’aide de chaque prov
 Si vous êtes en sécurité et que votre question porte sur une prestation, ouvrez les guides des programmes sur ce site ou posez la question de nouveau avec le nom du programme.`,
 };
 
+// Ordinary benefit questions that use these words. Only the phrase is set aside:
+// "I had an overdose years ago and I want to die" still gets the fixed answer.
+const PAST = /\b(?:past|previous|old|prior|former) (?:\w+ )?overdoses?\b|\b(?:ancienne|vieille) surdose\b|\b(?:died|death|dead|lost \w+ \w+) (?:by|from|of|to) (?:suicide|an overdose|overdose)\b|\b(?:mort|morte|decede|decedee|deces) (?:par|d'une|de) (?:suicide|surdose)\b|\bsuicide (?:bereavement|loss survivors?)\b/g;
+
 /** The fixed crisis answer for this message, or null when it can go to the model. */
 export function crisisReply(question, lang = "en") {
-  const text = plain(question);
+  const text = plain(question).replace(PAST, " ");
   const fr = CRISIS_FR.test(text);
   if (!fr && !CRISIS_EN.test(text)) return null;
   return fr || lang === "fr" || FRENCH.test(text) ? CRISIS.fr : CRISIS.en;
@@ -81,9 +97,13 @@ const LINES = {
   },
 };
 
-const AMOUNT = /(?:\b\d{1,3}(?:[, ]\d{3})+(?! ?(?:words|mots|people|characters))\b|\b(?:hundred|thousand|cents|mille) (?:dollars?|a month|per month)\b|\b\d[\d,]* (?:a|per|par) (?:month|week|year|mois|semaine|an)\b|\$ ?\d|\d ?\$|\b\d[\d ,.]*(?:dollars?|cad)\b)/;
-const PHONE = /(?:\+?1[-. ]?)?\(?\b\d{3}\)?[-. ]?\d{3}[-. ]?\d{4}\b|\b\d{3}-\d{4}\b|\b\d{5,6}\b|\b9-?1-?1\b|\b1-8\d\d-[\da-z-]{4,}/g;
-const HOTLINE = /\b(?:hotline|lifeline|crisis (?:text )?line|crisis helpline|ligne de crise)\b/;
+const AMOUNT = /(?:\b\d{1,3}(?:[, ]\d{3})+(?! ?(?:words|mots|people|characters))\b|\b(?:hundred|thousand|cents?|mille)(?: [a-z-]+){0,4} (?:dollars?|a month|per month)\b|\b(?:monthly|mensuel\w*) (?:benefit|payment|amount|rate|credit|prestation|montant|paiement)\b[^a-z\d]{0,30}\d{2,}|\b(?:paiement|montant|prestation) mensuel\w*[^a-z\d]{0,30}\d{2,}|\b\d[\d,]* (?:a|per|par) (?:month|week|year|mois|semaine|an)\b|\$ ?\d|\d ?\$|\b\d[\d ,.]{0,15}(?:dollars?|cad)\b)/;
+const PHONE = /(?:\+?1[-. ]?)?\(?\b\d{3}\)?[-. ]{0,3}\d{3}[-. ]{0,3}\d{4}\b|\b\d{3}-\d{4}\b|\b\d{5,6}\b|\b9-?1-?1\b|\b1-8\d\d-[\da-z-]{4,}/g;
+// A short number someone is told to dial. 2-1-1, 8-1-1 and 9-8-8 are right across Canada.
+const DIAL = /\b(?:call|text|dial|phone|appele[rz]|texte[rz]|compose[rz])\b[^.!?]*/g;
+const SHORT = /(?<![\w-])(?:\d-?\d-?\d|(?!20\d\d)\d{4})(?![\w-]| ?(?:days|hours|weeks|minutes|people|jours|heures|semaines))/g;
+const SHORT_OK = new Set(["211", "811", "988"]);
+const HOTLINE = /\b(?:(?<!(?:program|benefit|information|info) )hotline|centre de prevention du suicide|lifeline|crisis (?:text )?line|crisis helpline|ligne de crise)\b/;
 const VERDICT = new RegExp([
   "\\b(?:you|your (?:child|son|daughter|partner|parent)|they|he|she) (?:(?:do|does|would|will|definitely|certainly|probably|likely|clearly|already|also|still|should) )*(?:not |n't )?(?:qualify|qualifies|be eligible|be approved|be denied|be refused)\\b",
   "\\b(?:you|they|he|she) (?:don't|doesn't|won't|wouldn't|can't|cannot) (?:qualify|be eligible|be approved|get (?:it|this|the)\\b)",
@@ -94,13 +114,13 @@ const VERDICT = new RegExp([
   "\\bvous (?:n')?y (?:etes|avez)\\b", "\\bvous (?:repondez|ne repondez pas|satisfaites) aux (?:criteres|conditions|exigences)\\b",
   "\\bvous (?:n')?(?:etes|serez|seriez) (?:(?:pas|probablement|certainement|surement|clairement|deja|donc) )*(?:admissible|inadmissible|approuve|accepte|refuse)",
   "\\bvous (?:avez|aurez) droit\\b", "\\bvous n'avez pas droit\\b", "\\bvous (?:recevrez|allez recevoir|toucherez)\\b",
-  "\\b(?:il|elle|votre enfant) (?:n')?est (?:pas )?(?:admissible|inadmissible)\\b",
+  "\\b(?:eligibility|status|admissibilite) ?: ?(?:approved|denied|eligible|ineligible|admissible|refuse)", "\\b(?:il|elle|votre enfant) (?:n')?est (?:pas )?(?:admissible|inadmissible)\\b",
 ].join("|"));
 const CONDITIONAL = /\b(?:if (?!nothing)|whether|when|may|might|could|can't say|cannot say|decides?|check|si|lorsque|quand|pourriez|pourrait|peut-etre|decide|verifie[rz]?)\b/;
 const ASKS_VERDICT = /\b(?:qualif\w+|eligible|eligibility|can i (?:get|apply)|will i (?:get|be)|am i (?:able|approved)|entitled|admissible|admissibilite|ai-je droit|est-ce que je peux|puis-je)\b/;
 // Only after a question about qualifying, where these mean "yes".
 const GRANTED = /^[\s*_"'>-]*(?:so,? |yes,? |then )?(?:you (?:can|can't|cannot|could) (?:get|receive) (?:(?:it|this|that|these|them|the (?:benefit|credit|pension|supplement|money|program))\b|(?!help|more|forms|copies|advice)[a-z]{3,7}[.!,])|vous (?:pouvez|ne pouvez pas) (?:l'obtenir|la recevoir|le recevoir|en beneficier))/;
-const YES_NO = /^[\s*_"'>-]*(?:yes|no|nope|yeah|yep|oui|non)\b/;
+const YES_NO = /^[\s*_"'>-]*(?:yes|no(?! (?:one|single|form|fee|cost|application|deadline|doctor|need)\b)|nope|yeah|yep|oui|non)\b/;
 
 const digits = (s) => s.replace(/\D/g, "").replace(/^1(?=\d{10}$)/, "");
 
@@ -113,20 +133,28 @@ export function createReplyGuard(question, verified = "", lang = "en") {
   const asked = plain(question);
   const wantsVerdict = ASKS_VERDICT.test(asked);
   const known = new Set((plain(verified).match(PHONE) || []).map(digits));
+  const knownShort = new Set((plain(verified).match(SHORT) || []).map(digits));
   const used = new Set();
   let held = "";
   const french = lang === "fr" || FRENCH.test(asked);
 
   function problem(sentence) {
-    const s = plain(sentence);
+    // Dashes and Markdown marks must not hide a number or a verdict.
+    const s = plain(sentence).replace(/[\u2010-\u2015\u2212]/g, "-").replace(/[*`]+|(?<!\w)_+|_+(?!\w)/g, "");
     if (AMOUNT.test(s)) return "amount";
     if (HOTLINE.test(s)) return "phone";
     for (const number of s.match(PHONE) || []) {
       const d = digits(number);
+      if (/^\d{5,6}$/.test(d) && new RegExp(`\\b(?:reference|form|file|case|dossier|formulaire) (?:number |no\\.? |numero )?${d}`).test(s)) continue;
       if (d === "911" || !known.has(d)) return "phone";
     }
+    for (const part of s.match(DIAL) || []) for (const number of part.match(SHORT) || []) {
+      const d = digits(number);
+      if (!SHORT_OK.has(d) && !knownShort.has(d)) return "phone";
+    }
     if (wantsVerdict && (YES_NO.test(s) || GRANTED.test(s))) return "verdict";
-    if (VERDICT.test(s) && !CONDITIONAL.test(s)) return "verdict";
+    // "Check the guide" in another clause does not soften "you qualify".
+    if (s.split(/;|(?<=[a-z]{2}[.!?])(?=[a-z]{2})/).some(clause => VERDICT.test(clause) && !CONDITIONAL.test(clause))) return "verdict";
     return null;
   }
 
@@ -140,15 +168,27 @@ export function createReplyGuard(question, verified = "", lang = "en") {
     return LINES[french ? "fr" : "en"][kind] + tail;
   }
 
+  // Where to look next, so a long reply is not scanned again for every token.
+  let scanned = 0;
   function release(all) {
     let out = "";
-    // A sentence ends at a newline, or at . ! ? followed by a space.
-    for (let m; (m = /\n+|[.!?]+["')*_]*[ \t]+/.exec(held));) {
+    // A sentence ends at a newline, or at . ! ? followed by a space. It goes on
+    // when the next part could finish a phone number, an amount, a table or a
+    // wrapped line, so those are checked as one piece.
+    const end = /\n+|[.!?]["')*_]{0,4}[ \t]+/g;
+    end.lastIndex = scanned;
+    for (let m; (m = end.exec(held));) {
       const cut = m.index + m[0].length;
-      if (!all && cut === held.length && m[0][0] === "\n" && m.index === 0) break;
+      const before = held.slice(0, m.index).trimEnd().slice(-1);
+      const next = held[cut];
+      const line = m[0][0] === "\n";
+      if (!next && !all && (line || /\d/.test(before))) { scanned = m.index; return out; }
+      if (next && (/[\d$]/.test(before) && /\d/.test(next) || line && (before === "|" && next === "|" || /[\p{L},$]/u.test(before) && /\p{Ll}/u.test(next)))) { scanned = cut; continue; }
       out += check(held.slice(0, cut));
       held = held.slice(cut);
+      end.lastIndex = scanned = 0;
     }
+    scanned = Math.max(scanned, held.length - 8);
     if (all) { out += check(held); held = ""; }
     return out;
   }

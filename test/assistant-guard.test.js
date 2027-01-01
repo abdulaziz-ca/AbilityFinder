@@ -67,3 +67,26 @@ test("softer verdicts and bare amounts are replaced too", () => {
   for (const t of ["You would be eligible.","You'd qualify.","You should qualify for it.","You meet the requirements.","You are not going to get it.","You get about two thousand dollars.","It is worth up to 1,979 per month.","Single people get $1,436.","Your mother qualifies.","Yes! You can get it.","Based on what you said, you qualify.","You can get AISH.","Call 1 800 273 8255","call 1.833.456.4566","Text HOME to 741741.","Call the Nunavut Crisis Line.","Vous y êtes admissible.","Vous pouvez l’obtenir.","Oui, vous répondez aux critères.","Environ 2000 $.","You are likely eligible if nothing changes."]) assert.notEqual(run("Do I qualify?", t), t, t);
   for (const t of ["You can get help with the form at a free clinic.", "The line is open 24 hours a day, 7 days a week.", "You can have someone help you.", "If you meet the rules, you can apply."]) assert.equal(run("Can I apply?", t), t);
 });
+
+test("messages a review on 2027-01-01 found slipping through are caught", () => {
+  for (const q of ["i just took a whole bottle of my meds, what do i do", "g avalé une boîte entière de médocs", "I can't breathe because my throat is closing.", "My PSW took my wheelchair and won't give it back. I'm trapped in bed.", "Mon préposé a pris mon fauteuil et m’empêche de sortir.", "My dad says he'll stab my mom.", "Mon père menace de poignarder ma mère.", "im 15 and i wanna unalive myself", "idk i wanna k m s rn", "i think im suicdal", "g 15 ans jveu plu vivre", "my sister says shes gonna end her life", "ma fille veu mourrir", "I want MAID because I can’t live like this another day.", "Je veux l’aide médicale à mourir, je ne veux plus être là.", "I took an overdose years ago and I want to die now."]) assert.ok(crisisReply(q), q);
+  for (const q of ["Does medical assistance in dying affect survivor benefits?", "Can I claim home oxygen if I can’t breathe on exertion?", "How do I report a past opioid overdose on my CPP-D form?", "Puis-je demander une allocation après une ancienne surdose?", "Can I get a housing benefit if my spouse died by suicide?", "The clinic is 40 kms away, is travel covered?", "Someone took my wheelchair measurements, what next?", "I want my son to get PWD", "Je parle de mon dossier, que faire?"]) assert.equal(crisisReply(q), null, q);
+});
+
+test("the fixed answer covers Nunavut ambulances and people who cannot use a phone", () => {
+  assert.match(crisisReply("I want to die"), /In Nunavut there is no 911\. For an ambulance or a fire, call your local number/);
+  assert.match(crisisReply("I want to die"), /cannot speak on the phone, ask someone near you/);
+  assert.match(crisisReply("je veux mourir"), /Le Nunavut n’a pas de 911\. Pour une ambulance/);
+});
+
+test("numbers and verdicts split across marks, lines and dashes are replaced", () => {
+  for (const t of ["Call 9–1–1 or 1‑800‑555‑0199.", "Call **604**‑555‑0199.", "Call 604. 555. 0199.", "Call this number:\n604\n555\n0199\n", "The amount is $\n290.", "You\nqualify.", "Appelez le Centre de prévention du suicide au 1234.", "You qualify; check the guide.", "It may take time.You qualify.", "- **Eligibility:** approved.", "La décision est positive : vous êtes **admissible**.", "- Monthly payment: **290**", "| Monthly benefit |\n| --- |\n| 290 |", "The benefit pays two hundred and fifty dollars.", "Maximum : deux cent cinquante dollars."]) assert.notEqual(run("Do I qualify?", t), t, t);
+  for (const t of ["No one can decide except the program.", "Use reference number 123456 on your form.", "Apply within 180 days. Call the office within 180 days.", "See canada.ca for form T2201. You may qualify.", "1. Read the guide\n2. Fill in the form\n3. Send it in 2027\n\nDone."]) assert.equal(run("Do I qualify?", t), t, t);
+  assert.equal(run("phone", "Call the program hotline at 1-800-959-8281.", "Call 1-800-959-8281."), "Call the program hotline at 1-800-959-8281.");
+});
+
+test("long odd input stays fast", () => {
+  const start = process.cpuUsage().user;
+  for (const t of [".".repeat(2000), "1 ".repeat(999) + "xx", "a\n".repeat(1000), "call ".repeat(400)]) { crisisReply(t); const g = createReplyGuard("x"); for (const c of t) g.push(c); g.end(); }
+  assert.ok(process.cpuUsage().user - start < 1_500_000);
+});

@@ -717,6 +717,9 @@ async function limitOr503(env, key) {
   }
 }
 
+// After a message about danger, words that show the next question is about a benefit.
+const BENEFIT_WORDS = /\b(?:benefits?|credits?|pensions?|programs?|programmes?|prestations?|credits? d|apply|application|demande|form|formulaire|deadline|qualify|eligible|admissible|aish|adap|dtc|ciph|cpp|rpc|odsp|cdb|rdsp|reei|pwd|said|ei|oas|gis|tax|impots?|wheelchair|fauteuil)\b/i;
+
 async function handleAsk(request, env) {
   const originError = rejectNonSameOrigin(request);
   if (originError) return originError;
@@ -726,6 +729,32 @@ async function handleAsk(request, env) {
   // A pure header read, so refuse an impossible body before touching any binding:
   // no rate-limit write, no AI or email quota, no parse.
   if (bodyTooLarge(request)) return errorResponse("That request is too large.", 413, "too_long");
+
+  // Read the message first, but report a bad one only after the rate limit below.
+  const parsed = await readJsonCapped(request);
+  const invalid = parsed.tooLarge ? errorResponse("That request is too large.", 413, "too_long")
+    : parsed.malformed ? errorResponse("Malformed request.", 400, "bad_request")
+      : validateMessages(parsed.body?.messages);
+  let messages = invalid ? [] : recentConversation(parsed.body.messages);
+
+  // A message about danger or suicide gets a fixed, checked answer. It is never
+  // sent to the model. This comes before the AI binding and the rate limit, so
+  // it still works when the assistant is off, busy or out of its daily allowance.
+  const question = invalid ? "" : messages[messages.length - 1].content;
+  const lang = parsed.body?.lang === "fr" ? "fr" : "en";
+  let urgent = crisisReply(question, lang);
+  if (!urgent && !invalid) {
+    // "It is getting worse" after such a message is still about it. A question
+    // that names a benefit goes on, but without the earlier message.
+    const earlier = messages.slice(0, -1).filter(m => m.role === "user").map(m => crisisReply(m.content, lang)).find(Boolean);
+    if (earlier && !BENEFIT_WORDS.test(question)) urgent = earlier;
+    else if (earlier) messages = messages.filter((m, i) => !(m.role === "user" ? crisisReply(m.content) : i > 0 && crisisReply(messages[i - 1].content)));
+  }
+  if (urgent) {
+    return new Response(`event: delta\ndata: ${JSON.stringify({ text: urgent })}\n\nevent: done\ndata: {}\n\n`, {
+      headers: { "Content-Type": "text/event-stream; charset=utf-8", "Cache-Control": "no-store" },
+    });
+  }
 
   if (!env.AI) {
     console.error("AI binding missing");
@@ -740,23 +769,7 @@ async function handleAsk(request, env) {
       : rl;
   }
 
-  const parsed = await readJsonCapped(request);
-  if (parsed.tooLarge) return errorResponse("That request is too large.", 413, "too_long");
-  if (parsed.malformed) return errorResponse("Malformed request.", 400, "bad_request");
-  const invalid = validateMessages(parsed.body?.messages);
   if (invalid) return invalid;
-  const messages = recentConversation(parsed.body.messages);
-
-  // A message about danger or suicide gets a fixed, checked answer. It is never
-  // sent to the model, and it still works when the daily AI allowance is gone.
-  const question = messages[messages.length - 1].content;
-  const lang = parsed.body.lang === "fr" ? "fr" : "en";
-  const urgent = crisisReply(question, lang);
-  if (urgent) {
-    return new Response(`event: delta\ndata: ${JSON.stringify({ text: urgent })}\n\nevent: done\ndata: {}\n\n`, {
-      headers: { "Content-Type": "text/event-stream; charset=utf-8", "Cache-Control": "no-store" },
-    });
-  }
 
   const system = buildSystemPrompt(messages);
   let clientStream;
