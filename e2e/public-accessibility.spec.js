@@ -15,6 +15,7 @@ const results = async (page) => {
       disabilities: ["physical"], functionalNeeds: ["none"], circumstances: ["none"], receives: ["none"],
       situation: ["none"], citizenPR: true, income: "low", dtc: "yes" };
     await ensurePacks(["AB"]);
+    await ensureRouteFiles("results");
     setState("results");
   });
 };

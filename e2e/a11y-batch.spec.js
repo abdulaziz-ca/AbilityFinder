@@ -404,6 +404,7 @@ if (process.env.A11Y_SCREENSHOTS) test("capture the six accessibility panel view
   await page.evaluate(async () => {
     answers = { ...BLANK(), province: "AB", city: "Edmonton", forWho: "self", ageBand: "19to59", ageGroup: "adult", citizenPR: true, dtc: "yes", disabilities: ["adhd"], income: "low" };
     await ensurePacks(["AB"]);
+    await ensureRouteFiles("results");
     setState("results");
   });
   await page.locator("#a11yFab").click();

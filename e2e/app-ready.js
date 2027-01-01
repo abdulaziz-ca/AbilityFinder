@@ -25,9 +25,11 @@ async function gotoReady(page, path = "/") {
 // Tests that inspect the whole catalogue in the page (BENEFITS, the oracle,
 // cross-province counts) need every province pack, not only the federal set
 // the app loads at boot. Real visitors load packs through the app's own render
-// gate; this only makes catalogue-wide probes see the full catalogue.
+// gate. The files other pages load when opened come too, so a probe can call them directly.
+// This only makes catalogue-wide probes see the full catalogue.
 async function loadAllPrograms(page) {
-  await page.evaluate(() => typeof ensurePacks === "function" ? ensurePacks(COVERED_PROVINCES) : null);
+  await page.evaluate(() => typeof ensurePacks !== "function" ? null : Promise.all([ensurePacks(COVERED_PROVINCES),
+    ...["orgs-data.js", "grants-data.js", "resultsGroups.js", "backup.js"].map(ensureRouteFile)]));
 }
 async function waitForAppReadyAllPrograms(page) {
   await waitForAppReady(page);

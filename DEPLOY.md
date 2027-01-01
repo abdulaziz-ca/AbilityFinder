@@ -64,9 +64,9 @@ An explicit deployment is also supported:
 npx wrangler deploy
 ```
 
-After changing a browser-loaded CSS, JavaScript, font, or icon asset, bump the
-shared `?v=N` query version in `public/index.html`. Keep matching font URLs in
-`public/styles.css` aligned.
+After changing a browser-loaded CSS, JavaScript or icon asset, raise
+`<meta name="release">` in `public/index.html` and run `npm run gen:guides`, which writes
+each file's content hash into every `?v=`.
 
 ## Bindings and cost boundary
 
@@ -197,23 +197,18 @@ production. Verify, then push again.
    disconnected on 2026-07-28. That is Cloudflare dashboard state this repository cannot
    prove — if it is ever reconnected, pushes deploy regardless of tests and the gate
    becomes decorative.
-2. **If the change touched a browser-loaded asset, confirm the new cache version** on
+2. **If the change touched a browser-loaded asset, confirm the new release and hashes** on
    `/` and on a guide. A docs-only or Worker-only deploy correctly moves nothing, so skip
    this rather than reporting a false failure:
    ```sh
-   curl -s  https://abilityfinder.ca/            | grep -o 'styles\.css?v=[0-9]*'
-   curl -sL https://abilityfinder.ca/guides/dtc  | grep -o 'styles\.css?v=[0-9]*'
+   curl -s  https://abilityfinder.ca/            | grep -o 'name="release" content="[0-9]*"'
+   curl -s  https://abilityfinder.ca/            | grep -o 'styles\.css?v=[0-9a-f]*'
+   curl -sL https://abilityfinder.ca/guides/dtc  | grep -o 'styles\.css?v=[0-9a-f]*'
    ```
-   Both must equal the `?v=N` you committed. One guide is representative because
-   `gen:guides` writes all of them in a single pass — but the exhaustive check is local,
-   before pushing — substitute the version you actually committed, because the literal
-   string `?v=N` matches nothing and would report all 102 guides as stale:
-   ```sh
-   version=110   # the ?v you committed
-   grep -rL "?v=$version" public/guides   # must print nothing
-   ```
-   A guide left on the previous `?v` means `npm run gen:guides` was not run or not
-   committed.
+   The release must be the one you committed, and both hashes must match each other and
+   `public/index.html`. A hash moves only when that file changed. `npm run verify:deploy`
+   compares every file on `/` and on every guide; `npm test` recomputes every hash before
+   a push. A wrong one means `npm run gen:guides` was not run or not committed.
 3. **Inspect the changed content itself, not just the version string.** A correct `?v`
    only proves `index.html` shipped. Grep the live asset for the specific text or value the
    change introduced, and for anything it was supposed to remove.

@@ -6,6 +6,7 @@ const fs = require("node:fs");
 const path = require("node:path");
 const vm = require("node:vm");
 const { execFileSync } = require("node:child_process");
+const { assetHash, assetRefs, releaseOf } = require("../scripts/lib/assets");
 const { buildLinkCatalogue, benefitsInScope } = require("../scripts/link-sources");
 
 const ROOT = path.join(__dirname, "..");
@@ -16,9 +17,10 @@ const DATA_FILES = [
 ];
 
 // Browser-loaded assets served with a one-year immutable cache (public/_headers).
-// Changing one without moving ?v=N would leave returning visitors on the old file,
-// so "the index asset version moves" also fires for these (site audit 2026-10, P2-1).
-// Includes generated data-core.js and every data-pack-XX.js; they share ?v=N.
+// Each is asked for by the hash of its bytes, so a changed file always gets a new address
+// (test/asset-version-consistency.test.js recomputes them all). "The release number moves"
+// also fires for these, so people and tests can tell two releases apart.
+// Includes generated data-core.js and every data-pack-XX.js.
 const PACK_ASSETS = ["public/data-core.js", ...["AB", "BC", "ON", "SK", "MB", "NB", "NS", "PE", "NL", "QC"].map(p => `public/data-pack-${p}.js`)];
 const isVersionedAsset = (file) => PACK_ASSETS.includes(file) || (/^public\/[^/]+\.(js|css)$/.test(file)) || file === "public/favicon.svg";
 
@@ -374,14 +376,6 @@ function shortSha(value) {
   return /^[0-9a-f]{40}$/i.test(value) ? value.slice(0, 7) : value;
 }
 
-function extractAssetMarkers(source) {
-  return [...source.matchAll(/\?v(?==|[\s"'&<>#)])(?:=([^\s"'&<>)]*))?/g)].map((match) => ({
-    raw: match[0],
-    hasEquals: match[0].startsWith("?v="),
-    value: match[1],
-  }));
-}
-
 function loadLinkSources() {
   const context = { window: {}, document: {}, console };
   vm.createContext(context);
@@ -569,12 +563,12 @@ test.describe("data-change procedure stays enforced", () => {
     );
   });
 
-  test("a data change keeps the shared asset version valid everywhere", (t) => {
+  test("a data change keeps every asset hash valid everywhere", (t) => {
     const context = dataChangeContext(t);
     // Runs on EVERY test run, not only when a data file is in the change set. It needs no
     // baseline at all, so gating it behind the baseline resolver meant a wrong or heuristic
     // baseline could suppress it — and this pair catches the failures that actually happen
-    // (a stale generated artifact, a guide left on an old ?v). Four fail-opens in that
+    // (a stale generated artifact, a guide left on an old hash). Four fail-opens in that
     // resolver across three review rounds is the argument: never let a check that needs no
     // guess depend on one.
     if (!context) return;
@@ -592,71 +586,36 @@ test.describe("data-change procedure stays enforced", () => {
       .sort();
     assert.ok(guideFiles.length > 0, "public/guides must contain generated guide files");
 
-    const indexMarkers = extractAssetMarkers(readRepoFile("public", "index.html"));
-    const numericIndexVersions = indexMarkers
-      .filter((marker) => marker.hasEquals && /^\d+$/.test(marker.value || ""))
-      .map((marker) => marker.value);
-    const currentVersions = [...new Set(numericIndexVersions)];
-    assert.ok(
-      indexMarkers.length > 0 &&
-        indexMarkers.every((marker) => marker.hasEquals && /^\d+$/.test(marker.value || "")) &&
-        currentVersions.length === 1,
-      `public/index.html must contain one shared numeric ?v=N value; found ` +
-        `${indexMarkers.map((marker) => marker.raw).join(", ") || "no markers"}`
-    );
-    const currentVersion = currentVersions[0];
-
-    const filesToCheck = ["public/styles.css", ...guideFiles];
     const markerProblems = [];
-    for (const file of filesToCheck) {
+    for (const file of ["public/index.html", ...guideFiles]) {
       const source = readRepoFile(...file.split("/"));
-      const markers = extractAssetMarkers(source);
-      // styles.css's only markers were the font URLs, which are unversioned since
-      // 2026-10-17 (fonts never change; /fonts/* is immutable). Guides must still
-      // carry their single marker.
-      if (markers.length === 0 && file === "public/styles.css") continue;
-      if (markers.length === 0) {
-        markerProblems.push(`${file} (missing ?v=N marker)`);
-        continue;
-      }
-      if (markers.some((marker) => !marker.hasEquals)) {
-        markerProblems.push(`${file} (malformed marker: ${markers.map((marker) => marker.raw).join(", ")})`);
-        continue;
-      }
-      if (markers.some((marker) => marker.value === "")) {
-        markerProblems.push(`${file} (empty ?v= marker)`);
-        continue;
-      }
-      if (markers.some((marker) => !/^\d+$/.test(marker.value))) {
-        markerProblems.push(`${file} (non-numeric marker: ${markers.map((marker) => marker.raw).join(", ")})`);
-        continue;
-      }
-      // Check every expected asset exactly once. Checklist guides also need the
-      // state manager, at the same shared version as the other assets.
-      if (file.startsWith("public/guides/")) {
+      const refs = assetRefs(source);
+      if (file === "public/index.html") {
+        for (const name of ["app.js", "data-core.js", "styles.css", ...PACK_ASSETS.map(asset => asset.slice(7))])
+          if (!refs.some(([ref]) => ref === name)) markerProblems.push(`${file} (missing ${name})`);
+      } else {
+        // Every expected asset exactly once. Checklist guides also need the state manager.
         const assets = ["favicon.svg", "styles.css", "dbManager.js", "programStatus.js", "guide-prefs.js"];
         if (source.includes("data-doc-tick=")) assets.push("stateManager.js");
-        if (markers.length !== assets.length || assets.some(asset => source.split(`/${asset}?v=${currentVersion}\"`).length !== 2)) {
-          markerProblems.push(`${file} (expected one current marker for each of ${assets.join(", ")})`);
-          continue;
-        }
+        if (source.includes("data-moving-tool")) assets.push("moving.js");
+        if (source.includes("data-helping-tool")) assets.push("helping.js");
+        if (source.includes("data-reasons-tool")) assets.push("appeals.js", "reasons.js");
+        if (refs.map(([name]) => name).sort().join() !== assets.sort().join())
+          markerProblems.push(`${file} (expected one version for each of ${assets.join(", ")})`);
       }
-      const versions = new Set(markers.map((marker) => marker.value));
-      if (versions.size !== 1 || !versions.has(currentVersion)) {
-        markerProblems.push(`${file} (${markers.map((marker) => marker.raw).join(", ")})`);
-      }
+      for (const [name, version] of refs)
+        if (version !== assetHash(name)) markerProblems.push(`${file} (${name}?v=${version || "nothing"} is not its hash)`);
     }
 
     assert.deepEqual(
       markerProblems,
       [],
-      `shared asset version must be ?v=${currentVersion} in styles.css and every guide. ` +
-        `Offending files: ${markerProblems.join(", ") || "none"}. ` +
-        "Run npm run gen:guides after bumping index.html."
+      `every ?v= must be the hash of the file it names. Offending: ${markerProblems.slice(0, 10).join(", ")}. ` +
+        "Run npm run gen:guides after any change under public/."
     );
   });
 
-  test("a data change moves the index asset version", (t) => {
+  test("a data or asset change moves the release number", (t) => {
     const context = dataChangeContext(t);
     if (!context) return;
     // Baseline-DEPENDENT check. Two states must not be confused with a pass:
@@ -687,40 +646,21 @@ test.describe("data-change procedure stays enforced", () => {
         `${baselineIndex.reason}. CI should check out with full history ` +
         "(for example, fetch-depth: 0)."
     );
-    // WHY: a newly added index has no previous asset version and therefore already
+    // WHY: a newly added index has no previous release number and therefore already
     // satisfies "moved". This is distinct from failing to read an existing file,
     // which must fail closed rather than weakening a deploy gate.
     if (baselineIndex.newFile) return;
 
-    const oldVersions = [
-      ...new Set(
-        extractAssetMarkers(baselineIndex.stdout)
-          .filter((marker) => marker.hasEquals && /^\d+$/.test(marker.value || ""))
-          .map((marker) => marker.value)
-      ),
-    ];
-    const currentVersions = [
-      ...new Set(
-        extractAssetMarkers(readRepoFile("public", "index.html"))
-          .filter((marker) => marker.hasEquals && /^\d+$/.test(marker.value || ""))
-          .map((marker) => marker.value)
-      ),
-    ];
-    assert.equal(
-      oldVersions.length,
-      1,
-      `baseline public/index.html must contain one shared ?v=N value; found ${oldVersions.join(", ") || "none"}`
-    );
-    assert.equal(
-      currentVersions.length,
-      1,
-      `public/index.html must contain one shared ?v=N value; found ${currentVersions.join(", ") || "none"}`
-    );
-    assert.notEqual(
-      currentVersions[0],
-      oldVersions[0],
-      `${versionTriggers.join(", ")} changed, but the shared asset version ` +
-        `in public/index.html is still ?v=${oldVersions[0]}. Bump ?v=N: these files are cached for a year per version.`
+    // Releases up to 290 had one shared number in every ?v= instead of the meta tag.
+    const shared = [...new Set([...baselineIndex.stdout.matchAll(/\?v=(\d+)"/g)].map((match) => match[1]))];
+    const oldRelease = releaseOf(baselineIndex.stdout) || (shared.length === 1 ? shared[0] : null);
+    const release = releaseOf(readRepoFile("public", "index.html"));
+    assert.ok(oldRelease, "the baseline public/index.html must carry one release number");
+    assert.match(release || "", /^\d+$/, 'public/index.html must contain <meta name="release" content="N">');
+    assert.ok(
+      Number(release) > Number(oldRelease),
+      `${versionTriggers.join(", ")} changed, but the release number in public/index.html is ${release} ` +
+        `and the last one was ${oldRelease}. Raise <meta name="release">, then run npm run gen:guides.`
     );
   });
 
@@ -729,7 +669,7 @@ test.describe("data-change procedure stays enforced", () => {
     // Runs on EVERY test run, not only when a data file is in the change set. It needs no
     // baseline at all, so gating it behind the baseline resolver meant a wrong or heuristic
     // baseline could suppress it — and this pair catches the failures that actually happen
-    // (a stale generated artifact, a guide left on an old ?v). Four fail-opens in that
+    // (a stale generated artifact, a guide left on an old hash). Four fail-opens in that
     // resolver across three review rounds is the argument: never let a check that needs no
     // guess depend on one.
     if (!context) return;

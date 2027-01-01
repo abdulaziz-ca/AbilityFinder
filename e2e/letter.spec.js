@@ -82,6 +82,7 @@ test("typed text is inert and tab-only; copy, print, download, reload and clear"
   await page.emulateMedia({ media: "screen" });
   const records = await page.evaluate(async () => {
     const state = persistentState();
+    await ensureRouteFile("backup.js");
     const file = await AbilityFinderBackup.seal(AbilityFinderBackup.build(state), new Date().toISOString());
     return JSON.stringify([state, file, history.state, await AbilityFinderDB.loadState({})]);
   });

@@ -48,7 +48,7 @@ test("marking a program Submitted records the date, and follow-ups count from it
   await page.evaluate(async () => {
     answers = { ...BLANK(), province: "AB", city: "Calgary", forWho: "self", ageBand: "19to59", ageGroup: "adult", citizenPR: true,
       disabilities: ["physical"], functionalNeeds: ["mobility"], income: "low" };
-    await ensurePacks(["AB"]); setState("results");
+    await ensurePacks(["AB"]); await ensureRouteFiles("results"); setState("results");
   });
   // Pick a tracked program whose published wait is a duration, so a follow-up applies.
   const id = await page.evaluate(() => [...document.querySelectorAll("[data-track]")].map((s) => s.dataset.track)
@@ -131,7 +131,7 @@ test("results say honestly when a town has no listed city program, and that answ
   const open = async (province, city) => page.evaluate(async ({ province, city }) => {
     answers = { ...BLANK(), province, city, forWho: "self", ageBand: "19to59", ageGroup: "adult", citizenPR: true,
       disabilities: ["physical"], functionalNeeds: ["mobility"], income: "low" };
-    await ensurePacks([province]); setState("results");
+    await ensurePacks([province]); await ensureRouteFiles("results"); setState("results");
   }, { province, city });
   await open("PE", "Summerside");
   await expect(page.locator(".local-coverage-note")).toContainText("We don't list a city program for Summerside yet");
@@ -147,7 +147,7 @@ test("results name the skipped questions and open the first one", async ({ page 
   await page.evaluate(async () => {
     answers = { ...BLANK(), province: "AB", city: "Calgary", forWho: "self", ageBand: "19to59", ageGroup: "adult", citizenPR: true,
       disabilities: ["physical"], functionalNeeds: ["mobility"], income: "low" };
-    await ensurePacks(["AB"]); setState("results");
+    await ensurePacks(["AB"]); await ensureRouteFiles("results"); setState("results");
   });
   const line = page.locator(".answers-skipped");
   const expected = await page.evaluate(() => visibleSteps().filter((s) => answerSummary(s) === "—").length);

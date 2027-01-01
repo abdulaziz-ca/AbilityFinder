@@ -123,6 +123,7 @@ test("territory help links show Canada-wide fallback in English and French", asy
 
 test("grants, organizations, full help and guide help respect a named territory", async ({ page }) => {
   await gotoReady(page);
+  await page.evaluate(() => Promise.all(["orgs-data.js", "grants-data.js"].map(ensureRouteFile)));
   const issues = await page.evaluate(() => {
     const doc = html => new DOMParser().parseFromString(html, "text/html");
     const issues = [];

@@ -12,6 +12,7 @@ async function openTypicalResults(page) {
       disabilities: ["physical"], functionalNeeds: ["mobility"], income: "low",
     };
     await ensurePacks(["AB"]);
+    await ensureRouteFiles("results");
     setState("results");
   });
   await expect(page.locator(".limits-panel")).toBeVisible();

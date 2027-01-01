@@ -8,7 +8,7 @@ const pages = require("../public/sitePages.js");
 const { t } = require("../public/i18n.js");
 const { sitePage, SITE_PAGES, PERMANENT } = require("../scripts/gen-guide-pages.js");
 const read = (name) => fs.readFileSync(path.join(ROOT, name), "utf8");
-const version = /app\.js\?v=(\d+)/.exec(read("public/index.html"))[1];
+const { assetHash, assetRefs } = require("../scripts/lib/assets");
 
 test("every permanent page is current in both languages", () => {
   assert.equal(SITE_PAGES.length, 10);
@@ -19,7 +19,9 @@ test("every permanent page is current in both languages", () => {
     assert.match(html, entry.lang === "fr" ? /<html lang="fr-CA">/ : /<html lang="en">/);
     assert.ok(html.includes(`<link rel="canonical" href="https://abilityfinder.ca${entry.path}" />`));
     for (const lang of ["en", "fr"]) assert.ok(html.includes(`hreflang="${lang}" href="https://abilityfinder.ca${PERMANENT.PATHS[entry.id][lang]}"`), entry.path);
-    assert.deepEqual([...new Set([...html.matchAll(/\?v=(\d+)/g)].map((m) => m[1]))], [version], entry.path);
+    const refs = assetRefs(html);
+    assert.ok(refs.length >= 5, entry.path);
+    for (const [name, version] of refs) assert.equal(version, assetHash(name), `${entry.path}: ${name}`);
     assert.equal([...html.matchAll(/<h1\b/g)].length, 1);
     assert.equal([...html.matchAll(/<script defer src="\/analytics\.js"><\/script>/g)].length, 1);
     assert.doesNotMatch(html, /undefined|\{n\}|NaN/);

@@ -64,7 +64,8 @@ test("ensurePacks shares in-flight requests, validates packs, retries errors and
     document: {
       createElement: () => ({ remove() {} }),
       head: { appendChild: script => scripts.push(script) },
-      querySelector: () => ({ getAttribute: () => "app.js?v=231" }),
+      querySelector: () => ({ getAttribute: () => "app.js?v=231" }), // a page older than the list
+      getElementById: id => id === "assetVersions" ? { textContent: '{"data-pack-BC.js":"abc0123456"}' } : null,
     },
   });
   vm.runInContext(read("data-core.js"), ctx);
@@ -79,6 +80,7 @@ test("ensurePacks shares in-flight requests, validates packs, retries errors and
   await vm.runInContext('ensurePacks(["ON"])', ctx);
   assert.equal(scripts.length, 1);
   const failed = vm.runInContext('ensurePacks(["BC"])', ctx);
+  assert.equal(scripts[1].src, "data-pack-BC.js?v=abc0123456");
   scripts[1].onerror();
   await assert.rejects(failed, /could not be downloaded/);
   const retry = vm.runInContext('ensurePacks(["BC"])', ctx);

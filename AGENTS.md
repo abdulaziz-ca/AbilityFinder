@@ -104,9 +104,15 @@ git integration was disconnected on 2026-07-28, which is Cloudflare dashboard st
 file here can assert; if it were ever reconnected, pushes would deploy regardless of
 tests. Do not commit, push, or deploy unless the user asks.
 
-When a browser-loaded CSS, JavaScript, font, or icon asset changes, bump the shared
-`?v=N` references in `public/index.html`; update matching font URLs in
-`public/styles.css` when needed.
+Each long-cached file is asked for as `name?v=<hash of its bytes>`, so a release only
+re-downloads what changed. Never type a `?v=` by hand. After any change under `public/`:
+
+1. Raise `<meta name="release" content="N">` in `public/index.html`, once per release.
+2. Run `npm run gen:guides`. It writes the packs, `data-browse.js`, `changeIndex.js`,
+   every hash, and the guide pages.
+
+A new browser file needs a rule in `public/_headers`; if `app.js` loads it later, ask for
+it with `assetUrl()`. Fonts have no version: a new font gets a new file name.
 
 ## Required workflow by change type
 

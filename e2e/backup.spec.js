@@ -103,7 +103,7 @@ test("protected download moves to a clean browser; consent stays behind; no uplo
       expect(r.method).toBe("GET");
       expect(r.body).toBeNull();
       expect(new URL(r.url).origin).toBe(baseURL);
-      expect(new URL(r.url).search).toMatch(/^(\?v=\d+)?$/);
+      expect(new URL(r.url).search).toMatch(/^(\?v=[0-9a-f]+)?$/);
       const sent = JSON.stringify(r);
       for (const needle of [phrase, "af-backup", "physical", "19to59", JSON.parse(buffer).data.slice(0, 32)]) expect(sent).not.toContain(needle);
     }
@@ -164,6 +164,7 @@ test("hostile file fields are not rendered, missing programs are counted and a f
 test("a plain backup restores French and reading settings from Privacy, without granting consent", async ({ page }) => {
   await gotoReady(page, "/?view=privacy");
   await page.locator('.legal [data-info-nav="backup"]').click();
+  await expect(page.locator("#backupRoot")).toBeVisible();
   const text = await page.evaluate(async () => {
     const saved = persistentState();
     saved.ui.lang = "fr";

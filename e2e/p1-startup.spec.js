@@ -3,7 +3,7 @@ const { gotoReady } = require('./app-ready');
 test('missing changelog degrades without blocking startup or results', async ({ page }) => {
   await gotoReady(page);
   const markers = await page.evaluate(async () => { baselineProgramChanges(); await saveState(); return programChanges; });
-  await page.route('**/changelog.js*', route => route.abort());
+  await page.route(/\/(changelog|changeIndex)\.js/, route => route.abort());
   await gotoReady(page);
   expect(await page.evaluate(() => programChanges)).toEqual(markers);
   await expect(page.locator('.js-start').first()).toBeVisible();

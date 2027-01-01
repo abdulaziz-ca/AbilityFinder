@@ -76,6 +76,8 @@ test("no page errors and the view renders", async ({ page }) => {
   await page.waitForFunction(() => typeof window.renderOrganizations === "function");
   await renderOrganizationsView(page);
 
+  // The list is its own download now.
+  await expect(page.locator("#app article.org-card").first()).toBeVisible();
   const cardCount = await page.locator("#app article.org-card").count();
   expect(cardCount).toBeGreaterThanOrEqual(10);
   expect(pageErrors).toEqual([]);

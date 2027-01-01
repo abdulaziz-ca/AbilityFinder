@@ -126,15 +126,25 @@ document.addEventListener("DOMContentLoaded", function () {
   });
 });
 
+/* The page lists the tools it needs, each with its own version, on this file's tag. A page
+   saved before that list existed uses this file's own version instead. */
+var guideToolSrc = (function () {
+  var tag = document.currentScript, own = tag && tag.getAttribute("src");
+  var listed = ((tag && tag.getAttribute("data-tools")) || "").split(" ");
+  return function (name) {
+    return listed.filter(function (src) { return src.indexOf("/" + name + "?") === 0; })[0] || own.replace("guide-prefs.js", name);
+  };
+})();
+
 // The moving page's tool is added here,
-// with this file's own ?v=, so every guide keeps the same versioned assets.
+// from the address the page lists for it.
 (function () {
   var own = document.currentScript && document.currentScript.getAttribute("src");
   if (!own) return;
   document.addEventListener("DOMContentLoaded", function () {
     if (!document.querySelector("[data-moving-tool]")) return;
     var script = document.createElement("script");
-    script.src = own.replace("guide-prefs.js", "moving.js");
+    script.src = guideToolSrc("moving.js");
     document.body.appendChild(script);
   }, { once: true });
 })();
@@ -146,7 +156,7 @@ document.addEventListener("DOMContentLoaded", function () {
   document.addEventListener("DOMContentLoaded", function () {
     if (!document.querySelector("[data-helping-tool]")) return;
     var script = document.createElement("script");
-    script.src = own.replace("guide-prefs.js", "helping.js");
+    script.src = guideToolSrc("helping.js");
     document.body.appendChild(script);
   }, { once: true });
 })();
@@ -161,7 +171,7 @@ document.addEventListener("DOMContentLoaded", function () {
     ["appeals.js", "reasons.js"].forEach(function (name) {
       var script = document.createElement("script");
       script.async = false; // keep this order
-      script.src = own.replace("guide-prefs.js", name);
+      script.src = guideToolSrc(name);
       // Without appeals.js the tool still works and sends people to their letter for the time limit.
       if (name === "reasons.js") script.onerror = script.onload = function () {
         if (typeof AbilityFinderReasons !== "undefined") return; // it started

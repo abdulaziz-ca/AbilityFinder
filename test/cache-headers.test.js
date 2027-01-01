@@ -4,6 +4,7 @@ const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
 
+const { assetHash } = require("../scripts/lib/assets");
 const ROOT = path.join(__dirname, "..");
 const headers = fs.readFileSync(path.join(ROOT, "public", "_headers"), "utf8");
 
@@ -28,7 +29,7 @@ function htmlFiles(dir) {
     e.isDirectory() ? htmlFiles(path.join(dir, e.name)) : e.name.endsWith(".html") ? [path.join(dir, e.name)] : []);
 }
 
-test("every immutable-cached file is referenced only with ?v=N, everywhere", () => {
+test("every immutable-cached file is referenced only with its content hash, everywhere", () => {
   const paths = immutablePaths();
   assert.ok(paths.includes("/app.js") && paths.includes("/styles.css"), "expected rules for app.js and styles.css");
   const sources = htmlFiles(path.join(ROOT, "public")).map((f) => [path.relative(ROOT, f), fs.readFileSync(f, "utf8")]);
@@ -37,7 +38,7 @@ test("every immutable-cached file is referenced only with ?v=N, everywhere", () 
     const name = p.slice(1).replace(/[.]/g, "\\.");
     const ref = new RegExp(`(?:src|href)="/?${name}(\\?[^"]*)?"`, "g");
     for (const [file, text] of sources) {
-      for (const m of text.matchAll(ref)) if (!/^\?v=\d+$/.test(m[1] || "")) problems.push(`${file}: ${m[0]}`);
+      for (const m of text.matchAll(ref)) if (m[1] !== `?v=${assetHash(p.slice(1))}`) problems.push(`${file}: ${m[0]}`);
     }
     assert.ok(fs.existsSync(path.join(ROOT, "public", p.slice(1))), `${p} exists`);
   }

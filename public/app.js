@@ -22,15 +22,19 @@ function loadDataScript(src) {
     document.head.appendChild(script);
   });
 }
-function dataAssetVersion() {
-  return document.querySelector('script[src*="app.js?v="]')?.getAttribute("src").split("?v=")[1] || "251";
+/* Each file's address carries a hash of its bytes (npm run gen:guides writes the list into
+   index.html), so an update only downloads the files that changed. */
+function assetUrl(name) {
+  let versions = {};
+  try { versions = JSON.parse(document.getElementById("assetVersions").textContent); } catch (_) { /* an older page without the list */ }
+  return `${name}?v=${versions[name] || document.querySelector('script[src*="app.js?v="]')?.getAttribute("src").split("?v=")[1] || "291"}`;
 }
 function ensurePacks(provs) {
   if (!DATA_PACKS || typeof AF_ADD_PACK === "undefined") return Promise.resolve();
   return Promise.all([...new Set(provs)].filter(p => COVERED_PROVINCES.includes(p)).map(p => {
     if (AF_LOADED_PACKS.has(p)) return Promise.resolve();
     if (!packRequests.has(p)) {
-      const request = loadDataScript(`data-pack-${p}.js?v=${dataAssetVersion()}`)
+      const request = loadDataScript(assetUrl(`data-pack-${p}.js`))
         .then(() => { if (!AF_LOADED_PACKS.has(p)) throw new Error(`Program pack ${p} did not load.`); })
         .catch(error => { packRequests.delete(p); throw error; });
       packRequests.set(p, request);
@@ -84,6 +88,7 @@ let packRetryFocus = false;
 function retryPacks() {
   missingPacks([...packsSetAside]).forEach(p => packRequests.delete(p)); // a stalled download is asked for again
   packsSetAside.clear();
+  if (updatesSetAside) { updatesSetAside = false; routeFileRequests.delete("changelog.js"); }
   packRetryFocus = true;
   appsAnnounce(t("packs.loading"));
   render();
@@ -94,7 +99,7 @@ let topicsRequest = null;
 function ensureTopics() {
   if (typeof AbilityFinderTopics !== "undefined") return Promise.resolve();
   if (!topicsRequest) {
-    topicsRequest = loadDataScript(`topics.js?v=${dataAssetVersion()}`)
+    topicsRequest = loadDataScript(assetUrl("topics.js"))
       .catch(error => { topicsRequest = null; throw error; });
   }
   return topicsRequest;
@@ -103,7 +108,7 @@ let appealsRequest = null;
 function ensureAppeals() {
   if (typeof AbilityFinderAppeals !== "undefined") return Promise.resolve();
   if (!appealsRequest) {
-    appealsRequest = loadDataScript(`appeals.js?v=${dataAssetVersion()}`)
+    appealsRequest = loadDataScript(assetUrl("appeals.js"))
       .catch(error => { appealsRequest = null; throw error; });
   }
   return appealsRequest;
@@ -112,7 +117,7 @@ let letterRequest = null;
 function ensureLetter() {
   if (typeof AbilityFinderLetter !== "undefined") return Promise.resolve();
   if (!letterRequest) {
-    letterRequest = ensureAppeals().then(() => loadDataScript(`letter.js?v=${dataAssetVersion()}`))
+    letterRequest = ensureAppeals().then(() => loadDataScript(assetUrl("letter.js")))
       .catch(error => { letterRequest = null; throw error; });
   }
   return letterRequest;
@@ -121,7 +126,7 @@ let tribunalRequest = null;
 function ensureTribunal() {
   if (typeof AbilityFinderTribunal !== "undefined") return Promise.resolve();
   if (!tribunalRequest) {
-    tribunalRequest = ensureLetter().then(() => loadDataScript(`tribunal.js?v=${dataAssetVersion()}`))
+    tribunalRequest = ensureLetter().then(() => loadDataScript(assetUrl("tribunal.js")))
       .catch(error => { tribunalRequest = null; throw error; });
   }
   return tribunalRequest;
@@ -131,7 +136,7 @@ let paymentsRequest = null;
 function ensurePayments() {
   if (typeof AbilityFinderPayments !== "undefined") return Promise.resolve();
   if (!paymentsRequest) {
-    paymentsRequest = ensureAppeals().then(() => loadDataScript(`payments.js?v=${dataAssetVersion()}`))
+    paymentsRequest = ensureAppeals().then(() => loadDataScript(assetUrl("payments.js")))
       .catch(error => { paymentsRequest = null; throw error; });
   }
   return paymentsRequest;
@@ -140,7 +145,7 @@ let helpingRequest = null;
 function ensureHelping() {
   if (typeof AbilityFinderHelping !== "undefined") return Promise.resolve();
   if (!helpingRequest) {
-    helpingRequest = loadDataScript(`helping.js?v=${dataAssetVersion()}`)
+    helpingRequest = loadDataScript(assetUrl("helping.js"))
       .catch(error => { helpingRequest = null; throw error; });
   }
   return helpingRequest;
@@ -155,18 +160,41 @@ function ensureTopicModule() {
   if (!topicModuleRequests.has(file)) {
     // ask-why reads its time limits from appeals.js, so that loads first.
     topicModuleRequests.set(file, (topicId === "ask-why" ? ensureAppeals() : Promise.resolve())
-      .then(() => loadDataScript(`${file}.js?v=${dataAssetVersion()}`))
+      .then(() => loadDataScript(assetUrl(`${file}.js`)))
       // A file that arrives but does not run would otherwise make render() wait on it for ever.
       .then(() => { if (typeof globalThis[name] === "undefined") throw new Error(`${file}.js did not start`); })
       .catch(error => { topicModuleRequests.delete(file); throw error; }));
   }
   return topicModuleRequests.get(file);
 }
+/* Files only some pages need. render() waits for them, and a failed download shows the
+   message with Try again, never an empty list. */
+const ROUTE_FILES = {
+  "orgs-data.js": { views: ["organizations"], ready: () => typeof ORGS_DIRECTORY !== "undefined" },
+  "grants-data.js": { views: ["grants", "results"], ready: () => typeof GRANTS_DIRECTORY !== "undefined" },
+  "resultsGroups.js": { views: ["results"], ready: () => typeof AbilityFinderResultsGroups !== "undefined" },
+  "backup.js": { views: ["backup"], ready: () => typeof AbilityFinderBackup !== "undefined" },
+  "changelog.js": { views: ["updates"], ready: () => typeof AbilityFinderProgramChanges !== "undefined" },
+  "data-browse.js": { views: ["browse"], ready: () => typeof AF_BROWSE_RECORDS !== "undefined" || !missingPacks(COVERED_PROVINCES).length },
+};
+const routeFileRequests = new Map();
+function ensureRouteFile(file) {
+  const { ready } = ROUTE_FILES[file];
+  if (ready()) return Promise.resolve();
+  if (!routeFileRequests.has(file)) {
+    routeFileRequests.set(file, loadDataScript(assetUrl(file))
+      .then(() => { if (!ready()) throw new Error(`${file} did not start`); })
+      .catch(error => { routeFileRequests.delete(file); throw error; }));
+  }
+  return routeFileRequests.get(file);
+}
+const routeFilesFor = (name) => Object.keys(ROUTE_FILES).filter(file => ROUTE_FILES[file].views.includes(name) && !ROUTE_FILES[file].ready());
+const ensureRouteFiles = (name) => Promise.all(routeFilesFor(name).map(ensureRouteFile));
 let sitePagesRequest = null;
 function ensureSitePages() {
   if (typeof AbilityFinderSitePages !== "undefined") return Promise.resolve();
   if (!sitePagesRequest) {
-    sitePagesRequest = loadDataScript(`sitePages.js?v=${dataAssetVersion()}`)
+    sitePagesRequest = loadDataScript(assetUrl("sitePages.js"))
       .catch(error => { sitePagesRequest = null; throw error; });
   }
   return sitePagesRequest;
@@ -178,7 +206,7 @@ let movingRequest = null;
 function ensureMoving() {
   if (typeof AbilityFinderMoving !== "undefined") return Promise.resolve();
   if (!movingRequest) {
-    movingRequest = loadDataScript(`moving.js?v=${dataAssetVersion()}`)
+    movingRequest = loadDataScript(assetUrl("moving.js"))
       .catch(error => { movingRequest = null; throw error; });
   }
   return movingRequest;
@@ -204,7 +232,7 @@ function packsForIds(ids) {
 function packsForView() {
   if (view === "letter" || view === "tribunal") return packsForIds([detailId]);
   if (view === "topic") return typeof AbilityFinderTopics === "undefined" ? [] : packsForIds(AbilityFinderTopics.topicById(topicId)?.related || []);
-  if (["browse", "coverage", "updates", "impact"].includes(view)) return COVERED_PROVINCES;
+  if (["coverage", "updates", "impact"].includes(view)) return COVERED_PROVINCES;
   if (view === "results") return [answers.province];
   if (view === "detail") return packsForIds([detailId]);
   return [];
@@ -5124,7 +5152,7 @@ function statusFor(id, now = new Date()) {
 function statusBadge(b) {
   const s = statusFor(b.id);
   if (!s) return "";
-  const replacement = s.replacedBy && BENEFITS.find(item => item.id === s.replacedBy);
+  const replacement = s.replacedBy && (view === "browse" ? browseRecords() : BENEFITS).find(item => item.id === s.replacedBy);
   const record = BENEFIT_STATUS[b.id];
   const lang = record && (record.text === s.text || record.after?.text === s.text) ? recLang(b) : LANG;
   const link = replacement ? ` <a href="/guides/${guideSlug(replacement)}">${reqEscape(replacement.name)}</a>` : "";
@@ -5597,9 +5625,12 @@ const BROWSE_LEVELS = [
   { key: "local", label: "Local / city" },
 ];
 
-const PROGRAM_CHANGE_DATA = typeof AbilityFinderProgramChanges !== "undefined" && typeof DATA_CHANGELOG !== "undefined"
-  ? AbilityFinderProgramChanges.collect(DATA_CHANGELOG, CATALOGUE_INDEX.map(row => row[0]))
-  // No feed means no notices or new baselines. Preserve existing review markers
+/* changeIndex.js has the newest update number and, for each program, its latest one. The
+   words are in changelog.js, loaded only when there is something to show. */
+const collectProgramChanges = () => AbilityFinderProgramChanges.collect(DATA_CHANGELOG, CATALOGUE_INDEX.map(row => row[0]));
+const PROGRAM_CHANGE_DATA = typeof AF_CHANGE_INDEX !== "undefined" ? { watermark: AF_CHANGE_INDEX.watermark, changes: null }
+  : typeof AbilityFinderProgramChanges !== "undefined" ? collectProgramChanges()
+  // No index means no notices or new baselines. Preserve existing review markers
   // during validation rather than rejecting them against a fabricated zero.
   : { watermark: Number.MAX_SAFE_INTEGER, changes: [] };
 let programChanges = null;
@@ -6324,15 +6355,16 @@ function render() {
   const needsHelping = needsHelpingForView();
   const needsSitePages = needsSitePagesForView();
   const topicModule = ensureTopicModule();
-  if (needsLetter || needsTribunal || needsTopics || needsAppeals || needsPayments || needsMoving || needsHelping || needsSitePages || topicModule || extraPacks.length || DATA_PACKS && typeof AF_LOADED_PACKS !== "undefined" && required.some(p => COVERED_PROVINCES.includes(p) && !AF_LOADED_PACKS.has(p))) {
+  const needsRouteFiles = routeFilesFor(view).length > 0;
+  if (needsRouteFiles || needsLetter || needsTribunal || needsTopics || needsAppeals || needsPayments || needsMoving || needsHelping || needsSitePages || topicModule || extraPacks.length || DATA_PACKS && typeof AF_LOADED_PACKS !== "undefined" && required.some(p => COVERED_PROVINCES.includes(p) && !AF_LOADED_PACKS.has(p))) {
     // Keep the current page visible while its successor downloads. A newer
     // navigation wins over an older in-flight render (including Back/Forward).
-    void Promise.all([needsTopics ? ensureTopics() : null, needsAppeals ? ensureAppeals() : null, needsPayments ? ensurePayments() : null, needsMoving ? ensureMoving() : null, needsHelping ? ensureHelping() : null, needsSitePages ? ensureSitePages() : null, topicModule, needsLetter ? ensureLetter() : null, needsTribunal ? ensureTribunal() : null, ensurePacks(required), settleExtraPacks(extraPacks)]).then(() => {
+    void Promise.all([needsTopics ? ensureTopics() : null, needsAppeals ? ensureAppeals() : null, needsPayments ? ensurePayments() : null, needsMoving ? ensureMoving() : null, needsHelping ? ensureHelping() : null, needsSitePages ? ensureSitePages() : null, topicModule, needsLetter ? ensureLetter() : null, needsTribunal ? ensureTribunal() : null, ensureRouteFiles(view), ensurePacks(required), settleExtraPacks(extraPacks)]).then(() => {
       if (revision === packRenderRevision) render();
     }).catch(error => {
       if (revision !== packRenderRevision) return;
       console.error("program data did not load:", error);
-      document.getElementById("app").innerHTML = `<section class="card render-error"><h1>${t("load.title")}</h1><p>${t("load.body")}</p>
+      document.getElementById("app").innerHTML = `<section class="card render-error"><h1>${t(["organizations", "grants", "backup", "updates"].includes(view) ? "load.pageTitle" : "load.title")}</h1><p>${t("load.body")}</p>
         <div class="re-actions"><button class="btn btn-primary" id="reRetry" type="button">${t("load.retry")}</button></div></section>`;
       lastRenderKey = null; // trying again is a new page, so it gets its own heading and focus
       announcePage();
@@ -6342,6 +6374,10 @@ function render() {
         setState("landing");
       });
     });
+    return;
+  }
+  if (!updatesSetAside && updatesNotLoaded()) {
+    void settleUpdates().then(() => { if (revision === packRenderRevision) render(); });
     return;
   }
   // The stylesheet uses this attribute for view-specific layout.
@@ -6486,7 +6522,7 @@ function render() {
   // landing page. Wire them after every render so none become inert links.
   wireNavigation(app);
   const packRetry = app.querySelector("[data-pack-retry]");
-  packRetry?.addEventListener("click", retryPacks);
+  app.querySelectorAll("[data-pack-retry]").forEach(button => button.addEventListener("click", retryPacks));
   if (packRetryFocus && samePage) {
     appsAnnounce(t(packRetry ? "packs.failed" : "packs.loaded"));
     if (packRetry) packRetry.focus({ preventScroll: true }); else focusPageHeading();
@@ -10332,7 +10368,7 @@ function applyWizardSelection(step, value) {
   else {
     const previous = answers[step.key];
     answers[step.key] = value;
-    if (step.key === "province") void ensurePacks([value]).catch(() => {}); // results retries/report failures
+    if (step.key === "province") void Promise.all([ensurePacks([value]), ensureRouteFiles("results")]).catch(() => {}); // results retries/report failures
     if (step.onPick) step.onPick(value, previous);
   }
   notifyStateChange("wizard-answer");
@@ -10617,7 +10653,7 @@ function renderScenarioPanel(currentEvaluated) {
 
 // No visit timestamps or previous-results history. Missing/new IDs baseline silently.
 function baselineProgramChanges() {
-  if (typeof AbilityFinderProgramChanges === "undefined") return;
+  if (PROGRAM_CHANGE_DATA.watermark === Number.MAX_SAFE_INTEGER) return;
   let changed = false;
   if (!programChanges) { programChanges = { version: 1, seenByProgram: {} }; changed = true; }
   for (const [id] of CATALOGUE_INDEX) {
@@ -10629,8 +10665,33 @@ function baselineProgramChanges() {
   if (changed) void saveState();
 }
 
+/* True when the results would list an unread update but its words are not here yet. */
+function updatesNotLoaded() {
+  if (view !== "results" || !programChanges || PROGRAM_CHANGE_DATA.changes || typeof AbilityFinderProgramChanges !== "undefined") return false;
+  const unread = new Set(Object.entries(AF_CHANGE_INDEX.revisions)
+    .filter(([id, revision]) => revision > programChanges.seenByProgram[id]).map(([id]) => id));
+  const received = receivedIds();
+  return unread.size > 0 && browseCatalog().some((b) => unread.has(b.id) && (STAGE[progress[b.id]]
+    || benefitInResultsScope(b, answers) && (received.includes(b.id) || ["ready", "almost"].includes(evaluate(b).status))));
+}
+/* Results never wait long for the updates. Without them a note offers Try again, and
+   nothing is marked as read. */
+let updatesSetAside = false;
+function settleUpdates() {
+  let timer;
+  const limit = new Promise(resolve => { timer = setTimeout(resolve, EXTRA_PACK_WAIT); });
+  return Promise.race([ensureRouteFile("changelog.js").catch(() => {}), limit]).then(() => {
+    clearTimeout(timer);
+    updatesSetAside = !ROUTE_FILES["changelog.js"].ready();
+  });
+}
+
 function pendingProgramUpdates(matched) {
   if (!programChanges) return [];
+  if (!PROGRAM_CHANGE_DATA.changes) {
+    if (typeof AbilityFinderProgramChanges === "undefined") return [];
+    PROGRAM_CHANGE_DATA.changes = collectProgramChanges().changes;
+  }
   const inResults = new Set(matched.map((e) => e.b.id));
   return browseCatalog().flatMap((b) => {
     if (!inResults.has(b.id) && !STAGE[progress[b.id]]) return [];
@@ -10650,6 +10711,7 @@ function hasGeneratedGuide(b) {
 }
 
 function renderProgramUpdates(matched) {
+  if (updatesNotLoaded()) return `<div class="callout packs-missing" role="note" data-missing-updates><div><p>${t("updates.notLoaded")}</p><button class="btn btn-secondary" type="button" data-pack-retry>${t("load.retry")}</button></div></div>`;
   const pending = pendingProgramUpdates(matched);
   if (!pending.length) return "";
   const esc = (value) => String(value).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -12402,7 +12464,8 @@ function benefitSearchText(b) {
   let text = searchTexts.get(b);
   if (text === undefined) {
     const d = b.detail || {};
-    text = searchFold([b.name, b.summary, b.category, b.level, d.about, b.requiresNote, (d.tips || []).join(" "),
+    // A Browse record brings its guide words already folded (scripts/gen-data-packs.js).
+    text = searchFold([b.name, b.summary, b.category, b.level, b.find, d.about, b.requiresNote, (d.tips || []).join(" "),
       (SEARCH_ALIASES[b.id] || []).join(" ")].filter(Boolean).join(" "));
     searchTexts.set(b, text);
   }
@@ -12472,20 +12535,40 @@ function browseTargetScore(b) {
     + (browseNeed !== "all" && isNeedSpecific(b, browseNeed) ? 1 : 0);
 }
 
+/* data-browse.js has only what Browse shows and searches, for programs whose full record
+   is not here yet. Browse alone may use it: results, guides, saved programs and print
+   read the full records in BENEFITS. */
+let browseMerged = { size: -1, records: [] };
+function browseRecords() {
+  if (typeof AF_BROWSE_RECORDS === "undefined" || !missingPacks(COVERED_PROVINCES).length) return BENEFITS;
+  if (browseMerged.size !== BENEFITS.length) {
+    const byId = new Map([...AF_BROWSE_RECORDS, ...BENEFITS].map(b => [b.id, b]));
+    browseMerged = { size: BENEFITS.length, records: CATALOGUE_INDEX.map(row => byId.get(row[0])).filter(Boolean) };
+  }
+  return browseMerged.records;
+}
 function browsePrograms(scope = "all", theme = "all") {
-  return browseCatalog().filter(b => catalogueMatches(catalogueById.get(b.id), scope, theme));
+  return browseCatalog(browseRecords()).filter(b => catalogueMatches(catalogueById.get(b.id), scope, theme));
 }
 
-function browseFiltered(query = browseQuery) {
-  const q = searchFold(query);
-  const scope = V2_PROVINCES.find(([, name]) => name === browseLevel)?.[0] || browseLevel;
-  return browsePrograms(scope, browseTheme).filter(b => !q || benefitSearchText(b).includes(q)).sort((a, b) => {
+/* Typing changes what is listed, not the order, so the order is worked out once per choice of filters. */
+let browseRanked = { key: "", records: null, list: [] };
+function browseInOrder() {
+  const records = browseRecords();
+  const key = [records.length, browseLevel, browseTheme, browseDis, browseNeed].join("|");
+  if (browseRanked.records !== records || browseRanked.key !== key) {
+    const scope = V2_PROVINCES.find(([, name]) => name === browseLevel)?.[0] || browseLevel;
     // Both selected targets first, then either target, then everything else.
     // With one row at "Any", this naturally becomes matching then non-matching.
-    const targetDifference = browseTargetScore(b) - browseTargetScore(a);
-    if (targetDifference) return targetDifference;
-    return priorityScore(b) - priorityScore(a);
-  });
+    const list = browsePrograms(scope, browseTheme).map(b => [b, browseTargetScore(b), priorityScore(b)])
+      .sort((a, b) => b[1] - a[1] || b[2] - a[2]).map(row => row[0]);
+    browseRanked = { key, records, list };
+  }
+  return browseRanked.list;
+}
+function browseFiltered(query = browseQuery) {
+  const q = searchFold(query);
+  return browseInOrder().filter(b => !q || benefitSearchText(b).includes(q));
 }
 /* a status-agnostic card for browsing (no eligibility judgement) */
 function browseCard(b) {
@@ -12516,7 +12599,7 @@ function browseCard(b) {
 /* The first cards appear at once; the rest follow right after, so typing stays quick. */
 const BROWSE_FIRST = 48;
 let browseFill = 0;
-function browseResultsHtml(items = browseFiltered()) {
+function browseResultsHtml(items) {
   if (!items.length) {
     const hint = browseSuggestion();
     return `<div class="browse-empty"><p>${icon("search")} ${t("l2b.empty")}</p>${hint ? `<p>${t("l2b.didYouMean")} <button class="linklike" type="button" data-bsuggest="${attrEscape(hint)}">${reqEscape(hint)}</button></p>` : ""}</div>`;
@@ -12543,8 +12626,7 @@ function browseChip(active, key, label, kind) {
 /* The "aimed at this" notes count within what is currently listed (category, place and search
    applied), so they stay true as the other filters change. Say the true thing rather than
    quietly hiding potentially useful benefits. */
-function browseNotesHtml() {
-  const shown = browseFiltered();
+function browseNotesHtml(shown) {
   const nSpec = browseDis === "all" ? 0 : shown.filter((b) => isDisSpecific(b, browseDis)).length;
   const disLabel = (DISABILITIES.find((d) => d.value === browseDis) || {}).label || "";
   const disNote = browseDis === "all" ? "" : `
@@ -12591,8 +12673,9 @@ function renderBrowse() {
       browseNeed === need, need, t(BROWSE_NEED_LABEL_KEYS[need]), "bneed")))
     .join("");
   const catalog = browsePrograms();
-  const disNote = "", needNote = `<div id="browseNotes">${browseNotesHtml()}</div>`;
-  if (isDesignV2()) return renderBrowseV2({ themeChips, levelChips, disChips, needChips, disNote, needNote, catalog });
+  const items = browseFiltered();
+  const disNote = "", needNote = `<div id="browseNotes">${browseNotesHtml(items)}</div>`;
+  if (isDesignV2()) return renderBrowseV2({ themeChips, levelChips, disChips, needChips, disNote, needNote, catalog, items });
   return `
   <section class="browse">
     <button class="back-link" id="b-back">${icon("arrowLeft")} Home</button>
@@ -12613,16 +12696,16 @@ function renderBrowse() {
     </div>
     ${disNote}
     ${needNote}
-    <div class="browse-count" id="browseCount">${browseFiltered().length} benefit${browseFiltered().length === 1 ? "" : "s"}</div>
-    <div id="browseResults">${browseResultsHtml()}</div>
+    <div class="browse-count" id="browseCount">${items.length} benefit${items.length === 1 ? "" : "s"}</div>
+    <div id="browseResults">${browseResultsHtml(items)}</div>
   </section>`;
 }
 /* Design v2 catalog: filters in a sticky side column with headings, results as a grid of
    compact cards. Same filters, same order, nothing hidden by a disability or need choice. */
 const browseFiltersActive = () => browseTheme !== "all" || browseLevel !== "all" || browseDis !== "all" || browseNeed !== "all" || !!browseQuery.trim();
-function renderBrowseV2({ themeChips, levelChips, disChips, needChips, disNote, needNote, catalog }) {
+function renderBrowseV2({ themeChips, levelChips, disChips, needChips, disNote, needNote, catalog, items }) {
   const group = (key, label, chips) => `<div class="v2-fgroup"><p class="v2-fh" id="v2fh-${key}">${t(key)}</p><div class="browse-chiprow" role="group" aria-labelledby="v2fh-${key}">${chips}</div></div>`;
-  const n = browseFiltered().length;
+  const n = items.length;
   return `
   <section class="browse v2-browse">
     <button class="back-link" id="b-back">${icon("arrowLeft")} ${t("l2b.home")}</button>
@@ -12648,7 +12731,7 @@ function renderBrowseV2({ themeChips, levelChips, disChips, needChips, disNote, 
         ${needNote}
         <div class="v2-browse-bar"><h2 class="browse-count" id="browseCount">${browseCountText(n)}</h2><span class="v2-sortnote">${t("l2.exTop")}</span></div>
         <p class="sr-only" id="browseStatus" role="status"></p>
-        <div id="browseResults">${browseResultsHtml()}</div>
+        <div id="browseResults">${browseResultsHtml(items)}</div>
       </div>
     </div>
   </section>`;
@@ -12668,7 +12751,7 @@ function refreshBrowse() {
   const items = browseFiltered();
   if (results) { results.innerHTML = browseResultsHtml(items); fillBrowse(items); }
   const notes = document.getElementById("browseNotes");
-  if (notes) notes.innerHTML = browseNotesHtml();
+  if (notes) notes.innerHTML = browseNotesHtml(items);
   if (count) {
     const n = items.length;
     count.textContent = browseCountText(n);
@@ -13670,7 +13753,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   try {
   if (!DATA_PACKS && typeof BENEFIT_INDEX !== "undefined") {
     const fallback = document.querySelector("script[data-full-source]")?.getAttribute("data-full-source");
-    await loadDataScript(fallback || `data.js?v=${dataAssetVersion()}`);
+    await loadDataScript(fallback || assetUrl("data.js"));
   }
   await loadState();
   // Restore all records needed by results, saved follow-ups and deep links
@@ -13733,11 +13816,14 @@ document.addEventListener("DOMContentLoaded", async () => {
     if (fix && /^[a-z0-9-]{1,80}$/.test(fix)) pendingFix = fix;
   } catch (_) { /* malformed query strings must never block boot */ }
   if (view === "topic") await ensureTopics().catch(() => {});
-  // A pack that does not load must not stop the site: render() asks again and offers a retry.
+  // A file that does not load must not stop the site: render() asks again and offers a retry.
+  const routeFiles = ensureRouteFiles(view).catch(() => {});
   if (view !== "landing" && view !== "backup") await Promise.all([
     ensurePacks(packsForView()).catch(() => {}),
     settleExtraPacks(missingPacks([answers.province, ...extraPacksForView()])),
   ]);
+  await routeFiles;
+  if (!routeFilesFor(view).length && updatesNotLoaded()) await settleUpdates();
   applyA11y();
   applyStaticI18n();
   wireAccessibility();
@@ -13764,7 +13850,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   if (pendingFix) {
     const id = pendingFix;
     const pack = CATALOGUE_INDEX.find((row) => row[0] === id);
-    Promise.resolve(pack && pack[2] ? ensurePacks([pack[2]]) : null).catch(() => {}).then(() => {
+    Promise.all(pack ? [ensurePacks([pack[2]].filter(Boolean))] : ["orgs-data.js", "grants-data.js"].map(ensureRouteFile)).catch(() => {}).then(() => {
       if (openCorrection(id)) history.replaceState(history.state, "", window.location.pathname);
     });
   }

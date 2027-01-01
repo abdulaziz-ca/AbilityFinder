@@ -190,7 +190,7 @@ async function gotoReadyApp(page) {
   // clear wait rather than a confusing ReferenceError.
   await page.waitForFunction(() => typeof window.evaluateAnswers === "function");
   // The engine probes below need every province, not only the federal set loaded at boot.
-  await page.evaluate(() => typeof ensurePacks === "function" ? ensurePacks(COVERED_PROVINCES) : null);
+  await page.evaluate(() => Promise.all([ensurePacks(COVERED_PROVINCES), ensureRouteFile("grants-data.js")]));
 }
 
 async function evaluateProfile(page, overrides = {}) {

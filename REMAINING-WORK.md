@@ -64,7 +64,7 @@ completeness is not the blocker; the untested accessibility is.
 - No accounts, analytics, remote questionnaire storage, or paid infrastructure.
 - Generated files (`src/**`, `public/guides/**`, `public/sitemap.xml`) are regenerated
   through their scripts, never hand-edited. `gen:context` legitimately writes `src/**`.
-- Bump the browser asset version and regenerate guides whenever `public/app.js` changes.
+- Raise the release number and run `npm run gen:guides` whenever a file under `public/` changes.
 - `FABSOL-RESUME-PROMPT.md` stays untracked and is never committed.
 
 ---

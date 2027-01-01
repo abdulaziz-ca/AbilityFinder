@@ -65,7 +65,7 @@ test("results overview counts match the lists and its tiles jump to their sectio
   await page.evaluate(async () => {
     answers = { ...BLANK(), province: "AB", city: "Calgary", forWho: "self", ageBand: "19to59", ageGroup: "adult", citizenPR: true,
       disabilities: ["physical"], functionalNeeds: ["mobility"], income: "low" };
-    await ensurePacks(["AB"]); setState("results");
+    await ensurePacks(["AB"]); await ensureRouteFiles("results"); setState("results");
   });
   const ready = page.locator(".v2-ov-tile.ok b");
   await expect(ready).toHaveText(String(await page.locator(".benefit.ready").count()));
@@ -83,7 +83,7 @@ test("Your answers waits closed below the programs, and one button opens it", as
   await page.evaluate(async () => {
     answers = { ...BLANK(), province: "AB", city: "Calgary", forWho: "self", ageBand: "19to59", ageGroup: "adult", citizenPR: true,
       disabilities: ["physical"], functionalNeeds: ["medicalTravel", "communication"], income: "low" };
-    await ensurePacks(["AB"]); setState("results");
+    await ensurePacks(["AB"]); await ensureRouteFiles("results"); setState("results");
   });
   const list = page.locator("#yourAnswers");
   await expect(list).not.toHaveAttribute("open", "");
@@ -121,7 +121,7 @@ test("every colour-coded label and home block is readable in both themes, with a
     // One of each label, on both backgrounds they appear on.
     await page.evaluate(async () => {
       answers = { ...BLANK(), province: "AB", city: "Edmonton", forWho: "self", ageBand: "19to59", ageGroup: "adult", citizenPR: true, dtc: "yes", disabilities: ["adhd"], income: "low" };
-      await ensurePacks(["AB"]); setState("results");
+      await ensurePacks(["AB"]); await ensureRouteFiles("results"); setState("results");
       const kinds = [...PROGRAM_TYPES.map((x) => `program-kind ${x.key}`), "program-kind charity", "tag lvl lvl-federal", "tag lvl lvl-provincial", "tag lvl lvl-local"];
       document.querySelectorAll(".os-tags").forEach((el) => { el.innerHTML = kinds.map((k) => `<span class="${k}">Label</span>`).join(""); });
       document.querySelector(".benefit .top").innerHTML += kinds.map((k) => `<span class="${k}">Label</span>`).join("");
@@ -135,7 +135,7 @@ test("Other programs groups programs by situation and each one opens its guide",
   await page.evaluate(async () => {
     answers = { ...BLANK(), province: "AB", city: "Edmonton", forWho: "self", ageBand: "19to59", ageGroup: "adult", citizenPR: true, dtc: "yes", disabilities: ["adhd"], income: "low",
       functionalNeeds: ["none"], circumstances: ["none"], receives: ["none"], situation: ["none"], disabilityVerified: "yes" };
-    await ensurePacks(["AB"]); setState("results");
+    await ensurePacks(["AB"]); await ensureRouteFiles("results"); setState("results");
   });
   const section = page.locator(".result-group-other"), cards = section.locator(".os-card");
   const heads = await cards.locator("h3").allTextContents();

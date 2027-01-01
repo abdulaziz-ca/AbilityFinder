@@ -16,6 +16,7 @@ const helpToday = require("../public/helpToday.js");
 const sharePack = require("../public/sharePack.js");
 const sitePages = require("../public/sitePages.js");
 const freeHelp = require("../public/freeHelp.js");
+const { assetRef } = require("./lib/assets");
 // The build day comes from the changelog, not the clock, so the same sources give
 // the same files on any day. The visitor's browser refreshes each status badge.
 const buildDay = vm.runInNewContext(
@@ -24,7 +25,6 @@ const buildDay = vm.runInNewContext(
 
 const ROOT = path.join(__dirname, "..");
 const DATA = path.join(ROOT, "public", "data.js");
-const INDEX = path.join(ROOT, "public", "index.html");
 const APP = path.join(ROOT, "public", "app.js");
 const OUT_DIR = path.join(ROOT, "public", "guides");
 const SITEMAP = path.join(ROOT, "public", "sitemap.xml");
@@ -171,15 +171,14 @@ console.log(
   `BC_ENABLED=${bcEnabled} ON_ENABLED=${onEnabled} SK_ENABLED=${skEnabled} MB_ENABLED=${mbEnabled} NB_ENABLED=${nbEnabled} NS_ENABLED=${nsEnabled} PE_ENABLED=${peEnabled} NL_ENABLED=${nlEnabled} QC_ENABLED=${qcEnabled} — excluded ${allBenefits.length - benefits.length} dark-province entries; generating ${benefits.length} entries.`
 );
 
-const indexHtml = fs.readFileSync(INDEX, "utf8");
-const styleMatch = /<link\s+rel="stylesheet"\s+href="([^"]*styles\.css(?:\?v=[^"]+)?)"\s*\/>/.exec(indexHtml);
-if (!styleMatch) {
-  console.error("gen:guides — could not find the styles.css link in public/index.html");
-  process.exit(1);
-}
-const styleHref = styleMatch[1].replace(/^\/?/, "/");
-// Same ?v=N as the stylesheet, so every guide asset moves with one bump.
-const assetQuery = (/\?v=[^"]+$/.exec(styleHref) || [""])[0];
+// Each file carries the hash of its own bytes, so a page only changes with the files it uses.
+const asset = (name) => `/${assetRef(name)}`;
+// Tools guide-prefs.js adds to a topic page, listed on its tag with their versions.
+const GUIDE_TOOLS = { "data-moving-tool": ["moving.js"], "data-helping-tool": ["helping.js"], "data-reasons-tool": ["appeals.js", "reasons.js"] };
+const withTools = (html) => {
+  const tools = Object.entries(GUIDE_TOOLS).flatMap(([mark, files]) => html.includes(mark) ? files : []);
+  return tools.length ? html.replace(/(<script src="\/guide-prefs\.js[^"]*")/, `$1 data-tools="${tools.map(asset).join(" ")}"`) : html;
+};
 // Short scope label for the header tag, e.g. "Alberta + BC + Ontario".
 // Same short form as the app header (_SCOPE_ABBR): ten full province names overflow the nav.
 // The guides say "Canada" like the app header; the province list crowded the bar (owner, 2026-10-21).
@@ -351,15 +350,15 @@ function head({ title, desc, canonical, name, lang = "en", papers = false, alter
     <meta property="og:image:alt" content="${esc(image.alt)}" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:image" content="${SITE}/${image.file}" />
-    <link rel="icon" href="/favicon.svg${esc(assetQuery)}" type="image/svg+xml" />
+    <link rel="icon" href="${asset("favicon.svg")}" type="image/svg+xml" />
     <script type="application/ld+json">${breadcrumbJson(name, canonical, lang)}</script>
-    <link rel="stylesheet" href="${esc(styleHref)}" />${share ? `
-    <link rel="stylesheet" href="/share.css${esc(assetQuery)}" />
-    <script defer src="/pageTools.js${esc(assetQuery)}"></script>` : ""}
-    <script src="/dbManager.js${esc(assetQuery)}"></script>${papers ? `
-    <script defer src="/stateManager.js${esc(assetQuery)}"></script>` : ""}
-    <script defer src="/programStatus.js${esc(assetQuery)}"></script>
-    <script src="/guide-prefs.js${esc(assetQuery)}"></script>
+    <link rel="stylesheet" href="${asset("styles.css")}" />${share ? `
+    <link rel="stylesheet" href="${asset("share.css")}" />
+    <script defer src="${asset("pageTools.js")}"></script>` : ""}
+    <script src="${asset("dbManager.js")}"></script>${papers ? `
+    <script defer src="${asset("stateManager.js")}"></script>` : ""}
+    <script defer src="${asset("programStatus.js")}"></script>
+    <script src="${asset("guide-prefs.js")}"></script>
     <script defer src="/analytics.js"></script>
   </head>`;
 }
@@ -746,7 +745,7 @@ function writeGuides() {
     fs.writeFileSync(path.join(OUT_DIR, `${slugify(b.id)}.html`), cleanGeneratedWhitespace(benefitPage(b)));
   }
   for (const topic of TOPICS) {
-    fs.writeFileSync(path.join(OUT_DIR, `${topic.id}.html`), cleanGeneratedWhitespace(topicPage(topic)));
+    fs.writeFileSync(path.join(OUT_DIR, `${topic.id}.html`), withTools(cleanGeneratedWhitespace(topicPage(topic))));
   }
   fs.writeFileSync(path.join(OUT_DIR, "index.html"), cleanGeneratedWhitespace(guideIndex));
   for (const entry of SITE_PAGES) {

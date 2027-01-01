@@ -132,7 +132,7 @@ test("the topic page and the static page carry the same guide", () => {
   }
   const order = ["data-moving-tool", "topic-start", "topic-federal", "topic-ab", "topic-nl", "topic-unclear"].map(x => page.indexOf(x));
   assert.ok(order.every((at, i) => at > (order[i - 1] ?? -1)), order.join());
-  assert.match(fs.readFileSync("public/guide-prefs.js", "utf8"), /own\.replace\("guide-prefs\.js", "moving\.js"\)/);
+  assert.match(fs.readFileSync("public/guide-prefs.js", "utf8"), /guideToolSrc\("moving\.js"\)/);
   assert.doesNotMatch(text(html), BANNED);
 });
 

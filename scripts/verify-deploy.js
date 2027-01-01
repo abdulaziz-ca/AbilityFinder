@@ -22,6 +22,7 @@
  */
 const fs = require("fs");
 const path = require("path");
+const { assetHash, assetRef, assetRefs, releaseOf } = require("./lib/assets");
 
 const ROOT = path.join(__dirname, "..");
 const DEFAULT_ORIGIN = "https://abilityfinder.ca";
@@ -152,41 +153,28 @@ function record(ok, name, detail) {
 }
 
 /**
- * Every `?v=N` marker in a document, deduplicated. NOT just styles.css: index.html carries
- * 14 distinct versioned assets (app.js, data.js, i18n.js, the fonts, the icons, …) and each
- * is fetched independently by the browser. Checking one of them was a real hole — a deploy
- * that shipped styles.css?v=112 while app.js stayed at ?v=111 would have been reported
- * healthy, which is exactly the stale-asset release this check exists to catch.
+ * Every "name?v=hash" a document names, in tags and in index.html's list for app.js, sorted.
+ * The whole set is compared, not one file and not only the files found: a deploy that shipped
+ * a new styles.css beside an old app.js, or a page that lost a script tag, is exactly the
+ * release this check exists to catch.
  */
-function versionMarkers(html) {
-  const all = [...html.matchAll(/\?v=(\d+)/g)].map((match) => match[1]);
-  return { all, distinct: [...new Set(all)] };
-}
+const versionedRefs = (html) => assetRefs(html).map(([name, version]) => `${name}?v=${version}`).sort();
+const difference = (expected, live) => [
+  ...expected.filter((ref) => !live.includes(ref)).map((ref) => `MISSING ${ref}`),
+  ...live.filter((ref) => !expected.includes(ref)).map((ref) => `UNEXPECTED ${ref}`),
+];
+const readPublic = (...parts) => fs.readFileSync(path.join(ROOT, "public", ...parts), "utf8");
 
-/**
- * The versioned asset PATHS a document references, e.g. "app.js", "fonts/inter-latin.woff2".
- * Needed because checking only that every marker found has the right value says nothing
- * about markers that are missing: a live homepage serving one correct `?v=112` and having
- * dropped the other thirteen script and font tags passed the old predicate. Completeness is
- * the property that matters — a release that loses app.js is exactly the failure this
- * script exists to catch.
- */
-function versionedAssets(html) {
-  return [...html.matchAll(/([A-Za-z0-9._/-]+)\?v=\d+/g)].map((m) => m[1].replace(/^\.?\//, "")).sort();
-}
-
-/** The committed asset version. Everything live is compared against this, never guessed. */
-function committedVersion() {
-  const index = fs.readFileSync(path.join(ROOT, "public", "index.html"), "utf8");
-  const { distinct } = versionMarkers(index);
-  if (distinct.length === 0) throw new Error("could not read any ?v=N marker from public/index.html");
-  if (distinct.length > 1) {
-    throw new Error(
-      `public/index.html is internally inconsistent: it carries ?v=${distinct.join(", ?v=")}. ` +
-        "Bump every browser-loaded asset together."
-    );
+/** The committed release number. Everything live is compared against this tree, never guessed. */
+function committedRelease() {
+  const index = readPublic("index.html");
+  const release = releaseOf(index);
+  if (!release) throw new Error("could not read <meta name=\"release\"> from public/index.html");
+  const stale = assetRefs(index).filter(([name, version]) => version !== assetHash(name));
+  if (!versionedRefs(index).length || stale.length) {
+    throw new Error(`public/index.html does not carry the hash of ${stale.map(([name]) => name).join(", ") || "any file"}. Run npm run gen:guides.`);
   }
-  return distinct[0];
+  return release;
 }
 
 /**
@@ -268,21 +256,18 @@ function sitemapGuideSlugs(xml) {
 }
 
 /**
- * Step 2, local half: every guide carries the committed version.
+ * Step 2, local half: every guide carries the hash of each file it uses.
  * A guide left behind means gen:guides was not run or not committed.
  */
-function checkGuidesLocal(version) {
+function checkGuidesLocal() {
   // returns the guide slugs when the local set is trustworthy, so the live sweep can use them
   const dir = path.join(ROOT, "public", "guides");
   const guides = fs.readdirSync(dir).filter((name) => name.endsWith(".html"));
-  // WHY not `.includes(`?v=${version}`)`: that substring matches `?v=1120` when the
-  // version is 112, so a guide a full release behind would read as current. Extract the
-  // markers and compare values exactly.
   const stale = guides.filter((name) => {
-    const { all, distinct } = versionMarkers(fs.readFileSync(path.join(dir, name), "utf8"));
-    return all.length === 0 || distinct.some((value) => value !== version);
+    const refs = assetRefs(readPublic("guides", name));
+    return refs.length === 0 || refs.some(([asset, version]) => version !== assetHash(asset));
   });
-  // An empty directory would otherwise report "all 0 guides carry ?v=N" and pass — true but
+  // An empty directory would otherwise report "all 0 guides are current" and pass — true but
   // vacuous, and the same silent-pass shape the data-procedure guard was just fixed for.
   // Compare the directory against the sitemap manifest, not merely "is it non-empty".
   const sitemapPath = path.join(ROOT, "public", "sitemap.xml");
@@ -303,7 +288,7 @@ function checkGuidesLocal(version) {
   if (declared.length === 0 || absent.length || unexpected.length) return null;
   record(
     stale.length === 0,
-    `all ${guides.length} local guides carry ?v=${version}`,
+    `all ${guides.length} local guides carry the hash of every file they use`,
     stale.length === 0 ? "0 stale" : `stale: ${stale.slice(0, 10).join(", ")}${stale.length > 10 ? " …" : ""}`
   );
   return stale.length === 0 ? declared : null;
@@ -315,40 +300,26 @@ function checkGuidesLocal(version) {
  * Worker-only deploy, which correctly moves nothing. Asserting a move would report a false
  * failure on every docs deploy — the exact trap DEPLOY.md step 2 warns about.
  */
-async function checkLiveVersion(origin, guide, version) {
+async function checkLiveVersion(origin, guide, release) {
   // Expected asset references come from the COMMITTED documents, so "the live page is
   // missing an asset it should have" is detectable rather than invisible.
-  const guideFile = path.join(ROOT, "public", "guides", `${guide}.html`);
-  const expected = {
-    "/": versionedAssets(fs.readFileSync(path.join(ROOT, "public", "index.html"), "utf8")),
-    [`/guides/${guide}`]: fs.existsSync(guideFile) ? versionedAssets(fs.readFileSync(guideFile, "utf8")) : [],
-  };
-  for (const [label, url] of [
-    ["/", `${origin}/`],
-    [`/guides/${guide}`, `${origin}/guides/${guide}`],
-  ]) {
-    const response = await get(url);
-    const { all, distinct } = versionMarkers(response.body);
-    const wrong = distinct.filter((value) => value !== version);
-    const liveAssets = versionedAssets(response.body);
-    const expectedAssets = expected[label] || [];
-    const missing = expectedAssets.filter((a) => !liveAssets.includes(a));
-    const extra = liveAssets.filter((a) => !expectedAssets.includes(a));
+  for (const [label, file] of [["/", ["index.html"]], [`/guides/${guide}`, ["guides", `${guide}.html`]]]) {
+    const expected = fs.existsSync(path.join(ROOT, "public", ...file)) ? versionedRefs(readPublic(...file)) : [];
+    const response = await get(`${origin}${label}`);
+    const wrong = difference(expected, versionedRefs(response.body));
+    const live = releaseOf(response.body);
+    if (label === "/" && live !== release) wrong.unshift(`release ${live || "none"}`);
     record(
-      response.status === 200 && all.length > 0 && wrong.length === 0 && missing.length === 0 && extra.length === 0,
-      `live ${label} serves ?v=${version} on all ${expectedAssets.length} committed versioned asset(s)`,
-      `HTTP ${response.status}, ${response.body.length} chars, ${all.length} reference(s), distinct versions: ` +
-        `${distinct.join(", ") || "none"}` +
-        (wrong.length ? ` — STALE: ?v=${wrong.join(", ?v=")}` : "") +
-        (missing.length ? ` — MISSING: ${missing.join(", ")}` : "") +
-        (extra.length ? ` — UNEXPECTED: ${extra.join(", ")}` : "")
+      response.status === 200 && expected.length > 0 && wrong.length === 0,
+      `live ${label} serves ${label === "/" ? `release ${release} and ` : ""}all ${expected.length} committed versioned asset(s)`,
+      `HTTP ${response.status}, ${response.body.length} chars${wrong.length ? `. ${wrong.join(", ")}` : ", every version matches"}`
     );
   }
 }
 
 /** Step 3: the changed content itself, not just the version string. */
-async function checkContent(origin, asset, version, present, absent) {
-  const url = `${origin}/${asset}?v=${version}`;
+async function checkContent(origin, asset, present, absent) {
+  const url = `${origin}/${assetRef(asset)}`;
   const response = await get(url);
   record(response.status === 200, `live ${asset} fetched`, `HTTP ${response.status}, ${response.body.length} chars`);
   if (response.status !== 200) return;
@@ -363,7 +334,7 @@ async function checkContent(origin, asset, version, present, absent) {
 }
 
 /**
- * Every generated guide is actually served, at the committed version.
+ * Every generated guide is actually served, with the committed version of each file.
  *
  * WHY all of them and not a sample: the local manifest check proves the 102 guides exist in
  * the repository, which says nothing about what the deploy uploaded. Checking one guide
@@ -373,22 +344,21 @@ async function checkContent(origin, asset, version, present, absent) {
  * sample. 102 requests at concurrency 8 costs a couple of seconds on a check that runs once
  * per release.
  */
-async function checkAllGuidesLive(origin, version, slugs) {
+async function checkAllGuidesLive(origin, slugs) {
   const failures = [];
   const queue = [...slugs];
   const worker = async () => {
     for (let slug = queue.pop(); slug !== undefined; slug = queue.pop()) {
       try {
         const response = await get(`${origin}/guides/${slug}`);
-        const { all, distinct } = versionMarkers(response.body);
+        const wrong = difference(versionedRefs(readPublic("guides", `${slug}.html`)), versionedRefs(response.body));
         // WHY a redirect fails here: /guides/<slug> serves 200 directly (only the .html
         // form 307s). A guide that redirects has been removed or renamed, and following it
         // to a 200 landing page with correct markers would record the missing guide as
         // served — the site root satisfies every other condition in this predicate.
         if (response.redirected) failures.push(`${slug}: redirected to ${response.finalUrl}`);
         else if (response.status !== 200) failures.push(`${slug}: HTTP ${response.status}`);
-        else if (all.length === 0) failures.push(`${slug}: no ?v marker`);
-        else if (distinct.some((value) => value !== version)) failures.push(`${slug}: ?v=${distinct.join(",")}`);
+        else if (wrong.length) failures.push(`${slug}: ${wrong.slice(0, 2).join(", ")}`);
       } catch (error) {
         failures.push(`${slug}: ${String((error && error.message) || error).slice(0, 60)}`);
       }
@@ -397,7 +367,7 @@ async function checkAllGuidesLive(origin, version, slugs) {
   await Promise.all(Array.from({ length: Math.min(8, slugs.length) }, worker));
   record(
     failures.length === 0,
-    `all ${slugs.length} guides served live at ?v=${version}`,
+    `all ${slugs.length} guides served live with current files`,
     failures.length === 0
       ? `${slugs.length} fetched, all 200 and current`
       : `${failures.length} bad: ${failures.slice(0, 6).join("; ")}${failures.length > 6 ? ` (+${failures.length - 6})` : ""}`
@@ -568,17 +538,17 @@ async function checkHeaders(origin) {
 
 async function main() {
   const args = parseArgs(process.argv.slice(2));
-  const version = committedVersion();
+  const release = committedRelease();
   const counts = committedLinkCounts();
-  console.log(`Verifying ${args.origin} against the committed tree (?v=${version}).`);
+  console.log(`Verifying ${args.origin} against the committed tree (release ${release}).`);
   console.log("DEPLOY.md covers what this does not: the intended commit, the wizard/reload/");
   console.log("IndexedDB journey, privacy, keyboard/theme/print/mobile, and reading a");
   console.log("disagreement as propagation before calling it a failure.\n");
 
-  const guideSlugs = checkGuidesLocal(version);
-  await checkLiveVersion(args.origin, args.guide, version);
-  if (guideSlugs) await checkAllGuidesLive(args.origin, version, guideSlugs);
-  if (args.asset) await checkContent(args.origin, args.asset, version, args.present, args.absent);
+  const guideSlugs = checkGuidesLocal();
+  await checkLiveVersion(args.origin, args.guide, release);
+  if (guideSlugs) await checkAllGuidesLive(args.origin, guideSlugs);
+  if (args.asset) await checkContent(args.origin, args.asset, args.present, args.absent);
   await checkLinkHealth(args.origin, counts);
   await checkHeaders(args.origin);
 

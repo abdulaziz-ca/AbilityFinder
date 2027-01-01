@@ -73,7 +73,7 @@ test("not sure about citizenship or income never refuses and never matches", asy
 test("programs that cannot be downloaded offer a retry that works", async ({ page }) => {
   await gotoReady(page);
   let offline = true;
-  await page.route(/data-pack-/, (route) => offline ? route.abort() : route.continue());
+  await page.route(/data-browse/, (route) => offline ? route.abort() : route.continue());
   await open(page, "browse");
   await expect(page.locator(".render-error h1")).toHaveText("We could not load the programs");
   offline = false;
@@ -109,7 +109,7 @@ test("every program is listed, and French pages mark English program text", asyn
   await open(page, "browse");
   await expect(page.locator("#browseResults [data-filling]")).toHaveCount(0);
   // The list fills in batches and does not count the community help pointer as a program.
-  await expect(page.locator("#browseResults .browse-card")).toHaveCount(await page.evaluate(() => browseCatalog().filter(b => b.level !== "Your community").length));
+  await expect(page.locator("#browseResults .browse-card")).toHaveCount(await page.evaluate(() => CATALOGUE_INDEX.filter(row => row[1] !== "Your community").length));
   await expect(page.locator('#browseResults [data-id="local-supports"]')).toHaveCount(0);
   await page.locator("#langBtn").click();
   await page.locator("#browseInput").fill("DTC");
@@ -148,7 +148,7 @@ test("the federal student grants are not suggested in Quebec, and are elsewhere"
 test("French results: headings and labels are French, record text is marked English", async ({ page }) => {
   await gotoReady(page);
   await page.locator("#langBtn").click();
-  await page.evaluate(async (a) => { answers = { ...BLANK(), ...a, province: "AB", situation: ["none"] }; await ensurePacks(["AB"]); setState("results"); }, QUEBEC);
+  await page.evaluate(async (a) => { answers = { ...BLANK(), ...a, province: "AB", situation: ["none"] }; await ensurePacks(["AB"]); await ensureRouteFiles("results"); setState("results"); }, QUEBEC);
   const group = page.locator(".result-group-other");
   await expect(group).toBeVisible();
   expect(await page.evaluate(() => [...document.querySelectorAll(".result-group-h, .os-if, .program-kind, .needs-h, .req-count")].filter((el) => el.closest("[lang]").lang !== "fr").map((el) => el.textContent))).toEqual([]);
@@ -188,11 +188,11 @@ test("Did you mean only offers a search that finds something with the filters on
 
 test("a failed download says so and moves focus to the message", async ({ page }) => {
   await gotoReady(page);
-  await page.route("**/data-pack-*.js*", (route) => route.abort());
+  await page.route("**/data-browse.js*", (route) => route.abort());
   await page.evaluate(() => setState("browse"));
   await expect(page.locator(".render-error h1")).toBeFocused();
   await expect(page.locator("#routeLive")).toHaveText(await page.locator(".render-error h1").textContent());
-  await page.unroute("**/data-pack-*.js*");
+  await page.unroute("**/data-browse.js*");
   await page.locator("#reRetry").focus();
   await page.keyboard.press("Enter");
   await expect(page.locator("#app h1").first()).toBeFocused();

@@ -115,7 +115,7 @@ test("results link to the page, and French chrome keeps record text marked as En
   await page.evaluate(async () => {
     answers = { ...BLANK(), province: "AB", city: "Calgary", forWho: "self", ageBand: "19to59", ageGroup: "adult", citizenPR: true,
       disabilities: ["physical"], functionalNeeds: ["none"], income: "low" };
-    await ensurePacks(["AB"]); setState("results");
+    await ensurePacks(["AB"]); await ensureRouteFiles("results"); setState("results");
   });
   await page.locator(".benefit [data-track]").first().selectOption("saved");
   await page.locator("#tsApps").click();
