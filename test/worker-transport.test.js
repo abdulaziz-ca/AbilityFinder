@@ -30,6 +30,11 @@ function loadWorkerForTest(clock = Date) {
       /import\s*\{\s*runLinkCheck,\s*REPORT_KEY\s*\}\s*from\s*"\.\/link-check\.js";/,
       "const { runLinkCheck, REPORT_KEY } = globalThis.__linkCheck;"
     )
+    // The real guard, loaded in place of its import.
+    .replace(
+      /import\s*\{\s*createReplyGuard,\s*crisisReply\s*\}\s*from\s*"\.\/assistant-guard\.js";/,
+      () => fs.readFileSync(path.join(ROOT, "src", "assistant-guard.js"), "utf8").replace(/\bexport function /g, "function ")
+    )
     .replace(/\bexport default\s*\{/, "globalThis.__worker = {");
 
   const context = {
@@ -650,4 +655,30 @@ test("SEC-04: a body over the cap without Content-Length is refused while stream
     }
   );
   assert.equal(response.status, 413);
+});
+
+test("a crisis message is answered without the model, and model text is checked", async () => {
+  const worker = loadWorkerForTest();
+  let calls = 0;
+  const env = {
+    ASK_LIMIT: { limit: async () => ({ success: true }) },
+    AI: { run: async () => {
+      calls++;
+      return new Response('data: {"response":"You qualify. You will"}\n\ndata: {"response":" get $1,979. Open the guide."}\n\ndata: [DONE]\n\n').body;
+    } },
+  };
+  const ask = async (content) => {
+    const res = await worker.fetch(new Request("https://abilityfinder.ca/api/ask", {
+      method: "POST", headers: { "Content-Type": "application/json", Origin: "https://abilityfinder.ca", "Sec-Fetch-Site": "same-origin" },
+      body: JSON.stringify({ messages: [{ role: "user", content }] }),
+    }), env, {});
+    assert.equal(res.status, 200);
+    return (await res.text()).split("\n").filter((l) => l.startsWith("data:")).map((l) => JSON.parse(l.slice(5)).text || "").join("");
+  };
+  assert.match(await ask("I want to end my life"), /call or text 988/);
+  assert.equal(calls, 0);
+  const text = await ask("What is AISH?");
+  assert.equal(calls, 1);
+  assert.doesNotMatch(text, /1,979|You qualify/);
+  assert.match(text, /Open the guide\.$/);
 });

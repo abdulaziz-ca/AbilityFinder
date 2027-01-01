@@ -17,6 +17,7 @@ import {
   PRACTITIONER_FORM_CONTEXT,
 } from "./benefits-context.js";
 import { runLinkCheck, REPORT_KEY } from "./link-check.js";
+import { createReplyGuard, crisisReply } from "./assistant-guard.js";
 
 // Llama 4 Scout: 131k context, current (the llama-3.1 builds are past their
 // 2026-05-30 deprecation). Roughly 60 Neurons per question, so the free
@@ -591,7 +592,7 @@ function recentConversation(messages) {
  * Re-emit it as our own delta/done/error events so the client contract stays
  * stable if the model or provider is ever swapped.
  */
-function toClientStream(aiStream) {
+function toClientStream(aiStream, guard) {
   const reader = aiStream.getReader();
   const decoder = new TextDecoder();
   const encoder = new TextEncoder();
@@ -638,13 +639,16 @@ function toClientStream(aiStream) {
             const t = parsed?.response;
             // Workers AI streams numeric tokens as JSON numbers, including 0.
             if (t !== undefined && t !== null && t !== "") {
-              send("delta", { text: String(t) });
+              const safe = guard.push(String(t));
+              if (safe) send("delta", { text: safe });
             }
           }
 
           if (ended || lengthLimited) {
             // A token cap is a normal completion. The page keeps and announces
             // the partial answer it received, instead of showing an error.
+            const rest = guard.end();
+            if (rest) send("delta", { text: rest });
             send("done", lengthLimited ? { finish_reason: "length" } : {});
             controller.close();
             if (done) reader.releaseLock();
@@ -745,14 +749,25 @@ async function handleAsk(request, env) {
   if (invalid) return invalid;
   const messages = recentConversation(parsed.body.messages);
 
+  // A message about danger or suicide gets a fixed, checked answer. It is never
+  // sent to the model, and it still works when the daily AI allowance is gone.
+  const question = messages[messages.length - 1].content;
+  const urgent = crisisReply(question);
+  if (urgent) {
+    return new Response(`event: delta\ndata: ${JSON.stringify({ text: urgent })}\n\nevent: done\ndata: {}\n\n`, {
+      headers: { "Content-Type": "text/event-stream; charset=utf-8", "Cache-Control": "no-store" },
+    });
+  }
+
+  const system = buildSystemPrompt(messages);
   let clientStream;
   try {
     const aiStream = await env.AI.run(MODEL, {
       stream: true,
       max_tokens: MAX_TOKENS,
-      messages: [{ role: "system", content: buildSystemPrompt(messages) }, ...messages],
+      messages: [{ role: "system", content: system }, ...messages],
     });
-    clientStream = toClientStream(aiStream);
+    clientStream = toClientStream(aiStream, createReplyGuard(question, system));
   } catch (err) {
     // Failed before streaming started, so we can still return a real status.
     const code = aiErrorCode(err);
