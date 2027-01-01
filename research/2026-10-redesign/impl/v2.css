@@ -116,6 +116,30 @@ html.v2 .tt-track { background: var(--panel-2) !important; border-color: var(--h
 /* The round help and display buttons sit at the screen edges. */
 html.v2 .ask-wrap > .ask-panel, html.v2 .a11y-wrap > .a11y-panel { max-width: calc(100vw - 16px); overflow-y: auto; }
 html.v2 .ask-wrap > .ask-panel, html.v2 .a11y-wrap > .a11y-panel { max-height: calc(100dvh - 110px); }
+/* The question box: wide enough to read an answer, and it grows with the conversation. */
+html.v2 .ask-wrap > .ask-panel { width: min(540px, calc(100vw - 40px)); max-height: min(760px, calc(100dvh - 110px)); padding: 24px; gap: 16px; border-radius: 24px; }
+html.v2 .ask-h { font-size: 1.35rem; }
+html.v2 .ask-consent { gap: 14px; font-size: 1rem; }
+html.v2 .ask-consent .ask-dim { font-size: 0.95rem; }
+html.v2 .ask-accept { min-height: 50px; }
+html.v2 .ask-body { gap: 16px; }
+html.v2 .ask-log { min-height: min(300px, 32dvh); gap: 14px; }
+html.v2 .ask-hint, html.v2 .ask-msg { font-size: 1.05rem; }
+html.v2 .ask-msg { padding: 13px 16px; border-radius: 16px; }
+html.v2 .ask-form { gap: 12px; }
+html.v2 .ask-form textarea { min-width: 0; min-height: 96px; padding: 14px 16px; border-radius: 16px; font-size: 1.05rem; }
+html.v2 :is(.ask-send, .ask-stop) { min-width: 52px; height: 52px; border-radius: 16px; }
+html.v2 .ask-send .ic { width: 22px; height: 22px; }
+html.v2 .ask-foot { font-size: 0.9rem; color: var(--text-dim); }
+@media (max-width: 460px) {
+  html.v2 .ask-wrap > .ask-panel { width: auto; padding: 18px; }
+}
+@media (max-height: 620px) {
+  html.v2 .ask-wrap > .ask-panel { padding: 14px 18px; gap: 8px; }
+  html.v2 .ask-body { gap: 8px; }
+  html.v2 .ask-log { min-height: 80px; }
+  html.v2 .ask-form textarea { min-height: 52px; height: 52px; padding: 11px 14px; }
+}
 @media (min-height: 481px) { html.v2[data-view="wizard"] .ask-wrap > .ask-panel, html.v2[data-view="wizard"] .a11y-wrap > .a11y-panel { max-height: calc(100dvh - 5rem - 100px); } }
 
 /* ── Cards and surfaces used across views ── */
@@ -1234,6 +1258,9 @@ html.v2 section.legal > .legal-block b, html.v2 section.legal > .legal-block str
 html.v2 section.legal > .legal-block ul { padding-left: 0; list-style: none; display: grid; gap: 8px; }
 html.v2 section.legal > .legal-block ul > li { position: relative; padding-left: 22px; }
 html.v2 section.legal > .legal-block ul > li::before { content: ""; position: absolute; left: 4px; top: 11px; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+/* Lists with a check mark need no dot as well. */
+html.v2 section.legal > .legal-block ul.cred-list > li { padding-left: 0; }
+html.v2 section.legal > .legal-block ul.cred-list > li::before { content: none; }
 html.v2 section.legal .back-link.bottom { margin-top: 32px; }
 /* Impact: numbers as stat tiles */
 html.v2 .impact-metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 4px 0 12px; }
