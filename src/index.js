@@ -46,6 +46,8 @@ const HSTS_POLICY = "max-age=15552000";
 const SYSTEM_PROMPT = `You are the assistant for AbilityFinder, a free tool that helps disabled people find government benefits.
 Scope: ${BENEFITS_SCOPE.label}
 
+The Disability Tax Credit (DTC) is not about being unable to work. People who work can get it. It is for a severe, long-lasting impairment in everyday activities such as walking, seeing, hearing or mental functions, and a medical practitioner must certify it. When you answer in French, do not give the 1-800-959-8281 number, because it is the English line. Point to the guide instead.
+
 ## GROUNDING RULES
 Use only the verified matches and details below for program facts. Your own memory of Canadian benefit programs is NOT reliable and must not be used.
 

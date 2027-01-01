@@ -1077,7 +1077,7 @@ const BENEFIT_META = {
   "ei-sickness": {"difficulty":2,"effort":"Online form: about one hour, plus a medical certificate","wait":"First payment about 28 days after you apply"},
   "ei-caregiving": {"difficulty":2,"effort":"Online form and medical certificate","wait":"First payment about 28 days after you apply"},
   "oas-gis": {"difficulty":1,"effort":"Check your enrolment letter first","wait":"About 14 days online or 120 days by mail"},
-  "veterans-disability": {"difficulty":1,"effort":"Apply online or on paper","wait":"Not stated on the apply page"},
+  "veterans-disability": {"difficulty":3,"effort":"Form, proof of service and medical papers","wait":"Not stated on the apply page"},
   "nihb": {"difficulty":2,"effort":"Show client ID to your provider","wait":"Prior approval wait not stated"},
   "jordans-principle": {"difficulty":3,"effort":"Request form, cost list and support letter","wait":"The program warns of delays"},
   "beaumont-recreation-inclusion-subsidy": { difficulty: 1, effort: "Application form", wait: "Not published" },
