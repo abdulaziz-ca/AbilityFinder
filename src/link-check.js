@@ -21,16 +21,9 @@ const REPORT_SCHEMA = 2;
 
 /**
  * wrangler.jsonc schedules this monitor at `0 *\/3 * * *`, so one
- * deterministic batch runs every three hours. With LINKS_PER_RUN fixed at 10,
- * the current catalogue of 180 links occupies 18 batches. Eighteen batches ×
- * 3 hours means a full sweep completes about every 54 hours, or about 2.25
- * days. Reviewing /api/link-health at least weekly guarantees the latest
- * cumulative report is
- * seen at least once every seven days, but it does not review every individual
- * sweep. Anyone who needs per-sweep granularity must review about every 54
- * hours. Looking more often than a sweep mostly re-reads links whose result has
- * not changed, while looking less often can leave a genuinely dead link sitting
- * in published guidance.
+ * deterministic batch runs every three hours. At ten links per run, the
+ * current 750 links take 75 batches, or 225 hours (9 days and 9 hours).
+ * If the list grows, use the report's batch count to find the new sweep time.
  *
  * The report's own `coverage.lastFullSweepAt` is the authority for whether a
  * fresh sweep has landed. Anything counted in `coverage.linksPendingThisSweep`
@@ -152,13 +145,16 @@ export function detectSoftDead(finalUrl, body) {
 }
 
 const isRedirect = (status) => status >= 300 && status < 400;
+const checkRefused = (status) => status === 401 || status === 403 || status === 429;
+const MANUAL_CHECK = "The site refused the automated check. A person needs to check this link.";
 const catalogSignature = () => LINKS.map((link) => link.url).join("\n");
 
 /**
  * A real click uses GET, not HEAD. Using GET therefore removes the old
  * HEAD→GET retry (which could silently double the request count) and is a more
- * faithful health check. For 2xx responses, a bounded body is read to detect
- * soft 404s from the <title> and first <h1> only.
+ * faithful health check. For 2xx responses, the first 200,000 characters
+ * are scanned for soft 404s in the <title> and first <h1>. Fetch reads the
+ * whole body before that slice, so the slice does not bound body read costs.
  *
  * Redirects are followed manually so their request cost is known. A chain that
  * exceeds the cap is *inconclusive*, never called broken: it needs a human
@@ -222,6 +218,19 @@ async function checkOne(link) {
         continue;
       }
 
+      if (checkRefused(res.status)) {
+        return {
+          ...link,
+          status: res.status,
+          ok: false,
+          reachable: true,
+          inconclusive: true,
+          error: MANUAL_CHECK,
+          redirectedTo: redirects.length ? currentUrl : null,
+          ms: Date.now() - started,
+        };
+      }
+
       // SOFT 404: some sites answer 200 while landing on their own "not found"
       // page. Status code alone would incorrectly call that healthy.
       let body = "";
@@ -229,21 +238,6 @@ async function checkOne(link) {
         try { body = (await res.text()).slice(0, 200000); } catch { body = ""; }
       }
       const softDead = detectSoftDead(currentUrl, body);
-
-      // A 403 from a URL a person has confirmed loads in a real browser is the
-      // site gating bots, not a dead link: report it as inconclusive so real
-      // breakage is not buried under the same false alarm every sweep.
-      if (res.status === 403 && Object.prototype.hasOwnProperty.call(BOT_GATED_VERIFIED, link.url)) {
-        return {
-          ...link,
-          status: 403,
-          ok: false,
-          reachable: true,
-          inconclusive: true,
-          error: `Blocks automated checks; loaded in a real browser on ${BOT_GATED_VERIFIED[link.url]}.`,
-          ms: Date.now() - started,
-        };
-      }
 
       return {
         ...link,
@@ -281,17 +275,6 @@ async function checkOne(link) {
     };
   }
 }
-
-/**
- * URLs that answer the monitor with 403 but were opened and read in a real
- * browser on the date given (title and content matched the record). Only an
- * exact URL counts, and only a 403: any other status is reported as usual.
- * Re-check these by hand when you revisit the link-health report.
- */
-const BOT_GATED_VERIFIED = Object.freeze({
-  "https://vancouver.ca/parks-recreation-culture/leisure-access-card.aspx": "2026-10-17",
-  "https://www.variety.bc.ca/grant-qualifications/": "2026-10-17",
-});
 
 /** Small pool — respects the six-connection cap without a dependency. */
 async function pool(items, size, fn) {
@@ -372,7 +355,13 @@ export async function runLinkCheck(env, nowIso) {
   const activeUrls = new Set(LINKS.map((link) => link.url));
   const priorResults = reusable?.links && typeof reusable.links === "object" ? reusable.links : {};
   const links = Object.fromEntries(
-    Object.entries(priorResults).filter(([url]) => activeUrls.has(url))
+    Object.entries(priorResults).filter(([url]) => activeUrls.has(url)).map(([url, result]) => [
+      url,
+      // Reclassify saved refusals now rather than leaving false alarms until the next sweep.
+      checkRefused(result.status)
+        ? reportItem({ ...result, ok: false, reachable: true, softDead: false, inconclusive: true, error: MANUAL_CHECK }, result.checkedAt)
+        : result,
+    ])
   );
   for (const result of results) links[result.url] = reportItem(result, nowIso);
 
@@ -436,7 +425,7 @@ export async function runLinkCheck(env, nowIso) {
     })),
     inconclusive: inconclusive.map((result) => ({
       ...issueItem(result),
-      note: "The monitor could not finish a redirect chain within its safe request budget. Check in a browser.",
+      note: "Check this link by hand in a browser.",
     })),
     redirected: redirected.map(({ url, label, redirectedTo, checkedAt }) => ({
       url,

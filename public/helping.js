@@ -368,7 +368,7 @@
 
   /* The tool's one answer: the province first, then the Canada-wide programs. */
   function resultHtml(code, task, uiLang = "en") {
-    const p = Object.hasOwn(byCode, code) && byCode[code];
+    const p = Object.prototype.hasOwnProperty.call(byCode, code) && byCode[code];
     const known = tasks.find(([id]) => id === task);
     if (!p || !known) return "";
     const part = (title, rows, fr) => {
@@ -456,7 +456,7 @@
       const button = print && html ? '<button class="tool-btn moving-print" type="button" data-helping-print>Print</button>' : "";
       result.innerHTML = button + html;
     };
-    where.value = picked.province || (Object.hasOwn(byCode, province) ? province : "");
+    where.value = picked.province || (Object.prototype.hasOwnProperty.call(byCode, province) ? province : "");
     task.value = picked.task;
     where.addEventListener("change", () => { picked.province = where.value; update(); });
     task.addEventListener("change", () => { picked.task = task.value; update(); });
@@ -467,7 +467,7 @@
     });
     tool.hidden = false;
     update();
-    return { prefill(code) { if (!where.value && Object.hasOwn(byCode, code)) { where.value = code; update(); } } };
+    return { prefill(code) { if (!where.value && Object.prototype.hasOwnProperty.call(byCode, code)) { where.value = code; update(); } } };
   }
 
   // The static page: read the saved province, if any. Nothing is written.

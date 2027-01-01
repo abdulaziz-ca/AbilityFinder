@@ -26,11 +26,13 @@
 
   "observability": { "enabled": true },
 
-  // Phase 5A: batched broken-link check every three hours. One bounded batch
-  // stays safely below the 50 external-subrequest Free-plan cap; src/link-check
-  // rotates through all catalog links and keeps the aggregate report in KV.
-  // This is one of the Free plan's five account-level Cron Triggers. Cron
-  // changes can take up to ~15 min to propagate after a deploy.
+  // Link check: 8 runs/day now, 24 if hourly. One KV read and write per run:
+  // 8/day of each now, 24/day if hourly (Free: 100,000 reads and 1,000 writes/day).
+  // Each run uses at most 40 of 50 external subrequests and 2 of 1,000 internal.
+  // Free cron CPU is 10 ms/run (8 or 24 runs at the cap: 80 or 240 ms/day).
+  // Keep three hours for now: full response bodies are read before slicing, so
+  // CPU use is not bounded by the 200,000-character slice. Check live CPU first.
+  // This uses one of five Free cron triggers. Changes can take 15 min to apply.
   "triggers": { "crons": ["0 */3 * * *"] },
 
   // Stores the latest link-health report. No user data — only our own links.

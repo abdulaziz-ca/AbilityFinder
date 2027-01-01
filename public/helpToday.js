@@ -62,6 +62,8 @@
     nuLine: src("Kamatsiaqtut Nunavut Helpline website", "https://nunavuthelpline.ca/", "Site de la ligne d’aide Kamatsiaqtut du Nunavut"),
     poison: src("Poison centres in Canada", "https://infopoison.ca/centres/", "Centres antipoison au Canada", "https://infopoison.ca/fr/centres-fr/"),
     ab811: src("Alberta: Health Link 811", "https://www.primarycarealberta.ca/page14176.aspx", "Alberta : Health Link 811"),
+    yt811: src("Yukon HealthLine 811", "https://yukon.ca/en/811", "Yukon HealthLine 811 (en anglais)"),
+    ytMoney: src("Yukon social assistance", "https://yukon.ca/en/legal-and-social-supports/supports-adults-and-seniors/apply-social-assistance", "Aide sociale du Yukon (en anglais)"),
     bc811: src("HealthLink BC 8-1-1", "https://www.healthlinkbc.ca/find-care/healthlink-bc-8-1-1-services", "HealthLink BC 8-1-1"),
     sk811: src("Saskatchewan: HealthLine 811", "https://www.saskatchewan.ca/residents/health/accessing-health-care-services/healthline", "Saskatchewan : HealthLine 811"),
     mb811: src("Manitoba: Health Links – Info Santé", "https://misericordia.mb.ca/programs/phcc/health-links-info-sante/", "Manitoba : Health Links – Info Santé", "https://misericordia.mb.ca/programs/centre-provincial-de-communication-en-matiere-de-sante/health-links-info-sante-fr/"),
@@ -149,7 +151,7 @@
         line(FOOD, [call("1-877-330-3213"), text("211"), tty("1-888-340-1001"), tty("1-855-405-7446", "Other TTY number", "Autre numéro ATS"), web("on211")], ALWAYS, ["Official pages list two TTY numbers. If one does not work, try the other.", "Les pages officielles donnent deux numéros ATS. Si l’un ne fonctionne pas, essayez l’autre."]),
       ],
       abuse: [
-        line(["Assaulted Women’s Helpline", "Assaulted Women’s Helpline"], [call("1-866-863-0511"), tty("1-866-863-7868")], ALWAYS, ["Help in many languages.", "Aide en plusieurs langues."]),
+        line(["Assaulted Women’s Helpline", "Assaulted Women’s Helpline"], [call("1-866-863-0511"), tty("1-866-863-7868")], ALWAYS, ["Help in many languages. On a Bell, Rogers, Fido or Telus mobile phone, you can also dial #SAFE (#7233).", "Aide en plusieurs langues. Sur un cellulaire Bell, Rogers, Fido ou Telus, vous pouvez aussi composer le #SAFE (#7233)."]),
         line(["Fem’aide (in French)", "Fem’aide (en français)"], [call("1-877-336-2433"), text("1-877-336-2433"), tty("1-866-860-7082")], ALWAYS),
         line(["Talk4Healing, for Indigenous women", "Talk4Healing, pour les femmes autochtones"], [call("1-855-554-4325"), text("1-855-554-4325")], ALWAYS),
       ],
@@ -212,12 +214,18 @@
     },
     {
       id: "YT", name: ["Yukon", "Yukon"],
-      help: [line(FOOD, [call("2-1-1"), web("n211")], LOCAL_211, ["We could not read the Yukon government’s income page. Ask 2-1-1 for its number.", "Nous n’avons pas pu lire la page du gouvernement du Yukon sur l’aide au revenu. Demandez son numéro au 2-1-1."])],
+      help: [
+        line(["A place to sleep: Whitehorse Emergency Shelter", "Un endroit où dormir : refuge d’urgence de Whitehorse"], [call("867-455-2820")], ["405 Alexander Street, Whitehorse.", "405, rue Alexander, Whitehorse."], NO_HOURS),
+        line(["Social assistance", "Aide sociale"], [call("867-667-5674"), web("ytMoney")], NO_HOURS),
+        line(FOOD, [call("2-1-1"), web("n211")], LOCAL_211),
+      ],
       abuse: [
         line(["VictimLink", "VictimLink"], [call("1-800-563-0808"), text("1-800-563-0808")], ALWAYS),
         line(["Yukon Women’s Transition Home", "Maison de transition pour femmes du Yukon"], [call("867-668-5733"), text("867-668-5733")], ALWAYS, ENGLISH),
       ],
-      health: [line(["Ask your health centre or pharmacist", "Demandez à votre centre de santé ou à un pharmacien"], [], ["We could not read an official page about 8-1-1 in Yukon.", "Nous n’avons pas pu lire de page officielle sur le 8-1-1 au Yukon."])],
+      health: [line(["Yukon HealthLine 811", "Yukon HealthLine 811"], [call("811"), call("1-604-215-4700", "from a satellite phone", "d’un téléphone satellite"), web("yt811")], ALWAYS,
+        ["Registered nurses answer. They can put you in touch with a pharmacist from 5 p.m. to 9 a.m.", "Des infirmières et infirmiers autorisés répondent. Ils peuvent vous mettre en contact avec un pharmacien de 17 h à 9 h."],
+        ["Airtime and long-distance charges may apply.", "Des frais d’appel ou d’interurbain peuvent s’appliquer."])],
     },
     {
       id: "NT", name: ["Northwest Territories", "Territoires du Nord-Ouest"],
@@ -245,11 +253,11 @@
     {
       title: ["Danger right now", "Danger immédiat"],
       parts: [
-        line(["Police, fire or ambulance", "Police, pompiers ou ambulance"], [call("911")]),
         line(["Nunavut has no 9-1-1", "Le Nunavut n’a pas de 9-1-1"], [call("1-867-979-1111", "RCMP emergency line", "ligne d’urgence de la GRC"), web("rcmpNu")],
           ["You can also dial the first three digits of your local RCMP number, then 1111.", "Vous pouvez aussi composer les trois premiers chiffres du numéro local de la GRC, puis 1111."],
           ["Fire and ambulance have their own local numbers. If you are not sure, call the RCMP emergency line.", "Les pompiers et l’ambulance ont leurs propres numéros locaux. En cas de doute, appelez la ligne d’urgence de la GRC."],
           ["Some other remote places may not have full 9-1-1. Ask locally for the police, fire and ambulance numbers before you need them.", "D’autres endroits éloignés n’ont peut-être pas le service 9-1-1 complet. Demandez à l’avance les numéros locaux de la police, des pompiers et de l’ambulance."]),
+        line(["Police, fire or ambulance", "Police, pompiers ou ambulance"], [call("911", "not in Nunavut", "sauf au Nunavut")]),
         line(["Text with 9-1-1, if you are deaf, hard of hearing or cannot speak", "Texto au 9-1-1, si vous êtes une personne sourde, malentendante ou qui ne peut pas parler"], [web("t911"), web("t911where")],
           ["You must sign up with your cell phone company before you need it.", "Il faut vous inscrire à l’avance auprès de votre fournisseur de téléphone cellulaire."],
           ["In an emergency, dial 9-1-1 on that phone. You do not need to speak. The call taker then texts you.", "En cas d’urgence, composez le 9-1-1 sur ce téléphone. Vous n’avez pas à parler. Le centre d’appels vous envoie ensuite un texto."],
@@ -287,6 +295,7 @@
       ],
     },
     {
+      id: "food",
       title: ["No food, no place to sleep or no money today", "Pas de nourriture, d’endroit où dormir ou d’argent aujourd’hui"],
       parts: [
         line(["2-1-1: food banks, shelters and local help", "2-1-1 : banques alimentaires, refuges et aide locale"], [call("2-1-1"), web("n211")],
@@ -303,14 +312,14 @@
         line(["Poison centre", "Centre antipoison"], [call("1-844-764-7669", "1-844-POISON-X"), call("1-800-463-5060", "in Quebec", "au Québec"), web("poison")], ALWAYS,
           ["In Nunavut, call your local health centre.", "Au Nunavut, appelez votre centre de santé local."],
           ["If the person is unconscious, not breathing or having a seizure, call 911. In Nunavut, call your local ambulance number. If you do not know it, call 1-867-979-1111.", "Si la personne est inconsciente, ne respire plus ou fait une crise convulsive, appelez le 911. Au Nunavut, appelez le numéro local de l’ambulance. Si vous ne le connaissez pas, appelez le 1-867-979-1111."]),
-        para("For other health questions, call 8-1-1 to speak with a nurse. Manitoba uses a different number. We could not confirm 8-1-1 in Yukon or Nunavut.", "Pour les autres questions de santé, appelez le 8-1-1 pour parler à une infirmière ou un infirmier. Le Manitoba utilise un autre numéro. Nous n’avons pas pu confirmer le 8-1-1 au Yukon ni au Nunavut."),
+        para("For other health questions, call 8-1-1 to speak with a nurse. Manitoba uses a different number. We could not confirm 8-1-1 in Nunavut.", "Pour les autres questions de santé, appelez le 8-1-1 pour parler à une infirmière ou un infirmier. Le Manitoba utilise un autre numéro. Nous n’avons pas pu confirmer le 8-1-1 au Nunavut."),
         { group: "health", title: ["Health lines by province and territory, with TTY and relay", "Lignes santé par province et territoire, avec ATS et relais"] },
       ],
     },
     {
       title: ["Running out of medicine or supplies", "Bientôt à court de médicaments ou de fournitures"],
       parts: [
-        para("Ask a pharmacist first. Rules differ by province. If no pharmacy is open, call 8-1-1 and ask what to do. In Manitoba, call 1-888-315-9257. In Yukon or Nunavut, call your local health centre.", "Demandez d’abord à un pharmacien. Les règles changent selon la province. Si aucune pharmacie n’est ouverte, appelez le 8-1-1 et demandez quoi faire. Au Manitoba, appelez le 1-888-315-9257. Au Yukon ou au Nunavut, appelez votre centre de santé local."),
+        para("Ask a pharmacist first. Rules differ by province. If no pharmacy is open, call 8-1-1 and ask what to do. In Manitoba, call 1-888-315-9257. In Nunavut, call your local health centre.", "Demandez d’abord à un pharmacien. Les règles changent selon la province. Si aucune pharmacie n’est ouverte, appelez le 8-1-1 et demandez quoi faire. Au Manitoba, appelez le 1-888-315-9257. Au Nunavut, appelez votre centre de santé local."),
         para("The same goes for medical supplies or equipment. If you are in danger without it, call 911. In Nunavut, call your local ambulance number. If you do not know it, call 1-867-979-1111.", "Faites de même pour les fournitures ou l’équipement médical. Si vous êtes en danger sans cela, appelez le 911. Au Nunavut, appelez le numéro local de l’ambulance. Si vous ne le connaissez pas, appelez le 1-867-979-1111."),
         line(["Alberta", "Alberta"], [web("abPharm"), call("1-866-644-5135", "no money for medicine or medical supplies", "pas d’argent pour des médicaments ou des fournitures médicales")],
           ["Pharmacists can prescribe a medicine in an emergency.", "Les pharmaciens peuvent prescrire un médicament en cas d’urgence."]),
@@ -339,7 +348,8 @@
     const more = (title, body) => `<details class="topic-more"><summary>${esc(title)}</summary>${body}</details>`;
     const part = (x) => {
       if (x.para) return `<p>${esc(x.para[at])}</p>`;
-      if (x.provinces) return PROVINCES.map((p) => more(p.name[l], p[x.provinces].map((y) => lineHtml(y, "h3")).join(""))).join("\n");
+      // Keep the rows closed when the food section is the jump target.
+      if (x.provinces) return `<div>${PROVINCES.map((p) => more(p.name[l], p[x.provinces].map((y) => lineHtml(y, "h3")).join(""))).join("\n")}</div>`;
       if (x.group) return more(x.title[at], PROVINCES.map((p) => `<h3 class="topic-sub">${esc(p.name[l])}</h3>${p[x.group].map((y) => lineHtml(y, "h4")).join("")}`).join("\n"));
       return x.title ? lineHtml(x, "h3") : ways(x.links);
     };
@@ -349,7 +359,10 @@
       lede: at
         ? "Des numéros à appeler ou à texter si vous ne pouvez pas attendre. Vous n’avez pas à répondre à des questions d’abord. Vérifiés en décembre 2026."
         : "Numbers to call or text if you cannot wait. No questions to answer first. Checked in December 2026.",
-      blocksHtml: SECTIONS.map((s) => `<div class="legal-block"><h2>${esc(s.title[at])}</h2>${s.parts.map(part).join("\n")}</div>`).join("\n"),
+      blocksHtml: `<p><a class="guide-link" href="#food">${at ? "De la nourriture ou un endroit où dormir ce soir" : "Food or a place to sleep tonight"}</a></p>\n` +
+        SECTIONS.map((s) => s.id
+          ? `<section class="legal-block" id="${s.id}" tabindex="-1" aria-labelledby="${s.id}-title"><h2 id="${s.id}-title">${esc(s.title[at])}</h2>${s.parts.map(part).join("\n")}</section>`
+          : `<div class="legal-block"><h2>${esc(s.title[at])}</h2>${s.parts.map(part).join("\n")}</div>`).join("\n"),
     };
   }
 

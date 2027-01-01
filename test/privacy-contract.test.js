@@ -36,13 +36,25 @@ test("user-facing privacy copy discloses assistant and feedback submissions", ()
   assert.match(archive, /Privacy copy must enumerate both opt-in submissions/i);
 });
 
-test("assistant disclosures describe the full in-memory conversation sent", () => {
+test("assistant disclosures distinguish what goes to the server from what goes to Cloudflare AI", () => {
   const html = source("public/index.html");
   const readme = source("README.md");
   const handoff = source("HANDOFF.md");
 
-  assert.match(privacyPage("en"), /entire current conversation \(up to 20 messages\).*Cloudflare's AI service/);
-  assert.match(privacyPage("fr"), /toute la conversation en cours \(jusqu’à 20 messages\).*service d’IA de Cloudflare/);
+  const { t } = require("../public/i18n.js");
+  for (const [lang, server, ai, daily, notes] of [
+    ["en", /current conversation \(up to 20 messages\) goes to our server/, /only the most recent part \(up to 8,000 characters\) to .*Cloudflare AI/, /small daily limit shared by all visitors/, /DTC\) prep notes stay in this tab/],
+    ["fr", /conversation en cours \(jusqu’à 20 messages\).*notre serveur/, /seulement la partie la plus récente \(jusqu’à 8 000 caractères\) au .*service d’IA de Cloudflare/, /limite quotidienne, partagée entre tous les visiteurs/, /CIPH\) restent dans cet onglet/],
+  ]) {
+    for (const text of [privacyPage(lang), t("ask.consentData", lang)]) {
+      assert.match(text, server, lang);
+      assert.match(text, ai, lang);
+    }
+    assert.match(t("ask.consentLead", lang), daily, lang);
+    assert.match(privacyPage(lang), daily, lang);
+    assert.match(privacyPage(lang), notes, lang);
+    assert.match(privacyPage(lang), /Google Maps/, lang);
+  }
   for (const [name, text] of [["html", html], ["README", readme], ["HANDOFF", handoff]]) {
     assert.match(text, /entire current in-memory conversation.*up to 20 messages/i, name);
   }

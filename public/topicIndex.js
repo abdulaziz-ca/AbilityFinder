@@ -241,10 +241,11 @@
   /* Long guide text. Sentences come back exactly as written (sentences(x).join("") === x), and
      it only splits where it is sure: not after an abbreviation, a single letter or a list number,
      and not inside brackets or a link. */
-  const ABBREVIATION = /(?<![\p{L}\p{N}])(?:\p{L}|(?:\p{L}{1,3}\.)+\p{L}{1,3}|Nos?|Dr|Ste?|Mrs?|Ms|Mt|Jr|Sr|Mme|Prof|Rev|Gov|vs|arts?|etc|approx|apt|ave|blvd|inc|ltd|corp|co|par|al|ex|env|av|boul|tél|sec|ss|pp)\.$/iu;
+  // These are boolean tests: consuming a leading boundary character does not change the result.
+  const ABBREVIATION = /(?:^|[^\p{L}\p{N}])(?:\p{L}|(?:\p{L}{1,3}\.)+\p{L}{1,3}|Nos?|Dr|Ste?|Mrs?|Ms|Mt|Jr|Sr|Mme|Prof|Rev|Gov|vs|arts?|etc|approx|apt|ave|blvd|inc|ltd|corp|co|par|al|ex|env|av|boul|tél|sec|ss|pp)\.$/iu;
   // A sentence with a number or one of these may limit who can get something, or by when.
   // It is never hidden.
-  const LIMIT = /\d|(?<!\p{L})(?:eligib\p{L}*|qualif\p{L}*|residents?|income|cut[- ]?off|need(?:ed|s)?|available (?:to|for)|who|aged?|ages|approv\p{L}*|admissib\p{L}*|résident\p{L}*|revenu\p{L}*|âgée?s?|ans|not|no|never|none|nor|neither|cannot|must|only|except|unless|before|after|within|until|deadlines?|limit(?:s|ed)?|exclud\p{L}*|ineligible|require[sd]?|needs? to|at least|at most|maximum|minimum|under|over|up to|if|expires?|ne|pas|jamais|aucune?|sauf|seulement|uniquement|doit|doivent|devez|avant|après|délais?|jusqu|au moins|au plus|moins de|plus de|limite|exclu\p{L}*|inadmissible|si)(?!\p{L})|n['’]t(?!\p{L})|(?<!\p{L})(?:n['’]|s['’]il)/iu;
+  const LIMIT = /\d|(?:^|[^\p{L}])(?:eligib\p{L}*|qualif\p{L}*|residents?|income|cut[- ]?off|need(?:ed|s)?|available (?:to|for)|who|aged?|ages|approv\p{L}*|admissib\p{L}*|résident\p{L}*|revenu\p{L}*|âgée?s?|ans|not|no|never|none|nor|neither|cannot|must|only|except|unless|before|after|within|until|deadlines?|limit(?:s|ed)?|exclud\p{L}*|ineligible|require[sd]?|needs? to|at least|at most|maximum|minimum|under|over|up to|if|expires?|ne|pas|jamais|aucune?|sauf|seulement|uniquement|doit|doivent|devez|avant|après|délais?|jusqu|au moins|au plus|moins de|plus de|limite|exclu\p{L}*|inadmissible|si)(?!\p{L})|n['’]t(?!\p{L})|(?:^|[^\p{L}])(?:n['’]|s['’]il)/iu;
   const plain = text => String(text).replace(/<[^>]+>/g, "");
   function sentences(text) {
     const out = [], breaks = /[.!?]["”’»)]*\s+(?=["“‘«(]?\s?[\p{Lu}\p{N}$])/gu;

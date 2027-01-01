@@ -427,7 +427,7 @@ test("cancelling the client stream cancels a pending upstream read without loggi
   let pulls = 0;
   const upstream = new ReadableStream({
     pull(controller) {
-      if (++pulls === 1) controller.enqueue(encode('data: {"response":"First"}\n'));
+      if (++pulls === 1) controller.enqueue(encode('data: {"response":"First. "}\n'));
       else {
         started();
         // Leave read() pending until cancellation.
@@ -442,7 +442,7 @@ test("cancelling the client stream cancels a pending upstream read without loggi
   const stream = await ask(worker, async () => upstream);
   const reader = stream.body.getReader();
   const first = await reader.read();
-  assert.equal(new TextDecoder().decode(first.value), frame("delta", { text: "First" }));
+  assert.equal(new TextDecoder().decode(first.value), frame("delta", { text: "First." }));
   const pending = reader.read();
   await reading;
   await reader.cancel("visitor stopped");

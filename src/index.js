@@ -437,9 +437,6 @@ const AI_DAILY_LIMIT = "The assistant has reached its free daily limit. It reset
 const AI_BUSY = "The assistant is busy right now. Please try again shortly.";
 const AI_STREAM_ERROR = "Something went wrong reaching the assistant. Please try again.";
 
-// Cloudflare's own error number, never the message text.
-const aiErrorNumber = error => error?.code ?? error?.error?.code ?? /\b\d{3,4}\b/.exec(String(error?.message ?? error))?.[0] ?? "no number";
-
 function aiErrorCode(error) {
   const details = [error, error?.error, ...(Array.isArray(error?.errors) ? error.errors : [])];
   const text = details.map(item => [item?.code, item?.status, item?.statusCode, item?.name, item?.message ?? item].join(" ")).join(" ");
@@ -586,16 +583,62 @@ function recentConversation(messages) {
   return messages.slice(start).map(({ role, content }) => ({ role, content }));
 }
 
+const CHECK_OFFICIAL = {
+  en: "Check the official program page or the program guide for amounts and rules.",
+  fr: "Consultez la page officielle du programme ou son guide pour les montants et les règles.",
+};
+const EN_SUBJECT = "(?:you|they|he|she|i|(?:the|this|your) (?:person|applicant|application|child|parent|partner|family member|family))";
+const EN_VERDICT = new RegExp(
+  `\\b${EN_SUBJECT}(?: (?:(?:do|does) not |don['’]t |doesn['’]t )?(?:(?:already|definitely) )?qualif(?:y|ies|ied)|(?: (?:are|is|am|were|was|will|won['’]t|aren['’]t|isn['’]t|have|has)|['’](?:re|s|m|ll|ve)) (?:(?:not|now|already|definitely|automatically|be|been|still|going to) )*(?:eligible|approved|receive|get))\\b`, "i"
+);
+const FR_SUBJECT = "(?:vous|tu|il|elle|ils|elles|(?:la|cette) personne|votre (?:enfant|proche|famille|partenaire|demande))";
+const FR_VERDICT = new RegExp(
+  `\\b${FR_SUBJECT} (?:n['’])?(?:(?:êtes|serez|avez été|es|seras|as été|est|sont|sera|seront|a été|ont été|serait|seraient)(?: (?:pas|déjà|bien|maintenant|certainement|automatiquement))* (?:admissibles?|éligibles?|approuvées?|approuvés?|acceptées?|acceptés?)|(?:recevrez|obtiendrez|recevras|obtiendras|recevra|recevront|obtiendra|obtiendront|allez (?:recevoir|obtenir)|va (?:recevoir|obtenir))|(?:remplissez|remplis|remplit|répondez|réponds|répond) (?:aux|les) (?:conditions|critères))(?=$|[^\\p{L}])`, "iu"
+);
+const DOLLAR_AMOUNT = /(?:\$|\b(?:cad|usd)\b)\s*\d|\d[\d\s.,]*\s*(?:\$|(?:cad|usd)\b)|\b(?:\d[\d\s.,]*|one|two|three|four|five|six|seven|eight|nine|ten|hundred|thousand|million|un|une|deux|trois|quatre|cinq|sept|huit|neuf|dix|cent|cents|mille|millions)\s+(?:canadian\s+)?dollars?\b/i;
+
+function guardReply(sentence, language) {
+  // Check plain text too: emphasis and Markdown links can split a claim.
+  const text = sentence.normalize("NFKC").replace(/\[([^\]]+)\]\([^)]*\)/g, "$1")
+    .replace(/[*_`​-‍﻿]/g, "").replace(/\s+/g, " ");
+  const french = FR_VERDICT.exec(text), english = EN_VERDICT.exec(text);
+  // Questions reported as questions are not verdicts. Check each hit, so an
+  // indirect question does not excuse a later claim in the same sentence.
+  const verdict = (pattern) => [...text.matchAll(new RegExp(pattern.source, `${pattern.flags}g`))].some(hit =>
+    !/\b(?:if|whether|si)\s*$/i.test(text.slice(0, hit.index)));
+  if (!DOLLAR_AMOUNT.test(text) && !verdict(EN_VERDICT) && !verdict(FR_VERDICT)) return sentence;
+  const lang = french && !english || !english && /(?:\b(?:vous|votre|montant|dollars? canadiens)\b|\d\s+\$)/i.test(text) ? "fr" : english ? "en" : language;
+  return /^\s*/.exec(sentence)[0] + CHECK_OFFICIAL[lang];
+}
+
 /**
  * Workers AI streams its own SSE (`data: {"response":"..."}` ... `data: [DONE]`).
  * Re-emit it as our own delta/done/error events so the client contract stays
  * stable if the model or provider is ever swapped.
  */
-function toClientStream(aiStream) {
+function toClientStream(aiStream, language = "en") {
   const reader = aiStream.getReader();
   const decoder = new TextDecoder();
   const encoder = new TextEncoder();
   let buffer = "";
+  let sentence = "";
+  const emitSentences = (send, final = false) => {
+    // Look past punctuation before emitting; a period may be part of a number
+    // or an abbreviation split across tokens. Check the tail on normal EOF.
+    const end = /[.!?…]+["'’”»)*_`\]]*(?=\s)/g;
+    let boundary;
+    while ((boundary = end.exec(sentence))) {
+      const part = sentence.slice(0, end.lastIndex);
+      if (/^\s*\d+\.$|(?:\b(?:mr|mrs|ms|dr|mme|m|etc|no)|\b(?:[a-z]\.)+[a-z])\.$/i.test(part)) continue;
+      send("delta", { text: guardReply(part, language) });
+      sentence = sentence.slice(end.lastIndex);
+      end.lastIndex = 0;
+    }
+    if (final && sentence) {
+      send("delta", { text: guardReply(sentence, language) });
+      sentence = "";
+    }
+  };
   let cancelled = false;
   let lengthLimited = false;
 
@@ -638,11 +681,13 @@ function toClientStream(aiStream) {
             const t = parsed?.response;
             // Workers AI streams numeric tokens as JSON numbers, including 0.
             if (t !== undefined && t !== null && t !== "") {
-              send("delta", { text: String(t) });
+              sentence += String(t);
+              emitSentences(send);
             }
           }
 
           if (ended || lengthLimited) {
+            emitSentences(send, true);
             // A token cap is a normal completion. The page keeps and announces
             // the partial answer it received, instead of showing an error.
             send("done", lengthLimited ? { finish_reason: "length" } : {});
@@ -656,7 +701,7 @@ function toClientStream(aiStream) {
         if (cancelled) return;
         // Headers are already sent, so report the error in-band.
         const code = aiErrorCode(err);
-        if (code === "unavailable") console.error("Workers AI request failed:", aiErrorNumber(err));
+        if (code === "unavailable") console.error("Workers AI request failed:", code);
         send("error", { message: code === "daily_limit" ? AI_DAILY_LIMIT : code === "busy" ? AI_BUSY : AI_STREAM_ERROR, code });
         controller.close();
         void cancelUpstream();
@@ -752,11 +797,11 @@ async function handleAsk(request, env) {
       max_tokens: MAX_TOKENS,
       messages: [{ role: "system", content: buildSystemPrompt(messages) }, ...messages],
     });
-    clientStream = toClientStream(aiStream);
+    clientStream = toClientStream(aiStream, parsed.body.lang === "fr" ? "fr" : "en");
   } catch (err) {
     // Failed before streaming started, so we can still return a real status.
     const code = aiErrorCode(err);
-    if (code === "unavailable") console.error("Workers AI call failed:", aiErrorNumber(err));
+    if (code === "unavailable") console.error("Workers AI call failed:", code);
     return errorResponse(code === "daily_limit" ? AI_DAILY_LIMIT : AI_BUSY, 503, code);
   }
 
@@ -769,6 +814,12 @@ async function handleAsk(request, env) {
 }
 
 const MAX_FEEDBACK_CHARS = 4000;
+// Keep in step with validFeedbackEmail in the browser.
+function validFeedbackEmail(email) {
+  if (!email) return true;
+  if (email.length > 200 || email.indexOf("@") > 64) return false;
+  return /^[a-z\d!#$%&'*+/=?^_`{|}~-]+(?:\.[a-z\d!#$%&'*+/=?^_`{|}~-]+)*@[a-z\d](?:[a-z\d-]{0,61}[a-z\d])?(?:\.[a-z\d](?:[a-z\d-]{0,61}[a-z\d])?)+$/i.test(email);
+}
 const FEEDBACK_KINDS = ["Feature request", "Bug or broken link", "Missing benefit", "Correction to a listing", "Something else"];
 
 /**
@@ -810,7 +861,10 @@ async function handleFeedback(request, env) {
   try {
     message = String(body?.message ?? "").trim();
     rawKind = String(body?.kind ?? "").trim();
-    replyTo = String(body?.email ?? "").trim().slice(0, 200);
+    if (body?.email != null && typeof body.email !== "string") {
+      return errorResponse("Enter a valid reply email address or leave it blank.", 400, "invalid_email");
+    }
+    replyTo = (body?.email ?? "").trim();
   } catch {
     return errorResponse("Malformed request.", 400, "bad_request");
   }
@@ -820,12 +874,13 @@ async function handleFeedback(request, env) {
   if (message.length > MAX_FEEDBACK_CHARS) {
     return errorResponse(`Please keep it under ${MAX_FEEDBACK_CHARS} characters.`, 400, "too_long");
   }
-  // Header injection guard: a newline in a header field could forge headers.
-  const safeReply = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(replyTo) ? replyTo : "";
+  if (!validFeedbackEmail(replyTo)) {
+    return errorResponse("Enter a valid reply email address (up to 200 characters) or leave it blank.", 400, "invalid_email");
+  }
 
   const text =
     `Type: ${kind}\n` +
-    `Reply-to: ${safeReply || "(not given)"}\n` +
+    `Reply-to: ${replyTo || "(not given)"}\n` +
     `Sent from: abilityfinder.ca feedback form\n` +
     `\n${message}\n`;
 
@@ -835,7 +890,7 @@ async function handleFeedback(request, env) {
       to: "abeehaconstruction@gmail.com",
       subject: `AbilityFinder feedback — ${kind}`,
       text,
-      ...(safeReply ? { replyTo: safeReply } : {}),
+      ...(replyTo ? { replyTo: replyTo } : {}),
     });
   } catch {
     console.error("Feedback send failed");

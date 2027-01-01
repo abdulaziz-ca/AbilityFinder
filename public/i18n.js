@@ -14,8 +14,8 @@ const I18N = {
     "ask.send": "Send question",
     "ask.stop": "Stop",
     "ask.stopResponse": "Stop response",
-    "ask.consentLead": "Using the assistant sends information over the internet. The feedback form is the other optional submission.",
-    "ask.consentData": "Each time you send, the entire current in-memory conversation (up to 20 messages) goes to Cloudflare's AI service. Your wizard answers, progress, and bookmarks stay on your device.",
+    "ask.consentLead": "The assistant has a small daily limit shared by all visitors. The guides still work when it runs out.",
+    "ask.consentData": "Each time you send, the current conversation (up to 20 messages) goes to our server. We pass only the most recent part (up to 8,000 characters) to Cloudflare AI. Your answers, progress and bookmarks stay on your device.",
     "ask.consentPrivate": "Please do not type your name, address, or any health details you would rather not send.",
     "ask.consentScope": "It can explain government wording, explain what a form wants, and point you to the right guide. It will not tell you whether you qualify, and it will not quote amounts. The guides have the checked numbers.",
     "ask.accept": "I understand. Start",
@@ -767,7 +767,7 @@ const I18N = {
     "v2.f4h": "Help from real people",
     "v2.f4p": "Free organizations that help with forms, appeals and the Disability Tax Credit.",
     "v2.p1b": "One thing to check",
-    "l2.eyebrow": "Canada-wide · federal, provincial and local programs",
+    "l2.eyebrow": "Federal, provincial and selected local programs",
     "l2r.readySub": "Based on what you told us",
     "l2r.almostSub": "One or more things to confirm",
     "l2r.have": "You already get",
@@ -1014,7 +1014,7 @@ const I18N = {
     "l2.catBrowse": "Browse",
     "land.eyebrow": "{scopeBenefits}",
     "land.title": "Answer a few questions. See which disability benefits you may qualify for.",
-    "land.sub": "Government disability supports are scattered across dozens of confusing pages. AbilityFinder asks a few simple questions, sets aside programs your answers rule out, and gives you a cautious list to verify, with plain-language guides and direct official links.",
+    "land.sub": "Answer a few questions to find federal and provincial programs and selected local programs to check. In the territories, we list only Canada-wide programs. Get plain-language guides and links to official pages.",
     "land.find": "Find my benefits",
     "land.how": "See how it works",
     "life.title": "Where are you starting from?",
@@ -1156,7 +1156,8 @@ const I18N = {
     "privacy.technical": "Visits and server logs",
     "privacy.rateLimit": "We briefly use your IP address to limit repeated requests to the assistant and feedback form.",
     "privacy.serverLogs": "The server keeps short technical logs.",
-    "ask.dailyLimit": "The assistant has reached its free daily limit. It resets overnight. The benefit guides all still work.",
+    "ask.dailyLimit": "The assistant has reached its small shared daily limit. The guides still work.",
+    "ask.programGuides": "Program guides",
     "ask.busy": "The assistant is busy right now. Please try again in a few minutes.",
     "ask.tooFast": "You are sending questions too quickly. Please wait a minute, then try again.",
     "ask.tooLong": "This is too long to send. Ask a shorter question, or start a new conversation.",
@@ -1264,6 +1265,13 @@ const I18N = {
     "grp.almostOnly": "More to check",
     "res.acknowledgement": "We did not ask about every requirement. Each program decides if you qualify.",
     "res.nationalOnly": "Canada-wide programs only",
+    "res.territories": "For the territories, these results list only Canada-wide programs. For other help:",
+    "res.indigenousHelp": "Indigenous Disability Canada navigation service",
+    "res.noDtc": "Without Disability Tax Credit approval, start here:",
+    "res.dtcGuide": "Disability Tax Credit guide",
+    "wiz.helpBack": "Back to the question",
+    "wiz.helpMissing": "Help page not found.",
+    "fb.invalidEmail": "Enter a valid email address of up to 200 characters, or leave it blank.",
     "res.notSent": "Nothing has been sent. You apply to each program yourself.",
     "res.title": "Programs based on your answers",
     "res.needMore": "We need more information to narrow this down.",
@@ -1271,7 +1279,7 @@ const I18N = {
     "res.byCategory": "By category",
     "storage.blocked": "This browser is not saving anything. Your answers will be gone if you reload or close this page.",
     "storage.conflict": "Your last change was not saved. AbilityFinder is also open in another tab or window. Reload this page to see what is saved now. Nothing more is saved here until you do.",
-    "storage.resetConflict": "Your saved answers were not cleared, because AbilityFinder is also open in another tab or window. They are still on this device. Reload this page, then choose Start over again.",
+    "storage.resetFailed": "We could not finish clearing your answers. Older saved answers may still be on this device.",
     "storage.reload": "Reload",
     "packs.saved": "We could not load the programs you saved from: {places}. They are still saved on this device.",
     "packs.related": "We could not load some related programs from: {places}.",
@@ -1454,8 +1462,8 @@ const I18N = {
     "ask.send": "Envoyer la question",
     "ask.stop": "Arrêter",
     "ask.stopResponse": "Arrêter la réponse",
-    "ask.consentLead": "Utiliser l’assistant envoie des renseignements par Internet. Le formulaire de commentaires est le seul autre envoi facultatif.",
-    "ask.consentData": "À chaque envoi, toute la conversation en cours gardée en mémoire (jusqu’à 20 messages) est transmise au service d’IA de Cloudflare. Vos réponses au questionnaire, vos progrès et vos favoris restent sur votre appareil.",
+    "ask.consentLead": "L’assistant a une petite limite quotidienne, partagée entre tous les visiteurs. Les guides restent accessibles même quand la limite est atteinte.",
+    "ask.consentData": "À chaque envoi, la conversation en cours (jusqu’à 20 messages) est envoyée à notre serveur. Nous transmettons seulement la partie la plus récente (jusqu’à 8 000 caractères) au service d’IA de Cloudflare. Vos réponses, votre progression et vos favoris restent sur votre appareil.",
     "ask.consentPrivate": "Ne tapez pas votre nom, votre adresse ni les détails sur votre santé que vous préférez ne pas envoyer.",
     "ask.consentScope": "L’assistant peut expliquer les termes du gouvernement et ce qu’un formulaire demande, puis vous diriger vers le bon guide. Il ne vous dira pas si vous êtes admissible et ne citera aucun montant. Les guides donnent les montants vérifiés.",
     "ask.accept": "Je comprends. Démarrer",
@@ -2193,7 +2201,7 @@ const I18N = {
     "v2.f4h": "L’aide de vraies personnes",
     "v2.f4p": "Des organismes gratuits qui aident pour les formulaires, les appels et le crédit d’impôt pour personnes handicapées.",
     "v2.p1b": "Une chose à vérifier",
-    "l2.eyebrow": "Partout au Canada · programmes fédéraux, provinciaux et locaux",
+    "l2.eyebrow": "Programmes fédéraux, provinciaux et certains programmes locaux",
     "l2r.readySub": "Selon ce que vous nous avez dit",
     "l2r.almostSub": "Une ou plusieurs choses à confirmer",
     "l2r.have": "Vous recevez déjà",
@@ -2263,7 +2271,7 @@ const I18N = {
     "track.submittedAria": "Date d’envoi de la demande : {name}",
     "storage.blocked": "Ce navigateur n’enregistre rien. Vos réponses seront perdues si vous rechargez ou fermez cette page.",
     "storage.conflict": "Votre dernier changement n’a pas été enregistré. AbilityFinder est aussi ouvert dans un autre onglet ou une autre fenêtre. Rechargez cette page pour voir ce qui est enregistré maintenant. Rien d’autre n’est enregistré ici d’ici là.",
-    "storage.resetConflict": "Vos réponses enregistrées n’ont pas été effacées, parce qu’AbilityFinder est aussi ouvert dans un autre onglet ou une autre fenêtre. Elles sont toujours sur cet appareil. Rechargez cette page, puis recommencez à zéro.",
+    "storage.resetFailed": "Nous n’avons pas pu finir d’effacer vos réponses. Il se peut que d’anciennes réponses soient encore enregistrées sur cet appareil.",
     "storage.reload": "Recharger",
     "packs.saved": "Impossible de charger les programmes que vous suivez pour : {places}. Ils sont toujours enregistrés sur cet appareil.",
     "packs.related": "Impossible de charger certains programmes liés pour : {places}.",
@@ -2489,7 +2497,7 @@ const I18N = {
     "l2.catBrowse": "Parcourir",
     "land.eyebrow": "{scopeBenefits}",
     "land.title": "Répondez à quelques questions. Voyez les prestations d'invalidité auxquelles vous pourriez être admissible.",
-    "land.sub": "Les mesures de soutien gouvernementales liées au handicap sont éparpillées sur des dizaines de pages déroutantes. AbilityFinder pose quelques questions simples, met de côté les programmes que vos réponses excluent et vous remet une liste prudente à vérifier, avec des guides clairs et des liens officiels.",
+    "land.sub": "Répondez à quelques questions pour trouver des programmes fédéraux, provinciaux et certains programmes locaux à vérifier. Pour les territoires, nous listons seulement les programmes offerts partout au Canada. Consultez les guides et les pages officielles.",
     "land.find": "Trouver mes prestations",
     "land.how": "Voir comment ça marche",
     "life.title": "Quelle est votre situation de départ?",
@@ -2628,7 +2636,8 @@ const I18N = {
     "privacy.technical": "Visites et journaux du serveur",
     "privacy.rateLimit": "Nous utilisons brièvement votre adresse IP pour limiter les envois répétés à l’assistant et au formulaire de commentaires.",
     "privacy.serverLogs": "Le serveur garde de courts journaux techniques.",
-    "ask.dailyLimit": "L’assistant a atteint sa limite gratuite pour la journée. Il sera de nouveau disponible cette nuit. Les guides restent accessibles.",
+    "ask.dailyLimit": "L’assistant a atteint sa petite limite quotidienne, partagée entre tous les visiteurs. Les guides restent accessibles.",
+    "ask.programGuides": "Guides des programmes",
     "ask.busy": "L’assistant est occupé en ce moment. Veuillez réessayer dans quelques minutes.",
     "ask.tooFast": "Vous envoyez des questions trop rapidement. Attendez une minute, puis réessayez.",
     "ask.tooLong": "C’est trop long à envoyer. Posez une question plus courte ou commencez une nouvelle conversation.",
@@ -2734,6 +2743,13 @@ const I18N = {
     "grp.ready": "Correspond à vos réponses",
     "res.acknowledgement": "Nous n’avons pas posé de question sur chaque exigence. Chaque programme décide si vous êtes admissible.",
     "res.nationalOnly": "Programmes pancanadiens seulement",
+    "res.territories": "Pour les territoires, ces résultats présentent seulement les programmes offerts partout au Canada. Pour obtenir d’autre aide :",
+    "res.indigenousHelp": "Service d’accompagnement d’Indigenous Disability Canada",
+    "res.noDtc": "Sans approbation du crédit d’impôt pour personnes handicapées, commencez ici :",
+    "res.dtcGuide": "Guide du crédit d’impôt pour personnes handicapées",
+    "wiz.helpBack": "Retour à la question",
+    "wiz.helpMissing": "Page d’aide introuvable.",
+    "fb.invalidEmail": "Entrez une adresse courriel valide d’au plus 200 caractères ou laissez le champ vide.",
     "res.notSent": "Rien n’a été envoyé. Vous présentez vous-même chaque demande.",
     "grp.almost": "D’autres points à vérifier",
     "grp.almostOnly": "D’autres points à vérifier",
@@ -2885,31 +2901,112 @@ const I18N = {
   },
 };
 
-/* wizard step content translations (English lives in STEPS; FR overrides here) */
+/* Wizard translations. Use full phrases where French grammar changes by person. */
+const wizardPerson = (self, child, family) => () => ({ self, child, family })[answers.forWho] || self;
+const wizardSubject = wizardPerson("vous", "votre enfant", "la personne que vous aidez");
+const wizardTrueFor = () => `Quelles situations s’appliquent à ${wizardSubject()}?`;
+const wizardYesNo = { yes: "Oui", no: "Non", unsure: "Je ne sais pas" };
+const wizardNone = { none: "Aucune de ces réponses", unsure: "Je ne sais pas" };
 const STEP_I18N = {
   fr: {
     forWho: { kicker: "Pour commencer", q: "Pour qui cherchons-nous des prestations ?", help: "Cela adapte tout à la bonne personne.",
       options: { self: "Moi-même", child: "Mon enfant", family: "Un autre membre de la famille" },
       subs: { family: "un partenaire, un parent, un frère, une sœur ou une personne dont vous prenez soin" } },
-    disabilities: { kicker: "Votre handicap", q: "Lesquels s'appliquent ?", help: "Cochez tout ce qui convient — plusieurs choix possibles. C’est privé. Nous ne recevons pas vos réponses.",
-      options: { adhd: "TDAH / attention", autism: "Spectre de l'autisme", learning: "Trouble d'apprentissage", intellectual: "Déficience intellectuelle / développementale", mental: "Santé mentale", physical: "Physique / mobilité", chronic: "Maladie chronique / douleur", vision: "Perte de vision / cécité", hearing: "Perte auditive / surdité", speech: "Parole / communication", braininjury: "Lésion cérébrale", other: "Autre chose / non listé" } },
+    disabilities: { kicker: "Handicap", q: () => `Quels choix s’appliquent à ${wizardSubject()}?`, help: "Cochez tout ce qui s’applique. Nous ne recevons pas vos réponses.",
+      sideNote: ["Vous hésitez?", "Aucun diagnostic n’est nécessaire. Lisez ces conseils."],
+      options: { adhd: "TDAH / attention", autism: "Spectre de l’autisme", learning: "Trouble d’apprentissage", intellectual: "Déficience intellectuelle ou trouble du développement", mental: "Santé mentale", physical: "Handicap physique ou mobilité réduite", chronic: "Maladie chronique ou douleur", vision: "Perte de vision ou cécité", hearing: "Perte auditive ou surdité", speech: "Parole ou communication", braininjury: "Lésion cérébrale", other: "Autre choix non indiqué" },
+      subs: {
+        adhd: "TDAH, avec ou sans hyperactivité",
+        autism: "autisme, TSA, syndrome d’Asperger, trouble envahissant du développement non spécifié",
+        learning: "dyslexie, dyscalculie, dysgraphie, troubles du traitement auditif ou visuel, trouble d’apprentissage non verbal",
+        intellectual: "trisomie 21, syndrome de l’X fragile, trouble du spectre de l’alcoolisation fœtale (TSAF), retard global du développement",
+        mental: "anxiété, dépression, stress post-traumatique, trouble bipolaire, TOC, schizophrénie, troubles alimentaires, dépendance",
+        physical: "sclérose en plaques, paralysie cérébrale, lésion de la moelle épinière, dystrophie musculaire, arthrite, amputation ou différence d’un membre, nanisme, douleurs chroniques au dos ou aux articulations",
+        chronic: "diabète, maladie de Crohn ou colite, fibromyalgie, EM/SFC, COVID longue, cancer, épilepsie, lupus, maladie du cœur, des poumons ou des reins",
+        vision: "cécité, basse vision, dégénérescence maculaire, glaucome, rétinite pigmentaire",
+        hearing: "surdité, perte auditive, acouphènes sévères",
+        speech: "bégaiement, apraxie, aphasie, personne non parlante, utilisation d’une aide à la communication ou de la communication augmentative et alternative (CAA)",
+        braininjury: "AVC, commotion cérébrale, traumatisme craniocérébral, anévrisme, tumeur au cerveau",
+        other: "Choisissez cette option si rien d’autre ne s’applique.",
+      } },
+    disabilityVerified: { kicker: "Documents", q: wizardPerson("Un professionnel qualifié a-t-il noté votre handicap ou vos limitations dans un dossier?", "Un professionnel qualifié a-t-il noté le handicap ou les limitations de votre enfant dans un dossier?", "Un professionnel qualifié a-t-il noté le handicap ou les limitations de la personne que vous aidez dans un dossier?"),
+      help: "Cette réponse ne sert pas à déterminer si la personne a un handicap. Elle indique si la preuve demandée par certains programmes est déjà disponible.",
+      sideNote: ["Vous ne savez pas ce qui compte comme preuve?", "Voyez quels documents chercher et où vérifier."],
+      options: { ...wizardYesNo, yes: "Oui, c’est dans un dossier", no: "Non, pas encore" } },
+    autismDiagnosis: { kicker: "Un détail à vérifier", q: wizardPerson("Avez-vous un diagnostic d’autisme qui respecte les normes d’évaluation de la province?", "Votre enfant a-t-il un diagnostic d’autisme qui respecte les normes d’évaluation de la province?", "La personne que vous aidez a-t-elle un diagnostic d’autisme qui respecte les normes d’évaluation de la province?"),
+      help: "Les programmes actuels de financement pour l’autisme en Colombie-Britannique exigent un diagnostic. Celui-ci ne garantit pas l’accès à d’autres prestations.",
+      sideNote: ["Vous ne savez pas si l’évaluation répond aux critères?", "Voyez quel document chercher."], options: { ...wizardYesNo, no: "Non ou pas encore" } },
+    functionalNeeds: { kicker: "La vie au quotidien", q: wizardTrueFor,
+      help: "Cochez seulement ce qui s’applique. Pour bien des programmes, les besoins au quotidien comptent plus que le diagnostic.",
+      sideNote: ["Vous hésitez entre les choix?", "Lisez des exemples concrets."],
+      options: { ...wizardNone,
+        childHighNeeds: "A des besoins de soutien très grands ou complexes liés à son développement",
+        childThreeAdls: "A besoin d’aide pour au moins 3 activités : manger, s’habiller, aller aux toilettes et se laver",
+        dailyLiving: "A besoin d’une aide importante, de surveillance, d’un appareil ou d’un animal d’assistance au quotidien",
+        transitBarrier: "Ne peut pas prendre le transport en commun régulier sans aide pour certains ou tous les trajets",
+        equipment: "A besoin de matériel ou de fournitures médicales en raison d’un handicap",
+        nutrition: "A besoin d’un régime spécial ou de produits nutritionnels sur ordonnance",
+        medicalTravel: "Doit se déplacer hors de sa collectivité pour recevoir des soins essentiels",
+        communication: "A besoin d’aide pour communiquer, comprendre les autres ou se faire comprendre",
+        memorySafety: "A besoin de rappels ou de surveillance en raison de difficultés de mémoire, de jugement ou de sécurité",
+        sensory: "A besoin de soutien sensoriel ou comportemental pour participer aux activités en toute sécurité",
+        homeAccess: "A besoin de faire adapter son logement pour y accéder ou y vivre en sécurité",
+        careCoordination: "A besoin d’aide pour gérer les médicaments, les rendez-vous, les formulaires ou les services",
+        fatiguePain: "La douleur, la fatigue, les crises ou les symptômes qui varient limitent souvent les activités quotidiennes",
+      } },
     onset: { kicker: "Un peu plus", q: "Cela a-t-il commencé avant l'âge de 18 ans ?", help: "Certains programmes provinciaux (comme le PDD en Alberta) visent les handicaps développementaux apparus dans l'enfance.",
       options: { true: "Oui, dans l'enfance", false: "Non, à l'âge adulte" } },
-    mobilityQ: { kicker: "Un peu plus", q: "Pouvez-vous marcher confortablement environ 50 mètres ?", help: "Cela détermine si une vignette de stationnement accessible s'applique à vous.",
-      options: { true: "Oui, généralement", false: "Non, c'est difficile ou impossible" } },
-    age: { kicker: "À propos de vous", q: "Quel groupe d'âge s'applique ?", help: "L'âge détermine les programmes qui vous sont ouverts.",
-      options: { child: "Moins de 18 ans", adult: "18 à 64 ans", senior: "65 ans ou plus" } },
-    residency: { kicker: "À propos de vous", q: "Dans quelle province vivez-vous ?", help: () => SCOPE_RESIDENCY_HELP_FR,
-      options: { AB: "Alberta", BC: "Colombie-Britannique", ON: "Ontario", SK: "Saskatchewan", MB: "Manitoba", NB: "Nouveau-Brunswick", NS: "Nouvelle-Écosse", PE: "Île-du-Prince-Édouard", NL: "Terre-Neuve-et-Labrador", QC: "Québec", YT: "Yukon", NT: "Territoires du Nord-Ouest", NU: "Nunavut", other: "Une autre province ou un territoire" } },
-    citizen: { kicker: "À propos de vous", q: "Êtes-vous citoyen canadien ou résident permanent ?", help: "La plupart des prestations l'exigent.",
-      options: { true: "Oui", false: "Non / pas encore", unsure: "Je ne sais pas" } },
-    dtc: { kicker: "Programmes fédéraux", q: "Êtes-vous approuvé pour le crédit d'impôt pour personnes handicapées (CIPH) ?", help: "L’approbation au CIPH est requise pour plusieurs programmes fédéraux, mais pas pour toutes les prestations pour personnes handicapées.",
-      options: { yes: "Oui, je suis approuvé", no: "Non, pas encore", unsure: "Je ne sais pas ce que c'est" } },
-    situation: { kicker: "Votre situation", q: "Qu'est-ce qui vous décrit le mieux en ce moment ?", help: "Cochez tout ce qui s'applique — cela débloque des soutiens au travail et aux études.",
-      options: { student: "Aux études postsecondaires", working: "En emploi", looking: "À la recherche d'un emploi ou d'une formation", unableToWork: "Un handicap m'empêche de travailler", none: "Aucune de ces réponses" } },
-    income: { kicker: "Votre ménage", q: "Environ, quel est le revenu de votre ménage ?", help: "Certaines prestations visent les faibles revenus. Une réponse approximative suffit. Par défaut, elle est enregistrée uniquement dans ce navigateur, sur cet appareil. Nous ne l’envoyons nulle part.",
-      options: { low: "Faible revenu", moderate: "Revenu moyen", high: "Revenu plus élevé", unsure: "Je ne sais pas" } },
-    city: { kicker: "Votre communauté", q: "Dans quelle ville ou village vivez-vous ou près de quelle ville ?", help: () => (typeof provinceHasLocalPrograms !== "function" || provinceHasLocalPrograms(answers.province)) ? "Débloque les rabais locaux de transport et de loisirs. Commencez à taper pour trouver la vôtre." : "Nous ne répertorions pas encore de programmes municipaux pour votre province. Votre ville nous aide quand même à vous diriger vers l’aide locale du 2-1-1 et des professionnels à proximité.", placeholder: "Choisissez votre ville ou village…" },
+    mobilityQ: { kicker: "Un peu plus", q: wizardPerson("Pouvez-vous marcher environ 50 mètres sans difficulté?", "Votre enfant peut-il marcher environ 50 mètres sans difficulté?", "La personne que vous aidez peut-elle marcher environ 50 mètres sans difficulté?"),
+      help: "Cette réponse aide à repérer les programmes de vignettes de stationnement adapté. Le programme prend la décision.",
+      options: { true: "Oui, en général", false: "Non, c’est difficile ou impossible" } },
+    age: { kicker: "Âge", q: wizardPerson("Quel âge avez-vous?", "Quel âge a votre enfant?", "Quel âge a la personne que vous aidez?"), help: "Choisissez la bonne tranche d’âge. Les programmes varient selon l’âge.",
+      options: { under6: "Moins de 6 ans", "6to11": "6 à 11 ans", "12to15": "12 à 15 ans", "16to17": "16 à 17 ans", 18: "18 ans", "19to59": "19 à 59 ans", "60to64": "60 à 64 ans", "65plus": "65 ans ou plus" },
+      subs: { under6: "Bébé, tout-petit ou enfant d’âge préscolaire", "6to11": "En général, à l’école primaire", "12to15": "En général, à l’école intermédiaire ou secondaire", "16to17": "École secondaire ou préparation à la vie adulte", 18: "Les prestations pour adultes peuvent commencer et le soutien scolaire peut se poursuivre" } },
+    residency: { kicker: "Lieu de résidence", q: wizardPerson("Où habitez-vous?", "Où habite votre enfant?", "Où habite la personne que vous aidez?"), help: () => SCOPE_RESIDENCY_HELP_FR,
+      options: { AB: () => BC_ENABLED ? "Alberta" : "Oui, en Alberta", BC: "Colombie-Britannique", ON: "Ontario", SK: "Saskatchewan", MB: "Manitoba", NB: "Nouveau-Brunswick", NS: "Nouvelle-Écosse", PE: "Île-du-Prince-Édouard", NL: "Terre-Neuve-et-Labrador", QC: "Québec", YT: "Yukon", NT: "Territoires du Nord-Ouest", NU: "Nunavut", other: "Une autre province ou un territoire" } },
+    msp: { kicker: "Assurance maladie en Colombie-Britannique", q: wizardPerson("Avez-vous une couverture au régime d’assurance maladie de la Colombie-Britannique (MSP)?", "Votre enfant est-il couvert par le régime d’assurance maladie de la Colombie-Britannique (MSP)?", "La personne que vous aidez est-elle couverte par le régime d’assurance maladie de la Colombie-Britannique (MSP)?"),
+      help: "Il faut être inscrit au MSP pour accéder à Fair PharmaCare ou au programme At Home.",
+      sideNote: ["Vous ne savez pas si la couverture est active?", "Voyez comment vérifier la couverture en Colombie-Britannique."], options: wizardYesNo },
+    bcAssistance: { kicker: "Aide en Colombie-Britannique", q: () => `Quel statut d’aide en Colombie-Britannique s’applique à ${wizardSubject()}?`,
+      help: "Certains programmes de santé, de transport ou d’aide au revenu exigent un statut d’aide. Choisissez la réponse la plus proche. Les guides indiquent les exceptions.",
+      sideNote: ["Vous ne savez pas quel statut s’applique?", "Voyez ce que veut dire PWD et où vérifier."],
+      options: { ...wizardNone, pwd: "Statut de personne handicapée (PWD) ou aide aux personnes handicapées", other: "Autre statut reconnu lié à l’aide, aux soins ou à la protection" } },
+    circumstances: { kicker: "Quelques programmes précis", q: wizardTrueFor,
+      help: "Ces réponses servent à repérer les programmes liés au logement, aux véhicules ou à un diplôme récent.",
+      sideNote: ["Vous hésitez au sujet de la propriété ou des dates?", "Voyez ce que chaque choix veut dire."],
+      options: { ...wizardNone, homeowner: "Possède et occupe un logement", vehicleOwner: "Possède ou loue un véhicule, ou en est copropriétaire", recentGraduate: "A obtenu un diplôme d’études postsecondaires dans les 3 dernières années" } },
+    citizen: { kicker: "Statut au Canada", q: wizardPerson("Avez-vous la citoyenneté canadienne ou la résidence permanente?", "Votre enfant a-t-il la citoyenneté canadienne ou la résidence permanente?", "La personne que vous aidez a-t-elle la citoyenneté canadienne ou la résidence permanente?"),
+      help: "La plupart des prestations du gouvernement l’exigent.", options: { true: "Oui", false: "Non ou pas encore", unsure: "Je ne sais pas" } },
+    dtc: { kicker: "Un crédit d’impôt fédéral", q: wizardPerson("Avez-vous reçu l’approbation pour le crédit d’impôt pour personnes handicapées (CIPH)?", "Votre enfant a-t-il reçu l’approbation pour le crédit d’impôt pour personnes handicapées (CIPH)?", "La personne que vous aidez a-t-elle reçu l’approbation pour le crédit d’impôt pour personnes handicapées (CIPH)?"),
+      help: "Plusieurs programmes fédéraux exigent le CIPH, mais pas tous. Sans cette approbation, vous verrez un lien vers le guide du CIPH.",
+      sideNote: ["Vous ne savez pas si le CIPH a été approuvé?", "Voyez comment vérifier rapidement."],
+      options: { yes: "Oui, la demande a été approuvée", no: "Non, pas encore", unsure: "Je ne sais pas ce que c’est" } },
+    receives: { kicker: "Prestations déjà reçues", q: wizardPerson("Recevez-vous déjà l’une de ces prestations?", "Votre enfant reçoit-il déjà l’une de ces prestations?", "La personne que vous aidez reçoit-elle déjà l’une de ces prestations?"),
+      help: "Cette question est facultative. Les prestations déjà reçues figurent dans une section à part. Cela ne change pas les autres résultats.",
+      options: { ...wizardNone,
+        aish: "Revenu assuré pour les personnes gravement handicapées (AISH)", adap: "Programme d’aide aux personnes handicapées de l’Alberta (ADAP)",
+        "bc-disability-assistance-pwd": "Aide aux personnes handicapées de la Colombie-Britannique (PWD)", odsp: "Programme ontarien de soutien aux personnes handicapées (POSPH)",
+        "sk-said": "Revenu assuré pour les personnes handicapées de la Saskatchewan (SAID)",
+        "mb-supports-persons-disabilities": "Soutien du Manitoba pour les personnes handicapées (MSPD)", "mb-eia": "Aide à l’emploi et au revenu (AER)",
+        "nb-social-assistance": "Aide sociale (y compris les prestations prolongées)", "nb-disability-support-program": "Programme de soutien aux personnes ayant un handicap",
+        "ns-income-assistance": "Soutien à l’emploi et aide au revenu (ESIA)", "ns-disability-support-program": "Programme de soutien aux personnes handicapées (Flex ou soutien à la vie autonome)",
+        "pe-social-assistance": "Aide sociale", "pe-accessability-supports": "Soutien à l’accessibilité (y compris le revenu assuré)",
+        "nl-income-support": "Soutien du revenu", "nl-disability-benefit": "Prestation pour personnes handicapées de Terre-Neuve-et-Labrador",
+        "cpp-disability": "Prestation d’invalidité du Régime de pensions du Canada (RPC)",
+      } },
+    situation: { kicker: "Situation actuelle", q: wizardPerson("Qu’est-ce qui décrit le mieux votre situation actuelle?", "Qu’est-ce qui décrit le mieux la situation actuelle de votre enfant?", "Qu’est-ce qui décrit le mieux la situation actuelle de la personne que vous aidez?"),
+      help: "Cochez tout ce qui s’applique pour voir les mesures de soutien au travail et aux études.",
+      options: { childcare: "En service de garde ou à la maternelle",
+        elementary: () => !answers.ageBand ? "À l’école primaire ou intermédiaire" : "À l’école primaire",
+        secondary: () => answers.ageBand === "19to59" ? "A 19 ans et fréquente encore l’école secondaire, jusqu’à la 12e année" : "À l’école intermédiaire ou secondaire",
+        student: "Aux études postsecondaires", working: "En emploi", looking: "À la recherche d’un emploi ou d’une formation",
+        unableToWork: wizardPerson("Un handicap m’empêche de travailler", "Un handicap empêche mon enfant de travailler", "Un handicap empêche la personne que j’aide de travailler"),
+        none: () => !answers.ageBand && answers.ageGroup === "child" ? "Ne fréquente ni l’école ni un service de garde" : ({ under6: "Ne fréquente ni un service de garde ni la maternelle", "6to11": "Ne fréquente pas l’école" })[answers.ageBand] || wizardNone.none,
+      } },
+    income: { kicker: "Votre ménage", q: "Quel est le revenu approximatif de votre ménage?", help: "Certaines prestations visent les faibles revenus. Une réponse approximative suffit. Elle reste dans ce navigateur. Nous ne la recevons pas.",
+      options: { low: "Faible revenu", moderate: "Revenu moyen", high: "Revenu plus élevé", unsure: "Je ne sais pas" },
+      subs: { low: "Moins d’environ 35 000 $", moderate: "D’environ 35 000 $ à 80 000 $", high: "Plus d’environ 80 000 $" } },
+    city: { kicker: "Municipalité", q: wizardPerson("Dans quelle municipalité ou près de quelle municipalité habitez-vous?", "Dans quelle municipalité ou près de quelle municipalité habite votre enfant?", "Dans quelle municipalité ou près de quelle municipalité habite la personne que vous aidez?"), help: () => (typeof provinceHasLocalPrograms !== "function" || provinceHasLocalPrograms(answers.province)) ? "Trouvez les rabais locaux de transport et de loisirs. Commencez à taper le nom de la municipalité." : "Aucun programme municipal n’est encore listé pour cette province. Votre municipalité nous aide à vous diriger vers le 2-1-1 et les professionnels près de chez vous.", placeholder: "Choisissez une municipalité…", options: { "Other / my town isn't listed": "Autre / ma municipalité n’est pas dans la liste" } },
   },
 };
 
@@ -2943,12 +3040,71 @@ function t(key, language = LANG) {
   return String(raw).replace(/\{(scopeBenefits|scopeResidents|scopeResidentsPrep|scopeProgramList|scopeDestination)\}/g, (_, name) => scope[name]);
 }
 
-/* localized step accessor: returns {kicker,q,help,placeholder} */
+/* In-wizard help pages. The links and numbers are the same as in English. */
+const WIZARD_HELP_FR = {
+  disabilities: ["Vous hésitez?", "Aucun diagnostic n’est nécessaire pour répondre", "Ces choix aident à trouver des programmes et des professionnels qui pourraient vous aider.", [
+    ["Il n’y a pas de liste officielle", "Un diagnostic ne suffit pas. Ce qui compte, c’est l’effet du handicap dans la vie de tous les jours. Deux personnes qui ont le même diagnostic peuvent recevoir des décisions différentes."],
+    ["Les choix peuvent changer les résultats", "Certains programmes visent un type de handicap précis. Vos réponses restent sur cet appareil et ne sont pas envoyées à AbilityFinder."],
+    ["Choisissez ce qui correspond le mieux", "Vous pouvez cocher plusieurs choix. Si rien ne correspond, choisissez « Autre choix non indiqué ». Vous pourrez changer votre réponse plus tard."],
+    ["Sans diagnostic", "Pour savoir quels documents il vous faut, lisez le guide du programme. Expliquez à un professionnel de la santé ce qui est difficile et le temps que cela prend."],
+    ["Parler à quelqu’un", "La liste d’aide dans vos résultats donne les coordonnées des organismes de votre région."],
+  ], "Vous pourrez modifier cette réponse dans vos résultats."],
+  documentation: ["Documents", "Qu’est-ce qui compte comme preuve?", "Il s’agit de savoir si un professionnel qualifié a noté le handicap ou ses effets au quotidien.", [
+    ["Quand répondre oui", "Par exemple, si vous avez un rapport d’évaluation, une note au dossier, une lettre ou un formulaire rempli par un professionnel. Vous n’avez rien à téléverser ici."],
+    ["Un plan scolaire ne suffit pas toujours", "Un plan scolaire peut aider, mais certains programmes demandent une preuve d’un professionnel de la santé. Consultez le guide du programme."],
+    ["Où vérifier", "Cherchez un rapport ou une lettre, consultez le portail de la clinique ou demandez à la clinique. En cas de doute, choisissez « Je ne sais pas »."],
+  ], "Cette réponse ne sert pas à décider si la personne a un handicap."],
+  autismAssessment: ["Évaluation de l’autisme en Colombie-Britannique", "Comment vérifier le diagnostic", "Le programme actuel de financement pour l’autisme demande une évaluation et un diagnostic qui respectent les normes de la province.", [
+    ["Cherchez le rapport d’évaluation", "Il faut les documents indiqués par le programme. Un dépistage, une recommandation ou une note de l’école ne remplace pas le rapport."],
+    ["Demandez à la clinique", "La clinique peut vous dire si l’évaluation répond aux normes. Vous pouvez aussi appeler Autism Information Services au <b>1-844-878-4700</b>."],
+    ["Si vous avez un doute", "Choisissez « Je ne sais pas » jusqu’à ce que vous puissiez vérifier."],
+  ], "Lisez la page officielle pour connaître les règles en vigueur."],
+  functionalNeeds: ["La vie au quotidien", "Pensez aux besoins de tous les jours", "Ces choix portent sur les obstacles et l’aide dont la personne a besoin, pas sur son diagnostic.", [
+    ["Pensez à une journée difficile typique", "Même avec des médicaments, du matériel ou des habitudes en place, la personne a-t-elle besoin d’aide ou de surveillance?"],
+    ["Cochez chaque choix qui s’applique", "Pour les soins d’un enfant, comptez seulement les quatre activités indiquées. Pour les déplacements, cochez l’option si la personne ne peut pas prendre le transport en commun régulier sans aide pour certains ou tous les trajets."],
+    ["En cas de doute", "Choisissez « Je ne sais pas » plutôt que de deviner. Consultez les guides pour savoir quoi vérifier."],
+  ], "Le programme décide si ses critères sont remplis."],
+  msp: ["Assurance maladie en Colombie-Britannique", "Comment vérifier la couverture au MSP", "Le MSP est le régime public d’assurance maladie de la province. Avoir déjà fait une demande ne veut pas dire que la couverture est active.", [
+    ["Vérifiez la carte de services de la Colombie-Britannique", "La carte peut indiquer le numéro de santé personnel. Ce numéro reste le même à vie, même si la couverture change."],
+    ["Demandez une confirmation", "Faites une demande de confirmation en ligne ou appelez Health Insurance BC au <b>604-683-7151</b> dans le Lower Mainland ou au <b>1-800-663-7100</b> ailleurs dans la province."],
+    ["Si vous ne pouvez pas vérifier", "Choisissez « Je ne sais pas ». Les résultats indiqueront que la couverture reste à vérifier."],
+  ], "La page officielle explique aussi comment s’inscrire au MSP."],
+  bcAssistance: ["Aide en Colombie-Britannique", "Statut PWD et autres formes d’aide", "La question porte sur un statut accordé par le gouvernement, pas sur le handicap lui-même.", [
+    ["Statut provincial de personne handicapée (PWD)", "Choisissez le premier choix si le ministère a accordé le statut PWD ou si la personne reçoit l’aide provinciale aux personnes handicapées. Le CIPH ne donne pas ce statut."],
+    ["Autres statuts", "Selon le programme, d’autres statuts liés à l’aide au revenu, aux enfants pris en charge, aux soins palliatifs ou à la protection peuvent compter."],
+    ["Où vérifier", "Lisez la lettre du ministère, consultez My Self Serve ou appelez le bureau qui traite le dossier. Si vous hésitez, choisissez « Je ne sais pas »."],
+  ], "Votre réponse ne vous donne pas le statut PWD."],
+  circumstances: ["Programmes de la Colombie-Britannique", "Logement, véhicule et diplôme", "Certains programmes dépendent de ces renseignements précis.", [
+    ["Logement occupé et détenu", "La personne, ou le membre de la famille nommé dans les règles, doit posséder et occuper le logement. Louer un logement ne compte pas."],
+    ["Véhicule", "La personne doit posséder ou louer le véhicule, ou détenir une part reconnue. Être passager ou emprunter le véhicule ne suffit pas."],
+    ["Diplôme des trois dernières années", "Vérifiez la date de fin des études sur le diplôme ou dans le dossier scolaire."],
+  ], "Si rien ne s’applique, choisissez « Aucune de ces réponses ». En cas de doute, choisissez « Je ne sais pas »."],
+  dtc: ["Un crédit d’impôt fédéral", "Comment vérifier l’approbation du CIPH", "Plusieurs programmes demandent le crédit d’impôt pour personnes handicapées (CIPH). Voici où vérifier.", [
+    ["Une demande doit avoir été faite", "L’Agence du revenu du Canada (ARC) doit avoir reçu le <b>formulaire T2201</b> rempli en partie par un professionnel et avoir approuvé la demande."],
+    ["Vérifiez auprès de l’ARC", "Consultez les prestations et crédits dans Mon dossier de l’ARC pour voir les années couvertes. Sans compte, appelez l’ARC au <b>1-800-959-8281</b>."],
+    ["Vérifiez une ancienne déclaration", "Le montant pour personnes handicapées peut figurer dans une déclaration de revenus, y compris celle d’un proche si le montant lui a été transféré."],
+    ["L’approbation peut prendre fin", "Mon dossier de l’ARC indique la dernière année couverte."],
+    ["La demande n’a pas été approuvée?", "Répondez « Non, pas encore » pour voir le guide du CIPH dans vos résultats."],
+  ], "Si vous avez un doute, vous pourrez vérifier et changer votre réponse plus tard."],
+};
+
+function wizardHelpText(topic, english) {
+  const copy = LANG === "fr" && WIZARD_HELP_FR[topic];
+  if (!copy || !english) return english;
+  const [kicker, title, lead, rows, foot] = copy;
+  const blocks = rows.map(([h, p], i) => {
+    const href = /href="([^"]+)"/.exec(english.blocks[i]?.p || "")?.[1];
+    return { h, p: href ? `${p} <a href="${href}" target="_blank" rel="noopener noreferrer">Consultez la page officielle de la Colombie-Britannique (en anglais).</a>` : p };
+  });
+  return { kicker, title, lead, blocks, foot };
+}
+
+/* Localized step accessor. */
 function stepText(step) {
   const o = STEP_I18N[LANG] && STEP_I18N[LANG][step.id];
   // A step's q/help may be a function so it can address the right person —
   // "Can you walk 50m?" vs "Can your child walk 50m?" (see FOR_WHO in app.js).
-  const r = (v) => (typeof v === "function" ? v() : v);
+  const r = resolveStepCopy;
   return {
     kicker: r((o && o.kicker) || step.kicker),
     q: r((o && o.q) || step.q),
@@ -2956,14 +3112,21 @@ function stepText(step) {
     placeholder: r((o && o.placeholder) || step.placeholder),
   };
 }
-/* localized option label for a step option */
+const resolveStepCopy = (value) => typeof value === "function" ? value() : value;
+
+function stepSideNote(step) {
+  return STEP_I18N[LANG]?.[step.id]?.sideNote || [step.sideNote.label, step.sideNote.sub];
+}
+
 function optionText(step, o) {
-  const t = STEP_I18N[LANG] && STEP_I18N[LANG][step.id];
-  if (t && t.options) {
-    const key = typeof o.value === "boolean" ? String(o.value) : o.value;
-    if (t.options[key]) return t.options[key];
-  }
-  return typeof o.label === "function" ? o.label() : o.label;
+  const { value, label } = typeof o === "string" ? { value: o, label: o } : o;
+  const labels = STEP_I18N[LANG]?.[step.id]?.options;
+  return resolveStepCopy(labels && Object.prototype.hasOwnProperty.call(labels, value) ? labels[value] : label);
+}
+
+function optionSubText(step, o) {
+  // These translations take precedence over English text from the catalogue.
+  return STEP_I18N[LANG]?.[step.id]?.subs?.[o.value] || o.sub;
 }
 
 if (typeof module === "object" && module.exports) module.exports = { t };

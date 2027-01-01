@@ -45,6 +45,16 @@ test("the v2 layer is built into styles.css and fully scoped under html.v2", () 
   assert.deepEqual(bad, [], "unscoped selectors would change the old design too");
 });
 
+test("the v2 menu uses legacy breakpoint syntax and viewport and colour fallbacks", () => {
+  const css = read("research/2026-10-redesign/impl/v2.css");
+  assert.doesNotMatch(css, /@media[^{}]*[<>]/);
+  assert.match(css, /@media not all and \(min-width: 760px\)\s*\{\s*html\.v2 \.header-menu-toggle/);
+  assert.match(css, /@media \(min-width: 760px\)\s*\{\s*@media not all and \(min-width: 1200px\)/);
+  assert.match(css, /--v2-height: 100vh;[^]*?@supports \(height: 100dvh\)\s*\{[^{}]*\{[^}]*--v2-height: 100dvh;/);
+  assert.match(css, /\.header-menu-panel\s*\{[^}]*background: var\(--menu-bg, var\(--panel\)\)/);
+  assert.match(css, /@supports \(color: color-mix\(in srgb, black, white\)\)\s*\{[^]*?--menu-bg: color-mix/);
+});
+
 test("motion respects reduced-motion preferences", () => {
   const app = read("public/app.js");
   assert.match(app, /function v2MotionAllowed\(\)[\s\S]*prefers-reduced-motion: reduce[\s\S]*a11y-nomotion/);

@@ -4923,8 +4923,8 @@ const BENEFITS = [
       "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-31285-home-accessibility-expenses.html",
     detail: {
       about:
-        "The Home Accessibility Tax Credit is claimed at line 31285 of your federal return. A qualifying individual can claim up to $20,000 per year in eligible expenses. Where more than one qualifying individual lives in the same dwelling, the total for that dwelling is still $20,000, and where several people are entitled to claim, they can split it. The annual limit was $20,000 for 2022 through 2024, and $10,000 from 2015 through 2021. CRA states that an expense which also qualifies as a medical expense can be claimed both as a medical expense and as a home accessibility expense.",
-      aboutList: { lead: "The Home Accessibility Tax Credit is claimed at line 31285 of your federal return.", items: ["A qualifying individual can claim up to $20,000 per year in eligible expenses.", "Where more than one qualifying individual lives in the same dwelling, the total for that dwelling is still $20,000, and where several people are entitled to claim, they can split it.", "The annual limit was $20,000 for 2022 through 2024, and $10,000 from 2015 through 2021.", "CRA states that an expense which also qualifies as a medical expense can be claimed both as a medical expense and as a home accessibility expense."] },
+        "The Home Accessibility Tax Credit is claimed at line 31285 of your federal return. A qualifying individual can claim up to $20,000 per year in eligible expenses. Where more than one qualifying individual lives in the same dwelling, the total for that dwelling is still $20,000, and where several people are entitled to claim, they can split it. The annual limit was $20,000 for 2022 through 2024, and $10,000 from 2015 through 2021. From the 2026 tax year, an expense claimed as a medical expense cannot also be claimed as a home accessibility expense. For 2025 and earlier, CRA let you claim the same expense both ways.",
+      aboutList: { lead: "The Home Accessibility Tax Credit is claimed at line 31285 of your federal return.", items: ["A qualifying individual can claim up to $20,000 per year in eligible expenses.", "Where more than one qualifying individual lives in the same dwelling, the total for that dwelling is still $20,000, and where several people are entitled to claim, they can split it.", "The annual limit was $20,000 for 2022 through 2024, and $10,000 from 2015 through 2021.", "From the 2026 tax year, an expense claimed as a medical expense cannot also be claimed as a home accessibility expense. For 2025 and earlier, CRA let you claim the same expense both ways."] },
       steps: [
         "Keep every invoice and receipt, showing the vendor, their business address, their GST/HST number where applicable, a description of the work and the address, the amount, and proof of payment",
         "Complete the chart for line 31285 on the Federal Worksheet",
@@ -5217,7 +5217,7 @@ const BENEFITS = [
     name: "Assured Income for the Severely Handicapped (AISH)",
     level: "Alberta",
     category: "Money",
-    amount: "Living allowance up to $1,940 a month in 2026, and up to $1,979 from January 1, 2027, plus health and personal benefits",
+    amount: "Living allowance up to $1,979 a month, plus health and personal benefits",
     summary:
       "Alberta disability income assistance for people whose permanent disability prevents employment.",
     requires: ["aishAge", "ab", "citizenPR", "aishMedical", "aishFinancial"],
@@ -5279,7 +5279,7 @@ const BENEFITS = [
     "name": "Alberta Disability Assistance Program (ADAP)",
     "level": "Alberta",
     "category": "Money",
-    "amount": "Up to $1,740 a month through December 2026 and up to $1,775 from January 1, 2027, plus health, personal and employment benefits",
+    "amount": "Up to $1,775 a month, plus health, personal and employment benefits",
     "summary": "Alberta disability income assistance when a severe disability significantly impedes employment, continuously or episodically, but does not prevent it.",
     "requires": [
       "adapAge",
@@ -17225,9 +17225,9 @@ const BENEFITS = [
     "name": "Taxi Pass Program (Peace River)",
     "level": "Peace River",
     "category": "Transit",
-    "amount": "$100 of taxi passes for $25 in 2026, $35 from January 1, 2027",
+    "amount": "$100 of taxi passes for $35",
     "summary": "Low-income Peace River residents, including people on AISH and seniors, can buy cheaper taxi passes. A book has 20 passes worth $5 each.",
-    "note": "A book costs $25 until December 31, 2026 and $35 from January 1, 2027. You can buy up to 3 books a month, or 4 with a doctor or nurse form for severe medical need. Unbought books do not carry over.",
+    "note": "A book costs $35. You can buy up to 3 books a month, or 4 with a doctor or nurse form for severe medical need. Unbought books do not carry over.",
     "requires": [
       "ab",
       "peaceRiver",

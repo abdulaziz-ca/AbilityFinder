@@ -24,12 +24,13 @@ html.v2 .share-copy .btn, html.v2 .share-actions .btn { justify-self: start; min
 @media print {
   @page { margin: 12mm; }
   /* Only the sheet reaches the paper: hide everything that does not hold it. */
-  html:has(.share-sheet), body:has(.share-sheet) { background: #fff !important; }
-  body:has(.share-sheet) > :not(:has(.share-sheet)),
-  .wrap > :not(:has(.share-sheet)),
-  .legal:has(.share-sheet) > :not(:has(.share-sheet)),
-  .legal-block:has(.share-sheet) > :not(.share-sheet) { display: none !important; }
-  .wrap:has(.share-sheet), .detail:has(.share-sheet), .legal:has(.share-sheet), .legal .legal-block:has(.share-sheet) { display: block !important; width: auto !important; max-width: none !important; margin: 0 !important; padding: 0 !important; border: 0 !important; border-radius: 0 !important; background: none !important; box-shadow: none !important; }
+  html.share-page, .share-page body { background: #fff !important; }
+  .share-page body > :not(.wrap),
+  .share-page .wrap > :not(.site-page),
+  .share-page .site-page > :not(.legal),
+  .share-page .legal > :not(.share-print-block),
+  .share-page .share-print-block > :not(.share-sheet) { display: none !important; }
+  .share-page .wrap, .share-page .site-page, .share-page .legal, .share-page .legal .share-print-block { display: block !important; width: auto !important; max-width: none !important; margin: 0 !important; padding: 0 !important; border: 0 !important; border-radius: 0 !important; background: none !important; box-shadow: none !important; }
   .legal .legal-block .share-pack.share-sheet { max-width: none; margin: 0; padding: 0; border: 0; font-size: 14pt; line-height: 1.32; break-inside: avoid; }
   .share-pack.share-sheet .share-title { font-size: 28pt; }
   .share-pack.share-sheet h4 { font-size: 17pt; }

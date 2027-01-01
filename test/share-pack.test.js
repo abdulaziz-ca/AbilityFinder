@@ -75,6 +75,28 @@ test("the sheet holds everything a person without a phone camera needs", () => {
   }
 });
 
+test("the share template marks the print path without a relational selector", () => {
+  const vm = require("node:vm");
+  const source = read("scripts/gen-guide-pages.js");
+  const sitePage = vm.runInNewContext(source.slice(source.indexOf("function sitePage("), source.indexOf("const skippedIds =")) + "\nsitePage", {
+    GUIDE_LABELS: { en: { html: "en" }, fr: { html: "fr-CA" } },
+    allBenefits: [], ctx: { guideReviewMonth: "2026-12" },
+    PERMANENT: { page: (id, lang) => pack.page(lang), PATHS: { share: pack.PATHS }, NAMES: { share: pack.NAMES } },
+    SITE: pack.ADDRESS,
+    head: () => "", header: () => "", footer: () => "", t: () => "", appLinksInFrench: (html) => html,
+  });
+  const print = read("public/share.css").split("@media print")[1];
+  assert.doesNotMatch(print, /:has\(/);
+  assert.match(print, /\.share-page \.legal > :not\(\.share-print-block\)/);
+  assert.match(print, /\.share-print-block > :not\(\.share-sheet\)/);
+  for (const lang of ["en", "fr"]) {
+    const html = sitePage({ id: "share", lang, path: pack.PATHS[lang] });
+    assert.match(html, /<html lang="[^\"]+" class="share-page">/);
+    assert.equal([...html.matchAll(/class="legal-block share-print-block"/g)].length, 1);
+    assert.match(html, /class="legal-block share-print-block">(?:(?!class="legal-block)[\s\S])*<section class="share-pack share-sheet"/);
+  }
+});
+
 test("print rules keep the sizes that photocopy well", () => {
   const print = read("public/share.css").split("@media print")[1];
   assert.match(print, /\.share-sheet \{[^}]*font-size: 14pt/);

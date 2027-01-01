@@ -609,9 +609,13 @@ function sitePage({ id, lang, path: route }) {
   });
   const other = lang === "en" ? "fr" : "en";
   const name = PERMANENT.NAMES[id][lang];
+  const share = id === "share";
+  const blocks = share
+    ? page.blocks.map(([heading, body, cls]) => `<div class="legal-block${cls ? ` ${cls}` : ""}"><h2>${heading}</h2>${body}</div>`).join("\n")
+    : page.blocksHtml || sitePages.blocksHtml(page);
   const document = `<!DOCTYPE html>
-<html lang="${L.html}">
-${head({ title: `${name} — AbilityFinder`, name, desc: page.lede, canonical: SITE + route, lang, alternates: PERMANENT.PATHS[id], share: id === "share" })}
+<html lang="${L.html}"${share ? ' class="share-page"' : ""}>
+${head({ title: `${name} — AbilityFinder`, name, desc: page.lede, canonical: SITE + route, lang, alternates: PERMANENT.PATHS[id], share })}
   <body>
 ${header(L)}
     <div class="wrap">
@@ -621,7 +625,7 @@ ${header(L)}
           <h1 class="legal-title">${page.title}</h1>
           <p class="legal-lede">${page.lede}</p>
           <p class="site-lang"><a class="guide-link" href="${PERMANENT.PATHS[id][other]}" lang="${other === "fr" ? "fr-CA" : "en"}" hreflang="${other}">${t("site.otherLang", lang)}</a></p>
-${page.blocksHtml || sitePages.blocksHtml(page)}
+${blocks}
         </section>
       </main>
 ${footer(L)}

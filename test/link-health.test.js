@@ -123,24 +123,53 @@ test("generated links monitor a dynamic URL's safe staticUrl exactly once", () =
   assert.equal(skippedDynamic, dynamicWithoutStaticUrl);
 });
 
-test("a 403 from a hand-verified bot-gated URL is inconclusive; any other 403 is still broken", async () => {
-  let source = fs.readFileSync(path.join(ROOT, "src", "link-check.js"), "utf8");
-  source = source
+test("refused checks stay in the report without counting as broken, even after a redirect", async () => {
+  const source = fs.readFileSync(path.join(ROOT, "src", "link-check.js"), "utf8")
     .replace('import { LINKS, SKIPPED_DYNAMIC } from "./links.js";\n', "")
-    .replace(/\bexport function /g, "function ")
-    .replace(/\bexport const /g, "const ")
-    .replace(/\bexport async function /g, "async function ")
-    + "\nglobalThis.checkOne = checkOne;";
+    .replace(/\bexport (function|const|async function) /g, "$1 ")
+    + "\nglobalThis.runLinkCheck = runLinkCheck;";
+  const link = (label) => ({ url: `https://example.org/${label}`, label, kind: "apply" });
+  const links = ["401", "403", "redirect", "404", "200", "old", ...Array.from({ length: 5 }, (_, i) => `pad-${i}`)].map(link);
   const context = {
-    URL, setTimeout, clearTimeout, AbortController, console,
-    fetch: async () => ({ status: 403, ok: false, headers: new Map(), text: async () => "<title>Forbidden</title>" }),
+    URL, setTimeout, clearTimeout, AbortController,
+    LINKS: links, SKIPPED_DYNAMIC: 0,
+    fetch: async (url) => {
+      const path = new URL(url).pathname.slice(1);
+      const status = path === "redirect" ? 302 : path === "404/limited" ? 429 : path === "old" ? 403 : path.startsWith("pad-") ? 200 : Number(path);
+      const headers = new Map(status === 302 ? [["location", "/404/limited"]] : []);
+      return { status, headers, ok: status === 200, text: async () => "<title>Help</title>" };
+    },
   };
   vm.createContext(context);
   vm.runInContext(source, context);
-  const gated = await context.checkOne({ url: "https://vancouver.ca/parks-recreation-culture/leisure-access-card.aspx", label: "x", kind: "apply" });
-  assert.equal(gated.inconclusive, true);
-  assert.match(gated.error, /real browser/);
-  const other = await context.checkOne({ url: "https://example.org/some-page", label: "y", kind: "apply" });
-  assert.notEqual(other.inconclusive, true);
-  assert.equal(other.ok, false);
+  let saved;
+  const env = { LINK_HEALTH: { get: async () => saved, put: async (_, json) => { saved = json; } } };
+  const now = "2027-01-01T00:00:00Z";
+  const report = await context.runLinkCheck(env, now);
+  assert.equal(report.okCount, 5);
+  assert.equal(report.brokenCount, 1);
+  assert.equal(report.broken[0].status, 404);
+  assert.equal(report.unreachableCount, 0);
+  assert.equal(report.inconclusiveCount, 4);
+  for (const rows of [report.inconclusive, report.run.inconclusive]) {
+    assert.equal(rows.map((row) => row.status).join(","), "401,403,429,403");
+    for (const row of rows) {
+      assert.match(row.error, /A person needs to check this link/);
+      assert.equal(row.softDead, undefined);
+    }
+  }
+  assert.equal(report.links[link("redirect").url].redirectedTo, link("404/limited").url);
+  assert.equal(JSON.parse(saved).inconclusiveCount, 4);
+
+  const prior = JSON.parse(saved);
+  const oldUrl = link("old").url;
+  Object.assign(prior.links[oldUrl], { inconclusive: false, softDead: true, error: "old error" });
+  // The next batch leaves this saved result in place.
+  saved = JSON.stringify(prior);
+  const merged = await context.runLinkCheck(env, "2027-01-01T03:00:00Z");
+  assert.equal(merged.links[oldUrl].checkedAt, now);
+  assert.equal(merged.links[oldUrl].inconclusive, true);
+  assert.equal(merged.links[oldUrl].softDead, undefined);
+  assert.ok(merged.inconclusive.some(({ url }) => url === oldUrl));
+  assert.ok(merged.broken.every(({ url }) => url !== oldUrl));
 });

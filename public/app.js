@@ -29,26 +29,40 @@ function addDataScript(src, integrity) {
 /* A tab left open across an update would otherwise run new data with old code. The browser
    refuses a file whose bytes are not the ones this page was built with. A wrong copy may also
    sit in the browser's cache, so it is asked for once more, past the cache. */
+async function fetchDataBody(url, cache, limit, readBody) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), limit);
+  try {
+    const response = await fetch(url, { cache, signal: controller.signal });
+    if (!response.ok) throw new Error("Download failed");
+    return await readBody(response);
+  } finally {
+    clearTimeout(timer);
+  }
+}
 function loadDataScript(src) {
   const integrity = assetList("assetIntegrity")[src.split("?")[0]];
   return addDataScript(src, integrity).catch(async error => {
     if (!integrity) throw error;
-    const response = await fetch(src, { cache: "reload", signal: AbortSignal.timeout?.(LOAD_LIMIT) }).catch(() => null);
-    if (!response?.ok) throw error;
-    await response.arrayBuffer();
+    try { await fetchDataBody(src, "reload", LOAD_LIMIT, response => response.arrayBuffer()); }
+    catch { throw error; }
     return addDataScript(src, integrity);
   });
 }
-/* Try again after a failed download. When the site was updated since this page opened, only
-   a fresh page can load: answers are saved, and the address and history stay as they are. */
+/* Stop a retry if another render or answer edit has taken over. A true return
+   tells the caller not to repaint, whether we reloaded or the click is stale. */
 async function reloadIfUpdated() {
+  const revision = packRenderRevision;
+  const draft = editBefore;
+  const stale = () => revision !== packRenderRevision || draft !== editBefore;
   try {
-    const page = await (await fetch("/", { cache: "no-store", signal: AbortSignal.timeout?.(5000) })).text();
+    const page = await fetchDataBody("/", "no-store", 5000, response => response.text());
+    if (stale()) return true;
     const now = new DOMParser().parseFromString(page, "text/html").getElementById("assetVersions")?.textContent;
     if (!now || now === document.getElementById("assetVersions")?.textContent) return false;
     window.location.reload();
     return true;
-  } catch (_) { return false; }
+  } catch { return stale(); }
 }
 function assetList(id) {
   try { return JSON.parse(document.getElementById(id).textContent) || {}; } catch (_) { return {}; /* an older page without the list */ }
@@ -308,8 +322,8 @@ const SCOPE_DESTINATION = _joinOr(_SCOPE_FULL);
 // programs, not every provincial or municipal benefit. Both languages keep the
 // residency explanation, which is the whole point of help on a residency question
 // and was never a completeness claim.
-const SCOPE_RESIDENCY_HELP = `The federal benefits in our catalog apply anywhere in Canada. Provincial and municipal programs depend on where you live — our catalog includes selected ${SCOPE_LABEL_LONG} ones.`;
-const SCOPE_RESIDENCY_HELP_FR = `Les prestations fédérales du catalogue s'appliquent partout au Canada. Les programmes provinciaux et municipaux dépendent de votre lieu de résidence ; le catalogue en comprend une sélection pour ${["l'Alberta", ...(BC_ENABLED ? ["la Colombie-Britannique"] : []), ...(ON_ENABLED ? ["l'Ontario"] : []), ...(SK_ENABLED ? ["la Saskatchewan"] : []), ...(MB_ENABLED ? ["le Manitoba"] : []), ...(NB_ENABLED ? ["le Nouveau-Brunswick"] : []), ...(NS_ENABLED ? ["la Nouvelle-Écosse"] : []), ...(PE_ENABLED ? ["l'Île-du-Prince-Édouard"] : []), ...(NL_ENABLED ? ["Terre-Neuve-et-Labrador"] : []), ...(QC_ENABLED ? ["le Québec"] : [])].join(", ")}.`;
+const SCOPE_RESIDENCY_HELP = "Pick where the person lives. In the territories, we list only Canada-wide programs.";
+const SCOPE_RESIDENCY_HELP_FR = "Indiquez où la personne habite. Pour les territoires, seuls les programmes offerts partout au Canada sont listés.";
 
 /* -------------------------------------------------- answer state (defaults) */
 const BLANK = () => ({
@@ -1227,11 +1241,11 @@ const REQS = {
     unmet: "Child 17 or under in a household under the income limit, or on named assistance programs.",
   },
   onOntarioWorksRoute: {
-    short: "Check the program's income test",
+    short: "Check financial need",
     who: ["you", "program"],
-    met: () => lowIncome(),
+    met: () => false,
     fixed: false,
-    unmet: "People who need help with food and housing and are in financial need.",
+    unmet: "Ontario Works checks your need for food and housing and reviews your income and assets.",
   },
   onSeniorsDentalRoute: {
     short: "Check other dental benefits and the income limit",
@@ -1396,11 +1410,12 @@ const REQS = {
     unmet: "A professional assessment of unmet care needs decides access.",
   },
   abIncomeSupportRoute: {
-    short: "Check the program's income test",
     who: ["you", "program"],
-    met: () => lowIncome(),
+    met: () => false,
     fixed: false,
-    unmet: "You cannot pay for basic needs and your income and assets are under the limits.",
+    unmet: () => answers.citizenPR === true
+      ? "Alberta checks if you can pay for basic needs and reviews your income and assets."
+      : "Alberta checks basic needs, income and assets. Check the status rules for refugees and refugee claimants.",
   },
   abRentAssistanceBenefitRoute: {
     short: "Check that you rent, and the local income limit",
@@ -3244,20 +3259,18 @@ const REQS = {
     unmet: "The senior you care for must be under the household income limit and have high care needs.",
   },
   qcSolidariteSocialeRoute: {
-    short: "Vérifiez vos contraintes sévères de santé et vos revenus",
-    who: ["you", "professional"],
+    who: ["you", "professional", "program"],
     lang: "fr",
-    met: () => lowIncome() && answers.disabilityVerified === "yes",
+    met: () => false,
     fixed: false,
-    unmet: "Vous ou un adulte de votre famille avez des contraintes sévères de santé et un faible revenu.",
+    unmet: "Le programme vérifie les contraintes sévères de santé, les revenus et les biens.",
   },
   qcAideSocialeRoute: {
-    short: "Vérifiez le critère de revenu du programme",
     who: ["you", "program"],
     lang: "fr",
-    met: () => lowIncome(),
+    met: () => false,
     fixed: false,
-    unmet: "Vos ressources sont sous les maximums prévus et vous n'avez pas de contraintes sévères de santé.",
+    unmet: "Le programme vérifie les revenus, les biens et l’absence de contraintes sévères de santé.",
   },
   qcRevenuBaseRoute: {
     short: "Vérifiez votre historique à la solidarité sociale",
@@ -5289,7 +5302,7 @@ const STEPS = [
       sub: "You don't need a diagnosis — read this first",
     },
     key: "disabilities",
-    options: DISABILITIES,
+    options: DISABILITIES.map(o => o.value === "other" ? { ...o, sub: "Pick this if nothing else fits." } : o),
   },
   {
     id: "age", type: "single", kicker: "Age",
@@ -5428,7 +5441,7 @@ const STEPS = [
   },
   {
     id: "msp", type: "single", kicker: "British Columbia health coverage",
-    q: () => `Is ${subj()} enrolled in B.C.'s Medical Services Plan (MSP)?`,
+    q: () => `${who().areQ} enrolled in B.C.'s Medical Services Plan (MSP)?`,
     help: "Fair PharmaCare and the At Home Program require MSP enrolment.",
     sideNote: {
       topic: "msp",
@@ -5530,7 +5543,7 @@ const STEPS = [
   },
   {
     id: "situation", type: "multi", kicker: "Your situation",
-    q: () => `What best describes ${subj()} right now?`,
+    q: () => `What best describes ${poss()} situation right now?`,
     help: "Pick all that apply — this opens up work & school supports.",
     key: "situation",
     options: () => {
@@ -5732,13 +5745,11 @@ function persistentState() {
 // Another tab saved a newer full snapshot. Never overwrite it with stale answers: this
 // tab stops saving and says so, until the person reloads to get the newer record.
 let saveConflict = false;
-let resetConflict = false; // the change that was not saved was Start over, so nothing was cleared
-function saveReset() {
-  resetConflict = true;
-  void saveState().then(() => { if (!saveConflict) resetConflict = false; });
-}
+let resetFailed = false;
 async function saveState() {
-  const saved = !saveConflict && await AbilityFinderDB.saveState(persistentState());
+  let saved = false;
+  try { saved = !saveConflict && await AbilityFinderDB.saveState(persistentState()); }
+  catch { /* A refused write is still a failed save. */ }
   if (!saved && AbilityFinderDB.lastWriteConflict) saveConflict = true;
   storageNotice(!saved);
   return saved;
@@ -5749,7 +5760,7 @@ let storageBlocked = false;
 function storageNotice(blocked = storageBlocked) {
   storageBlocked = blocked;
   let note = document.getElementById("storageNote");
-  if (!blocked && !saveConflict) { note?.remove(); return; }
+  if (!blocked && !saveConflict && !resetFailed) { note?.remove(); return; }
   if (note && saveConflict && !note.querySelector("button")) { note.remove(); note = null; }
   if (!note) {
     note = document.createElement("div");
@@ -5765,7 +5776,7 @@ function storageNotice(blocked = storageBlocked) {
     document.getElementById("app")?.before(note);
   }
   const say = (el, text) => { if (el && el.textContent !== text) el.textContent = text; };
-  say(note.querySelector("p"), t(saveConflict ? (resetConflict ? "storage.resetConflict" : "storage.conflict") : "storage.blocked"));
+  say(note.querySelector("p"), t(resetFailed ? "storage.resetFailed" : saveConflict ? "storage.conflict" : "storage.blocked"));
   say(note.querySelector("button"), t("storage.reload"));
 }
 
@@ -5908,6 +5919,27 @@ function applyA11y() {
   syncA11yPanel();
 }
 
+const inertFallback = new WeakMap();
+function setInert(el, on) {
+  if ("inert" in el) { el.inert = on; return; }
+  const previous = inertFallback.get(el);
+  if (on && !previous) {
+    const selector = 'a[href], button, input, select, textarea, summary, [tabindex], [contenteditable]';
+    const focusable = [...(el.matches(selector) ? [el] : []), ...el.querySelectorAll(selector)];
+    inertFallback.set(el, { hidden: el.getAttribute("aria-hidden"), pointer: el.style.pointerEvents,
+      tabs: focusable.map(item => [item, item.getAttribute("tabindex")]) });
+    el.setAttribute("aria-hidden", "true");
+    el.style.pointerEvents = "none";
+    focusable.forEach(item => item.setAttribute("tabindex", "-1"));
+  } else if (!on && previous) {
+    const restore = (item, name, value) => value === null ? item.removeAttribute(name) : item.setAttribute(name, value);
+    restore(el, "aria-hidden", previous.hidden);
+    el.style.pointerEvents = previous.pointer;
+    previous.tabs.forEach(([item, value]) => restore(item, "tabindex", value));
+    inertFallback.delete(el);
+  }
+}
+
 function wireAccessibility() {
   const fab = document.getElementById("a11yFab");
   const panel = document.getElementById("a11yPanel");
@@ -5934,13 +5966,14 @@ function wireAccessibility() {
     if (open) {
       lastFocus = document.activeElement === document.body ? fab : document.activeElement;
       madeInert = [fab, ...Array.from(document.body.children).filter((el) =>
-        !el.contains(panel) && !el.matches("script, .wrap")), ...document.querySelector(".wrap").children].filter((el) => !el.inert);
-      madeInert.forEach((el) => { el.inert = true; });
+        !el.contains(panel) && !el.matches("script, .wrap")), ...document.querySelector(".wrap").children]
+        .filter(el => !el.inert && !inertFallback.has(el));
       panel.scrollTop = scroller.scrollTop = 0;
       status.textContent = "";
       close.focus({ preventScroll: true });
+      madeInert.forEach(el => setInert(el, true));
     } else {
-      madeInert.forEach((el) => { el.inert = false; });
+      madeInert.forEach(el => setInert(el, false));
       (lastFocus?.getClientRects().length ? lastFocus : document.getElementById("headerMenuToggle") || fab).focus({ preventScroll: true });
     }
   };
@@ -6173,7 +6206,7 @@ function wireHeaderMenu() {
 
   panel.querySelectorAll("[data-menu-icon]").forEach((slot) => { slot.innerHTML = icon(slot.dataset.menuIcon); });
 
-  const phone = window.matchMedia("(width < 760px)");
+  const phone = window.matchMedia("(max-width: 759.98px)");
   const layout = panel.querySelector(".menu-layout");
   const list = [...layout.children].filter((el) => el.matches("button"));
   const sections = list.filter((el) => el.matches(".menu-group-btn")).map((control) => {
@@ -6185,11 +6218,11 @@ function wireHeaderMenu() {
     const previous = active;
     active = wanted;
     const drilled = phone.matches && !!active;
-    for (const item of [...list, tools]) item.inert = drilled;
+    for (const item of [...list, tools]) setInert(item, drilled);
     for (const section of sections) {
       const on = section === active;
       section.control.setAttribute("aria-expanded", String(on));
-      section.content.inert = !on;
+      setInert(section.content, !on);
       section.content.hidden = !on;
     }
     panel.classList.toggle("menu-open-group", !!active);
@@ -6275,6 +6308,27 @@ function confirmStartOver() {
   return !(hasWork || hasLetterDraft() || hasAskWhyForm()) || window.confirm(t("brand.confirmStartOver"));
 }
 
+let resetPending = false;
+async function startOver() {
+  if (resetPending || !confirmStartOver()) return;
+  resetPending = true;
+  try {
+    stopReadAloud();
+    endEdit();
+    answers = BLANK();
+    confirmedFacts = {};
+    progress = {}; progressDates = {}; progressLog = {}; renewals = {}; topicTicks = [];
+    const letterCleared = clearLetterDraft();
+    const sheetCleared = clearAskWhyForm();
+    clearProgramSearch();
+    resetFailed = false;
+    setState("landing", { stepIndex: 0, detailId: null, skipSave: true });
+    const saved = await saveState();
+    resetFailed = !saved || !letterCleared || !sheetCleared;
+    storageNotice();
+  } finally { resetPending = false; }
+}
+
 function setState(nextView, opts = {}, push = true) {
   landingFocus = null;
   pendingGuideSection = nextView === "detail" ? opts.section : null;
@@ -6294,7 +6348,7 @@ function setState(nextView, opts = {}, push = true) {
   // A deep link names one page only. Moving on drops it, so a reload keeps the page in view.
   if (push) history.pushState(snap, "", window.location.search ? window.location.pathname : "");
   else history.replaceState(snap, "");
-  notifyStateChange("navigation");
+  if (!opts.skipSave) notifyStateChange("navigation");
   render();
 }
 
@@ -6400,7 +6454,7 @@ function announcePage() {
 let packRenderRevision = 0;
 function render() {
   const revision = ++packRenderRevision;
-  if ((view === "letter" || view === "tribunal") && !Object.hasOwn(AbilityFinderTopicIndex.APPEAL_KEYS, detailId)) {
+  if ((view === "letter" || view === "tribunal") && !Object.prototype.hasOwnProperty.call(AbilityFinderTopicIndex.APPEAL_KEYS, detailId)) {
     setState("topic", { topicId: "appeals", detailId: null }, false);
     return;
   }
@@ -6429,10 +6483,6 @@ function render() {
       lastRenderKey = null; // trying again is a new page, so it gets its own heading and focus
       announcePage();
       document.getElementById("reRetry")?.addEventListener("click", async () => { if (!await reloadIfUpdated()) render(); });
-      document.getElementById("reReset")?.addEventListener("click", () => {
-        endEdit(); answers = BLANK(); confirmedFacts = {}; progress = {}; progressDates = {}; progressLog = {}; renewals = {}; topicTicks = []; clearLetterDraft(); clearAskWhyForm(); clearProgramSearch(); stepIndex = 0; detailId = null;
-        setState("landing");
-      });
     });
     return;
   }
@@ -6574,11 +6624,7 @@ function render() {
   const reRetry = document.getElementById("reRetry");
   if (reRetry) reRetry.addEventListener("click", () => window.location.reload());
   const reReset = document.getElementById("reReset");
-  if (reReset)
-    reReset.addEventListener("click", () => {
-      endEdit(); answers = BLANK(); confirmedFacts = {}; progress = {}; progressDates = {}; progressLog = {}; renewals = {}; topicTicks = []; clearLetterDraft(); clearAskWhyForm(); clearProgramSearch(); stepIndex = 0; detailId = null;
-      setState("landing");
-    });
+  if (reReset) reReset.addEventListener("click", startOver);
   // Content CTAs can appear on results and information pages as well as the
   // landing page. Wire them after every render so none become inert links.
   wireNavigation(app);
@@ -7044,7 +7090,7 @@ function renderLandingV2() {
           <span>${icon("check")}${t("trust.free")}</span>
           <span>${icon("link")}${t("trust.official")}</span>
         </div>
-        <p class="hero-today">${t("today.ask")} <a class="linklike" href="${LANG === "fr" ? "/fr/aide-maintenant" : "/help-today"}">${t("today.link")}</a></p>
+        <p class="hero-today">${t("today.ask")} <a class="linklike" href="${LANG === "fr" ? "/fr/aide-maintenant#food" : "/help-today#food"}">${t("today.link")}</a></p>
         <button class="linklike hero-motion" id="heroMotion" type="button">${t(a11y.motion ? "display.motionPlay" : "display.motionPause")}</button>
       </div>
     </section>
@@ -7781,7 +7827,8 @@ function landingTailHtml() {
           </select>
         </label>
         <label class="fb-field"><span class="fb-lbl">${t("fb.emailLabel")} <span class="opt-tag">${t("fb.optional")}</span></span>
-          <input type="email" id="fb-email" class="text-input"${exampleAttr("letter.example.email")} />
+          <input type="email" id="fb-email" class="text-input" aria-describedby="fb-email-error"${exampleAttr("letter.example.email")} />
+          <span id="fb-email-error" class="err" role="status" aria-live="polite"></span>
         </label>
       </div>
       <label class="fb-field"><span class="fb-lbl">${t("fb.msgLabel")}</span>
@@ -7836,7 +7883,7 @@ function renderLanding() {
         </div>
       </div>
       <div class="hero-inner">
-        <span class="eyebrow"><span class="dot"></span>${t("land.eyebrow")}</span>
+        <span class="eyebrow"><span class="dot"></span>${t("l2.eyebrow")}</span>
         <h1 class="hero-title">${t("land.title")}</h1>
         <p class="hero-sub">${t("land.sub")}</p>
         <div class="hero-cta">
@@ -8059,6 +8106,13 @@ function lifeEventNoteHtml(step) {
   return show ? `<p class="life-note" role="note">${icon("info")}<span>${t(lifeEventNote.key)}</span></p>` : "";
 }
 
+// Keep in step with validFeedbackEmail in the Worker.
+function validFeedbackEmail(email) {
+  if (!email) return true;
+  if (email.length > 200 || email.indexOf("@") > 64) return false;
+  return /^[a-z\d!#$%&'*+/=?^_`{|}~-]+(?:\.[a-z\d!#$%&'*+/=?^_`{|}~-]+)*@[a-z\d](?:[a-z\d-]{0,61}[a-z\d])?(?:\.[a-z\d](?:[a-z\d-]{0,61}[a-z\d])?)+$/i.test(email);
+}
+
 function wireLanding() {
   document.getElementById("heroMotion")?.addEventListener("click", () => {
     a11y.motion = !a11y.motion;
@@ -8085,12 +8139,27 @@ function wireLanding() {
     status: document.getElementById("fb-status"),
   });
 
+  const emailField = document.getElementById("fb-email");
+  const emailError = document.getElementById("fb-email-error");
+  const setEmailError = (invalid) => {
+    emailField.setAttribute("aria-invalid", String(invalid));
+    emailError.textContent = invalid ? t("fb.invalidEmail") : "";
+    if (invalid) emailField.focus();
+  };
+  const checkEmail = (email) => {
+    const invalid = !validFeedbackEmail(email);
+    setEmailError(invalid);
+    return !invalid;
+  };
+  emailField?.addEventListener("input", () => setEmailError(false));
+
   let fbBusy = false;
   const send = document.getElementById("fb-send");
   if (send)
     send.addEventListener("click", async () => {
       if (fbBusy) return; // no duplicate submissions
       const { kind, email, message, status } = fbFields();
+      if (!checkEmail(email)) return;
       const msgEl = document.getElementById("fb-msg");
       if (!message) {
         status.textContent = t("fb.needMsg");
@@ -8111,7 +8180,12 @@ function wireLanding() {
           body: JSON.stringify({ kind, email, message }),
           signal: controller.signal,
         });
-        if (!res.ok) { let code; try { code = (await res.json()).code; } catch (e) {} throw new Error(serverErrorText("fb", code)); }
+        if (!res.ok) {
+          let code;
+          try { code = (await res.json()).code; } catch { /* generic error */ }
+          if (code === "invalid_email") { status.textContent = ""; setEmailError(true); return; }
+          throw new Error(serverErrorText("fb", code));
+        }
         status.classList.remove("err");
         status.innerHTML = `${icon("check")} ${t("fb.sent")}`;
         document.getElementById("fb-msg").value = ""; // clear only on success
@@ -8129,6 +8203,7 @@ function wireLanding() {
   if (mailtoBtn)
     mailtoBtn.addEventListener("click", () => {
       const { kind, email, message, status } = fbFields();
+      if (!checkEmail(email)) return;
       const msgEl = document.getElementById("fb-msg");
       if (!message) {
         status.textContent = t("fb.needMsg");
@@ -8346,9 +8421,9 @@ const HELP_PAGES = {
 };
 
 function renderHelpPage(topic) {
-  const hp = HELP_PAGES[topic];
-  if (!hp) return `<div class="card">Not found.</div>`;
-  const back = (id) => `<button class="back-link${id === "hp-back2" ? " bottom" : ""}" id="${id}">${icon("arrowLeft")} Back to the question</button>`;
+  const hp = wizardHelpText(topic, HELP_PAGES[topic]);
+  if (!hp) return `<div class="card">${t("wiz.helpMissing")}</div>`;
+  const back = (id) => `<button class="back-link${id === "hp-back2" ? " bottom" : ""}" id="${id}">${icon("arrowLeft")} ${t("wiz.helpBack")}</button>`;
   return `
   <section class="legal helppage">
     ${back("hp-back")}
@@ -8792,7 +8867,7 @@ function hasDtcSheet() {
 }
 function clearDtcSheet() {
   dtcSheet = null;
-  try { sessionStorage.removeItem(dtcSheetKey); } catch { /* memory only */ }
+  try { sessionStorage.removeItem(dtcSheetKey); return true; } catch { return false; }
 }
 const dtcSheetCount = () => t("dtcPrep.count").replace("{n}", getDtcSheet().ticks.length).replace("{total}", DTC_TICKS.length);
 
@@ -9426,12 +9501,12 @@ function hasLetterDraft() {
 }
 const hasAskWhyForm = () => hasDtcSheet() || (typeof AbilityFinderReasons !== "undefined" && AbilityFinderReasons.hasForm());
 function clearAskWhyForm() {
-  clearDtcSheet();
   if (typeof AbilityFinderReasons !== "undefined") AbilityFinderReasons.clearForm();
+  return clearDtcSheet();
 }
 function clearLetterDraft() {
   letterDraft = null;
-  try { sessionStorage.removeItem(letterStorageKey); } catch { /* memory only */ }
+  try { sessionStorage.removeItem(letterStorageKey); return true; } catch { return false; }
 }
 function exampleAttr(key) {
   return ` placeholder="${reqEscape(t(key))}"`;
@@ -9995,12 +10070,12 @@ function wireBackup() {
         // Even if the same UI hook fails on rollback, leave the file picker usable.
       }
       view = "backup";
-      root.inert = false;
+      setInert(root, false);
       discard();
       error("openError", "applyError");
       return;
     } finally {
-      root.inert = false;
+      setInert(root, false);
     }
     if (!saved && saveConflict) {
       // Another tab saved first. This file is not opened over it, here or there.
@@ -10286,11 +10361,12 @@ if (typeof window !== "undefined" && window.addEventListener) {
 function renderStep(step) {
   const steps = visibleSteps();
   const T = stepText(step);
+  const sideNote = step.sideNote && stepSideNote(step);
   let controlHtml;
 
   if (step.type === "select") {
     const opts = stepOptions(step)
-      .map((c) => `<option value="${c}" ${answers[step.key] === c ? "selected" : ""}>${c}</option>`)
+      .map((c) => `<option value="${reqEscape(c)}" ${answers[step.key] === c ? "selected" : ""}>${reqEscape(optionText(step, c))}</option>`)
       .join("");
     controlHtml = `
       <select class="select-input" id="selInput" aria-labelledby="wizard-question" aria-describedby="wizard-help">
@@ -10306,6 +10382,7 @@ function renderStep(step) {
             ? answers[step.key].includes(o.value)
             : answers[step.key] === o.value;
         const inputId = `wizard-option-${stepIndex}-${optionIndex}`;
+        const sub = optionSubText(step, o);
         return `
         <div class="opt-wrap"><input class="wizard-choice sr-only" id="${inputId}"
           type="${step.type === "multi" ? "checkbox" : "radio"}"
@@ -10313,7 +10390,7 @@ function renderStep(step) {
           ${selected ? "checked" : ""}>
         <label class="opt ${selected ? "selected" : ""}" for="${inputId}">
           ${o.icon ? icon(o.icon) : ""}
-          <span class="label">${optionText(step, o)}${o.sub ? `<span class="sub">${(LANG === "fr" && STEP_I18N.fr[step.id]?.subs?.[o.value]) || o.sub}</span>` : ""}</span>
+          <span class="label">${optionText(step, o)}${sub ? `<span class="sub">${sub}</span>` : ""}</span>
           <span class="tick" aria-hidden="true"></span>
         </label></div>`;
       })
@@ -10350,8 +10427,8 @@ function renderStep(step) {
         <button class="side-note" id="sideNote" type="button">
           <span class="sn-ic">${icon("help")}</span>
           <span class="sn-body">
-            <span class="sn-label">${step.sideNote.label}</span>
-            <span class="sn-sub">${step.sideNote.sub}</span>
+            <span class="sn-label">${sideNote[0]}</span>
+            <span class="sn-sub">${sideNote[1]}</span>
           </span>
           <span class="sn-go">${icon("arrowRight")}</span>
         </button>` : ""}
@@ -10756,10 +10833,29 @@ const grantsNotLoaded = () => view === "results" && !ROUTE_FILES["grants-data.js
 function settleGrants() {
   let timer;
   const limit = new Promise(resolve => { timer = setTimeout(resolve, EXTRA_PACK_WAIT); });
-  return Promise.race([ensureRouteFile("grants-data.js").catch(() => {}), limit]).then(() => {
+  const load = ensureRouteFile("grants-data.js").catch(() => {});
+  return Promise.race([load, limit]).then(() => {
     clearTimeout(timer);
     grantsSetAside = !ROUTE_FILES["grants-data.js"].ready();
+    if (grantsSetAside) void load.then(showLateGrants);
   });
+}
+function showLateGrants() {
+  if (!ROUTE_FILES["grants-data.js"].ready()) return;
+  grantsSetAside = false;
+  if (view !== "results") return;
+  const section = document.querySelector("#app .matched-grants");
+  if (!section?.querySelector("[data-missing-grants]")) return;
+  // Keep the focused Retry button intact until the visitor leaves it.
+  if (section.contains(document.activeElement)) {
+    section.addEventListener("focusout", () => setTimeout(showLateGrants, 0), { once: true });
+    return;
+  }
+  const template = document.createElement("template");
+  template.innerHTML = renderMatchedGrants();
+  const replacement = template.content.firstElementChild;
+  section.replaceWith(replacement);
+  wireNavigation(replacement);
 }
 function settleUpdates() {
   let timer;
@@ -10906,18 +11002,13 @@ function renderOtherPrograms(items) {
    person's own answers; prerequisite rows name what is needed first. */
 function renderNotNow(items) {
   if (!items.length) return "";
-  // One sub-list per reason, in this order. Each heading says what is needed
-  // first and links to where to start it.
-  const REASONS = [
-    { reason: "dtc", head: t("grp.g3Dtc"), start: "dtc", link: t("grp.g3DtcLink") },
-    { reason: "autism", head: t("grp.g3Autism"), start: null, link: null },
-  ];
-  const sections = REASONS.map(({ reason, head, start, link }) => {
+  // The DTC guide is linked above the cards, outside this disclosure.
+  const reasons = [["dtc", "grp.g3Dtc"], ["autism", "grp.g3Autism"]];
+  const sections = reasons.map(([reason, heading]) => {
     const rows = items.filter((e) => e.reason === reason);
     if (!rows.length) return "";
-    const startRecord = start && BENEFITS.find((b) => b.id === start);
     return `<div class="later-reason" data-later-reason="${reason}">
-      <p class="later-why"><b>${head}</b>${startRecord ? ` — ${guideLink(startRecord, link)}` : ""}</p>
+      <p class="later-why"><b>${t(heading)}</b></p>
       <ul class="compact-rows">${rows.map((e) => `<li class="compact-row" data-result-group="g3" data-id="${reqEscape(e.b.id)}"><b class="cr-name"${recAttr(e.b)}>${reqEscape(e.b.name)}</b> — ${guideLink(e.b)}${statusBadge(e.b)}</li>`).join("")}</ul>
     </div>`;
   }).join("");
@@ -11056,6 +11147,18 @@ function v2RefreshOverview() {
   });
 }
 
+function resultsTerritoryNotice(code) {
+  if (!TERRITORY_CODES.includes(code) && code !== "other") return "";
+  const indigenous = typeof HELP_ORGS !== "undefined" && HELP_ORGS.find(o => o.id === "idc-nins");
+  const help = LANG === "fr" ? "/fr/aide-maintenant" : "/help-today";
+  const twoOneOne = LANG === "fr" ? "https://211.ca/fr/" : "https://211.ca/";
+  return `<p class="callout" role="note">${t("res.territories")} <a href="${help}">${t("menu.helpToday")}</a> · <a href="${twoOneOne}">${t("fh.211")}</a>${indigenous ? ` · <a href="${reqEscape(indigenous.url)}">${t("res.indigenousHelp")}</a>` : ""}</p>`;
+}
+
+function resultsDtcNotice() {
+  return answers.dtc === "no" ? `<p class="callout">${t("res.noDtc")} <a href="/guides/dtc">${t("res.dtcGuide")}</a></p>` : "";
+}
+
 function renderResults() {
   const evaluated = browseCatalog().filter((b) => benefitInResultsScope(b, answers)).map((b) => ({ b, r: evaluate(b) }));
   const groups = resultGroups(evaluated);
@@ -11079,6 +11182,7 @@ function renderResults() {
     <p>${resultsBlurb(ready.length, almost.length)} ${t("res.notSent")}</p>
     ${isDesignV2() ? v2ResultsOverview(groups, ready, almost) : ""}
   </div>
+  ${resultsTerritoryNotice(answers.province)}
   ${renderBenefitDates([...groups.g1, ...groups.g2, ...groups.paused].map((e) => e.b))}
   ${provinceNoticeHtml(answers.province)}
   ${renderProgramUpdates(matched)}
@@ -11098,6 +11202,7 @@ function renderResults() {
   ${localCoverageNote()}
   ${renderPrintActionPlan(groups.g1, groups.paused, groups.g2, groups.g3)}`;
 
+  html += resultsDtcNotice();
   html += renderAlreadyGet(groups.g0);
   html += renderMatchedGroups(ready, almost);
   html += renderOtherPrograms(groups.g2);
@@ -11903,13 +12008,12 @@ function valueLabel(step, val) {
   // province. Reading step.options directly here threw
   // "(step.options || []).find is not a function" and took the whole results
   // page down — renderResults() throws, #app is never written, blank screen.
-  const o = (stepOptions(step) || []).find((x) => x.value === val);
+  const o = (stepOptions(step) || []).find((x) => (typeof x === "string" ? x : x.value) === val);
   return o ? optionText(step, o) : val == null ? "—" : String(val);
 }
 function answerSummary(step) {
   const v = answers[step.key];
   if (step.type === "multi") return v && v.length ? v.map((x) => valueLabel(step, x)).join(", ") : "—";
-  if (step.id === "city") return v || "—";
   return v == null ? "—" : valueLabel(step, v);
 }
 function renderAnswerChips() {
@@ -12247,18 +12351,7 @@ function wireResults() {
   document.querySelector('.limits-panel [data-nav="coverage"]')?.addEventListener("click", () => setState("coverage"));
 
   const r = document.getElementById("restart");
-  if (r)
-    r.addEventListener("click", () => {
-      if (!confirmStartOver()) return;
-      endEdit();
-      answers = BLANK();
-      confirmedFacts = {};
-      progress = {}; progressDates = {}; progressLog = {}; renewals = {}; topicTicks = []; clearLetterDraft(); clearAskWhyForm(); clearProgramSearch();
-      stepIndex = 0;
-      detailId = null;
-      setState("landing", {}, true);
-      saveReset();
-    });
+  if (r) r.addEventListener("click", startOver);
 }
 
 /* Pure catalog aggregation. Input: evaluated plan entries { b, r }.
@@ -13617,6 +13710,16 @@ function askBubble(cls, text) {
   return el;
 }
 
+function askErrorBubble(message, code) {
+  const bubble = askBubble("err", message);
+  if (code === "daily_limit") {
+    const link = document.createElement("a");
+    link.href = "/guides/";
+    link.textContent = t("ask.programGuides");
+    bubble.append(" ", link);
+  }
+}
+
 function askAnnounce(msg) {
   const live = document.getElementById("askLive");
   if (live) live.textContent = msg;
@@ -13638,7 +13741,7 @@ const SERVER_ERRORS = {
   fb: { rate_limited: "fb.tooFast", too_long: "fb.tooLong", unavailable: "fb.unavailable", send_failed: "fb.unavailable", forbidden: "err.forbidden" },
 };
 function serverErrorText(kind, code) {
-  const known = Object.hasOwn(SERVER_ERRORS[kind], String(code));
+  const known = Object.prototype.hasOwnProperty.call(SERVER_ERRORS[kind], String(code));
   return t(known ? SERVER_ERRORS[kind][code] : kind === "ask" ? "ask.generic" : "fb.failGeneric");
 }
 
@@ -13663,7 +13766,7 @@ async function askSend(question) {
     const res = await fetch("/api/ask", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ messages: askHistory }),
+      body: JSON.stringify({ messages: askHistory, lang: LANG }),
       signal: controller.signal,
     });
     if (controller !== askController) return;
@@ -13674,7 +13777,7 @@ async function askSend(question) {
       const msg = serverErrorText("ask", code);
       if (controller !== askController) return;
       bubble.remove();
-      askBubble("err", msg);
+      askErrorBubble(msg, code);
       askHistory.pop();
       if (code === "too_long" || askHistory.length >= ASK_MAX_MESSAGES) showAskCap(msg);
       else askAnnounce(msg);
@@ -13703,13 +13806,13 @@ async function askSend(question) {
           bubble.textContent = answer;
           document.getElementById("askLog").scrollTop = 99999;
         } else if (ev === "error") {
-          failed = serverErrorText("ask", data.code);
+          failed = { message: serverErrorText("ask", data.code), code: data.code };
         }
       }
     }
     clearIdle();
     if (failed) {
-      bubble.remove(); askBubble("err", failed); askAnnounce(failed); askHistory.pop();
+      bubble.remove(); askErrorBubble(failed.message, failed.code); askAnnounce(failed.message); askHistory.pop();
     } else if (answer.trim() === "") {
       bubble.remove(); const m = t("ask.noreply"); askBubble("err", m); askAnnounce(m); askHistory.pop();
     } else {
@@ -13821,19 +13924,19 @@ function wireAssistant() {
     focusOpener();
   });
 
-  // Enter sends; Shift+Enter makes a new line.
-  input.addEventListener("keydown", (e) => {
-    if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); form.requestSubmit(); }
-  });
-
-  form.addEventListener("submit", (e) => {
+  const submitQuestion = (e) => {
     e.preventDefault();
     const q = input.value.trim();
     if (!q || askBusy) return;
     input.focus();
     input.value = "";
     askSend(q);
+  };
+  // Enter and Send use the same path. Shift+Enter makes a new line.
+  input.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" && !e.shiftKey && !e.isComposing && e.keyCode !== 229) submitQuestion(e);
   });
+  form.addEventListener("submit", submitQuestion);
 }
 
 document.addEventListener("DOMContentLoaded", async () => {
@@ -13869,7 +13972,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     const paper = params.has("view") ? params.get("view") : history.state?.view;
     if (paper === "letter" || paper === "tribunal") {
       const id = params.has("view") ? params.get("for") : history.state.detailId;
-      detailId = Object.hasOwn(AbilityFinderTopicIndex.APPEAL_KEYS, id) ? id : null;
+      detailId = Object.prototype.hasOwnProperty.call(AbilityFinderTopicIndex.APPEAL_KEYS, id) ? id : null;
       view = detailId ? paper : "topic";
       topicId = detailId ? null : "appeals";
       history.replaceState(null, "", window.location.pathname);
@@ -13979,16 +14082,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   if (brand)
     brand.addEventListener("click", (e) => {
       e.preventDefault();
-      if (!confirmStartOver()) return;
-      stopReadAloud();
-      endEdit();
-      answers = BLANK();
-      confirmedFacts = {};
-      progress = {}; progressDates = {}; progressLog = {}; renewals = {}; topicTicks = []; clearLetterDraft(); clearAskWhyForm(); clearProgramSearch();
-      stepIndex = 0;
-      detailId = null;
-      setState("landing");
-      saveReset();
+      return startOver();
     });
 
   document.getElementById("app").addEventListener("click", event => {

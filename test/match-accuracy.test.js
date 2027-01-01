@@ -264,6 +264,23 @@ test("round 2: 16 and 17 are one step away from the Canada Disability Benefit", 
   assert.equal(run("cpp-disability", { province: "ON", ageBand: "16to17" }).status, "no", "its own age rule is unchanged");
 });
 
+test("last-resort income programs keep their program checks even with a low income", () => {
+  const cases = [
+    ["qc-aide-sociale", "QC", /revenus.*biens.*santé/],
+    ["qc-solidarite-sociale", "QC", /santé.*revenus.*biens/],
+    ["ab-income-support", "AB", /basic needs.*income and assets/],
+    ["on-ontario-works", "ON", /need for food and housing.*income and assets/],
+  ];
+  for (const [id, province, text] of cases) for (const income of ["low", "moderate", "high", "unsure"])
+    for (const citizenPR of [true, false, "unsure"]) {
+      const r = run(id, { province, ageBand: "19to59", income, disabilityVerified: "yes", citizenPR });
+      assert.equal(r.status, "almost", id);
+      assert.match(needs(r), text, id);
+      assert.ok(r.needs.every(n => n.text.length < 120), id);
+      if (id === "ab-income-support" && citizenPR === false) assert.match(needs(r), /status rules for refugees and refugee claimants/);
+    }
+});
+
 /* Every program that says "Matches your answers" when only age, province, city, income
    and documented disability are known. A new name here means a person is told they match
    on very little: read the record, then add it to the fixture only if those answers

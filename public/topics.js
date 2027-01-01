@@ -756,7 +756,7 @@
         columns: ["AISH", "ADAP"],
         rows: [
           { label: "Who the program is for", cells: ["A severe disability that permanently prevents employment.", "A severe disability that makes employment much harder but does not prevent it."] },
-          { label: "Largest monthly living allowance", cells: ["$1,940 in 2026. $1,979 from January 1, 2027.", "$1,740 in 2026. $1,775 from January 1, 2027."] },
+          { label: "Largest monthly living allowance", cells: ["$1,979", "$1,775"] },
           { label: "Job earnings kept in full each month", cells: ["$350, single or with children.", "$700 if single. $1,100 with a dependent child."] },
           { label: "Job earnings above that", cells: ["Every dollar is taken off your payment.", "Taken off gradually."] },
           { label: "Work duties", cells: ["No duty to look for work or use job supports. You must use treatment that can lessen your impairment.", "Look for, accept and keep reasonable work, and use job supports. You must use treatment too."] },

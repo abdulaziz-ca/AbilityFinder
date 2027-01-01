@@ -1,0 +1,166 @@
+{
+  "ei-sickness": {
+    "name": "Prestations de maladie de l’assurance-emploi",
+    "summary": "Une aide de courte durée si vous ne pouvez pas travailler pour des raisons médicales.",
+    "amount": "Jusqu’à 749 $ par semaine en 2027, pendant un maximum de 26 semaines",
+    "note": "Service Canada vérifie vos heures assurables, votre baisse de revenu et votre motif médical. Le site ne demande pas vos heures assurables.",
+    "applyText": "Demander des prestations de maladie de l’assurance-emploi",
+    "detail": {
+      "about": "L’assurance-emploi verse 55 % de votre rémunération, jusqu’au maximum par semaine. Il faut 600 heures assurables dans les 52 semaines avant le début de la demande. Votre rémunération par semaine doit baisser de plus de 40 % pendant au moins une semaine. Sans ce problème de santé, vous devez être en mesure de travailler.",
+      "steps": [
+        "Faites votre demande en ligne dès que vous cessez de travailler. Vous avez 72 heures pour reprendre un formulaire sauvegardé.",
+        "Envoyez les documents demandés en ligne, par la poste ou à un bureau de Service Canada.",
+        "Surveillez votre courrier : vous recevrez un relevé avec un code à quatre chiffres. Suivez votre demande et faites vos déclarations toutes les deux semaines."
+      ],
+      "documents": [
+        "Numéro d’assurance sociale, adresses, nom de famille à la naissance d’un de vos parents et renseignements bancaires",
+        "Employeurs des 52 dernières semaines et motifs de départ, avec des détails si vous avez démissionné ou perdu votre emploi",
+        "Relevés d’emploi",
+        "Certificat médical INS5140 ou formulaire signé de la personne qui vous soigne"
+      ],
+      "tips": [
+        "Vous pourriez perdre des prestations si vous attendez plus de quatre semaines après votre dernier jour de travail.",
+        "Vous payez les frais du certificat médical. Si Service Canada ne le demande pas, gardez-le six ans.",
+        "Demandez une révision gratuite avec le formulaire INS5210. Remettez-le en personne ou postez-le dans les 30 jours suivant l’annonce de la décision. Expliquez tout retard.",
+        "Si vous contestez encore la décision, faites appel au Conseil d’appel de l’assurance-emploi dans les 30 jours suivant la réception de la décision de révision.",
+        "Les pages officielles consultées ne disent pas comment ces prestations touchent les prestations d’invalidité."
+      ],
+      "time": "Une semaine sans paiement. Le premier versement arrive environ 28 jours après la demande.",
+      "phone": "Service Canada : 1-800-206-7218. ATS : 1-800-529-3742."
+    }
+  },
+  "ei-caregiving": {
+    "name": "Prestations pour proches aidants de l’assurance-emploi",
+    "summary": "Une aide pendant que vous prenez soin d’un proche gravement malade ou blessé, ou en fin de vie.",
+    "amount": "Jusqu’à 749 $ par semaine en 2027",
+    "note": "La personne qui donne les soins fait la demande. Le site ne vérifie ni les heures assurables ni les besoins de soins.",
+    "applyText": "Demander des prestations pour proches aidants",
+    "detail": {
+      "about": "L’assurance-emploi verse 55 % de votre rémunération, jusqu’au maximum par semaine. Elle verse jusqu’à 35 semaines pour un enfant gravement malade ou blessé et 15 semaines pour un adulte. Pour les soins de fin de vie, le maximum est de 26 semaines.",
+      "steps": [
+        "Faites votre demande en ligne sans tarder pour ne pas perdre de prestations. Vous avez 72 heures pour reprendre un formulaire sauvegardé.",
+        "Vérifiez quels documents Service Canada a reçus. Envoyez les autres en ligne, par la poste ou en personne.",
+        "Faites vos déclarations toutes les deux semaines."
+      ],
+      "documents": [
+        "Relevés d’emploi ou ligne 4 de l’annexe 13 pour le travail autonome",
+        "Certificat d’un médecin ou d’une infirmière praticienne ou d’un infirmier praticien : INS5242B pour une maladie ou blessure grave, ou INS5216B pour la fin de vie",
+        "Autorisation signée de transmettre les renseignements médicaux (INS5257)",
+        "Attestation signée si vous êtes considéré comme un membre de la famille (INS5223)"
+      ],
+      "tips": [
+        "Si vous êtes à l’emploi, il faut au moins 600 heures assurables et une baisse de rémunération de plus de 40 % pendant au moins une semaine.",
+        "Si vous êtes à votre compte, vérifiez votre entente d’assurance-emploi. Elle doit être en vigueur depuis au moins 12 mois. Il faut un revenu net de travail autonome d’au moins 9 515 $ en 2026. Le temps consacré à votre entreprise doit baisser de plus de 40 %.",
+        "Si vous travaillez dans la pêche, vérifiez la règle des 3 760 $ de rémunération pour la période visée.",
+        "Demandez une révision gratuite avec le formulaire INS5210 dans les 30 jours suivant l’annonce de la décision. Si vous contestez encore la décision, faites appel au Conseil d’appel de l’assurance-emploi dans les 30 jours suivant la réception de la décision de révision.",
+        "La page officielle dit de faire la demande sans tarder. Elle ne donne pas de délai de quatre semaines pour ces prestations."
+      ],
+      "time": "Une semaine sans paiement. Si plusieurs proches se partagent les prestations, une seule personne attend cette semaine. Le premier versement arrive environ 28 jours après la demande.",
+      "phone": "Service Canada : 1-800-206-7218. ATS : 1-800-529-3742."
+    }
+  },
+  "oas-gis": {
+    "name": "Sécurité de la vieillesse et Supplément de revenu garanti",
+    "summary": "Une pension dès 65 ans et un supplément mensuel pour les personnes qui la reçoivent et ont un faible revenu.",
+    "amount": "De janvier à mars 2027 : jusqu’à 842,11 $ par mois pour la SV et jusqu’à 1 143,46 $ pour le SRG, selon le revenu et la situation familiale.",
+    "note": "Si vous avez de 19 à 59 ans, vous pouvez vous renseigner sur l’Allocation. Elle s’adresse aux personnes de 60 à 64 ans, pas à votre groupe d’âge.",
+    "applyText": "Voir comment demander la pension de la Sécurité de la vieillesse",
+    "detail": {
+      "about": "La pension de la SV commence à partir de 65 ans. Si vous vivez au Canada, vérifiez votre citoyenneté ou votre statut de résident légal et vos années de résidence. Il faut y avoir vécu au moins 10 ans depuis l’âge de 18 ans. Si vous vivez à l’étranger, vérifiez la règle des 20 ans. Pour le SRG, il faut recevoir la SV, vivre au Canada et avoir un revenu sous la limite. Une entente de parrainage peut vous priver du SRG, sauf exception.",
+      "steps": [
+        "Surveillez l’arrivée d’une lettre sur la SV autour de votre 64e anniversaire. Si vous n’avez rien reçu un mois après votre anniversaire, appelez Service Canada.",
+        "Si vous devez faire une demande, utilisez Mon dossier Service Canada au moins un mois après vos 64 ans. Vous pouvez aussi poster le formulaire ISP-3550. Pour le SRG seulement, utilisez le formulaire ISP-3025.",
+        "Pour le SRG, produisez votre déclaration de revenus au plus tard le 30 avril chaque année. Surveillez l’arrivée de la lettre en juillet."
+      ],
+      "documents": [
+        "Numéro d’assurance sociale et date de naissance, pour vous et votre époux ou conjoint de fait",
+        "Lieux de résidence depuis l’âge de 18 ans et date souhaitée du premier versement",
+        "Renseignements sur vos revenus si vous n’avez pas produit de déclaration, et renseignements bancaires",
+        "Copies certifiées si nécessaires pour une demande papier"
+      ],
+      "tips": [
+        "De janvier à mars 2027, le maximum mensuel de la SV est de 765,55 $ de 65 à 74 ans et de 842,11 $ dès 75 ans. Vérifiez les limites de revenu net mondial de 2025.",
+        "Consultez le tableau officiel des paiements pour vérifier la limite du SRG selon votre revenu et votre situation familiale.",
+        "De 60 à 64 ans, renseignez-vous sur l’Allocation si votre conjoint reçoit la SV et répond aux critères du SRG. Vérifiez les règles de revenu, de statut, de résidence et de parrainage. Si votre conjoint est décédé, voyez l’Allocation au survivant dans le tableau des paiements.",
+        "Demandez une révision dans les 90 jours suivant la réception de la lettre de décision. Utilisez Mon dossier Service Canada, le formulaire ISP-3134 ou une lettre signée.",
+        "La page officielle de demande consultée ne donne pas de limite pour les paiements rétroactifs."
+      ],
+      "time": "Environ 14 jours en ligne ou 120 jours par la poste. Le délai peut être plus long.",
+      "phone": "Service Canada : 1-800-277-9914. ATS : 1-800-255-4786."
+    }
+  },
+  "veterans-disability": {
+    "name": "Prestations d’invalidité d’Anciens Combattants Canada",
+    "summary": "Un paiement pour un problème de santé diagnostiqué et lié à un service reconnu par Anciens Combattants Canada.",
+    "amount": "Le montant dépend de la prestation. Les taux affichés datent du 1er janvier 2026.",
+    "note": "À vérifier si vous avez un problème de santé lié à votre service. Le site ne pose pas de question sur votre service.",
+    "applyText": "Voir comment faire une demande à Anciens Combattants Canada",
+    "detail": {
+      "about": "Renseignez-vous si vous êtes militaire ou vétéran des Forces armées canadiennes, ou membre actuel ou ancien de la GRC. La liste comprend aussi les vétérans de la Seconde Guerre mondiale ou de la guerre de Corée, dont ceux de la marine marchande. Certains civils de la Seconde Guerre mondiale sont aussi visés. Le problème de santé doit être lié au service.",
+      "steps": [
+        "Faites votre demande dans Mon dossier ACC ou utilisez le formulaire PEN-923 par la poste ou en personne.",
+        "Remettez le formulaire papier à un bureau d’ACC, à un centre de transition des FAC ou à Service Canada. La Légion royale canadienne et Les Amputés de guerre offrent de l’aide gratuite.",
+        "Si vous avez quitté le service et qu’ACC vous envoie un questionnaire médical, faites-le remplir et signer par votre professionnel de la santé."
+      ],
+      "documents": ["Formulaire PEN-923 pour une demande papier", "Questionnaire médical si ACC vous l’envoie", "Formulaire de consentement VAC 928 si ACC doit joindre votre médecin"],
+      "tips": [
+        "Au 1er janvier 2026, l’indemnité pour douleur et souffrance à 100 % était de 1 419,82 $ par mois ou de 461 956,71 $ en un seul versement. La pension d’invalidité de catégorie 1 pour une personne seule était de 3 513,48 $ par mois.",
+        "Si vous avez de nouvelles preuves, demandez une révision ministérielle. Le Tribunal des anciens combattants (révision et appel) peut tenir une audience de révision, puis une audience d’appel.",
+        "Pour obtenir l’aide gratuite d’un avocat, appelez le Bureau de services juridiques des pensions au 1-877-228-2250. Le délai pour saisir la Cour fédérale est de 30 jours.",
+        "Le tableau officiel consulté n’affichait pas les taux de 2027."
+      ],
+      "time": "La page officielle de demande consultée ne donne pas de délai de décision.",
+      "phone": "Anciens Combattants Canada : 1-866-522-2122."
+    }
+  },
+  "nihb": {
+    "name": "Services de santé non assurés (SSNA)",
+    "summary": "Une couverture pour les membres inscrits des Premières Nations, les Inuit reconnus et certains enfants de moins de deux ans.",
+    "amount": "Couvre les produits et services de santé prévus. Aucun paiement fixe.",
+    "note": "À vérifier si cette situation vous concerne. Le site ne demande pas si vous êtes inscrit comme membre d’une Première Nation ou reconnu par une organisation inuite.",
+    "applyText": "Voir comment utiliser les SSNA",
+    "detail": {
+      "about": "Les SSNA couvrent certains médicaments, soins dentaires et de la vue, fournitures et équipements médicaux, services de counseling en santé mentale et déplacements médicaux au Canada.",
+      "steps": [
+        "Vérifiez si vous vivez au Canada et êtes inscrit en vertu de la Loi sur les Indiens ou reconnu comme Inuk par une organisation inuite de revendication territoriale. Pour un enfant de moins de deux ans, un parent doit répondre aux critères.",
+        "Présentez votre identifiant de client au fournisseur de soins. Renseignez-vous auprès de votre bureau régional sur la couverture ou le remboursement des frais payés.",
+        "En Colombie-Britannique, la Régie de la santé des Premières Nations gère la couverture pour les Premières Nations. Certaines autres communautés gèrent aussi leur propre couverture."
+      ],
+      "documents": ["Carte de client à présenter au fournisseur", "Lettre signée pour faire appel", "Autorisation écrite si une personne fait appel en votre nom"],
+      "tips": [
+        "Si un enfant de moins de deux ans est couvert par un parent, faites tôt la demande pour son propre statut.",
+        "Il y a trois niveaux d’appel. Vous ne pouvez pas contester une exclusion du programme. Envoyez la lettre signée par la poste, par télécopieur ou par le compte Web des SSNA, pas par courriel. Pour les déplacements médicaux, utilisez seulement la poste ou le télécopieur.",
+        "La page officielle sur les appels ne fixe pas de délai général pour faire appel."
+      ],
+      "time": "Les SSNA visent une décision d’appel dans les 30 jours ouvrables dans 80 % des cas. Les pages officielles consultées ne donnent pas de délai pour l’autorisation préalable.",
+      "phone": "Communiquez avec le bureau régional des SSNA. La page officielle sur l’admissibilité donne accès aux coordonnées régionales."
+    }
+  },
+  "jordans-principle": {
+    "name": "Principe de Jordan",
+    "summary": "De l’aide si un enfant des Premières Nations a du mal à obtenir des soins ou des services sociaux ou scolaires.",
+    "amount": "Selon les besoins approuvés de l’enfant. Aucun paiement fixe.",
+    "note": "À vérifier si vous cherchez de l’aide pour un enfant des Premières Nations. Le site ne demande pas quel est le lien de l’enfant avec une Première Nation.",
+    "applyText": "Voir comment envoyer une demande",
+    "detail": {
+      "about": "L’enfant doit être mineur et vivre au Canada de façon permanente. Vérifiez si l’enfant, son parent ou son tuteur est inscrit ou peut être inscrit en vertu de la Loi sur les Indiens. Vérifiez aussi si la Première Nation reconnaît l’enfant à cette fin ou si l’enfant vit habituellement dans une réserve.",
+      "steps": [
+        "Appelez le centre d’appels ou le point de contact régional. L’aide pour remplir le formulaire est gratuite.",
+        "Expliquez ce qui manque, ce qui tarde ou ce qui a été refusé. Envoyez le formulaire et les documents. Le formulaire PDF ne s’ouvre pas sur un téléphone.",
+        "Attendez l’approbation. Ne payez pas le produit ou le service avant de l’avoir reçue."
+      ],
+      "documents": [
+        "Formulaire de demande, preuve du lien de l’enfant avec une Première Nation, liste des coûts et évaluations",
+        "Lettre d’un professionnel de la santé ou de l’éducation au Canada, d’un Aîné ou d’un gardien du savoir qui connaît l’enfant",
+        "Consentement si vous agissez au nom du parent ou du tuteur"
+      ],
+      "tips": [
+        "Vous pouvez faire une demande pour de l’orthophonie, une aide à la mobilité, des fournitures médicales, du répit pour des besoins médicaux, du tutorat ou le transport aux rendez-vous.",
+        "En cas de refus, écrivez au point de contact régional dans l’année qui suit. Le programme vise à traiter les appels en 30 jours ouvrables. Vous avez ensuite 30 jours pour vous adresser à la Cour fédérale.",
+        "Pour les enfants inuit, voyez l’Initiative : Les enfants inuits d’abord. Pirutsiagutiit la remplace le 1er avril 2027. Services aux Autochtones Canada continue de recevoir les demandes pendant la transition. L’annonce ne dit pas comment faire une demande après le 1er avril."
+      ],
+      "time": "La page officielle signale des retards. Une fois le dossier complet, les délais ordonnés sont de 12 heures pour une demande urgente et de 48 heures pour les autres demandes. Ces délais ne sont pas garantis.",
+      "phone": "Appelez le 1-855-572-4453 en tout temps. ATS : 1-866-553-0554. Ce n’est pas un numéro d’urgence."
+    }
+  }
+}

@@ -1,0 +1,3 @@
+# French visitors often type /fr. Exact matches only: the pages under /fr/ are real files.
+/fr /?lang=fr 302
+/fr/ /?lang=fr 302

@@ -261,7 +261,7 @@
 
   /* Plain text. Empty when no official page gives an address to write to. */
   function letterText(id, fields = {}, lang = "en") {
-    const program = Object.hasOwn(byId, id) ? byId[id] : null;
+    const program = Object.prototype.hasOwnProperty.call(byId, id) ? byId[id] : null;
     if (!program?.to) return "";
     const fr = lang === "fr";
     const name = clean(fields.name) || (fr ? "[votre nom]" : "[your name]");
@@ -315,7 +315,7 @@
 
   /* Everything about one program except the letter itself. Nothing is folded away. */
   function resultHtml(id, lang = "en") {
-    const program = Object.hasOwn(byId, id) ? byId[id] : null;
+    const program = Object.prototype.hasOwnProperty.call(byId, id) ? byId[id] : null;
     if (!program) return "";
     const route = routeFor(id);
     const limit = route ? loadAppeals().deadlineHint(route) : "";
@@ -427,7 +427,7 @@
     }
     for (const name of ["input", "change"]) tool.addEventListener(name, remember);
     tool.hidden = false;
-    return { prefill(code) { if (!program.value && Object.hasOwn(REGIONS, code)) program.innerHTML = optionsHtml(lang, code); } };
+    return { prefill(code) { if (!program.value && Object.prototype.hasOwnProperty.call(REGIONS, code)) program.innerHTML = optionsHtml(lang, code); } };
   }
 
   const region = (code, note, rows, sources, extra = {}) => ({

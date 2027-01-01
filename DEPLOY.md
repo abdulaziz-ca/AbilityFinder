@@ -47,7 +47,7 @@ CI runs in tiers (`scripts/ci-scope.js` decides). Unit tests run on every change
 | Event | Browser tests | Deploys |
 |---|---|---|
 | Pull request | Chromium | No |
-| Push to `main` | Chromium, Firefox and WebKit | Yes, if everything passed |
+| Push to `main` | Chromium, Firefox and WebKit | Yes, if checks pass and the deploy token is set |
 | Manual run | Chromium, Firefox and WebKit | No |
 | Docs only (pull request or push) | None | No |
 
@@ -110,12 +110,16 @@ submission and confirm receipt before describing feedback delivery as operationa
 
 ## Link monitor
 
-- Cron runs every three hours.
-- `src/link-check.js` checks a bounded rotating batch and merges last-known results
-  into KV.
-- `GET /api/link-health` exposes the aggregate report.
-- Treat `broken`, `unreachable`, `inconclusive`, and `redirected` differently.
-  A Worker fetch failure is not proof that a browser link is dead.
+- Cron runs every three hours. The current 750 links take 75 runs at 10 links per
+  run: 225 hours, or 9 days and 9 hours, for a full sweep if all runs finish.
+  If the list changes, divide the report's `total` by 10, round up, and multiply
+  by three hours.
+- `src/link-check.js` checks one batch and merges the last results into KV.
+- `GET /api/link-health` shows the report. Check `coverage.lastFullSweepAt` for
+  the last full sweep and `coverage.linksPendingThisSweep` for what is still due.
+- HTTP 401, 403 and 429 mean the site refused the automated check. The report
+  lists these as `inconclusive`. A person needs to check them in a browser.
+  Check links listed as `broken` or `unreachable` by hand too.
 - Soft 404s can return 200; inspect the landed URL and content before replacement.
 
 ## Security and privacy checks
@@ -133,6 +137,13 @@ Cloudflare zone features may inject Browser Insights or challenge scripts at the
 edge. The current strict `script-src 'self'` CSP blocks those scripts. **Do not allow
 external analytics in CSP.** Disable Browser Insights/automatic injection in the
 Cloudflare dashboard if clean-console verification requires it.
+
+## Launch day checks
+
+- Confirm CI deployed current `main`. Run `npm run verify:deploy` on the live site.
+- Open both Help today pages. Check that Nunavut comes before 911 and the food link moves focus.
+- Try the phone menu on iOS Safari and print the handout in Firefox ESR 115.
+- Check the first new link report after the cron runs. Look for CPU limit errors and spot-check refused links by hand.
 
 ## Post-deploy verification
 
@@ -168,12 +179,12 @@ at 10s. It reports `coverage.lastFullSweepAt` without gating on it, because a
 something could not be evaluated.** A run that exits 2 is **not** a green verification.
 
 **One check can come back INCONCLUSIVE rather than pass or fail**, and it exits 2 when it
-does. If the live report's `catalogSignature` differs from the committed one, the link
-catalogue cannot be compared: that is expected within ~3h of a link-changing deploy, since
-the endpoint serves the last cron snapshot and only re-sweeps once the signature changes —
-but it is indistinguishable from an older deployment or real production drift. **A green
-run with an INCONCLUSIVE line has not verified the catalogue.** If it persists beyond one
-sweep, investigate by hand.
+does. If the live report's `catalogHash` differs from the hash of the committed list, the
+link catalogue cannot be compared: that is expected within about three hours of a link-changing deploy, since
+the endpoint serves the last cron report. The next successful run with the new catalogue
+writes the new signature and starts a fresh sweep. Until that run, the old signature looks
+like an older deploy. An INCONCLUSIVE line does not verify the catalogue. If the old
+signature is still there after the next run should have finished, check the cron logs.
 
 **It does not cover, and cannot:** step 1 (which commit was *meant* to ship), step 4 (the
 wizard, reload and IndexedDB restore), step 8 (privacy), step 9 (keyboard, theme, print,
@@ -187,9 +198,10 @@ production. Verify, then push again.
 
 1. **Confirm the release actually happened**, in whichever of the two ways it shipped.
    *Normal push to `main`:* `origin/main` matches the intended commit and the CI run for
-   that commit completed green. A docs-only push is green with `deploy` skipped. **A `deploy` job reporting success does not prove it
-   deployed** — it exits 0 either way, warning and skipping when the token is absent, so
-   confirm against the live site rather than the job's own conclusion.
+   that commit completed green. A docs-only push skips `deploy`. If a run reaches
+   the deploy step and `CLOUDFLARE_API_TOKEN` is missing, the step logs an error,
+   exits 1, and deploys nothing. Restore the secret and rerun CI on current `main`.
+   Confirm the release on the live site even when the deploy job passes.
    *Direct `npx wrangler deploy` recovery:* there is no CI run and `origin/main` may not
    match, which is expected — that path deliberately **bypasses the test gate**, so record
    what tree was deployed and treat the rest of this routine as the only verification you

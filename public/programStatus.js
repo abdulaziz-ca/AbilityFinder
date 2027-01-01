@@ -23,12 +23,13 @@
     }
     const deadlines = dates.filter(e => e.kind === "deadline" && e.intake)
       .flatMap(e => [e.date, ...(e.conflict || [])]).sort(byEnd);
-    const last = deadlines.at(-1);
+    const last = deadlines[deadlines.length - 1];
     const opens = dates.filter(e => e.kind === "opens").sort((a, b) => byEnd(a.date, b.date));
     // A named opening day is no longer ahead on that day. A month alone
     // does not identify a day, so let the entire month run first.
     const due = e => e.date === today || passed(e.date);
-    const previous = opens.filter(due).at(-1);
+    const pastOpens = opens.filter(due);
+    const previous = pastOpens[pastOpens.length - 1];
     const next = opens.find(e => !due(e));
     function format(date) {
       const [year, month, day] = date.split("-").map(Number);

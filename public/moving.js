@@ -413,8 +413,8 @@
   const forLang = (html, uiLang) => uiLang === "fr" ? html.replace(/<p class="detail-about moving-note">[^<]*<\/p>/g, "") : html;
 
   function planHtml(from, to, uiLang = "en") {
-    const a = Object.hasOwn(byCode, from) && byCode[from];
-    const b = Object.hasOwn(byCode, to) && byCode[to];
+    const a = Object.prototype.hasOwnProperty.call(byCode, from) && byCode[from];
+    const b = Object.prototype.hasOwnProperty.call(byCode, to) && byCode[to];
     if (!a || !b) return "";
     if (a === b) return '<p class="moving-same">Pick two different provinces.</p>';
     const part = (title, rows, fr) => `<section class="moving-part"><h3 class="topic-sub">${esc(title)}</h3>${rowsHtml(rows, title, linkTo, fr)}</section>`;
@@ -485,7 +485,7 @@
       const button = print && html && from.value !== to.value ? '<button class="tool-btn moving-print" type="button" data-moving-print>Print</button>' : "";
       plan.innerHTML = button + html;
     };
-    from.value = picked.from || (Object.hasOwn(byCode, province) ? province : "");
+    from.value = picked.from || (Object.prototype.hasOwnProperty.call(byCode, province) ? province : "");
     to.value = picked.to;
     from.addEventListener("change", () => { picked.from = from.value; update(); });
     to.addEventListener("change", () => { picked.to = to.value; update(); });
@@ -496,7 +496,7 @@
     });
     tool.hidden = false;
     update();
-    return { prefill(code) { if (!from.value && Object.hasOwn(byCode, code)) { from.value = code; update(); } } };
+    return { prefill(code) { if (!from.value && Object.prototype.hasOwnProperty.call(byCode, code)) { from.value = code; update(); } } };
   }
 
   // The static page: read the saved province, if any. Nothing is written.

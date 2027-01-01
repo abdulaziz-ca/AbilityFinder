@@ -29,11 +29,35 @@ test("English and French have the same phone, text and official links in the sam
 });
 
 test("links are https, tel or sms, every source is used, and a French link to an English page says so", () => {
-  for (const p of [en, fr]) for (const h of hrefs(p.blocksHtml)) assert.match(h, /^(https:\/\/\S+|(tel|sms):\d{3,11})$/);
+  for (const p of [en, fr]) for (const h of hrefs(p.blocksHtml)) {
+    if (h === "#food") assert.match(p.blocksHtml, /<section\b[^>]*\bid="food"[^>]*\btabindex="-1"/);
+    else assert.match(h, /^(https:\/\/\S+|(tel|sms):\d{3,11})$/);
+  }
   const used = new Set(hrefs(en.blocksHtml));
   for (const [id, s] of Object.entries(help.SOURCES)) {
     assert.ok(used.has(s.en.url), id);
     assert.equal(s.fr.url === s.en.url, s.fr.label.endsWith("(en anglais)"), id);
+  }
+});
+
+test("the food jump comes first and lands on the named food section", () => {
+  for (const [p, label] of [[en, "Food or a place to sleep tonight"], [fr, "De la nourriture ou un endroit où dormir ce soir"]]) {
+    assert.ok(p.blocksHtml.startsWith(`<p><a class="guide-link" href="#food">${label}</a></p>`));
+    assert.equal([...p.blocksHtml.matchAll(/\bid="food"/g)].length, 1);
+    assert.match(p.blocksHtml, /<section class="legal-block" id="food" tabindex="-1" aria-labelledby="food-title"><h2 id="food-title">[^<]+<\/h2>[^]*?href="tel:211"[^]*?<\/section>/);
+  }
+});
+
+test("the Nunavut warning and number come before the 911 link", () => {
+  for (const [p, warning, label] of [
+    [en, "Nunavut has no 9-1-1", "Call 911 (not in Nunavut)"],
+    [fr, "Le Nunavut n’a pas de 9-1-1", "Appeler le 911 (sauf au Nunavut)"],
+  ]) {
+    const danger = p.blocksHtml.split('<div class="legal-block">')[1];
+    const start = danger.indexOf(warning);
+    const local = danger.indexOf('href="tel:18679791111"');
+    const national = danger.indexOf(`href="tel:911">${label}</a>`);
+    assert.ok(start >= 0 && start < local && local < national);
   }
 });
 

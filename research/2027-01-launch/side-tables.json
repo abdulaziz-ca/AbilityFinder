@@ -1,0 +1,199 @@
+{
+  "public/data.js": {
+    "BENEFIT_VALUES": {
+      "ei-sickness": { "kind": "cash", "excludeFromEstimate": true, "year": 2027 },
+      "ei-caregiving": { "kind": "cash", "excludeFromEstimate": true, "year": 2027 },
+      "oas-gis": { "kind": "cash", "excludeFromEstimate": true, "year": 2027 },
+      "veterans-disability": { "kind": "cash", "excludeFromEstimate": true, "year": 2026 },
+      "nihb": { "kind": "coverage", "excludeFromEstimate": true },
+      "jordans-principle": { "kind": "coverage", "excludeFromEstimate": true }
+    },
+    "BENEFIT_META": {
+      "ei-sickness": { "effort": "Online form: about one hour, plus a medical certificate", "wait": "First payment about 28 days after you apply" },
+      "ei-caregiving": { "effort": "Online form and medical certificate", "wait": "First payment about 28 days after you apply" },
+      "oas-gis": { "effort": "Check your enrolment letter first", "wait": "About 14 days online or 120 days by mail" },
+      "veterans-disability": { "effort": "Apply online or on paper", "wait": "Not stated on the apply page" },
+      "nihb": { "effort": "Show client ID to your provider", "wait": "Prior approval wait not stated" },
+      "jordans-principle": { "effort": "Request form, cost list and support letter", "wait": "The program warns of delays" }
+    },
+    "BENEFIT_EXTRA": {
+      "ei-sickness": {
+        "confirm": "A medical reason you cannot work, at least 600 insured hours, and a drop in weekly pay of more than 40% for at least one week. Otherwise, you must be able to work.",
+        "faqs": [{ "q": "When should I apply?", "a": "Apply as soon as you stop work. You may lose benefits if you apply more than four weeks after your last day of work." }],
+        "related": []
+      },
+      "ei-caregiving": {
+        "confirm": "The caregiver's work or earnings record, a family or family-like tie, and the medical certificate.",
+        "faqs": [{ "q": "Who signs the medical certificate?", "a": "A doctor or nurse practitioner. If the person is abroad, a medical practitioner in that country can sign." }],
+        "related": []
+      },
+      "oas-gis": {
+        "confirm": "Age 65 or older for OAS and GIS. Service Canada checks status, residence and income. GIS also needs OAS.",
+        "faqs": [{ "q": "Do I need to apply?", "a": "Many people are enrolled in OAS without applying. Call Service Canada if you have no letter a month after you turn 64." }],
+        "related": []
+      },
+      "veterans-disability": {
+        "confirm": "The type of service and the link between service and the diagnosed condition.",
+        "faqs": [{ "q": "Can I get help with the form?", "a": "The Royal Canadian Legion and The War Amps offer free help." }],
+        "related": []
+      },
+      "nihb": {
+        "confirm": "Residence in Canada and registration, recognition, or coverage through a parent for a child under two.",
+        "faqs": [{ "q": "Who runs this coverage for BC First Nations?", "a": "The First Nations Health Authority runs the coverage." }],
+        "related": ["bc-fnha-health-benefits"]
+      },
+      "jordans-principle": {
+        "confirm": "The child's age, permanent residence in Canada, link to a First Nation, and the gap, delay or denial of a service.",
+        "faqs": [{ "q": "Should I pay first?", "a": "No. Wait for the program to approve the request before you pay." }],
+        "related": []
+      }
+    },
+    "BENEFIT_VERIFIED": {
+      "ei-sickness": "2027-01", "ei-caregiving": "2027-01", "oas-gis": "2027-01",
+      "veterans-disability": "2027-01", "nihb": "2027-01", "jordans-principle": "2027-01"
+    },
+    "BENEFIT_SIGNERS": {
+      "ei-caregiving": ["family doctor", "nurse practitioner"]
+    },
+    "BENEFIT_RENEWALS": {
+      "oas-gis": {
+        "kind": "yearly", "month": 4, "day": 30,
+        "hint": "For GIS, file your tax return by April 30 each year.",
+        "ask": "Yearly date: April 30, for your GIS tax return check",
+        "steps": ["File your taxes by April 30 each year if you receive GIS.", "Watch for your letter in July."],
+        "source": "https://www.canada.ca/en/services/benefits/publicpensions/old-age-security/guaranteed-income-supplement/while-receiving.html",
+        "verified": "2027-01"
+      }
+    }
+  },
+  "public/app.js": {
+    "SEARCH_ALIASES": {
+      "ei-sickness": ["ei sick leave", "assurance-emploi", "prestations de maladie de l’assurance-emploi"],
+      "ei-caregiving": ["ei caregiver", "assurance-emploi", "prestations pour proches aidants de l’assurance-emploi", "prestations de compassion"],
+      "oas-gis": ["oas", "gis", "sécurité de la vieillesse", "supplément de revenu garanti", "sv", "srg", "allocation au survivant"],
+      "veterans-disability": ["vac", "anciens combattants canada", "prestations d’invalidité", "indemnité pour douleur et souffrance"],
+      "nihb": ["nihb", "ssna", "services de santé non assurés"],
+      "jordans-principle": ["jordan principle", "principe de jordan", "initiative : les enfants inuits d’abord"]
+    },
+    "PRACTITIONER_FORMS": {
+      "ei-sickness": "the EI sickness medical certificate (INS5140 or your provider's own form)",
+      "ei-caregiving": "the EI caregiving medical certificate (INS5242B or INS5216B)",
+      "veterans-disability": "the medical questionnaire VAC sends you"
+    }
+  },
+  "scripts/gen-benefits-context.js": {
+    "frenchNames": {
+      "ei-sickness": ["prestations de maladie de l’assurance-emploi"],
+      "ei-caregiving": ["prestations pour proches aidants de l’assurance-emploi", "prestations de compassion"],
+      "oas-gis": ["sécurité de la vieillesse", "supplément de revenu garanti"],
+      "veterans-disability": ["prestations d’invalidité d’anciens combattants canada"],
+      "nihb": ["services de santé non assurés"],
+      "jordans-principle": ["principe de jordan"]
+    }
+  },
+  "public/letter.js": {
+    "names": {
+      "ei-sickness": ["EI sickness benefits", "Prestations de maladie de l’assurance-emploi"],
+      "ei-caregiving": ["EI caregiving benefits", "Prestations pour proches aidants de l’assurance-emploi"],
+      "oas-gis": ["Old Age Security and Guaranteed Income Supplement", "Sécurité de la vieillesse et Supplément de revenu garanti"],
+      "veterans-disability": ["Veterans Affairs Canada disability benefits", "Prestations d’invalidité d’Anciens Combattants Canada"],
+      "nihb": ["Non-Insured Health Benefits", "Services de santé non assurés"],
+      "jordans-principle": ["Jordan's Principle", "Principe de Jordan"]
+    },
+    "table": {
+      "ei-special": { "request": ["reconsideration", "révision"], "form": "INS5210" },
+      "oas": { "request": ["reconsideration", "révision"], "to": "Service Canada" },
+      "nihb": { "request": ["appeal", "appel"], "to": ["NIHB program", "Programme des SSNA"] },
+      "jordan": { "request": ["appeal", "appel"], "to": ["Regional focal point", "Point de contact régional"] }
+    }
+  },
+  "public/topicIndex.js": {
+    "APPEAL_KEYS": {
+      "ei-sickness": "ei-special", "ei-caregiving": "ei-special", "oas-gis": "oas",
+      "veterans-disability": "vac-disability", "nihb": "nihb", "jordans-principle": "jordan"
+    },
+    "PAYMENT_KEYS": {
+      "ei-sickness": "ei-sickness", "ei-caregiving": "ei-caregiving", "oas-gis": "oas"
+    },
+    "DOC_IDS_append": {
+      "sin": ["ei-sickness", "oas-gis"],
+      "medical": ["ei-sickness", "ei-caregiving", "veterans-disability"],
+      "deposit": ["ei-sickness", "oas-gis"],
+      "representative": ["nihb", "jordans-principle"]
+    }
+  },
+  "public/appeals.js": {
+    "routeSpecs": {
+      "ei-special": {
+        "ids": "ei-sickness ei-caregiving", "name": "EI sickness and caregiving benefits", "kind": "attach",
+        "source": "https://www.canada.ca/en/services/benefits/ei/ei-reconsideration.html",
+        "first": { "what": "Ask Service Canada for a review.", "deadline": "Within 30 days of when Service Canada told you its decision.", "how": "Mail INS5210 or take it in person. It is free. Explain why if your request is late." },
+        "next": { "what": "Appeal to the EI Board of Appeal.", "deadline": "Within 30 days of getting the review decision.", "how": "Follow the steps on the official page." }
+      },
+      "oas": {
+        "ids": "oas-gis", "name": "Old Age Security, GIS and Allowance", "kind": "letter",
+        "source": "https://www.canada.ca/en/services/benefits/publicpensions/old-age-security/request-reconsideration.html",
+        "first": { "what": "Ask Service Canada for a review.", "deadline": "Within 90 days of getting your decision letter.", "how": "Use My Service Canada Account, form ISP-3134 or a signed letter." },
+        "next": null
+      },
+      "vac-disability": {
+        "ids": "veterans-disability", "name": "Veterans Affairs Canada disability benefits", "kind": null,
+        "source": "https://www.veterans.gc.ca/en/veterans-rights/how-appeal",
+        "first": { "what": "Ask for a departmental review if you have new evidence.", "deadline": "No time limit stated on the page used here for this step.", "how": "Ask the Bureau of Pensions Advocates for a free lawyer: 1-877-228-2250." },
+        "next": { "what": "Ask the Veterans Review and Appeal Board for a review hearing, then an appeal hearing if needed.", "deadline": "Federal Court: 30 days.", "how": "Use the official page to check the steps with the Board." }
+      },
+      "nihb": {
+        "ids": "nihb", "name": "Non-Insured Health Benefits", "kind": "letter",
+        "source": "https://www.sac-isc.gc.ca/eng/1579792696583/1579792732972",
+        "first": { "what": "Send a signed appeal letter.", "deadline": "The official page does not state a general deadline.", "how": "Use mail, fax or the NIHB web account, not email. For medical travel use mail or fax only." },
+        "next": null,
+        "help": ["There are three levels. NIHB aims to decide appeals within 30 business days 80% of the time.", "If someone appeals for you, give them written permission."],
+        "cannot": ["You cannot appeal items the program excludes."]
+      },
+      "jordan": {
+        "ids": "jordans-principle", "name": "Jordan's Principle", "kind": "letter",
+        "source": "https://www.sac-isc.gc.ca/eng/1568396296543/1582657596387",
+        "first": { "what": "Send a written appeal.", "deadline": "Within one year of the denial.", "how": "Send it to the regional focal point. The program aims to review it in 30 business days." },
+        "next": { "what": "Ask the Federal Court to review the decision.", "deadline": "Within 30 days.", "how": "Check the official request page for the next step." }
+      }
+    }
+  },
+  "public/payments.js": {
+    "routeSpecs": {
+      "ei-sickness": {
+        "ids": "ei-sickness", "source": "https://www.canada.ca/en/services/benefits/ei/ei-sickness/after-applying.html",
+        "paid": ["There is one unpaid week. The first payment is about 28 days after you apply."],
+        "report": ["File reports every two weeks."], "phone": "1-800-206-7218", "tty": "1-800-529-3742", "appeal": "ei-special"
+      },
+      "ei-caregiving": {
+        "ids": "ei-caregiving", "source": "https://www.canada.ca/en/services/benefits/ei/caregiving/after-applying.html",
+        "paid": ["There is one unpaid week. Only one caregiver serves it if you share the benefit. The first payment is about 28 days after you apply."],
+        "report": ["File reports every two weeks."], "phone": "1-800-206-7218", "tty": "1-800-529-3742", "appeal": "ei-special"
+      },
+      "oas": {
+        "ids": "oas-gis", "source": "https://www.canada.ca/en/services/benefits/publicpensions/old-age-security/guaranteed-income-supplement/while-receiving.html",
+        "paid": ["Check monthly rates on the official payment table. File your taxes by April 30 for GIS and watch for the July letter."],
+        "report": ["GIS is not paid if you are outside Canada for more than six months."], "phone": "1-800-277-9914", "tty": "1-800-255-4786", "appeal": "oas"
+      }
+    }
+  },
+  "public/freeHelp.js": {
+    "PROGRAM_HELP": {
+      "ei-sickness": {}, "ei-caregiving": {}, "oas-gis": {}, "veterans-disability": {}, "nihb": {}, "jordans-principle": {}
+    },
+    "notes": "Empty entries document no confirmed catalogue helper IDs. Named official help remains in the guide. No need to paste empty objects into runtime."
+  },
+  "public/reasons.js": {
+    "holdIds": ["ei-sickness", "ei-caregiving", "oas-gis", "veterans-disability", "nihb", "jordans-principle"],
+    "notes": "Do not copy a CPP or CDB file-request address, privacy law, fee, or service standard. The supplied sources do not confirm a file-request route for any of the six. Appeal steps are in appeals.js specs."
+  },
+  "integrationNotes": [
+    "Route specs are merge payloads, not objects to paste into routes. Add their URLs to pages; use route(), step(), block(), late(), owed() and tel() to translate the specs, with FED region and verification month 2027-01 for new sources. Use only sourced instructions for late payments and overpayments; ask the program if not stated. EI and OAS phone sources are in README.md.",
+    "OAS is already present as an unkeyed topic route in payments.js and appeals.js. Do not duplicate its key or attach all existing topic copy to this record. Use the supplied scoped facts for the new by-ID link. If replacing the topic route, also change appeals.js deadlineHint: the special oas branch assumes next is non-null and adds deadlines not in the launch sources. Keep the topic-only content separate if retaining it.",
+    "Do not enable an appeal letter for Veterans without a verified template route. Set its kind to null. For EI use attach, since INS5210 is the request. No tribunal templates: the source notes do not verify the specific details needed by that tool.",
+    "Do not add payments-topic routes for VAC, NIHB or Jordan's Principle: there is no confirmed late, wrong or overpayment process in the supplied notes. See their guide amounts, contacts and appeal steps instead.",
+    "No fixed BENEFIT_DATES or BENEFIT_STATUS entries. The four-week EI sickness caution and decision-based appeal periods are not calendar dates. April 1 is an Inuit Child First Initiative change, not a confirmed end date for Jordan's Principle. The annual GIS tax date belongs to BENEFIT_RENEWALS, not BENEFIT_DATES.",
+    "No taxNote or denials copy without sourced facts. No signer table for EI sickness or VAC: the supplied notes do not list an exhaustive set of provider types. No early-payment estimate or annual extrapolation.",
+    "The existing topic links, start cards, received-program options, tribunal hints, free-help links and changelog are curated features, not required entries for every program. Generated data-core, data-browse, links, benefit context, guide pages and change index must not be hand-edited."
+  ]
+}
