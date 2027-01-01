@@ -3439,8 +3439,9 @@ const BENEFIT_INDEX = [["waterloo-ontario-renovates","Region of Waterloo","ON","
 const AF_LOADED_PACKS = new Set();
 function AF_ADD_PACK(province, records) {
   const ids = new Set(BENEFITS.map(b => b.id));
-  for (const b of records) if (!ids.has(b.id)) { BENEFITS.push(b); ids.add(b.id); }
   const order = new Map(BENEFIT_INDEX.map((row, i) => [row[0], i]));
+  // An open page may get a pack from a newer release. Only add IDs its own index knows.
+  for (const b of records) if (order.has(b.id) && !ids.has(b.id)) { BENEFITS.push(b); ids.add(b.id); }
   BENEFITS.sort((a, b) => order.get(a.id) - order.get(b.id));
   AF_LOADED_PACKS.add(province);
 }

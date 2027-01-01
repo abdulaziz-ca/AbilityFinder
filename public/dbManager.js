@@ -361,5 +361,34 @@
     moveToFocus();
   }
 
-  return { IndexedDBManager, display: Object.freeze({ cleanA11y, migrateA11y, applyDisplay }) };
+  // Theme and text size are shared by both surfaces. Separate keys let a guide
+  // change either preference without touching the app's revisioned snapshot or
+  // racing a change to the other preference. Older snapshots remain a fallback.
+  const displayPrefs = (function () {
+    const prefix = "abilityfinder.display.";
+    const valid = (key, value) => key === "theme" ? value === "dark" || value === "light"
+      : key === "fontScale" && typeof value === "number" && value >= 0.9 && value <= 1.6;
+    function get(key, fallback) {
+      try {
+        const value = JSON.parse(root.localStorage.getItem(prefix + key));
+        if (valid(key, value)) return value;
+      } catch { /* storage can be blocked */ }
+      return fallback;
+    }
+    function set(key, value) {
+      if (!valid(key, value)) return;
+      try { root.localStorage.setItem(prefix + key, JSON.stringify(value)); } catch { /* keep it for this visit */ }
+    }
+    function listen(update) {
+      root.addEventListener("storage", event => {
+        if (!event.key?.startsWith(prefix)) return;
+        const key = event.key.slice(prefix.length);
+        const value = get(key);
+        if (value !== undefined) update(key, value);
+      });
+    }
+    return Object.freeze({ get, set, listen });
+  })();
+
+  return { IndexedDBManager, display: Object.freeze({ cleanA11y, migrateA11y, applyDisplay, prefs: displayPrefs }) };
 });

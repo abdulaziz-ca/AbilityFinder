@@ -63,6 +63,7 @@ test("SEC-02: the assistant API refuses cross-origin and origin-less callers", a
     data: "{}",
   });
   expect(crossOrigin.status()).toBe(403);
+  expect((await crossOrigin.json()).code).toBe("forbidden");
   expect(crossOrigin.headers()["cache-control"]).toBe("no-store");
   expectNoCorsGrant(crossOrigin);
 
@@ -88,6 +89,7 @@ test("method handling", async ({ request, baseURL }) => {
   });
 
   expect(response.status()).toBe(405);
+  expect((await response.json()).code).toBe("method_not_allowed");
 });
 
 test("SEC-04: oversized bodies are refused on both write endpoints", async ({ request, baseURL }) => {
@@ -106,6 +108,7 @@ test("SEC-04: oversized bodies are refused on both write endpoints", async ({ re
     expect(response.status(), endpoint).toBe(413);
     const json = await response.json();
     expect(json.error, endpoint).toMatch(/too large/i);
+    expect(json.code, endpoint).toBe("too_long");
   }
 });
 
@@ -120,12 +123,18 @@ test("SEC-04: a small malformed body still reaches validation", async ({ request
 
   expect(response.status()).toBe(400);
   expect(response.status()).not.toBe(413);
+  expect((await response.json()).code).toBe("bad_request");
 });
 
 test("the link-health report is public and serves from KV", async ({ request }) => {
   const response = await request.get("/api/link-health");
   expect(response.status()).toBe(200);
-  await response.json();
+  expect(response.headers()["cache-control"]).toBe("no-store");
+  expect(response.headers()["x-robots-tag"]).toBe("noindex");
+  const report = await response.json();
+  for (const internal of ["catalogSignature", "schemaVersion", "links", "run"]) {
+    expect(report).not.toHaveProperty(internal);
+  }
 });
 
 test("DEPLOY-01: parked data is not served, and real assets are", async ({ request }) => {

@@ -22,39 +22,32 @@
     <script defer src="/programStatus.js?v=289"></script>
     <script src="/guide-prefs.js?v=289"></script>
     <script defer src="/analytics.js"></script>
-    <style>
-      .guide-link, .guide-link:visited {
-        color: var(--accent-hi);
-        text-decoration: underline;
-        text-decoration-color: var(--accent-line);
-        text-underline-offset: 0.16em;
-      }
-      .guide-link:hover {
-        color: var(--accent);
-        text-decoration-color: currentColor;
-        text-decoration-thickness: 2px;
-      }
-      .guide-link:focus-visible {
-        color: var(--accent-hi);
-        outline: 2px solid var(--accent);
-        outline-offset: 3px;
-        border-radius: 4px;
-        text-decoration-color: currentColor;
-      }
-    </style>
   </head>
   <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
     <header class="nav">
       <div class="nav-inner">
         <a class="brand" href="https://abilityfinder.ca/" aria-label="AbilityFinder home"><span class="brand-name">AbilityFinder</span></a>
         <div class="nav-right">
           <a class="guide-link" href="https://abilityfinder.ca/">Find benefits</a>
           <a class="guide-link" href="https://abilityfinder.ca/guides/">Program guides</a>
+          <details class="guide-display" hidden>
+            <summary>Display</summary>
+            <div class="guide-display-options">
+              <label>Display
+                <select id="guideTheme" class="select-input">
+                  <option value="light">Light</option>
+                  <option value="dark">Dark</option>
+                </select>
+              </label>
+              <label><input type="checkbox" id="guideText"> Larger text</label>
+            </div>
+          </details>
         </div>
       </div>
     </header>
     <div class="wrap">
-      <main class="detail">
+      <main id="main-content" tabindex="-1" class="detail">
         <header class="detail-hero">
           <p class="eyebrow">Ontario · Home support</p>
           <h1 class="detail-title">Enhanced Respite for medically fragile children</h1>

@@ -24,6 +24,9 @@ test("core plus all packs reproduce every source record and exact catalogue orde
       vm.runInContext(pack, ctx); // repeated loads and the shared city dedupe
       const partial = snapshot(ctx, "BENEFITS");
       const ids = new Set(partial.map(b => b.id));
+      const indexedIds = snapshot(ctx, "BENEFIT_INDEX").filter(row => row[2] === province).map(row => row[0]);
+      assert.ok(indexedIds.length, `${province} has no indexed records`);
+      for (const id of indexedIds) assert.ok(ids.has(id), `${province} pack is missing ${id}`);
       assert.deepEqual(partial, expected.filter(b => ids.has(b.id)));
     }
     assert.deepEqual(snapshot(ctx, "BENEFITS"), expected);
@@ -33,6 +36,24 @@ test("core plus all packs reproduce every source record and exact catalogue orde
   vm.runInContext(read("data-core.js"), fallback);
   vm.runInContext(read("data.js"), fallback); // kill switch: no lexical collisions
   assert.deepEqual(snapshot(fallback, "BENEFITS"), expected);
+});
+
+test("a pack from a newer release only adds records that the open page indexes", () => {
+  const pack = read("data-pack-ON.js");
+  const current = vm.createContext({});
+  vm.runInContext(read("data-core.js"), current);
+  vm.runInContext(pack, current);
+  const expected = snapshot(current, "BENEFITS");
+  assert.ok(expected.some(b => b.id === "odsp"));
+
+  const older = vm.createContext({});
+  vm.runInContext(read("data-core.js"), older);
+  // Simulate an older page whose catalogue did not know one of the pack IDs.
+  vm.runInContext('BENEFIT_INDEX.splice(BENEFIT_INDEX.findIndex(row => row[0] === "odsp"), 1)', older);
+  vm.runInContext(pack, older);
+  vm.runInContext(pack, older);
+  assert.equal(vm.runInContext('AF_LOADED_PACKS.has("ON")', older), true);
+  assert.deepEqual(snapshot(older, "BENEFITS"), expected.filter(b => b.id !== "odsp"));
 });
 
 test("ensurePacks shares in-flight requests, validates packs, retries errors and honours the kill switch", async () => {

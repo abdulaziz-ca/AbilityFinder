@@ -7,7 +7,10 @@
   choices.forEach((choice) => {
     choice.addEventListener("click", () => {
       choices.forEach((button) => button.setAttribute("aria-pressed", String(button === choice)));
-      cta.hidden = false;
+      if (cta.hidden) {
+        cta.hidden = false;
+        document.getElementById("embedStatus").textContent = t("embed.linkReady", document.documentElement.lang);
+      }
     });
   });
 })();

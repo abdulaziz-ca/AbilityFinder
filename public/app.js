@@ -5520,7 +5520,10 @@ async function loadState() {
   await AbilityFinderDB.migrateLegacyState(undefined, (legacy) =>
     AbilityFinderState.sanitizeLegacyState(legacy, PERSISTENCE_SELECTIONS));
   const saved = await AbilityFinderDB.loadState({});
-  applyRestored(restoreSnapshot(saved));
+  const restored = restoreSnapshot(saved);
+  restored.theme = AbilityFinderDisplay.prefs.get("theme", restored.theme);
+  restored.a11y.fontScale = AbilityFinderDisplay.prefs.get("fontScale", restored.a11y.fontScale);
+  applyRestored(restored);
 }
 
 /* Never show results, or a later question, before the earlier questions are answered. */
@@ -5700,12 +5703,16 @@ function wireAccessibility() {
   panel.querySelectorAll("[data-size]").forEach((b) => b.addEventListener("click", () => {
     const shift = b.dataset.size === "up" ? 10 : -10;
     a11y.fontScale = b.dataset.size === "reset" ? 1 : Math.min(160, Math.max(90, Math.round(a11y.fontScale * 100) + shift)) / 100;
+    AbilityFinderDisplay.prefs.set("fontScale", a11y.fontScale);
     update(announceSize);
   }));
   panel.querySelectorAll("[data-toggle]").forEach((b) => b.addEventListener("click", () => {
     const key = b.dataset.toggle;
     const words = A11Y_TILES[key]?.[1];
-    if (key === "fontScale") a11y.fontScale = A11Y_TEXT_LEVELS.find((scale) => scale > a11y.fontScale) || 1;
+    if (key === "fontScale") {
+      a11y.fontScale = A11Y_TEXT_LEVELS.find((scale) => scale > a11y.fontScale) || 1;
+      AbilityFinderDisplay.prefs.set("fontScale", a11y.fontScale);
+    }
     else if (words) a11y[key] = Number(a11y[key]) < words.length ? Number(a11y[key]) + 1 : false;
     else a11y[key] = !a11y[key];
     update(() => b.getAttribute("aria-label") || `${t(`a11y.${key}`)}: ${t(a11y[key] ? "a11y.on" : "a11y.off")}`);
@@ -5715,6 +5722,7 @@ function wireAccessibility() {
   document.getElementById("a11yReset").addEventListener("click", () => {
     stopReadAloud();
     a11y = AbilityFinderState.cleanA11y();
+    AbilityFinderDisplay.prefs.set("fontScale", a11y.fontScale);
     scroller.scrollTop = 0;
     update(() => t("a11y.resetDone"));
   });
@@ -5739,28 +5747,48 @@ function splitSentences(text) {
 }
 function buildTtsUnits() {
   ttsUnits = [];
-  const sel = "#app h1, #app h2, #app h3, #app p, #app li, #app .amount, #app .step-kicker, #app .eyebrow, #app .group-title, #app .st-card, #app .v2-life-panel [data-nav]";
-  const shut = (el) => { const box = el.closest("details:not([open])"); return !!box && !el.closest("summary"); };
-  // A list item written as paragraphs is read paragraph by paragraph, and a card of programs program by program.
-  const parted = (el) => el.tagName === "LI" && (el.matches(".os-card") || !!el.querySelector(":scope > p"));
-  const els = [...document.querySelectorAll(sel)].filter((el) => el.offsetParent !== null && !shut(el) && !parted(el) && !el.closest('[aria-hidden="true"]') && el.textContent.trim());
-  els.forEach((el) => {
-    // wrap plain-text blocks into sentence spans so each can be highlighted
-    if (el.children.length === 0) {
-      const parts = splitSentences(el.textContent);
-      if (parts.length > 1) {
-        el.innerHTML = parts.map((s) => `<span class="tts-s">${ttsEscape(s)}</span>`).join(" ");
-        el.querySelectorAll(".tts-s").forEach((sp) => ttsUnits.push(sp));
-        return;
+  const app = document.getElementById("app");
+  const selector = "h1, h2, h3, p, li, dt, .amount, .step-kicker, .eyebrow, .group-title, .st-card, .v2-life-panel [data-nav], .opt .label, .opt .sub";
+  const select = app.querySelector("#selInput");
+  const selectLabel = select && document.getElementById(select.getAttribute("aria-labelledby"));
+  let run = null;
+  function flush() {
+    if (run?.text.trim()) {
+      for (const text of splitSentences(run.text)) ttsUnits.push({ ...run, text });
+    }
+    run = null;
+  }
+  function visit(el, owner, lang) {
+    if (el.hidden || el.matches('[aria-hidden="true"], script, style, select') || el.offsetParent === null) return;
+    lang = el.getAttribute("lang") || lang;
+    if (el === selectLabel) {
+      flush();
+      ttsUnits.push({ el, lang, text: el.textContent.trim(), select });
+      return;
+    }
+    if (el.matches(selector) && !el.matches("li.os-card")) owner = el;
+    // Retain sentence highlighting for plain text, without re-reading a nested unit.
+    if (owner === el && !el.children.length && splitSentences(el.textContent).length > 1) {
+      flush();
+      el.innerHTML = splitSentences(el.textContent).map(text => `<span class="tts-s">${ttsEscape(text)}</span>`).join(" ");
+    }
+    const closed = el.matches("details:not([open])");
+    for (const node of el.childNodes) {
+      if (node.nodeType === Node.ELEMENT_NODE) {
+        if (!closed || node === el.querySelector(":scope > summary")) visit(node, node.matches(".tts-s") ? node : owner, lang);
+      } else if (owner && !closed && node.nodeType === Node.TEXT_NODE) {
+        if (run?.el !== owner || run.lang !== lang) { flush(); run = { el: owner, lang, text: "" }; }
+        run.text += node.textContent;
       }
     }
-    ttsUnits.push(el);
-  });
+  }
+  visit(app, null, app.closest("[lang]")?.lang || LANG);
+  flush();
 }
 function toggleReadAloud() {
   const rb = document.getElementById("a11yRead");
   if (!("speechSynthesis" in window)) {
-    if (rb) rb.querySelector(".lbl").textContent = "Not supported";
+    if (rb) rb.querySelector(".lbl").textContent = t("a11y.noSpeech");
     return;
   }
   if (ttsActive) { stopReadAloud(); return; }
@@ -5774,16 +5802,29 @@ function speakNext() {
   if (!ttsActive) return;
   if (ttsIndex >= ttsUnits.length) { stopReadAloud(); return; }
   document.querySelectorAll(".tts-active").forEach((e) => e.classList.remove("tts-active"));
-  const el = ttsUnits[ttsIndex];
+  const { el, text, lang, select } = ttsUnits[ttsIndex];
   el.classList.add("tts-active");
   el.scrollIntoView({ block: "center", behavior: a11y.motion || matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
-  const u = new SpeechSynthesisUtterance(el.textContent);
-  u.lang = LANG === "fr" ? "fr-CA" : "en-CA";
+  const selected = select?.selectedOptions[0];
+  const valueLang = selected?.closest("[lang]")?.lang || lang;
+  const value = selected?.textContent.trim();
+  const u = new SpeechSynthesisUtterance(value && valueLang === lang ? `${text} ${value}` : text);
+  u.lang = ttsVoiceLang(lang);
   u.rate = 0.98;
-  u.onend = () => { ttsIndex++; speakNext(); };
-  u.onerror = () => { ttsIndex++; speakNext(); };
+  u.onend = () => {
+    if (value && valueLang !== lang && ttsActive) {
+      const choice = new SpeechSynthesisUtterance(value);
+      choice.lang = ttsVoiceLang(valueLang);
+      choice.rate = u.rate;
+      choice.onend = choice.onerror = advanceTts;
+      window.speechSynthesis.speak(choice);
+    } else advanceTts();
+  };
+  u.onerror = advanceTts;
   window.speechSynthesis.speak(u);
 }
+function ttsVoiceLang(lang) { return lang === "fr" || lang === "en" ? `${lang}-CA` : lang; }
+function advanceTts() { ttsIndex++; speakNext(); }
 function stopReadAloud() {
   ttsActive = false;
   if ("speechSynthesis" in window) window.speechSynthesis.cancel();
@@ -5805,6 +5846,7 @@ function applyStaticI18n() {
   document.querySelectorAll("[data-href-fr]").forEach((el) => { el.setAttribute("href", LANG === "fr" ? el.dataset.hrefFr : el.dataset.hrefEn); });
   document.querySelectorAll("[data-i18n-label]").forEach((el) => { el.setAttribute("aria-label", t(el.dataset.i18nLabel)); });
   document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => { el.placeholder = t(el.dataset.i18nPlaceholder); });
+  document.querySelectorAll("[data-i18n-title]").forEach((el) => { el.title = t(el.dataset.i18nTitle); });
   syncA11yPanel();
   const label = document.getElementById("langLabel");
   if (label) label.textContent = LANG === "fr" ? "FR" : "EN";
@@ -6724,6 +6766,7 @@ function renderLandingV2() {
           <span>${icon("link")}${t("trust.official")}</span>
         </div>
         <p class="hero-today">${t("today.ask")} <a class="linklike" href="${LANG === "fr" ? "/fr/aide-maintenant" : "/help-today"}">${t("today.link")}</a></p>
+        <button class="linklike hero-motion" id="heroMotion" type="button">${t(a11y.motion ? "display.motionPlay" : "display.motionPause")}</button>
       </div>
     </section>
 
@@ -7467,7 +7510,7 @@ function landingTailHtml() {
       </label>
       <div class="fb-actions">
         <button class="btn btn-primary" id="fb-send">${t("fb.send")} ${icon("arrowRight")}</button>
-        <button class="btn btn-ghost" id="fb-mailto" type="button">${icon("external")} Open my email app instead</button>
+        <button class="btn btn-ghost" id="fb-mailto" type="button">${icon("external")} ${t("fb.emailApp")}</button>
       </div>
       <p class="fb-note" id="fb-status" role="status" aria-live="polite">${t("fb.note")}</p>
     </div>
@@ -7738,6 +7781,12 @@ function lifeEventNoteHtml(step) {
 }
 
 function wireLanding() {
+  document.getElementById("heroMotion")?.addEventListener("click", () => {
+    a11y.motion = !a11y.motion;
+    applyA11y();
+    persistA11y();
+    document.getElementById("heroMotion")?.focus({ preventScroll: true });
+  });
   const app = document.getElementById("app");
   app.querySelectorAll(".life-event-card.menu-item[data-nav], .v2-life-panel [data-nav]").forEach((card) => {
     card.addEventListener("click", () => startFromLifeEvent(card.dataset.nav));
@@ -8191,7 +8240,7 @@ function infoList(keys) {
 function renderAccessibilityStatement() {
   const block = (h, body) => `<div class="legal-block"><h2>${h}</h2>${body}</div>`;
   return `<section class="legal credibility-page">
-    <button class="back-link" id="access-back">${icon("arrowLeft")} Back</button>
+    <button class="back-link" id="access-back">${icon("arrowLeft")} ${t("access.back")}</button>
     <p class="section-label">${t("access.kicker")}</p>
     <h1 class="legal-title">${t("access.title")}</h1>
     <p class="legal-lede">${t("access.lede")}</p>
@@ -8201,7 +8250,7 @@ function renderAccessibilityStatement() {
     ${block(t("access.limits.h"), infoList(["access.limits.1", "access.limits.2", "access.limits.3"]))}
     ${block(t("access.barrier.h"), `<p>${t("access.barrier.p")} <button class="linklike" type="button" data-page-feedback>${t("fb.send")}</button></p>`)}
     <p class="cred-reviewed">${t("access.reviewed")}</p>
-    <button class="back-link bottom" id="access-back2">${icon("arrowLeft")} Back</button>
+    <button class="back-link bottom" id="access-back2">${icon("arrowLeft")} ${t("access.back")}</button>
   </section>`;
 }
 
@@ -8571,10 +8620,17 @@ function wireGrants() {
   document.querySelectorAll("[data-grants-back]").forEach((button) => button.addEventListener("click", () => setState("landing")));
   document.querySelectorAll("[data-grants-filter]").forEach((button) => button.addEventListener("click", () => {
     grantsAudience = button.dataset.grantsFilter;
-    lastRenderKey = null;
+    const railScroll = button.parentElement.scrollLeft;
+    const filtersScroll = button.closest(".v2-filters")?.scrollTop || 0;
     render();
-    const again = document.querySelector(`[data-grants-filter="${grantsAudience}"]`);
-    if (again) again.focus();
+    const next = document.querySelector(`[data-grants-filter="${grantsAudience}"]`);
+    if (next) {
+      next.parentElement.scrollLeft = railScroll;
+      const filters = next.closest(".v2-filters");
+      if (filters) filters.scrollTop = filtersScroll;
+      next.focus({ preventScroll: true });
+    }
+    v2DirApply(true);
   }));
   wirePageFeedback();
   v2WireDirectory();
@@ -9608,6 +9664,8 @@ function wireBackup() {
       root.inert = false;
     }
     if (!saved && AbilityFinderDB.lastWriteConflict) return;
+    AbilityFinderDisplay.prefs.set("theme", next.theme);
+    AbilityFinderDisplay.prefs.set("fontScale", a11y.fontScale);
     applyStaticI18n();
     applyA11y();
     document.getElementById("askConsent").hidden = false;
@@ -9826,7 +9884,7 @@ function renderStep(step) {
       .map((c) => `<option value="${c}" ${answers[step.key] === c ? "selected" : ""}>${c}</option>`)
       .join("");
     controlHtml = `
-      <select class="select-input" id="selInput" aria-label="${T.q}">
+      <select class="select-input" id="selInput" aria-labelledby="wizard-question" aria-describedby="wizard-help">
         <option value="" ${!answers[step.key] ? "selected" : ""} disabled>${T.placeholder || "Choose…"}</option>
         ${opts}
       </select>`;
@@ -9854,7 +9912,7 @@ function renderStep(step) {
     // Design v2: long lists (the disability list has 12) sit in two columns on wide screens.
     const twoCol = stepOpts.length === 2 ? "two" : isDesignV2() && stepOpts.length > 6 ? "many" : "";
     controlHtml = `
-      <fieldset class="wizard-options-fieldset" aria-describedby="wizard-help">
+      <fieldset class="wizard-options-fieldset" aria-describedby="wizard-help${step.type === "multi" ? "" : " wizard-tap-next"}">
         <legend class="sr-only">${T.q}</legend>
         <div class="options ${twoCol}">${optionsHtml}</div>
       </fieldset>`;
@@ -9888,6 +9946,7 @@ function renderStep(step) {
           </span>
           <span class="sn-go">${icon("arrowRight")}</span>
         </button>` : ""}
+      ${step.type !== "multi" && step.type !== "select" ? `<p class="step-help wizard-tap-next" id="wizard-tap-next">${t("wiz.tapNext")}</p>` : ""}
       ${controlHtml}
     </div>
     <div class="nav-row"><div class="nav-row-in">
@@ -10230,7 +10289,7 @@ function renderScenarioPanel(currentEvaluated) {
       <p class="scenario-intro">${t("scenario.intro")}</p>
       <div class="scenario-controls">${controls.join("")}</div>
       ${scenarioChanges.size ? `<div class="scenario-active"><span>${t("scenario.active")}</span>${chips}<button type="button" class="linklike scenario-reset">${t("scenario.reset")}</button></div>` : ""}
-      <div class="scenario-diff" aria-live="polite" aria-atomic="true">${diff}</div>
+      <div class="scenario-diff" tabindex="-1">${diff}</div>
       <p class="scenario-estimate"><b>${t("scenario.estimate")}</b> ${t("scenario.note")}</p>
     </div>
   </section>`;
@@ -10559,7 +10618,7 @@ function renderResults() {
   <div class="results-tools">
     <button class="tool-btn" id="printList">${icon("print")}${t("res.print")}</button>
     <button class="tool-btn" id="changeAnswers">${icon("list")}${t("res.changeAnswers")}</button>
-    ${groups.g1.length ? `<div class="group-toggle" role="group" aria-label="Show programs to check"${enOnly()}>
+    ${groups.g1.length ? `<div class="group-toggle" role="group" aria-label="${t("res.viewLabel")}">
       <button class="gt-btn ${groupMode === "priority" ? "on" : ""}" data-group="priority" aria-pressed="${groupMode === "priority"}">${icon("list")}${t("res.byAnswers")}</button>
       <button class="gt-btn ${groupMode === "category" ? "on" : ""}" data-group="category" aria-pressed="${groupMode === "category"}">${icon("grid")}${t("res.byCategory")}</button>
     </div>` : ""}
@@ -10587,7 +10646,7 @@ function renderResults() {
       <summary>${t("nm.summary")} (${no.length}) — ${t("nm.tap")}</summary>
       ${no.map((e) => `
         <div class="nm-item">
-          <b>${e.b.name}</b>
+          <b${recAttr(e.b)}>${reqEscape(e.b.name)}</b>
           <span class="why">${e.r.reasons[0] || t("nm.default")}</span>
         </div>`).join("")}
     </details>`;
@@ -11556,12 +11615,19 @@ function wireResults() {
     scenarioToggle.setAttribute("aria-expanded", String(scenarioOpen));
     document.getElementById("scenario-panel").hidden = !scenarioOpen;
   });
+  const scenarioUpdate = (target, message) => {
+    scenarioOpen = true;
+    render();
+    (document.querySelector(target) || document.querySelector(".scenario-diff"))?.focus();
+    appsAnnounce(message);
+  };
   document.querySelectorAll("[data-scenario-select]").forEach((select) =>
     select.addEventListener("change", () => {
       if (!select.value) return;
       const key = select.dataset.scenarioSelect;
       const step = STEPS.find((item) => item.key === key);
       if (!step) return;
+      const id = key === "situation" ? `situation:${select.value}` : key;
       if (key === "situation") {
         const active = scenarioAnswerModel().situation.includes(select.value);
         const optionLabel = scenarioOptionLabel(step, select.value);
@@ -11575,14 +11641,20 @@ function wireResults() {
           .find((value) => String(value) === select.value);
         scenarioChanges.set(key, { id: key, key, value: optionValue, label: `${select.previousElementSibling.textContent}: ${scenarioOptionLabel(step, optionValue)}` });
       }
-      scenarioOpen = true;
-      render();
+      scenarioUpdate(`[data-scenario-select="${key}"]`, t("scenario.updated").replace("{change}", scenarioChanges.get(id).label));
     })
   );
-  document.querySelectorAll("[data-scenario-remove]").forEach((button) =>
-    button.addEventListener("click", () => { scenarioChanges.delete(button.dataset.scenarioRemove); scenarioOpen = true; render(); })
-  );
-  document.querySelector(".scenario-reset")?.addEventListener("click", () => { scenarioChanges.clear(); scenarioOpen = true; render(); });
+  const scenarioChips = [...document.querySelectorAll("[data-scenario-remove]")];
+  scenarioChips.forEach((button, index) => button.addEventListener("click", () => {
+    const neighbour = scenarioChips[index + 1] || scenarioChips[index - 1];
+    const change = scenarioChanges.get(button.dataset.scenarioRemove);
+    scenarioChanges.delete(button.dataset.scenarioRemove);
+    scenarioUpdate(neighbour ? `[data-scenario-remove="${CSS.escape(neighbour.dataset.scenarioRemove)}"]` : ".scenario-diff", t("scenario.removed").replace("{change}", change.label));
+  }));
+  document.querySelector(".scenario-reset")?.addEventListener("click", () => {
+    scenarioChanges.clear();
+    scenarioUpdate(".scenario-diff", t("scenario.cleared"));
+  });
 
   document.querySelectorAll(".js-req-guide").forEach(link =>
     link.addEventListener("click", event => {
@@ -11680,6 +11752,8 @@ function wireResults() {
       groupMode = mode;
       notifyStateChange("results-filter-change");
       render();
+      document.querySelector(`[data-group="${mode}"]`)?.focus();
+      appsAnnounce(t("res.viewChanged").replace("{view}", t(mode === "category" ? "res.byCategory" : "res.byAnswers")));
     })
   );
 
@@ -12238,6 +12312,13 @@ function renderBrowseV2({ themeChips, levelChips, disChips, needChips, disNote, 
 }
 let browseStatusTimer = 0;
 const browseCountText = (n) => isDesignV2() ? t(n === 1 ? "l2b.countOne" : "l2b.count").replace("{n}", n) : `${n} benefit${n === 1 ? "" : "s"}`;
+function announceBrowseCount() {
+  clearTimeout(browseStatusTimer);
+  const status = document.getElementById("browseStatus");
+  if (status) browseStatusTimer = setTimeout(() => {
+    status.textContent = document.getElementById("browseCount")?.textContent || "";
+  }, 700);
+}
 function refreshBrowse() {
   const results = document.getElementById("browseResults");
   const count = document.getElementById("browseCount");
@@ -12249,8 +12330,7 @@ function refreshBrowse() {
     const n = items.length;
     count.textContent = browseCountText(n);
     // Screen readers hear the count once typing pauses, not after every key.
-    const status = document.getElementById("browseStatus");
-    if (status) { clearTimeout(browseStatusTimer); browseStatusTimer = setTimeout(() => { status.textContent = browseCountText(n); }, 700); }
+    announceBrowseCount();
   }
   document.querySelectorAll("[data-btheme]").forEach((c) => {
     c.classList.toggle("on", c.dataset.btheme === browseTheme); c.setAttribute("aria-pressed", String(c.dataset.btheme === browseTheme));
@@ -12295,6 +12375,7 @@ function wireBrowse() {
     render();
     const search = document.getElementById("browseInput");
     if (search) search.focus();
+    announceBrowseCount();
   });
 
   const input = document.getElementById("browseInput");
@@ -12323,6 +12404,7 @@ function wireBrowse() {
       render();      // full render: the explainer line above the list has to change too
       const again = document.querySelector(`[data-bdis="${browseDis}"]`);
       if (again) again.focus();
+      announceBrowseCount();
     }));
   document.querySelectorAll("[data-bneed]").forEach((c) =>
     c.addEventListener("click", () => {
@@ -12331,6 +12413,7 @@ function wireBrowse() {
       render();
       const again = document.querySelector(`[data-bneed="${browseNeed}"]`);
       if (again) again.focus();
+      announceBrowseCount();
     }));
 
   // delegate "View guide" clicks (survives partial innerHTML refreshes)
@@ -13028,6 +13111,7 @@ function askSetBusy(busy) {
   askBusy = busy;
   const send = document.getElementById("askSend");
   const stop = document.getElementById("askStop");
+  if (document.activeElement === (busy ? send : stop)) document.getElementById("askInput")?.focus();
   if (send) send.hidden = busy;
   if (stop) stop.hidden = !busy;
 }
@@ -13067,9 +13151,9 @@ async function askSend(question) {
       if (controller !== askController) return;
       bubble.remove();
       askBubble("err", msg);
-      askAnnounce(msg);
       askHistory.pop();
-      if (/too long/i.test(msg) || askHistory.length >= ASK_MAX_MESSAGES) showAskCap();
+      if (/too long/i.test(msg) || askHistory.length >= ASK_MAX_MESSAGES) showAskCap(msg);
+      else askAnnounce(msg);
       return;
     }
     const reader = res.body.getReader();
@@ -13106,8 +13190,8 @@ async function askSend(question) {
       bubble.remove(); const m = t("ask.noreply"); askBubble("err", m); askAnnounce(m); askHistory.pop();
     } else {
       askHistory.push({ role: "assistant", content: answer });
-      askAnnounce(answer);
-      if (askHistory.length >= ASK_MAX_MESSAGES) showAskCap();
+      if (askHistory.length >= ASK_MAX_MESSAGES) showAskCap(answer);
+      else askAnnounce(answer);
     }
   } catch (e) {
     clearIdle();
@@ -13126,14 +13210,15 @@ async function askSend(question) {
   }
 }
 
-function showAskCap() {
+function showAskCap(message) {
   const newBtn = document.getElementById("askNew");
   const input = document.getElementById("askInput");
   const send = document.getElementById("askSend");
   if (newBtn) { newBtn.hidden = false; newBtn.textContent = t("ask.new"); }
+  if ([input, send, document.getElementById("askStop")].includes(document.activeElement)) newBtn?.focus();
   if (input) input.disabled = true;
   if (send) send.disabled = true;
-  askAnnounce(t("ask.capReached"));
+  askAnnounce(`${message} ${t("ask.capReached")}`);
 }
 function resetAskConversation(restoring = false) {
   askController?.abort();
@@ -13143,10 +13228,7 @@ function resetAskConversation(restoring = false) {
   const log = document.getElementById("askLog");
   if (log) {
     log.innerHTML = "";
-    const hint = document.createElement("p");
-    hint.className = "ask-hint";
-    hint.textContent = "Ask about a word, a form, or a step you are stuck on. For example: what does T2201 mean?";
-    log.appendChild(hint);
+    log.appendChild(askHint());
   }
   const newBtn = document.getElementById("askNew");
   const input = document.getElementById("askInput");
@@ -13155,6 +13237,14 @@ function resetAskConversation(restoring = false) {
   if (send) send.disabled = false;
   if (input) { input.disabled = false; input.value = ""; if (!restoring) input.focus(); }
   askAnnounce(restoring ? "" : t("ask.newStarted"));
+}
+
+function askHint() {
+  const hint = document.createElement("p");
+  hint.className = "ask-hint";
+  hint.dataset.i18n = "ask.hint";
+  hint.textContent = t("ask.hint");
+  return hint;
 }
 
 function wireAssistant() {
@@ -13171,13 +13261,8 @@ function wireAssistant() {
   const showChat = () => {
     consent.hidden = true;
     bodyEl.hidden = false;
-    if (!document.getElementById("askLog").children.length) {
-      const hint = document.createElement("p");
-      hint.className = "ask-hint";
-      hint.textContent =
-        "Ask about a word, a form, or a step you are stuck on. For example: what does T2201 mean?";
-      document.getElementById("askLog").appendChild(hint);
-    }
+    const log = document.getElementById("askLog");
+    if (!log.children.length) log.appendChild(askHint());
   };
 
   const open = (yes) => {
@@ -13191,7 +13276,7 @@ function wireAssistant() {
   fab.addEventListener("click", () => open(panel.hidden));
   document.getElementById("askClose").addEventListener("click", () => { open(false); focusOpener(); });
   const askStop = document.getElementById("askStop");
-  if (askStop) askStop.addEventListener("click", () => { askCancelled = true; if (askController) askController.abort(); });
+  if (askStop) askStop.addEventListener("click", () => { input.focus(); askCancelled = true; if (askController) askController.abort(); });
   const askNew = document.getElementById("askNew");
   if (askNew) askNew.addEventListener("click", () => resetAskConversation());
 
@@ -13203,8 +13288,13 @@ function wireAssistant() {
   });
 
   // Esc closes, matching the rest of the app's panels.
-  panel.addEventListener("keydown", (e) => {
-    if (e.key === "Escape") { open(false); focusOpener(); }
+  document.addEventListener("keydown", (e) => {
+    if (e.key !== "Escape" || e.defaultPrevented || panel.hidden) return;
+    const otherDialog = document.querySelector('dialog[open], [aria-modal="true"]:not([hidden])');
+    if (otherDialog?.getClientRects().length || document.activeElement?.closest('[role="dialog"]:not(#askPanel), [role="alertdialog"]')) return;
+    e.preventDefault();
+    open(false);
+    focusOpener();
   });
 
   // Enter sends; Shift+Enter makes a new line.
@@ -13216,6 +13306,7 @@ function wireAssistant() {
     e.preventDefault();
     const q = input.value.trim();
     if (!q || askBusy) return;
+    input.focus();
     input.value = "";
     askSend(q);
   });
@@ -13327,8 +13418,14 @@ document.addEventListener("DOMContentLoaded", async () => {
       const cur = document.documentElement.getAttribute("data-theme") === "light" ? "light" : "dark";
       const next = cur === "light" ? "dark" : "light";
       document.documentElement.setAttribute("data-theme", next);
+      AbilityFinderDisplay.prefs.set("theme", next);
       notifyStateChange("theme-change");
     });
+
+  AbilityFinderDisplay.prefs.listen((key, value) => {
+    if (key === "theme") document.documentElement.setAttribute("data-theme", value);
+    else { a11y.fontScale = value; applyA11y(); }
+  });
 
   // subtle nav border once the page is scrolled
   const nav = document.getElementById("nav");

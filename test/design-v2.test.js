@@ -25,7 +25,23 @@ test("the v2 layer is built into styles.css and fully scoped under html.v2", () 
   // Every selector in the block starts with html.v2 (inside @media too); @keyframes are global names prefixed v2.
   const stripped = block.replace(/\/\*[\s\S]*?\*\//g, "").replace(/@keyframes\s+([\w-]+)\s*\{(?:[^{}]*\{[^{}]*\})*[^{}]*\}/g, (m, name) => { assert.match(name, /^v2/, `keyframes ${name} is v2-prefixed`); return ""; });
   const selectors = [...stripped.matchAll(/(?:^|[{}])\s*([^{}@][^{}]*)\{/g)].map((m) => m[1].trim()).filter(Boolean);
-  const bad = selectors.flatMap((sel) => sel.split(",").map((s) => s.trim())).filter((s) => s && !s.startsWith("@") && !s.startsWith("html.v2") && !/^(from|to|\d+%)/.test(s));
+  // Nested commas in :is(), :has(), and attribute values are not selector separators.
+  const splitList = (sel) => {
+    const entries = [];
+    let start = 0, depth = 0, quote = null;
+    for (let i = 0; i < sel.length; i++) {
+      const c = sel[i];
+      if (c === "\\") { i++; continue; }
+      if (quote) { if (c === quote) quote = null; }
+      else if (c === '"' || c === "'") quote = c;
+      else if (c === "(" || c === "[") depth++;
+      else if (c === ")" || c === "]") depth--;
+      else if (c === "," && depth === 0) { entries.push(sel.slice(start, i).trim()); start = i + 1; }
+    }
+    entries.push(sel.slice(start).trim());
+    return entries;
+  };
+  const bad = selectors.flatMap(splitList).filter((s) => s && !s.startsWith("@") && !s.startsWith("html.v2") && !/^(from|to|\d+%)/.test(s));
   assert.deepEqual(bad, [], "unscoped selectors would change the old design too");
 });
 

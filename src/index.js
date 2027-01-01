@@ -22,8 +22,9 @@ import { runLinkCheck, REPORT_KEY } from "./link-check.js";
 // 2026-05-30 deprecation). Roughly 60 Neurons per question, so the free
 // allocation is very roughly 150 questions/day.
 const MODEL = "@cf/meta/llama-4-scout-17b-16e-instruct";
-const MAX_TOKENS = 1024;
+const MAX_TOKENS = 600;
 const MAX_QUESTION_CHARS = 2000;
+const MAX_CONVERSATION_CHARS = 8000;
 const MAX_TURNS = 20;
 // 20 messages x 2,000 chars is the app-level ceiling; 64 KB leaves generous room
 // for JSON overhead while refusing anything that could never be valid. Cloudflare
@@ -433,7 +434,19 @@ function buildSystemPrompt(messages) {
 }
 
 const AI_DAILY_LIMIT = "The assistant has reached its free daily limit. It resets overnight. The benefit guides all still work.";
-const aiCapacityError = (error) => /capacity|limit|quota|429|3040/i.test(String(error?.message ?? error));
+const AI_BUSY = "The assistant is busy right now. Please try again shortly.";
+const AI_STREAM_ERROR = "Something went wrong reaching the assistant. Please try again.";
+
+// Cloudflare's own error number, never the message text.
+const aiErrorNumber = error => error?.code ?? error?.error?.code ?? /\b\d{3,4}\b/.exec(String(error?.message ?? error))?.[0] ?? "no number";
+
+function aiErrorCode(error) {
+  const details = [error, error?.error, ...(Array.isArray(error?.errors) ? error.errors : [])];
+  const text = details.map(item => [item?.code, item?.status, item?.statusCode, item?.name, item?.message ?? item].join(" ")).join(" ");
+  if (/\b3036\b|daily free allocation|\bneurons\b/i.test(text)) return "daily_limit";
+  if (/\b(?:3040|408|429|504)\b|capacity temporarily exceeded|time[ -]?out|timed out|deadline exceeded/i.test(text)) return "busy";
+  return "unavailable";
+}
 
 function errorResponse(message, status, code) {
   return new Response(JSON.stringify({ error: message, code }), {
@@ -456,15 +469,21 @@ async function readJsonCapped(request) {
   const reader = request.body.getReader();
   const chunks = [];
   let total = 0;
-  for (;;) {
-    const { done, value } = await reader.read();
-    if (done) break;
-    total += value.byteLength;
-    if (total > MAX_BODY_BYTES) {
-      await reader.cancel().catch(() => {});
-      return { tooLarge: true };
+  try {
+    for (;;) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      total += value.byteLength;
+      if (total > MAX_BODY_BYTES) {
+        await reader.cancel().catch(() => {});
+        return { tooLarge: true };
+      }
+      chunks.push(value);
     }
-    chunks.push(value);
+  } catch {
+    return { malformed: true };
+  } finally {
+    reader.releaseLock();
   }
   const bytes = new Uint8Array(total);
   let offset = 0;
@@ -491,7 +510,7 @@ function bodyTooLarge(request) {
  */
 function rejectNonSameOrigin(request) {
   const origin = request.headers.get("Origin");
-  if (!origin) return errorResponse("Requests must come from this AbilityFinder site.", 403);
+  if (!origin) return errorResponse("Requests must come from this AbilityFinder site.", 403, "forbidden");
 
   try {
     const parsed = new URL(origin);
@@ -500,7 +519,7 @@ function rejectNonSameOrigin(request) {
   } catch {
     // Treat malformed and opaque origins exactly like a cross-origin request.
   }
-  return errorResponse("Requests must come from this AbilityFinder site.", 403);
+  return errorResponse("Requests must come from this AbilityFinder site.", 403, "forbidden");
 }
 
 function apiOptionsResponse() {
@@ -539,19 +558,32 @@ function withTransportSecurity(response, url) {
 
 /** Reject anything that isn't a clean [{role: "user"|"assistant", content: "..."}] list. */
 function validateMessages(raw) {
-  if (!Array.isArray(raw) || raw.length === 0) return "No question was sent.";
-  if (raw.length > MAX_TURNS) return "This conversation is too long. Please start a new one.";
+  if (!Array.isArray(raw) || raw.length === 0) return errorResponse("No question was sent.", 400, "bad_request");
+  if (raw.length > MAX_TURNS) return errorResponse("This conversation is too long. Please start a new one.", 400, "too_long");
 
   for (const m of raw) {
-    if (!m || typeof m !== "object") return "Malformed message.";
-    if (m.role !== "user" && m.role !== "assistant") return "Malformed message.";
-    if (typeof m.content !== "string" || m.content.trim() === "") return "Malformed message.";
+    if (!m || (m.role !== "user" && m.role !== "assistant") || typeof m.content !== "string" || m.content.trim() === "") {
+      return errorResponse("Malformed message.", 400, "bad_request");
+    }
     if (m.content.length > MAX_QUESTION_CHARS) {
-      return `Please keep your question under ${MAX_QUESTION_CHARS} characters.`;
+      return errorResponse(`Please keep your question under ${MAX_QUESTION_CHARS} characters.`, 400, "too_long");
     }
   }
-  if (raw[raw.length - 1].role !== "user") return "Malformed message.";
+  if (raw[raw.length - 1].role !== "user") return errorResponse("Malformed message.", 400, "bad_request");
   return null;
+}
+
+function recentConversation(messages) {
+  // Keep the longest suffix of whole turns that starts with a user. The
+  // validated latest question fits on its own, even if all history is dropped.
+  let start = messages.length - 1;
+  let chars = 0;
+  for (let i = start; i >= 0; i--) {
+    chars += messages[i].content.length;
+    if (chars > MAX_CONVERSATION_CHARS) break;
+    if (messages[i].role === "user") start = i;
+  }
+  return messages.slice(start).map(({ role, content }) => ({ role, content }));
 }
 
 /**
@@ -560,61 +592,106 @@ function validateMessages(raw) {
  * stable if the model or provider is ever swapped.
  */
 function toClientStream(aiStream) {
+  const reader = aiStream.getReader();
   const decoder = new TextDecoder();
   const encoder = new TextEncoder();
   let buffer = "";
+  let cancelled = false;
+  let lengthLimited = false;
+
+  async function cancelUpstream(reason) {
+    try {
+      await reader.cancel(reason);
+    } catch {
+      // The upstream stream may already have failed or closed.
+    } finally {
+      reader.releaseLock();
+    }
+  }
 
   return new ReadableStream({
-    async start(controller) {
+    async pull(controller) {
       const send = (event, data) =>
         controller.enqueue(encoder.encode(`event: ${event}\ndata: ${JSON.stringify(data)}\n\n`));
 
       try {
-        for await (const chunk of aiStream) {
-          buffer += decoder.decode(chunk, { stream: true });
-
-          // Keep the trailing partial line in the buffer for the next chunk.
+        do {
+          const { done, value } = await reader.read();
+          if (cancelled) return;
+          buffer += done ? decoder.decode() : decoder.decode(value, { stream: true });
           const lines = buffer.split("\n");
-          buffer = lines.pop() ?? "";
+          buffer = done ? "" : lines.pop();
+          let ended = done;
 
           for (const line of lines) {
             const trimmed = line.trim();
             if (!trimmed.startsWith("data:")) continue;
-
             const payload = trimmed.slice(5).trim();
-            if (payload === "" || payload === "[DONE]") continue;
-
-            try {
-              const parsed = JSON.parse(payload);
-              const t = parsed.response;
-              // Workers AI streams numeric tokens as JSON numbers, not strings
-              // ("T2201" arrives as "T", 220, 1). A truthy check would silently
-              // swallow a literal 0 token, so test for null/undefined and
-              // normalise to a string for the client.
-              if (t !== undefined && t !== null && t !== "") {
-                send("delta", { text: String(t) });
-              }
-            } catch {
-              // A malformed chunk shouldn't kill an otherwise good answer.
+            if (payload === "[DONE]") {
+              ended = true;
+              break;
+            }
+            let parsed;
+            try { parsed = JSON.parse(payload); } catch { continue; }
+            if (parsed?.error || parsed?.errors?.length) throw parsed;
+            lengthLimited ||= (parsed?.finish_reason ?? parsed?.choices?.[0]?.finish_reason) === "length";
+            const t = parsed?.response;
+            // Workers AI streams numeric tokens as JSON numbers, including 0.
+            if (t !== undefined && t !== null && t !== "") {
+              send("delta", { text: String(t) });
             }
           }
-        }
-        send("done", {});
-      } catch (err) {
-        // Headers are already sent, so the status can't change -- report in-band.
-        const msg = String(err?.message ?? err);
-        console.error("Workers AI request failed:", msg);
 
-        // The daily free allocation running out is expected, not a bug. Say so
-        // plainly rather than showing a generic error.
-        send("error", aiCapacityError(msg)
-          ? { message: AI_DAILY_LIMIT, code: "daily_limit" }
-          : { message: "Something went wrong reaching the assistant. Please try again." });
-      } finally {
+          if (ended || lengthLimited) {
+            // A token cap is a normal completion. The page keeps and announces
+            // the partial answer it received, instead of showing an error.
+            send("done", lengthLimited ? { finish_reason: "length" } : {});
+            controller.close();
+            if (done) reader.releaseLock();
+            else void cancelUpstream();
+            return;
+          }
+        } while (controller.desiredSize > 0);
+      } catch (err) {
+        if (cancelled) return;
+        // Headers are already sent, so report the error in-band.
+        const code = aiErrorCode(err);
+        if (code === "unavailable") console.error("Workers AI request failed:", aiErrorNumber(err));
+        send("error", { message: code === "daily_limit" ? AI_DAILY_LIMIT : code === "busy" ? AI_BUSY : AI_STREAM_ERROR, code });
         controller.close();
+        void cancelUpstream();
       }
     },
+    cancel(reason) {
+      cancelled = true;
+      return cancelUpstream(reason);
+    },
   });
+}
+
+function rateLimitIp(ip) {
+  if (ip === null) return "unknown";
+  if (!ip.includes(":") || !/^[\da-f:.]+$/i.test(ip)) return ip;
+
+  let host;
+  try {
+    // The URL parser normalizes IPv6, including dotted IPv4 tails.
+    host = new URL(`http://[${ip}]`).hostname.slice(1, -1);
+  } catch {
+    return ip;
+  }
+  const [head, tail] = host.split("::");
+  const groups = head ? head.split(":") : [];
+  if (tail !== undefined) {
+    const suffix = tail ? tail.split(":") : [];
+    groups.push(...Array(8 - groups.length - suffix.length).fill("0"), ...suffix);
+  }
+  if (groups.slice(0, 5).every(part => part === "0") && groups[5] === "ffff") {
+    const hi = parseInt(groups[6], 16);
+    const lo = parseInt(groups[7], 16);
+    return [hi >> 8, hi & 255, lo >> 8, lo & 255].join(".");
+  }
+  return `${groups.slice(0, 4).join(":")}::/64`;
 }
 
 /**
@@ -627,14 +704,14 @@ function toClientStream(aiStream) {
 async function limitOr503(env, key) {
   if (!env.ASK_LIMIT || typeof env.ASK_LIMIT.limit !== "function") {
     console.error("ASK_LIMIT binding missing");
-    return errorResponse("This service is temporarily unavailable. Please try again shortly.", 503);
+    return errorResponse("This service is temporarily unavailable. Please try again shortly.", 503, "unavailable");
   }
   try {
     const { success } = await env.ASK_LIMIT.limit({ key });
     return success ? "ok" : "limited";
-  } catch (err) {
-    console.error("rate limit check failed:", err?.message ?? err);
-    return errorResponse("This service is temporarily unavailable. Please try again shortly.", 503);
+  } catch {
+    console.error("Rate limit check failed");
+    return errorResponse("This service is temporarily unavailable. Please try again shortly.", 503, "unavailable");
   }
 }
 
@@ -642,53 +719,48 @@ async function handleAsk(request, env) {
   const originError = rejectNonSameOrigin(request);
   if (originError) return originError;
   if (request.method === "OPTIONS") return apiOptionsResponse();
-  if (request.method !== "POST") return errorResponse("Use POST.", 405);
+  if (request.method !== "POST") return errorResponse("Use POST.", 405, "method_not_allowed");
 
   // A pure header read, so refuse an impossible body before touching any binding:
   // no rate-limit write, no AI or email quota, no parse.
-  if (bodyTooLarge(request)) return errorResponse("That request is too large.", 413);
+  if (bodyTooLarge(request)) return errorResponse("That request is too large.", 413, "too_long");
 
   if (!env.AI) {
     console.error("AI binding missing");
-    return errorResponse("The assistant is not available right now.", 503);
+    return errorResponse("The assistant is not available right now.", 503, "unavailable");
   }
 
-  // Rate limit per IP. Guards the shared daily allocation from a single visitor.
-  const ip = request.headers.get("CF-Connecting-IP") ?? "unknown";
-  const rl = await limitOr503(env, ip);
+  // Rate limit per IPv4 address or IPv6 /64 to guard the shared allocation.
+  const rl = await limitOr503(env, rateLimitIp(request.headers.get("CF-Connecting-IP")));
   if (rl !== "ok") {
     return rl === "limited"
-      ? errorResponse("You are sending questions too quickly. Please wait a minute.", 429)
+      ? errorResponse("You are sending questions too quickly. Please wait a minute.", 429, "rate_limited")
       : rl;
   }
 
   const parsed = await readJsonCapped(request);
-  if (parsed.tooLarge) return errorResponse("That request is too large.", 413);
-  if (parsed.malformed) return errorResponse("Malformed request.", 400);
-  const body = parsed.body;
+  if (parsed.tooLarge) return errorResponse("That request is too large.", 413, "too_long");
+  if (parsed.malformed) return errorResponse("Malformed request.", 400, "bad_request");
+  const invalid = validateMessages(parsed.body?.messages);
+  if (invalid) return invalid;
+  const messages = recentConversation(parsed.body.messages);
 
-  const invalid = validateMessages(body?.messages);
-  if (invalid) return errorResponse(invalid, 400);
-
-  let aiStream;
+  let clientStream;
   try {
-    aiStream = await env.AI.run(MODEL, {
+    const aiStream = await env.AI.run(MODEL, {
       stream: true,
       max_tokens: MAX_TOKENS,
-      messages: [
-        { role: "system", content: buildSystemPrompt(body.messages) },
-        ...body.messages.map((m) => ({ role: m.role, content: m.content })),
-      ],
+      messages: [{ role: "system", content: buildSystemPrompt(messages) }, ...messages],
     });
+    clientStream = toClientStream(aiStream);
   } catch (err) {
     // Failed before streaming started, so we can still return a real status.
-    console.error("Workers AI call failed:", err?.message ?? err);
-    return aiCapacityError(err)
-      ? errorResponse(AI_DAILY_LIMIT, 503, "daily_limit")
-      : errorResponse("The assistant is busy right now. Please try again shortly.", 503);
+    const code = aiErrorCode(err);
+    if (code === "unavailable") console.error("Workers AI call failed:", aiErrorNumber(err));
+    return errorResponse(code === "daily_limit" ? AI_DAILY_LIMIT : AI_BUSY, 503, code);
   }
 
-  return new Response(toClientStream(aiStream), {
+  return new Response(clientStream, {
     headers: {
       "Content-Type": "text/event-stream; charset=utf-8",
       "Cache-Control": "no-store",
@@ -713,36 +785,40 @@ async function handleFeedback(request, env) {
   const originError = rejectNonSameOrigin(request);
   if (originError) return originError;
   if (request.method === "OPTIONS") return apiOptionsResponse();
-  if (request.method !== "POST") return errorResponse("Use POST.", 405);
+  if (request.method !== "POST") return errorResponse("Use POST.", 405, "method_not_allowed");
 
   // A pure header read, so refuse an impossible body before touching any binding:
   // no rate-limit write, no AI or email quota, no parse.
-  if (bodyTooLarge(request)) return errorResponse("That request is too large.", 413);
+  if (bodyTooLarge(request)) return errorResponse("That request is too large.", 413, "too_long");
 
-  if (!env.FEEDBACK_MAIL) return errorResponse("Feedback is not available right now.", 503);
+  if (!env.FEEDBACK_MAIL) return errorResponse("Feedback is not available right now.", 503, "unavailable");
 
-  // Same limiter as the assistant: this sends mail, so it is worth guarding.
-  const ip = request.headers.get("CF-Connecting-IP") ?? "unknown";
-  const rl = await limitOr503(env, `fb:${ip}`);
+  // Same limiter as the assistant, with separate counters for feedback.
+  const rl = await limitOr503(env, `fb:${rateLimitIp(request.headers.get("CF-Connecting-IP"))}`);
   if (rl !== "ok") {
     return rl === "limited"
-      ? errorResponse("You are sending feedback too quickly. Please wait a minute.", 429)
+      ? errorResponse("You are sending feedback too quickly. Please wait a minute.", 429, "rate_limited")
       : rl;
   }
 
   const parsed = await readJsonCapped(request);
-  if (parsed.tooLarge) return errorResponse("That request is too large.", 413);
-  if (parsed.malformed) return errorResponse("Malformed request.", 400);
+  if (parsed.tooLarge) return errorResponse("That request is too large.", 413, "too_long");
+  if (parsed.malformed) return errorResponse("Malformed request.", 400, "bad_request");
   const body = parsed.body;
 
-  const message = String(body?.message ?? "").trim();
-  const rawKind = String(body?.kind ?? "").trim();
+  let message, rawKind, replyTo;
+  try {
+    message = String(body?.message ?? "").trim();
+    rawKind = String(body?.kind ?? "").trim();
+    replyTo = String(body?.email ?? "").trim().slice(0, 200);
+  } catch {
+    return errorResponse("Malformed request.", 400, "bad_request");
+  }
   const kind = FEEDBACK_KINDS.includes(rawKind) ? rawKind : "Something else";
-  const replyTo = String(body?.email ?? "").trim().slice(0, 200);
 
-  if (!message) return errorResponse("Please write a message first.", 400);
+  if (!message) return errorResponse("Please write a message first.", 400, "bad_request");
   if (message.length > MAX_FEEDBACK_CHARS) {
-    return errorResponse(`Please keep it under ${MAX_FEEDBACK_CHARS} characters.`, 400);
+    return errorResponse(`Please keep it under ${MAX_FEEDBACK_CHARS} characters.`, 400, "too_long");
   }
   // Header injection guard: a newline in a header field could forge headers.
   const safeReply = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(replyTo) ? replyTo : "";
@@ -761,10 +837,10 @@ async function handleFeedback(request, env) {
       text,
       ...(safeReply ? { replyTo: safeReply } : {}),
     });
-  } catch (err) {
-    console.error("feedback send failed:", err?.message ?? err);
-    // Don't lose their words — tell them the mail-app route still works.
-    return errorResponse("Could not send from here. Try the 'open my email app' option instead.", 502);
+  } catch {
+    console.error("Feedback send failed");
+    // Don't lose their words: tell them the mail-app route still works.
+    return errorResponse("Could not send from here. Try the 'open my email app' option instead.", 502, "send_failed");
   }
 
   return new Response(JSON.stringify({ ok: true }), {
@@ -775,28 +851,70 @@ async function handleFeedback(request, env) {
   });
 }
 
-/**
- * Public report endpoint. It contains no user data, only
- * the health of links we already publish. Making it public also means anyone who
- * spots a dead link can see it's known. noindex so it stays out of search.
- */
-async function handleLinkHealth(request, env) {
-  if (!env.LINK_HEALTH) return errorResponse("Link health is not configured.", 503);
+const LINK_HEALTH_TTL_MS = 5 * 60 * 1000;
+let cachedLinkHealth;
+let linkHealthExpiresAt = 0;
+let pendingLinkHealth;
 
-  let raw;
+async function publicLinkHealth(report) {
+  // The app does not consume the report. Keep the aggregate and flagged links
+  // for direct readers, not cron state, raw fetch errors, or every checked URL.
+  const {
+    status, checkedAt, total, okCount, brokenCount, unreachableCount,
+    inconclusiveCount, skippedDynamic, coverage, broken, unreachable, inconclusive, redirected,
+  } = report;
+  if (typeof checkedAt !== "string" && typeof status !== "string") {
+    throw new Error("Invalid link health report");
+  }
+  // A short fingerprint of the list, so a release check can tell which list this describes.
+  const digest = typeof report.catalogSignature === "string"
+    ? new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(report.catalogSignature))) : null;
+  const issues = list => list?.map(({ url, label, kind, status, softDead, checkedAt }) =>
+    ({ url, label, kind, status, softDead, checkedAt }));
+  return {
+    status, checkedAt, total, okCount, brokenCount, unreachableCount, inconclusiveCount, skippedDynamic,
+    catalogHash: digest ? [...digest.subarray(0, 8)].map(b => b.toString(16).padStart(2, "0")).join("") : undefined,
+    coverage: coverage && {
+      status: coverage.status,
+      linksPendingThisSweep: coverage.linksPendingThisSweep,
+      lastFullSweepAt: coverage.lastFullSweepAt,
+    },
+    broken: issues(broken),
+    unreachable: issues(unreachable),
+    inconclusive: issues(inconclusive),
+    redirected: redirected?.map(({ url, label, redirectedTo, checkedAt }) => ({ url, label, redirectedTo, checkedAt })),
+  };
+}
+
+async function readLinkHealth(kv, ctx) {
+  if (Date.now() < linkHealthExpiresAt) return cachedLinkHealth;
+  if (!pendingLinkHealth) {
+    // Share the refresh and keep it alive if the first requester disconnects.
+    pendingLinkHealth = (async () => {
+      const raw = await kv.get(REPORT_KEY);
+      cachedLinkHealth = raw == null
+        ? { status: "no report yet: the three-hour check has not run" }
+        : await publicLinkHealth(JSON.parse(raw));
+      linkHealthExpiresAt = Date.now() + LINK_HEALTH_TTL_MS;
+      return cachedLinkHealth;
+    })().finally(() => { pendingLinkHealth = undefined; });
+    ctx?.waitUntil(pendingLinkHealth.catch(() => {}));
+  }
+  return pendingLinkHealth;
+}
+
+/** Public, noindex report. Only the isolate caches it, never the HTTP client. */
+async function handleLinkHealth(env, ctx) {
+  if (!env.LINK_HEALTH) return errorResponse("Link health is not configured.", 503, "unavailable");
+
+  let report;
   try {
-    raw = await env.LINK_HEALTH.get(REPORT_KEY);
-  } catch (err) {
-    console.error("link-health KV read failed:", err?.message ?? err);
-    return errorResponse("Link health is temporarily unavailable.", 503);
+    report = await readLinkHealth(env.LINK_HEALTH, ctx);
+  } catch {
+    console.error("Link health report read failed");
+    return errorResponse("Link health is temporarily unavailable.", 503, "unavailable");
   }
-  if (!raw) {
-    return new Response(
-      JSON.stringify({ status: "no report yet — the three-hour check has not run" }, null, 2),
-      { status: 200, headers: { "Content-Type": "application/json", "Cache-Control": "no-store", "X-Robots-Tag": "noindex" } }
-    );
-  }
-  return new Response(raw, {
+  return new Response(JSON.stringify(report), {
     headers: {
       "Content-Type": "application/json",
       "Cache-Control": "no-store",
@@ -806,7 +924,7 @@ async function handleLinkHealth(request, env) {
 }
 
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const url = new URL(request.url);
     const redirect = redirectCanonicalHttp(url);
     if (redirect) return redirect;
@@ -814,7 +932,7 @@ export default {
     let response;
     if (url.pathname === "/api/ask") response = await handleAsk(request, env);
     else if (url.pathname === "/api/feedback") response = await handleFeedback(request, env);
-    else if (url.pathname === "/api/link-health") response = await handleLinkHealth(request, env);
+    else if (url.pathname === "/api/link-health") response = await handleLinkHealth(env, ctx);
     // Everything else is the static site, served straight from ./public.
     else response = await env.ASSETS.fetch(request);
     return withTransportSecurity(response, url);

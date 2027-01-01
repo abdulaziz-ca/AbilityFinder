@@ -19,7 +19,7 @@ function generatedContext() {
   return context;
 }
 
-function loadWorkerForTest() {
+function loadWorkerForTest(clock = Date) {
   let source = fs.readFileSync(path.join(ROOT, "src", "index.js"), "utf8");
   source = source
     .replace(
@@ -36,6 +36,8 @@ function loadWorkerForTest() {
     __benefits: generatedContext(),
     __linkCheck: { runLinkCheck: async () => {}, REPORT_KEY: "test-report" },
     console,
+    crypto,
+    Date: clock,
     Headers,
     ReadableStream,
     Request,
@@ -190,12 +192,7 @@ test("exact same-origin assistant and feedback requests work without CORS header
   const worker = loadWorkerForTest();
   let emailCalls = 0;
   let aiCalls = 0;
-  const aiStream = {
-    async *[Symbol.asyncIterator]() {
-      yield new TextEncoder().encode('data: {"response":"Open the checked guide."}\n\n');
-      yield new TextEncoder().encode("data: [DONE]\n\n");
-    },
-  };
+  const aiStream = new Response('data: {"response":"Open the checked guide."}\n\ndata: [DONE]\n\n').body;
   const env = {
     ASSETS: { async fetch() { return new Response("asset"); } },
     ASK_LIMIT: { async limit() { return { success: true }; } },
@@ -249,7 +246,7 @@ test("a place-only follow-up sends only the new area's grounding to the AI bindi
     ASK_LIMIT: { async limit() { return { success: true }; } },
     AI: { async run(_model, options) {
       captured = options.messages;
-      return (async function* () { yield new TextEncoder().encode("data: [DONE]\n\n"); })();
+      return new Response("data: [DONE]\n\n").body;
     } },
   });
   assert.equal(response.status, 200);
@@ -387,6 +384,144 @@ test("feedback returns 503 when ASK_LIMIT is missing", async () => {
     env
   );
   assert.equal(response.status, 503);
+});
+
+test("public link health shares a five-minute refresh and exposes only the public report fields", async () => {
+  let now = 1_000_000;
+  let reads = 0;
+  let finishRead;
+  const firstRead = new Promise(resolve => { finishRead = resolve; });
+  const worker = loadWorkerForTest({ now: () => now });
+  const checkedAt = "2026-12-01T00:00:00.000Z";
+  const issue = { url: "https://example.org/benefit", label: "Example", kind: "source", status: 404, checkedAt };
+  const publicReport = {
+    checkedAt, total: 2, okCount: 1, brokenCount: 1, unreachableCount: 0, inconclusiveCount: 0, skippedDynamic: 0,
+    coverage: { status: "collecting", linksPendingThisSweep: 1, lastFullSweepAt: null },
+    broken: [issue], unreachable: [], inconclusive: [], redirected: [],
+    catalogHash: require("node:crypto").createHash("sha256").update("internal").digest("hex").slice(0, 16),
+  };
+  const privateReport = {
+    ...publicReport,
+    schemaVersion: 2,
+    catalogSignature: "internal",
+    coverage: { ...publicReport.coverage, nextBatch: 2, completedBatches: [0, 1], externalSubrequestBudget: { limit: 50 } },
+    broken: [{ ...issue, error: "internal fetch detail", note: "internal note" }],
+    links: { [issue.url]: issue },
+    run: { broken: [issue] },
+  };
+  const env = {
+    LINK_HEALTH: { async get(key) {
+      assert.equal(key, "test-report");
+      if (++reads === 1) return firstRead;
+      return JSON.stringify({ ...privateReport, checkedAt: "2026-12-01T03:00:00.000Z" });
+    } },
+  };
+  const background = [];
+  const ctx = { waitUntil(promise) { background.push(promise); } };
+  const get = (query = "") => worker.fetch(new Request(`https://abilityfinder.ca/api/link-health${query}`), env, ctx);
+  const concurrent = [get(), get("?full=1")];
+  assert.equal(reads, 1);
+  assert.equal(background.length, 1);
+  finishRead(JSON.stringify(privateReport));
+  for (const response of await Promise.all(concurrent)) {
+    assert.equal(response.status, 200);
+    assert.equal(response.headers.get("cache-control"), "no-store");
+    assert.equal(response.headers.get("x-robots-tag"), "noindex");
+    assert.deepEqual(await response.json(), publicReport);
+  }
+  now += 299_999;
+  assert.deepEqual(await (await get()).json(), publicReport);
+  assert.equal(reads, 1);
+  now++;
+  assert.equal((await (await get()).json()).checkedAt, "2026-12-01T03:00:00.000Z");
+  assert.equal(reads, 2);
+});
+
+test("link health retries KV and parse errors but caches a successful empty read", async () => {
+  const worker = loadWorkerForTest();
+  let reads = 0;
+  const env = { LINK_HEALTH: { async get() {
+    if (++reads === 1) throw new Error("kv down");
+    if (reads === 2) return "{";
+    if (reads === 3) return "null";
+    return null;
+  } } };
+  const get = () => worker.fetch(new Request("https://abilityfinder.ca/api/link-health"), env);
+  for (let i = 0; i < 3; i++) {
+    const response = await get();
+    assert.equal(response.status, 503);
+    assert.equal(response.headers.get("cache-control"), "no-store");
+    assert.equal((await response.json()).code, "unavailable");
+  }
+  for (let i = 0; i < 2; i++) {
+    const response = await get();
+    assert.equal(response.status, 200);
+    assert.equal(response.headers.get("cache-control"), "no-store");
+    assert.match((await response.json()).status, /^no report yet/);
+  }
+  assert.equal(reads, 4);
+});
+
+test("both write APIs use stable limiter keys for equivalent IPv6 and IPv4-mapped addresses", async () => {
+  const worker = loadWorkerForTest();
+  let key;
+  const env = {
+    ASK_LIMIT: { async limit(input) { key = input.key; return { success: false }; } },
+    AI: { async run() { assert.fail("provider should not be called"); } },
+    FEEDBACK_MAIL: { async send() { assert.fail("email should not be sent"); } },
+  };
+  for (const [ip, expected] of [
+    ["2001:0DB8:0000:0000:1:2:3:4", "2001:db8:0:0::/64"],
+    ["2001:db8::abcd", "2001:db8:0:0::/64"],
+    ["2001:db8:0:1::abcd", "2001:db8:0:1::/64"],
+    ["2001:db8:abcd:ef01::", "2001:db8:abcd:ef01::/64"],
+    ["::1", "0:0:0:0::/64"],
+    ["2001:db8::192.0.2.8", "2001:db8:0:0::/64"],
+    ["::ffff:192.0.2.8", "192.0.2.8"],
+    ["0:0:0:0:0:FFFF:C000:0208", "192.0.2.8"],
+    ["192.0.2.8", "192.0.2.8"],
+  ]) {
+    for (const [route, prefix] of [["ask", ""], ["feedback", "fb:"]]) {
+      const response = await worker.fetch(new Request(`https://abilityfinder.ca/api/${route}`, {
+        method: "POST", headers: { Origin: "https://abilityfinder.ca", "CF-Connecting-IP": ip }, body: "{}",
+      }), env);
+      assert.equal(response.status, 429);
+      assert.equal((await response.json()).code, "rate_limited");
+      assert.equal(key, prefix + expected, ip);
+    }
+  }
+});
+
+test("visitor API errors keep their HTTP status and include stable codes", async () => {
+  const worker = loadWorkerForTest();
+  const env = {
+    ASK_LIMIT: { async limit() { return { success: true }; } },
+    AI: { async run() { assert.fail("provider should not be called"); } },
+    FEEDBACK_MAIL: { async send() { throw new Error("mail down"); } },
+  };
+  const origin = "https://abilityfinder.ca";
+  const cases = [
+    ["ask", { method: "POST", body: "{}" }, 403, "forbidden"],
+    ["ask", { headers: { Origin: origin } }, 405, "method_not_allowed"],
+    ["ask", { body: "{" }, 400, "bad_request"],
+    ["ask", { body: "{}" }, 400, "bad_request"],
+    ["ask", { body: JSON.stringify({ messages: [{ role: "user", content: "x".repeat(2001) }] }) }, 400, "too_long"],
+    ["ask", { body: JSON.stringify({ messages: Array(21).fill({ role: "user", content: "hi" }) }) }, 400, "too_long"],
+    ["feedback", { body: "{}" }, 400, "bad_request"],
+    ["feedback", { body: '{"message":{"toString":null}}' }, 400, "bad_request"],
+    ["feedback", { body: JSON.stringify({ message: "x".repeat(4001) }) }, 400, "too_long"],
+    ["feedback", { body: '{"message":"Synthetic feedback"}' }, 502, "send_failed"],
+    ["link-health", { headers: {} }, 503, "unavailable"],
+  ];
+  // Supply an Origin and POST for the normal submission cases, but preserve the
+  // first case's omitted Origin and the method-check case's GET.
+  for (const [route, init, status, code] of cases) {
+    const options = init.method ? init : init.body === undefined ? init : { method: "POST", headers: { Origin: origin }, ...init };
+    const response = await worker.fetch(new Request(`${origin}/api/${route}`, options), env);
+    assert.equal(response.status, status, route);
+    assert.equal((await response.json()).code, code, route);
+    assert.equal(response.headers.get("cache-control"), "no-store", route);
+  }
 });
 
 test("link health returns 503 when KV read throws", async () => {

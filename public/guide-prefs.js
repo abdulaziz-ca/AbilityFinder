@@ -5,19 +5,62 @@
 // DESIGN_V2 must match theme-init.js (test/design-v2.test.js checks this).
 var DESIGN_V2 = true;
 (function () {
-  var root = document.documentElement;
+  const root = document.documentElement;
   if (DESIGN_V2) { root.classList.add("v2"); root.setAttribute("data-view", "guide"); }
-  var light = !DESIGN_V2 && window.matchMedia && matchMedia("(prefers-color-scheme: light)").matches;
-  root.setAttribute("data-theme", light ? "light" : "dark");
-  if (!window.AbilityFinderDB) return;
-  window.AbilityFinderDB.loadState({}).then(function (state) {
-    var ui = (state && state.ui) || {};
-    if (ui.theme === "light" || ui.theme === "dark") root.setAttribute("data-theme", ui.theme);
-    var display = window.AbilityFinderDisplay;
-    function apply() { display.applyDisplay(document, display.cleanA11y(ui.a11y), DESIGN_V2); }
-    if (document.body) apply();
-    else document.addEventListener("DOMContentLoaded", apply, { once: true });
-  }).catch(function () {});
+  const notFound = root.hasAttribute("data-not-found");
+  if (notFound && /^\/fr(?:\/|$)/.test(location.pathname)) root.lang = "fr";
+  const lang = root.lang.startsWith("fr") ? "fr" : "en";
+  const display = window.AbilityFinderDisplay;
+  const prefs = display.prefs;
+  const fallbackTheme = !DESIGN_V2 && window.matchMedia?.("(prefers-color-scheme: light)").matches ? "light" : "dark";
+  let theme = prefs.get("theme", fallbackTheme);
+  let a11y = display.cleanA11y({ fontScale: prefs.get("fontScale", 1) });
+  let textChoice, themeChoice;
+  const touched = new Set();
+  function apply() {
+    root.setAttribute("data-theme", theme);
+    if (document.body) display.applyDisplay(document, a11y, DESIGN_V2);
+    if (themeChoice) themeChoice.value = theme;
+    if (textChoice) textChoice.checked = a11y.fontScale > 1;
+  }
+  apply();
+  prefs.listen((key, value) => {
+    touched.add(key);
+    if (key === "theme") theme = value;
+    else a11y.fontScale = value;
+    apply();
+  });
+  window.AbilityFinderDB?.loadState({}).then(state => {
+    const ui = state?.ui || {};
+    if (!touched.has("theme")) theme = prefs.get("theme", ["dark", "light"].includes(ui.theme) ? ui.theme : fallbackTheme);
+    const currentScale = a11y.fontScale;
+    a11y = display.cleanA11y(ui.a11y);
+    a11y.fontScale = touched.has("fontScale") ? currentScale : prefs.get("fontScale", a11y.fontScale);
+    apply();
+  }).catch(() => {});
+  document.addEventListener("DOMContentLoaded", () => {
+    if (notFound) {
+      document.title = `${t("notFound.title", lang)} · AbilityFinder`;
+      document.querySelectorAll("[data-i18n]").forEach(el => { el.textContent = t(el.dataset.i18n, lang); });
+      if (lang === "fr") document.querySelector(".not-found a").href = "/?lang=fr";
+    }
+    themeChoice = document.querySelector("#guideTheme");
+    textChoice = document.querySelector("#guideText");
+    themeChoice?.addEventListener("change", () => {
+      touched.add("theme");
+      theme = themeChoice.value;
+      prefs.set("theme", theme);
+      apply();
+    });
+    textChoice?.addEventListener("change", () => {
+      touched.add("fontScale");
+      a11y.fontScale = textChoice.checked ? 1.25 : 1;
+      prefs.set("fontScale", a11y.fontScale);
+      apply();
+    });
+    apply();
+    if (themeChoice) themeChoice.closest("details").hidden = false;
+  });
 })();
 
 // Paper marks share the app's local snapshot. Only update the checklist,

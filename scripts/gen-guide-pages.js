@@ -344,35 +344,29 @@ function head({ title, desc, canonical, name, lang = "en", papers = false, alter
     <script defer src="/programStatus.js${esc(assetQuery)}"></script>
     <script src="/guide-prefs.js${esc(assetQuery)}"></script>
     <script defer src="/analytics.js"></script>
-    <style>
-      .guide-link, .guide-link:visited {
-        color: var(--accent-hi);
-        text-decoration: underline;
-        text-decoration-color: var(--accent-line);
-        text-underline-offset: 0.16em;
-      }
-      .guide-link:hover {
-        color: var(--accent);
-        text-decoration-color: currentColor;
-        text-decoration-thickness: 2px;
-      }
-      .guide-link:focus-visible {
-        color: var(--accent-hi);
-        outline: 2px solid var(--accent);
-        outline-offset: 3px;
-        border-radius: 4px;
-        text-decoration-color: currentColor;
-      }
-    </style>
   </head>`;
 }
 function header(L = GUIDE_LABELS.en) {
-  return `    <header class="nav">
+  const lang = L.html.startsWith("fr") ? "fr" : "en";
+  return `    <a class="skip-link" href="#main-content">${esc(t("skip.main", lang))}</a>
+    <header class="nav">
       <div class="nav-inner">
         <a class="brand" href="https://abilityfinder.ca/" aria-label="${L.home}"><span class="brand-name">AbilityFinder</span></a>
         <div class="nav-right">
           <a class="guide-link" href="https://abilityfinder.ca/">${L.find}</a>
           <a class="guide-link" href="https://abilityfinder.ca/guides/">${L.guides}</a>
+          <details class="guide-display" hidden>
+            <summary>${esc(t("display.label", lang))}</summary>
+            <div class="guide-display-options">
+              <label>${esc(t("display.label", lang))}
+                <select id="guideTheme" class="select-input">
+                  <option value="light">${esc(t("display.light", lang))}</option>
+                  <option value="dark">${esc(t("display.dark", lang))}</option>
+                </select>
+              </label>
+              <label><input type="checkbox" id="guideText"> ${esc(t("display.larger", lang))}</label>
+            </div>
+          </details>
         </div>
       </div>
     </header>`;
@@ -498,7 +492,7 @@ ${head({ title: `${pageName} — AbilityFinder`, name: pageName, desc, canonical
   <body>
 ${header(L)}
     <div class="wrap">
-      <main class="detail">
+      <main id="main-content" tabindex="-1" class="detail">
         <header class="detail-hero">
           <p class="eyebrow">${esc(L.level(b.level))} · ${esc(L.category(b.category))}</p>
           <h1 class="detail-title">${esc(pageName)}</h1>
@@ -555,7 +549,7 @@ ${head({ title: `${pageName} — AbilityFinder`, name: pageName, desc: descripti
   <body>
 ${header()}
     <div class="wrap">
-      <main class="detail topic-page">
+      <main id="main-content" tabindex="-1" class="detail topic-page">
         <header class="detail-hero">
           <p class="eyebrow">${esc(t(topic.kickerKey || "topic.kicker", "en"))}</p>
           <h1 class="detail-title">${esc(pageName)}</h1>
@@ -604,7 +598,7 @@ ${head({ title: `${name} — AbilityFinder`, name, desc: page.lede, canonical: S
   <body>
 ${header(L)}
     <div class="wrap">
-      <main class="detail site-page">
+      <main id="main-content" tabindex="-1" class="detail site-page">
         <section class="legal">
           <p class="section-label">${page.kicker}</p>
           <h1 class="legal-title">${page.title}</h1>
@@ -665,7 +659,7 @@ ${head({
   <body>
 ${header()}
     <div class="wrap">
-      <main class="browse">
+      <main id="main-content" tabindex="-1" class="browse">
         <header class="browse-head">
           <p class="eyebrow">Canada-wide · federal, provincial and local programs</p>
           <h1>Program guides</h1>

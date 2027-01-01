@@ -23,39 +23,32 @@
     <script defer src="/programStatus.js?v=289"></script>
     <script src="/guide-prefs.js?v=289"></script>
     <script defer src="/analytics.js"></script>
-    <style>
-      .guide-link, .guide-link:visited {
-        color: var(--accent-hi);
-        text-decoration: underline;
-        text-decoration-color: var(--accent-line);
-        text-underline-offset: 0.16em;
-      }
-      .guide-link:hover {
-        color: var(--accent);
-        text-decoration-color: currentColor;
-        text-decoration-thickness: 2px;
-      }
-      .guide-link:focus-visible {
-        color: var(--accent-hi);
-        outline: 2px solid var(--accent);
-        outline-offset: 3px;
-        border-radius: 4px;
-        text-decoration-color: currentColor;
-      }
-    </style>
   </head>
   <body>
+    <a class="skip-link" href="#main-content">Passer au contenu principal</a>
     <header class="nav">
       <div class="nav-inner">
         <a class="brand" href="https://abilityfinder.ca/" aria-label="Accueil AbilityFinder"><span class="brand-name">AbilityFinder</span></a>
         <div class="nav-right">
           <a class="guide-link" href="https://abilityfinder.ca/">Trouver des prestations</a>
           <a class="guide-link" href="https://abilityfinder.ca/guides/">Guides des programmes</a>
+          <details class="guide-display" hidden>
+            <summary>Affichage</summary>
+            <div class="guide-display-options">
+              <label>Affichage
+                <select id="guideTheme" class="select-input">
+                  <option value="light">Clair</option>
+                  <option value="dark">Sombre</option>
+                </select>
+              </label>
+              <label><input type="checkbox" id="guideText"> Texte plus grand</label>
+            </div>
+          </details>
         </div>
       </div>
     </header>
     <div class="wrap">
-      <main class="detail">
+      <main id="main-content" tabindex="-1" class="detail">
         <header class="detail-hero">
           <p class="eyebrow">Québec · Soutien à la vie quotidienne</p>
           <h1 class="detail-title">Adaptation d&#39;un véhicule pour personne à mobilité réduite (SAAQ et PAV)</h1>

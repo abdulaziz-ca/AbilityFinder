@@ -27,6 +27,7 @@
 # change (a new font gets a new file name), so a ?v bump no longer re-downloads them.
 /fonts/*
   Cache-Control: public, max-age=31536000, immutable
+  Access-Control-Allow-Origin: *
 
 # Every page loads these as name?v=N, and a given N never changes content: the
 # data-procedure guard (test/data-procedure.test.js) fails CI when one of them

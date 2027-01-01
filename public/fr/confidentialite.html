@@ -24,39 +24,32 @@
     <script defer src="/programStatus.js?v=289"></script>
     <script src="/guide-prefs.js?v=289"></script>
     <script defer src="/analytics.js"></script>
-    <style>
-      .guide-link, .guide-link:visited {
-        color: var(--accent-hi);
-        text-decoration: underline;
-        text-decoration-color: var(--accent-line);
-        text-underline-offset: 0.16em;
-      }
-      .guide-link:hover {
-        color: var(--accent);
-        text-decoration-color: currentColor;
-        text-decoration-thickness: 2px;
-      }
-      .guide-link:focus-visible {
-        color: var(--accent-hi);
-        outline: 2px solid var(--accent);
-        outline-offset: 3px;
-        border-radius: 4px;
-        text-decoration-color: currentColor;
-      }
-    </style>
   </head>
   <body>
+    <a class="skip-link" href="#main-content">Passer au contenu principal</a>
     <header class="nav">
       <div class="nav-inner">
         <a class="brand" href="https://abilityfinder.ca/" aria-label="Accueil AbilityFinder"><span class="brand-name">AbilityFinder</span></a>
         <div class="nav-right">
           <a class="guide-link" href="https://abilityfinder.ca/">Trouver des prestations</a>
           <a class="guide-link" href="https://abilityfinder.ca/guides/">Guides des programmes</a>
+          <details class="guide-display" hidden>
+            <summary>Affichage</summary>
+            <div class="guide-display-options">
+              <label>Affichage
+                <select id="guideTheme" class="select-input">
+                  <option value="light">Clair</option>
+                  <option value="dark">Sombre</option>
+                </select>
+              </label>
+              <label><input type="checkbox" id="guideText"> Texte plus grand</label>
+            </div>
+          </details>
         </div>
       </div>
     </header>
     <div class="wrap">
-      <main class="detail site-page">
+      <main id="main-content" tabindex="-1" class="detail site-page">
         <section class="legal">
           <p class="section-label">Confidentialité et avis</p>
           <h1 class="legal-title">Vos renseignements restent avec vous</h1>
@@ -65,7 +58,7 @@
 <div class="legal-block"><h2>Ce qui reste sur votre appareil</h2><p>Vos réponses, votre progression, vos favoris, vos recherches et vos réglages restent dans <b>votre navigateur</b>, sur cet appareil. Nous ne pouvons pas les voir. Les dates de renouvellement que vous écrivez y restent aussi.</p><p>Votre brouillon de lettre reste dans cet onglet et ne fait pas partie des sauvegardes.</p></div>
 <div class="legal-block"><h2>Faire une sauvegarde ou passer à un autre appareil</h2><p>Si vous faites une sauvegarde, votre navigateur crée le fichier. Il ne nous est jamais envoyé. Nous ne pouvons ni l’ouvrir ni le récupérer. Effacer les données du navigateur ne supprime pas le fichier.</p><p><a class="guide-link" href="/?view=backup&lang=fr">Sauvegarder ou transférer</a></p></div>
 <div class="legal-block"><h2>Deux façons facultatives d’envoyer des renseignements</h2><p><b>L’assistant.</b> Vous devez d’abord accepter l’envoi. Chaque fois que vous envoyez un message, toute la conversation en cours (jusqu’à 20 messages) passe par notre serveur vers le <b>service d’IA de Cloudflare</b>. Nous ne l’enregistrons pas. <b>N’écrivez pas votre nom, votre adresse ni des détails de santé que vous préférez garder pour vous.</b></p><p>L’assistant peut <b>se tromper</b>. Il ne peut pas dire si vous êtes admissible. Ne vous fiez pas à lui pour un montant : consultez le guide et la page officielle.</p><p><b>Le formulaire de commentaires.</b> Il envoie le sujet, votre message et votre courriel, si vous l’indiquez. Le tout est envoyé par courriel à AbilityFinder, et le service de courriel peut en garder une copie. Si vous choisissez d’ouvrir votre application de courriel, le formulaire ne passe pas par notre serveur.</p></div>
-<div class="legal-block"><h2>Visites et journaux du serveur</h2><p>Nous utilisons brièvement votre adresse IP pour limiter les envois répétés à l’assistant et au formulaire de commentaires. Le serveur garde de courts journaux techniques.</p><p>Le site utilise <b>Cloudflare Web Analytics</b> pour compter les visites et voir quelles adresses du site sont ouvertes. Cet outil n’utilise pas de témoins, ne vous suit pas sur d’autres sites et ne voit jamais vos réponses. Il enregistre par exemple l’adresse de la page, le site d’où vous venez, votre pays, votre type d’appareil et de navigateur, et la vitesse de chargement.</p></div>
+<div class="legal-block"><h2>Visites et journaux du serveur</h2><p>Nous utilisons brièvement votre adresse IP pour limiter les envois répétés à l’assistant et au formulaire de commentaires. Le serveur garde de courts journaux techniques.</p><p>Le site utilise <b>Cloudflare Web Analytics</b> pour compter les visites et voir quelles adresses du site sont ouvertes. Cet outil n’utilise pas de témoins, ne vous suit pas sur d’autres sites et ne voit jamais vos réponses. Il enregistre par exemple l’adresse de la page, le site d’où vous venez, votre pays, votre type d’appareil et de navigateur, et la vitesse de chargement. Nous conservons les totaux de chaque jour, comme le nombre de visites, les pages ouvertes et les pays. Ce sont des comptes, pas des profils de personnes.</p></div>
 <div class="legal-block"><h2>Pas de publicité, pas de témoins de suivi</h2><p>Nous ne vendons pas vos données. Les polices et les fichiers viennent de ce site. Le seul script externe est le compteur de visites de Cloudflare, décrit ci-dessus.</p></div>
 <div class="legal-block"><h2>Votre position</h2><p>Le site demande votre position seulement si <b>vous touchez</b> « Utiliser ma position ». Votre code postal et votre position ne sont ni enregistrés ni envoyés à AbilityFinder. Si vous ouvrez une recherche sur la carte, Google reçoit ce que vous cherchez, par exemple le type de professionnel de la santé. Le site le choisit parfois selon le handicap que vous avez indiqué. Google reçoit aussi votre position, votre code postal, ou votre ville et votre province. Ses propres règles s’appliquent.</p></div>
 <div class="legal-block"><h2>Lecture à voix haute</h2><p>La voix vient de votre navigateur ou de votre appareil. Avec certaines voix, le texte de la page est envoyé à l’entreprise qui fournit la voix. Il peut contenir vos réponses si elles sont affichées. Rien n’est envoyé à AbilityFinder.</p></div>

@@ -24,7 +24,7 @@ function generatedContext() {
   return context;
 }
 
-function loadWorkerForTest(generated = generatedContext()) {
+function loadWorkerForTest(generated = generatedContext(), logger = console) {
   let source = fs.readFileSync(path.join(ROOT, "src", "index.js"), "utf8");
   source = source
     .replace(
@@ -40,7 +40,7 @@ function loadWorkerForTest(generated = generatedContext()) {
   const context = {
     __benefits: generated,
     __linkCheck: { runLinkCheck: async () => {}, REPORT_KEY: "test-report" },
-    console,
+    console: logger,
     Headers,
     ReadableStream,
     Request,
@@ -134,12 +134,7 @@ test("assistant scope includes every live province and clearly separates federal
 test("Worker sends the national scope and only redacted, relevant catalogue rows to AI", async () => {
   const worker = loadWorkerForTest();
   let requestOptions;
-  const aiStream = {
-    async *[Symbol.asyncIterator]() {
-      yield new TextEncoder().encode('data: {"response":"Please open the guide."}\n\n');
-      yield new TextEncoder().encode("data: [DONE]\n\n");
-    },
-  };
+  const aiStream = aiChunks('data: {"response":"Please open the guide."}\n\n', "data: [DONE]\n\n");
   const env = {
     AI: {
       async run(_model, options) {
@@ -335,38 +330,137 @@ test("practitioner facts are injected only for form questions and follow-ups use
   assert.doesNotMatch(prompt, /### Assured Income|## VERIFIED PRACTITIONER FORMS|T2201/);
 });
 
-test("a quota failure before or during streaming carries the same daily-limit code and copy", async () => {
+function ask(worker, run, messages = [user("What is the DTC?")]) {
+  return worker.fetch(new Request("https://abilityfinder.ca/api/ask", {
+    method: "POST", headers: { Origin: "https://abilityfinder.ca", "Content-Type": "application/json" },
+    body: JSON.stringify({ messages }),
+  }), { ASK_LIMIT: { async limit() { return { success: true }; } }, AI: { run } });
+}
+
+const encode = text => new TextEncoder().encode(text);
+const frame = (event, data) => `event: ${event}\ndata: ${JSON.stringify(data)}\n\n`;
+function aiChunks(...chunks) {
+  return new ReadableStream({
+    start(controller) {
+      for (const chunk of chunks) controller.enqueue(encode(chunk));
+      controller.close();
+    },
+  });
+}
+
+test("Cloudflare daily allocation, temporary capacity, and other failures have distinct codes before and during streaming", async () => {
   const worker = loadWorkerForTest();
-  const expected = "The assistant has reached its free daily limit. It resets overnight. The benefit guides all still work.";
-  async function ask(run) {
-    return worker.fetch(new Request("https://abilityfinder.ca/api/ask", {
-      method: "POST", headers: { Origin: "https://abilityfinder.ca", "Content-Type": "application/json" },
-      body: JSON.stringify({ messages: [user("What is the DTC?")] }),
-    }), { ASK_LIMIT: { async limit() { return { success: true }; } }, AI: { run } });
-  }
-  for (const text of ["Daily quota exhausted", "Capacity unavailable", "3040", "429"]) {
-    const rejected = await ask(async () => { throw new Error(text); });
+  const daily = "The assistant has reached its free daily limit. It resets overnight. The benefit guides all still work.";
+  const busy = "The assistant is busy right now. Please try again shortly.";
+  const generic = "Something went wrong reaching the assistant. Please try again.";
+  const dailyText = "You have used up your daily free allocation of 10,000 neurons";
+  const busyText = "Capacity temporarily exceeded, please try again";
+  for (const [error, code, before, during] of [
+    [new Error(`${dailyText} (429, 3036)`), "daily_limit", daily, daily],
+    [new Error(dailyText), "daily_limit", daily, daily],
+    [{ code: 3036, message: "Allocation exceeded" }, "daily_limit", daily, daily],
+    [new Error("Not enough neurons"), "daily_limit", daily, daily],
+    [new Error(`${busyText} (429, 3040)`), "busy", busy, busy],
+    [new Error(busyText), "busy", busy, busy],
+    [{ code: 3040 }, "busy", busy, busy],
+    [{ status: 429 }, "busy", busy, busy],
+    [new Error("The operation timed out"), "busy", busy, busy],
+    [new Error("Service unavailable"), "unavailable", busy, generic],
+    [new Error("Daily quota exhausted"), "unavailable", busy, generic],
+  ]) {
+    const rejected = await ask(worker, async () => { throw error; });
     assert.equal(rejected.status, 503);
-    assert.deepEqual(await rejected.json(), { error: expected, code: "daily_limit" });
+    assert.deepEqual(await rejected.json(), { error: before, code });
+
+    const stream = await ask(worker, async () => new ReadableStream({ pull() { throw error; } }));
+    assert.equal(stream.status, 200);
+    assert.equal(await stream.text(), frame("error", { message: during, code }));
   }
-  const stream = await ask(async () => ({ async *[Symbol.asyncIterator]() { throw new Error("Daily quota exhausted"); } }));
-  assert.equal(stream.status, 200);
-  assert.match(await stream.text(), /event: error\ndata: {"message":"The assistant has reached its free daily limit\. It resets overnight\. The benefit guides all still work\.","code":"daily_limit"}/);
-  const other = await ask(async () => { throw new Error("Service unavailable"); });
-  assert.deepEqual(await other.json(), { error: "The assistant is busy right now. Please try again shortly." });
+  for (const [code, message, clientCode, copy] of [[3036, dailyText, "daily_limit", daily], [3040, busyText, "busy", busy]]) {
+    const stream = await ask(worker, async () => aiChunks(`data: ${JSON.stringify({ errors: [{ code, message }] })}\n\n`));
+    assert.equal(await stream.text(), frame("error", { message: copy, code: clientCode }));
+  }
+});
+
+test("only the newest whole turns that fit are sent, and the latest question is preserved", async () => {
+  const worker = loadWorkerForTest();
+  const assistant = content => ({ role: "assistant", content });
+  const max = char => char.repeat(2000);
+  const question = user("?".repeat(1999) + "!");
+  const over = [user("Alberta"), assistant(max("a")), user(max("b")), assistant(max("c")), question];
+  const exact = [user(max("d")), user(max("e")), assistant(max("f")), question];
+  const startsWithAssistant = [assistant("orphan"), ...over.slice(2)];
+  for (const [submitted, expected] of [[over, over.slice(2)], [exact, exact], [startsWithAssistant, over.slice(2)], [[question], [question]]]) {
+    let options;
+    const res = await ask(worker, async (_model, input) => {
+      options = input;
+      return aiChunks("data: [DONE]\n\n");
+    }, submitted);
+    assert.equal(res.status, 200);
+    await res.text();
+    assert.equal(options.max_tokens, 600);
+    assert.deepEqual(JSON.parse(JSON.stringify(options.messages.slice(1))), expected);
+    assert.ok(options.messages.slice(1).reduce((sum, turn) => sum + turn.content.length, 0) <= 8000);
+  }
+});
+
+test("a length-limited reply keeps its text and completes even without an upstream DONE marker", async () => {
+  const worker = loadWorkerForTest();
+  // The response must finish even if the upstream leaves its connection open.
+  const stream = await ask(worker, async () => new ReadableStream({
+    start(controller) {
+      controller.enqueue(encode('data: {"response":"Partial answer","finish_'));
+      controller.enqueue(encode('reason":"length"}\n'));
+    },
+  }));
+  assert.equal(await stream.text(), frame("delta", { text: "Partial answer" }) + frame("done", { finish_reason: "length" }));
+  const eof = await ask(worker, async () => aiChunks('data: {"response":"Partial answer"}'));
+  assert.equal(await eof.text(), frame("delta", { text: "Partial answer" }) + frame("done", {}));
+});
+
+test("cancelling the client stream cancels a pending upstream read without logging an error", async () => {
+  const errors = [];
+  const worker = loadWorkerForTest(generatedContext(), { error: (...args) => errors.push(args) });
+  let started;
+  const reading = new Promise(resolve => { started = resolve; });
+  let upstreamCancel;
+  let pulls = 0;
+  const upstream = new ReadableStream({
+    pull(controller) {
+      if (++pulls === 1) controller.enqueue(encode('data: {"response":"First"}\n'));
+      else {
+        started();
+        // Leave read() pending until cancellation.
+        return new Promise(() => {});
+      }
+    },
+    cancel(reason) {
+      upstreamCancel = reason;
+      throw new Error("Upstream already disconnected");
+    },
+  });
+  const stream = await ask(worker, async () => upstream);
+  const reader = stream.body.getReader();
+  const first = await reader.read();
+  assert.equal(new TextDecoder().decode(first.value), frame("delta", { text: "First" }));
+  const pending = reader.read();
+  await reading;
+  await reader.cancel("visitor stopped");
+  assert.equal(upstreamCancel, "visitor stopped");
+  assert.deepEqual(await pending, { value: undefined, done: true });
+  assert.deepEqual(errors, []);
+  assert.equal(upstream.locked, false);
 });
 
 test("Worker preserves zero-valued fragmented AI tokens instead of dropping them", async () => {
   const generated = generatedContext();
   const worker = loadWorkerForTest(generated);
-  const aiStream = {
-    async *[Symbol.asyncIterator]() {
-      yield new TextEncoder().encode('data: {"response":"Form T"}\n');
-      yield new TextEncoder().encode('data: {"response":0}\n');
-      yield new TextEncoder().encode('data: {"response":" is only an SSE fixture."}\n');
-      yield new TextEncoder().encode("data: [DONE]\n\n");
-    },
-  };
+  const aiStream = aiChunks(
+    'data: {"response":"Form T"}\n',
+    'data: {"response":', '0}\n',
+    'data: {"response":" is only an SSE fixture."}\n',
+    "data: [DONE]\n\n",
+  );
   const env = {
     AI: { async run() { return aiStream; } },
     ASK_LIMIT: { async limit() { return { success: true }; } },

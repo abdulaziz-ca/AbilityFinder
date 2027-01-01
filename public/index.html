@@ -135,7 +135,7 @@
           <span class="brand-name">AbilityFinder</span>
         </a>
         <div class="nav-right">
-          <button class="theme-toggle" id="themeToggle" aria-label="Toggle light or dark theme" title="Toggle theme">
+          <button class="theme-toggle" id="themeToggle" aria-label="Switch between light and dark" data-i18n-label="display.theme" title="Switch between light and dark" data-i18n-title="display.theme">
             <span class="tt-track">
               <span class="tt-icons">
                 <svg class="tt-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
@@ -205,15 +205,15 @@
          grounded in data.js — see HANDOFF.md "Assistant grounding" before
          widening its job. -->
     <div class="ask-wrap" id="askWrap">
-      <button class="ask-fab" id="askFab" aria-expanded="false" aria-controls="askPanel" title="Ask a question">
+      <button class="ask-fab" id="askFab" aria-expanded="false" aria-controls="askPanel" title="Ask a question" data-i18n-title="ask.title">
         <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 8.9 8.9 0 0 1-3.8-.9L3 20.5l1.4-4.4A8.4 8.4 0 0 1 12 3.1a8.4 8.4 0 0 1 9 8.4z"/><path d="M9.6 9.4a2.5 2.5 0 0 1 4.9.6c0 1.7-2.5 2.5-2.5 2.5"/><path d="M12 16.5h.01"/></svg>
-        <span class="sr-only">Ask a question</span>
+        <span class="sr-only" data-i18n="ask.title">Ask a question</span>
       </button>
 
-      <div class="ask-panel" id="askPanel" role="dialog" aria-label="Ask a question" hidden>
+      <div class="ask-panel" id="askPanel" role="dialog" aria-label="Ask a question" data-i18n-label="ask.title" hidden>
         <div class="ask-head">
-          <span class="ask-h">Ask a question</span>
-          <button class="a11y-close" id="askClose" aria-label="Close">
+          <span class="ask-h" data-i18n="ask.title">Ask a question</span>
+          <button class="a11y-close" id="askClose" aria-label="Close" data-i18n-label="a11y.close">
             <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
           </button>
         </div>
@@ -221,29 +221,29 @@
         <!-- Opt-in gate. Assistant messages leave the device; the separate
              feedback form is the other optional submission. -->
         <div class="ask-consent" id="askConsent">
-          <p class="ask-lead">Using the assistant sends information over the internet. The feedback form is the other optional submission.</p>
-          <p>Each time you send, the entire current in-memory conversation (up to 20 messages) goes to Cloudflare's AI service. Your wizard answers, progress, and bookmarks stay on your device.</p>
-          <p><strong>Please do not type your name, address, or any health details you would rather not send.</strong></p>
-          <p class="ask-dim">It can explain government wording, explain what a form wants, and point you to the right guide. It will not tell you whether you qualify, and it will not quote amounts — the guides have the checked numbers.</p>
-          <button class="btn btn-primary ask-accept" id="askAccept" type="button">I understand — start</button>
+          <p class="ask-lead" data-i18n="ask.consentLead">Using the assistant sends information over the internet. The feedback form is the other optional submission.</p>
+          <p data-i18n="ask.consentData">Each time you send, the entire current in-memory conversation (up to 20 messages) goes to Cloudflare's AI service. Your wizard answers, progress, and bookmarks stay on your device.</p>
+          <p><strong data-i18n="ask.consentPrivate">Please do not type your name, address, or any health details you would rather not send.</strong></p>
+          <p class="ask-dim" data-i18n="ask.consentScope">It can explain government wording, explain what a form wants, and point you to the right guide. It will not tell you whether you qualify, and it will not quote amounts. The guides have the checked numbers.</p>
+          <button class="btn btn-primary ask-accept" id="askAccept" type="button" data-i18n="ask.accept">I understand. Start</button>
         </div>
 
         <div class="ask-body" id="askBody" hidden>
-          <!-- No aria-live here on purpose: tokens stream in one at a time, and a
+          <!-- Turn off the log’s implicit aria-live: tokens stream in one at a time, and a
                live region would announce every fragment. The whole answer is
                announced once, via #askLive below, when it is finished. -->
-          <div class="ask-log" id="askLog" role="log" aria-label="Conversation"></div>
+          <div class="ask-log" id="askLog" role="log" aria-live="off" aria-label="Conversation" data-i18n-label="ask.log"></div>
           <p class="sr-only" id="askLive" aria-live="polite"></p>
-          <button class="btn btn-secondary ask-new" id="askNew" type="button" hidden>Start a new conversation</button>
+          <button class="btn btn-secondary ask-new" id="askNew" type="button" hidden data-i18n="ask.new">Start a new conversation</button>
           <form class="ask-form" id="askForm">
-            <label class="sr-only" for="askInput">Your question</label>
+            <label class="sr-only" for="askInput" data-i18n="ask.question">Your question</label>
             <textarea id="askInput" rows="2" maxlength="2000" placeholder="e.g. What does T2201 mean?" data-i18n-placeholder="ask.example" autocomplete="off"></textarea>
-            <button class="ask-send" id="askSend" type="submit" aria-label="Send question">
+            <button class="ask-send" id="askSend" type="submit" aria-label="Send question" data-i18n-label="ask.send">
               <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15"/><path d="m13 6 6 6-6 6"/></svg>
             </button>
-            <button class="ask-stop" id="askStop" type="button" hidden aria-label="Stop response">Stop</button>
+            <button class="ask-stop" id="askStop" type="button" hidden aria-label="Stop response" data-i18n-label="ask.stopResponse" data-i18n="ask.stop">Stop</button>
           </form>
-          <p class="ask-foot">Not legal or medical advice. Always check the official page before you rely on it.</p>
+          <p class="ask-foot" data-i18n="ask.foot">Not legal or medical advice. Always check the official page before you rely on it.</p>
         </div>
       </div>
     </div>

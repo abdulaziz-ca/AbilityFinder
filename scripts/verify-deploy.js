@@ -192,7 +192,8 @@ function committedVersion() {
 /**
  * LINKS.length, SKIPPED_DYNAMIC and the catalogue signature, read the same way
  * test/data-procedure.test.js and src/link-check.js read them. The signature is
- * `LINKS.map(l => l.url).join("\n")` — see catalogSignature() in src/link-check.js.
+ * `LINKS.map(l => l.url).join("\n")`, see catalogSignature() in src/link-check.js. The live
+ * report carries only the first 16 hex digits of its SHA-256, as catalogHash.
  */
 function committedLinkCounts() {
   const source = fs.readFileSync(path.join(ROOT, "src", "links.js"), "utf8");
@@ -204,7 +205,7 @@ function committedLinkCounts() {
   return {
     total: links.length,
     skippedDynamic: Number(match[2]),
-    signature: links.map((link) => link.url).join("\n"),
+    signature: require("node:crypto").createHash("sha256").update(links.map((link) => link.url).join("\n")).digest("hex").slice(0, 16),
   };
 }
 
@@ -435,28 +436,27 @@ async function checkLinkHealth(origin, counts) {
   // catalogue, and then the totals must agree — a mismatch there is real. A differing
   // signature means the report predates this deploy; say so and move on.
   // FAIL CLOSED on a malformed payload. Without this, a 200 application/json body of `{}`
-  // has no catalogSignature, compares unequal, and slides into the INCONCLUSIVE branch —
+  // has no catalogHash, compares unequal, and slides into the INCONCLUSIVE branch —
   // reporting a benign propagation window for what is actually a broken or incompatible
   // endpoint. A missing signature is not a mismatch; it is an answer we cannot read.
   const wellFormed =
     report !== null &&
     typeof report === "object" &&
     !Array.isArray(report) &&
-    typeof report.catalogSignature === "string" &&
-    report.catalogSignature.length > 0 &&
+    /^[0-9a-f]{16}$/.test(report.catalogHash) &&
     Number.isInteger(report.total) &&
     Number.isInteger(report.skippedDynamic);
   if (!wellFormed) {
     record(
       false,
       "/api/link-health returns a well-formed report",
-      "expected an object with a non-empty string catalogSignature and integer total/skippedDynamic; " +
+      "expected an object with a 16-digit catalogHash and integer total/skippedDynamic; " +
         `got ${JSON.stringify(report).slice(0, 120)}`
     );
     return;
   }
 
-  if (report.catalogSignature === counts.signature) {
+  if (report.catalogHash === counts.signature) {
     record(
       report.total === counts.total && report.skippedDynamic === counts.skippedDynamic,
       "live link catalogue matches the committed src/links.js",
@@ -471,7 +471,7 @@ async function checkLinkHealth(origin, counts) {
     // cause we have not established. It stays non-fatal because the benign case is the
     // common one right after a link-changing deploy — but it is a check that did NOT run,
     // and the reader has to close it by hand.
-    const liveTotal = (report.catalogSignature || "").split("\n").filter(Boolean).length;
+    const liveTotal = report.total;
     console.log(
       `INCONCLUSIVE  live link catalogue could not be compared: the live report describes ` +
         `${liveTotal} links, the committed catalogue has ${counts.total}, and their signatures differ.\n` +
@@ -487,7 +487,7 @@ async function checkLinkHealth(origin, counts) {
   // the deploys that touch the monitor. Read it, do not gate on it.
   const coverage = report.coverage || {};
   console.log(
-    `INFO  link-health coverage: status=${coverage.status} batch=${coverage.batch}/${coverage.batches} ` +
+    `INFO  link-health coverage: status=${coverage.status} linksPendingThisSweep=${coverage.linksPendingThisSweep} ` +
       `lastFullSweepAt=${coverage.lastFullSweepAt} broken=${report.brokenCount} unreachable=${report.unreachableCount}`
   );
 }
