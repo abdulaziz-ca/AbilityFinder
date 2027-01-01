@@ -6396,6 +6396,9 @@ function cityHasOwnProgram(city) {
   try {
     found = BENEFITS.some((b) => {
       if (b.level === "Your community" || !benefitIsLocal(b)) return false;
+      // Two provinces can share a town name (Beaumont, Amherst).
+      const provinces = benefitProvinces(b);
+      if (answers.province && provinces.length && !provinces.includes(answers.province)) return false;
       const gates = (b.requires || []).filter((r) => cityRule(r) && !metFor(r, "\u0000no-such-place"));
       return gates.length > 0 && gates.every((r) => metFor(r, city));
     });
@@ -14135,7 +14138,8 @@ function benefitIsNewfoundlandandLabrador(b) {
   return b.level === "Newfoundland and Labrador" || NL_CITIES.includes(b.level);
 }
 function benefitIsQuebec(b) {
-  return b.level === "Quebec" || QC_CITIES.includes(b.level);
+  // Beaumont is also in Alberta and Amherst in Nova Scotia, so the town name alone is not enough.
+  return b.level === "Quebec" || (QC_CITIES.includes(b.level) && b.requires.includes("qc"));
 }
 const frenchRecordCache = new WeakMap();
 function displayBenefit(b) {

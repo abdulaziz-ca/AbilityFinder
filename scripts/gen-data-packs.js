@@ -36,7 +36,7 @@ function generate() {
   const { BENEFITS, CITIES_BY_PROVINCE, ON_REGIONS } = ctx.catalogue;
   const packs = Object.fromEntries(PACKS.map(p => [p, []]));
   const index = BENEFITS.map(b => {
-    const owners = ["Federal", "Your community"].includes(b.level) ? [] : PACKS.filter((p, i) => b.level === NAMES[i] || (CITIES_BY_PROVINCE[p] || []).includes(b.level) || (p === "BC" && b.level === "Metro Vancouver") || (p === "ON" && ON_REGIONS.includes(b.level)) || (p === "AB" && b.level === "Spruce Grove area"));
+    const owners = ["Federal", "Your community"].includes(b.level) ? [] : PACKS.filter((p, i) => b.level === NAMES[i] || ((CITIES_BY_PROVINCE[p] || []).includes(b.level) && (p !== "QC" || b.requires.includes("qc"))) || (p === "BC" && b.level === "Metro Vancouver") || (p === "ON" && ON_REGIONS.includes(b.level)) || (p === "AB" && b.level === "Spruce Grove area"));
     if (!["Federal", "Your community"].includes(b.level) && !owners.length) throw new Error(`No pack for ${b.id}: ${b.level}`);
     for (const p of owners) packs[p].push(b);
     // The category lets the landing page count programs by topic without loading every pack.

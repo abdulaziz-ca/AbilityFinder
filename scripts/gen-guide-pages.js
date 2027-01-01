@@ -150,7 +150,8 @@ if (!qcEnabledMatch) {
 }
 const qcEnabled = qcEnabledMatch[1] === "true";
 const qcCities = ctx.__QC_CITIES || [];
-const benefitIsQuebec = (b) => b.level === "Quebec" || qcCities.includes(b.level);
+// Beaumont is also in Alberta and Amherst in Nova Scotia, so check the province rule too.
+const benefitIsQuebec = (b) => b.level === "Quebec" || (qcCities.includes(b.level) && (b.requires || []).includes("qc"));
 const benefitIsBritishColumbia = (b) =>
   b.level === "British Columbia" || b.level === "Metro Vancouver" || bcCities.includes(b.level);
 const onRegions = ctx.__ON_REGIONS || [];

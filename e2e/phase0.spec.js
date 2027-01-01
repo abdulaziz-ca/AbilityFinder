@@ -24,6 +24,26 @@ test("every city with a listed local program skips the generic 2-1-1 card; unlis
   expect(report.areas).toBeGreaterThan(46);
 });
 
+test("a town name shared by two provinces shows only its own province's programs", async ({ page }) => {
+  await gotoReady(page);
+  const local = await page.evaluate(async () => {
+    await ensurePacks(COVERED_PROVINCES);
+    const placeRule = (r) => /answers\.(city|province)/.test(String((REQS[r] || {}).met));
+    const open = (province, city) => {
+      answers = { ...BLANK(), province, city };
+      return BENEFITS.filter((b) => benefitIsLocal(b) && b.level !== "Your community" && benefitInResultsScope(b, answers)
+        && (b.requires || []).filter(placeRule).every((r) => REQS[r].met())).map((b) => b.id);
+    };
+    return { ab: open("AB", "Beaumont"), qc: open("QC", "Beaumont"), ns: open("NS", "Amherst"), qcAmherst: open("QC", "Amherst") };
+  });
+  expect(local.ab).toContain("beaumont-recreation-inclusion-subsidy");
+  expect(local.ab).not.toContain("bellechasse-transport-adapte");
+  expect(local.qc).toEqual(["bellechasse-transport-adapte"]);
+  expect(local.ns).toContain("amherst-low-income-tax-reduction");
+  expect(local.ns).not.toContain("laurentides-tacl-transport-adapte");
+  expect(local.qcAmherst).toEqual(["laurentides-tacl-transport-adapte"]);
+});
+
 test("the city question says honestly when a province has no city programs listed yet", async ({ page }) => {
   await gotoReady(page);
   const help = await page.evaluate(() => {
