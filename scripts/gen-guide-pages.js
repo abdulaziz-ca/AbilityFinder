@@ -661,12 +661,12 @@ function escWithLinks(text) {
     (m, href, label) => `<a class="guide-link" href="${href}" rel="noopener">${label}</a>`);
 }
 
-const groups = new Map([["Federal", []], ["Provincial", []], ["Municipal", []]]);
+const groups = new Map([["Federal", []], ["Provincial and territorial", []], ["Municipal", []]]);
 for (const b of publishableBenefits) {
   const group = b.level === "Federal"
     ? "Federal"
     : ["Alberta", "British Columbia", "Ontario", "Saskatchewan", "Manitoba", "New Brunswick", "Nova Scotia", "Prince Edward Island", "Newfoundland and Labrador", "Quebec", "Yukon", "Northwest Territories", "Nunavut"].includes(b.level)
-      ? "Provincial"
+      ? "Provincial and territorial"
       : "Municipal";
   groups.get(group).push(b);
 }
@@ -674,7 +674,7 @@ const guideIndex = `<!DOCTYPE html>
 <html lang="en">
 ${head({
   title: "Disability benefit program guides — AbilityFinder",
-  desc: `Plain-language guides to Canada-wide federal, provincial and selected municipal disability programs, with eligibility, value, application steps, and official sources.`,
+  desc: `Plain-language guides to Canada-wide federal, provincial, territorial and selected municipal disability programs, with eligibility, value, application steps, and official sources.`,
   canonical: GUIDES_URL,
   name: t("topic.related", "en"),
 })}
@@ -683,7 +683,7 @@ ${header()}
     <div class="wrap">
       <main id="main-content" tabindex="-1" class="browse">
         <header class="browse-head">
-          <p class="eyebrow">Canada-wide · federal, provincial and local programs</p>
+          <p class="eyebrow">Canada-wide · federal, provincial, territorial and local programs</p>
           <h1>Program guides</h1>
           <p>Browse plain-language guides to the programs in the AbilityFinder catalog.</p>
           <p><a class="btn btn-primary" href="https://abilityfinder.ca/">Answer a few questions to see benefits you may qualify for</a></p>

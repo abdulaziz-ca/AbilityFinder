@@ -3,7 +3,7 @@
 // Sources of truth: public/data.js (BENEFITS.applyUrl/.source, HELP_ORGS),
 // public/grants-data.js (GRANTS_DIRECTORY), public/orgs-data.js (ORGS_DIRECTORY)
 //
-// 798 links. The monitor checks a bounded rotating batch every
+// 808 links. The monitor checks a bounded rotating batch every
 // three hours, so this catalog can grow past the Workers FREE plan's 50
 // external-subrequest per-invocation limit without dropping coverage.
 // 4 dynamic (function) URLs are skipped — they depend on the
@@ -3531,6 +3531,31 @@ export const LINKS = [
     "kind": "help"
   },
   {
+    "url": "https://www.inclusionyukon.org/advocacyandeducation",
+    "label": "Help — Inclusion Yukon",
+    "kind": "help"
+  },
+  {
+    "url": "https://autismyukon.org/service/",
+    "label": "Help — Autism Yukon",
+    "kind": "help"
+  },
+  {
+    "url": "https://www.ldayukon.com/brain-injury-support",
+    "label": "Help — LDAY Centre for Learning: Brain Injury Support",
+    "kind": "help"
+  },
+  {
+    "url": "https://www.inclusionnwt.ca/services",
+    "label": "Help — Inclusion NWT",
+    "kind": "help"
+  },
+  {
+    "url": "https://nuability.ca/services/",
+    "label": "Help — Nunavummi Disabilities Makinnasuaqtiit Society (NDMS)",
+    "kind": "help"
+  },
+  {
     "url": "https://www.waramps.ca/ways-we-help/child-amputees/",
     "label": "grant:champ — CHAMP Program",
     "kind": "grant"
@@ -3928,6 +3953,31 @@ export const LINKS = [
   {
     "url": "https://www.aqepa.org",
     "label": "org:qc-aqepa — Association du Québec pour enfants avec problèmes auditifs (AQEPA)",
+    "kind": "org"
+  },
+  {
+    "url": "https://www.inclusionyukon.org/",
+    "label": "org:yt-inclusion-yukon — Inclusion Yukon",
+    "kind": "org"
+  },
+  {
+    "url": "https://autismyukon.org/",
+    "label": "org:yt-autism-yukon — Autism Yukon",
+    "kind": "org"
+  },
+  {
+    "url": "https://www.ldayukon.com/",
+    "label": "org:yt-lday — LDAY Centre for Learning",
+    "kind": "org"
+  },
+  {
+    "url": "https://www.inclusionnwt.ca/",
+    "label": "org:nt-inclusion-nwt — Inclusion NWT",
+    "kind": "org"
+  },
+  {
+    "url": "https://nuability.ca/",
+    "label": "org:nu-ndms — Nunavummi Disabilities Makinnasuaqtiit Society (NDMS)",
     "kind": "org"
   },
   {

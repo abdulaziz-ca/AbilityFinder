@@ -10,7 +10,8 @@ Every record is a "check" result: the questions do not settle any of the definin
 - Yukon: child benefit, rent help (Yukon Housing), seniors' housing, children's drug and optical program.
 - NWT: Metis Health Benefits, supported living, Emergency Repairs and Preventative Maintenance (open to all homeowners).
 - Nunavut: public housing, daycare subsidy, medical travel for Inuit, rehabilitation, Income Assistance appeals, elders' property tax relief.
-- Help directory: no territorial organizations yet. Appeals and payment pages: no territorial routes yet.
+- Help directory: five organizations added in v297. NWT Disabilities Council not listed: its site (nwtdc.net) did not resolve on 2027-01-01. NWT Seniors' Society and Yukon seniors groups not read.
+- Appeals and payment pages: no territorial routes yet.
 
 ## Re-check
 - 2027-03-15: NWT Senior Home Heating Subsidy closes for 2026-2027.

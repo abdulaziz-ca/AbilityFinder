@@ -103,17 +103,17 @@ test("a deep link opens the list for one province, and the results list still sh
   await expect(page.locator(".freehelp-page [data-helper='vad']")).toHaveCount(0);
 });
 
-test("territory help links show Canada-wide fallback in English and French", async ({ page }) => {
+test("territory help links show its own and Canada-wide help in English and French", async ({ page }) => {
   await gotoReady(page, "/?view=help&in=NT");
   const selector = page.locator("[data-fh-province]");
-  await expect(selector).toHaveValue("CA");
-  await expect(selector.locator('option[value="NT"]')).toHaveCount(0);
-  await expect(page.locator(".help-area")).toContainText("Showing Canada-wide listings.");
+  await expect(selector).toHaveValue("NT");
+  await expect(page.locator(".help-area")).toContainText("Northwest Territories");
+  await expect(page.locator('[data-helper="nt-inclusion-nwt"]')).toBeVisible();
+  await expect(page.locator('[data-helper="nu-ndms"]')).toHaveCount(0);
   await expect(page.locator('[data-helper="vad"]')).toHaveCount(0);
   await expect(page.locator('[data-helper="barrier-free-benefits"]')).toBeVisible();
   await page.locator("#langBtn").click();
   await expect(page.locator(".help-area")).toContainText("Territoires du Nord-Ouest");
-  await expect(page.locator(".help-area")).toContainText("Voici les résultats pour tout le Canada.");
   await selector.selectOption("");
   await expect(page.locator('[data-helper="vad"]')).toBeVisible();
   await page.locator("#langBtn").click();
@@ -141,7 +141,7 @@ test("grants, organizations, full help and guide help respect a named territory"
           const html = doc(renderDirectory());
           const actual = [...html.querySelectorAll(selector)].map(card => card.dataset[attr]).sort();
           if (actual.join() !== expected.map(r => r.id).sort().join()) issues.push({ attr, place });
-          if (attr === "helper" && (!html.querySelector('option[value="YT"]') || html.querySelector('option[value="NT"]'))) issues.push("territory options");
+          if (attr === "helper" && (!html.querySelector('option[value="YT"]') || !html.querySelector('option[value="NT"]'))) issues.push("territory options");
         }
       } finally { records.pop(); }
     }
