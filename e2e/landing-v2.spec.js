@@ -552,6 +552,14 @@ for (const [id, count] of STAGES) {
       await section.locator(`#${id}tab${i}`).click();
       const panel = section.locator(`#${id}panel${i}`);
       await expect(panel).toBeVisible();
+      // The tab's text pushes the pause button down as it opens. Playwright scrolls the page to
+      // other positions when it retries a moving button, which takes the demo out of view.
+      await pause.evaluate(async (el) => {
+        for (let same = 0, top = null; same < 10;) {
+          await new Promise(requestAnimationFrame);
+          const now = el.getBoundingClientRect().top; same = now === top ? same + 1 : 0; top = now;
+        }
+      });
       const start = await windowState(panel);
       await expect.poll(async () => (await windowState(panel)).classes, { timeout: 15_000 }).not.toBe(start.classes);
       await pause.click();
