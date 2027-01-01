@@ -419,7 +419,7 @@
   route("NT", "nt-ehb", "Extended Health Benefits", "nt-extended-health-benefits", "nt-ehb-appeal nt-travel-form",
     step("Send the Extended Health Benefits Appeal Request Form with your papers.", "60 days from when you received the decision.", "Email ehbappeals@gov.nt.ca or fax 867-777-3197.", "nt-ehb-appeal"), null, {
       kind: "attach", cannot: ["This decision is final. There is no second appeal in this program."], help: ["Someone you authorize can send it for you.", "Add letters from your health care provider if you can.", "If the Medical Travel Office refused your trip, use the medical travel form instead. If you are not sure, check your letter or call 800-661-0830."],
-      timing: "For upcoming travel, 10 business days after they have enough information. For past travel, 30 business days.",
+      timing: "For a medical travel appeal: 10 business days if the trip is coming up, or 30 business days if it already happened. This counts from when they have enough information. No time is published for other appeals.",
     });
   route("NT", "nt-travel", "Medical travel", "nt-medical-travel", "nt-travel-page nt-travel-form",
     step("Send the medical travel Appeal Request Form.", "60 days from the Medical Travel Office's decision.", "Attach the decision. Email medtravappeal@gov.nt.ca or fax 867-873-0266.", "nt-travel-page"), null, {

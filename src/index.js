@@ -281,6 +281,13 @@ function searchTurn(content) {
     places.push(...found);
     if (isCode) explicitCodes.add(found[0].code);
   }
+  // "I moved from Ontario to Nunavut" asks about Nunavut.
+  if (/\b(?:mov(?:e|ed|ing)|relocat\w+|demenag\w+)\b/.test(words.join(" "))) {
+    const before = (code, pattern) => placeSpans.some(([start, , found]) => found.some(p => p.code === code) && pattern.test(words[start - 1] || ""));
+    const to = places.filter(p => before(p.code, /^(?:to|a|au|en|vers)$/));
+    const left = places.filter(p => before(p.code, /^(?:from|de|du)$/) && !to.includes(p));
+    if (to.length && left.length) places.splice(0, places.length, ...places.filter(p => !left.includes(p)));
+  }
   const inPlace = (start, end) => placeSpans.some(([a, b]) => a <= start && end <= b);
   const topics = new Set(topicSpans.flatMap(([start, end, terms]) => inPlace(start, end) ? [] : terms));
   const scores = new Map();
@@ -342,6 +349,8 @@ function retrieveMatches(messages) {
   const direct = query?.direct || new Set();
   const topics = new Set(query?.topics);
   const moved = placeTurn && placeTurn < topicTurn;
+  const latest = messages[messages.length - 1].content;
+  const federalOnly = /\b(?:federal|f[ée]d[ée]ra(?:l|le|ux|les))\b/i.test(latest) && !/\b(?:provinc|territor|territoire|local|municipal)/i.test(latest);
   // A named program can establish the topic of a move or a comparison, but
   // moving does not carry over permission to show the old area's program.
   if (!topics.size && places.length) {
@@ -360,6 +369,7 @@ function retrieveMatches(messages) {
   for (let i = 0; i < records.length; i++) {
     const row = records[i];
     if (row.place === "Your community") continue;
+    if (federalOnly && !row.federal) continue;
     const local = !places.length || places.some(place => serves(row, place));
     const named = direct.has(i);
     const reference = !local && !moved && named && !row.federal;

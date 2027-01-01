@@ -208,6 +208,8 @@ test("bilingual retrieval uses names, aliases, categories and local everyday ter
 // [user turn(s), required details in order (null = no detail), forbidden everywhere,
 // optional name-only reference]. These run against the generated production catalogue.
 const retrievalCases = [
+  ["I moved from Ontario to Nunavut. What income assistance is there?", ["nu-income-assistance"], ["odsp", "on-ontario-works"]],
+  ["I moved from Nunavut to Ontario. What income assistance is there?", ["odsp"], ["nu-income-assistance"]],
   ["Should I apply for income support in Calgary?", ["ab-income-support"], ["nl-income-support", "odsp"]],
   ["Should I apply for income support in Halifax?", ["ns-income-assistance"], ["nl-income-support", "ab-income-support"]],
   ["How do I apply for ODSP in Alberta?", ["ab-income-support"], ["on-ontario-works"], ["odsp", "Ontario"]],
@@ -503,4 +505,9 @@ test("everyday words find the local program: parking, glasses, power bills, home
     ["my father needs a stair lift in Truro Nova Scotia", "ns-home-lift"],
     ["how do I appeal a CPP disability denial", "cpp-disability"],
   ]) assert.equal([...retrieve([{ role: "user", content: question }]).details][0]?.id, id, question);
+});
+
+test("a federal-only question in a territory is not answered with territorial programs", () => {
+  const found = JSON.stringify(loadWorkerForTest().retrieve([user("What federal income assistance programs are available in Nunavut?")]));
+  assert.doesNotMatch(found, /"nu-/);
 });

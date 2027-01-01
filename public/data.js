@@ -32787,10 +32787,12 @@ const BENEFITS = [
     "source": "https://www.nunavuthousing.ca/programs/homeownership",
     "detail": {
       "aboutList": {
-        "lead": "There are two kinds of help:",
+        "lead": "How the loan and the rebate work:",
         "items": [
-          "Forgivable loan: the amount depends on your income. Nothing is forgiven in the first 5 years. Then 20% is forgiven each year for 5 years.",
-          "Rebate: 50% of eligible costs after the work is done, up to $20,000 over your lifetime. Above the income limit, only the rebate is available."
+          "Forgivable loan: the amount depends on your income.",
+          "Nothing is forgiven in the first 5 years, then 20% is forgiven each year for 5 years.",
+          "Rebate: half of eligible costs after the work, up to $20,000 over your lifetime.",
+          "Above the income limit, only the rebate is available."
         ]
       },
       "steps": [

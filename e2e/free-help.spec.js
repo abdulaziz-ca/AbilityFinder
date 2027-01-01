@@ -103,6 +103,13 @@ test("a deep link opens the list for one province, and the results list still sh
   await expect(page.locator(".freehelp-page [data-helper='vad']")).toHaveCount(0);
 });
 
+test("Nunavut has its own helper and the Canada-wide ones", async ({ page }) => {
+  await gotoReady(page, "/?view=help&in=NU");
+  await expect(page.locator("main select").first()).toHaveValue("NU");
+  await expect(page.locator('[data-helper="nu-ndms"]')).toBeVisible();
+  expect(await page.locator("[data-helper]").evaluateAll(cards => cards.some(c => HELP_ORGS.find(o => o.id === c.dataset.helper)?.coverage.includes("CA")))).toBe(true);
+});
+
 test("territory help links show its own and Canada-wide help in English and French", async ({ page }) => {
   await gotoReady(page, "/?view=help&in=NT");
   const selector = page.locator("[data-fh-province]");

@@ -1359,12 +1359,14 @@
       const more = s.more ? `<details class="topic-more"><summary>${e(s.more.summary)}</summary>${s.more.items ? listHtml(s.more.items, "eligibility-list t2-all") : ""}${lines(s.more.lines)}${linkList(s.more.links)}</details>` : "";
       // Moving sections carry their own sources, one list per card.
       const inner = s.kind === "moving" ? `<div${content}>${moving().sectionHtml(s, link, opts.lang)}</div>` : s.kind === "helping" ? `<div${content}>${helping().sectionHtml(s, link, opts.lang)}</div>` : s.kind === "appeals" || s.kind === "payments" ? `<div${attrs}>${(s.kind === "appeals" ? appeals() : payments()).cardsHtml(s, link, opts.lang)}</div>` : `<div${attrs}>${lines(s.body || [])}${items}${s.kind === "table" ? table(s) : s.kind === "facts" ? factList(s) : s.kind === "doc" ? docBody(s, carded) : s.kind === "map" ? mapList(s) : ""}${s.after ? lines([s.after]) : ""}${s.own ? lines([s.own]) : ""}${s.status ? `<p class="detail-about topic-status">${e(s.status)}</p>` : ""}${linkList(s.links)}${more}</div>${sources}`;
-      const headingAttrs = ` id="topic-h-${e(s.id)}"${attrs}`;
+      const named = opts.lang === "fr" && s.regionName && s.heading === s.regionName.en;
+      const heading = named ? regionName(s) : s.heading;
+      const headingAttrs = ` id="topic-h-${e(s.id)}"${named ? ' lang="fr"' : attrs}`;
       const cls = `topic-section${carded ? " t2-card" : " guide-block"}${s.region ? " topic-region" : ""}`;
-      if (!carded) return `<section class="${cls}" id="topic-${e(s.id)}"><h2 class="guide-h"${headingAttrs}>${e(s.heading)}</h2>${inner}</section>`;
+      if (!carded) return `<section class="${cls}" id="topic-${e(s.id)}"><h2 class="guide-h"${headingAttrs}>${e(heading)}</h2>${inner}</section>`;
       const hint = s.kind === "doc" ? `<span${attrs}>${e(s.what)}</span>` : s.note ? `<span lang="en">${e(s.note)}</span>` : "";
       // guide-prefs.js and showTopicSection open .topic-region-body for links, #anchors and print.
-      return `<section class="${cls}" id="topic-${e(s.id)}">${ui.more({ title: e(s.heading), heading: 2, headingAttrs, hint, body: inner, cls: "topic-region-body", open: s === known })}</section>`;
+      return `<section class="${cls}" id="topic-${e(s.id)}">${ui.more({ title: e(heading), heading: 2, headingAttrs, hint, body: inner, cls: "topic-region-body", open: s === known })}</section>`;
     };
     const showAll = known ? `<p class="topic-jump"><button class="tool-btn" type="button" data-topic-show-all>${e(labels.showAll)}</button></p>\n` : "";
     const html = entries.map(s => (s === ordered.find(x => x.region) ? showAll : "") + render(s));

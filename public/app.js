@@ -10034,10 +10034,10 @@ function wireLetter() {
   el("clear").addEventListener("click", () => { el("confirm").hidden = false; el("cancel").focus(); });
   el("cancel").addEventListener("click", () => { el("confirm").hidden = true; el("clear").focus(); });
   el("yes").addEventListener("click", () => {
-    clearLetterDraft();
+    const erased = clearLetterDraft();
     render();
     document.querySelector("#letterRoot h1").focus();
-    document.getElementById("letter-status").textContent = label("cleared");
+    document.getElementById("letter-status").textContent = label(erased ? "cleared" : "clearFailed");
   });
 }
 
@@ -11534,7 +11534,7 @@ function resultsTerritoryNotice(code) {
   const indigenous = typeof HELP_ORGS !== "undefined" && HELP_ORGS.find(o => o.id === "idc-nins");
   const help = LANG === "fr" ? "/fr/aide-maintenant" : "/help-today";
   const twoOneOne = LANG === "fr" ? "https://211.ca/fr/" : "https://211.ca/";
-  return `<p class="callout" role="note"><span>${t("res.territories")} <a class="linklike" href="${help}">${t("menu.helpToday")}</a> · <a class="linklike" href="${twoOneOne}">${t("fh.211")}</a>${indigenous ? ` · <a class="linklike" href="${reqEscape(indigenous.url)}">${t("res.indigenousHelp")}</a>` : ""}</span></p>`;
+  return `<p class="callout" role="note"><span>${t(code === "other" ? "res.otherPlace" : "res.territories")} <a class="linklike" href="${help}">${t("menu.helpToday")}</a> · <a class="linklike" href="${twoOneOne}">${t("fh.211")}</a>${indigenous ? ` · <a class="linklike" href="${reqEscape(indigenous.url)}">${t("res.indigenousHelp")}</a>` : ""}</span></p>`;
 }
 
 function resultsDtcNotice() {
