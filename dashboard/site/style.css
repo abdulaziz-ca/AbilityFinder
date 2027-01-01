@@ -17,7 +17,8 @@ button:disabled { opacity: .6; }
 :focus-visible { outline: 3px solid var(--mark); outline-offset: 3px; }
 .periods { display: flex; gap: 6px; }
 .periods [aria-pressed="true"], .gate button { background: var(--btn); color: var(--ink); border-color: var(--btn); font-weight: 600; }
-.tiles { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr)); }
+.tiles { display: grid; gap: 16px; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@media (max-width: 1060px) { .tiles { grid-template-columns: 1fr 1fr; } }
 section > .tiles { margin-top: 16px; }
 .pairs { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(480px, 100%), 1fr)); }
 .card { display: grid; gap: 10px; align-content: start; min-width: 0; padding: 22px; background: var(--panel); border: 1px solid var(--hair); border-radius: 18px; }
