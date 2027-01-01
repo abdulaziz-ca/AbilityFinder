@@ -50,8 +50,8 @@ const EXPECTED_HEADER_VALUES = {
 // parsed rather than compared whole.
 const REQUIRED_CSP_DIRECTIVES = {
   "default-src": ["'self'"],
-  "script-src": ["'self'"],
-  "connect-src": ["'self'"],
+  "script-src": ["'self'", "https://static.cloudflareinsights.com"],
+  "connect-src": ["'self'", "https://cloudflareinsights.com"],
   "frame-ancestors": ["'none'"],
   "base-uri": ["'self'"],
   // form-action does NOT fall back to default-src. It is in the shipped policy
