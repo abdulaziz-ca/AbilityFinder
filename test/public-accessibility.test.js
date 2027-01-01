@@ -36,9 +36,9 @@ test("assistant announces the final answer and cap together, not streamed text",
 });
 
 test("pressed controls have a silent tick and a Highlight outline in forced colors", () => {
-  const cues = css.slice(css.indexOf("/* Reserve room for a decorative tick"), css.indexOf('html.v2[data-view="guide"] .guide-link,', css.indexOf("/* Reserve room for a decorative tick")));
-  assert.match(cues, /\[aria-pressed\]::before\s*\{\s*content: "";[^}]*visibility: hidden/);
-  assert.match(cues, /\[aria-pressed="true"\]::before\s*\{ visibility: visible/);
+  const cues = css.slice(css.indexOf("/* A decorative tick on the chosen option"), css.indexOf('html.v2[data-view="guide"] .guide-link,', css.indexOf("/* A decorative tick on the chosen option")));
+  assert.match(cues, /\[aria-pressed\]::before\s*\{\s*content: "";[^}]*border: solid currentColor/);
+  assert.match(cues, /\[aria-pressed="false"\]::before\s*\{ display: none/);
   const forced = cues.slice(cues.indexOf("@media (forced-colors: active)"));
   for (const cls of ["browse-chip", "grants-filter", "gt-btn", "v2-chip", "fh-filter"]) assert.match(forced, new RegExp(`\\.${cls}\\b`));
   assert.match(forced, /outline: 2px solid Highlight/);

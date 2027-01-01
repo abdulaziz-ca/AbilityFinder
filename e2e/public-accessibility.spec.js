@@ -144,7 +144,7 @@ test("pressed filter ticks do not change names and forced colors show the outlin
   await check(page.locator('[data-group="priority"]'));
 });
 
-test("guide display changes share settings without revising the open app's snapshot", async ({ page, context }) => {
+test("guide display changes share settings without revising the open app's snapshot", async ({ page, context, browserName }) => {
   await gotoReady(page);
   await page.evaluate(async () => {
     window.sameAppDocument = true;
@@ -153,7 +153,8 @@ test("guide display changes share settings without revising the open app's snaps
   });
   const guide = await context.newPage();
   await guide.goto("/guides/aadl.html");
-  await guide.keyboard.press("Tab");
+  // Safari moves to links with Option+Tab unless its setting is changed.
+  await guide.keyboard.press(browserName === "webkit" ? "Alt+Tab" : "Tab");
   await expect(guide.getByRole("link", { name: "Skip to main content" })).toBeFocused();
   await guide.keyboard.press("Enter");
   await expect(guide.locator("#main-content")).toBeFocused();
