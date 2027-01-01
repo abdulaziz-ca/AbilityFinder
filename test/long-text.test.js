@@ -48,7 +48,7 @@ test("short text and one long sentence are left as they are", () => {
 });
 
 test("every guide text of every record comes back verbatim, and no limit is hidden", () => {
-  assert.equal(ctx.out.length, 623);
+  assert.equal(ctx.out.length, 753);
   let hidden = 0;
   for (const b of ctx.out) {
     const d = b.detail || {};

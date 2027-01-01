@@ -125,14 +125,14 @@ const PROVINCES = ["Alberta", "British Columbia", "Ontario", "Saskatchewan", "Ma
 const user = (content) => ({ role: "user", content });
 const MATCH_HEADER = "## MATCHED PROGRAMS (name, place, guide ID if published)";
 
-test("assistant scope includes every live province and says the territories have no city listings", () => {
+test("assistant scope includes every live province and says the territories have few city listings", () => {
   const generated = generatedContext();
   assert.deepEqual(Array.from(generated.BENEFITS_SCOPE.provinces), PROVINCES);
   const worker = loadWorkerForTest(generated);
   const scope = worker.prompt([user("Hello")]).match(/^Scope: (.+)$/m)[1];
   for (const province of PROVINCES) assert.ok(scope.includes(province), province);
   assert.match(scope, /listed cities/);
-  assert.match(scope, /territories.*territorial programs, but no city programs/);
+  assert.match(scope, /territories.*territorial programs and only a few city programs/);
   assert.match(scope, /Federal programs across Canada/);
 });
 
@@ -215,7 +215,7 @@ const retrievalCases = [
   ["How do I apply for ODSP in Alberta?", ["ab-income-support"], ["on-ontario-works"], ["odsp", "Ontario"]],
   [["Can I apply for AISH in Alberta?", "What about in Ontario?"], ["odsp"], ["aish", "ab-income-support"]],
   ["Accessible transit options in Vancouver?", ["handydart-translink"], ["handydart-bctransit", "taxi-saver-bctransit", "surrey-leisure-access"]],
-  ["Bus pass in London, ON?", null, ["chatham-kent-affordable-bus-pass", "peterborough-ow-odsp-transit-pass"]],
+  ["Bus pass in London, ON?", ["london-income-transit-pass"], ["chatham-kent-affordable-bus-pass", "peterborough-ow-odsp-transit-pass"]],
   ["Autobus à Saint John", ["saint-john-accessible-transit"], ["dieppe-accessible-transit", "st-johns-gobus"]],
   ["Wheelchair help in Whitehorse", null, ["ns-seniors-wheelchair-loan", "on-adp"]],
   ["Dentiste pour mon enfant à Montréal", ["qc-services-dentaires", "canadian-dental-care-plan"], ["qc-supplement-enfant-handicape", "qc-sehnse", "child-disability-benefit"]],

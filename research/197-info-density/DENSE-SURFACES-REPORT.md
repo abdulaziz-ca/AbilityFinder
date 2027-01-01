@@ -4,12 +4,12 @@ Bullet surfaces (gate.unmet, eligibility.note, detail.aboutList.items) are flagg
 
 | Surface | Total | Flagged | Longest id | Chars |
 |---|---:|---:|---|---:|
-| gate.unmet | 815 | 113 | cwbEligibility.unmet | 626 |
-| eligibility.note | 464 | 44 | surrey-leisure-access.eligibility.note | 684 |
+| gate.unmet | 996 | 113 | cwbEligibility.unmet | 626 |
+| eligibility.note | 594 | 44 | surrey-leisure-access.eligibility.note | 684 |
 | detail.about | 166 | 95 | dtc.detail.about | 1697 |
-| detail.aboutList.items | 1925 | 129 | dtc.detail.aboutList.items[1] | 636 |
-| summary | 623 | 26 | bc-clbc.summary | 377 |
-| note | 623 | 65 | surrey-leisure-access.note | 690 |
+| detail.aboutList.items | 2288 | 129 | dtc.detail.aboutList.items[1] | 636 |
+| summary | 753 | 26 | bc-clbc.summary | 377 |
+| note | 753 | 65 | surrey-leisure-access.note | 690 |
 
 ## Flagged items, longest first
 

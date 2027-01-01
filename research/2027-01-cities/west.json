@@ -1,0 +1,3010 @@
+{
+ "records": [
+  {
+   "id": "calgary-transit-access",
+   "cities": [
+    "Calgary"
+   ],
+   "province": "AB",
+   "level": "Calgary",
+   "name": "Calgary Transit Access",
+   "category": "Transit",
+   "amount": "Shared door-to-door rides",
+   "summary": "Calgary Transit Access offers shared rides for people who cannot take city buses or CTrains because of a disability.",
+   "note": "Calgary Transit looks at other travel options. You must attend an in-person interview and arrange your own ride there. CTA does not take senior passes.",
+   "gate": "route",
+   "eligibility": {
+    "mode": "all",
+    "items": [
+     "You live in Calgary or use accessible transit in your home city and are visiting Calgary.",
+     "A disability stops you from using buses and CTrains.",
+     "If you are 12 or younger, this must be true even with a responsible caregiver."
+    ]
+   },
+   "applyText": "See how to apply",
+   "applyUrl": "https://www.calgarytransit.com/calgary-transit-access/eligibility-and-how-to-apply.html",
+   "source": "https://www.calgarytransit.com/calgary-transit-access/eligibility-and-how-to-apply.html",
+   "detail": {
+    "aboutList": {
+     "lead": "What to know",
+     "items": [
+      "Rides are shared.",
+      "A medical professional fills out part of the form."
+     ]
+    },
+    "steps": [
+     "Fill in parts A to F of the form.",
+     "Ask a medical professional to fill in part G.",
+     "Send the form by email, fax or mail.",
+     "Attend the required in-person interview and travel assessment."
+    ],
+    "documents": [
+     "Calgary Transit Access application form"
+    ],
+    "tips": [
+     "The City mails a renewal form about 30 days before your approval ends.",
+     "Visitors who use accessible transit at home can call about service for up to 30 days."
+    ],
+    "phone": "403-537-7770"
+   },
+   "quotes": [
+    {
+     "claim": "amount, city",
+     "text": "Calgary Transit Access (CTA) is a specialized, shared ride, door-to-door public transportation service for Calgarians who are unable to use Calgary Transit’s buses and CTrains. It offers a supportive option for those who require additional assistance getting where they need to go due to their disability.",
+     "url": "https://www.calgarytransit.com/calgary-transit-access/eligibility-and-how-to-apply.html"
+    },
+    {
+     "claim": "eligibility, age 13 and older",
+     "text": "Ages 13 and older: When a person’s disability prevents their use of Calgary Transit’s buses and CTrains.",
+     "url": "https://www.calgarytransit.com/calgary-transit-access/eligibility-and-how-to-apply.html"
+    },
+    {
+     "claim": "eligibility, age 12 and younger",
+     "text": "Ages 12 and under: When a person’s disability prevents their use of Calgary Transit’s buses and CTrains even while accompanied by a responsible caregiver.",
+     "url": "https://www.calgarytransit.com/calgary-transit-access/eligibility-and-how-to-apply.html"
+    },
+    {
+     "claim": "other travel options",
+     "text": "Other transportation options an individual has (such as driving).",
+     "url": "https://www.calgarytransit.com/calgary-transit-access/eligibility-and-how-to-apply.html"
+    },
+    {
+     "claim": "interview",
+     "text": "An in-person interview (including functional assessments) is required for all applicants. Transportation to this interview is not provided.",
+     "url": "https://www.calgarytransit.com/calgary-transit-access/eligibility-and-how-to-apply.html"
+    },
+    {
+     "claim": "phone and form",
+     "text": "Fill out parts A-F of the Application Form (PDF). To request an application form by mail, call the CTA Eligibility team at 403-537-7770.",
+     "url": "https://www.calgarytransit.com/calgary-transit-access/eligibility-and-how-to-apply.html"
+    },
+    {
+     "claim": "medical section",
+     "text": "Have a medical professional fill out part G (pages 7-8).",
+     "url": "https://www.calgarytransit.com/calgary-transit-access/eligibility-and-how-to-apply.html"
+    },
+    {
+     "claim": "submission instructions",
+     "text": "Submit your application:",
+     "url": "https://www.calgarytransit.com/calgary-transit-access/eligibility-and-how-to-apply.html"
+    },
+    {
+     "claim": "fare limit",
+     "text": "Any of our fare products can be used for CTA services, with the exception of senior passes. For details on our current fares, visit our Fares and Passes page.",
+     "url": "https://www.calgarytransit.com/calgary-transit-access/fare-payment.html"
+    },
+    {
+     "claim": "visitor service",
+     "text": "Calgary Transit Access (CTA) offers temporary service for visitors who use accessible transit in their home city.",
+     "url": "https://www.calgarytransit.com/calgary-transit-access/eligibility-and-how-to-apply.html"
+    },
+    {
+     "claim": "renewal form",
+     "text": "About 30 days before your eligibility expires, you’ll receive a letter in the mail with the form you need to complete to renew your CTA service.",
+     "url": "https://www.calgarytransit.com/calgary-transit-access/eligibility-and-how-to-apply.html"
+    }
+   ],
+   "route": {
+    "short": "Check if you can use buses or CTrains",
+    "unmet": "A disability must stop you using buses and CTrains, even with a responsible caregiver if you are 12 or younger."
+   }
+  },
+  {
+   "id": "edmonton-dats",
+   "cities": [
+    "Edmonton"
+   ],
+   "province": "AB",
+   "level": "Edmonton",
+   "name": "Dedicated Accessible Transit Service (Edmonton)",
+   "category": "Transit",
+   "amount": "Shared door-to-door rides",
+   "summary": "Edmonton Transit offers shared rides if a disability stops you from taking regular transit.",
+   "note": "Approval can be limited to certain trips or times. Rides depend on availability and can be booked up to 3 days ahead.",
+   "gate": "transitBarrier",
+   "eligibility": {
+    "mode": "all",
+    "items": [
+     "You live in Edmonton or are approved for visitor service.",
+     "A physical, mental, cognitive or sensory disability stops you using regular transit for some or all trips."
+    ]
+   },
+   "applyText": "See how to apply",
+   "applyUrl": "https://www.edmonton.ca/ets/dedicated-accessible-transit-service",
+   "source": "https://www.edmonton.ca/ets/dedicated-accessible-transit-service",
+   "detail": {
+    "aboutList": {
+     "lead": "What to know",
+     "items": [
+      "You need to register first.",
+      "Pay cash or use a valid transfer, Arc card or Arc ticket.",
+      "A mandatory attendant rides free."
+     ]
+    },
+    "steps": [
+     "Call registration and choose option 3.",
+     "Ask which forms you need.",
+     "Send in the forms for review."
+    ],
+    "documents": [],
+    "tips": [
+     "Call about visitor service if you do not live in Edmonton.",
+     "Some riders are approved for winter trips only, from Nov. 1 to May 1."
+    ],
+    "phone": "780-496-4567 (option 3)"
+   },
+   "quotes": [
+    {
+     "claim": "amount",
+     "text": "Mission: To provide customer focused, safe, and reliable door-to-door shared ride services for those who are unable to use conventional transit.",
+     "url": "https://www.edmonton.ca/ets/dats/about-dats"
+    },
+    {
+     "claim": "eligibility",
+     "text": "DATS service is available to residents of Edmonton who cannot use conventional transit because of physical, mental, cognitive, or sensory disabilities. Eligibility is determined on a case-by-case basis following specific guidelines, and a registration process.",
+     "url": "https://www.edmonton.ca/ets/dedicated-accessible-transit-service"
+    },
+    {
+     "claim": "approval and forms",
+     "text": "Each application for DATS registration is carefully reviewed to evaluate eligibility. Eligibility is approved only for those times or specific trips when the applicant is unable to use regular transit. When you call to register, we will confirm which forms to send to you.",
+     "url": "https://www.edmonton.ca/ets/dedicated-accessible-transit-service"
+    },
+    {
+     "claim": "phone",
+     "text": "To check your eligibility or to register, call 780-496-4567 (option 3).",
+     "url": "https://www.edmonton.ca/ets/dedicated-accessible-transit-service"
+    },
+    {
+     "claim": "booking limit",
+     "text": "Trips are booked based on availability and can be reserved up to 3 days in advance. Reservation, subscription and same day trips are available. Learn more about booking a trip.",
+     "url": "https://www.edmonton.ca/ets/dedicated-accessible-transit-service"
+    },
+    {
+     "claim": "fare and attendant",
+     "text": "All DATS clients must pay a cash fare or have a valid transfer, Arc card or Arc ticket. Mandatory attendants ride free. When on regular transit, fare-paying DATS clients can travel with a companion for free. DATS clients may be required to show their DATS registration card upon request.",
+     "url": "https://www.edmonton.ca/ets/dedicated-accessible-transit-service"
+    },
+    {
+     "claim": "disability scope",
+     "text": "DATS service is available to residents of Edmonton who cannot use conventional transit because of physical, mental, cognitive, or sensory disabilities.",
+     "url": "https://www.edmonton.ca/ets/dedicated-accessible-transit-service"
+    },
+    {
+     "claim": "fare options",
+     "text": "All DATS clients must pay a cash fare or have a valid transfer, Arc card or Arc ticket.",
+     "url": "https://www.edmonton.ca/ets/dedicated-accessible-transit-service"
+    },
+    {
+     "claim": "visitors",
+     "text": "Visitor: For eligible non-residents in need of DATS service while visiting Edmonton",
+     "url": "https://www.edmonton.ca/sites/default/files/public-files/DATS_User_Guide.pdf?cb=1796919135"
+    },
+    {
+     "claim": "seasonal approval",
+     "text": "Winter Only: Eligible between November 1 and May 1",
+     "url": "https://www.edmonton.ca/sites/default/files/public-files/DATS_User_Guide.pdf?cb=1796919135"
+    }
+   ]
+  },
+  {
+   "id": "edmonton-dats-companion",
+   "cities": [
+    "Edmonton"
+   ],
+   "province": "AB",
+   "level": "Edmonton",
+   "name": "DATS companion fare (Edmonton)",
+   "category": "Transit",
+   "amount": "Free companion fare on regular Edmonton Transit",
+   "summary": "A fare-paying DATS rider can bring a companion for free on regular transit.",
+   "note": "Be ready to show your DATS registration card if asked.",
+   "gate": "route",
+   "eligibility": {
+    "mode": "all",
+    "items": [
+     "You are a registered DATS rider.",
+     "You pay your fare on regular transit."
+    ]
+   },
+   "applyText": "Read the companion fare rule",
+   "applyUrl": "https://www.edmonton.ca/ets/dedicated-accessible-transit-service",
+   "source": "https://www.edmonton.ca/ets/dedicated-accessible-transit-service",
+   "detail": {
+    "aboutList": {
+     "lead": "What to know",
+     "items": [
+      "The free fare is for your companion.",
+      "A mandatory attendant also rides free on DATS."
+     ]
+    },
+    "steps": [
+     "Register with DATS if you are not already a rider.",
+     "Pay your fare when you take regular transit.",
+     "Show your DATS registration card if asked."
+    ],
+    "documents": [
+     "DATS registration card"
+    ],
+    "tips": []
+   },
+   "quotes": [
+    {
+     "claim": "amount, eligibility and card limit",
+     "text": "All DATS clients must pay a cash fare or have a valid transfer, Arc card or Arc ticket. Mandatory attendants ride free. When on regular transit, fare-paying DATS clients can travel with a companion for free. DATS clients may be required to show their DATS registration card upon request.",
+     "url": "https://www.edmonton.ca/ets/dedicated-accessible-transit-service"
+    },
+    {
+     "claim": "DATS registration",
+     "text": "To check your eligibility or to register, call 780-496-4567 (option 3).",
+     "url": "https://www.edmonton.ca/ets/dedicated-accessible-transit-service"
+    },
+    {
+     "claim": "companion and proof",
+     "text": "When on regular transit, fare-paying DATS clients can travel with a companion for free. DATS clients may be required to show their DATS registration card upon request.",
+     "url": "https://www.edmonton.ca/ets/dedicated-accessible-transit-service"
+    }
+   ],
+   "route": {
+    "short": "Check your DATS registration and fare",
+    "unmet": "You must be a fare-paying DATS rider on regular Edmonton Transit."
+   }
+  },
+  {
+   "id": "edmonton-arc-tap-exemption",
+   "cities": [
+    "Edmonton"
+   ],
+   "province": "AB",
+   "level": "Edmonton",
+   "name": "Arc Tap Exemption Program (Edmonton)",
+   "category": "Transit",
+   "amount": "An alternative fare pass you show instead of tapping",
+   "summary": "Edmonton Transit offers an Arc display pass to riders who cannot tap an Arc card because of a disability.",
+   "note": "The pass works only on Edmonton Transit vehicles. ETS may ask for proof from a health care professional.",
+   "gate": "route",
+   "eligibility": {
+    "mode": "all",
+    "items": [
+     "A physical or cognitive disability makes it impossible for you to tap an Arc card."
+    ]
+   },
+   "applyText": "See how to apply",
+   "applyUrl": "https://www.edmonton.ca/ets/accessibility#arcdisplaypass",
+   "source": "https://www.edmonton.ca/ets/accessibility",
+   "detail": {
+    "aboutList": {
+     "lead": "What to know",
+     "items": [
+      "You must declare that your disability stops you from tapping.",
+      "ETS gives fare payment instructions if it approves your request."
+     ]
+    },
+    "steps": [
+     "Call or email ETS Customer Programs for the form.",
+     "Fill it in or ask someone to fill it in for you.",
+     "Send it by email or mail, or drop it off."
+    ],
+    "documents": [
+     "Arc Tap Exemption application form"
+    ],
+    "tips": [],
+    "phone": "780-496-8321"
+   },
+   "quotes": [
+    {
+     "claim": "amount and eligibility",
+     "text": "Some riders are not able to tap an Arc card due to a physical or cognitive disability. In order to help these riders independently use conventional transit, ETS has introduced an Arc display pass, which eligible riders can use to access all public transit services in Edmonton.",
+     "url": "https://www.edmonton.ca/ets/accessibility"
+    },
+    {
+     "claim": "service limit",
+     "text": "The Arc display pass can only be used on ETS vehicles. It cannot be used on other regional transit systems.",
+     "url": "https://www.edmonton.ca/ets/accessibility"
+    },
+    {
+     "claim": "phone",
+     "text": "Contact ETS Customer Programs by calling 780-496-8321 or emailing etscustomerprograms@edmonton.ca.",
+     "url": "https://www.edmonton.ca/ets/accessibility"
+    },
+    {
+     "claim": "form",
+     "text": "You will receive an application form via email or mail.",
+     "url": "https://www.edmonton.ca/ets/accessibility"
+    },
+    {
+     "claim": "steps",
+     "text": "Fill out the form (or a designate can fill it out for you).",
+     "url": "https://www.edmonton.ca/ets/accessibility"
+    },
+    {
+     "claim": "fare",
+     "text": "ETS will contact you when your application has been processed. If your application is approved, ETS will provide you with your pass and instructions for fare payment.",
+     "url": "https://www.edmonton.ca/ets/accessibility"
+    },
+    {
+     "claim": "declaration and proof",
+     "text": "Note that you will be asked to formally declare that your disability makes it impossible for you to tap your Arc card. Verification from a healthcare professional may be requested to confirm eligibility.",
+     "url": "https://www.edmonton.ca/ets/accessibility"
+    },
+    {
+     "claim": "application contact",
+     "text": "Contact ETS Customer Programs by calling 780-496-8321 or emailing etscustomerprograms@edmonton.ca.",
+     "url": "https://www.edmonton.ca/ets/accessibility"
+    }
+   ],
+   "route": {
+    "short": "Check if a disability prevents tapping",
+    "unmet": "A physical or cognitive disability must make it impossible for you to tap your Arc card."
+   }
+  },
+  {
+   "id": "red-deer-action-bus",
+   "cities": [
+    "Red Deer"
+   ],
+   "province": "AB",
+   "level": "Red Deer",
+   "name": "Action Bus (Red Deer)",
+   "category": "Transit",
+   "amount": "Shared door-to-door rides",
+   "summary": "The Action Bus is for Red Deer residents who cannot use regular buses because of a physical or cognitive disability.",
+   "note": "Approval can be temporary or last up to 3 years. If you go 120 days without using the service, you must apply again.",
+   "gate": "route",
+   "eligibility": {
+    "mode": "all",
+    "items": [
+     "You live in Red Deer.",
+     "A physical or cognitive disability stops you from using regular transit for the trip."
+    ]
+   },
+   "applyText": "See how to apply",
+   "applyUrl": "https://www.reddeer.ca/city-services/transit/action-bus-paratransit-transportation/applying-to-ride-the-action-bus/",
+   "source": "https://www.reddeer.ca/city-services/transit/action-bus-paratransit-transportation/",
+   "detail": {
+    "aboutList": {
+     "lead": "What to know",
+     "items": [
+      "You must register before riding.",
+      "Vehicles have wheelchair lifts.",
+      "The bus also makes some trips to Red Deer County."
+     ]
+    },
+    "steps": [
+     "Open the Action Bus application page.",
+     "Fill in the form and ask a health professional to fill in their part.",
+     "Send the signed form by email, fax or mail, or drop it off.",
+     "Call the application team at 403-342-8225 for help with the form."
+    ],
+    "documents": [
+     "Action Bus application form"
+    ],
+    "tips": [
+     "The City says service is temporarily reduced due to a vehicle recall.",
+     "Keep a copy of your form and expect a decision in 5 to 10 business days."
+    ],
+    "phone": "403-309-8400"
+   },
+   "quotes": [
+    {
+     "claim": "city and registration",
+     "text": "The Red Deer Transit Action Bus offers transportation services to citizens of Red Deer who cannot use regular transportation with dignity because of a disability or physical need. Our customers include persons with disabilities, seniors and children with disabilities. All persons taking the Action bus must be a registered client.",
+     "url": "https://www.reddeer.ca/city-services/transit/action-bus-paratransit-transportation/"
+    },
+    {
+     "claim": "amount and eligibility",
+     "text": "The Action Bus is a door-to-door public transportation service for trips that cannot be completed on regular transit because of a physical or cognitive disability. The Action Bus is NOT a taxi service - it is a shared-ride public transportation service. Wheelchair lift equipped vehicles are used to provide Action Bus service. Vehicles used are clearly identified as City of Red Deer Action Bus vehicles.",
+     "url": "https://www.reddeer.ca/city-services/transit/action-bus-paratransit-transportation/"
+    },
+    {
+     "claim": "phone",
+     "text": "For more information, or if you require transportation, please phone 403-309-8400.",
+     "url": "https://www.reddeer.ca/city-services/transit/action-bus-paratransit-transportation/"
+    },
+    {
+     "claim": "application form",
+     "text": "Action Bus Application Form - Printable PDF (pdf)",
+     "url": "https://www.reddeer.ca/city-services/transit/action-bus-paratransit-transportation/applying-to-ride-the-action-bus/"
+    },
+    {
+     "claim": "approval length",
+     "text": "Action Bus service may be approved for a temporary service or up to a 3-year term.",
+     "url": "https://www.reddeer.ca/media/reddeerca/city-services/transit/Red-Deer-Transit-Action-Bus-Application----Revised-September-2026.pdf"
+    },
+    {
+     "claim": "reapplication limit",
+     "text": "9. If you are inactive for 120 days, you will need to reapply for service.",
+     "url": "https://www.reddeer.ca/media/reddeerca/city-services/transit/Red-Deer-Transit-Action-Bus-Application----Revised-September-2026.pdf"
+    },
+    {
+     "claim": "application help",
+     "text": "please call Red Deer Transit Action Bus at 403-342-8225 or email: transit@reddeer.ca",
+     "url": "https://www.reddeer.ca/media/reddeerca/city-services/transit/Red-Deer-Transit-Action-Bus-Application----Revised-September-2026.pdf"
+    },
+    {
+     "claim": "reduced service",
+     "text": "Action Bus service is temporarily reduced due to a vehicle safety recall.",
+     "url": "https://www.reddeer.ca/city-services/transit/action-bus-paratransit-transportation/"
+    },
+    {
+     "claim": "medical review",
+     "text": "professional verification, and an in-person interview (if necessary).",
+     "url": "https://www.reddeer.ca/media/reddeerca/city-services/transit/Red-Deer-Transit-Action-Bus-Application----Revised-September-2026.pdf"
+    },
+    {
+     "claim": "limited county destinations",
+     "text": "Action Bus provides service in Red Deer, with limited service to Red Deer County.",
+     "url": "https://www.reddeer.ca/media/reddeerca/city-services/transit/Red-Deer-Transit-Action-Bus-Application----Revised-September-2026.pdf"
+    },
+    {
+     "claim": "processing time",
+     "text": "Once your application is received, it will be reviewed, and you will be notified of your status within 5 - 10 business days.",
+     "url": "https://www.reddeer.ca/media/reddeerca/city-services/transit/Red-Deer-Transit-Action-Bus-Application----Revised-September-2026.pdf"
+    }
+   ],
+   "route": {
+    "short": "Check where you live and why you need the bus",
+    "unmet": "The City lists Red Deer residents who cannot take a trip on regular buses due to a physical or cognitive disability."
+   }
+  },
+  {
+   "id": "lethbridge-access-a-ride",
+   "cities": [
+    "Lethbridge"
+   ],
+   "province": "AB",
+   "level": "Lethbridge",
+   "name": "Access-A-Ride (Lethbridge)",
+   "category": "Transit",
+   "amount": "Shared door-to-door rides within Lethbridge; $3 cash fare",
+   "summary": "Access-A-Ride is for people who cannot use regular transit safely and with dignity.",
+   "note": "There is no fee to apply, but your health care provider may charge for the form. Approval may be temporary, or you may need another assessment.",
+   "gate": "route",
+   "eligibility": {
+    "mode": "all",
+    "items": [
+     "You cannot use regular public transit safely and with dignity.",
+     "A qualified health care provider must complete a medical assessment."
+    ]
+   },
+   "applyText": "See how to apply",
+   "applyUrl": "https://www.lifemarkoccupationalhealth.ca/city-of-lethbridge-access-a-ride",
+   "source": "https://www.lethbridge.ca/roads-parking-transit/transit/access-a-ride/",
+   "detail": {
+    "aboutList": {
+     "lead": "What to know",
+     "items": [
+      "Trips are shared and stay within Lethbridge.",
+      "You must register before booking."
+     ]
+    },
+    "steps": [
+     "Get the application form from Lifemark.",
+     "Have a qualified health care provider complete and sign the form.",
+     "Upload your papers, mail them or drop them off at Lifemark.",
+     "Attend the travel assessment when Lifemark contacts you."
+    ],
+    "documents": [
+     "Access-A-Ride application form",
+     "Medical documentation"
+    ],
+    "tips": [
+     "If the City says you need an attendant, they must stay with you from start to finish."
+    ]
+   },
+   "quotes": [
+    {
+     "claim": "amount and eligibility",
+     "text": "Access-A-Ride (AAR) is a City of Lethbridge service for people who cannot use the regular public transit service with safety and dignity. AAR is a shared-ride public transportation service that operates within the City of Lethbridge providing safe and accessible door-to-door transportation for eligible AAR riders.",
+     "url": "https://www.lethbridge.ca/roads-parking-transit/transit/access-a-ride/"
+    },
+    {
+     "claim": "registration",
+     "text": "Eligible clients must register before they can begin booking trips on ACCESS-A-Ride. The registration is in two parts:",
+     "url": "https://www.lifemarkoccupationalhealth.ca/city-of-lethbridge-access-a-ride"
+    },
+    {
+     "claim": "assessment",
+     "text": "A medical assessment must be completed by a qualified health practitioner.",
+     "url": "https://www.lifemarkoccupationalhealth.ca/city-of-lethbridge-access-a-ride"
+    },
+    {
+     "claim": "fee limit",
+     "text": "There is no registration fee, but you must meet the eligibility requirements and you are responsible for any charges incurred at your healthcare practitioners office if they do charge to fill out your registration form.",
+     "url": "https://www.lifemarkoccupationalhealth.ca/city-of-lethbridge-access-a-ride"
+    },
+    {
+     "claim": "form and signature",
+     "text": "Ensure the form is filled out legibly, completed in full and signed by a qualified health care practitioner.",
+     "url": "https://www.lifemarkoccupationalhealth.ca/city-of-lethbridge-access-a-ride"
+    },
+    {
+     "claim": "upload",
+     "text": "Scan and upload the documents into the Secure Document Upload located here. The documentation will go directly to Lifemark Health and this upload is a secure web based portal that meets Privacy and Health Information Regulations for the electronic transfer of medical data.",
+     "url": "https://www.lifemarkoccupationalhealth.ca/city-of-lethbridge-access-a-ride"
+    },
+    {
+     "claim": "drop-off",
+     "text": "Drop Off the Forms In Person to Lifemark Reception OR",
+     "url": "https://www.lifemarkoccupationalhealth.ca/city-of-lethbridge-access-a-ride"
+    },
+    {
+     "claim": "mail",
+     "text": "Mail to:",
+     "url": "https://www.lifemarkoccupationalhealth.ca/city-of-lethbridge-access-a-ride"
+    },
+    {
+     "claim": "cash fare",
+     "text": "Access-A-Ride Fares Cash Fare $3.00",
+     "url": "https://www.lethbridge.ca/roads-parking-transit/transit/access-a-ride/"
+    },
+    {
+     "claim": "assessment",
+     "text": "Scheduling of the assessment within 14 business days of referral",
+     "url": "https://www.lifemarkoccupationalhealth.ca/city-of-lethbridge-access-a-ride"
+    },
+    {
+     "claim": "required attendant",
+     "text": "If Yes, the applicant must travel with their mandatory attendant for the entire trip.",
+     "url": "https://www.lifemarkoccupationalhealth.ca/sites/occupationalhealth/files/2026-10/Lethbridge%20Transit%20%E2%80%93%20ACCESS-A-RIDE%20Application_Fillable_15Oct26.pdf"
+    }
+   ],
+   "route": {
+    "short": "Check if you can use regular transit",
+    "unmet": "You must be unable to use regular transit safely and with dignity, and complete a medical assessment."
+   }
+  },
+  {
+   "id": "medicine-hat-adaptive-transit",
+   "cities": [
+    "Medicine Hat"
+   ],
+   "province": "AB",
+   "level": "Medicine Hat",
+   "name": "Adaptive Transit (Medicine Hat)",
+   "category": "Transit",
+   "amount": "Shared curb-to-curb rides",
+   "summary": "Medicine Hat Transit offers shared rides for people who cannot take regular transit because of a disability.",
+   "note": "No service on Sundays or statutory holidays. Book up to 14 days ahead. Reapply if you do not ride for 12 months.",
+   "gate": "route",
+   "eligibility": {
+    "mode": "all",
+    "items": [
+     "You have a physical or cognitive disability that stops you from using regular transit.",
+     "You must pass an assessment of how you travel and register."
+    ]
+   },
+   "applyText": "See how to apply",
+   "applyUrl": "https://www.medicinehat.ca/roads-parking-transportation/transit/adaptive-transit/",
+   "source": "https://www.medicinehat.ca/roads-parking-transportation/transit/adaptive-transit/",
+   "detail": {
+    "aboutList": {
+     "lead": "What to know",
+     "items": [
+      "You can apply online or use the paper form.",
+      "Medical, work and school trips get priority during peak hours."
+     ]
+    },
+    "steps": [
+     "Fill out the application to register.",
+     "Take part in the assessment.",
+     "Call to book once you are registered."
+    ],
+    "documents": [
+     "Adaptive Transit application"
+    ],
+    "tips": [],
+    "phone": "403-529-8214, ext. 2"
+   },
+   "quotes": [
+    {
+     "claim": "amount and assessment",
+     "text": "Adaptive Transit is a specialized, shared-ride, curb-to-curb transportation service for persons with disabilities who qualify through a functional assessment and have registered with Medicine Hat Transit.",
+     "url": "https://www.medicinehat.ca/roads-parking-transportation/transit/adaptive-transit/"
+    },
+    {
+     "claim": "disability rule",
+     "text": "This program is available for anyone who, due to a physical and/or cognitive disability, cannot use the regular transit service.",
+     "url": "https://www.medicinehat.ca/roads-parking-transportation/transit/adaptive-transit/"
+    },
+    {
+     "claim": "peak hours priority",
+     "text": "Peak hours of operation are from 7:00 a.m. to 10:00 a.m., and from 3:00 p.m. to 5:00 p.m., Monday to Friday when priority is given to persons taking medical, work or school trips. Consideration for other scheduled bookings will be given for trips between 9:00 a.m. and 2:15 p.m. on these days.",
+     "url": "https://www.medicinehat.ca/roads-parking-transportation/transit/adaptive-transit/"
+    },
+    {
+     "claim": "service days",
+     "text": "Adaptive Transit does not operate on Sunday or on statutory holidays.",
+     "url": "https://www.medicinehat.ca/roads-parking-transportation/transit/adaptive-transit/"
+    },
+    {
+     "claim": "application",
+     "text": "Apply for Adaptive Transit online",
+     "url": "https://www.medicinehat.ca/roads-parking-transportation/transit/adaptive-transit/"
+    },
+    {
+     "claim": "phone and booking limit",
+     "text": "If you are a registered user, please call 403-529-8214, ext. 2 to book your trip. Bookings may be made up to 14 days in advance.",
+     "url": "https://www.medicinehat.ca/roads-parking-transportation/transit/adaptive-transit/"
+    },
+    {
+     "claim": "reapply after 12 months",
+     "text": "If an application is approved and the service is not used for a period of 12 consecutive months, the registration will become invalid, and the Client will have to reapply for the service.",
+     "url": "https://www.medicinehat.ca/media/kpgbhzcl/adaptive-transit-application-and-guidelines.pdf"
+    }
+   ],
+   "route": {
+    "short": "Check regular bus access and the assessment",
+    "unmet": "A physical or cognitive disability must stop you using regular buses, and the City must assess and register you."
+   }
+  },
+  {
+   "id": "grande-prairie-accessgp",
+   "cities": [
+    "Grande Prairie"
+   ],
+   "province": "AB",
+   "level": "Grande Prairie",
+   "name": "AccessGP (Grande Prairie)",
+   "category": "Transit",
+   "amount": "Door-to-door accessible transit rides",
+   "summary": "AccessGP provides accessible rides and checks how physical or cognitive limits affect your use of regular buses.",
+   "note": "The City does not charge to apply. If a professional charges to fill in the form, you pay that cost.",
+   "gate": "route",
+   "eligibility": {
+    "mode": "all",
+    "items": [
+     "A physical or cognitive limit stops you from using regular buses for some or all trips."
+    ]
+   },
+   "applyText": "See how to apply",
+   "applyUrl": "https://cityofgp.com/city-services/permits-licenses-forms/transit/accessible-transit-application",
+   "source": "https://cityofgp.com/city-services/permits-licenses-forms/transit/accessible-transit-application",
+   "detail": {
+    "aboutList": {
+     "lead": "What to know",
+     "items": [
+      "A qualified professional who knows your mobility needs must complete the form.",
+      "Sending a form does not mean you are approved."
+     ]
+    },
+    "steps": [
+     "Get the Accessible Transit application form.",
+     "Fill in your section and ask a health or social services professional to complete theirs.",
+     "Send it online, by email, by fax or by mail."
+    ],
+    "documents": [
+     "Accessible Transit application form"
+    ],
+    "tips": [
+     "If you get seasonal approval from Nov. 1 to Apr. 30, reapply each year."
+    ],
+    "phone": "780-538-0300"
+   },
+   "quotes": [
+    {
+     "claim": "amount",
+     "text": "If you have accessibility needs that require door-to-door service, please contact GPAT (780-830-RIDE (7433) to see if you are eligible for this program.",
+     "url": "https://cityofgp.com/roads-transportation/public-transit/demand-community-bus-services"
+    },
+    {
+     "claim": "eligibility and cost",
+     "text": "The purpose of this form is to obtain information about the applicant’s physical and/or cognitive functional ability to use regular bus service. Grande Prairie Accessible Transit will use this information to assess the applicant’s eligibility for Accessible Transit service. Fees for completing this form are the applicant’s responsibility.",
+     "url": "https://cityofgp.com/city-services/permits-licenses-forms/transit/accessible-transit-application"
+    },
+    {
+     "claim": "application fee",
+     "text": "There are no fees associated with submitting this application.",
+     "url": "https://cityofgp.com/city-services/permits-licenses-forms/transit/accessible-transit-application"
+    },
+    {
+     "claim": "signature",
+     "text": "The application form must be completely filled out and signed by a qualified health care or social services practitioner familiar with the applicant’s mobility. A medical doctor, registered nurse, registered psychiatric nurse, occupational therapist, physical therapist, rehab practitioner, or social worker can complete the form.",
+     "url": "https://cityofgp.com/city-services/permits-licenses-forms/transit/accessible-transit-application"
+    },
+    {
+     "claim": "submission and approval",
+     "text": "Complete applications may be submitted electronically to info@cityofgp.com, by fax to 780-539-1056 or by mail to AccessGP, City of Grande Prairie, 10205 98 Street, Grande Prairie, Alberta, T8V 6V3, or online here. Submitting a completed form does not guarantee eligibility.",
+     "url": "https://cityofgp.com/city-services/permits-licenses-forms/transit/accessible-transit-application"
+    },
+    {
+     "claim": "phone",
+     "text": "For further information please contact AccessGP at 780-538-0300.",
+     "url": "https://cityofgp.com/city-services/permits-licenses-forms/transit/accessible-transit-application"
+    },
+    {
+     "claim": "regular transit barrier",
+     "text": "Describe why you cannot use the fixed-route bus based on your cognitive and/or physical functional mobility limitations:",
+     "url": "https://cityofgp.com/sites/default/files/2023-05/Application%20for%20Service%20Eligibility.pdf"
+    },
+    {
+     "claim": "seasonal renewal",
+     "text": "Seasonal: Nov. 1 – Apr 30 each year (Re-apply yearly)",
+     "url": "https://cityofgp.com/sites/default/files/2023-05/Application%20for%20Service%20Eligibility.pdf"
+    }
+   ],
+   "route": {
+    "short": "Check how you use regular buses",
+    "unmet": "A physical or cognitive limit must stop you using regular buses for some or all trips."
+   }
+  },
+  {
+   "id": "st-albert-handibus",
+   "cities": [
+    "St. Albert"
+   ],
+   "province": "AB",
+   "level": "St. Albert",
+   "name": "Handibus Service (St. Albert)",
+   "category": "Transit",
+   "amount": "Specialized Handibus rides",
+   "summary": "St. Albert offers Handibus rides to residents who cannot use regular transit because of a disability.",
+   "note": "Register before booking. Interviews are handled in the order applications arrive, and wait times vary.",
+   "gate": "route",
+   "eligibility": {
+    "mode": "all",
+    "items": [
+     "You live in St. Albert.",
+     "You are 16 or older.",
+     "A physical or cognitive disability stops you from using regular transit."
+    ]
+   },
+   "applyText": "See how to apply",
+   "applyUrl": "https://stalbert.ca/city/transit/handibus/eligibility-registration/",
+   "source": "https://stalbert.ca/city/transit/handibus/eligibility-registration/",
+   "detail": {
+    "aboutList": {
+     "lead": "What to know",
+     "items": [
+      "A medical professional must fill in part B.",
+      "A legal guardian must fill in the form if you cannot.",
+      "A one-way fare is $3.75 in St. Albert or $6.25 to or from Edmonton."
+     ]
+    },
+    "steps": [
+     "Get the registration form online or from the Transit Office.",
+     "Fill in part A and have a medical professional fill in part B.",
+     "Send the form to St. Albert Transit or drop it off.",
+     "Attend the in-person meeting.",
+     "Watch for a letter with the decision."
+    ],
+    "documents": [
+     "Handibus application form"
+    ],
+    "tips": [],
+    "phone": "780-418-6060"
+   },
+   "quotes": [
+    {
+     "claim": "amount",
+     "text": "St. Albert Transit Handibus is a service designed to assist in meeting the mobility needs of residents, 16 years of age and over, who cannot use our conventional transit services due to a physical or cognitive disability.",
+     "url": "https://stalbert.ca/city/transit/handibus/"
+    },
+    {
+     "claim": "eligibility and registration",
+     "text": "Any resident of the City of St. Albert, 16 years of age and over, who is unable to utilize the existing fully-accessible conventional public transit service due to a physical or cognitive disability. All Handibus patrons must be registered with St. Albert Transit prior to booking a trip.",
+     "url": "https://stalbert.ca/city/transit/handibus/eligibility-registration/"
+    },
+    {
+     "claim": "timing",
+     "text": "St. Albert Transit is accepting Handibus applications, however, processing the registrations including interviews for Handibus Service is being conducted on a first come, first served basis. The full registration process timeline may vary based on demand.",
+     "url": "https://stalbert.ca/city/transit/handibus/eligibility-registration/"
+    },
+    {
+     "claim": "medical and guardian rules",
+     "text": "Patrons must complete Part A of a registration form and have Part B completed by a qualified medical practitioner (Medical Doctor, Registered Nurse, etc.) to state and verify the medical reasons for not being able to access conventional transit services. If a patron is not capable of completing the form it must be filled out by a legal guardian.",
+     "url": "https://stalbert.ca/city/transit/handibus/eligibility-registration/"
+    },
+    {
+     "claim": "meeting",
+     "text": "Registration forms are available online or at the Transit Office. Arrangements will be made for an in-person discussion regarding the specialized Handibus service which will include a review of the application form submitted, a review of the Handibus service details and to take the applicant's picture for possible issuance of photo ID.",
+     "url": "https://stalbert.ca/city/transit/handibus/eligibility-registration/"
+    },
+    {
+     "claim": "decision",
+     "text": "Applicants will be notified by letter if they are, or are not, eligible for the Handibus Service.",
+     "url": "https://stalbert.ca/city/transit/handibus/eligibility-registration/"
+    },
+    {
+     "claim": "phone",
+     "text": "Phone - 780-418-6060",
+     "url": "https://stalbert.ca/city/transit/handibus/eligibility-registration/"
+    },
+    {
+     "claim": "send the form",
+     "text": "RETURN THE COMPLETED REGISTRATION FORM TO:",
+     "url": "https://stalbert.ca/city/transit/handibus/eligibility-registration/"
+    },
+    {
+     "claim": "2026 cash fares",
+     "text": "$3.75",
+     "url": "https://stalbert.ca/site/assets/files/3863/stat-handibus-guidebook-jan_2026-final-web.pdf"
+    },
+    {
+     "claim": "2026 Edmonton cash fare",
+     "text": "$6.25",
+     "url": "https://stalbert.ca/site/assets/files/3863/stat-handibus-guidebook-jan_2026-final-web.pdf"
+    },
+    {
+     "claim": "current listed one-way fares",
+     "text": "One-way trip within St. Albert $3.75 (exact change or one local ticket) One-way trip to/from Edmonton $6.25 (exact change or one commuter ticket)",
+     "url": "https://stalbert.ca/city/transit/handibus/fares/"
+    }
+   ],
+   "route": {
+    "short": "Check your age, address and transit needs",
+    "unmet": "You must live in St. Albert, be 16 or older and have a disability that stops you using transit."
+   }
+  },
+  {
+   "id": "strathcona-mobility-bus",
+   "cities": [
+    "Sherwood Park"
+   ],
+   "province": "AB",
+   "level": "Strathcona County",
+   "name": "Mobility Bus (Strathcona County)",
+   "category": "Transit",
+   "amount": "Shared door-to-door rides",
+   "summary": "Strathcona County Transit offers shared rides to people who cannot use local or commuter buses.",
+   "note": "Approval may be temporary or limited to certain trips. Book up to two weeks ahead. Rural trips on weekends and holidays are for rural residents only.",
+   "gate": "route",
+   "eligibility": {
+    "mode": "all",
+    "items": [
+     "You are 18 or older.",
+     "A physical or functional limitation stops you from using fixed-route transit."
+    ]
+   },
+   "applyText": "See how to apply",
+   "applyUrl": "https://www.strathcona.ca/transportation-roads/transportation/strathcona-county-accessible-transit/",
+   "source": "https://www.strathcona.ca/transportation-roads/transportation/strathcona-county-accessible-transit/",
+   "detail": {
+    "aboutList": {
+     "lead": "What to know",
+     "items": [
+      "Fares depend on where your trip starts and ends.",
+      "A required attendant rides free if a health care provider lists them on your form.",
+      "Service covers parts of Sherwood Park, Edmonton and rural Strathcona County."
+     ]
+    },
+    "steps": [
+     "Get the Mobility Bus application online or request a paper copy.",
+     "Register before booking.",
+     "Book by phone, in the app or online."
+    ],
+    "documents": [
+     "Mobility Bus application"
+    ],
+    "tips": [
+     "Not all addresses with Sherwood Park mail are served, so call to check."
+    ],
+    "phone": "780-449-9680"
+   },
+   "quotes": [
+    {
+     "claim": "amount and eligibility",
+     "text": "Strathcona County strives to be a community accessible to all, regardless of any mobility limitations. Mobility Bus is a door-to-door, shared ride, accessible public transit service operated by Strathcona County Transit. It is intended for those persons who, due to a physical or functional limitation, cannot use the fixed-route service (regular public transit service provided by Strathcona County) including commuter routes and local routes.",
+     "url": "https://www.strathcona.ca/transportation-roads/transportation/strathcona-county-accessible-transit/"
+    },
+    {
+     "claim": "age and eligibility",
+     "text": "To use the Mobility Bus service, each client is required to meet specific eligibility criteria and be 18 years of age and older. Eligibility is limited to persons who can demonstrate that they are not able to use the fixed-route bus service. Eligibility is considered on a case-by-case basis and is not based on a particular disability or income level.",
+     "url": "https://www.strathcona.ca/transportation-roads/transportation/strathcona-county-accessible-transit/"
+    },
+    {
+     "claim": "registration",
+     "text": "Those wishing to use Mobility Bus must register in advance of booking a trip. Applications forms are available at:",
+     "url": "https://www.strathcona.ca/transportation-roads/transportation/strathcona-county-accessible-transit/"
+    },
+    {
+     "claim": "temporary and conditional limits",
+     "text": "Mobility Bus can only be used for those types of trips where fixed route transit will not work for a rider. (e.g. \"in winter only,\" \"in dark conditions only\")",
+     "url": "https://www.strathcona.ca/transportation-roads/transportation/strathcona-county-accessible-transit/"
+    },
+    {
+     "claim": "temporary limit",
+     "text": "Mobility Bus can only be used for a limited period of time. (e.g. surgery, recovery, visiting)",
+     "url": "https://www.strathcona.ca/transportation-roads/transportation/strathcona-county-accessible-transit/"
+    },
+    {
+     "claim": "fares",
+     "text": "Fares are determined by starting and ending destination points for the trip booked.",
+     "url": "https://www.strathcona.ca/transportation-roads/transportation/strathcona-county-accessible-transit/"
+    },
+    {
+     "claim": "attendant rule",
+     "text": "Mandatory attendants travel for free on Mobility Bus when identified by a health care practitioner and when documented on the application form.",
+     "url": "https://www.strathcona.ca/transportation-roads/transportation/strathcona-county-accessible-transit/"
+    },
+    {
+     "claim": "booking limit and phone",
+     "text": "Once you are a registered user Mobility Bus, trips can be booked up to two weeks prior to your desired date of travel. They can be booked by calling at 780-449-9680, using the app, or using the online platform.",
+     "url": "https://www.strathcona.ca/transportation-roads/transportation/strathcona-county-accessible-transit/"
+    },
+    {
+     "claim": "rural limits",
+     "text": "Generally within Sherwood Park and Edmonton, Mobility Bus provides service to the same destinations as the County's fixed-route bus network, while also providing service to additional medical destinations in Edmonton. Travel to the rural Strathcona County is available for all mobility bus clients Monday to Friday, however is reserved for rural residents on weekends and holidays.",
+     "url": "https://www.strathcona.ca/transportation-roads/transportation/strathcona-county-accessible-transit/"
+    },
+    {
+     "claim": "Edmonton and Sherwood Park destinations",
+     "text": "Generally within Sherwood Park and Edmonton, Mobility Bus provides service to the same destinations as the County's fixed-route bus network, while also providing service to additional medical destinations in Edmonton.",
+     "url": "https://www.strathcona.ca/transportation-roads/transportation/strathcona-county-accessible-transit/"
+    },
+    {
+     "claim": "address exceptions",
+     "text": "Please note that some neighbourhoods with Sherwood Park mailing addresses are not serviced.",
+     "url": "https://www.strathcona.ca/transportation-roads/transportation/strathcona-county-accessible-transit/"
+    }
+   ],
+   "route": {
+    "short": "Check your age and bus access",
+    "unmet": "You must be 18 or older and unable to use fixed-route buses due to a physical or functional limitation."
+   }
+  },
+  {
+   "id": "parkland-accessible-transportation",
+   "cities": [
+    "Spruce Grove",
+    "Stony Plain",
+    "Parkland County"
+   ],
+   "province": "AB",
+   "level": "Spruce Grove, Stony Plain and Parkland County",
+   "name": "Accessible Transportation Service (Spruce Grove and Stony Plain)",
+   "category": "Transit",
+   "amount": "Door-to-door rides for medical, essential and social trips",
+   "summary": "This shared municipal service helps riders who cannot use regular transit because of a disability.",
+   "note": "Book local trips at least 7 days ahead and other trips at least 14 days ahead. Medical trips take priority. Other trips depend on the schedule.",
+   "gate": "route",
+   "eligibility": {
+    "mode": "all",
+    "items": [
+     "You live in Spruce Grove, Stony Plain or Parkland County.",
+     "You are 16 or older.",
+     "A physical or cognitive disability stops you from using regular transit."
+    ],
+    "note": "The form also lists age 65 or older, so ask how that fits with the Town’s disability rule."
+   },
+   "applyText": "See how to apply",
+   "applyUrl": "https://www.stonyplain.com/live/transportation/",
+   "source": "https://www.stonyplain.com/live/transportation/",
+   "detail": {
+    "aboutList": {
+     "lead": "What to know",
+     "items": [
+      "Vehicles have a lift or ramp for mobility devices.",
+      "Service runs Monday to Friday."
+     ]
+    },
+    "steps": [
+     "Complete the eligibility form.",
+     "Ask a health care provider who knows your disability to fill in their part.",
+     "Send it by email or mail, or drop it off.",
+     "Once registered, email or call to book."
+    ],
+    "documents": [
+     "ATS Eligibility Form"
+    ],
+    "tips": [
+     "Trips must start and end at accessible locations.",
+     "The form does not allow children who need a car seat.",
+     "The form also lists age 65 or older, so call if you do not meet the disability rule."
+    ],
+    "phone": "780-963-5444"
+   },
+   "quotes": [
+    {
+     "claim": "amount and eligibility",
+     "text": "In partnership with the Town of Stony Plain, City of Spruce Grove and Parkland County, ATS offers door-to-door transportation for any resident, 16 years of age and over, who is unable to utilize the existing fully-accessible conventional public transit service due to a physical or cognitive disability.",
+     "url": "https://www.sprucegrove.org/services/accessible-transportation-service-ats/"
+    },
+    {
+     "claim": "trip types and registration",
+     "text": "ATS offers door-to-door transportation for any resident, 16 years of age and over, who is unable to utilize the existing fully-accessible conventional public transit service due to a physical or cognitive disability. All ATS patrons must be registered with the service prior to booking a trip and may book the following trip types:",
+     "url": "https://www.stonyplain.com/live/transportation/"
+    },
+    {
+     "claim": "medical priority",
+     "text": "Priority service will be given to medical appointments. Essential and social trips will be accommodated as the schedule permits.",
+     "url": "https://www.stonyplain.com/live/transportation/"
+    },
+    {
+     "claim": "vehicles",
+     "text": "Each ATS shuttle or passenger van is equipped with a lift or ramp to accommodate mobility devices.",
+     "url": "https://www.stonyplain.com/live/transportation/"
+    },
+    {
+     "claim": "booking limits and phone",
+     "text": "You can book or cancel a reservation by emailing or calling the ATS Office in Stony Plain at 780-963-5444. All local trips require a booking minimum of 7 days advance notice, all other trips require a minimum of 14 days advance notice.",
+     "url": "https://www.stonyplain.com/live/transportation/"
+    },
+    {
+     "claim": "form and submission",
+     "text": "To register, please complete the Eligibility Form and email, mail or drop off your completed forms to:",
+     "url": "https://www.stonyplain.com/live/transportation/"
+    },
+    {
+     "claim": "service days",
+     "text": "The ATS operates Monday to Friday from 7:00 AM to 5:00 PM.",
+     "url": "https://www.stonyplain.com/live/transportation/"
+    },
+    {
+     "claim": "application wording on age",
+     "text": "Eligibility requirements include persons with disabilities and/or persons 65 and older.",
+     "url": "https://www.stonyplain.com/media/xe4k1rez/ats-application-for-eligibility-april-17-2024-fillable.pdf"
+    },
+    {
+     "claim": "car seat rule",
+     "text": "Please note: Due to safety regulations, we cannot accommodate children requiring a carseat.",
+     "url": "https://www.stonyplain.com/media/xe4k1rez/ats-application-for-eligibility-april-17-2024-fillable.pdf"
+    },
+    {
+     "claim": "medical section",
+     "text": "Part E: Needs Assessment for Eligibility (To be Completed by a Health Care Practioner)",
+     "url": "https://www.stonyplain.com/media/xe4k1rez/ats-application-for-eligibility-april-17-2024-fillable.pdf"
+    }
+   ],
+   "route": {
+    "short": "Check your age, address and transit needs",
+    "unmet": "The Town lists a disability and age 16 or older, and the form also lists age 65 or older."
+   }
+  },
+  {
+   "id": "wood-buffalo-specialized-transit",
+   "cities": [
+    "Fort McMurray",
+    "Anzac",
+    "Janvier"
+   ],
+   "province": "AB",
+   "level": "Regional Municipality of Wood Buffalo",
+   "name": "Specialized Transit (Wood Buffalo)",
+   "category": "Transit",
+   "amount": "Curb-to-curb rides; $2.25 cash or $14 one way to Anzac or Janvier",
+   "summary": "Wood Buffalo Transit offers curb-to-curb rides for residents with mobility challenges who cannot take a regular bus.",
+   "note": "Book before boarding. Same-day rides may be available. Book up to 7 days ahead. The City lists two cutoffs for next-day trips, so book by 3:45 p.m.",
+   "gate": "route",
+   "eligibility": {
+    "mode": "all",
+    "items": [
+     "You live in Wood Buffalo.",
+     "A mobility challenge stops you from using regular bus service."
+    ]
+   },
+   "applyText": "See how to apply",
+   "applyUrl": "https://www.rmwb.ca/programs-and-services/transit/specialized-transit/",
+   "source": "https://www.rmwb.ca/programs-and-services/transit/specialized-transit/",
+   "detail": {
+    "aboutList": {
+     "lead": "What to know",
+     "items": [
+      "This service was previously called SMART Bus.",
+      "You can book by phone, online or in the app.",
+      "The pickup window is now five minutes.",
+      "Anzac trips run on Wednesdays and Janvier trips on Thursdays."
+     ]
+    },
+    "steps": [
+     "Fill out and sign the application and cancellation policy.",
+     "After approval, book a ride in advance or ask for a same-day ride."
+    ],
+    "documents": [
+     "Specialized Transit Application and Cancellation Policy"
+    ],
+    "tips": [
+     "For Anzac or Janvier trips, call 780-743-7909."
+    ],
+    "phone": "780-743-7000"
+   },
+   "quotes": [
+    {
+     "claim": "amount",
+     "text": "You will continue to receive curb-to-curb service with the same level of assistance provided previously.",
+     "url": "https://www.rmwb.ca/programs-and-services/transit/specialized-transit/"
+    },
+    {
+     "claim": "eligibility",
+     "text": "Specialized Transit is an application-based program available to residents with mobility challenges that are unable to use regular bus service.",
+     "url": "https://www.rmwb.ca/programs-and-services/transit/specialized-transit/"
+    },
+    {
+     "claim": "application",
+     "text": "Fill out and sign the application package and cancellation policy to be considered for Specialized Transit.",
+     "url": "https://www.rmwb.ca/programs-and-services/transit/specialized-transit/"
+    },
+    {
+     "claim": "booking",
+     "text": "Specialized Transit riders can book a ride on the same day or up to 7 days in advance with three ways to book:",
+     "url": "https://www.rmwb.ca/programs-and-services/transit/specialized-transit/"
+    },
+    {
+     "claim": "phone",
+     "text": "By calling Pulse (780-743-7000), Monday to Friday, from 8 a.m. to 4 p.m. (Press 1 for Transit and Press 2 for Specialized)",
+     "url": "https://www.rmwb.ca/programs-and-services/transit/specialized-transit/"
+    },
+    {
+     "claim": "advance booking required",
+     "text": "Bus drivers won't take passengers who haven't booked a trip in advance, and cannot accept bookings on the bus. For same-day cancellation or if your bus is later than 15 minutes, please contact Pulse at 780-743-7000 or 1-800-973-9663.",
+     "url": "https://www.rmwb.ca/programs-and-services/transit/specialized-transit/"
+    },
+    {
+     "claim": "former name",
+     "text": "SMART Bus is now called Specialized Transit and is part of RMWB Transit On Demand.",
+     "url": "https://www.rmwb.ca/programs-and-services/transit/specialized-transit/"
+    },
+    {
+     "claim": "rural destinations and schedule",
+     "text": "Specialized Transit travels to Anzac on Wednesdays and Janvier on Thursdays. There is a pick-up and drop-off once a day.",
+     "url": "https://www.rmwb.ca/programs-and-services/transit/specialized-transit/"
+    },
+    {
+     "claim": "cash and rural fare",
+     "text": "Cash fare (per ride) $2.25 10 rides $21.25 20 rides $42.25 One way to Anzac or Janvier $14.00",
+     "url": "https://www.rmwb.ca/programs-and-services/transit/specialized-transit/"
+    },
+    {
+     "claim": "next-day cutoff",
+     "text": "Trips must be booked by 3:45 p.m., the day before the appointment.",
+     "url": "https://www.rmwb.ca/programs-and-services/transit/specialized-transit/"
+    },
+    {
+     "claim": "conflicting cutoff",
+     "text": "All bookings should be made by 4 p.m. the day before the appointment.",
+     "url": "https://www.rmwb.ca/programs-and-services/transit/specialized-transit/"
+    }
+   ],
+   "route": {
+    "short": "Check if a mobility issue stops you using the bus",
+    "unmet": "The service is for Wood Buffalo residents who cannot use regular buses because of a mobility challenge."
+   }
+  },
+  {
+   "id": "airdrie-access",
+   "cities": [
+    "Airdrie"
+   ],
+   "province": "AB",
+   "level": "Airdrie",
+   "name": "ACCESS Airdrie",
+   "category": "Transit",
+   "amount": "Shared curb-to-curb rides; $30.50 one way to Calgary for medical care",
+   "summary": "ACCESS Airdrie offers local rides and trips to Calgary for specialized medical appointments.",
+   "note": "Use the current form. Older versions are returned. All trips require a fare.",
+   "gate": "route",
+   "eligibility": {
+    "mode": "all",
+    "items": [
+     "You live in Airdrie.",
+     "A physical or cognitive limit stops you from using regular transit for some or all trips."
+    ]
+   },
+   "applyText": "See how to apply",
+   "applyUrl": "https://www.airdrie.ca/index.cfm?serviceID=2067",
+   "source": "https://www.airdrie.ca/index.cfm?serviceID=2067",
+   "detail": {
+    "aboutList": {
+     "lead": "What to know",
+     "items": [
+      "Calgary trips are for specialized medical appointments only.",
+      "You must be approved before booking.",
+      "Local trips cost the regular local fare."
+     ]
+    },
+    "steps": [
+     "Fill in the current ACCESS Airdrie form.",
+     "Ask a health care professional to fill in their section.",
+     "Send the form by email, fax or mail.",
+     "Once approved, call to book."
+    ],
+    "documents": [
+     "Current ACCESS Airdrie application form"
+    ],
+    "tips": [
+     "If denied, you can apply again if your ability to use regular transit changes."
+    ],
+    "phone": "403-948-8875"
+   },
+   "quotes": [
+    {
+     "claim": "amount and city",
+     "text": "ACCESS Airdrie is a shared ride, curb-to-curb, paratransit service for eligible Airdrie residents that are unable to use fixed route services. Customers must apply and be approved to use this service.",
+     "url": "https://www.airdrie.ca/index.cfm?serviceID=2067"
+    },
+    {
+     "claim": "disability rule",
+     "text": "services due to a disability. Temporary service may be available to individuals with a temporary disability.",
+     "url": "https://www.airdrie.ca/getDocument.cfm?ID=11769"
+    },
+    {
+     "claim": "local rides",
+     "text": "Local trips to locations within Airdrie city limits",
+     "url": "https://www.airdrie.ca/index.cfm?serviceID=2067"
+    },
+    {
+     "claim": "Calgary medical only",
+     "text": "Trips to Calgary for specialized medical appointments",
+     "url": "https://www.airdrie.ca/index.cfm?serviceID=2067"
+    },
+    {
+     "claim": "approval",
+     "text": "Customers wishing to use this service must apply and be approved before booking a trip. For more information and to see if you are eligible, review our paratransit information guide (pdf).",
+     "url": "https://www.airdrie.ca/index.cfm?serviceID=2067"
+    },
+    {
+     "claim": "form and health care section",
+     "text": "To apply for paratransit services, complete and submit the ACCESS Airdrie application form. A health care professional will be required to fill out a portion of the application. Once complete, submit your application by:",
+     "url": "https://www.airdrie.ca/index.cfm?serviceID=2067"
+    },
+    {
+     "claim": "current form rule",
+     "text": "Please note, effective Aug. 1, 2026, Airdrie Transit will only accept the current version of the ACCESS Airdrie application form. Applications submitted on older versions of the form after July 31, 2026, will be returned to the applicant or clinic for resubmission using the current form.",
+     "url": "https://www.airdrie.ca/index.cfm?serviceID=2067"
+    },
+    {
+     "claim": "phone",
+     "text": "Once your application has been approved, you can book your trip by calling Airdrie Transit at 403.948.8875 between the hours of 8:30 a.m. and 4:30 p.m.",
+     "url": "https://www.airdrie.ca/index.cfm?serviceID=2067"
+    },
+    {
+     "claim": "fare",
+     "text": "All ACCESS Airdrie trips require a fare payment.",
+     "url": "https://www.airdrie.ca/index.cfm?serviceID=2067"
+    },
+    {
+     "claim": "local and medical fares",
+     "text": "Local trips within Airdrie Specialized medical Trips in Calgary Same as local rates One-Way Fare: $30.50",
+     "url": "https://www.airdrie.ca/index.cfm?serviceID=2067"
+    },
+    {
+     "claim": "basis for eligibility",
+     "text": "Eligibility for this program is solely based on your physical and/or cognitive ability to use conventional",
+     "url": "https://www.airdrie.ca/getDocument.cfm?ID=11769"
+    }
+   ],
+   "route": {
+    "short": "Check your address and access to regular buses",
+    "unmet": "You must live in Airdrie and have a physical or cognitive limit that stops you using regular buses on some or all trips."
+   }
+  },
+  {
+   "id": "fort-sask-transit-companion",
+   "cities": [
+    "Fort Saskatchewan"
+   ],
+   "province": "AB",
+   "level": "Fort Saskatchewan",
+   "name": "Free support person fare (Fort Sask Transit)",
+   "category": "Transit",
+   "amount": "Free local bus fare for a support person",
+   "summary": "A person who helps a rider with a disability can ride the local Fort Sask Transit service for free.",
+   "note": "The City lists this benefit for local service.",
+   "gate": "route",
+   "eligibility": {
+    "mode": "all",
+    "items": [
+     "The rider has a disability.",
+     "The companion or support person is there to help the rider."
+    ]
+   },
+   "applyText": "Read the local fare rule",
+   "applyUrl": "https://www.fortsask.ca/residents/transit/transit-accessibility/",
+   "source": "https://www.fortsask.ca/residents/transit/transit-accessibility/",
+   "detail": {
+    "aboutList": {
+     "lead": "What to know",
+     "items": [
+      "The free fare is for the person helping.",
+      "Fort Sask Transit lists this benefit for its local service."
+     ]
+    },
+    "steps": [
+     "Plan a trip on local Fort Sask Transit.",
+     "Have your support person ride with you."
+    ],
+    "documents": [],
+    "tips": []
+   },
+   "quotes": [
+    {
+     "claim": "amount, rules and local limit",
+     "text": "When using our local service, a support person or companion can ride for free when assisting someone with a disability. Riders are responsible for ensuring that mobility devices are safely secured on the bus.",
+     "url": "https://www.fortsask.ca/residents/transit/transit-accessibility/"
+    }
+   ],
+   "route": {
+    "short": "Check the local support person rule",
+    "unmet": "A support person must be assisting a rider with a disability on the local service."
+   }
+  },
+  {
+   "id": "fort-sask-accessible-minivan",
+   "cities": [
+    "Fort Saskatchewan"
+   ],
+   "province": "AB",
+   "level": "Fort Saskatchewan",
+   "name": "Accessible Minivan Service (Fort Saskatchewan)",
+   "category": "Transit",
+   "amount": "$5 one way or $10 round trip in town; call for out-of-town medical fares",
+   "summary": "The Fort Lions Transportation Society operates a minivan for residents who cannot use the subsidized taxi program because of a physical disability.",
+   "note": "Medical trips go to Edmonton, Sherwood Park, St. Albert or Lamont. Prices depend on the destination. Register first, no matter your age.",
+   "gate": "route",
+   "eligibility": {
+    "mode": "all",
+    "items": [
+     "You live in Fort Saskatchewan.",
+     "You use a wheelchair, scooter or walker.",
+     "A physical disability prevents you from using the subsidized taxi program."
+    ]
+   },
+   "applyText": "Open the Fort Lions application",
+   "applyUrl": "https://www.fortsasklions.com/uploads/1/1/8/3/118390054/flts_application.pdf",
+   "source": "https://www.fortsask.ca/residents/transit/transit-accessibility/",
+   "detail": {
+    "aboutList": {
+     "lead": "What to know",
+     "items": [
+      "Rides are subsidized.",
+      "You must register with the Fort Lions Transportation Society.",
+      "Out-of-town medical trips run Tuesday through Thursday."
+     ]
+    },
+    "steps": [
+     "Fill in and sign part A of the Fort Lions form.",
+     "Ask a doctor, physiotherapist or occupational therapist to fill in and sign part B.",
+     "Mail or email the completed form to Fort Lions."
+    ],
+    "documents": [
+     "Completed Fort Lions Accessible Van application"
+    ],
+    "tips": [
+     "The City lists scooters, but the form names wheelchairs and walkers, so call if you use a scooter."
+    ],
+    "phone": "780-940-5247"
+   },
+   "quotes": [
+    {
+     "claim": "amount and trip limits",
+     "text": "The Fort Lions Transportation Society is a group of dedicated community volunteers who operate the Accessible Minivan Service in Fort Saskatchewan. The Society works to meet the transportation needs of local residents, offering subsidized transportation within Fort Saskatchewan and to Edmonton for medical appointments.",
+     "url": "https://www.fortsask.ca/residents/transit/transit-accessibility/"
+    },
+    {
+     "claim": "eligibility and registration",
+     "text": "This service is designed for residents who use a wheelchair, scooter, or walker and are unable to use the existing subsidized taxi program due to a physical disability. It operates primarily within Fort Saskatchewan and is available to residents registered with FLTS.",
+     "url": "https://www.fortsask.ca/residents/transit/transit-accessibility/"
+    },
+    {
+     "claim": "phone and registration steps",
+     "text": "For registration and more information, visit fortsasklions.com/fort-lions-transportation-society, call 780-940-5247, or email fortlionstransportation@gmail.com.",
+     "url": "https://www.fortsask.ca/residents/transit/transit-accessibility/"
+    },
+    {
+     "claim": "medical destinations",
+     "text": "Transportation from Fort Saskatchewan to medical services in Edmonton, Sherwood Park, St. Albert or Lamont.",
+     "url": "https://www.fortsasklions.com/fort-lions-transportation-society"
+    },
+    {
+     "claim": "registration at any age",
+     "text": "All users must register with the Fort Lions Transportation Society for this program, regardless of age.",
+     "url": "https://www.fortsasklions.com/uploads/1/1/8/3/118390054/flts_application.pdf"
+    },
+    {
+     "claim": "medical section",
+     "text": "Part B of the form is to be completed by your medical doctor, physiotherapist or occupational therapists.",
+     "url": "https://www.fortsasklions.com/uploads/1/1/8/3/118390054/flts_application.pdf"
+    },
+    {
+     "claim": "local fare",
+     "text": "$5 per one-way trip or $10 per round trip.",
+     "url": "https://www.fortsasklions.com/fort-lions-transportation-society"
+    },
+    {
+     "claim": "out-of-town service days",
+     "text": "Tuesday 8:00 am – 5:00 pm Wednesday 8:00 am – 5:00 pm Thursday 8:00 am – 5:00 pm",
+     "url": "https://www.fortsasklions.com/fort-lions-transportation-society"
+    }
+   ],
+   "route": {
+    "short": "Check your address and mobility needs",
+    "unmet": "You must live in Fort Saskatchewan, use a mobility aid and be unable to use the subsidized taxi."
+   }
+  },
+  {
+   "id": "chilliwack-leisure-access-pass",
+   "cities": [
+    "Chilliwack"
+   ],
+   "province": "BC",
+   "level": "Chilliwack",
+   "name": "Leisure Access Pass (Chilliwack)",
+   "category": "Recreation",
+   "amount": "Free or low-cost recreation",
+   "summary": "The City offers eligible residents a pass for free or low-cost recreation.",
+   "note": "The City still links a 2026 form. Ask for 2027 limits before applying. The 2026 form gives smaller discounts up to $2,000 over its income limits. Reapply when your card expires.",
+   "gate": "route",
+   "eligibility": {
+    "mode": "all",
+    "items": [
+     "You live in Chilliwack.",
+     "You meet the household income rule, receive listed income assistance or have a listed agency letter."
+    ],
+    "note": "Gross income cutoffs for 2026 are listed by family size below."
+   },
+   "applyText": "Open the 2026 form and check for updates",
+   "applyUrl": "https://www.chilliwack.com/main/attachments/fileView.cfm?fileId=B978817B%2D1271%2D4DFA%2D80FA%2D406DF7BE2031",
+   "source": "https://www.chilliwack.com/main/page.cfm?id=1729",
+   "detail": {
+    "aboutList": {
+     "lead": "What to know",
+     "items": [
+      "The City looks at all sources of household income.",
+      "Bring the form and supporting papers to one of the two leisure centres.",
+      "2026 cutoffs for 1 to 4 people: $25,375, $31,213, $38,080 and $43,030.",
+      "2026 cutoffs for 5 to 7 people: $48,624, $53,973 and $59,322, so ask for the 2027 ones."
+     ]
+    },
+    "steps": [
+     "Ask the Chilliwack Landing or Cheam leisure centre for the current form.",
+     "Fill in the form and gather your supporting papers.",
+     "Apply in person at either centre."
+    ],
+    "documents": [
+     "Government Notice of Assessment",
+     "One month of utility bills or a rental agreement",
+     "Photo ID for adults and a birth certificate or Care Card for minors",
+     "Disability letter if it applies",
+     "Signed agency letter if you use the agency route"
+    ],
+    "tips": [
+     "For the agency route, ask for a signed letter from one of the three agencies listed on the form."
+    ]
+   },
+   "quotes": [
+    {
+     "claim": "amount",
+     "text": "The Leisure Access Pass provides eligible Chilliwack residents with the opportunity to participate in recreation activities at very low or no costs.",
+     "url": "https://www.chilliwack.com/main/page.cfm?id=1729"
+    },
+    {
+     "claim": "form year",
+     "text": "City of Chilliwack Leisure Access Program Application (2026)",
+     "url": "https://www.chilliwack.com/main/attachments/fileView.cfm?fileId=B978817B%2D1271%2D4DFA%2D80FA%2D406DF7BE2031"
+    },
+    {
+     "claim": "residency and alternative routes",
+     "text": "To qualify for this program, you must be a resident of Chilliwack and fall into one of the following",
+     "url": "https://www.chilliwack.com/main/attachments/fileView.cfm?fileId=B978817B%2D1271%2D4DFA%2D80FA%2D406DF7BE2031"
+    },
+    {
+     "claim": "income and assistance route",
+     "text": "1. Low income or on income assistance through the Ministry of Social Development and",
+     "url": "https://www.chilliwack.com/main/attachments/fileView.cfm?fileId=B978817B%2D1271%2D4DFA%2D80FA%2D406DF7BE2031"
+    },
+    {
+     "claim": "listed assistance route",
+     "text": "Poverty Reduction Program and Federal Employment and Social Development (see chart for",
+     "url": "https://www.chilliwack.com/main/attachments/fileView.cfm?fileId=B978817B%2D1271%2D4DFA%2D80FA%2D406DF7BE2031"
+    },
+    {
+     "claim": "agency letter route",
+     "text": "2. Have a signed letter from Chilliwack Society for Community Living, Chilliwack Opportunity",
+     "url": "https://www.chilliwack.com/main/attachments/fileView.cfm?fileId=B978817B%2D1271%2D4DFA%2D80FA%2D406DF7BE2031"
+    },
+    {
+     "claim": "third listed agency",
+     "text": "Society or Pacific Pathways.",
+     "url": "https://www.chilliwack.com/main/attachments/fileView.cfm?fileId=B978817B%2D1271%2D4DFA%2D80FA%2D406DF7BE2031"
+    },
+    {
+     "claim": "where to apply and reapplication",
+     "text": "Residents may obtain LAP application forms at the Chilliwack Landing Leisure Centre or the Cheam Leisure Centre. Applicants must apply directly at one of the two community recreation centres. Although LAP cards are honoured broadly as noted above, applicants are encouraged to apply at the centre they would use most often, particularly for registered programs. LAP card holders may reapply upon the expiry of an existing card.",
+     "url": "https://www.chilliwack.com/main/page.cfm?id=1729"
+    },
+    {
+     "claim": "income",
+     "text": "When considering eligibility for the LAP program all sources of household income are taken into consideration.",
+     "url": "https://www.chilliwack.com/main/page.cfm?id=1729"
+    },
+    {
+     "claim": "documents",
+     "text": "NOTE: Leisure Access Pass applications must be submitted together with all completed support documents.",
+     "url": "https://www.chilliwack.com/main/page.cfm?id=1729"
+    },
+    {
+     "claim": "income proof",
+     "text": "Income verification (Must be government issued Notice of Assessment (NOA))",
+     "url": "https://www.chilliwack.com/main/attachments/fileView.cfm?fileId=B978817B%2D1271%2D4DFA%2D80FA%2D406DF7BE2031"
+    },
+    {
+     "claim": "residency proof",
+     "text": "Confirmation of local residency (One month of utility bills/rental agreement)",
+     "url": "https://www.chilliwack.com/main/attachments/fileView.cfm?fileId=B978817B%2D1271%2D4DFA%2D80FA%2D406DF7BE2031"
+    },
+    {
+     "claim": "ID",
+     "text": "ID for all family members (Photo ID for any adult 18+ and birth certificate or care card",
+     "url": "https://www.chilliwack.com/main/attachments/fileView.cfm?fileId=B978817B%2D1271%2D4DFA%2D80FA%2D406DF7BE2031"
+    },
+    {
+     "claim": "disability letter",
+     "text": "Letter of disability if applicable",
+     "url": "https://www.chilliwack.com/main/attachments/fileView.cfm?fileId=B978817B%2D1271%2D4DFA%2D80FA%2D406DF7BE2031"
+    },
+    {
+     "claim": "2026 lower discounts above income limits",
+     "text": "For incomes greater than the above thresholds, LAP discounts will be based on the following criteria: $1 - $500 is a 75% discount $501 - $1,000 is a 50% discount $1,001 - $1,500 is a 25% discount $1,501 - $2,000 is a 10% discount $2,001 and above – No discount",
+     "url": "https://www.chilliwack.com/main/attachments/fileView.cfm?fileId=B978817B%2D1271%2D4DFA%2D80FA%2D406DF7BE2031"
+    },
+    {
+     "claim": "ID by age",
+     "text": "ID for all family members (Photo ID for any adult 18+ and birth certificate or care card for any minor)",
+     "url": "https://www.chilliwack.com/main/attachments/fileView.cfm?fileId=B978817B%2D1271%2D4DFA%2D80FA%2D406DF7BE2031"
+    },
+    {
+     "claim": "2026 gross income table",
+     "text": "Household Income <$25,375 <$31,213 <$38,080 <$43,030 <$48,624 <$53,973 <$59,322",
+     "url": "https://www.chilliwack.com/main/attachments/fileView.cfm?fileId=B978817B%2D1271%2D4DFA%2D80FA%2D406DF7BE2031"
+    }
+   ],
+   "route": {
+    "short": "Check residency and the income or referral rule",
+    "unmet": "You must live in Chilliwack and meet an income, income assistance or agency letter rule."
+   }
+  },
+  {
+   "id": "winnipeg-transit-plus-attendant",
+   "cities": [
+    "Winnipeg"
+   ],
+   "province": "MB",
+   "level": "Winnipeg",
+   "name": "Mandatory attendant fare (Winnipeg Transit Plus)",
+   "category": "Transit",
+   "amount": "Free Transit Plus fare for a required attendant",
+   "summary": "A support person rides free when Transit Plus decides a rider must travel with an attendant.",
+   "note": "You must bring your own attendant on every trip. They must be able to travel on their own and give the help you need. Other guests pay.",
+   "gate": "route",
+   "eligibility": {
+    "mode": "all",
+    "items": [
+     "You use Winnipeg Transit Plus.",
+     "Transit Plus has decided you need an attendant to travel safely or get help the driver cannot give."
+    ]
+   },
+   "applyText": "Read the attendant policy",
+   "applyUrl": "https://info.winnipegtransit.com/en/winnipeg-transit-plus/registrant-information/registrant-responsibilities/attendant-and-companion-policy/",
+   "source": "https://info.winnipegtransit.com/en/winnipeg-transit-plus/registrant-information/registrant-responsibilities/attendant-and-companion-policy/",
+   "detail": {
+    "aboutList": {
+     "lead": "What to know",
+     "items": [
+      "Transit Plus occupational therapists assess your support needs.",
+      "Drivers assist registered riders, not attendants."
+     ]
+    },
+    "steps": [
+     "Check the attendant policy if you need help travelling.",
+     "Take part in the Transit Plus assessment.",
+     "Bring your attendant on every trip if Transit Plus requires one."
+    ],
+    "documents": [],
+    "tips": []
+   },
+   "quotes": [
+    {
+     "claim": "assessment",
+     "text": "Transit Plus occupational therapists determine the need for a mandatory attendant by obtaining information from the customer and/or their health care provider and/or support persons (if applicable) and by assessing a customer’s abilities as it relates to using Transit Plus.",
+     "url": "https://info.winnipegtransit.com/en/winnipeg-transit-plus/registrant-information/registrant-responsibilities/attendant-and-companion-policy/"
+    },
+    {
+     "claim": "eligibility",
+     "text": "If a customer is unable to travel safely on their own, or they require assistance that is beyond the responsibilities of a Transit Plus driver to complete a trip, the customer will be required to travel with a mandatory attendant.",
+     "url": "https://info.winnipegtransit.com/en/winnipeg-transit-plus/registrant-information/registrant-responsibilities/attendant-and-companion-policy/"
+    },
+    {
+     "claim": "amount and trip rule",
+     "text": "A mandatory attendant must accompany the customer for all trips and are not required to pay a fare.",
+     "url": "https://info.winnipegtransit.com/en/winnipeg-transit-plus/registrant-information/registrant-responsibilities/attendant-and-companion-policy/"
+    },
+    {
+     "claim": "attendant ability",
+     "text": "If it is determined that a mandatory attendant is required, the customer must provide the mandatory attendant. The attendant must be capable of providing the support required for the customer.",
+     "url": "https://info.winnipegtransit.com/en/winnipeg-transit-plus/registrant-information/registrant-responsibilities/attendant-and-companion-policy/"
+    },
+    {
+     "claim": "independent travel and driver limit",
+     "text": "Mandatory attendants must be capable of travelling independently; Transit Plus drivers are not required to assist individuals acting as attendants, their responsibility is to assist registered customers. Requests for individuals acting as an attendant to travel with mobility equipment are reviewed on a case-by-case basis to determine if this can be accommodated.",
+     "url": "https://info.winnipegtransit.com/en/winnipeg-transit-plus/registrant-information/registrant-responsibilities/attendant-and-companion-policy/"
+    },
+    {
+     "claim": "guest fares",
+     "text": "Guests are required to pay a fare.",
+     "url": "https://info.winnipegtransit.com/en/winnipeg-transit-plus/registrant-information/registrant-responsibilities/attendant-and-companion-policy/"
+    }
+   ],
+   "route": {
+    "short": "Check if Transit Plus requires an attendant",
+    "unmet": "Transit Plus must decide you need an attendant to travel safely or get help the driver cannot give."
+   }
+  },
+  {
+   "id": "calgary-transit-travel-training",
+   "cities": [
+    "Calgary"
+   ],
+   "province": "AB",
+   "level": "Calgary",
+   "name": "One-on-One Travel Training (Calgary Transit)",
+   "category": "Transit",
+   "amount": "Three to five one-on-one transit practice sessions",
+   "summary": "Calgary Transit offers hands-on help for people with disabilities learning to use buses and CTrains.",
+   "note": "This is short-term training.",
+   "gate": "route",
+   "eligibility": {
+    "mode": "all",
+    "items": [
+     "You have a disability and want to learn to use Calgary Transit."
+    ]
+   },
+   "applyText": "Contact the Travel Trainer team",
+   "applyUrl": "https://www.calgarytransit.com/rider-information/accessibility/travel-training.html",
+   "source": "https://www.calgarytransit.com/rider-information/accessibility/travel-training.html",
+   "detail": {
+    "aboutList": {
+     "lead": "What to know",
+     "items": [
+      "Practise on buses and CTrains.",
+      "Learn to plan a trip, pay fares and use features like ramps.",
+      "Training is available year-round across Calgary."
+     ]
+    },
+    "steps": [
+     "Email the Travel Trainer team to ask for one-on-one training.",
+     "Tell the team what you want to practise."
+    ],
+    "documents": [],
+    "tips": []
+   },
+   "quotes": [
+    {
+     "claim": "eligibility and length",
+     "text": "Travel training is short-term, hands-on instruction designed to teach people with disabilities to travel safely and independently on public transportation.",
+     "url": "https://www.calgarytransit.com/rider-information/accessibility/travel-training.html"
+    },
+    {
+     "claim": "one-on-one support",
+     "text": "One-on-one sessions with a Travel Trainer provide personalized guidance to help you learn to use Calgary Transit on your own.",
+     "url": "https://www.calgarytransit.com/rider-information/accessibility/travel-training.html"
+    },
+    {
+     "claim": "trip planning",
+     "text": "Plan trips using Calgary Transit routes and schedules",
+     "url": "https://www.calgarytransit.com/rider-information/accessibility/travel-training.html"
+    },
+    {
+     "claim": "fare tools",
+     "text": "Understand fare payment options and tools",
+     "url": "https://www.calgarytransit.com/rider-information/accessibility/travel-training.html"
+    },
+    {
+     "claim": "accessibility features",
+     "text": "Use accessibility features such as ramps, priority seating and securement areas",
+     "url": "https://www.calgarytransit.com/rider-information/accessibility/travel-training.html"
+    },
+    {
+     "claim": "amount",
+     "text": "Three to five sessions tailored to your goals and comfort level",
+     "url": "https://www.calgarytransit.com/rider-information/accessibility/travel-training.html"
+    },
+    {
+     "claim": "practice",
+     "text": "Real-world practice on buses and CTrains",
+     "url": "https://www.calgarytransit.com/rider-information/accessibility/travel-training.html"
+    },
+    {
+     "claim": "contact",
+     "text": "For one-on-one travel training, TAPS, presentations, tours or events, contact the Travel Trainer team at CalgaryTransitAccessTravelTraining@calgary.ca.",
+     "url": "https://www.calgarytransit.com/rider-information/accessibility/travel-training.html"
+    },
+    {
+     "claim": "service availability",
+     "text": "Support available year-round across the city",
+     "url": "https://www.calgarytransit.com/rider-information/accessibility/travel-training.html"
+    }
+   ],
+   "route": {
+    "short": "Check if transit training matches your needs",
+    "unmet": "This training is for people with disabilities who want hands-on help learning to use transit."
+   }
+  },
+  {
+   "id": "victoria-summer-camp-inclusion",
+   "cities": [
+    "Victoria"
+   ],
+   "province": "BC",
+   "level": "Victoria",
+   "name": "Summer Camp Inclusion Program (Victoria)",
+   "category": "Recreation",
+   "amount": "Up to two weeks of inclusion support at no added cost",
+   "summary": "Victoria provides staff support for children who need help to take part safely in City summer camps.",
+   "note": "Spaces are limited. Intake opens when camp registration opens. Camp fees still apply. Staff do not provide complex care such as feeding, toileting or lifting.",
+   "gate": "route",
+   "eligibility": {
+    "mode": "all",
+    "items": [
+     "Your child needs extra support to take part safely and fully in camp.",
+     "Staff review whether they can meet your child’s needs safely."
+    ]
+   },
+   "applyText": "See how to apply",
+   "applyUrl": "https://www.victoria.ca/parks-recreation/recreation/accessibility-inclusion",
+   "source": "https://www.victoria.ca/parks-recreation/recreation/accessibility-inclusion",
+   "detail": {
+    "aboutList": {
+     "lead": "What to know",
+     "items": [
+      "Staff may support one or two children at a time.",
+      "Join the waitlist if intake is full."
+     ]
+    },
+    "steps": [
+     "Register for Inclusion Intake first, not individual camps.",
+     "Share your top camp choices and complete the care plan when asked.",
+     "If confirmed, follow the email instructions to pay for camp."
+    ],
+    "documents": [
+     "Care plan"
+    ],
+    "tips": [
+     "If bringing your own support worker, contact the City at least three weeks before camp.",
+     "Outside support workers must complete a criminal record check."
+    ]
+   },
+   "quotes": [
+    {
+     "claim": "eligibility and registration opening",
+     "text": "We want your child to have the best possible experience at camp and receive the support they need to thrive. If your child needs extra support to safely and fully participate in camp, please register for the Inclusion Intake Summer Camp Program. Registration for this program opens on the same day as camp registration.",
+     "url": "https://www.victoria.ca/parks-recreation/recreation/accessibility-inclusion"
+    },
+    {
+     "claim": "amount and space limits",
+     "text": "Families who are accepted into the program receive up to two weeks of inclusion support at no additional cost. Spaces are limited so register early. If the program is full, please add your name to the waitlist.",
+     "url": "https://www.victoria.ca/parks-recreation/recreation/accessibility-inclusion"
+    },
+    {
+     "claim": "intake",
+     "text": "Step 1: Register for the Inclusion Intake Summer Camp Program.",
+     "url": "https://www.victoria.ca/parks-recreation/recreation/accessibility-inclusion"
+    },
+    {
+     "claim": "do not register directly",
+     "text": "Do not register for camps at this stage.",
+     "url": "https://www.victoria.ca/parks-recreation/recreation/accessibility-inclusion"
+    },
+    {
+     "claim": "camp choices",
+     "text": "Choose their top camp options",
+     "url": "https://www.victoria.ca/parks-recreation/recreation/accessibility-inclusion"
+    },
+    {
+     "claim": "care plan",
+     "text": "Complete a care plan for their child",
+     "url": "https://www.victoria.ca/parks-recreation/recreation/accessibility-inclusion"
+    },
+    {
+     "claim": "camp fees",
+     "text": "Information on how to pay for the camp fees.",
+     "url": "https://www.victoria.ca/parks-recreation/recreation/accessibility-inclusion"
+    },
+    {
+     "claim": "support ratios",
+     "text": "Ratios: Inclusion staff work in one to one and one to two ratios with children in camp settings. The Summer Inclusion Coordinator will match families with an Inclusion Leader before camp begins.",
+     "url": "https://www.victoria.ca/parks-recreation/recreation/accessibility-inclusion"
+    },
+    {
+     "claim": "complex care limits",
+     "text": "Complex Care Needs: Inclusion staff are not trained to provide toileting or menstrual care, feeding assistance, physically lifting, transferring or restraining children. If your child has complex care needs, we recommend contacting Vancouver Island Children’s Assessment Network to determine appropriate care services.",
+     "url": "https://www.victoria.ca/parks-recreation/recreation/accessibility-inclusion"
+    },
+    {
+     "claim": "individual review",
+     "text": "Each request for support is reviewed on a case-by-case basis. We work with participants, caregivers, staff and professionals to understand unique needs and determine if they can be met.",
+     "url": "https://www.victoria.ca/parks-recreation/recreation/accessibility-inclusion"
+    },
+    {
+     "claim": "safety rule",
+     "text": "Safety is our top priority. We consider both physical and emotional safety for participants, peers and staff. Support is provided only when participation can happen safely and with dignity.",
+     "url": "https://www.victoria.ca/parks-recreation/recreation/accessibility-inclusion"
+    },
+    {
+     "claim": "outside support worker screening",
+     "text": "All external support workers must complete a criminal record check before attending City programs.",
+     "url": "https://www.victoria.ca/parks-recreation/recreation/accessibility-inclusion"
+    },
+    {
+     "claim": "outside support notice",
+     "text": "at least three weeks before the program starts.",
+     "url": "https://www.victoria.ca/parks-recreation/recreation/accessibility-inclusion"
+    }
+   ],
+   "route": {
+    "short": "Check your child’s camp support needs",
+    "unmet": "Your child must need extra support to take part safely and fully in a City summer camp."
+   }
+  },
+  {
+   "id": "greater-victoria-leisure-assistant-pass",
+   "cities": [
+    "Victoria",
+    "Esquimalt",
+    "Oak Bay",
+    "North Saanich",
+    "Saanich",
+    "Sooke",
+    "Colwood"
+   ],
+   "province": "BC",
+   "level": "Greater Victoria",
+   "name": "Greater Victoria Leisure Assistant Pass",
+   "category": "Recreation",
+   "amount": "Free or reduced admission for one support person",
+   "summary": "People with disabilities can use this pass to bring a support person to participating leisure venues.",
+   "note": "The pass lasts three years. Use it only where you need help and stay with your support person. Check the venue list first.",
+   "gate": "route",
+   "eligibility": {
+    "mode": "all",
+    "items": [
+     "You live in Greater Victoria.",
+     "You have a disability and need a support person to take part in leisure activities."
+    ]
+   },
+   "applyText": "Open the Leisure Assistant Pass form",
+   "applyUrl": "https://www.victoria.ca/media/file/leisure-assistant-pass-2024",
+   "source": "https://www.victoria.ca/parks-recreation/recreation/accessibility-inclusion",
+   "detail": {
+    "aboutList": {
+     "lead": "What to know",
+     "items": [
+      "People of any age can use the pass.",
+      "The discount applies to one support person."
+     ]
+    },
+    "steps": [
+     "For a first pass, fill in sections 1 to 3 and attach the requested proof.",
+     "For renewal, fill in sections 1 and 2 and attach a copy of your old pass or other proof.",
+     "Send your form, proof and photo to a partner recreation centre."
+    ],
+    "documents": [
+     "Photo for your pass",
+     "New applicants: listed disability proof or the part filled in by a health care professional",
+     "Renewals: copy of your old pass or other proof"
+    ],
+    "tips": [
+     "Check the list of partner centres in the form to find the best place to send it."
+    ]
+   },
+   "quotes": [
+    {
+     "claim": "amount, eligibility and how to use",
+     "text": "The Leisure Assistant Pass is for people with disabilities of all ages. The pass allows a support person to join people with a disability during leisure activities. When presented, the pass grants one support person free or reduced admission. This supports participation without costing the person with a disability double for admission.",
+     "url": "https://www.victoria.ca/parks-recreation/recreation/accessibility-inclusion"
+    },
+    {
+     "claim": "application label",
+     "text": "Greater Victoria Leisure Assistant Pass",
+     "url": "https://www.victoria.ca/parks-recreation/recreation/accessibility-inclusion"
+    },
+    {
+     "claim": "expiry",
+     "text": "Passes are valid for a three-year term from the date of issue. View the Leisure Assistant Pass Participating Venues.",
+     "url": "https://www.victoria.ca/parks-recreation/recreation/accessibility-inclusion"
+    },
+    {
+     "claim": "participating venues",
+     "text": "The Leisure Assistant Pass applies to all local municipally funded recreation centres and facilities, as",
+     "url": "https://www.victoria.ca/media/file/leisure-assistant-pass-venue-listing"
+    },
+    {
+     "claim": "regional residency and application",
+     "text": "Effective October 1st, 2024 residents may apply for a Leisure Assistant Pass at any partnering regional recreation center in Greater Victoria.",
+     "url": "https://www.victoria.ca/media/file/leisure-assistant-pass-2024"
+    },
+    {
+     "claim": "support requirement",
+     "text": "The Leisure Assistant Pass is for people with disabilities, of all ages, who require the assistance of a support person when engaging in leisure activities.",
+     "url": "https://www.victoria.ca/media/file/leisure-assistant-pass-2024"
+    },
+    {
+     "claim": "renewal proof",
+     "text": "RENEWING APPLICANTS - Complete sections 1 & 2 only and include a copy of previous Leisure Assistant Pass or other documentation.",
+     "url": "https://www.victoria.ca/media/file/leisure-assistant-pass-2024"
+    },
+    {
+     "claim": "photo and submission",
+     "text": "Completed applications, including documentation and photo for ID card, can be submitted to your preferred location",
+     "url": "https://www.victoria.ca/media/file/leisure-assistant-pass-2024"
+    },
+    {
+     "claim": "proof for new applicants",
+     "text": "provide a copy of one of the secondary documentation pieces identified in Part A OR have a health care professional complete Part B.",
+     "url": "https://www.victoria.ca/media/file/leisure-assistant-pass-2024"
+    },
+    {
+     "claim": "participating centres",
+     "text": "Completed applications, including documentation and photo for ID card, can be submitted to your preferred location in the following ways:",
+     "url": "https://www.victoria.ca/media/file/leisure-assistant-pass-2024"
+    }
+   ],
+   "route": {
+    "short": "Check where you live and the help you need",
+    "unmet": "You must live in Greater Victoria and need a support person for leisure activities because of a disability."
+   }
+  },
+  {
+   "id": "regina-paratransit-attendant",
+   "cities": [
+    "Regina"
+   ],
+   "province": "SK",
+   "level": "Regina",
+   "name": "Paratransit attendant fare (Regina)",
+   "category": "Transit",
+   "amount": "Free fare for an attendant when there is room, with some exceptions",
+   "summary": "Regina Paratransit lets most attendants ride free when a customer needs help during a trip or at the destination.",
+   "note": "Registered riders approved to act as attendants must pay. Two attendants ride free if both are needed for health or safety. Other companions pay.",
+   "gate": "route",
+   "eligibility": {
+    "mode": "all",
+    "items": [
+     "You are a Regina Paratransit rider who needs extra help during the trip or at the destination.",
+     "Your attendant can give that help without needing help themselves."
+    ]
+   },
+   "applyText": "Tell Regina Paratransit when booking",
+   "applyUrl": "https://www.regina.ca/transportation-roads-parking/transit/paratransit/",
+   "source": "https://www.regina.ca/export/sites/Regina.ca/transportation-roads-parking/transit/.galleries/Transit-Route-PDF/Paratransit-Policy-and-Procedure-Guide.pdf",
+   "detail": {
+    "aboutList": {
+     "lead": "What to know",
+     "items": [
+      "Your attendant must stay with you for the whole trip.",
+      "Tell the booking clerk you are bringing an attendant."
+     ]
+    },
+    "steps": [
+     "Choose an attendant who can give you the help you need.",
+     "Tell the clerk you are bringing an attendant when you book.",
+     "Have your attendant travel with you from start to finish."
+    ],
+    "documents": [],
+    "tips": [
+     "If you must bring an attendant and no seat is free, you cannot take that trip.",
+     "If you no longer need a required attendant, ask to change your registration in writing."
+    ],
+    "phone": "306-777-7007"
+   },
+   "quotes": [
+    {
+     "claim": "eligibility",
+     "text": "Customers may designate a person to travel with them as an attendant if",
+     "url": "https://www.regina.ca/export/sites/Regina.ca/transportation-roads-parking/transit/.galleries/Transit-Route-PDF/Paratransit-Policy-and-Procedure-Guide.pdf"
+    },
+    {
+     "claim": "need for support",
+     "text": "additional assistance is required during the trip or at the destination. The role of",
+     "url": "https://www.regina.ca/export/sites/Regina.ca/transportation-roads-parking/transit/.galleries/Transit-Route-PDF/Paratransit-Policy-and-Procedure-Guide.pdf"
+    },
+    {
+     "claim": "attendant independence",
+     "text": "the attendant is to assist the customer and not require assistance themselves.",
+     "url": "https://www.regina.ca/export/sites/Regina.ca/transportation-roads-parking/transit/.galleries/Transit-Route-PDF/Paratransit-Policy-and-Procedure-Guide.pdf"
+    },
+    {
+     "claim": "booking rule",
+     "text": "Customers must advise a clerk if they wish to travel with an attendant. One",
+     "url": "https://www.regina.ca/export/sites/Regina.ca/transportation-roads-parking/transit/.galleries/Transit-Route-PDF/Paratransit-Policy-and-Procedure-Guide.pdf"
+    },
+    {
+     "claim": "amount",
+     "text": "attendant is allowed to travel with a customer at no charge, if space on the",
+     "url": "https://www.regina.ca/export/sites/Regina.ca/transportation-roads-parking/transit/.galleries/Transit-Route-PDF/Paratransit-Policy-and-Procedure-Guide.pdf"
+    },
+    {
+     "claim": "space limit",
+     "text": "attendant is allowed to travel with a customer at no charge, if space on the",
+     "url": "https://www.regina.ca/export/sites/Regina.ca/transportation-roads-parking/transit/.galleries/Transit-Route-PDF/Paratransit-Policy-and-Procedure-Guide.pdf"
+    },
+    {
+     "claim": "whole trip",
+     "text": "The attendant must travel with the customer from the start to the end of the trip.",
+     "url": "https://www.regina.ca/export/sites/Regina.ca/transportation-roads-parking/transit/.galleries/Transit-Route-PDF/Paratransit-Policy-and-Procedure-Guide.pdf"
+    },
+    {
+     "claim": "registered rider exception",
+     "text": "the person is required to pay a fare.",
+     "url": "https://www.regina.ca/export/sites/Regina.ca/transportation-roads-parking/transit/.galleries/Transit-Route-PDF/Paratransit-Policy-and-Procedure-Guide.pdf"
+    },
+    {
+     "claim": "companion fares",
+     "text": "Companions pay the regular fare. If space is available, a companion is assigned",
+     "url": "https://www.regina.ca/export/sites/Regina.ca/transportation-roads-parking/transit/.galleries/Transit-Route-PDF/Paratransit-Policy-and-Procedure-Guide.pdf"
+    },
+    {
+     "claim": "phone",
+     "text": "Bookings, Cancellations, and General Inquiries: 306-777-7007",
+     "url": "https://www.regina.ca/transportation-roads-parking/transit/paratransit/"
+    },
+    {
+     "claim": "two attendants for health or safety",
+     "text": "If a customer requires two attendants for health or safety reasons, both attendants ride for free.",
+     "url": "https://www.regina.ca/export/sites/Regina.ca/transportation-roads-parking/transit/.galleries/Transit-Route-PDF/Paratransit-Policy-and-Procedure-Guide.pdf"
+    },
+    {
+     "claim": "no available seat",
+     "text": "If no seat is available for the attendant, the customer trip will be declined, or they will be given the option of travelling without an attendant if travel with an attendant is not mandatory.",
+     "url": "https://www.regina.ca/export/sites/Regina.ca/transportation-roads-parking/transit/.galleries/Transit-Route-PDF/Paratransit-Policy-and-Procedure-Guide.pdf"
+    },
+    {
+     "claim": "change to attendant status",
+     "text": "a written request must be filed with the paratransit administration requesting a change to the registration status.",
+     "url": "https://www.regina.ca/export/sites/Regina.ca/transportation-roads-parking/transit/.galleries/Transit-Route-PDF/Paratransit-Policy-and-Procedure-Guide.pdf"
+    }
+   ],
+   "route": {
+    "short": "Check if you need an attendant",
+    "unmet": "You must ride Regina Paratransit and need help during the trip or at your destination."
+   }
+  },
+  {
+   "id": "calgary-low-income-market-permit",
+   "cities": [
+    "Calgary"
+   ],
+   "province": "AB",
+   "level": "Calgary",
+   "name": "Low-Income Market Permit (Calgary)",
+   "category": "Parking",
+   "amount": "$2.50 a month plus GST for a street parking permit",
+   "summary": "Calgary Parking offers a lower-cost permit to Fair Entry participants who live in eligible buildings in a Residential Parking Zone.",
+   "note": "One permit per address for one vehicle. No visitor parking or guaranteed space. It renews until cancelled or the last day of the month your Fair Entry approval ends.",
+   "gate": "route",
+   "eligibility": {
+    "mode": "all",
+    "items": [
+     "You have Fair Entry approval.",
+     "You live in an eligible large building in a Residential Parking Zone.",
+     "The vehicle owner is on your Fair Entry application.",
+     "You do not have a valid Residential Parking Permit."
+    ]
+   },
+   "applyText": "See how to apply",
+   "applyUrl": "https://www.calgaryparking.com/permits/market-permit.html",
+   "source": "https://www.calgaryparking.com/permits/market-permit.html",
+   "detail": {
+    "aboutList": {
+     "lead": "What to know",
+     "items": [
+      "The permit covers street parking within 150 metres of your address.",
+      "Eligible buildings are built after 1945 and are at least four storeys or have over 20 units."
+     ]
+    },
+    "steps": [
+     "Apply for Fair Entry first.",
+     "Sign in to Calgary Parking and choose Apply for permits.",
+     "Select the permit type and follow the instructions."
+    ],
+    "documents": [
+     "Valid Alberta vehicle registration or supporting papers",
+     "SAMS ID number"
+    ],
+    "tips": [
+     "Do not park before approval, or you could get a ticket.",
+     "The permit can be cancelled if your payment is declined more than once in a row."
+    ],
+    "phone": "403-537-7000"
+   },
+   "quotes": [
+    {
+     "claim": "amount",
+     "text": "$2.50/month + GST",
+     "url": "https://www.calgaryparking.com/permits/market-permit.html"
+    },
+    {
+     "claim": "parking distance",
+     "text": "Market or Low-Income Market Permits are for parking your personal vehicle on the street within 150 metres of your address in a Residential Parking Zone.",
+     "url": "https://www.calgaryparking.com/permits/market-permit.html"
+    },
+    {
+     "claim": "permit limits",
+     "text": "You cannot get a Market or Low-Income Market Permit if you have a Residential Parking Permit that is still valid. Only one permit is allowed per address. There are no guarantees that a space will be available.",
+     "url": "https://www.calgaryparking.com/permits/market-permit.html"
+    },
+    {
+     "claim": "visitors",
+     "text": "This permit is not eligible for visitor parking. Your visitors will have to park in available off-street parking or paid parking zones.",
+     "url": "https://www.calgaryparking.com/permits/market-permit.html"
+    },
+    {
+     "claim": "building year",
+     "text": "Large multi-residential building built after 1945",
+     "url": "https://www.calgaryparking.com/permits/market-permit.html"
+    },
+    {
+     "claim": "storeys",
+     "text": "Four stories or taller in height",
+     "url": "https://www.calgaryparking.com/permits/market-permit.html"
+    },
+    {
+     "claim": "units",
+     "text": "More than 20 dwelling units",
+     "url": "https://www.calgaryparking.com/permits/market-permit.html"
+    },
+    {
+     "claim": "building size and zone",
+     "text": "This program provides a lower cost Market Parking Permit for low-income Calgarians who live in large buildings (four stories or more in height or with more than 20 dwelling units) located in a Residential Parking Zone.",
+     "url": "https://www.calgary.ca/social-services/low-income/fair-entry-subsidy/programs.html"
+    },
+    {
+     "claim": "owner rule",
+     "text": "The registered vehicle owner must be included on the Fair Entry application form.",
+     "url": "https://www.calgary.ca/social-services/low-income/fair-entry-subsidy/programs.html"
+    },
+    {
+     "claim": "one vehicle",
+     "text": "1 per permit",
+     "url": "https://www.calgaryparking.com/permits/market-permit.html"
+    },
+    {
+     "claim": "renewal",
+     "text": "Automatically renews until you cancel or until the last day of the month that Fair Entry approval status expires.",
+     "url": "https://www.calgaryparking.com/permits/market-permit.html"
+    },
+    {
+     "claim": "Fair Entry rule",
+     "text": "Note: To apply for a Low-Income Market permit, you must first have approval for the Fair Entry program.",
+     "url": "https://www.calgaryparking.com/permits/market-permit.html"
+    },
+    {
+     "claim": "permit steps",
+     "text": "Under Residential Parking Permits, click Apply for permits.",
+     "url": "https://www.calgaryparking.com/permits/market-permit.html"
+    },
+    {
+     "claim": "vehicle registration",
+     "text": "Valid Alberta Vehicle Registration Certificate (original, copy or electronic image) OR if applicable, provide supporting documents",
+     "url": "https://www.calgaryparking.com/permits/market-permit.html"
+    },
+    {
+     "claim": "SAMS ID",
+     "text": "SAMS ID number",
+     "url": "https://www.calgaryparking.com/permits/market-permit.html"
+    },
+    {
+     "claim": "missed payments",
+     "text": "Your Market Permit will be revoked if payment is consecutively declined.",
+     "url": "https://www.calgaryparking.com/permits/market-permit.html"
+    },
+    {
+     "claim": "contact and activation",
+     "text": "Please contact Calgary Parking Authority at (403) 537-7000 for more information.",
+     "url": "https://www.calgary.ca/social-services/low-income/fair-entry-subsidy/programs.html"
+    }
+   ],
+   "route": {
+    "short": "Check Fair Entry and building eligibility",
+    "unmet": "You need Fair Entry approval and an eligible large building address in a Residential Parking Zone."
+   }
+  },
+  {
+   "id": "saskatoon-access-transit-attendant",
+   "cities": [
+    "Saskatoon"
+   ],
+   "province": "SK",
+   "level": "Saskatoon",
+   "name": "Access Transit attendant fare (Saskatoon)",
+   "category": "Transit",
+   "amount": "Free fare for an attendant you need on Access Transit",
+   "summary": "An attendant who provides help beyond what the Access Transit driver can give rides without paying a fare.",
+   "note": "A friend or family member who is not a required attendant pays regular fare.",
+   "gate": "route",
+   "eligibility": {
+    "mode": "all",
+    "items": [
+     "You are an Access Transit rider.",
+     "You need help during the trip for a medical or behavioural reason that the driver cannot meet."
+    ]
+   },
+   "applyText": "Contact Access Transit to book",
+   "applyUrl": "https://saskatoontransit.ca/access-transit/booking-trip",
+   "source": "https://saskatoontransit.ca/access-transit/about-access-transit",
+   "detail": {
+    "aboutList": {
+     "lead": "What to know",
+     "items": [
+      "The attendant rides with you.",
+      "The attendant gives direction when booking the trip."
+     ]
+    },
+    "steps": [
+     "Arrange for an attendant if you need help beyond what the driver can give.",
+     "Have your attendant help book the trip."
+    ],
+    "documents": [],
+    "tips": [
+     "You can book up to seven days ahead, with a limit of four one-way trips a day."
+    ],
+    "phone": "306-975-3555"
+   },
+   "quotes": [
+    {
+     "claim": "rider and attendant rule",
+     "text": "Attendants are mandatory for customers needing assistance due to medical or behavioural reasons. They must accompany riders and provide direction for booking trips.",
+     "url": "https://saskatoontransit.ca/access-transit/about-access-transit"
+    },
+    {
+     "claim": "companions pay",
+     "text": "Companions are individuals who do not have a medical necessity to accompany a customer but are permitted to ride and are required to pay regular fare.",
+     "url": "https://saskatoontransit.ca/access-transit/about-access-transit"
+    },
+    {
+     "claim": "driver help limit",
+     "text": "of the responsibility of our drivers. Attendants are not",
+     "url": "https://saskatoontransit.ca/files/transit/documents/TC-TR_AccessBrochure2026_17.5x8.5_WEB1.pdf"
+    },
+    {
+     "claim": "amount",
+     "text": "required to pay a fare.",
+     "url": "https://saskatoontransit.ca/files/transit/documents/TC-TR_AccessBrochure2026_17.5x8.5_WEB1.pdf"
+    },
+    {
+     "claim": "phone",
+     "text": "There are two ways to book trips: either by filling out the form below or by calling our office at 306-975-3555.",
+     "url": "https://saskatoontransit.ca/access-transit/booking-trip"
+    },
+    {
+     "claim": "booking limit",
+     "text": "You can book trips up to seven days in advance. You are allowed to book or attempt to book up to four one-way trips per day.",
+     "url": "https://saskatoontransit.ca/access-transit/booking-trip"
+    }
+   ],
+   "route": {
+    "short": "Check if you need an Access Transit attendant",
+    "unmet": "You must need medical or behavioural help on Access Transit that the driver cannot give."
+   }
+  },
+  {
+   "id": "selkirk-mobility",
+   "cities": [
+    "Selkirk"
+   ],
+   "province": "MB",
+   "level": "Selkirk",
+   "name": "Selkirk Mobility",
+   "category": "Transit",
+   "amount": "$9.75 per person one way in Selkirk; add GST for non-medical trips",
+   "summary": "Selkirk Mobility offers assisted rides to eligible city residents for medical care, work, school, shopping and recreation.",
+   "note": "Book weekday rides at least 24 hours ahead and weekend rides before Friday. Weekend service may not be available. Cancel at least one hour before your ride to avoid a charge.",
+   "gate": "route",
+   "eligibility": {
+    "mode": "all",
+    "items": [
+     "You live within the City of Selkirk."
+    ]
+   },
+   "applyText": "Read how to register and book",
+   "applyUrl": "https://mysta.ca/mobility/reservation-procedures/",
+   "source": "https://mysta.ca/mobility/",
+   "detail": {
+    "aboutList": {
+     "lead": "What to know",
+     "items": [
+      "Weekend service depends on staff and vehicles.",
+      "Tell staff when you book if a registered care attendant will ride with you."
+     ]
+    },
+    "steps": [
+     "Complete the first-time registration form.",
+     "Call or visit the office to reserve your trip."
+    ],
+    "documents": [
+     "First Time Registration Form"
+    ],
+    "tips": [],
+    "phone": "204-482-1234"
+   },
+   "quotes": [
+    {
+     "claim": "amount, residency and booking limits",
+     "text": "Selkirk Mobility will provide door to door, assisted transportation service to eligible clients living within the City of Selkirk. Trips must be pre-booked and will be delivered in a “best fit”, as available, priority basis. Transportation is provided for the following:",
+     "url": "https://mysta.ca/mobility/"
+    },
+    {
+     "claim": "phone",
+     "text": "Selkirk Mobility Phone: (204) 482-1234",
+     "url": "https://mysta.ca/mobility/"
+    },
+    {
+     "claim": "service days",
+     "text": "Additionally, Selkirk Mobility provides door-to-door assisted transportation services to eligible clients within the City of Selkirk. Selkirk Mobility services run from 7:00 am – 5:00 pm Monday through Friday and 8:00 am – 3:00 pm Saturday and Sunday.",
+     "url": "https://www.myselkirk.ca/community-services/public-transportation/"
+    },
+    {
+     "claim": "medical trips",
+     "text": "Medical",
+     "url": "https://mysta.ca/mobility/"
+    },
+    {
+     "claim": "work trips",
+     "text": "Employment",
+     "url": "https://mysta.ca/mobility/"
+    },
+    {
+     "claim": "school trips",
+     "text": "Education",
+     "url": "https://mysta.ca/mobility/"
+    },
+    {
+     "claim": "shopping",
+     "text": "Shopping",
+     "url": "https://mysta.ca/mobility/"
+    },
+    {
+     "claim": "recreation",
+     "text": "Recreation",
+     "url": "https://mysta.ca/mobility/"
+    },
+    {
+     "claim": "fare and GST",
+     "text": "$9.75 per person – Medical. (one-way trip within Selkirk) $9.75 per person – Non Medical 5% GST will apply. (one-way trip within Selkirk)",
+     "url": "https://mysta.ca/mobility/service-hours-and-rates/"
+    },
+    {
+     "claim": "weekend warning",
+     "text": "Please be aware that we are having difficulty with staff and vehicles, so weekend service may not be available.",
+     "url": "https://mysta.ca/mobility/service-hours-and-rates/"
+    },
+    {
+     "claim": "booking cutoff",
+     "text": "all weekend service must be booked before Friday.",
+     "url": "https://mysta.ca/mobility/reservation-procedures/"
+    },
+    {
+     "claim": "first-time registration",
+     "text": "If this is your first time using Selkirk Mobility, you will be asked to fill-out and submit the following form:",
+     "url": "https://mysta.ca/mobility/reservation-procedures/"
+    },
+    {
+     "claim": "cancellation cutoff",
+     "text": "Customers must call the Selkirk Mobility office at least 1 hour prior to the previously reserved trip to cancel.",
+     "url": "https://mysta.ca/mobility/reservation-procedures/"
+    }
+   ],
+   "route": {
+    "short": "Check your Selkirk address and call to confirm",
+    "unmet": "You must live in Selkirk and register; call the operator to check any other rules."
+   }
+  },
+  {
+   "id": "comox-trip",
+   "cities": [
+    "Comox"
+   ],
+   "province": "BC",
+   "level": "Comox",
+   "name": "TRIP (Comox)",
+   "category": "Recreation",
+   "amount": "Up to $425 a year toward 50% off eligible programs and Fitness Studio memberships",
+   "summary": "The Town of Comox lists TRIP for residents with low incomes. This is separate from the regional LEAP pass.",
+   "note": "TRIP expires Dec. 31 each year and is not transferable. Contract programs may be excluded. The linked form is from 2025, so call for current terms.",
+   "gate": "route",
+   "eligibility": {
+    "mode": "all",
+    "items": [
+     "You live in the Town of Comox.",
+     "Your household income meets the program limit.",
+     "You are not a post-secondary student."
+    ]
+   },
+   "applyText": "See how to apply",
+   "applyUrl": "https://www.comox.ca/accessible-rec",
+   "source": "https://www.comox.ca/accessible-rec",
+   "detail": {
+    "aboutList": {
+     "lead": "What to know",
+     "items": [
+      "Ask for the current form and income limit.",
+      "Each family member can apply for their own pass."
+     ]
+    },
+    "steps": [
+     "Call the Community Centre for the current form.",
+     "Gather proof of your Comox address and a BC ID or BC Services Card for each family member.",
+     "Bring the completed form and papers to the Community Centre."
+    ],
+    "documents": [
+     "Proof of Comox residency",
+     "BC ID or BC Services Card for each family member"
+    ],
+    "tips": [
+     "Ask about using an approved person to sign the form if you cannot prove income or address."
+    ],
+    "phone": "250-339-2255"
+   },
+   "quotes": [
+    {
+     "claim": "amount, low income and dated form",
+     "text": "Free and low cost recreation opportunities are available for Comox residents on limited income. Download the 2025 TRIP and LEAP application call the Community Centre at 250-339-2255 for more information. Qualified applicants receive $425/per year towards 50% discount on programs and Fitness Studio memberships.*",
+     "url": "https://www.comox.ca/accessible-rec"
+    },
+    {
+     "claim": "expiry, transfer, contract exclusion and student rule",
+     "text": "* Contract programs are not included unless otherwise determined by the contractor. Post secondary students are not eligible. TRIP expiry Dec 31 of each year and are only valid for the applicant it was assigned to. Each member of the family is eligible for TRIP. A family consists of parents or guardians and children. Contact the Community Centre for more information.",
+     "url": "https://www.comox.ca/accessible-rec"
+    },
+    {
+     "claim": "form and submission",
+     "text": "Complete the 2025 TRIP and LEAP application in full and bring it to the Community Centre. We can help you fill out the form.",
+     "url": "https://www.comox.ca/accessible-rec"
+    },
+    {
+     "claim": "residency",
+     "text": "Bring proof of Comox residency.",
+     "url": "https://www.comox.ca/accessible-rec"
+    },
+    {
+     "claim": "Care Card",
+     "text": "Bring your Care Card.",
+     "url": "https://www.comox.ca/accessible-rec"
+    },
+    {
+     "claim": "phone",
+     "text": "The Comox Community Centre supports recreation for everyone in our community with programs to help. We are happy to assist with the application process; please let us know how we can help you: 250-339-2255 or email.",
+     "url": "https://www.comox.ca/accessible-rec"
+    },
+    {
+     "claim": "discount amount",
+     "text": "Qualified applicants receive $425/per year towards 50% discount on programs and Fitness Studio memberships.*",
+     "url": "https://www.comox.ca/accessible-rec"
+    },
+    {
+     "claim": "ID for each family member",
+     "text": "BC ID or BC Services Cards for Each Family Member",
+     "url": "https://www.comox.ca/sites/default/files/2024-12/LEAP%20Program%20-%20Application%20Form%202025.pdf"
+    },
+    {
+     "claim": "alternate proof",
+     "text": "If you are unable to provide proof of income or residency, we will accept your application if signed by a recognized adjudicator.",
+     "url": "https://www.comox.ca/sites/default/files/2024-12/LEAP%20Program%20-%20Application%20Form%202025.pdf"
+    }
+   ],
+   "route": {
+    "short": "Check Comox residence, income and student status",
+    "unmet": "You must live in Comox, meet the income limit and not be a post-secondary student."
+   }
+  },
+  {
+   "id": "pitt-meadows-access-support-pass",
+   "cities": [
+    "Pitt Meadows"
+   ],
+   "province": "BC",
+   "level": "Pitt Meadows",
+   "name": "Access Support Pass (Pitt Meadows)",
+   "category": "Recreation",
+   "amount": "Free drop-in admission for a support worker",
+   "summary": "People who need support can apply for a pass to bring their support worker to drop-in programs for free.",
+   "note": "The City describes the pass for drop-in programs.",
+   "gate": "route",
+   "eligibility": {
+    "mode": "all",
+    "items": [
+     "You need a support worker to take part."
+    ]
+   },
+   "applyText": "Contact Parks and Recreation",
+   "applyUrl": "https://www.pittmeadows.ca/parks-recreation-and-culture/recreation-programs/registration-and-membership/memberships-and-rates",
+   "source": "https://www.pittmeadows.ca/parks-recreation-and-culture/recreation-programs/registration-and-membership/memberships-and-rates",
+   "detail": {
+    "aboutList": {
+     "lead": "What to know",
+     "items": [
+      "The free admission is for your support worker.",
+      "The City gives a phone and email contact for the pass."
+     ]
+    },
+    "steps": [
+     "Call or email Parks and Recreation to ask for the pass.",
+     "Ask which drop-in programs your support worker can attend with you."
+    ],
+    "documents": [],
+    "tips": [],
+    "phone": "604-465-2452"
+   },
+   "quotes": [
+    {
+     "claim": "amount, eligibility, drop-in limit and phone",
+     "text": "Individuals requiring support can apply for an Access Support Pass which allows the participant to bring a support worker to drop-in programs free of charge. For information call 604.465.2452 or email parksandrec@pittmeadows.ca.",
+     "url": "https://www.pittmeadows.ca/parks-recreation-and-culture/recreation-programs/registration-and-membership/memberships-and-rates"
+    }
+   ],
+   "route": {
+    "short": "Check if you need support at drop-in programs",
+    "unmet": "You must need support to take part in the drop-in program."
+   }
+  },
+  {
+   "id": "new-westminster-support-pass",
+   "cities": [
+    "New Westminster"
+   ],
+   "province": "BC",
+   "level": "New Westminster",
+   "name": "Support Pass (New Westminster)",
+   "category": "Recreation",
+   "amount": "Free recreation admission for your support person",
+   "summary": "If you cannot take part on your own, New Westminster can offer a pass that lets your own support person enter for free.",
+   "note": "You pay the regular service fee. Your support person must stay with you and help throughout your visit.",
+   "gate": "route",
+   "eligibility": {
+    "mode": "all",
+    "items": [
+     "You cannot take part in the service on your own.",
+     "You can take part safely with your own support person."
+    ]
+   },
+   "applyText": "Contact the facility manager",
+   "applyUrl": "https://www.newwestcity.ca/parks-recreation/strategies-plans-policies/policies-faqs/access-inclusion",
+   "source": "https://www.newwestcity.ca/parks-recreation/strategies-plans-policies/policies-faqs/access-inclusion",
+   "detail": {
+    "aboutList": {
+     "lead": "What to know",
+     "items": [
+      "The free admission covers your support person, not your own fee.",
+      "Ask the facility manager about the pass before you visit."
+     ]
+    },
+    "steps": [
+     "Choose the City facility you want to visit.",
+     "Contact the facility manager to ask about a Support Pass.",
+     "Bring your support person with you."
+    ],
+    "documents": [],
+    "tips": []
+   },
+   "quotes": [
+    {
+     "claim": "eligibility and support person limit",
+     "text": "If a customer is unable to participate in our services independently, but they can safely enjoy our services when accompanied by their own support person, we can offer a Support Pass. The support person will be expected to be with the customer throughout their service visit and be fully engaged in supporting the customer.",
+     "url": "https://www.newwestcity.ca/parks-recreation/strategies-plans-policies/policies-faqs/access-inclusion"
+    },
+    {
+     "claim": "amount, customer fee and application",
+     "text": "As eligible, the customer will pay the associated service fee and the support person will be admitted for free. Please contact the facility manager at the desired service location for additional details.",
+     "url": "https://www.newwestcity.ca/parks-recreation/strategies-plans-policies/policies-faqs/access-inclusion"
+    }
+   ],
+   "route": {
+    "short": "Check if your support person can help",
+    "unmet": "You must be unable to take part on your own and be able to take part safely with your support person."
+   }
+  },
+  {
+   "id": "surrey-day-camp-support",
+   "cities": [
+    "Surrey"
+   ],
+   "province": "BC",
+   "level": "Surrey",
+   "name": "Support for Day Camps (Surrey)",
+   "category": "Recreation",
+   "amount": "Free staff support in selected spring and summer day camps",
+   "summary": "Surrey provides one-to-one or shared support for children with disabilities at selected day camps.",
+   "note": "Space and staff are limited. Support is for one spring break week and up to two summer weeks. Camp fees still apply.",
+   "gate": "route",
+   "eligibility": {
+    "mode": "all",
+    "items": [
+     "Your child has a disability.",
+     "Your child is 6 to 12 years old."
+    ]
+   },
+   "applyText": "See how to apply",
+   "applyUrl": "https://www.surrey.ca/parks-recreation/recreation-programs/adapted-programs",
+   "source": "https://www.surrey.ca/parks-recreation/recreation-programs/adapted-programs",
+   "detail": {
+    "aboutList": {
+     "lead": "What to know",
+     "items": [
+      "The Accessibility and Inclusion team reviews your child’s profile.",
+      "You may bring your own support to any camp."
+     ]
+    },
+    "steps": [
+     "Register your child in Request for Support – Camp – Child.",
+     "Complete the required profile form.",
+     "Wait for the City to email you about registering for camp."
+    ],
+    "documents": [
+     "Participant profile form"
+    ],
+    "tips": [
+     "The City no longer accepts camp support requests by email."
+    ]
+   },
+   "quotes": [
+    {
+     "claim": "eligibility, spaces and request",
+     "text": "One-to-one or shared support is available in camp for participants with disabilities. To request, add your participant to Request for Support – Camp – Child. Support requests are subject to space availability and support resources and will be reviewed upon registration. Email requests are no longer accepted.",
+     "url": "https://www.surrey.ca/parks-recreation/recreation-programs/adapted-programs"
+    },
+    {
+     "claim": "profile form",
+     "text": "Requests for support will be reviewed by the Accessibility and Inclusion team AFTER profile forms have been completed.",
+     "url": "https://www.surrey.ca/parks-recreation/recreation-programs/adapted-programs"
+    },
+    {
+     "claim": "email",
+     "text": "Once profile forms have been reviewed, families will be contacted contacted by email to register in a day camp.",
+     "url": "https://www.surrey.ca/parks-recreation/recreation-programs/adapted-programs"
+    },
+    {
+     "claim": "amount and camp fee",
+     "text": "Support provided at no cost, your fee will depend on the specific camp chosen.",
+     "url": "https://www.surrey.ca/parks-recreation/recreation-programs/adapted-programs"
+    },
+    {
+     "claim": "week limits",
+     "text": "Support is available for 1 week in Spring Break and up to two weeks during Summer break per participant.",
+     "url": "https://www.surrey.ca/parks-recreation/recreation-programs/adapted-programs"
+    },
+    {
+     "claim": "season limits",
+     "text": "Support can be requested for Summer and Spring Break camps. Families are welcome to provide external support for Winter Break.",
+     "url": "https://www.surrey.ca/parks-recreation/recreation-programs/adapted-programs"
+    },
+    {
+     "claim": "age and camp limits",
+     "text": "Support is available in selected camps at various locations throughout the city for children ages 6 to 12.",
+     "url": "https://www.surrey.ca/parks-recreation/recreation-programs/adapted-programs"
+    },
+    {
+     "claim": "own support",
+     "text": "You are welcome to provide external support at any camp throughout the city.",
+     "url": "https://www.surrey.ca/parks-recreation/recreation-programs/adapted-programs"
+    },
+    {
+     "claim": "no emailed requests",
+     "text": "Email requests are no longer accepted.",
+     "url": "https://www.surrey.ca/parks-recreation/recreation-programs/adapted-programs"
+    }
+   ],
+   "route": {
+    "short": "Check your child’s age and support needs",
+    "unmet": "Your child must have a disability and be 6 to 12 years old."
+   }
+  },
+  {
+   "id": "burnaby-one-to-one-recreation-support",
+   "cities": [
+    "Burnaby"
+   ],
+   "province": "BC",
+   "level": "Burnaby",
+   "name": "1:1 Support in Parks, Recreation and Culture (Burnaby)",
+   "category": "Recreation",
+   "amount": "Up to 4 weeks or 120 hours of support a year at no added cost",
+   "summary": "Burnaby offers one-to-one staff support for children who need help taking part in eligible City activities.",
+   "note": "Support depends on staff availability. Staff do not provide personal care such as toileting, feeding or giving medication.",
+   "gate": "route",
+   "eligibility": {
+    "mode": "all",
+    "items": [
+     "Your child needs one-to-one help to take part in a City activity."
+    ]
+   },
+   "applyText": "See how to apply",
+   "applyUrl": "https://www.burnaby.ca/recreation-and-arts/activities-and-registration/adapted-activities",
+   "source": "https://www.burnaby.ca/recreation-and-arts/activities-and-registration/adapted-activities",
+   "detail": {
+    "aboutList": {
+     "lead": "What to know",
+     "items": [
+      "Programs can include camps, preschool and after-school activities.",
+      "Day camps have a separate support registration and require a support package."
+     ]
+    },
+    "steps": [
+     "Ask for support during activity registration, or use the separate camp support listing.",
+     "For other activities, call the Access Coordinator at least two weeks before it starts.",
+     "For camps, complete the support package before the first day."
+    ],
+    "documents": [
+     "1:1 Program Support Package for day camp"
+    ],
+    "tips": [
+     "Camp support is first come, first served, so join the waitlist if it is full.",
+     "Tell Access Services before camp if you bring your own support worker."
+    ],
+    "phone": "604-294-7904"
+   },
+   "quotes": [
+    {
+     "claim": "eligibility and programs",
+     "text": "The Access Services team provides one-on-one support for participants with diverse abilities to fully participate in a variety of activities offered by PRC. Access Services aims to reduce barriers to participation by providing individual participant support in PRC activities for people who cannot participate on their own, including summer camps, preschool, afterschool, outdoor and culture activities. Access staff create adaptations by working collaboratively with program staff to meet participant needs and create an inclusive environment allowing accessible opportunities within our activities.",
+     "url": "https://www.burnaby.ca/recreation-and-arts/activities-and-registration/adapted-activities"
+    },
+    {
+     "claim": "advance request and staff limit",
+     "text": "To request support for your child, during registration in the activity of interest, please indicate that your child requires support to participate and contact the Access Coordinator at least 2 weeks prior to the activity start date to arrange for support with Access Services. This is dependent on the availability of qualified staff.",
+     "url": "https://www.burnaby.ca/recreation-and-arts/activities-and-registration/adapted-activities"
+    },
+    {
+     "claim": "amount and annual limit",
+     "text": "Each person requesting support currently receives up to 4 weeks or 120 hours of support per calendar year, with no additional cost to families for this support.",
+     "url": "https://www.burnaby.ca/recreation-and-arts/activities-and-registration/adapted-activities"
+    },
+    {
+     "claim": "separate camp registration",
+     "text": "For 1:1 Support in Camps, there is a separate activity with corresponding dates of camp to register in to request our 1:1 Support service in camps. After registering, the Access Services team will contact you to confirm support and determine the preferred camp locations. Best efforts will be made to place children in requested camps based on availability and individual support needs.",
+     "url": "https://www.burnaby.ca/recreation-and-arts/activities-and-registration/adapted-activities"
+    },
+    {
+     "claim": "support package and first come",
+     "text": "A 1:1 Program Support Package is required to be completed prior to the activity start date. The support package reviews your child’s strengths, needs and strategies to set your child up for success in our activities. Registration is on a first-come, first-serve basis; please register early. If the activities are full, please register for waitlists as families on the waitlist will be contacted when space becomes available.",
+     "url": "https://www.burnaby.ca/recreation-and-arts/activities-and-registration/adapted-activities"
+    },
+    {
+     "claim": "personal care limit",
+     "text": "Please note: we do not offer personal care such as toileting, feeding or administering medication. If your child requires personal care, please contact our Access team to review their needs.",
+     "url": "https://www.burnaby.ca/recreation-and-arts/activities-and-registration/adapted-activities"
+    },
+    {
+     "claim": "phone",
+     "text": "Phone: 604-294-7904",
+     "url": "https://www.burnaby.ca/recreation-and-arts/activities-and-registration/adapted-activities"
+    },
+    {
+     "claim": "child support and timing",
+     "text": "To request support for your child, during registration in the activity of interest, please indicate that your child requires support to participate and contact the Access Coordinator at least 2 weeks prior to the activity start date to arrange for support with Access Services.",
+     "url": "https://www.burnaby.ca/recreation-and-arts/activities-and-registration/adapted-activities"
+    },
+    {
+     "claim": "waitlist",
+     "text": "If the activities are full, please register for waitlists as families on the waitlist will be contacted when space becomes available.",
+     "url": "https://www.burnaby.ca/recreation-and-arts/activities-and-registration/adapted-activities"
+    }
+   ],
+   "route": {
+    "short": "Check if you need individual support",
+    "unmet": "Your child must need one-to-one help to take part in an eligible City activity."
+   }
+  }
+ ],
+ "blocked": [
+  {
+   "city": "Leduc",
+   "program": "Leduc Assisted Transportation Service",
+   "url": "https://www.leduc.ca/transit/leduc-assisted-transportation-service-lats",
+   "status": "HTTP 403. Expected accessible transit eligibility and application instructions."
+  },
+  {
+   "city": "Vancouver",
+   "program": "Accessible recreation support",
+   "url": "https://vancouver.ca/parks-recreation-culture/accessible-recreation.aspx",
+   "status": "HTTP 403. Expected City recreation accessibility and support person rules."
+  },
+  {
+   "city": "Kelowna",
+   "program": "Recreation accessibility and inclusion",
+   "url": "https://www.kelowna.ca/parks-recreation/recreation-sport/accessibility-and-inclusion",
+   "status": "HTTP 403. Expected City recreation inclusion and support person information."
+  },
+  {
+   "city": "Swift Current",
+   "program": "Transit fares and support person information",
+   "url": "https://www.swiftcurrent.ca/divisions/infrastructure-operations/transportation/transit",
+   "status": "HTTP 403. Expected City transit fares and accessible rider information."
+  },
+  {
+   "city": "Thompson",
+   "program": "Transit and handi-transit information",
+   "url": "https://www.thompson.ca/p/transit",
+   "status": "Page displayed an internal server error. Expected City transit and specialized ride information."
+  },
+  {
+   "city": "Coaldale",
+   "program": "Fee Assistance Program",
+   "url": "https://www.coaldale.ca/node/4178",
+   "status": "HTTP 403. Expected town recreation fee assistance rules and application."
+  },
+  {
+   "city": "Redcliff",
+   "program": "Municipal recreation and accessible transit program search",
+   "url": "https://redcliff.ca/",
+   "status": "HTTP 520. Expected town links to recreation or transportation support."
+  }
+ ],
+ "none": [
+  {
+   "city": "Cochrane",
+   "checked": [
+    "https://www.cochrane.ca/town-services/roads-transportation/transit",
+    "https://www.cochrane.ca/town-services/roads-transportation/transit/request-transit-service"
+   ]
+  },
+  {
+   "city": "Lloydminster",
+   "checked": [
+    "https://www.lloydminster.ca/home-property-utilities/roads-sidewalks-and-transportation/transportation/",
+    "https://www.lloydminster.ca/news/posts/council-supports-development-of-transportation-access-program/",
+    "https://www.lloydminster.ca/recreation-culture-community/social-programs-and-services/seniors-taxi-program/"
+   ]
+  },
+  {
+   "city": "Camrose",
+   "checked": [
+    "https://www.camrose.ca/roads-transportation/public-transit/",
+    "https://www.camrose.ca/roads-transportation/public-transit/transit-tokens/",
+    "https://www.camrose.ca/roads-transportation/public-transit/camrose-community-bus/"
+   ]
+  },
+  {
+   "city": "Weyburn",
+   "checked": [
+    "https://www.weyburn.ca/explore-weyburn/facilities-rentals/weyburn-leisure-centre/",
+    "https://www.weyburn.ca/our-government/accessibility/",
+    "https://www.weyburn.ca/media/yjfefxwq/admin-accessibility-plan-october-7-2025.pdf"
+   ]
+  },
+  {
+   "city": "Estevan",
+   "checked": [
+    "https://www.estevan.ca/transportation/",
+    "https://www.estevan.ca/recreational-funding/",
+    "https://www.estevan.ca/estevan-leisure-centre/",
+    "https://www.estevan.ca/affinity-place-accessibility-parking/"
+   ]
+  },
+  {
+   "city": "Winkler",
+   "checked": [
+    "https://www.cityofwinkler.ca/p/winkler-on-demand-transit"
+   ]
+  },
+  {
+   "city": "Dauphin",
+   "checked": [
+    "https://dauphin.ca/living-transportation",
+    "https://dauphin.ca/community-groups"
+   ]
+  },
+  {
+   "city": "Fort St. John",
+   "checked": [
+    "https://www.fortstjohn.ca/parks-and-recreation/programs-activity-search/financial-assistance",
+    "https://www.fortstjohn.ca/parks-and-recreation/recreation-facilities/north-peace-leisure-pool",
+    "https://www.fortstjohn.ca/community-and-culture/community-grants-and-funding/community-connections-benefit-program"
+   ]
+  },
+  {
+   "city": "Langford",
+   "checked": [
+    "https://langford.ca/accessibility-in-langford/",
+    "https://langford.ca/leisure/recreation-facilities/",
+    "https://www.wspr.ca/inclusion-support/financial-support",
+    "https://www.wspr.ca/inclusion-support/accessibility"
+   ]
+  },
+  {
+   "city": "Portage la Prairie",
+   "checked": [
+    "https://www.city-plap.com/",
+    "https://www.city-plap.com/sitemap.xml"
+   ]
+  },
+  {
+   "city": "Powell River",
+   "checked": [
+    "https://powellriver.ca/",
+    "https://powellriver.ca/pages/parks-recreation-and-culture"
+   ]
+  },
+  {
+   "city": "Wainwright",
+   "checked": [
+    "https://www.wainwright.ca/living-in-wainwright/transportation/",
+    "https://www.wainwright.ca/"
+   ]
+  },
+  {
+   "city": "Bonnyville",
+   "checked": [
+    "https://town.bonnyville.ab.ca/parks-recreation/",
+    "https://town.bonnyville.ab.ca/page-sitemap.xml"
+   ]
+  },
+  {
+   "city": "Didsbury",
+   "checked": [
+    "https://www.didsbury.ca/p/recreation",
+    "https://www.didsbury.ca/p/community-services"
+   ]
+  },
+  {
+   "city": "Lacombe",
+   "checked": [
+    "https://www.lacombe.ca/sitemap.xml",
+    "https://www.lacombe.ca/DocumentCenter/View/2845/Funding-Help-Programs-and-Info-Handout"
+   ]
+  },
+  {
+   "city": "Dalmeny",
+   "checked": [
+    "https://www.dalmeny.ca/"
+   ]
+  },
+  {
+   "city": "Langham",
+   "checked": [
+    "https://langham.ca/recreation/",
+    "https://langham.ca/"
+   ]
+  },
+  {
+   "city": "Osler",
+   "checked": [
+    "https://townofosler.com/recreation-culture",
+    "https://townofosler.com/"
+   ]
+  },
+  {
+   "city": "Coldstream",
+   "checked": [
+    "https://www.coldstream.ca/parks-recreation",
+    "https://www.coldstream.ca/"
+   ]
+  },
+  {
+   "city": "County of Newell",
+   "checked": [
+    "https://countyofnewell.ab.ca/recreation",
+    "https://bassano.ca/recreation-grants/"
+   ]
+  },
+  {
+   "city": "MD of Lesser Slave River",
+   "checked": [
+    "https://www.mdlsr.ca/"
+   ]
+  }
+ ],
+ "removed": [
+  {
+   "id": "okotoks-community-access-taxi",
+   "why": "Closed Dec. 31, 2026. The Town says: “The Community Access Program (CAP) will conclude at the end of 2026.” https://www.okotoks.ca/your-community/community-support/subsidized-transportation"
+  }
+ ]
+}

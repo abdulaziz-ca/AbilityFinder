@@ -1,0 +1,268 @@
+
+## AB
+- Airdrie: Airdrie Fair Access [Getting around & recreation] www.airdrie.ca
+- Banff: Banff Access Program [Recreation] banff.ca
+- Beaumont: Recreation Inclusion Subsidy (Beaumont) [Recreation] www.beaumont.ab.ca
+- Blackfalds: Recreation Fee Assistance Program (PASS) [Recreation] irec.wolfcreek.ab.ca
+- Bonnyville: NONE
+- Brooks: Recreation Fee Assistance (Brooks and County of Newell) [Recreation] www.brooks.ca
+- Calgary: Calgary Fair Entry — Transit & Recreation [Getting around & recreation] www.calgary.ca
+- Camrose: NONE
+- Canmore: Canmore Affordable Services Program [Getting around & recreation] www.canmore.ca
+- Chestermere: Community Access Program (CAP) [Recreation] thecityofchestermere.ca
+- Coaldale: NONE
+- Cochrane: Cochrane Connect Card [Getting around & recreation] www.cochrane.ca
+- Cold Lake: Adaptive Transit Service (Cold Lake) [Transit] www.coldlake.com
+- County of Newell: NONE
+- Devon: Resident Affordability Program (Devon) [Daily living supports] www.devon.ca
+- Didsbury: NONE
+- Drayton Valley: Recreation Fee Assistance Program (RFAP) [Recreation] www.draytonvalley.ca
+- Edmonton: Edmonton Ride Transit & Leisure Access [Getting around & recreation] www.edmonton.ca
+- Edson: Leisure Assist (Fee Assistance Program) [Recreation] www.edson.ca
+- Fort McMurray: Wood Buffalo LIFT (Low-Income Fare Transit) [Getting around & recreation] www.rmwb.ca
+- Fort Saskatchewan: Fort Saskatchewan Access for Everyone [Getting around & recreation] www.fortsask.ca
+- Grande Prairie: Grande Prairie AISH Transit Pass & Recreation Access [Getting around & recreation] cityofgp.com
+- High River: Community Access Program (High River) [Recreation] highriver.ca
+- Hinton: Freedom Express accessible bus (Hinton) [Transit] hinton.ca | Low-Income Recreation Access Program (Hinton) [Recreation] hinton.ca
+- Innisfail: Fee Assistance Program (Innisfail) [Recreation] innisfail.ca
+- Lacombe: NONE
+- Leduc: Leduc Transit & Recreation Subsidies [Getting around & recreation] www.leduc.ca
+- Lethbridge: Lethbridge Fee Assistance Program [Getting around & recreation] www.lethbridge.ca
+- Lloydminster: Lloydminster Recreation Access Program [Recreation] www.lloydminster.ca
+- MD of Lesser Slave River: NONE
+- Medicine Hat: Medicine Hat Fair Entry [Getting around & recreation] www.medicinehat.ca
+- Morinville: Wellness and Recreation Access Program (Morinville) [Recreation] www.morinville.ca
+- Okotoks: Okotoks Recreation Fee Assistance [Recreation] www.okotoks.ca
+- Olds: Sunshine Bus rides within Olds [Transit] www.olds.ca | AISH and PDD swim rate (Olds Aquatic Centre) [Recreation] www.olds.ca
+- Peace River: Taxi Pass Program (Peace River) [Transit] www.peaceriver.ca | Snow Angels sidewalk help (Peace River) [Daily living supports] www.peaceriver.ca | Ron Campbell Sports Fund (Peace River) [Recreation] www.peaceriver.ca
+- Ponoka: AISH discount on recreation passes (Ponoka) [Recreation] ponoka.ca
+- Red Deer: Red Deer Transit & Recreation Fee Assistance [Getting around & recreation] www.reddeer.ca
+- Redcliff: NONE
+- Rocky Mountain House: Recreation Facility Access Program (Rocky Mountain House) [Recreation] www.rockymtnhouse.com
+- Sherwood Park: Strathcona County Everybody Rides & Everybody Gets to Play [Getting around & recreation] www.strathcona.ca
+- Slave Lake: LEAP recreation help (Slave Lake and MD of Lesser Slave River) [Recreation] www.slavelake.ca
+- Spruce Grove: NONE
+- St. Albert: St. Albert Transit & Recreation Subsidy [Getting around & recreation] stalbert.ca
+- Stettler: Handi Bus (Stettler and the surrounding county) [Transit] www.stettlerfcss.com
+- Stony Plain: NONE
+- Strathmore: Community Access Card (Strathmore) [Recreation] www.strathmore.ca
+- Sylvan Lake: You Can Play Too! subsidy (Sylvan Lake) [Recreation] www.sylvanlake.ca | Sylvan Link Card (Sylvan Lake) [Daily living supports] www.sylvanlake.ca
+- Taber: Fee Assistance Program (Taber) [Recreation] www.taber.ca
+- Vegreville: Taxi vouchers and Handivan (Vegreville and surrounding areas) [Transit] minburncounty.ab.ca
+- Wainwright: NONE
+- Wetaskiwin: Free entry for a support person (Manluk Centre) [Recreation] www.wetaskiwin.ca
+- Whitecourt: Recreational Fee Assistance Program (Whitecourt) [Recreation] whitecourt.ca
+
+## BC
+- Abbotsford: PRC Subsidy Program (Abbotsford) [Recreation] www.abbotsford.ca | Specialized Access Program (Abbotsford) [Recreation] www.abbotsford.ca
+- Burnaby: FAIR Play Program [Recreation] www.burnaby.ca
+- Campbell River: L.I.F.E. Program (Campbell River) [Recreation] www.campbellriver.ca
+- Chilliwack: NONE
+- Coldstream: NONE
+- Colwood: LIFE Program (West Shore Parks & Recreation) [Recreation] www.wspr.ca
+- Comox: NONE
+- Coquitlam: Financial Assistance for Recreation (FAR) [Recreation] www.coquitlam.ca
+- Courtenay: Recreation Access Program and LEAP (Comox Valley) [Recreation] courtenay.ca
+- Cranbrook: Leisure Access Program (Cranbrook) [Recreation] cranbrook.ca
+- Dawson Creek: Leisure Access Program (Dawson Creek) [Recreation] www.dawsoncreek.ca
+- Delta: Delta Leisure Access Assistance Program [Recreation] www.delta.ca
+- Duncan: Leisure Access Program (Duncan) [Recreation] www.northcowichan.ca
+- Fort St. John: NONE
+- Kamloops: ARCH (Affordable Recreation for Community Health) [Recreation] www.kamloops.ca
+- Kelowna: Financial Assistance Program [Recreation] www.kelowna.ca
+- Langford: NONE
+- Langley: Leisure Access Grant (City of Langley) [Recreation] langleycity.ca
+- Maple Ridge: Access Pass, Financial (Maple Ridge) [Recreation] mapleridge.ca | Access Pass, Disability (Maple Ridge) [Recreation] mapleridge.ca
+- Mission: PLAY Pass (Mission) [Recreation] www.mission.ca
+- Nanaimo: LEAP, Leisure Economic Access Pass (Nanaimo) [Recreation] nanaimo.ca
+- Nelson: Leisure Access Program (RDCK, Nelson) [Recreation] rdck.jotform.com
+- New Westminster: Financial Assistance Program (New Westminster) [Recreation] www.newwestcity.ca
+- North Vancouver: North Vancouver Recreation financial assistance and support persons [Recreation] www.nvrc.ca
+- Parksville: RDN recreation assistance (Parksville and the Oceanside area) [Recreation] www.rdn.ca
+- Penticton: LIFE Program (Penticton) [Recreation] www.penticton.ca | Access Pass (Penticton) [Recreation] www.penticton.ca
+- Pitt Meadows: Program and Admission Fee Subsidy (Pitt Meadows) [Recreation] www.pittmeadows.ca
+- Port Coquitlam: Financial Assistance for Recreation (Port Coquitlam) [Recreation] www.portcoquitlam.ca
+- Port Moody: Leisure Access Program (Port Moody) [Recreation] www.portmoody.ca
+- Powell River: NONE
+- Prince George: Leisure Access Program (Prince George) [Recreation] www.princegeorge.ca
+- Prince Rupert: Recreation Access Program (Prince Rupert) [Recreation] www.princerupert.ca
+- Quesnel: Leisure Access Card (Quesnel) [Recreation] www.quesnel.ca
+- Richmond: Recreation Fee Subsidy Program (RFSP) [Recreation] www.richmond.ca
+- Saanich: L.I.F.E. Program (Leisure Involvement For Everyone) [Recreation] www.saanich.ca
+- Salmon Arm: Recreation Access Pass (Salmon Arm and some nearby areas) [Recreation] www.salmonarmrecreation.ca
+- Squamish: Recreation Access Program (Squamish) [Recreation] squamish.ca
+- Surrey: Leisure Access Program (LAP) [Recreation] www.surrey.ca
+- Terrace: Affordable Recreation Access Program (Terrace) [Recreation] www.terrace.ca
+- Vancouver: Leisure Access Program (LAP) [Recreation] vancouver.ca
+- Vernon: Vernon recreation discounts and Affordable Access (Vernon, Coldstream and areas B and C) [Recreation] www.vernon.ca
+- Victoria: L.I.F.E. Program (Leisure Involvement For Everyone) [Recreation] www.victoria.ca
+- West Vancouver: Recreation Financial Assistance Program (West Vancouver) [Recreation] westvancouver.ca
+- White Rock: Leisure Access Program (White Rock) [Recreation] www.whiterockcity.ca
+- Williams Lake: Recreation card and Disability Pass (Williams Lake and Central Cariboo) [Recreation] www.williamslake.ca
+
+## ON
+- Ajax: Ajax Recreation Financial Assistance [Recreation] www.ajax.ca | Ajax Snow Removal Program for Seniors and Qualified Residents [Daily living supports] ajax.ca
+- Aurora: NONE
+- Barrie: Barrie recACCESS and free support persons [Recreation] www.barrie.ca | Barrie Transit Specialized Transit [Transit] www.barrie.ca | Free Barrie Transit rides with a CNIB card [Transit] www.barrie.ca | Barrie Property Tax Deferral Program [Tax] www.barrie.ca
+- Belleville: Recreation Fee Assistance (Belleville) [Recreation] www.belleville.ca
+- Brampton: ActiveAssist fee subsidy (Brampton) [Recreation] www.brampton.ca
+- Brantford: Recreation Financial Assistance (Brantford) [Recreation] www.brantford.ca
+- Burlington: NONE
+- Cambridge: NONE
+- Chatham-Kent: Affordable Bus Pass (Chatham-Kent Transit) [Transit] www.chatham-kent.ca
+- Clarington: Clarington Fee Assistance and Inclusion Support [Recreation] www.clarington.net
+- Cornwall: Fee Assistance in Recreation, FAIR (Cornwall) [Recreation] www.cornwall.ca | Community Bus Pass (Cornwall) [Transit] www.cornwall.ca
+- Greater Sudbury: GOVA Transit reduced fare for persons with disabilities [Transit] www.greatersudbury.ca | GOVA Plus Specialized Transit [Transit] www.greatersudbury.ca | Greater Sudbury Enhanced Property Tax Deferral [Tax] www.greatersudbury.ca
+- Guelph: Guelph Affordable Bus Pass [Transit] guelph.ca | Guelph Fee Assistance in Recreation (FAIR) [Recreation] guelph.ca | Guelph PAL Card and Leisure Access Card [Recreation] guelph.ca | Guelph Transit Mobility Services for residents and visitors [Transit] guelph.ca | Guelph Property Tax Deferral [Tax] guelph.ca
+- Halton Hills: NONE
+- Hamilton: HSR Fare Assist (Hamilton) [Transit] www.hamilton.ca
+- Kingston: Kingston Affordable Transit Pass [Transit] www.cityofkingston.ca
+- Kitchener: NONE
+- London: Ontario Renovates home repair and accessibility funding (London) [Home] london.ca
+- Markham: NONE
+- Milton: NONE
+- Mississauga: ActiveAssist fee assistance (Mississauga) [Recreation] www.mississauga.ca
+- Newmarket: NONE
+- Niagara Falls: NONE
+- North Bay: North Bay ParaBus [Transit] www.northbay.ca | North Bay Transit disability pensioner pass [Transit] www.northbay.ca | North Bay Property Tax Deferral [Tax] northbay.ca
+- North Dumfries: NONE
+- Oakville: NONE
+- Oshawa: Oshawa Recreation Access (R.A.M.P.) and Fee Assistance [Recreation] www.oshawa.ca | Oshawa Snow Clearing Assistance Program [Daily living supports] www.oshawa.ca | Oshawa Low-Income Senior and Disability Property Tax Grant [Tax] www.oshawa.ca
+- Ottawa: Community Pass — OC Transpo discount for ODSP recipients (Ottawa) [Transit] www.octranspo.com | Access pass — OC Transpo discount for Para Transpo customers (Ottawa) [Transit] www.octranspo.com | EquiPass — OC Transpo low-income discount (Ottawa) [Transit] www.octranspo.com | a-card — free OC Transpo travel if you are blind or partially sighted (Ottawa) [Transit] www.octranspo.com | Ottawa Hand in Hand recreation fee support [Recreation] ottawa.ca
+- Peterborough: Recreation Program Subsidy (Peterborough) [Recreation] www.peterborough.ca | Subsidized City Bus Pass (Peterborough, OW and ODSP) [Transit] peterborough.ca
+- Pickering: Pickering Recreation Financial Assistance [Recreation] www.pickering.ca | Pickering Snow Clearing for Seniors and Persons with Disabilities [Daily living supports] www.pickering.ca | Pickering Property Tax Grant and Deferral [Tax] www.pickering.ca
+- Richmond Hill: NONE
+- Sarnia: Annual CNIB Pass (Sarnia Transit) [Transit] www.sarnia.ca
+- Sault Ste. Marie: Sault Ste. Marie Parabus [Transit] saultstemarie.ca | Sault Ste. Marie Property Tax Deferral [Tax] saultstemarie.ca
+- St. Catharines: NONE
+- Stratford: NONE
+- Thunder Bay: Thunder Bay Affordable Access to Recreation and Transit [Recreation] www.thunderbay.ca | Lift+ Specialized Transit for Thunder Bay residents and visitors [Transit] www.thunderbay.ca | Thunder Bay Transit Discount Lift Pass and support person [Transit] www.thunderbay.ca | Thunder Bay Low-Income Tax and Water Credits [Tax] www.thunderbay.ca
+- Timmins: Timmins Transit On-Demand paratransit [Transit] www.timmins.ca | Timmins Transit reduced fare for persons with disabilities [Transit] www.timmins.ca | Timmins Low-Income Tax and Utility Rebate [Tax] www.timmins.ca
+- Toronto: Fair Pass Transit Discount (Toronto) [Transit] www.toronto.ca | Welcome Policy recreation fee subsidy (Toronto) [Recreation] www.toronto.ca
+- Vaughan: NONE
+- Waterloo: NONE
+- Welland: NONE
+- Wellesley: NONE
+- Whitby: Whitby Access Program (recreation fees) [Recreation] www.whitby.ca | Whitby tax rebate and deferral for homeowners on ODSP [Tax] www.whitby.ca
+- Wilmot: NONE
+- Windsor: Affordable Pass Program (Windsor) [Transit] www.citywindsor.ca | 90% Recreation Discount (Windsor) [Recreation] www.citywindsor.ca
+- Woolwich: NONE
+- Woodstock: NONE
+
+## SK
+- Dalmeny: NONE
+- Estevan: NONE
+- Langham: NONE
+- Lloydminster: Lloydminster Recreation Access Program [Recreation] www.lloydminster.ca
+- Martensville: Recreation Membership and Program Accessibility (Martensville) [Recreation] www.martensville.ca
+- Moose Jaw: Moose Jaw Discounted Monthly Bus Pass [Transit] moosejaw.ca | Moose Jaw Paratransit Service [Transit] moosejaw.ca
+- North Battleford: Battlefords Handi-Bus [Transit] www.cityofnb.ca
+- Osler: NONE
+- Prince Albert: Prince Albert Access Transit [Transit] www.citypa.ca
+- Regina: Affordable Access Program (Regina) [Recreation] www.regina.ca | Regina Paratransit [Transit] www.regina.ca | Regina Discounted 31-Day Transit Pass [Transit] www.regina.ca
+- Saskatoon: Access Transit (Saskatoon) [Transit] saskatoontransit.ca | Leisure Access Program (Saskatoon) [Recreation] www.saskatoon.ca | Low-Income Bus Pass (Saskatoon) [Transit] saskatoontransit.ca | Saskatoon Accessible Parking Permit Subsidy [Parking] www.saskatoon.ca
+- Swift Current: Access Transit (Swift Current) [Transit] www.swiftcurrent.ca
+- Warman: Community, Culture and Arts Fund (Warman area) [Recreation] warman.ca
+- Weyburn: NONE
+- Yorkton: Yorkton Access Transit [Transit] shapeyourcity.yorkton.ca | Yorkton Discounted Monthly Transit Pass [Transit] www.yorkton.ca
+
+## MB
+- Brandon: Brandon Access Transit [Transit] www.brandon.ca | Free Brandon Transit for CNIB clients [Transit] www.brandon.ca
+- Dauphin: NONE
+- Morden: Community Handi-Van [Transit] morden.ca
+- Portage la Prairie: NONE
+- Selkirk: NONE
+- Steinbach: Steinbach Accessible Transit [Transit] www.steinbach.ca
+- Thompson: NONE
+- Winkler: NONE
+- Winnipeg: Recreation Fee Assistance Program (Winnipeg) [Recreation] www.winnipeg.ca | WINNpass Low-Income Transit Pass (Winnipeg) [Transit] info.winnipegtransit.com | Winnipeg Transit Plus [Transit] info.winnipegtransit.com
+
+## NB
+- Bathurst: FlexGo Plus adapted transit (Bathurst) [Transit] flexgobus.com
+- Campbellton: NONE
+- Dieppe: Dieppe Accessible Transit [Transit] www.dieppe.ca | P.R.O. Kids (Dieppe and Memramcook) [Recreation] www.dieppe.ca
+- Edmundston: P.R.O. Kids (Edmundston) [Recreation] edmundston.ca | FlexGo Plus adapted transit (Edmundston) [Transit] flexgobus.com
+- Fredericton: Fredericton Para Transit [Transit] www.fredericton.ca
+- Grand Bay-Westfield: NONE
+- Memramcook: NONE
+- Miramichi: NONE
+- Moncton: Free Codiac Transpo rides for CNIB cardholders [Transit] www.codiactranspo.ca | Codiac Transpo attendant pass [Transit] www.codiactranspo.ca
+- Oromocto: NONE
+- Quispamsis: NONE
+- Riverview: Riverview Access Mobility Transit [Transit] www.townofriverview.ca | Riverview P.R.O. Kids [Recreation] www.townofriverview.ca
+- Rothesay: NONE
+- Saint John: Saint John Accessible Transit [Transit] saintjohn.ca | P.R.O. Kids recreation fee help [Recreation] saintjohn.ca
+
+## NS
+- Amherst: Amherst low-income property tax reduction [Tax] www.amherst.ca
+- Antigonish: Antigonish low-income property tax exemption [Tax] www.townofantigonish.ca
+- Bridgewater: PROKids recreation fee help [Recreation] bridgewater.ca
+- Dartmouth: NONE
+- Glace Bay: NONE
+- Halifax: Access-A-Bus [Transit] www.halifax.ca | Affordable Access Transit Pass [Transit] www.halifax.ca | Recreation Access Program (Halifax) [Recreation] www.halifax.ca
+- Kentville: Kentville targeted income property tax exemption [Tax] kentville.ca | The Spike Fund (Kentville) [Recreation] kentville.ca
+- Lunenburg: Lunenburg low-income property tax relief [Tax] townoflunenburg.ca
+- New Glasgow: New Glasgow low-income property tax exemption [Tax] newglasgow.ca
+- Sydney: CBRM low-income property tax exemption [Tax] cbrm.ns.ca | Transit Cape Breton Access-A-Bus [Transit] cbrm.ns.ca
+- Truro: Truro low-income property tax exemption [Tax] truro.ca | Community Action Fund (Truro and Colchester County) [Recreation] truro.ca
+- Wolfville: Wolfville low-income property tax exemption [Tax] wolfville.ca | The Mudley Fund (Wolfville) [Recreation] wolfville.ca
+- Yarmouth: Yarmouth low-income property tax exemption [Tax] townofyarmouth.ca
+
+## PE
+- Charlottetown: Pat and the Elephant accessible transportation [Transit] patandtheelephant.org
+- Cornwall, PEI: NONE
+- Kensington: NONE
+- Montague: NONE
+- Souris: NONE
+- Stratford, PEI: NONE
+- Summerside: NONE
+- Alberton: NONE
+- Tignish: NONE
+
+## NL
+- St. John's: Children's recreation financial subsidy [Recreation] stjohns.ca | Adult recreation financial subsidy [Recreation] stjohns.ca | Attendant Pass [Recreation] stjohns.ca | GoBus accessible transit [Transit] metrobus.com
+- Conception Bay South: Conception Bay South property tax reductions [Tax] www.conceptionbaysouth.ca
+- Paradise: Low-income Tax Assistance Program (Paradise) [Tax] www.paradise.ca | Accessible Transit Project [Transit] www.paradise.ca
+- Mount Pearl: Mount Pearl property tax relief [Tax] www.mountpearl.ca
+- Corner Brook: CBT Link accessible transit [Transit] www.cornerbrook.com | Free Transit Pass Program [Transit] www.cornerbrook.com
+- Grand Falls-Windsor: NONE
+- Gander: Gander property tax reduction [Tax] www.gander.ca
+- Portugal Cove-St. Philip's: Portugal Cove-St. Philip's property tax reductions [Tax] pcsp.ca
+- Happy Valley-Goose Bay: NONE
+- Torbay: Torbay property tax reductions [Tax] www.torbay.ca
+- Labrador City: Snow Clearing Assistance for Seniors and Persons with Disabilities [Daily living supports] labradorwest.com
+- Clarenville: Clarenville low-income property tax reduction [Tax] clarenville.ca
+- Stephenville: NONE
+
+## QC
+- Montréal: Accès-Loisirs (Montréal) [Recreation] montreal.ca | Transport adapté de la STM [Transit] www.stm.info
+- Ville de Québec: ÉquiMobilité (tarif réduit pour faible revenu) [Transit] www.ville.quebec.qc.ca
+- Laval: Transport adapté de la STL [Transit] stlaval.ca
+- Gatineau: Programme ÉCHO (tarification sociale) [Transit] www.sto.ca | Transport adapté de la STO [Transit] www.sto.ca
+- Longueuil: Transport adapté du RTL [Transit] www.rtl-longueuil.qc.ca
+- Sherbrooke: Solidarité transport (STS) [Transit] www.sts.qc.ca | Fonds du sport et du loisir sherbrookois [Recreation] www.sherbrooke.ca | Transport adapté de la STS [Transit] www.sts.qc.ca
+- Saguenay: Tarification sociale de la STS [Transit] sts.saguenay.ca | Transport adapté de la STS (Saguenay) [Transit] sts.saguenay.ca | Accès-Loisirs Saguenay [Recreation] ville.saguenay.ca | Accompagnement en camp de jour (Saguenay) [Recreation] loisirs.saguenay.ca
+- Lévis: Transport adapté de la STLévis [Transit] www.stlevis.ca | Programme Accès-Transport Lévis [Transit] www.benevoleenaction.com | Accès-Loisirs Lévis [Recreation] levis.ca
+- Trois-Rivières: Tarification sociale de la STTR [Transit] sttr.qc.ca | Transport adapté de la STTR [Transit] sttr.qc.ca
+- Terrebonne: Transport adapté d’exo [Transit] www.exo.quebec
+- Saint-Jean-sur-Richelieu: Transport adapté de Saint-Jean-sur-Richelieu [Transit] sjsr.ca | Rabais loisirs pour adultes handicapés [Recreation] sjsr.ca
+- Repentigny: NONE
+- Brossard: NONE
+- Drummondville: Transport adapté de Drummondville [Transit] www.drummondville.ca
+- Saint-Jérôme: NONE
+- Granby: Transport adapté Ami-Bus [Transit] amibus.org | Programme Accès-loisirs (Granby) [Recreation] www.granby.ca
+- Saint-Lambert-de-Lauzon: NONE
+- Saint-Cyrille-de-Wendover: NONE
+- Roxton Pond: NONE
+- Saint-Alphonse-de-Granby: NONE
+- Sainte-Cécile-de-Milton: NONE
+- Saint-Paul-d'Abbotsford: NONE
+
+## Regions / areas
+- Region of Waterloo: Ontario Renovates home repair and accessibility funding (Region of Waterloo) [Housing] www.regionofwaterloo.ca | Homemaking Support Services Program (Region of Waterloo) [Home support] www.regionofwaterloo.ca | Curbside waste support programs (Region of Waterloo) [Home support] www.regionofwaterloo.ca | Affordable Transit Program (Grand River Transit) [Transit] www.grt.ca | CNIB pass (Grand River Transit) [Transit] www.grt.ca | MobilityPLUS specialized transit (Grand River Transit) [Transit] www.grt.ca | MobilityPLUS taxi coupons (Grand River Transit) [Transit] www.grt.ca | Transit Support Person program (Grand River Transit) [Transit] www.grt.ca
+- York Region: Homemakers Services (York Region) [Daily living supports] www.york.ca | Recreation subsidies (York Region) [Recreation] www.york.ca
+- Spruce Grove area: Spruce Grove Low Income Transit Pass [Getting around] www.sprucegrove.org
+- Metro Vancouver: HandyDART (TransLink) [Transit] www.translink.ca | HandyCard (TransLink) [Transit] www.translink.ca | TaxiSaver Program (TransLink) [Transit] www.translink.ca
+- Niagara Region: Niagara Transit Benefit Pass [Transit] niagaratransit.ca
+- Halton Region: Halton SPLIT transit subsidy (Burlington, Oakville, Milton, Halton Hills) [Transit] www.halton.ca
+- Durham Region: Transit Assistance Program (Durham Region Transit) [Transit] www.durhamregiontransit.com | Durham Region Transit Specialized Services [Transit] www.durhamregiontransit.com

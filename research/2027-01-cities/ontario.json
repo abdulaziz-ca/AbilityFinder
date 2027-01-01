@@ -1,0 +1,4196 @@
+{
+ "records": [
+  {
+   "id": "toronto-wheel-trans",
+   "cities": [
+    "Toronto"
+   ],
+   "province": "ON",
+   "level": "Toronto",
+   "name": "Wheel-Trans (Toronto)",
+   "category": "Transit",
+   "amount": "Accessible TTC trips; door-to-door service depends on approval",
+   "summary": "Wheel-Trans lets you book accessible trips with the TTC.",
+   "note": "Depending on your needs, part or all of a trip may be on regular TTC service.",
+   "gate": "transitBarrier",
+   "eligibility": {
+    "mode": "all",
+    "items": [
+     "A disability prevents you from using regular TTC transit for all or part of your trip."
+    ]
+   },
+   "applyText": "Apply for Wheel-Trans",
+   "applyUrl": "https://www.ttc.ca/wheel-trans/how-to-apply",
+   "source": "https://www.ttc.ca/wheel-trans/how-to-apply",
+   "detail": {
+    "aboutList": {
+     "lead": "Wheel-Trans",
+     "items": [
+      "Wheel-Trans is Toronto’s specialized transit service.",
+      "Temporary and permanent disabilities can be considered.",
+      "The TTC does not use your age or income to decide.",
+      "If TTC says you need a support person, you must bring your own when you ride."
+     ]
+    },
+    "steps": [
+     "Open the Wheel-Trans registration page or get an application form.",
+     "Fill out your sections and ask a health care professional to fill in Section C.",
+     "Submit it online or send it by email, fax or mail."
+    ],
+    "documents": [
+     "Completed Wheel-Trans application"
+    ],
+    "tips": []
+   },
+   "quotes": [
+    {
+     "claim": "eligibility",
+     "text": "Applicants may be eligible for Wheel-Trans service if their disability prevents them from using TTC’s conventional transit for all or part of their trip.",
+     "url": "https://www.ttc.ca/wheel-trans/how-to-apply"
+    },
+    {
+     "claim": "amount and note",
+     "text": "You may be able to use conventional transit for all or part of your trip, but may also qualify for door-to-door service under specific circumstances",
+     "url": "https://www.ttc.ca/wheel-trans/eligibility-categories"
+    },
+    {
+     "claim": "detail",
+     "text": "persons with temporary and/or permanent disabilities",
+     "url": "https://www.ttc.ca/wheel-trans"
+    },
+    {
+     "claim": "application",
+     "text": "Applications can be submitted by email",
+     "url": "https://www.ttc.ca/wheel-trans/how-to-apply"
+    },
+    {
+     "claim": "amount",
+     "text": "Unconditional service means that you have a disability that always prevents you from using the TTC’s conventional service. You will require door-to-door service.",
+     "url": "https://www.ttc.ca/wheel-trans/eligibility-categories"
+    },
+    {
+     "claim": "eligibility",
+     "text": "Eligibility is not based on disability type, income or age.",
+     "url": "https://www.ttc.ca/wheel-trans/eligibility-categories"
+    },
+    {
+     "claim": "health care certification",
+     "text": "Section C is to be completed by your health care professional(s).",
+     "url": "https://www.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Accessibility/Wheel-Trans%20Eligibility%20Application.pdf"
+    },
+    {
+     "claim": "required support person",
+     "text": "If a support person is required, you must provide your own support person when travelling",
+     "url": "https://www.ttc.ca/-/media/Project/TTC/DevProto/Documents/Home/Accessibility/Wheel-Trans%20Eligibility%20Application.pdf"
+    }
+   ]
+  },
+  {
+   "id": "toronto-ttc-support-person",
+   "cities": [
+    "Toronto"
+   ],
+   "province": "ON",
+   "level": "Toronto",
+   "name": "TTC Support Person Assistance Card (Toronto)",
+   "category": "Transit",
+   "amount": "One support person rides free with the cardholder",
+   "summary": "The TTC photo card lets a support person ride with you at no extra cost.",
+   "note": "Pay your own fare if required. The card expires on your birthday every five years, or on the date shown for a temporary card. Use a new application to renew.",
+   "gate": "route",
+   "eligibility": {
+    "mode": "all",
+    "items": [
+     "You need someone to travel with you because of a disability.",
+     "An authorized health care professional must certify that you need this support."
+    ]
+   },
+   "applyText": "Apply for the card",
+   "applyUrl": "https://www.ttc.ca/Fares-and-passes/Support-Person-Assistance-Card",
+   "source": "https://www.ttc.ca/Fares-and-passes/Support-Person-Assistance-Card",
+   "detail": {
+    "aboutList": {
+     "lead": "TTC Support Person Assistance Card",
+     "items": [
+      "The card belongs to the rider who needs help.",
+      "You can bring a different support person on each trip.",
+      "Children 12 and under and their support person both ride free.",
+      "Visitors can apply by mail and should allow two to four weeks."
+     ]
+    },
+    "steps": [
+     "Complete an application form.",
+     "Ask an authorized health care professional to fill out their section.",
+     "Get your photo taken at Bathurst Station or mail a colour passport photo with the form."
+    ],
+    "documents": [
+     "Application form",
+     "One colour passport photo if applying by mail"
+    ],
+    "tips": [],
+    "phone": "416-393-3030"
+   },
+   "quotes": [
+    {
+     "claim": "amount",
+     "text": "The card allows one support person to travel with the cardholder at no additional charge.",
+     "url": "https://www.ttc.ca/Fares-and-passes/Support-Person-Assistance-Card"
+    },
+    {
+     "claim": "eligibility",
+     "text": "The health care professional must certify that because of a disability, you need to be accompanied by a support person",
+     "url": "https://www.ttc.ca/Fares-and-passes/Support-Person-Assistance-Card"
+    },
+    {
+     "claim": "note",
+     "text": "At least one fare must be paid",
+     "url": "https://www.ttc.ca/Fares-and-passes/Support-Person-Assistance-Card"
+    },
+    {
+     "claim": "note",
+     "text": "expires every five years, on the cardholder’s birthday",
+     "url": "https://www.ttc.ca/Fares-and-passes/Support-Person-Assistance-Card"
+    },
+    {
+     "claim": "note",
+     "text": "The temporary card expires on the date posted on the card.",
+     "url": "https://www.ttc.ca/Fares-and-passes/Support-Person-Assistance-Card"
+    },
+    {
+     "claim": "detail",
+     "text": "Children 12 years of age and under may travel with a Support Person with neither the child nor the Support Person paying a fare.",
+     "url": "https://www.ttc.ca/Fares-and-passes/Support-Person-Assistance-Card"
+    },
+    {
+     "claim": "phone",
+     "text": "416-393-3030",
+     "url": "https://www.ttc.ca/Fares-and-passes/Support-Person-Assistance-Card"
+    },
+    {
+     "claim": "renewal",
+     "text": "The Bathurst Photo ID Office is not able to replace a lost Support Person Assistance Card, or renew an expired Support Person Assistance card unless a completed application is provided.",
+     "url": "https://www.ttc.ca/Fares-and-passes/Support-Person-Assistance-Card"
+    },
+    {
+     "claim": "visitors",
+     "text": "You may apply by mail before starting your trip, however, please allow two to four weeks processing time to receive your card.",
+     "url": "https://www.ttc.ca/Fares-and-passes/Support-Person-Assistance-Card"
+    }
+   ],
+   "route": {
+    "short": "Check if you need a support person",
+    "unmet": "A health care professional must confirm you need a support person on transit because of a disability."
+   }
+  },
+  {
+   "id": "ottawa-para-transpo",
+   "cities": [
+    "Ottawa"
+   ],
+   "province": "ON",
+   "level": "Ottawa",
+   "name": "Para Transpo (Ottawa)",
+   "category": "Transit",
+   "amount": "Shared accessible transit by advance booking",
+   "summary": "Shared rides you book ahead, for people whose disability keeps them off buses or the O-Train.",
+   "note": "Service may be temporary or limited to certain trips. Trips between urban and rural addresses cost more.",
+   "gate": "transitBarrier",
+   "eligibility": {
+    "mode": "all",
+    "items": [
+     "A disability stops you from using regular buses and the O-Train some or all of the time."
+    ]
+   },
+   "applyText": "Apply for Para Transpo",
+   "applyUrl": "https://www.octranspo.com/en/para-transpo/para-registration/",
+   "source": "https://www.octranspo.com/en/para-transpo/para-registration/",
+   "detail": {
+    "aboutList": {
+     "lead": "Para Transpo",
+     "items": [
+      "Book shared rides in advance.",
+      "An application decision is made within 14 calendar days of getting a complete form.",
+      "Visitors approved for specialized transit at home can ask about access for visits under four weeks a year.",
+      "If a complete form takes more than 14 days to review, you can use the service until there is a decision.",
+      "Para Transpo serves some spots in the Hull area of Gatineau."
+     ]
+    },
+    "steps": [
+     "Download the application form or call Lifemark to ask for a copy.",
+     "Fill out and sign your part and ask a health care professional to do theirs.",
+     "Mail, fax or drop off the form."
+    ],
+    "documents": [
+     "Completed Para Transpo application"
+    ],
+    "tips": [],
+    "phone": "613-218-8417"
+   },
+   "quotes": [
+    {
+     "claim": "amount",
+     "text": "Para Transpo is a shared-ride, book-in-advance, public transit service.",
+     "url": "https://www.octranspo.com/en/para-transpo/"
+    },
+    {
+     "claim": "eligibility",
+     "text": "The service is for eligible customers who can’t use OC Transpo buses and O-Train some or all the time due to a disability.",
+     "url": "https://www.octranspo.com/en/para-transpo/"
+    },
+    {
+     "claim": "note",
+     "text": "They only need specialized transit for a defined period of time.",
+     "url": "https://www.octranspo.com/en/para-transpo/para-registration/"
+    },
+    {
+     "claim": "note",
+     "text": "may also qualify for specialized transit under specific circumstances.",
+     "url": "https://www.octranspo.com/en/para-transpo/para-registration/"
+    },
+    {
+     "claim": "note",
+     "text": "Trips between urban and rural addresses require a higher flat-rate fare.",
+     "url": "https://www.octranspo.com/en/para-transpo/"
+    },
+    {
+     "claim": "detail",
+     "text": "A decision is made within 14 calendar days after a complete application is received.",
+     "url": "https://www.octranspo.com/en/para-transpo/para-registration/"
+    },
+    {
+     "claim": "phone",
+     "text": "613‑218‑8417",
+     "url": "https://www.octranspo.com/en/para-transpo/para-registration/"
+    },
+    {
+     "claim": "visitor time limit",
+     "text": "Visitors who are eligible for specialized transit in their community Who visit Ottawa for less than four weeks per calendar year",
+     "url": "https://www.octranspo.com/en/para-transpo/para-registration/"
+    },
+    {
+     "claim": "temporary access pending decision",
+     "text": "the applicant will be granted temporary eligibility until such time as a decision can be made.",
+     "url": "https://www.octranspo.com/en/para-transpo/para-registration/"
+    },
+    {
+     "claim": "Gatineau service area",
+     "text": "It is available in Ottawa's urban area, with service between urban and rural areas, and to Hull (Gatineau).",
+     "url": "https://www.octranspo.com/en/para-transpo/"
+    }
+   ]
+  },
+  {
+   "id": "ottawa-para-taxi-coupons",
+   "cities": [
+    "Ottawa"
+   ],
+   "province": "ON",
+   "level": "Ottawa",
+   "name": "Taxi Coupon Program (Ottawa)",
+   "category": "Transit",
+   "amount": "$40 in taxi coupons for $18",
+   "summary": "Para Transpo riders can use these coupons to pay for rides with participating Ottawa taxi companies.",
+   "note": "Buy up to 8 books a month. Coupons are for your own use. Taxi drivers do not give change for coupons.",
+   "gate": "route",
+   "eligibility": {
+    "mode": "all",
+    "items": [
+     "You are registered with Para Transpo."
+    ]
+   },
+   "applyText": "Order taxi coupons",
+   "applyUrl": "https://www.octranspo.com/en/para-transpo/taxi-coupons/",
+   "source": "https://www.octranspo.com/en/para-transpo/taxi-coupons/",
+   "detail": {
+    "aboutList": {
+     "lead": "Taxi Coupon Program",
+     "items": [
+      "Friends or family can ride with you at no extra cost if there is room.",
+      "You can order by phone or mail."
+     ]
+    },
+    "steps": [
+     "Order the coupon books and allow two weeks for delivery.",
+     "Book directly with a participating Ottawa taxi company.",
+     "Tell the taxi company you are using coupons."
+    ],
+    "documents": [
+     "Para Transpo registration number for mail orders",
+     "Cheque or money order if ordering by mail"
+    ],
+    "tips": [],
+    "phone": "613-842-3670"
+   },
+   "quotes": [
+    {
+     "claim": "amount",
+     "text": "The cost is $18 for a coupon book worth $40 in taxi fares.",
+     "url": "https://www.octranspo.com/en/para-transpo/taxi-coupons/"
+    },
+    {
+     "claim": "eligibility",
+     "text": "Registered Para Transpo customers are eligible to participate in the Taxi Coupon Program.",
+     "url": "https://www.octranspo.com/en/para-transpo/taxi-coupons/"
+    },
+    {
+     "claim": "note",
+     "text": "An eligible customer can buy up to 8 coupon books each month.",
+     "url": "https://www.octranspo.com/en/para-transpo/taxi-coupons/"
+    },
+    {
+     "claim": "note",
+     "text": "Coupons are for the sole use of the Para Transpo customer who buys them.",
+     "url": "https://www.octranspo.com/en/para-transpo/taxi-coupons/"
+    },
+    {
+     "claim": "note",
+     "text": "The taxi driver will not provide change from coupons",
+     "url": "https://www.octranspo.com/en/para-transpo/taxi-coupons/"
+    },
+    {
+     "claim": "detail",
+     "text": "Friends or family may travel with you at no extra charge, up to the capacity of the vehicle.",
+     "url": "https://www.octranspo.com/en/para-transpo/taxi-coupons/"
+    },
+    {
+     "claim": "steps",
+     "text": "You can order by phone or mail, but please allow two weeks for delivery.",
+     "url": "https://www.octranspo.com/en/para-transpo/taxi-coupons/"
+    },
+    {
+     "claim": "credit card orders",
+     "text": "If you're making payment with Visa, Mastercard or American Express, call 613-842-3670.",
+     "url": "https://www.octranspo.com/en/para-transpo/taxi-coupons/"
+    },
+    {
+     "claim": "mail order payment",
+     "text": "Please send a cheque or money order (no cash)",
+     "url": "https://www.octranspo.com/en/para-transpo/taxi-coupons/"
+    }
+   ],
+   "route": {
+    "short": "Check your Para Transpo registration",
+    "unmet": "You must be registered with Para Transpo to buy taxi coupons."
+   }
+  },
+  {
+   "id": "peel-transhelp",
+   "cities": [
+    "Mississauga",
+    "Brampton",
+    "Caledon"
+   ],
+   "province": "ON",
+   "level": "Region of Peel",
+   "name": "TransHelp (Region of Peel)",
+   "category": "Transit",
+   "amount": "Specialized door-to-door transit in Peel",
+   "summary": "TransHelp offers accessible trips in Brampton, Caledon and Mississauga.",
+   "note": "A health care professional must complete their part within 90 days of submission. You may be asked to attend an assessment.",
+   "gate": "route",
+   "eligibility": {
+    "mode": "all",
+    "items": [
+     "You live in Brampton, Caledon or Mississauga.",
+     "You have a confirmed disability under the Ontario Human Rights Code.",
+     "Your disability stops you from using regular public transit some or all of the time."
+    ]
+   },
+   "applyText": "Apply for TransHelp",
+   "applyUrl": "https://peelregion.ca/services/transhelp-eligibility",
+   "source": "https://peelregion.ca/transhelp/eligibility-categories-application-guidelines/transhelp-eligibility-application-guidelines",
+   "detail": {
+    "aboutList": {
+     "lead": "TransHelp",
+     "items": [
+      "People with temporary or permanent disabilities can apply.",
+      "Service may be approved only for certain conditions.",
+      "Use a Passenger Update if your approval is conditional, or the full form if it is temporary.",
+      "If you are new and use a mobility aid, TransHelp must inspect it before your first ride."
+     ]
+    },
+    "steps": [
+     "Review the eligibility and application guidelines.",
+     "Fill out the form and ask a health care professional to complete their section.",
+     "Submit the full application."
+    ],
+    "documents": [
+     "TransHelp application with health care information"
+    ],
+    "tips": []
+   },
+   "quotes": [
+    {
+     "claim": "amount and eligibility",
+     "text": "Specialized, door-to-door public transit for eligible residents in Brampton, Caledon, and Mississauga.",
+     "url": "https://peelregion.ca/transhelp"
+    },
+    {
+     "claim": "eligibility",
+     "text": "Live with a permanent or temporary disability that's defined by the Ontario Human Rights Code",
+     "url": "https://peelregion.ca/transhelp/eligibility-categories-application-guidelines/transhelp-eligibility-application-guidelines"
+    },
+    {
+     "claim": "eligibility",
+     "text": "that a healthcare professional has confirmed.",
+     "url": "https://peelregion.ca/transhelp/eligibility-categories-application-guidelines/transhelp-eligibility-application-guidelines"
+    },
+    {
+     "claim": "eligibility",
+     "text": "Have a disability that sometimes or always stops you from using conventional public transit",
+     "url": "https://peelregion.ca/transhelp/eligibility-categories-application-guidelines/transhelp-eligibility-application-guidelines"
+    },
+    {
+     "claim": "note",
+     "text": "The healthcare professional section must be completed within 90 days of your application submission.",
+     "url": "https://peelregion.ca/transhelp/eligibility-categories-application-guidelines/transhelp-eligibility-application-guidelines"
+    },
+    {
+     "claim": "note",
+     "text": "We might ask you to attend an in-person or virtual assessment",
+     "url": "https://peelregion.ca/transhelp/eligibility-categories-application-guidelines/transhelp-eligibility-application-guidelines"
+    },
+    {
+     "claim": "detail",
+     "text": "a disability or a barrier is stopping you from using conventional public transit only sometimes or during certain conditions.",
+     "url": "https://peelregion.ca/transhelp/eligibility-categories-application-guidelines/transhelp-eligibility-application-guidelines"
+    },
+    {
+     "claim": "reapplication",
+     "text": "If you are already a conditional TransHelp passenger, you must complete a Passenger Update.",
+     "url": "https://peelregion.ca/transhelp/eligibility-categories-application-guidelines/transhelp-eligibility-application-guidelines"
+    },
+    {
+     "claim": "reapplication",
+     "text": "Are a temporary TransHelp passenger.",
+     "url": "https://peelregion.ca/transhelp/eligibility-categories-application-guidelines/transhelp-eligibility-application-guidelines"
+    },
+    {
+     "claim": "mobility aid inspection",
+     "text": "all new applicants who use a mobility aid must have it inspected by a TransHelp Inspector before they start using TransHelp.",
+     "url": "https://peelregion.ca/transhelp/eligibility-categories-application-guidelines/transhelp-eligibility-application-guidelines"
+    }
+   ],
+   "route": {
+    "short": "Check where you live and your transit needs",
+    "unmet": "You must live in Peel and have a confirmed disability that stops you from using regular transit some or all of the time."
+   }
+  },
+  {
+   "id": "hamilton-darts",
+   "cities": [
+    "Hamilton"
+   ],
+   "province": "ON",
+   "level": "Hamilton",
+   "name": "Accessible Transportation Services (DARTS) (Hamilton)",
+   "category": "Transit",
+   "amount": "Door-to-door shared transit between accessible entrances",
+   "summary": "Hamilton registers eligible riders for accessible trips on DARTS.",
+   "note": "DARTS drivers do not give on-board care or help past an accessible entrance.",
+   "gate": "transitBarrier",
+   "eligibility": {
+    "mode": "all",
+    "items": [
+     "A physical or functional disability stops you from using fixed-route transit."
+    ]
+   },
+   "applyText": "Apply for DARTS",
+   "applyUrl": "https://www.hamilton.ca/home-neighbourhood/hsr/accessible-transit/ats-eligibility-registration",
+   "source": "https://www.hamilton.ca/home-neighbourhood/hsr/accessible-transit/ats-eligibility-registration",
+   "detail": {
+    "aboutList": {
+     "lead": "Accessible Transportation Services (DARTS)",
+     "items": [
+      "One support person may ride free with a registered passenger.",
+      "Register medical certification with ATS before bringing a support person.",
+      "If a complete form takes more than 14 days to review, you can use the service until there is a decision."
+     ]
+    },
+    "steps": [
+     "Print the current ATS form or use the separate form for long-term care residents.",
+     "Complete your part and ask a health care professional to complete theirs.",
+     "Send the form by mail, fax or email."
+    ],
+    "documents": [
+     "Completed ATS form"
+    ],
+    "tips": [],
+    "phone": "905-529-1212"
+   },
+   "quotes": [
+    {
+     "claim": "amount",
+     "text": "The service provides door-to-door transportation from one accessible building entrance to another accessible building entrance.",
+     "url": "https://www.hamilton.ca/home-neighbourhood/hsr/accessible-transit/ats-eligibility-registration"
+    },
+    {
+     "claim": "eligibility",
+     "text": "Accessible Transportation Services (ATS) are intended for persons with physical or functional disabilities who are unable to access fixed-route public transit",
+     "url": "https://www.hamilton.ca/sites/default/files/2022-07/ats-application-form-general.pdf"
+    },
+    {
+     "claim": "note",
+     "text": "they do not provide any on-board care or assist passengers beyond the accessible entrance of their destination.",
+     "url": "https://www.hamilton.ca/home-neighbourhood/hsr/accessible-transit/darts"
+    },
+    {
+     "claim": "detail",
+     "text": "One (1) support person may travel on DARTS vehicles for free with a registered passenger. Medical certification for a support person must be registered in advance with ATS.",
+     "url": "https://www.hamilton.ca/home-neighbourhood/hsr/accessible-transit/darts"
+    },
+    {
+     "claim": "phone",
+     "text": "905-529-1212",
+     "url": "https://www.hamilton.ca/home-neighbourhood/hsr/accessible-transit/ats-eligibility-registration"
+    },
+    {
+     "claim": "temporary access pending decision",
+     "text": "you shall be considered to have temporary eligibility for specialized transportation services until a decision on your eligibility is made",
+     "url": "https://www.hamilton.ca/home-neighbourhood/hsr/accessible-transit/ats-eligibility-registration"
+    },
+    {
+     "claim": "long-term care form",
+     "text": "ATS Application Form - Residents of Long-Term Care",
+     "url": "https://www.hamilton.ca/home-neighbourhood/hsr/accessible-transit/ats-eligibility-registration"
+    }
+   ]
+  },
+  {
+   "id": "london-specialized-transit",
+   "cities": [
+    "London"
+   ],
+   "province": "ON",
+   "level": "London",
+   "name": "Specialized Transit (London)",
+   "category": "Transit",
+   "amount": "Shared door-to-door transit",
+   "summary": "London Transit offers door-to-door trips if a disability keeps you from using regular transit on a regular basis.",
+   "note": "You need your registration number each time you book. A support person rides free with confirmed eligibility.",
+   "gate": "route",
+   "eligibility": {
+    "mode": "all",
+    "items": [
+     "You live in London.",
+     "A disability keeps you from using regular London Transit on a regular basis."
+    ]
+   },
+   "applyText": "Apply for Specialized Transit",
+   "applyUrl": "https://www.londontransit.ca/our-services/specialized-transit/",
+   "source": "https://www.londontransit.ca/our-services/specialized-transit/",
+   "detail": {
+    "aboutList": {
+     "lead": "Specialized Transit",
+     "items": [
+      "You may share your ride with other passengers.",
+      "Companions can ride if space is available and pay the same fare as you."
+     ]
+    },
+    "steps": [
+     "Get the application form.",
+     "Fill out sections A to C and ask a health care professional to fill out section D.",
+     "Mail or drop off the completed form."
+    ],
+    "documents": [
+     "Specialized transit application"
+    ],
+    "tips": [],
+    "phone": "519-451-1347"
+   },
+   "quotes": [
+    {
+     "claim": "amount and eligibility",
+     "text": "London Transit’s specialized transit service is a shared ride, door-to-door service designed to meet the needs of the citizens of London who have a disability that prevents them, on a regular basis, from being able to use London’s conventional transit service.",
+     "url": "https://www.londontransit.ca/our-services/specialized-transit/"
+    },
+    {
+     "claim": "note",
+     "text": "Your registration number will be required each time you book a trip.",
+     "url": "https://www.londontransit.ca/our-services/specialized-transit/"
+    },
+    {
+     "claim": "note",
+     "text": "A support person can travel for free with confirmed eligibility.",
+     "url": "https://www.londontransit.ca/our-services/specialized-transit/"
+    },
+    {
+     "claim": "detail",
+     "text": "Companion(s) may come with you provided there is enough space available at the time of booking.",
+     "url": "https://www.londontransit.ca/our-services/specialized-transit/"
+    },
+    {
+     "claim": "detail",
+     "text": "All companions must each pay the same one way fare as the customer.",
+     "url": "https://www.londontransit.ca/our-services/specialized-transit/"
+    },
+    {
+     "claim": "phone",
+     "text": "519-451-1347",
+     "url": "https://www.londontransit.ca/our-services/specialized-transit/"
+    }
+   ],
+   "route": {
+    "short": "Check where you live and your transit needs",
+    "unmet": "You must live in London and have a disability that keeps you from using regular transit on a regular basis."
+   }
+  },
+  {
+   "id": "york-mor-paratransit",
+   "cities": [
+    "Markham",
+    "Vaughan",
+    "Richmond Hill",
+    "Newmarket",
+    "Aurora",
+    "East Gwillimbury",
+    "Georgina",
+    "King",
+    "Whitchurch-Stouffville"
+   ],
+   "province": "ON",
+   "level": "York Region",
+   "name": "Mobility On-Request Paratransit (York Region)",
+   "category": "Transit",
+   "amount": "Shared accessible trips, including door-to-door service",
+   "summary": "York Region offers accessible rides for people who face certain barriers to using regular transit.",
+   "note": "Some trips use regular or on-request transit for part or all of the trip. Visitors with proof of eligibility can use a separate process.",
+   "gate": "route",
+   "eligibility": {
+    "mode": "any",
+    "items": [
+     "You have a cognitive disability that affects your ability to use regular transit.",
+     "You cannot walk 175 metres.",
+     "You are legally blind or have a visual impairment that may stop you using regular transit."
+    ]
+   },
+   "applyText": "Apply for paratransit",
+   "applyUrl": "https://www.yrt.ca/schedules-routes-and-services/morparatransit-mor-paratransit/mobility-on-request-paratransit-registration-and-eligibility/",
+   "source": "https://www.yrt.ca/schedules-routes-and-services/morparatransit-mor-paratransit/mobility-on-request-paratransit-registration-and-eligibility/",
+   "detail": {
+    "aboutList": {
+     "lead": "Mobility On-Request Paratransit",
+     "items": [
+      "There is no registration fee.",
+      "A required support person rides free and must come on every trip.",
+      "Riders under 18 need a support person unless York Region makes an exception.",
+      "Children 12 or younger cannot travel alone.",
+      "Send the health care section within three months of the date the professional fills it out."
+     ]
+    },
+    "steps": [
+     "Get the application package or call for a paper copy.",
+     "Complete and submit the package.",
+     "Watch for a decision by phone or mail."
+    ],
+    "documents": [
+     "Mobility On-Request Paratransit application package"
+    ],
+    "tips": [],
+    "phone": "1-888-762-2950"
+   },
+   "quotes": [
+    {
+     "claim": "amount",
+     "text": "York Region's door-to-door, shared ride, accessible public transit service for people with disabilities.",
+     "url": "https://www.yrt.ca/schedules-routes-and-services/morparatransit-mor-paratransit/"
+    },
+    {
+     "claim": "eligibility",
+     "text": "Applicants must have at least ONE of the following physical or functional limitations:",
+     "url": "https://www.yrt.ca/schedules-routes-and-services/morparatransit-mor-paratransit/mobility-on-request-paratransit-registration-and-eligibility/"
+    },
+    {
+     "claim": "eligibility",
+     "text": "Applicants with cognitive disabilities which impact their functional or physical ability to use conventional transit",
+     "url": "https://www.yrt.ca/schedules-routes-and-services/morparatransit-mor-paratransit/mobility-on-request-paratransit-registration-and-eligibility/"
+    },
+    {
+     "claim": "eligibility",
+     "text": "Applicants are unable to walk a distance of 175 metres/575 feet.",
+     "url": "https://www.yrt.ca/schedules-routes-and-services/morparatransit-mor-paratransit/mobility-on-request-paratransit-registration-and-eligibility/"
+    },
+    {
+     "claim": "eligibility",
+     "text": "Applicants who are legally blind or have a visual impairment which may prevent them from using conventional transit.",
+     "url": "https://www.yrt.ca/schedules-routes-and-services/morparatransit-mor-paratransit/mobility-on-request-paratransit-registration-and-eligibility/"
+    },
+    {
+     "claim": "note",
+     "text": "will incorporate YRT’s Family of Services for all or part of their trip.",
+     "url": "https://www.yrt.ca/schedules-routes-and-services/morparatransit-mor-paratransit/mobility-on-request-paratransit-registration-and-eligibility/"
+    },
+    {
+     "claim": "note",
+     "text": "A visitor in York Region is determined by proof of eligibility for specialized transportation services in the jurisdiction in which they reside",
+     "url": "https://www.yrt.ca/schedules-routes-and-services/morparatransit-mor-paratransit/mobility-on-request-paratransit-registration-and-eligibility/"
+    },
+    {
+     "claim": "detail",
+     "text": "There is no registration fee.",
+     "url": "https://www.yrt.ca/schedules-routes-and-services/morparatransit-mor-paratransit/mobility-on-request-paratransit-registration-and-eligibility/"
+    },
+    {
+     "claim": "detail",
+     "text": "If you require a Mandatory Support Person, this person must accompany you on all of your trips. Mandatory Support Persons ride free-of-charge.",
+     "url": "https://www.yrt.ca/schedules-routes-and-services/morparatransit-mor-paratransit/mobility-on-request-paratransit-registration-and-eligibility/"
+    },
+    {
+     "claim": "phone",
+     "text": "1-888-762-2950",
+     "url": "https://www.yrt.ca/schedules-routes-and-services/morparatransit-mor-paratransit/mobility-on-request-paratransit-registration-and-eligibility/"
+    },
+    {
+     "claim": "age rule",
+     "text": "All customers under the age of 18 must travel with a Mandatory Support Person unless determined otherwise, on a case-by-case basis",
+     "url": "https://www.yrt.ca/schedules-routes-and-services/morparatransit-mor-paratransit/mobility-on-request-paratransit-registration-and-eligibility/"
+    },
+    {
+     "claim": "age rule",
+     "text": "children 12 years of age or younger are not permitted to travel alone on Mobility On-Request Paratransit",
+     "url": "https://www.yrt.ca/schedules-routes-and-services/morparatransit-mor-paratransit/mobility-on-request-paratransit-registration-and-eligibility/"
+    },
+    {
+     "claim": "health care form timing",
+     "text": "within three months of application receipt.",
+     "url": "https://www.yrt.ca/media/lh4cwcly/mobility-on-request-paratransit-application-package.pdf"
+    }
+   ],
+   "route": {
+    "short": "Check which transit barriers apply to you",
+    "unmet": "York Region checks if you have a listed cognitive, physical or vision barrier."
+   }
+  },
+  {
+   "id": "york-transit-assistance",
+   "cities": [
+    "Markham",
+    "Vaughan",
+    "Richmond Hill",
+    "Newmarket",
+    "Aurora",
+    "East Gwillimbury",
+    "Georgina",
+    "King",
+    "Whitchurch-Stouffville"
+   ],
+   "province": "ON",
+   "level": "York Region",
+   "name": "Transit Assistance Program (York Region)",
+   "category": "Transit",
+   "amount": "50% off single adult YRT fares with PRESTO",
+   "summary": "Riders in the program pay half price. After 40 trips in a calendar month, the rest of that month is free.",
+   "note": "The 2027 program has limited spots and runs through December 31, 2027. Reapply each year. You may share your card with household members, but not on the same trip.",
+   "gate": "route",
+   "eligibility": {
+    "mode": "all",
+    "items": [
+     "You live in York Region and are 18 to 64 years old.",
+     "You do not get transit assistance through Ontario Works or ODSP.",
+     "Your household meets the 2027 income limit, such as $41,224 for one person or $58,299 for two."
+    ]
+   },
+   "applyText": "Call to apply",
+   "applyUrl": "https://www.yrt.ca/fares/fare-assistance-and-discounts/transit-assistance-program/",
+   "source": "https://www.yrt.ca/fares/fare-assistance-and-discounts/transit-assistance-program/",
+   "detail": {
+    "aboutList": {
+     "lead": "Transit Assistance Program",
+     "items": [
+      "The fare includes a two-hour transfer window.",
+      "The program uses a PRESTO card for single rides.",
+      "Couples living together and parents or guardians with children under 18 apply as a family."
+     ]
+    },
+    "steps": [
+     "Check the income table for your household size.",
+     "Call York Region to apply for the 2027 program.",
+     "Send the documents the region asks for."
+    ],
+    "documents": [
+     "2025 Notice of Assessment",
+     "Proof of current York Region residence"
+    ],
+    "tips": [],
+    "phone": "1-877-464-9675 ext. 75581"
+   },
+   "quotes": [
+    {
+     "claim": "amount",
+     "text": "Eligible TAP participants can receive a 50% discount on single ride York Region Transit (YRT) adult fare using a PRESTO card",
+     "url": "https://www.yrt.ca/fares/fare-assistance-and-discounts/transit-assistance-program/"
+    },
+    {
+     "claim": "amount",
+     "text": "After 40 trips, rides are free for unlimited travel for the remainder of the calendar month.",
+     "url": "https://www.yrt.ca/fares/fare-assistance-and-discounts/transit-assistance-program/"
+    },
+    {
+     "claim": "eligibility",
+     "text": "York Region residents between the ages of 18 to 64 years old",
+     "url": "https://www.yrt.ca/fares/fare-assistance-and-discounts/transit-assistance-program/"
+    },
+    {
+     "claim": "eligibility",
+     "text": "Currently not receiving transit assistance through Ontario Works or the Ontario Disability Support Program",
+     "url": "https://www.yrt.ca/fares/fare-assistance-and-discounts/transit-assistance-program/"
+    },
+    {
+     "claim": "eligibility",
+     "text": "Have income at or below the limits listed below:",
+     "url": "https://www.yrt.ca/fares/fare-assistance-and-discounts/transit-assistance-program/"
+    },
+    {
+     "claim": "note",
+     "text": "Participants must reapply for TAP every year to keep using the program.",
+     "url": "https://www.yrt.ca/fares/fare-assistance-and-discounts/transit-assistance-program/"
+    },
+    {
+     "claim": "note",
+     "text": "TAP PRESTO cards may be shared with other members in your household, but cannot be used while travelling at the same time.",
+     "url": "https://www.yrt.ca/fares/fare-assistance-and-discounts/transit-assistance-program/"
+    },
+    {
+     "claim": "detail",
+     "text": "This includes a two-hour transfer window.",
+     "url": "https://www.yrt.ca/fares/fare-assistance-and-discounts/transit-assistance-program/"
+    },
+    {
+     "claim": "phone",
+     "text": "1-877-464-9675 ext. 75581",
+     "url": "https://www.yrt.ca/fares/fare-assistance-and-discounts/transit-assistance-program/"
+    },
+    {
+     "claim": "2027 end date and spots",
+     "text": "There are a limited number of spots available. The program will run until December 31, 2027.",
+     "url": "https://www.yrt.ca/fares/fare-assistance-and-discounts/transit-assistance-program/"
+    },
+    {
+     "claim": "2027 income limits",
+     "text": "$41,224",
+     "url": "https://www.yrt.ca/fares/fare-assistance-and-discounts/transit-assistance-program/"
+    },
+    {
+     "claim": "2027 income limits",
+     "text": "$58,299",
+     "url": "https://www.yrt.ca/fares/fare-assistance-and-discounts/transit-assistance-program/"
+    },
+    {
+     "claim": "family applications",
+     "text": "Couples residing together must apply as a family. Couples or single persons who are the parent or guardian of children under the age of 18 would apply as a family.",
+     "url": "https://www.yrt.ca/fares/fare-assistance-and-discounts/transit-assistance-program/"
+    }
+   ],
+   "route": {
+    "short": "Check your age, income and transit benefits",
+    "unmet": "You must live in York Region, be 18 to 64, meet its income limit and not get transit help through OW or ODSP."
+   }
+  },
+  {
+   "id": "kingston-access-bus",
+   "cities": [
+    "Kingston"
+   ],
+   "province": "ON",
+   "level": "Kingston",
+   "name": "Kingston Access Bus (Kingston)",
+   "category": "Transit",
+   "amount": "Door-to-door accessible trips",
+   "summary": "Kingston Access Bus offers trips if a disability keeps you from using regular transit.",
+   "note": "Some riders only have access at certain times, such as in winter.",
+   "gate": "route",
+   "eligibility": {
+    "mode": "all",
+    "items": [
+     "You live in or are visiting Kingston.",
+     "You have a disability under the AODA that prevents you from using regular transit."
+    ]
+   },
+   "applyText": "Apply for service",
+   "applyUrl": "https://www.kingstonaccessbus.net/registration",
+   "source": "https://www.kingstontransit.ca/accessibility/",
+   "detail": {
+    "aboutList": {
+     "lead": "Kingston Access Bus",
+     "items": [
+      "Applications are reviewed one at a time.",
+      "The application asks how your disability affects your use of regular transit.",
+      "Kingston may cancel your registration after three years without a trip, so you may need to apply again.",
+      "Send Part B within three months of the date your health care provider fills it out.",
+      "After a denied appeal, wait six months to apply again unless you can show a major change."
+     ]
+    },
+    "steps": [
+     "Get the application package.",
+     "Fill out Part A and have your health care professional complete Part B.",
+     "Submit both completed parts."
+    ],
+    "documents": [
+     "Application form, Parts A and B"
+    ],
+    "tips": []
+   },
+   "quotes": [
+    {
+     "claim": "amount",
+     "text": "Kingston Access Bus offers door-to-door transportation for eligible persons.",
+     "url": "https://www.kingstontransit.ca/accessibility/"
+    },
+    {
+     "claim": "eligibility",
+     "text": "Live in or be visiting the City of Kingston",
+     "url": "https://www.kingstontransit.ca/accessibility/"
+    },
+    {
+     "claim": "eligibility",
+     "text": "Have a disability as per the Accessibility for Ontarians with Disabilities Act that prevents you from using traditional transit services.",
+     "url": "https://www.kingstontransit.ca/accessibility/"
+    },
+    {
+     "claim": "note",
+     "text": "Some applicants may only be eligible for service during certain periods of the year (e.g. during winter periods).",
+     "url": "https://www.kingstonaccessbus.net/registration"
+    },
+    {
+     "claim": "detail",
+     "text": "The organization reviews applications on a case-by-case basis.",
+     "url": "https://www.kingstontransit.ca/accessibility/"
+    },
+    {
+     "claim": "steps",
+     "text": "Only applications with both Parts A & B fully completed will be considered for approval",
+     "url": "https://www.kingstonaccessbus.net/registration"
+    },
+    {
+     "claim": "reapplication",
+     "text": "Once registered, passengers who are inactive (i.e. do not use the service) for 3 years may have their registration cancelled and be required to reapply.",
+     "url": "https://d9574402-17d1-48e3-90b9-0965de6dd441.filesusr.com/ugd/468274_28e7f3f827bf4640b23604924c969131.pdf"
+    },
+    {
+     "claim": "application deadline",
+     "text": "Part B must be received by Kingston Access Services within 3 months of the date the healthcare professional completes the form.",
+     "url": "https://d9574402-17d1-48e3-90b9-0965de6dd441.filesusr.com/ugd/468274_28e7f3f827bf4640b23604924c969131.pdf"
+    },
+    {
+     "claim": "reapplication",
+     "text": "No subsequent application may be filed until 6 months after the date of the final appeal decision, unless evidence of material change in circumstances is provided with a new application.",
+     "url": "https://d9574402-17d1-48e3-90b9-0965de6dd441.filesusr.com/ugd/468274_28e7f3f827bf4640b23604924c969131.pdf"
+    }
+   ],
+   "route": {
+    "short": "Check your location and transit needs",
+    "unmet": "You must live in or visit Kingston and have a disability under the AODA that prevents use of regular transit."
+   }
+  },
+  {
+   "id": "oakville-care-a-van",
+   "cities": [
+    "Oakville"
+   ],
+   "province": "ON",
+   "level": "Oakville",
+   "name": "care-A-van (Oakville)",
+   "category": "Transit",
+   "amount": "Door-to-door specialized transit",
+   "summary": "Oakville Transit offers accessible trips for people who cannot use regular transit because of a disability.",
+   "note": "Book before you travel. For same-day trips, book at least 30 minutes before pickup.",
+   "gate": "transitBarrier",
+   "eligibility": {
+    "mode": "all",
+    "items": [
+     "A disability prevents you from using regular transit."
+    ]
+   },
+   "applyText": "Apply for service",
+   "applyUrl": "https://www.oakvilletransit.ca/accessibility/care-a-van/",
+   "source": "https://www.oakvilletransit.ca/accessibility/care-a-van/",
+   "detail": {
+    "aboutList": {
+     "lead": "care-A-van",
+     "items": [
+      "A medical practitioner must certify your form.",
+      "The same application can be used for Burlington and Milton specialized transit.",
+      "After a denied appeal, wait 12 months to apply again unless you can show a major change."
+     ]
+    },
+    "steps": [
+     "Get the Specialized Transit Application Form.",
+     "Ask a medical practitioner to certify your application.",
+     "Send the completed form to the application office."
+    ],
+    "documents": [
+     "Specialized Transit Application Form"
+    ],
+    "tips": []
+   },
+   "quotes": [
+    {
+     "claim": "amount",
+     "text": "A door-to-door specialized transit service for persons with disabilities.",
+     "url": "https://www.oakvilletransit.ca/accessibility/care-a-van/"
+    },
+    {
+     "claim": "eligibility",
+     "text": "Anyone who is unable to use conventional transit due to their disability is eligible to apply for care-A-van service.",
+     "url": "https://www.oakvilletransit.ca/accessibility/care-a-van/"
+    },
+    {
+     "claim": "note",
+     "text": "Care-A-van will not transport customers who are not pre-booked for a trip.",
+     "url": "https://www.oakvilletransit.ca/accessibility/care-a-van/"
+    },
+    {
+     "claim": "note",
+     "text": "Same-day bookings must be made at least 30 minutes before your desired pick-up time.",
+     "url": "https://www.oakvilletransit.ca/accessibility/care-a-van/"
+    },
+    {
+     "claim": "detail",
+     "text": "Applications for specialized transit service must be certified by a medical practitioner",
+     "url": "https://www.oakvilletransit.ca/accessibility/care-a-van/"
+    },
+    {
+     "claim": "detail",
+     "text": "There is one joint application form for Oakville care-A-van, Burlington Transit and Milton access+.",
+     "url": "https://www.oakvilletransit.ca/accessibility/care-a-van/"
+    },
+    {
+     "claim": "reapplication",
+     "text": "If your appeal is denied, you must wait 12 months before re-applying for service unless there is a significant and documented change in your ability to use public transit.",
+     "url": "https://www.oakvilletransit.ca/accessibility/care-a-van/"
+    }
+   ]
+  },
+  {
+   "id": "burlington-specialized-transit",
+   "cities": [
+    "Burlington"
+   ],
+   "province": "ON",
+   "level": "Burlington",
+   "name": "Specialized Transit (Burlington)",
+   "category": "Transit",
+   "amount": "Book-ahead, door-to-door trips in Burlington",
+   "summary": "Burlington Transit offers door-to-door rides to people who cannot use a regular bus.",
+   "note": "You may need an in-person assessment. Temporary approval has a fixed end date.",
+   "gate": "transitBarrier",
+   "eligibility": {
+    "mode": "all",
+    "items": [
+     "You cannot use regular buses because of a temporary condition or a disability."
+    ]
+   },
+   "applyText": "Apply for service",
+   "applyUrl": "https://www.burlington.ca/transit/specialized-transit/",
+   "source": "https://www.burlington.ca/transit/specialized-transit/",
+   "detail": {
+    "aboutList": {
+     "lead": "Specialized Transit",
+     "items": [
+      "The same form can be used for Burlington, Oakville and Milton.",
+      "A health care professional must complete and sign their part.",
+      "Burlington can approve all trips, only some trips or trips for a set time."
+     ]
+    },
+    "steps": [
+     "Download the form or pick up a copy at Burlington GO Station.",
+     "Complete the form with your health care professional.",
+     "Send it to the central application office."
+    ],
+    "documents": [
+     "Specialized Transit application"
+    ],
+    "tips": []
+   },
+   "quotes": [
+    {
+     "claim": "amount",
+     "text": "It provides a safe door to door service so you can travel to any location in Burlington",
+     "url": "https://www.burlington.ca/transit/specialized-transit/"
+    },
+    {
+     "claim": "eligibility",
+     "text": "Burlington Transit offers book-in-advance service for customers who cannot use a conventional bus.",
+     "url": "https://www.burlington.ca/transit/specialized-transit/"
+    },
+    {
+     "claim": "eligibility",
+     "text": "Temporary - You are a person with a temporary condition that prevents you from using conventional transit.",
+     "url": "https://www.burlington.ca/transit/specialized-transit/"
+    },
+    {
+     "claim": "note",
+     "text": "Temporary eligibility has a fixed end date.",
+     "url": "https://www.burlington.ca/transit/specialized-transit/"
+    },
+    {
+     "claim": "note",
+     "text": "you may need to have an in-person assessment.",
+     "url": "https://www.burlington.ca/transit/specialized-transit/"
+    },
+    {
+     "claim": "detail",
+     "text": "Complete the Specialized Transit application to apply for specialized transit in Burlington, Milton and Oakville.",
+     "url": "https://www.burlington.ca/transit/specialized-transit/"
+    },
+    {
+     "claim": "detail",
+     "text": "Sections of the form must be completed and signed by your doctor or a health care professional.",
+     "url": "https://www.burlington.ca/transit/specialized-transit/"
+    },
+    {
+     "claim": "conditional eligibility",
+     "text": "Conditional - You are a person with a condition where environmental/physical barriers limit your ability to consistently use conventional transit.",
+     "url": "https://www.burlington.ca/transit/specialized-transit/"
+    }
+   ]
+  },
+  {
+   "id": "milton-access-plus",
+   "cities": [
+    "Milton"
+   ],
+   "province": "ON",
+   "level": "Milton",
+   "name": "Milton access+ (Milton)",
+   "category": "Transit",
+   "amount": "Shared door-to-door accessible trips",
+   "summary": "Milton access+ is for riders whose disability affects their ability to use regular transit.",
+   "note": "Visitors registered for specialized transit elsewhere may get service for up to three weeks with proof.",
+   "gate": "transitBarrier",
+   "eligibility": {
+    "mode": "all",
+    "items": [
+     "A disability prevents you from using regular public transit consistently."
+    ]
+   },
+   "applyText": "Apply for service",
+   "applyUrl": "https://www.milton.ca/parking-transportation/transit/schedules/milton-accessplus/",
+   "source": "https://www.milton.ca/parking-transportation/transit/schedules/milton-accessplus/",
+   "detail": {
+    "aboutList": {
+     "lead": "Milton access+",
+     "items": [
+      "You and your health care professional must sign the form.",
+      "The town reviews completed applications within 14 days of receipt.",
+      "After a denied appeal, wait 12 months to apply again unless your disability changes a lot."
+     ]
+    },
+    "steps": [
+     "Review the pre-application information.",
+     "Fill in the form and have your health care professional sign it.",
+     "Submit it by email, fax or mail."
+    ],
+    "documents": [
+     "Milton access+ application form"
+    ],
+    "tips": []
+   },
+   "quotes": [
+    {
+     "claim": "amount",
+     "text": "Milton access+ is a door-to-door shared ride accessible transit service for persons with disabilities.",
+     "url": "https://www.milton.ca/parking-transportation/transit/schedules/milton-accessplus/"
+    },
+    {
+     "claim": "eligibility",
+     "text": "Eligibility for Milton access+ is determined based on your ability to consistently use conventional transit services because of a disability.",
+     "url": "https://www.milton.ca/parking-transportation/transit/schedules/milton-accessplus/"
+    },
+    {
+     "claim": "note",
+     "text": "Visitors to Milton who are currently registered with a specialized transit service in their home municipality may be eligible to use Milton access+ for up to three weeks.",
+     "url": "https://www.milton.ca/parking-transportation/transit/schedules/milton-accessplus/"
+    },
+    {
+     "claim": "note",
+     "text": "Visitors must provide proof of eligibility and required information before travel arrangements can be made.",
+     "url": "https://www.milton.ca/parking-transportation/transit/schedules/milton-accessplus/"
+    },
+    {
+     "claim": "detail",
+     "text": "Your application must be signed by you and your health care professional.",
+     "url": "https://www.milton.ca/parking-transportation/transit/schedules/milton-accessplus/"
+    },
+    {
+     "claim": "detail",
+     "text": "We will review your completed application within 14 days of receipt.",
+     "url": "https://www.milton.ca/parking-transportation/transit/schedules/milton-accessplus/"
+    },
+    {
+     "claim": "reapplication",
+     "text": "If your appeal is denied, you must wait 12 months before reapplying for Milton access+ services unless there is a significant change to your disability.",
+     "url": "https://www.milton.ca/parking-transportation/transit/schedules/milton-accessplus/"
+    }
+   ]
+  },
+  {
+   "id": "niagara-specialized-transit",
+   "cities": [
+    "St. Catharines",
+    "Niagara Falls",
+    "Welland",
+    "Fort Erie",
+    "Grimsby",
+    "Lincoln",
+    "Niagara-on-the-Lake",
+    "Pelham",
+    "Port Colborne",
+    "Thorold",
+    "Wainfleet",
+    "West Lincoln"
+   ],
+   "province": "ON",
+   "level": "Niagara Region",
+   "name": "Specialized Transit (Niagara Region)",
+   "category": "Transit",
+   "amount": "$3.50 per trip for shared door-to-door rides across Niagara",
+   "summary": "Niagara Transit Plus offers accessible rides to people who cannot take regular buses because of a disability.",
+   "note": "If approved with a support person requirement, bring them on every trip. Accounts close after 24 months of no use.",
+   "gate": "route",
+   "eligibility": {
+    "mode": "all",
+    "items": [
+     "You live in Niagara Region.",
+     "A disability prevents you from using regular buses."
+    ]
+   },
+   "applyText": "Apply for service",
+   "applyUrl": "https://niagaratransit.ca/specialized/",
+   "source": "https://niagaratransit.ca/specialized/",
+   "detail": {
+    "aboutList": {
+     "lead": "Specialized Transit",
+     "items": [
+      "The service operates across all 12 Niagara municipalities.",
+      "Your diagnosis alone does not decide eligibility."
+     ]
+    },
+    "steps": [
+     "Fill out Part 1 online or on paper.",
+     "Have a health care professional fill in Part 2.",
+     "Submit both parts."
+    ],
+    "documents": [
+     "Specialized Transit application, Parts 1 and 2"
+    ],
+    "tips": []
+   },
+   "quotes": [
+    {
+     "claim": "amount and eligibility",
+     "text": "Specialized Transit is part of Niagara Transit Plus. It’s for Niagara residents whose disability prevents them from using regular buses. You apply once, and after you’re approved, you book shared, door-to-door trips anywhere in the region.",
+     "url": "https://niagaratransit.ca/specialized/"
+    },
+    {
+     "claim": "note",
+     "text": "If your approval says you need a support person, they come on every trip.",
+     "url": "https://niagaratransit.ca/specialized/"
+    },
+    {
+     "claim": "note",
+     "text": "Accounts that aren’t used for 24 months are closed.",
+     "url": "https://niagaratransit.ca/specialized/"
+    },
+    {
+     "claim": "detail",
+     "text": "Door-to-door trips between any of Niagara’s 12 municipalities.",
+     "url": "https://niagaratransit.ca/specialized/"
+    },
+    {
+     "claim": "detail",
+     "text": "A doctor’s diagnosis alone doesn’t decide eligibility.",
+     "url": "https://niagaratransit.ca/specialized/"
+    },
+    {
+     "claim": "steps",
+     "text": "The application has two parts: one for you and one for a health care professional.",
+     "url": "https://niagaratransit.ca/specialized/"
+    },
+    {
+     "claim": "current fare",
+     "text": "$3.50per trip",
+     "url": "https://niagaratransit.ca/specialized/"
+    }
+   ],
+   "route": {
+    "short": "Check where you live and your transit needs",
+    "unmet": "You must live in Niagara Region and have a disability that prevents you from using regular buses."
+   }
+  },
+  {
+   "id": "peterborough-accessible-van",
+   "cities": [
+    "Peterborough"
+   ],
+   "province": "ON",
+   "level": "Peterborough",
+   "name": "Accessible Van Service (Peterborough)",
+   "category": "Transit",
+   "amount": "Door-to-door rides by reservation",
+   "summary": "Peterborough Transit offers van trips if a mobility impairment stops you from using the regular bus.",
+   "note": "Register before booking. Devices can be up to 36 by 48 inches. The lift holds up to 700 pounds with the rider and device.",
+   "gate": "route",
+   "eligibility": {
+    "mode": "all",
+    "items": [
+     "You live in Peterborough, or you are a visitor asking about temporary access.",
+     "A mobility impairment prevents you from using regular buses."
+    ]
+   },
+   "applyText": "Apply for service",
+   "applyUrl": "https://www.peterborough.ca/living-in-peterborough/transit/accessible-van-service/",
+   "source": "https://www.peterborough.ca/living-in-peterborough/transit/accessible-van-service/",
+   "detail": {
+    "aboutList": {
+     "lead": "Accessible Van Service",
+     "items": [
+      "Make a reservation for each trip.",
+      "You and your health care professional must sign the form."
+     ]
+    },
+    "steps": [
+     "Download the form or call Peterborough Transit for a paper copy.",
+     "Fill in the form with your health care professional.",
+     "Submit it and wait for approval before booking."
+    ],
+    "documents": [
+     "Accessible Van Service application"
+    ],
+    "tips": [],
+    "phone": "705-745-5801"
+   },
+   "quotes": [
+    {
+     "claim": "eligibility",
+     "text": "You can qualify to take the Peterborough Transit's Accessible Van Service if you cannot take the regular buses due to a mobility impairment.",
+     "url": "https://www.peterborough.ca/living-in-peterborough/transit/accessible-van-service/"
+    },
+    {
+     "claim": "amount",
+     "text": "The service is provided door to door and all trips are made by making a reservation.",
+     "url": "https://www.peterborough.ca/living-in-peterborough/transit/accessible-van-service/"
+    },
+    {
+     "claim": "note",
+     "text": "You must be registered as an Accessible Van Service user before making a reservation for a ride.",
+     "url": "https://www.peterborough.ca/living-in-peterborough/transit/accessible-van-service/"
+    },
+    {
+     "claim": "detail",
+     "text": "The application must be filled out and signed by you and your health care professional.",
+     "url": "https://www.peterborough.ca/living-in-peterborough/transit/accessible-van-service/"
+    },
+    {
+     "claim": "phone",
+     "text": "705-745-5801",
+     "url": "https://www.peterborough.ca/living-in-peterborough/transit/accessible-van-service/"
+    },
+    {
+     "claim": "note",
+     "text": "Our buses can accommodate wheelchairs and scooters that don't exceed 36” (90 cm) x 48” (120 cm).",
+     "url": "https://www.peterborough.ca/living-in-peterborough/transit/accessible-van-service/"
+    },
+    {
+     "claim": "note",
+     "text": "Our Accessible Van Service lifts can accommodate a maximum combined weight of 700 pounds (317 kg).",
+     "url": "https://www.peterborough.ca/living-in-peterborough/transit/accessible-van-service/"
+    },
+    {
+     "claim": "paper copy",
+     "text": "If you require a print copy, please contact Peterborough Transit.",
+     "url": "https://www.peterborough.ca/living-in-peterborough/transit/accessible-van-service/"
+    },
+    {
+     "claim": "residency",
+     "text": "Eligibility is restricted to residents of the City of Peterborough and is considered on a case-by-case basis.",
+     "url": "https://www.peterborough.ca/media/abzhkxti/0030-p03-f2-handivan-eligibility-2018-03-19-final.pdf"
+    },
+    {
+     "claim": "visitor access",
+     "text": "Visitors can qualify for a Temporary term.",
+     "url": "https://www.peterborough.ca/media/abzhkxti/0030-p03-f2-handivan-eligibility-2018-03-19-final.pdf"
+    }
+   ],
+   "route": {
+    "short": "Check your location and transit needs",
+    "unmet": "Check with Peterborough Transit if a mobility impairment prevents you from using regular buses."
+   }
+  },
+  {
+   "id": "belleville-mobility-bus",
+   "cities": [
+    "Belleville"
+   ],
+   "province": "ON",
+   "level": "Belleville",
+   "name": "Mobility Bus (Belleville)",
+   "category": "Transit",
+   "amount": "Shared door-to-door transit in Belleville",
+   "summary": "The Mobility Bus offers bookable rides to residents who face disability-related barriers to using regular transit.",
+   "note": "Register and have a valid Mobility Identification Card before booking.",
+   "gate": "route",
+   "eligibility": {
+    "mode": "all",
+    "items": [
+     "You live in Belleville, in Ward 1 or 2.",
+     "A disability stops you from using regular transit on some or all trips."
+    ]
+   },
+   "applyText": "Apply for service",
+   "applyUrl": "https://www.belleville.ca/walk-ride-and-drive/transit/mobility-bus/",
+   "source": "https://www.belleville.ca/walk-ride-and-drive/transit/mobility-bus/",
+   "detail": {
+    "aboutList": {
+     "lead": "Mobility Bus",
+     "items": [
+      "There is no fee to apply.",
+      "You may share your ride with other passengers.",
+      "Visitors can ask about access using proof from their home service or Belleville’s own rules."
+     ]
+    },
+    "steps": [
+     "Get an application online or on paper.",
+     "Have a health care professional sign your form.",
+     "Submit the form online, by mail or in person."
+    ],
+    "documents": [
+     "Mobility Bus application with medical section"
+    ],
+    "tips": [],
+    "phone": "613-962-1925 option 2"
+   },
+   "quotes": [
+    {
+     "claim": "amount",
+     "text": "Belleville Transit offers an on-demand door-to-door service called the Mobility Bus.",
+     "url": "https://www.belleville.ca/walk-ride-and-drive/transit/mobility-bus/"
+    },
+    {
+     "claim": "eligibility",
+     "text": "You are eligible to use the Mobility Bus if you are a resident of the City of Belleville (Ward 1 or 2) and are a person with a disability who experiences challenges in using our fixed route transit system.",
+     "url": "https://www.belleville.ca/walk-ride-and-drive/transit/mobility-bus/"
+    },
+    {
+     "claim": "note",
+     "text": "You must be a registered Mobility Bus user and have a valid Mobility Identification Card before booking a ride.",
+     "url": "https://www.belleville.ca/walk-ride-and-drive/transit/mobility-bus/"
+    },
+    {
+     "claim": "detail",
+     "text": "There is no charge or fee to persons with disabilities who apply",
+     "url": "https://www.belleville.ca/walk-ride-and-drive/transit/mobility-bus/"
+    },
+    {
+     "claim": "detail",
+     "text": "It is still a shared public transportation service",
+     "url": "https://www.belleville.ca/walk-ride-and-drive/transit/mobility-bus/"
+    },
+    {
+     "claim": "steps",
+     "text": "Your application form must be signed by an appropriate health care professional",
+     "url": "https://www.belleville.ca/walk-ride-and-drive/transit/mobility-bus/"
+    },
+    {
+     "claim": "eligibility",
+     "text": "if the applicant’s condition(s) prevents them from using conventional transit.",
+     "url": "https://www.belleville.ca/walk-ride-and-drive/transit/mobility-bus/"
+    },
+    {
+     "claim": "visitor access",
+     "text": "Provide confirmation that they are eligible for specialized transit services in the community in which they reside; or Meet the City of Belleville’s specialized transit eligibility requirements.",
+     "url": "https://www.belleville.ca/walk-ride-and-drive/transit/mobility-bus/"
+    },
+    {
+     "claim": "phone",
+     "text": "Please contact us by email or call 613-962-1925, option 2, for further information or assistance.",
+     "url": "https://www.belleville.ca/walk-ride-and-drive/transit/mobility-bus/"
+    }
+   ],
+   "route": {
+    "short": "Check where you live and your transit needs",
+    "unmet": "You must live in Belleville Ward 1 or 2 with a disability that stops you using regular transit."
+   }
+  },
+  {
+   "id": "halton-hills-activan",
+   "cities": [
+    "Halton Hills"
+   ],
+   "province": "ON",
+   "level": "Halton Hills",
+   "name": "ActiVan (Halton Hills)",
+   "category": "Transit",
+   "amount": "Specialized transportation in Halton Hills",
+   "summary": "ActiVan offers accessible rides for people with disabilities and for people aged 65 or older.",
+   "note": "You must register and show your card to use the service.",
+   "gate": "route",
+   "eligibility": {
+    "mode": "any",
+    "items": [
+     "You are 65 or older.",
+     "You have a disability."
+    ]
+   },
+   "applyText": "Apply for service",
+   "applyUrl": "https://www.haltonhills.ca/activan",
+   "source": "https://www.haltonhills.ca/activan",
+   "detail": {
+    "aboutList": {
+     "lead": "ActiVan",
+     "items": [
+      "For the disability route, a health care professional must complete and sign Part B.",
+      "For the age route, you need proof of age."
+     ]
+    },
+    "steps": [
+     "Open the ActiVan application and choose the disability or seniors option.",
+     "Complete the required sections and collect any required proof.",
+     "Mail your application to the town."
+    ],
+    "documents": [
+     "ActiVan application",
+     "Proof of age if applying on the age route"
+    ],
+    "tips": [],
+    "phone": "905-702-6435"
+   },
+   "quotes": [
+    {
+     "claim": "amount",
+     "text": "ActiVan is a specialized transportation service provided by the Town of Halton Hills for seniors and people with disabilities.",
+     "url": "https://www.haltonhills.ca/activan"
+    },
+    {
+     "claim": "eligibility",
+     "text": "A senior aged 65 or older, or A person with a disability",
+     "url": "https://www.haltonhills.ca/activan"
+    },
+    {
+     "claim": "note",
+     "text": "This card is required when using the service",
+     "url": "https://www.haltonhills.ca/activan"
+    },
+    {
+     "claim": "detail",
+     "text": "Sections D–F must be completed by a certified medical practitioner",
+     "url": "https://www.haltonhills.ca/activan"
+    },
+    {
+     "claim": "detail",
+     "text": "Provide proof of age",
+     "url": "https://www.haltonhills.ca/activan"
+    },
+    {
+     "claim": "phone",
+     "text": "905-702-6435",
+     "url": "https://www.haltonhills.ca/activan"
+    },
+    {
+     "claim": "application",
+     "text": "A healthcare professional must complete and sign Part B of this form",
+     "url": "https://www.haltonhills.ca/getContentAsset/1a2d0478-1929-4264-8728-5b4b6cb2a5b7/5765e65f-0e8b-4885-a5ce-2084ab89c9fb/Application-ActiVanForSpecializedTransit.pdf?language=en"
+    }
+   ],
+   "route": {
+    "short": "Check whether the age or disability rule applies",
+    "unmet": "ActiVan is for people who have a disability or are 65 or older."
+   }
+  },
+  {
+   "id": "brantford-lift",
+   "cities": [
+    "Brantford"
+   ],
+   "province": "ON",
+   "level": "Brantford",
+   "name": "Brantford Lift (Brantford)",
+   "category": "Transit",
+   "amount": "Shared, prebooked door-to-door rides",
+   "summary": "Brantford Lift is for people who cannot take fixed-route buses on some or all trips because of a disability.",
+   "note": "Some approvals only cover certain conditions. The service is shared and must be booked ahead.",
+   "gate": "transitBarrier",
+   "eligibility": {
+    "mode": "all",
+    "items": [
+     "A disability prevents you from using Brantford’s regular buses on some or all trips."
+    ]
+   },
+   "applyText": "Apply for service",
+   "applyUrl": "https://www.brantford.ca/transportation/brantford-lift/",
+   "source": "https://media-004-ca.cdn.govstack.com/brantford-ca/media/ekobmrzc/brantford-lift-application-final-2023.pdf",
+   "detail": {
+    "aboutList": {
+     "lead": "Brantford Lift",
+     "items": [
+      "Rides are shared and must be booked ahead.",
+      "The city says it mails an update within 14 days of getting your application."
+     ]
+    },
+    "steps": [
+     "Complete sections A and B.",
+     "Ask a health care provider to fill in section C.",
+     "Mail or email the completed application."
+    ],
+    "documents": [
+     "Brantford Lift application"
+    ],
+    "tips": [],
+    "phone": "519-752-4444"
+   },
+   "quotes": [
+    {
+     "claim": "amount",
+     "text": "Brantford Lift is a door-to-door, shared ride service",
+     "url": "https://media-004-ca.cdn.govstack.com/brantford-ca/media/ekobmrzc/brantford-lift-application-final-2023.pdf"
+    },
+    {
+     "claim": "eligibility",
+     "text": "Cannot, as a result of their disability, or temporary disability, ride the fixed-route buses",
+     "url": "https://media-004-ca.cdn.govstack.com/brantford-ca/media/ekobmrzc/brantford-lift-application-final-2023.pdf"
+    },
+    {
+     "claim": "eligibility",
+     "text": "Can ride the fixed-route buses but because of their disability only under specific circumstances",
+     "url": "https://media-004-ca.cdn.govstack.com/brantford-ca/media/ekobmrzc/brantford-lift-application-final-2023.pdf"
+    },
+    {
+     "claim": "detail",
+     "text": "shared ride, door-to-door service",
+     "url": "https://media-004-ca.cdn.govstack.com/brantford-ca/media/ekobmrzc/brantford-lift-application-final-2023.pdf"
+    },
+    {
+     "claim": "detail",
+     "text": "We will mail you a letter within 14 days of receiving your application",
+     "url": "https://media-004-ca.cdn.govstack.com/brantford-ca/media/ekobmrzc/brantford-lift-application-final-2023.pdf"
+    },
+    {
+     "claim": "phone",
+     "text": "519-752-4444",
+     "url": "https://media-004-ca.cdn.govstack.com/brantford-ca/media/ekobmrzc/brantford-lift-application-final-2023.pdf"
+    },
+    {
+     "claim": "booking phone",
+     "text": "To book a ride, please call 519-752-4444.",
+     "url": "https://www.brantford.ca/transportation/brantford-lift/"
+    }
+   ]
+  },
+  {
+   "id": "sarnia-care-a-van",
+   "cities": [
+    "Sarnia",
+    "Point Edward"
+   ],
+   "province": "ON",
+   "level": "City of Sarnia",
+   "name": "Care-a-Van (City of Sarnia)",
+   "category": "Transit",
+   "amount": "Door-to-door accessible rides using vehicles with lifts",
+   "summary": "Sarnia Transit offers accessible rides in Sarnia and Point Edward.",
+   "note": "Register before riding. The driver cannot help carry your parcels or shopping.",
+   "gate": "route",
+   "eligibility": {
+    "mode": "all",
+    "items": [
+     "You live in Sarnia for the resident application.",
+     "A physical disability prevents you from using regular Sarnia Transit."
+    ]
+   },
+   "applyText": "Apply for service",
+   "applyUrl": "https://www.sarnia.ca/care-a-van-registration-instructions-checklist/",
+   "source": "https://www.sarnia.ca/living-here/getting-around/sarnia-transit/care-a-van-3/",
+   "detail": {
+    "aboutList": {
+     "lead": "Care-a-Van",
+     "items": [
+      "Vehicles have lifts.",
+      "A registered health care professional must fill out and sign the disability section.",
+      "Visitors can show proof of registration at home or apply if they are not registered."
+     ]
+    },
+    "steps": [
+     "Download the 2027 form or get a copy from City Hall customer service.",
+     "Fill out your part and ask your health care professional to complete Section B.",
+     "Submit the form by email, mail or in person."
+    ],
+    "documents": [
+     "Care-a-Van registration form",
+     "Waiver and Indemnity Form signed by you and a witness"
+    ],
+    "tips": []
+   },
+   "quotes": [
+    {
+     "claim": "amount",
+     "text": "Our Care-a-Van service provides accessible door to door transportation using lift equipped vehicles.",
+     "url": "https://www.sarnia.ca/living-here/getting-around/sarnia-transit/care-a-van-3/"
+    },
+    {
+     "claim": "eligibility and note",
+     "text": "Care-a-Van provides local public transportation in the Sarnia and Point Edward areas to people who are unable to use regular Sarnia Transit service, due to a physical disability, and who are registered with Sarnia Care-a-Van.",
+     "url": "https://www.sarnia.ca/living-here/getting-around/sarnia-transit/care-a-van-3/"
+    },
+    {
+     "claim": "note",
+     "text": "drivers are unable to assist.",
+     "url": "https://www.sarnia.ca/care-a-van-registration-instructions-checklist/"
+    },
+    {
+     "claim": "detail",
+     "text": "Have your Registered Health Care Professional complete “Section B”",
+     "url": "https://www.sarnia.ca/care-a-van-registration-instructions-checklist/"
+    },
+    {
+     "claim": "detail",
+     "text": "he/she must sign the form.",
+     "url": "https://www.sarnia.ca/care-a-van-registration-instructions-checklist/"
+    },
+    {
+     "claim": "residency",
+     "text": "Care-A-Van Services are for residents of the City of Sarnia who are unable to use conventional fixed-route transit",
+     "url": "https://www.sarnia.ca/living-here/getting-around/sarnia-transit/care-a-van-3/"
+    },
+    {
+     "claim": "2027 application",
+     "text": "01 CAV Registration Form 2027.1",
+     "url": "https://www.sarnia.ca/care-a-van-registration-instructions-checklist/"
+    },
+    {
+     "claim": "visitor access",
+     "text": "Visitors to the City of Sarnia",
+     "url": "https://www.sarnia.ca/living-here/getting-around/sarnia-transit/care-a-van-3/"
+    },
+    {
+     "claim": "visitor instructions",
+     "text": "If you are a visitor to Sarnia but are not currently registered with another municipality’s specialized service provider, please complete an application for Sarnia Care-a-Van Service",
+     "url": "https://www.sarnia.ca/living-here/getting-around/sarnia-transit/visitors-to-the-city-of-sarnia-use-of-care-a-van/"
+    },
+    {
+     "claim": "visitor proof",
+     "text": "proof of registration will allow you to book the Care-A-Van in Sarnia when visiting our City.",
+     "url": "https://www.sarnia.ca/living-here/getting-around/sarnia-transit/visitors-to-the-city-of-sarnia-use-of-care-a-van/"
+    },
+    {
+     "claim": "signed waiver",
+     "text": "sign the “Waiver and Indemnity Form” and have a witness sign beside your signature.",
+     "url": "https://www.sarnia.ca/care-a-van-registration-instructions-checklist/"
+    }
+   ],
+   "route": {
+    "short": "Check where you live and your transit needs",
+    "unmet": "The resident route is for people in Sarnia whose physical disability prevents them from using regular transit."
+   }
+  },
+  {
+   "id": "cornwall-specialized-service",
+   "cities": [
+    "Cornwall"
+   ],
+   "province": "ON",
+   "level": "Cornwall",
+   "name": "Specialized Service (Cornwall)",
+   "category": "Transit",
+   "amount": "Shared, door-to-door rides within Cornwall",
+   "summary": "Cornwall Transit offers accessible trips for residents who cannot use the regular bus because of a disability.",
+   "note": "The service stays within city limits. Cornwall reviews eligibility every three years.",
+   "gate": "route",
+   "eligibility": {
+    "mode": "all",
+    "items": [
+     "You live in the City of Cornwall.",
+     "A disability prevents you from using the regular bus."
+    ]
+   },
+   "applyText": "Apply for service",
+   "applyUrl": "https://www.cornwall.ca/en/public-safety-transportation/transit/accessible-transit/",
+   "source": "https://www.cornwall.ca/en/public-safety-transportation/transit/accessible-transit/",
+   "detail": {
+    "aboutList": {
+     "lead": "Specialized Service",
+     "items": [
+      "You and your health care professional both sign the form.",
+      "Visitors can ask for temporary access.",
+      "Cornwall says it will decide within 14 calendar days of getting a complete form."
+     ]
+    },
+    "steps": [
+     "Download and fill out the application package.",
+     "Ask your health care professional to fill in and sign their part.",
+     "Drop it off or fax it to Cornwall Transit."
+    ],
+    "documents": [
+     "Specialized Service application package"
+    ],
+    "tips": []
+   },
+   "quotes": [
+    {
+     "claim": "amount",
+     "text": "Specialized Service is Cornwall's door-to-door, shared ride service for people with disabilities.",
+     "url": "https://www.cornwall.ca/en/public-safety-transportation/transit/accessible-transit/"
+    },
+    {
+     "claim": "eligibility",
+     "text": "Specialized Service is for City of Cornwall residents whose disability prevents them from using the regular bus.",
+     "url": "https://www.cornwall.ca/en/public-safety-transportation/transit/accessible-transit/"
+    },
+    {
+     "claim": "note",
+     "text": "This service only operates within Cornwall city limits.",
+     "url": "https://www.cornwall.ca/en/public-safety-transportation/transit/accessible-transit/"
+    },
+    {
+     "claim": "note",
+     "text": "Every three years, we review your eligibility.",
+     "url": "https://www.cornwall.ca/en/public-safety-transportation/transit/accessible-transit/"
+    },
+    {
+     "claim": "detail",
+     "text": "You and your Health Care Professional must both fill out and sign the application.",
+     "url": "https://www.cornwall.ca/en/public-safety-transportation/transit/accessible-transit/"
+    },
+    {
+     "claim": "detail",
+     "text": "If you’re a visitor to Cornwall, you may apply for temporary access.",
+     "url": "https://www.cornwall.ca/en/public-safety-transportation/transit/accessible-transit/"
+    },
+    {
+     "claim": "application review",
+     "text": "We will make a decision within 14 calendar days of receiving your completed application.",
+     "url": "https://www.cornwall.ca/en/public-safety-transportation/transit/accessible-transit/"
+    }
+   ],
+   "route": {
+    "short": "Check where you live and your transit needs",
+    "unmet": "The resident route is for people in Cornwall whose disability prevents them from using the regular bus."
+   }
+  },
+  {
+   "id": "chatham-kent-specialized-transit",
+   "cities": [
+    "Chatham-Kent"
+   ],
+   "province": "ON",
+   "level": "Chatham-Kent",
+   "name": "Chatham Specialized Transit (Chatham-Kent)",
+   "category": "Transit",
+   "amount": "Prebooked, shared curb-to-curb rides in urban Chatham",
+   "summary": "Chatham offers accessible trips if its regular transit features cannot meet your disability needs.",
+   "note": "Trips stay within the Chatham urban service boundary. You must be approved and book ahead.",
+   "gate": "transitBarrier",
+   "eligibility": {
+    "mode": "all",
+    "items": [
+     "Your disability cannot be accommodated on Chatham’s regular transit buses."
+    ]
+   },
+   "applyText": "Apply for service",
+   "applyUrl": "https://www.chatham-kent.ca/transit/specialized/Pages/Chatham-Accessible.aspx",
+   "source": "https://www.chatham-kent.ca/transit/specialized/Pages/Chatham-Accessible.aspx",
+   "detail": {
+    "aboutList": {
+     "lead": "Chatham Specialized Transit",
+     "items": [
+      "You may share the vehicle with other riders.",
+      "Your health care professional must sign the application."
+     ]
+    },
+    "steps": [
+     "Download the application package or pick it up at a service centre.",
+     "Sign the form and have your health care professional sign it.",
+     "Send the form by email or mail."
+    ],
+    "documents": [
+     "Specialized transit application package"
+    ],
+    "tips": []
+   },
+   "quotes": [
+    {
+     "claim": "amount and note",
+     "text": "This service provides curb-to-curb shared ride public transit trips on a pre-booked basis within the Chatham urban limits",
+     "url": "https://www.chatham-kent.ca/transit/specialized/Pages/Chatham-Accessible.aspx"
+    },
+    {
+     "claim": "eligibility",
+     "text": "service exclusively for approved persons whose disability cannot be accommodated through the accessibility features on conventional transit.",
+     "url": "https://www.chatham-kent.ca/transit/specialized/Pages/Chatham-Accessible.aspx"
+    },
+    {
+     "claim": "detail",
+     "text": "Be signed by the health care professional verifying his/her professional opinion",
+     "url": "https://www.chatham-kent.ca/transit/specialized/Pages/Chatham-Accessible.aspx"
+    }
+   ]
+  },
+  {
+   "id": "stratford-parallel-transit",
+   "cities": [
+    "Stratford"
+   ],
+   "province": "ON",
+   "level": "Stratford",
+   "name": "Parallel Transit (Stratford)",
+   "category": "Transit",
+   "amount": "Shared trips between accessible entrances",
+   "summary": "Parallel Transit has buses with lifts for people who cannot use regular Stratford buses due to a disability or mobility need.",
+   "note": "Some approvals are temporary or only cover certain trips. Your health care professional may charge to fill out the form.",
+   "gate": "transitBarrier",
+   "eligibility": {
+    "mode": "all",
+    "items": [
+     "A disability or mobility need prevents you from using regular Stratford buses on some or all trips."
+    ]
+   },
+   "applyText": "Get paper application instructions",
+   "applyUrl": "https://www.stratford.ca/live-here/transportation/parallel-transit/",
+   "source": "https://www.stratford.ca/live-here/transportation/parallel-transit/",
+   "detail": {
+    "aboutList": {
+     "lead": "Parallel Transit",
+     "items": [
+      "The service picks up and drops off at accessible entrances in its service area.",
+      "There is no application fee from Parallel Transit.",
+      "Visitors with a mobility need can ask about service without applying as a resident."
+     ]
+    },
+    "steps": [
+     "Ask your health care professional to complete the health care form.",
+     "Pick up and fill in the passenger application from 60 Corcoran Street.",
+     "Drop off both forms or send them by email or fax."
+    ],
+    "documents": [
+     "Passenger Application",
+     "Healthcare Form"
+    ],
+    "tips": [],
+    "phone": "519-271-4000"
+   },
+   "quotes": [
+    {
+     "claim": "amount and eligibility",
+     "text": "Parallel Transit is a shared-ride service for people who cannot use regular Stratford Transit buses because of a disability or mobility need.",
+     "url": "https://www.stratford.ca/live-here/transportation/parallel-transit/"
+    },
+    {
+     "claim": "note",
+     "text": "You may be eligible to ride Parallel Transit for a limited time",
+     "url": "https://www.stratford.ca/live-here/transportation/parallel-transit/"
+    },
+    {
+     "claim": "note",
+     "text": "You may be eligible for some trips if you can use regular transit in certain situations, but not others.",
+     "url": "https://www.stratford.ca/live-here/transportation/parallel-transit/"
+    },
+    {
+     "claim": "note",
+     "text": "Your healthcare professional may charge a fee to complete the required form.",
+     "url": "https://www.stratford.ca/live-here/transportation/parallel-transit/"
+    },
+    {
+     "claim": "detail",
+     "text": "Our vehicles have lifts and can pick you up and drop you off at accessible entrances within the service area.",
+     "url": "https://www.stratford.ca/live-here/transportation/parallel-transit/"
+    },
+    {
+     "claim": "detail",
+     "text": "Parallel Transit does not charge a fee to apply or decide if you are eligible.",
+     "url": "https://www.stratford.ca/live-here/transportation/parallel-transit/"
+    },
+    {
+     "claim": "working paper route",
+     "text": "Pick up an application from the Parallel Transit Office at 60 Corcoran Street, Stratford.",
+     "url": "https://www.stratford.ca/live-here/transportation/parallel-transit/"
+    },
+    {
+     "claim": "application help",
+     "text": "For help completing an application, call 519-271-4000 during Office Hours.",
+     "url": "https://www.stratford.ca/live-here/transportation/parallel-transit/"
+    },
+    {
+     "claim": "visitor access",
+     "text": "Visitors to Stratford may use Parallel Transit if they cannot use regular Stratford Transit buses because of a mobility need.",
+     "url": "https://www.stratford.ca/live-here/transportation/parallel-transit/"
+    }
+   ]
+  },
+  {
+   "id": "woodstock-specialized-transit",
+   "cities": [
+    "Woodstock"
+   ],
+   "province": "ON",
+   "level": "Woodstock",
+   "name": "Specialized Transit (Woodstock)",
+   "category": "Transit",
+   "amount": "$2.75 cash for a single shared door-to-door ride",
+   "summary": "Woodstock offers a shared ride when a disability or functional limit keeps you from taking a regular bus.",
+   "note": "Call dispatch at least 24 hours ahead. Check your ID pass expiry date and apply again several weeks before it expires.",
+   "gate": "transitBarrier",
+   "eligibility": {
+    "mode": "all",
+    "items": [
+     "A disability or functional limit stops you from using Woodstock’s regular buses."
+    ]
+   },
+   "applyText": "Apply for service",
+   "applyUrl": "https://www.cityofwoodstock.ca/parking-roads-transit/woodstock-transit/specialized-transit/",
+   "source": "https://www.cityofwoodstock.ca/parking-roads-transit/woodstock-transit/specialized-transit/",
+   "detail": {
+    "aboutList": {
+     "lead": "Specialized Transit",
+     "items": [
+      "This is a shared ride, not a taxi service.",
+      "A health care provider fills out Part B of the application.",
+      "Approval may be for all trips, a set period or certain conditions, such as winter."
+     ]
+    },
+    "steps": [
+     "Fill out Part A of the application.",
+     "Have a health care provider fill out Part B.",
+     "Submit the form in person or by email."
+    ],
+    "documents": [
+     "Specialized Transit Application"
+    ],
+    "tips": [],
+    "phone": "519-539-2382 ext. 2510"
+   },
+   "quotes": [
+    {
+     "claim": "amount",
+     "text": "outlines our door to door service",
+     "url": "https://www.cityofwoodstock.ca/parking-roads-transit/woodstock-transit/specialized-transit/"
+    },
+    {
+     "claim": "eligibility",
+     "text": "riders who cannot use the city's fully accessible fixed route buses due to disability or functional limitations.",
+     "url": "https://www.cityofwoodstock.ca/parking-roads-transit/woodstock-transit/specialized-transit/"
+    },
+    {
+     "claim": "note",
+     "text": "Rides must be booked a minimum 24 hours in advance when using dispatch.",
+     "url": "https://www.cityofwoodstock.ca/parking-roads-transit/woodstock-transit/specialized-transit/"
+    },
+    {
+     "claim": "note",
+     "text": "Riders must be ready at their scheduled pickup time",
+     "url": "https://www.cityofwoodstock.ca/parking-roads-transit/woodstock-transit/specialized-transit/"
+    },
+    {
+     "claim": "detail",
+     "text": "This service continues to operate as a shared, prebooked system (not as a taxi service).",
+     "url": "https://www.cityofwoodstock.ca/parking-roads-transit/woodstock-transit/specialized-transit/"
+    },
+    {
+     "claim": "detail",
+     "text": "to your health care provider and have them fill out Part B.",
+     "url": "https://www.cityofwoodstock.ca/parking-roads-transit/woodstock-transit/specialized-transit/"
+    },
+    {
+     "claim": "phone",
+     "text": "519-539-2382 ext. 2510",
+     "url": "https://www.cityofwoodstock.ca/parking-roads-transit/woodstock-transit/specialized-transit/"
+    },
+    {
+     "claim": "fare",
+     "text": "Cash fare for a single ride is $2.75.",
+     "url": "https://www.cityofwoodstock.ca/parking-roads-transit/woodstock-transit/specialized-transit/"
+    },
+    {
+     "claim": "reapplication",
+     "text": "Check the expiration date on your specialized transit ID pass and be sure to reapply several weeks prior to when your pass expires",
+     "url": "https://www.cityofwoodstock.ca/parking-roads-transit/woodstock-transit/specialized-transit/"
+    },
+    {
+     "claim": "approval types",
+     "text": "Conditional: Riders require specialized services under certain circumstances, i.e.: during winter months (Nov. 1 to March 31).",
+     "url": "https://www.cityofwoodstock.ca/parking-roads-transit/woodstock-transit/specialized-transit/"
+    }
+   ]
+  },
+  {
+   "id": "st-thomas-parallel-transit",
+   "cities": [
+    "St. Thomas"
+   ],
+   "province": "ON",
+   "level": "St. Thomas",
+   "name": "Parallel Transit (St. Thomas)",
+   "category": "Transit",
+   "amount": "Door-to-door accessible transportation",
+   "summary": "Parallel Transit offers rides for St. Thomas residents who cannot use regular transit because of a disability.",
+   "note": "If you do not use a valid Ontario Accessible Parking Permit to apply, a regulated health care practitioner must complete Part C.",
+   "gate": "route",
+   "eligibility": {
+    "mode": "all",
+    "items": [
+     "You live in St. Thomas.",
+     "You cannot use regular transit because of a disability."
+    ]
+   },
+   "applyText": "Apply for service",
+   "applyUrl": "https://www.stthomas.ca/media/m0sh5u2d/para-transit-application-fillable-pdf.pdf",
+   "source": "https://www.stthomas.ca/living-in-st-thomas/transit/accessible-transit/parallel-transit-services/",
+   "detail": {
+    "aboutList": {
+     "lead": "Parallel Transit",
+     "items": [
+      "There is no fee to apply.",
+      "The city typically processes complete applications within 14 calendar days."
+     ]
+    },
+    "steps": [
+     "Fill out Part A of the application.",
+     "Give your Ontario Accessible Parking Permit number and expiry date, or have a practitioner fill out Part C.",
+     "Submit the form and bring your permit for review if you used Part B."
+    ],
+    "documents": [
+     "Parallel Transit Application",
+     "Ontario Accessible Parking Permit details if using Part B"
+    ],
+    "tips": []
+   },
+   "quotes": [
+    {
+     "claim": "amount and eligibility",
+     "text": "Parallel Transit is a personalized door-to-door transportation service for residents who cannot use our regular transit service because of a disability.",
+     "url": "https://www.stthomas.ca/living-in-st-thomas/transit/accessible-transit/parallel-transit-services/"
+    },
+    {
+     "claim": "note",
+     "text": "Complete Part B if you have a valid Accessible Parking Permit from the Province of Ontario.",
+     "url": "https://www.stthomas.ca/living-in-st-thomas/transit/accessible-transit/parallel-transit-services/"
+    },
+    {
+     "claim": "note",
+     "text": "If you do not complete Part B, ask your regulated health care practitioner to complete Part C",
+     "url": "https://www.stthomas.ca/living-in-st-thomas/transit/accessible-transit/parallel-transit-services/"
+    },
+    {
+     "claim": "detail",
+     "text": "There is no fee to apply. We typically process applications within 14 calendar days.",
+     "url": "https://www.stthomas.ca/living-in-st-thomas/transit/accessible-transit/parallel-transit-services/"
+    },
+    {
+     "claim": "permit verification",
+     "text": "Please bring your permit for verification when submitting the application.",
+     "url": "https://www.stthomas.ca/media/m0sh5u2d/para-transit-application-fillable-pdf.pdf"
+    }
+   ],
+   "route": {
+    "short": "Check where you live and your transit needs",
+    "unmet": "You must live in St. Thomas and be unable to use its regular transit because of a disability."
+   }
+  },
+  {
+   "id": "orillia-owls",
+   "cities": [
+    "Orillia"
+   ],
+   "province": "ON",
+   "level": "Orillia",
+   "name": "Orillia Wheelchair Limousine Service (OWLS) (Orillia)",
+   "category": "Transit",
+   "amount": "$2 adult or senior single ride through March 31, 2027",
+   "summary": "Orillia offers specialized trips for residents who cannot use regular buses and need an accessible vehicle.",
+   "note": "Request rides from 24 hours to one month ahead. Reduced fares are listed through March 31, 2027.",
+   "gate": "route",
+   "eligibility": {
+    "mode": "all",
+    "items": [
+     "You live in Orillia.",
+     "You cannot use regular transit and need a wheelchair-accessible vehicle."
+    ]
+   },
+   "applyText": "Apply for service",
+   "applyUrl": "https://www.orillia.ca/roads-and-environment/getting-around/transit/accessible-transportation/",
+   "source": "https://www.orillia.ca/roads-and-environment/getting-around/transit/accessible-transportation/",
+   "detail": {
+    "aboutList": {
+     "lead": "Orillia Wheelchair Limousine Service (OWLS)",
+     "items": [
+      "Trips are scheduled on a first-come, first-served basis.",
+      "Registered riders can pay with exact cash or a cOnnect pass.",
+      "Membership lasts four years, and you must apply again before it expires.",
+      "Visitors already approved for specialized transit at home can ask for a cross-boundary form.",
+      "An adult must meet a child under 13 who travels without an attendant.",
+      "Teens aged 13 to 19 ride free with a cOnnect pass during the reduced-fare period."
+     ]
+    },
+    "steps": [
+     "Get the ridership application.",
+     "Ask your treating health care professional to fill out Part B.",
+     "Send or deliver the completed form."
+    ],
+    "documents": [
+     "OWLS ridership application"
+    ],
+    "tips": [],
+    "phone": "705-327-0411"
+   },
+   "quotes": [
+    {
+     "claim": "amount and eligibility",
+     "text": "Residents can apply for this application-based, curb-to-curb service if they are unable to use conventional public transit and need the assistance of a wheelchair-accessible vehicle.",
+     "url": "https://www.orillia.ca/roads-and-environment/getting-around/transit/accessible-transportation/"
+    },
+    {
+     "claim": "note",
+     "text": "Request your trip at least 24 hours ahead. Trips may be booked up to one month in advance.",
+     "url": "https://www.orillia.ca/roads-and-environment/getting-around/transit/accessible-transportation/"
+    },
+    {
+     "claim": "deadline",
+     "text": "reduced fares are currently in place until March 31, 2027.",
+     "url": "https://www.orillia.ca/roads-and-environment/getting-around/transit/accessible-transportation/"
+    },
+    {
+     "claim": "detail",
+     "text": "All trips are scheduled on a first‑come, first‑served basis",
+     "url": "https://www.orillia.ca/roads-and-environment/getting-around/transit/accessible-transportation/"
+    },
+    {
+     "claim": "detail",
+     "text": "Registered OWLS riders can pay with exact cash fare or by loading their cOnnect pass",
+     "url": "https://www.orillia.ca/roads-and-environment/getting-around/transit/accessible-transportation/"
+    },
+    {
+     "claim": "steps",
+     "text": "Part B: To Be Completed by your treating Registered Health-Care Professional",
+     "url": "https://www.orillia.ca/media/oprjaphu/owls-application-form.pdf"
+    },
+    {
+     "claim": "phone",
+     "text": "705-327-0411",
+     "url": "https://www.orillia.ca/roads-and-environment/getting-around/transit/accessible-transportation/"
+    },
+    {
+     "claim": "expiry and reapplication",
+     "text": "All approved OWLS memberships are valid for four years from the date the application is approved. All members must reapply prior to their expiry date,",
+     "url": "https://www.orillia.ca/media/oprjaphu/owls-application-form.pdf"
+    },
+    {
+     "claim": "visitor access",
+     "text": "Nonresidents who have been approved for specialized transit service in their own municipality, can contact the City",
+     "url": "https://www.orillia.ca/roads-and-environment/getting-around/transit/accessible-transportation/"
+    },
+    {
+     "claim": "age rule",
+     "text": "Children under 13 travelling without an attendant must be met by an adult at their destination.",
+     "url": "https://www.orillia.ca/roads-and-environment/getting-around/transit/accessible-transportation/"
+    },
+    {
+     "claim": "temporary fare",
+     "text": "Single Ride (adult and senior) $2.00",
+     "url": "https://www.orillia.ca/roads-and-environment/getting-around/transit/accessible-transportation/"
+    },
+    {
+     "claim": "teen fare",
+     "text": "Teens (age 13 to 19) can ride free with a cOnnect pass",
+     "url": "https://www.orillia.ca/roads-and-environment/getting-around/transit/accessible-transportation/"
+    },
+    {
+     "claim": "fare end date",
+     "text": "reduced fares are currently in place until March 31, 2027.",
+     "url": "https://www.orillia.ca/roads-and-environment/getting-around/transit/accessible-transportation/"
+    }
+   ],
+   "route": {
+    "short": "Check where you live and your transit needs",
+    "unmet": "You must live in Orillia, be unable to use regular transit and need a wheelchair-accessible vehicle."
+   }
+  },
+  {
+   "id": "brockville-para-transit",
+   "cities": [
+    "Brockville"
+   ],
+   "province": "ON",
+   "level": "Brockville",
+   "name": "Para Transit (Brockville)",
+   "category": "Transit",
+   "amount": "$5 per trip or $40 for 10 tickets",
+   "summary": "Brockville Para Transit is for residents who cannot use regular buses due to a mobility or cognitive disability.",
+   "note": "Only registered riders and their support people or companions can ride. If your form says you need a support person, they must come.",
+   "gate": "route",
+   "eligibility": {
+    "mode": "all",
+    "items": [
+     "You live in Brockville.",
+     "A mobility or cognitive disability prevents you from using regular transit."
+    ]
+   },
+   "applyText": "Apply for service",
+   "applyUrl": "https://brockville.com/city-services/transit/",
+   "source": "https://brockville.com/city-services/transit/",
+   "detail": {
+    "aboutList": {
+     "lead": "Para Transit",
+     "items": [
+      "A medical professional must fill in Part B.",
+      "A support person required by your application rides free.",
+      "Service also goes to St. Lawrence Lodge and Sherwood Park Manor.",
+      "Arrange your own help past the accessible entrance."
+     ]
+    },
+    "steps": [
+     "Get the Para Transit application.",
+     "Complete your part and have a medical professional complete Part B.",
+     "Submit the form before you book a trip."
+    ],
+    "documents": [
+     "Paratransit Application Form"
+    ],
+    "tips": []
+   },
+   "quotes": [
+    {
+     "claim": "amount",
+     "text": "Service is provided from accessible exterior building entrance to accessible exterior building entrance.",
+     "url": "https://brockville.com/city-services/transit/"
+    },
+    {
+     "claim": "eligibility",
+     "text": "Brockville Transit provides accessible Para Transit service for eligible residents who are unable to use the Conventional Transit system due to a mobility or cognitive disability.",
+     "url": "https://brockville.com/city-services/transit/"
+    },
+    {
+     "claim": "note",
+     "text": "Only registered passengers, or support persons and social companions accompanying registered passengers, may use the service.",
+     "url": "https://brockville.com/city-services/transit/"
+    },
+    {
+     "claim": "note",
+     "text": "Passengers requiring assistance beyond the doorway must make their own appropriate arrangements.",
+     "url": "https://brockville.com/city-services/transit/"
+    },
+    {
+     "claim": "detail",
+     "text": "Part B of the application form must be completed by the Applicant’s attending physician or other medical professional",
+     "url": "https://brockville.com/city-services/transit/"
+    },
+    {
+     "claim": "detail",
+     "text": "Support persons are not required to pay a fare.",
+     "url": "https://brockville.com/city-services/transit/"
+    },
+    {
+     "claim": "fare",
+     "text": "Tickets are $5 each, or a book of 10 tickets can be purchased for $40.",
+     "url": "https://brockville.com/city-services/transit/"
+    },
+    {
+     "claim": "support person",
+     "text": "Riders requiring a support person will be denied service if a support person is not accompanying them on the vehicle.",
+     "url": "https://brockville.com/city-services/transit/"
+    },
+    {
+     "claim": "service area",
+     "text": "Service is available throughout the City of Brockville, as well as to St. Lawrence Lodge and Sherwood Park Manor.",
+     "url": "https://brockville.com/city-services/transit/"
+    },
+    {
+     "claim": "access at doors",
+     "text": "Passengers requiring assistance beyond the doorway must make their own appropriate arrangements.",
+     "url": "https://brockville.com/city-services/transit/"
+    }
+   ],
+   "route": {
+    "short": "Check where you live and your transit needs",
+    "unmet": "You must live in Brockville and have a mobility or cognitive disability that stops you from using regular transit."
+   }
+  },
+  {
+   "id": "peel-affordable-transit",
+   "cities": [
+    "Mississauga",
+    "Brampton",
+    "Caledon"
+   ],
+   "province": "ON",
+   "level": "Region of Peel",
+   "name": "Affordable Transit Program (Region of Peel)",
+   "category": "Transit",
+   "amount": "Half-price eligible MiWay or Brampton Transit fares for 12 months",
+   "summary": "Adults can choose a monthly pass or single fares. Youth aged 13 to 19 and Caledon seniors can get single-fare discounts.",
+   "note": "Each rider needs a registered PRESTO card. The discount lasts 12 months. Apply again if you still need it.",
+   "gate": "route",
+   "eligibility": {
+    "mode": "all",
+    "items": [
+     "You live in Brampton, Caledon or Mississauga.",
+     "You are a Canadian citizen or can show permanent residence, sponsorship or a refugee claim.",
+     "Adults apply from age 20. Youth aged 16 to 19 apply with their household unless they live alone.",
+     "Peel counts net income for household members aged 20 to 64 and checks it against its limit."
+    ]
+   },
+   "applyText": "Apply for the fare discount",
+   "applyUrl": "https://peelregion.ca/services/bus-fare-discounts",
+   "source": "https://peelregion.ca/services/bus-fare-discounts",
+   "detail": {
+    "aboutList": {
+     "lead": "Affordable Transit Program",
+     "items": [
+      "Use the discount on MiWay if you live in Mississauga.",
+      "Use the discount on Brampton Transit if you live in Brampton or Caledon.",
+      "The income limit is $30,255 for one person and $42,787 for two.",
+      "With a monthly pass, adult GO fares can be half price if you tap PRESTO within 30 days."
+     ]
+    },
+    "steps": [
+     "Check the income table and create a Peel Region account.",
+     "Submit the online form, or call if a disability prevents you from applying online.",
+     "If approved, take your registered PRESTO card to a listed site to load the discount."
+    ],
+    "documents": [
+     "Registered PRESTO card",
+     "Proof of income or valid OW or ODSP member ID",
+     "Proof of residency or immigration status as required"
+    ],
+    "tips": [],
+    "phone": "905-793-9200"
+   },
+   "quotes": [
+    {
+     "claim": "amount",
+     "text": "The Affordable Transit Program provides you with a 50% discount on MiWay and Brampton Transit bus fare for 12 months",
+     "url": "https://peelregion.ca/services/bus-fare-discounts"
+    },
+    {
+     "claim": "summary",
+     "text": "Adults living in Brampton or Caledon have a choice to apply for 50% discount on a monthly pass or a single fare. Youth 13 to 19 years can apply for a 50% discount on a single fare. Seniors living in Caledon can apply for a 50% discount on a single fare.",
+     "url": "https://www.brampton.ca/EN/residents/transit/Fares/Pages/AffordableTransitProgram.aspx"
+    },
+    {
+     "claim": "summary",
+     "text": "Adults living in Mississauga have a choice to apply for a 50% discount on a monthly pass or a single fare.",
+     "url": "https://www.brampton.ca/EN/residents/transit/Fares/Pages/AffordableTransitProgram.aspx"
+    },
+    {
+     "claim": "eligibility",
+     "text": "Live in Brampton, Caledon or Mississauga.",
+     "url": "https://peelregion.ca/services/bus-fare-discounts"
+    },
+    {
+     "claim": "eligibility",
+     "text": "Be a Canadian citizen, or Be a newcomer with proof of permanent residency, sponsorship, or refugee claimant.",
+     "url": "https://peelregion.ca/services/bus-fare-discounts"
+    },
+    {
+     "claim": "eligibility",
+     "text": "Be 20 years or older Youth 16 to 19 years must apply with their household, unless they live on their own.",
+     "url": "https://peelregion.ca/services/bus-fare-discounts"
+    },
+    {
+     "claim": "eligibility",
+     "text": "You must also have a total net household income that is equal to or lower than the amounts detailed in the table.",
+     "url": "https://peelregion.ca/services/bus-fare-discounts"
+    },
+    {
+     "claim": "note",
+     "text": "Every applicant must have their own registered PRESTO card.",
+     "url": "https://peelregion.ca/services/bus-fare-discounts"
+    },
+    {
+     "claim": "note",
+     "text": "There are no renewals, after 12 months. If you still need the discount, you must re-apply.",
+     "url": "https://peelregion.ca/services/bus-fare-discounts"
+    },
+    {
+     "claim": "detail",
+     "text": "Mississauga residents can only apply for discounted passes on MiWay and Brampton and Caledon residents can only apply for discounted passes on Brampton Transit.",
+     "url": "https://www.brampton.ca/EN/residents/transit/Fares/Pages/AffordableTransitProgram.aspx"
+    },
+    {
+     "claim": "phone",
+     "text": "905-793-9200",
+     "url": "https://peelregion.ca/services/bus-fare-discounts"
+    },
+    {
+     "claim": "income rule",
+     "text": "(for household members 20 to 64 years of age)",
+     "url": "https://peelregion.ca/services/bus-fare-discounts"
+    },
+    {
+     "claim": "income limits",
+     "text": "1 person $30,255 2 persons $42,787",
+     "url": "https://peelregion.ca/services/bus-fare-discounts"
+    },
+    {
+     "claim": "GO reimbursement",
+     "text": "If you already have a discounted monthly pass and travel on GO Transit, you’ll be reimbursed for 50% of your GO Transit adult fare",
+     "url": "https://peelregion.ca/services/bus-fare-discounts"
+    },
+    {
+     "claim": "GO reimbursement deadline",
+     "text": "you must tap on a PRESTO device within 30 days of travelling on GO Transit.",
+     "url": "https://peelregion.ca/services/bus-fare-discounts"
+    }
+   ],
+   "route": {
+    "short": "Check your age, household income and status",
+    "unmet": "You must live in Peel, meet its income and status rules, and apply under the adult or youth rules."
+   }
+  },
+  {
+   "id": "peel-transhelp-taxi-vouchers",
+   "cities": [
+    "Mississauga",
+    "Brampton",
+    "Caledon"
+   ],
+   "province": "ON",
+   "level": "Region of Peel",
+   "name": "TransHelp Taxi Vouchers (Region of Peel)",
+   "category": "Transit",
+   "amount": "$40 in taxi vouchers for $25",
+   "summary": "TransHelp passengers can use vouchers to pay participating taxi companies.",
+   "note": "Buy up to 5 books a month in advance. Vouchers cannot be transferred or refunded. No change is given for voucher-only payments.",
+   "gate": "route",
+   "eligibility": {
+    "mode": "all",
+    "items": [
+     "You are a TransHelp passenger.",
+     "Your TransHelp account is in good standing."
+    ]
+   },
+   "applyText": "Buy taxi vouchers",
+   "applyUrl": "https://peelregion.ca/transhelp/fares-payments/taxi-vouchers",
+   "source": "https://peelregion.ca/transhelp/fares-payments/taxi-vouchers",
+   "detail": {
+    "aboutList": {
+     "lead": "TransHelp Taxi Vouchers",
+     "items": [
+      "You can pay with vouchers alone or add cash.",
+      "Not all taxi companies offer return trips from outside Peel.",
+      "Ask about the fare and return trip before leaving Peel, since you cannot use vouchers outside Peel."
+     ]
+    },
+    "steps": [
+     "Buy vouchers by phone or in person.",
+     "Call a participating taxi company to book your ride.",
+     "Ask for the type of vehicle you need when you book."
+    ],
+    "documents": [
+     "Taxi Voucher ID",
+     "Government-issued photo ID"
+    ],
+    "tips": []
+   },
+   "quotes": [
+    {
+     "claim": "amount and note",
+     "text": "A $40 book of taxi vouchers costs $25. You may buy a maximum of 5 books per month. You must buy taxi vouchers in advance either by phone or in person.",
+     "url": "https://peelregion.ca/transhelp/fares-payments/taxi-vouchers"
+    },
+    {
+     "claim": "eligibility",
+     "text": "As a TransHelp passenger, you are eligible to use taxi vouchers.",
+     "url": "https://peelregion.ca/transhelp/fares-payments/taxi-vouchers"
+    },
+    {
+     "claim": "eligibility",
+     "text": "Your TransHelp account must be in good standing to purchase taxi vouchers.",
+     "url": "https://peelregion.ca/transhelp/fares-payments/taxi-vouchers"
+    },
+    {
+     "claim": "note",
+     "text": "Taxi vouchers are non-refundable and non-transferable.",
+     "url": "https://peelregion.ca/transhelp/fares-payments/taxi-vouchers"
+    },
+    {
+     "claim": "note",
+     "text": "Change will not be provided if you use only taxi vouchers",
+     "url": "https://peelregion.ca/transhelp/fares-payments/taxi-vouchers"
+    },
+    {
+     "claim": "detail",
+     "text": "You can pay for your trip using only taxi vouchers, or with a combination of taxi vouchers and cash.",
+     "url": "https://peelregion.ca/transhelp/fares-payments/taxi-vouchers"
+    },
+    {
+     "claim": "detail",
+     "text": "but not all vendors offer return trips.",
+     "url": "https://peelregion.ca/transhelp/fares-payments/taxi-vouchers"
+    },
+    {
+     "claim": "required ID",
+     "text": "You must show the taxi driver your Taxi Voucher ID along with a government-issued photo ID every time you use taxi vouchers.",
+     "url": "https://peelregion.ca/transhelp/fares-payments/taxi-vouchers"
+    },
+    {
+     "claim": "where vouchers can be used",
+     "text": "You cannot use taxi vouchers outside of Peel or with non-participating taxi vendors.",
+     "url": "https://peelregion.ca/transhelp/fares-payments/taxi-vouchers"
+    }
+   ],
+   "route": {
+    "short": "Check your TransHelp account",
+    "unmet": "You must be a TransHelp passenger with an account in good standing."
+   }
+  },
+  {
+   "id": "mississauga-low-income-tax-rebate",
+   "cities": [
+    "Mississauga"
+   ],
+   "province": "ON",
+   "level": "Mississauga",
+   "name": "Tax Rebate for Residents with Low Income (Mississauga)",
+   "category": "Tax",
+   "amount": "Property tax rebate and automatic stormwater charge subsidy",
+   "summary": "Mississauga offers a tax rebate for eligible homeowners who have a disability or are 65 or older and have a low income.",
+   "note": "Apply by December 31 every year. Previous years are not accepted. If you own with someone other than a spouse, all co-owners must get GIS or ODSP.",
+   "gate": "route",
+   "eligibility": {
+    "mode": "all",
+    "items": [
+     "You or your spouse is 65 or older and gets GIS, or has a disability and gets ODSP.",
+     "You or your spouse has owned and lived in the home for at least one year."
+    ]
+   },
+   "applyText": "Apply for the tax rebate",
+   "applyUrl": "https://www.mississauga.ca/services-and-programs/property-taxes/apply-for-a-tax-rebate/tax-rebate-for-residents-with-low-income/",
+   "source": "https://www.mississauga.ca/services-and-programs/property-taxes/apply-for-a-tax-rebate/tax-rebate-for-residents-with-low-income/",
+   "detail": {
+    "aboutList": {
+     "lead": "Tax Rebate for Residents with Low Income",
+     "items": [
+      "The rebate is for homeowners.",
+      "The stormwater subsidy is automatic if you are approved for the tax rebate.",
+      "The city links a 2026 form and says it does not take claims for past years.",
+      "Use your main home and do not claim a rebate for a second property in the same year."
+     ]
+    },
+    "steps": [
+     "Fill out the tax rebate form.",
+     "Gather the supporting documents for your benefit.",
+     "Send the form and documents by email, mail or drop box."
+    ],
+    "documents": [
+     "Tax rebate application form",
+     "Previous year’s T4A (OAS) slip showing Box 21 if you receive GIS"
+    ],
+    "tips": []
+   },
+   "quotes": [
+    {
+     "claim": "amount",
+     "text": "The City offers property tax rebates for eligible seniors (65 years and older) with low incomes and people with disabilities with low incomes.",
+     "url": "https://www.mississauga.ca/services-and-programs/property-taxes/apply-for-a-tax-rebate/tax-rebate-for-residents-with-low-income/"
+    },
+    {
+     "claim": "amount",
+     "text": "If you qualify for the property tax rebate, you automatically qualify for the stormwater charge subsidy",
+     "url": "https://www.mississauga.ca/services-and-programs/property-taxes/apply-for-a-tax-rebate/tax-rebate-for-residents-with-low-income/"
+    },
+    {
+     "claim": "eligibility",
+     "text": "You may be eligible for a property tax rebate if either you or your spouse meet the following conditions:",
+     "url": "https://www.mississauga.ca/services-and-programs/property-taxes/apply-for-a-tax-rebate/tax-rebate-for-residents-with-low-income/"
+    },
+    {
+     "claim": "eligibility",
+     "text": "Are at least 65 years old, or have a disability",
+     "url": "https://www.mississauga.ca/services-and-programs/property-taxes/apply-for-a-tax-rebate/tax-rebate-for-residents-with-low-income/"
+    },
+    {
+     "claim": "eligibility",
+     "text": "Qualify as having low income",
+     "url": "https://www.mississauga.ca/services-and-programs/property-taxes/apply-for-a-tax-rebate/tax-rebate-for-residents-with-low-income/"
+    },
+    {
+     "claim": "eligibility",
+     "text": "Own and live in your own home for at least one year",
+     "url": "https://www.mississauga.ca/services-and-programs/property-taxes/apply-for-a-tax-rebate/tax-rebate-for-residents-with-low-income/"
+    },
+    {
+     "claim": "eligibility",
+     "text": "Receive benefits under income-tested federal programs like the Guaranteed Income Supplement (GIS) program or Ontario Disability Support Program (ODSP)",
+     "url": "https://www.mississauga.ca/services-and-programs/property-taxes/apply-for-a-tax-rebate/tax-rebate-for-residents-with-low-income/"
+    },
+    {
+     "claim": "deadline",
+     "text": "You must submit an application every year. The deadline to apply is December 31 of each year.",
+     "url": "https://www.mississauga.ca/services-and-programs/property-taxes/apply-for-a-tax-rebate/tax-rebate-for-residents-with-low-income/"
+    },
+    {
+     "claim": "note",
+     "text": "The City will not accept applications for previous years",
+     "url": "https://www.mississauga.ca/services-and-programs/property-taxes/apply-for-a-tax-rebate/tax-rebate-for-residents-with-low-income/"
+    },
+    {
+     "claim": "note",
+     "text": "If you co-own a property with someone other than your spouse, both and/or all of you must be receiving GIS or ODSP benefits to qualify for the tax rebate.",
+     "url": "https://www.mississauga.ca/services-and-programs/property-taxes/apply-for-a-tax-rebate/tax-rebate-for-residents-with-low-income/"
+    },
+    {
+     "claim": "benefits",
+     "text": "Ontario Disability Support Program (ODSP)",
+     "url": "https://www.mississauga.ca/services-and-programs/property-taxes/apply-for-a-tax-rebate/tax-rebate-for-residents-with-low-income/"
+    },
+    {
+     "claim": "application year",
+     "text": "For the 2026 application year, the 2025 T4A (OAS) slip is required.",
+     "url": "https://www.mississauga.ca/wp-content/uploads/2018/11/29091509/Tax-Rebate-Application-Form-April-2026.pdf"
+    },
+    {
+     "claim": "main home and one property",
+     "text": "as my/our \"principal residence\" and have not claimed a tax rebate in respect of any other property for the year in which this application is made.",
+     "url": "https://www.mississauga.ca/wp-content/uploads/2018/11/29091509/Tax-Rebate-Application-Form-April-2026.pdf"
+    },
+    {
+     "claim": "GIS age and benefit rule",
+     "text": "sixty-five (65) years of age or older and receive the Guaranteed",
+     "url": "https://www.mississauga.ca/wp-content/uploads/2018/11/29091509/Tax-Rebate-Application-Form-April-2026.pdf"
+    },
+    {
+     "claim": "disability benefit route",
+     "text": "Persons with Disabilities in Receipt of Ontario Disability Support (ODSP)",
+     "url": "https://www.mississauga.ca/wp-content/uploads/2018/11/29091509/Tax-Rebate-Application-Form-April-2026.pdf"
+    }
+   ],
+   "route": {
+    "short": "Check your home, income and benefit status",
+    "unmet": "Check the one-year home rule and either the age and GIS rules or the disability and ODSP rules."
+   }
+  },
+  {
+   "id": "hamilton-taxi-scrip",
+   "cities": [
+    "Hamilton"
+   ],
+   "province": "ON",
+   "level": "Hamilton",
+   "name": "Taxi Scrip Program (Hamilton)",
+   "category": "Transit",
+   "amount": "$40 in taxi coupons for $24",
+   "summary": "Hamilton offers discounted taxi rides for eligible residents through Accessible Transportation Services.",
+   "note": "Buy up to 3 books a month. Show your ATS photo ID when buying or using coupons. Trips stay in Hamilton or go to a listed transfer point.",
+   "gate": "route",
+   "eligibility": {
+    "mode": "all",
+    "items": [
+     "You live in the City of Hamilton.",
+     "You meet the disability and transit rules used for DARTS.",
+     "You are registered for Taxi Scrip and have an ATS photo ID card."
+    ]
+   },
+   "applyText": "Apply for Taxi Scrip",
+   "applyUrl": "https://www.hamilton.ca/home-neighbourhood/hsr/accessible-transit/ats-eligibility-registration",
+   "source": "https://www.hamilton.ca/home-neighbourhood/hsr/accessible-transit/taxi-scrip-program",
+   "detail": {
+    "aboutList": {
+     "lead": "Taxi Scrip Program",
+     "items": [
+      "Coupons do not expire.",
+      "Taxi drivers do not give change for coupons.",
+      "Without a valid ATS photo ID and your passenger number, the driver will not take your coupons."
+     ]
+    },
+    "steps": [
+     "Apply for Accessible Transportation Services.",
+     "Get your ATS photo ID card and buy coupons.",
+     "Write your passenger number on each coupon before using it."
+    ],
+    "documents": [
+     "ATS application",
+     "ATS photo ID card"
+    ],
+    "tips": []
+   },
+   "quotes": [
+    {
+     "claim": "amount and note",
+     "text": "Taxi Scrip coupons cost $24 per book. Each book has $40 worth of Taxi Scrip coupons. You can purchase up to three books per month.",
+     "url": "https://www.hamilton.ca/home-neighbourhood/hsr/accessible-transit/taxi-scrip-program"
+    },
+    {
+     "claim": "eligibility",
+     "text": "providing subsidized taxi fares to eligible City of Hamilton residents.",
+     "url": "https://www.hamilton.ca/home-neighbourhood/hsr/accessible-transit/taxi-scrip-program"
+    },
+    {
+     "claim": "eligibility",
+     "text": "Eligibility for Taxi Scrip is determined using the same eligibility criteria as DARTS",
+     "url": "https://www.hamilton.ca/home-neighbourhood/hsr/accessible-transit/taxi-scrip-program"
+    },
+    {
+     "claim": "eligibility",
+     "text": "Taxi Scrip users are required to have an ATS Photo ID card made.",
+     "url": "https://www.hamilton.ca/home-neighbourhood/hsr/accessible-transit/taxi-scrip-program"
+    },
+    {
+     "claim": "note",
+     "text": "Carry this card with you and be prepared to show it whenever you purchase or spend the Taxi Scrip coupons.",
+     "url": "https://www.hamilton.ca/home-neighbourhood/hsr/accessible-transit/taxi-scrip-program"
+    },
+    {
+     "claim": "note",
+     "text": "Taxi Scrip coupons can only be used for trips which have an origin and destination within the City of Hamilton, or to any of the following crossboundary transfer points",
+     "url": "https://www.hamilton.ca/home-neighbourhood/hsr/accessible-transit/taxi-scrip-program"
+    },
+    {
+     "claim": "detail",
+     "text": "Taxi Scrip coupons do not expire.",
+     "url": "https://www.hamilton.ca/home-neighbourhood/hsr/accessible-transit/taxi-scrip-program"
+    },
+    {
+     "claim": "detail",
+     "text": "The taxi driver will not provide change from Taxi Scrip coupons.",
+     "url": "https://www.hamilton.ca/home-neighbourhood/hsr/accessible-transit/taxi-scrip-program"
+    },
+    {
+     "claim": "required ID and number",
+     "text": "Drivers will refuse payment by Taxi Scrip coupons without a valid ATS photo ID card and passenger number.",
+     "url": "https://www.hamilton.ca/home-neighbourhood/hsr/accessible-transit/taxi-scrip-program"
+    }
+   ],
+   "route": {
+    "short": "Check DARTS eligibility and where you live",
+    "unmet": "You must live in Hamilton, meet DARTS eligibility rules, and register for Taxi Scrip."
+   }
+  },
+  {
+   "id": "hamilton-recreation-assistance",
+   "cities": [
+    "Hamilton"
+   ],
+   "province": "ON",
+   "level": "Hamilton",
+   "name": "Recreation Assistance Program (Hamilton)",
+   "category": "Recreation",
+   "amount": "Free or discounted recreation passes and discounts for children’s programs",
+   "summary": "Hamilton helps residents with low incomes pay for city recreation, skating, sports and camp.",
+   "note": "Benefits last 12 months. Adults choose one discounted pass. Children’s registered city program discounts are capped at $150 per child.",
+   "gate": "route",
+   "eligibility": {
+    "mode": "all",
+    "items": [
+     "You live in Hamilton.",
+     "The total after-tax income of all adults in your home is below the limit for your household.",
+     "You do not have a visitor permit."
+    ]
+   },
+   "applyText": "Apply for recreation help",
+   "applyUrl": "https://www.hamilton.ca/things-do/recreation/customer-service/recreation-assistance-program",
+   "source": "https://www.hamilton.ca/things-do/recreation/customer-service/recreation-assistance-program",
+   "detail": {
+    "aboutList": {
+     "lead": "Recreation Assistance Program",
+     "items": [
+      "Families can get free drop-in recreation and skating passes.",
+      "Adults can choose a discounted recreation, skating or Waterfit pass.",
+      "Children can get 65% off base camp fees for up to 15 days.",
+      "If you have a study or work permit, only pass discounts are available.",
+      "The program offers 90% off registered city programs for children under 18, up to $150 each.",
+      "The city offers 50% off some youth leagues, up to $100 or $150 depending on the sport."
+     ]
+    },
+    "steps": [
+     "Check Hamilton’s income table for your family size.",
+     "Get proof of your address and household income.",
+     "Complete and submit the application."
+    ],
+    "documents": [
+     "Proof of address dated within 60 days",
+     "Accepted proof of household income or benefit status"
+    ],
+    "tips": [],
+    "phone": "905-546-3747"
+   },
+   "quotes": [
+    {
+     "claim": "eligibility",
+     "text": "Individuals or families living in Hamilton below the Low Income Measure (LIM) level after taxes (line 23600).",
+     "url": "https://www.hamilton.ca/things-do/recreation/customer-service/recreation-assistance-program"
+    },
+    {
+     "claim": "amount and detail",
+     "text": "Free Family Participation Pass (valid for City wide drop-in recreation programs with no instructor)",
+     "url": "https://www.hamilton.ca/things-do/recreation/customer-service/recreation-assistance-program"
+    },
+    {
+     "claim": "amount and detail",
+     "text": "Free Family Skate Pass (valid for City wide drop-in public skates)",
+     "url": "https://www.hamilton.ca/things-do/recreation/customer-service/recreation-assistance-program"
+    },
+    {
+     "claim": "amount and note",
+     "text": "90% discount off City of Hamilton registered programs (up to $150 per child)",
+     "url": "https://www.hamilton.ca/things-do/recreation/customer-service/recreation-assistance-program"
+    },
+    {
+     "claim": "note",
+     "text": "Benefits valid for 12 months from approval date",
+     "url": "https://www.hamilton.ca/things-do/recreation/customer-service/recreation-assistance-program"
+    },
+    {
+     "claim": "note",
+     "text": "Benefits valid for 12 months from purchase date",
+     "url": "https://www.hamilton.ca/things-do/recreation/customer-service/recreation-assistance-program"
+    },
+    {
+     "claim": "note",
+     "text": "Adults/Seniors can choose one of the following:",
+     "url": "https://www.hamilton.ca/things-do/recreation/customer-service/recreation-assistance-program"
+    },
+    {
+     "claim": "detail",
+     "text": "65% discount off of year round Camp Kidaca programs (up to 15 days at the base fee)",
+     "url": "https://www.hamilton.ca/things-do/recreation/customer-service/recreation-assistance-program"
+    },
+    {
+     "claim": "steps",
+     "text": "dated within the last 60 days.",
+     "url": "https://www.hamilton.ca/things-do/recreation/customer-service/recreation-assistance-program"
+    },
+    {
+     "claim": "phone",
+     "text": "905-546-3747",
+     "url": "https://www.hamilton.ca/things-do/recreation/customer-service/recreation-assistance-program"
+    },
+    {
+     "claim": "income calculation",
+     "text": "Combined household income for all adults must be below the amount shown (line 23600).",
+     "url": "https://www.hamilton.ca/form/recreation-assistance-program-ap"
+    },
+    {
+     "claim": "permit restriction",
+     "text": "Visitor permits are not eligible for the program",
+     "url": "https://www.hamilton.ca/things-do/recreation/customer-service/recreation-assistance-program"
+    },
+    {
+     "claim": "permit restriction",
+     "text": "Those with study or work permits will be eligible for pass discounts only.",
+     "url": "https://www.hamilton.ca/things-do/recreation/customer-service/recreation-assistance-program"
+    },
+    {
+     "claim": "children’s discounts",
+     "text": "90% discount off City of Hamilton registered programs (up to $150 per child)",
+     "url": "https://www.hamilton.ca/things-do/recreation/customer-service/recreation-assistance-program"
+    },
+    {
+     "claim": "age limit",
+     "text": "the subsidy funds are allocated to assist children under the age of 18 with registered programs.",
+     "url": "https://www.hamilton.ca/things-do/recreation/customer-service/recreation-assistance-program"
+    },
+    {
+     "claim": "league discounts",
+     "text": "50% discount off Affiliated Minor Sport* league registration fees (up to a maximum of $100 on baseball, soccer, lacrosse or $150 on aquatics, hockey, skating, ringette)",
+     "url": "https://www.hamilton.ca/things-do/recreation/customer-service/recreation-assistance-program"
+    }
+   ],
+   "route": {
+    "short": "Check where you live and your family income",
+    "unmet": "You must live in Hamilton and have income below the city’s limit for your family size."
+   }
+  },
+  {
+   "id": "newmarket-care",
+   "cities": [
+    "Newmarket"
+   ],
+   "province": "ON",
+   "level": "Newmarket",
+   "name": "CARE (Newmarket)",
+   "category": "Recreation",
+   "amount": "Up to 50% off recreation program or membership registration",
+   "summary": "Newmarket residents can apply for help with the cost of town recreation.",
+   "note": "Apply at least four weeks before registration starts. Funding does not cover past fees. Check the current income cutoff with the town before you apply.",
+   "gate": "route",
+   "eligibility": {
+    "mode": "all",
+    "items": [
+     "You live in Newmarket.",
+     "Your family income meets the low-income cutoff on the CARE application form."
+    ]
+   },
+   "applyText": "Apply for CARE",
+   "applyUrl": "https://www.newmarket.ca/recreation-parks/fee-assistance-programs",
+   "source": "https://www.newmarket.ca/recreation-parks/fee-assistance-programs",
+   "detail": {
+    "aboutList": {
+     "lead": "CARE",
+     "items": [
+      "The discount applies each calendar year.",
+      "The town says review takes three to four weeks."
+     ]
+    },
+    "steps": [
+     "Gather income documents for family members aged 18 or older.",
+     "If you have children, gather the required child benefit or GST/HST notice.",
+     "Submit an online or paper application."
+    ],
+    "documents": [
+     "CRA Notice of Assessment for each family member aged 18 or older",
+     "Child Tax Benefit notice or GST/HST Credit notice for families with children"
+    ],
+    "tips": []
+   },
+   "quotes": [
+    {
+     "claim": "eligibility",
+     "text": "CARE is available to all Newmarket residents who can demonstrate a need for financial assistance through proof of income.",
+     "url": "https://www.newmarket.ca/recreation-parks/fee-assistance-programs"
+    },
+    {
+     "claim": "amount and detail",
+     "text": "up to a maximum of 50 per cent off program/membership registration each calendar year.",
+     "url": "https://www.newmarket.ca/recreation-parks/fee-assistance-programs"
+    },
+    {
+     "claim": "note",
+     "text": "approved funding is not retroactive",
+     "url": "https://www.newmarket.ca/recreation-parks/fee-assistance-programs"
+    },
+    {
+     "claim": "note",
+     "text": "We advise you apply well in advance (minimum 4 weeks) before the registration start date",
+     "url": "https://www.newmarket.ca/recreation-parks/fee-assistance-programs"
+    },
+    {
+     "claim": "detail",
+     "text": "the review and approval process takes 3 to 4 weeks from time of submission",
+     "url": "https://www.newmarket.ca/recreation-parks/fee-assistance-programs"
+    },
+    {
+     "claim": "documents",
+     "text": "Notice of Assessment (T451) for each family member that is 18 years and over.",
+     "url": "https://www.newmarket.ca/recreation-parks/fee-assistance-programs"
+    },
+    {
+     "claim": "income limit",
+     "text": "Low Income Cut-off table.",
+     "url": "https://www.newmarket.ca/media/file/care-applicationform2023"
+    }
+   ],
+   "route": {
+    "short": "Check where you live and your proof of income",
+    "unmet": "You must live in Newmarket and show that you need financial help by providing proof of income."
+   }
+  },
+  {
+   "id": "newmarket-water-wastewater-rebate",
+   "cities": [
+    "Newmarket"
+   ],
+   "province": "ON",
+   "level": "Newmarket",
+   "name": "Water and Wastewater Rebate (Newmarket)",
+   "category": "Daily living supports",
+   "amount": "$41.99 per month off the water and wastewater bill",
+   "summary": "Newmarket offers a bill rebate to residents on certain income support programs.",
+   "note": "Send proof that you still receive a listed benefit every year.",
+   "gate": "route",
+   "eligibility": {
+    "mode": "all",
+    "items": [
+     "You live in Newmarket and pay the residential water and wastewater bill for the property.",
+     "You get GIS, ODSP or Ontario Works, or the town accepts your similar income support benefit."
+    ]
+   },
+   "applyText": "Apply for the bill rebate",
+   "applyUrl": "https://www.newmarket.ca/resident-services/property-taxes/property-tax-rebates",
+   "source": "https://www.newmarket.ca/resident-services/property-taxes/property-tax-rebates",
+   "detail": {
+    "aboutList": {
+     "lead": "Water and Wastewater Rebate",
+     "items": [
+      "The rebate adds up to $503.88 per year.",
+      "Town staff contact NT Power to have the bill adjusted.",
+      "Owners and tenants can apply."
+     ]
+    },
+    "steps": [
+     "Fill out the Water and Wastewater Rebate Application.",
+     "Send the form and proof of your benefit to the town’s Property Tax department."
+    ],
+    "documents": [
+     "Water and Wastewater Rebate Application",
+     "Proof of GIS, ODSP or Ontario Works"
+    ],
+    "tips": []
+   },
+   "quotes": [
+    {
+     "claim": "eligibility",
+     "text": "The program is available to any resident paying a Newmarket residential water/wastewater bill for that property and receiving any of the following government programs:",
+     "url": "https://www.newmarket.ca/resident-services/property-taxes/property-tax-rebates"
+    },
+    {
+     "claim": "eligibility",
+     "text": "Guaranteed Income Supplement Ontario Disability Support Program Ontario Works Assistance",
+     "url": "https://www.newmarket.ca/resident-services/property-taxes/property-tax-rebates"
+    },
+    {
+     "claim": "amount",
+     "text": "The Water/Wastewater Rebate, for qualified applicants, is $41.99 per month ($503.88 per year).",
+     "url": "https://www.newmarket.ca/resident-services/property-taxes/property-tax-rebates"
+    },
+    {
+     "claim": "note",
+     "text": "provide proof annually to the Town of Newmarket, Property Tax department that you remain eligible",
+     "url": "https://www.newmarket.ca/resident-services/property-taxes/property-tax-rebates"
+    },
+    {
+     "claim": "detail",
+     "text": "Finance department staff will contact NT Power to adjust your utility bill accordingly",
+     "url": "https://www.newmarket.ca/resident-services/property-taxes/property-tax-rebates"
+    },
+    {
+     "claim": "benefit on the 2026 form",
+     "text": "• A similar federal or provincial income support program",
+     "url": "https://www.newmarket.ca/media/file/residential-water-wastewater-rebate-application-form"
+    },
+    {
+     "claim": "owner or tenant",
+     "text": "The program is available to any resident (owner or tenant) paying a Newmarket residential water/wastewater bill",
+     "url": "https://www.newmarket.ca/media/file/residential-water-wastewater-rebate-application-form"
+    }
+   ],
+   "route": {
+    "short": "Check your water bill and benefit",
+    "unmet": "You must live in Newmarket, pay the water bill, and get GIS, ODSP, Ontario Works or a similar benefit the town accepts."
+   }
+  },
+  {
+   "id": "markham-assisted-recycling",
+   "cities": [
+    "Markham"
+   ],
+   "province": "ON",
+   "level": "Markham",
+   "name": "Assisted Recycling Collection Service (Markham)",
+   "category": "Daily living supports",
+   "amount": "Pickup of household waste from an agreed spot on your property",
+   "summary": "Markham can collect garbage and recycling from an agreed spot if a physical disability stops you from putting them at the curb.",
+   "note": "The city reviews your application every 12 months. You still need to follow the city’s set-out rules.",
+   "gate": "route",
+   "eligibility": {
+    "mode": "all",
+    "items": [
+     "A temporary or permanent physical disability prevents you from putting waste at the curb.",
+     "A physician must certify your application.",
+     "Nobody at home or outside your home is available to put the waste out for you."
+    ]
+   },
+   "applyText": "Apply for assisted collection",
+   "applyUrl": "https://www.markham.ca/neighbourhood-services/recycling-garbage/assisted-collection-service",
+   "source": "https://www.markham.ca/neighbourhood-services/recycling-garbage/assisted-collection-service",
+   "detail": {
+    "aboutList": {
+     "lead": "Assisted Recycling Collection Service",
+     "items": [
+      "The service can pick up green bins, blue boxes and clear garbage bags.",
+      "An approved applicant gets a home visit to agree on a pickup spot.",
+      "If your disability is temporary, staff will review your need for the service on a date you agree to."
+     ]
+    },
+    "steps": [
+     "Download the form or call for a copy.",
+     "Get the physician’s certification and send the form to the city.",
+     "If approved, agree on a pickup spot and sign the waiver during the home visit."
+    ],
+    "documents": [
+     "Assisted Recycling Collection Application Form",
+     "Physician’s certification",
+     "Liability waiver after approval"
+    ],
+    "tips": [],
+    "phone": "905-477-5530"
+   },
+   "quotes": [
+    {
+     "claim": "eligibility",
+     "text": "If you are unable to place your recycling and garbage material at the curb due to a temporary or permanent physical disability",
+     "url": "https://www.markham.ca/neighbourhood-services/recycling-garbage/assisted-collection-service"
+    },
+    {
+     "claim": "eligibility",
+     "text": "Physician's Certification is required.",
+     "url": "https://www.markham.ca/neighbourhood-services/recycling-garbage/assisted-collection-service"
+    },
+    {
+     "claim": "amount and detail",
+     "text": "a new location to collect your green bin, blue box, and clear bag garbage on your scheduled collection day will be agreed upon.",
+     "url": "https://www.markham.ca/neighbourhood-services/recycling-garbage/assisted-collection-service"
+    },
+    {
+     "claim": "note",
+     "text": "You application will be reviewed every 12 months.",
+     "url": "https://www.markham.ca/neighbourhood-services/recycling-garbage/assisted-collection-service"
+    },
+    {
+     "claim": "note",
+     "text": "Residents must continue to follow all material set out rules.",
+     "url": "https://www.markham.ca/neighbourhood-services/recycling-garbage/assisted-collection-service"
+    },
+    {
+     "claim": "detail",
+     "text": "City Staff will visit you to confirm your information once your application is approved.",
+     "url": "https://www.markham.ca/neighbourhood-services/recycling-garbage/assisted-collection-service"
+    },
+    {
+     "claim": "phone",
+     "text": "905.477.5530",
+     "url": "https://www.markham.ca/neighbourhood-services/recycling-garbage/assisted-collection-service"
+    },
+    {
+     "claim": "no available help",
+     "text": "No other person resides at the above address who is capable to place out the material. (c) No other person (a friend, a relative or a contractor) is available to place out the material.",
+     "url": "https://www.markham.ca/sites/default/files/neighbourhood-sevices/Assisted-Waste-Recycling-Collection-Serv-App.pdf"
+    },
+    {
+     "claim": "review for temporary disability",
+     "text": "If you have a temporary disability, City staff will re-evaluate your application on a date that you agree to.",
+     "url": "https://www.markham.ca/neighbourhood-services/recycling-garbage/assisted-collection-service"
+    }
+   ],
+   "route": {
+    "short": "Check if you need help putting waste out",
+    "unmet": "A doctor must confirm that you cannot put waste at the curb, and no one else can be available to help."
+   }
+  },
+  {
+   "id": "richmond-hill-fee-assistance",
+   "cities": [
+    "Richmond Hill"
+   ],
+   "province": "ON",
+   "level": "Richmond Hill",
+   "name": "Fee Assistance Program (Richmond Hill)",
+   "category": "Recreation",
+   "amount": "Up to $200 per family member for city recreation and culture",
+   "summary": "Eligible families can apply for a credit for Richmond Hill recreation and culture.",
+   "note": "Use the credit by December 31 of the approval year. It cannot be carried over or transferred. Apply again each year.",
+   "gate": "route",
+   "eligibility": {
+    "mode": "all",
+    "items": [
+     "You live in Richmond Hill and can give two proofs of address.",
+     "Your individual or combined family income is below the limit for your family size.",
+     "You can provide accepted proof of income.",
+     "You do not get other funding, or you get York Region PLAY and need a top-up."
+    ]
+   },
+   "applyText": "Apply for fee assistance",
+   "applyUrl": "https://www.richmondhill.ca/parks-recreation-culture/recreation-and-sports/fee-assistance/",
+   "source": "https://www.richmondhill.ca/parks-recreation-culture/recreation-and-sports/fee-assistance/",
+   "detail": {
+    "aboutList": {
+     "lead": "Fee Assistance Program",
+     "items": [
+      "Funds go into your ActiveRH account after approval.",
+      "Richmond Hill staff review the application.",
+      "Roommates and other people outside your immediate family apply on their own unless they study full time.",
+      "The city lists income limits of $21,637 for one person and $26,336 for two."
+     ]
+    },
+    "steps": [
+     "Check the income table for your family size.",
+     "Get two proofs of address and proof of income.",
+     "Submit the fee assistance application."
+    ],
+    "documents": [
+     "Two recent proofs of Richmond Hill residency",
+     "CRA Notice of Assessment for each adult aged 18 or older in your immediate family"
+    ],
+    "tips": []
+   },
+   "quotes": [
+    {
+     "claim": "amount",
+     "text": "a subsidy of up to $200 for each family member",
+     "url": "https://www.richmondhill.ca/parks-recreation-culture/recreation-and-sports/fee-assistance/"
+    },
+    {
+     "claim": "eligibility",
+     "text": "Are current residents of Richmond Hill with proof of residency such as a recent utility bill, driver's licence, a lease agreement or a mortgage statement (please provide two of these items)",
+     "url": "https://www.richmondhill.ca/parks-recreation-culture/recreation-and-sports/fee-assistance/"
+    },
+    {
+     "claim": "eligibility",
+     "text": "Have a total individual or combined family income below the low income cut off (LICO) amounts:",
+     "url": "https://www.richmondhill.ca/parks-recreation-culture/recreation-and-sports/fee-assistance/"
+    },
+    {
+     "claim": "eligibility",
+     "text": "Can provide a current Notice of Assessment from the Canada Revenue Agency",
+     "url": "https://www.richmondhill.ca/parks-recreation-culture/recreation-and-sports/fee-assistance/"
+    },
+    {
+     "claim": "eligibility",
+     "text": "Are not receiving funding from another source OR are receiving funding from York Region PLAY and require assistance with top-up",
+     "url": "https://www.richmondhill.ca/parks-recreation-culture/recreation-and-sports/fee-assistance/"
+    },
+    {
+     "claim": "deadline",
+     "text": "The funds must be used by December 31 within the approved year.",
+     "url": "https://www.richmondhill.ca/parks-recreation-culture/recreation-and-sports/fee-assistance/"
+    },
+    {
+     "claim": "note",
+     "text": "The funds will not carry over to the next calendar year and are non-transferable.",
+     "url": "https://www.richmondhill.ca/parks-recreation-culture/recreation-and-sports/fee-assistance/"
+    },
+    {
+     "claim": "note",
+     "text": "A new application must be submitted every year.",
+     "url": "https://www.richmondhill.ca/parks-recreation-culture/recreation-and-sports/fee-assistance/"
+    },
+    {
+     "claim": "detail",
+     "text": "Once approved the funds will automatically appear in your ActiveRH",
+     "url": "https://www.richmondhill.ca/parks-recreation-culture/recreation-and-sports/fee-assistance/"
+    },
+    {
+     "claim": "detail",
+     "text": "Understand that Richmond Hill staff must review and approve the request",
+     "url": "https://www.richmondhill.ca/parks-recreation-culture/recreation-and-sports/fee-assistance/"
+    },
+    {
+     "claim": "income documents",
+     "text": "NOTICE OF ASSESSMENT(s) is REQUIRED for ALL immediate family members that are adults (18 years+).",
+     "url": "https://www.richmondhill.ca/parks-recreation-culture/recreation-and-sports/fee-assistance/"
+    },
+    {
+     "claim": "separate applications",
+     "text": "This does not include roommates or other non-immediate family members. They must complete their own application, unless a full-time student.",
+     "url": "https://www.richmondhill.ca/parks-recreation-culture/recreation-and-sports/fee-assistance/"
+    },
+    {
+     "claim": "income limits",
+     "text": "$21,637",
+     "url": "https://www.richmondhill.ca/parks-recreation-culture/recreation-and-sports/fee-assistance/"
+    },
+    {
+     "claim": "income limits",
+     "text": "$26,336",
+     "url": "https://www.richmondhill.ca/parks-recreation-culture/recreation-and-sports/fee-assistance/"
+    }
+   ],
+   "route": {
+    "short": "Check residency, income and other funding",
+    "unmet": "You must live in Richmond Hill, meet its income rules and have no other funding except York Region PLAY for a top-up."
+   }
+  },
+  {
+   "id": "burlington-low-income-tax-reduction",
+   "cities": [
+    "Burlington"
+   ],
+   "province": "ON",
+   "level": "Burlington",
+   "name": "Low-Income Property Tax Reduction Program (Burlington)",
+   "category": "Tax",
+   "amount": "$575 off property taxes under the city bylaw",
+   "summary": "Burlington offers a property tax reduction for eligible owners who receive ODSP or meet its seniors’ rules.",
+   "note": "Apply each year by December 31. The city page still shows 2026. CPP disability or the Disability Tax Credit alone is not enough.",
+   "gate": "route",
+   "eligibility": {
+    "mode": "all",
+    "items": [
+     "You have owned and lived in your main home in Burlington for at least one year.",
+     "Neither you nor your spouse owns more than one Burlington property, and your taxes are paid in full.",
+     "You get monthly ODSP, or you or your spouse is 65 or older and gets GIS.",
+     "You still own the home on December 31 of the year you claim."
+    ]
+   },
+   "applyText": "Apply for the tax reduction",
+   "applyUrl": "https://www.burlington.ca/property-taxes/rebates-and-deferrals/low-income-property-tax-reduction-program/",
+   "source": "https://www.burlington.ca/property-taxes/rebates-and-deferrals/low-income-property-tax-reduction-program/",
+   "detail": {
+    "aboutList": {
+     "lead": "Low-Income Property Tax Reduction Program",
+     "items": [
+      "ODSP applicants need their prior-year T5007 and ministry confirmation.",
+      "GIS applicants need their prior-year T4A (OAS) or GIS entitlement letter.",
+      "Only one reduction applies to each property per year, and the city does not issue refunds."
+     ]
+    },
+    "steps": [
+     "Gather proof of your benefit.",
+     "Fill out the online or print form.",
+     "Submit it by December 31 of the current tax year."
+    ],
+    "documents": [
+     "Prior-year T5007 with Box 11 payments and ministry confirmation for ODSP",
+     "Prior-year T4A (OAS) with Box 21 payments or GIS entitlement letter for GIS"
+    ],
+    "tips": []
+   },
+   "quotes": [
+    {
+     "claim": "amount",
+     "text": "offers a $575 reduction on property taxes",
+     "url": "https://www.burlington.ca/property-taxes/rebates-and-deferrals/low-income-property-tax-reduction-program/"
+    },
+    {
+     "claim": "eligibility",
+     "text": "To qualify for this program, you must be the owner and/or your spouse must: be 65 years of age or older, receive the Guaranteed Income Supplement (GIS)",
+     "url": "https://www.burlington.ca/property-taxes/rebates-and-deferrals/low-income-property-tax-reduction-program/"
+    },
+    {
+     "claim": "eligibility",
+     "text": "To qualify for this program, you must be the owner and receive income support paid under the Ontario Disability Support Program Act",
+     "url": "https://www.burlington.ca/property-taxes/rebates-and-deferrals/low-income-property-tax-reduction-program/"
+    },
+    {
+     "claim": "eligibility",
+     "text": "Applicants must receive ODSP monthly payments.",
+     "url": "https://www.burlington.ca/property-taxes/rebates-and-deferrals/low-income-property-tax-reduction-program/"
+    },
+    {
+     "claim": "deadline",
+     "text": "If you are eligible, you must apply every year. Your application must be submitted by Dec. 31 of the current tax year.",
+     "url": "https://www.burlington.ca/property-taxes/rebates-and-deferrals/low-income-property-tax-reduction-program/"
+    },
+    {
+     "claim": "note",
+     "text": "Programs such as the Canadian Pension Plan (CPP) disability benefit or the Disability tax credit (DTC) etc alone does not qualify for this property tax reduction.",
+     "url": "https://www.burlington.ca/property-taxes/rebates-and-deferrals/low-income-property-tax-reduction-program/"
+    },
+    {
+     "claim": "detail",
+     "text": "submit your prior year T5007 Statement of Benefits with payments in Box 11",
+     "url": "https://www.burlington.ca/property-taxes/rebates-and-deferrals/low-income-property-tax-reduction-program/"
+    },
+    {
+     "claim": "detail",
+     "text": "submit confirmation from the Ministry of Children, Community and Social Services",
+     "url": "https://www.burlington.ca/property-taxes/rebates-and-deferrals/low-income-property-tax-reduction-program/"
+    },
+    {
+     "claim": "detail",
+     "text": "submit your prior year T4A(OAS) slip with payments in Box 21 or GIS Entitlement letter.",
+     "url": "https://www.burlington.ca/property-taxes/rebates-and-deferrals/low-income-property-tax-reduction-program/"
+    },
+    {
+     "claim": "one-year rule",
+     "text": "You must be the assessed owner and occupant of a residential property in the City of Burlington for at least one year before you submit your application.",
+     "url": "https://www.burlington.ca/property-taxes/rebates-and-deferrals/low-income-property-tax-reduction-program/"
+    },
+    {
+     "claim": "home and tax rules",
+     "text": "You or your spouse is the registered owner(s) of only one property in the City of Burlington. Your property taxes must be paid in full.",
+     "url": "https://www.burlington.ca/property-taxes/rebates-and-deferrals/low-income-property-tax-reduction-program/"
+    },
+    {
+     "claim": "published application year",
+     "text": "Applications for the 2026 property tax reduction program are now being accepted",
+     "url": "https://www.burlington.ca/property-taxes/rebates-and-deferrals/low-income-property-tax-reduction-program/"
+    },
+    {
+     "claim": "year-end ownership",
+     "text": "does not own the subject property as of December 31st of the year for which a tax reduction is claimed",
+     "url": "https://www.burlington.ca/media/q0jhziat/029-2024-by-law.pdf"
+    },
+    {
+     "claim": "bylaw amount",
+     "text": "Seventy Five Dollars ($575.00) against real property taxes imposed by the City in",
+     "url": "https://www.burlington.ca/media/q0jhziat/029-2024-by-law.pdf"
+    },
+    {
+     "claim": "one reduction and no refund",
+     "text": "No more than one reduction shall be granted on a property in a given year.",
+     "url": "https://www.burlington.ca/media/cv5jgfqf/low-income-property-tax-program-2026.pdf"
+    },
+    {
+     "claim": "one reduction and no refund",
+     "text": "No refunds will be issued.",
+     "url": "https://www.burlington.ca/media/cv5jgfqf/low-income-property-tax-program-2026.pdf"
+    },
+    {
+     "claim": "year of posted paper form",
+     "text": "Submit application by December 31, 2026",
+     "url": "https://www.burlington.ca/media/cv5jgfqf/low-income-property-tax-program-2026.pdf"
+    },
+    {
+     "claim": "one-property rule",
+     "text": "that owner or the spouse of the owner is the owner of more than one property in the City.",
+     "url": "https://www.burlington.ca/media/q0jhziat/029-2024-by-law.pdf"
+    }
+   ],
+   "route": {
+    "short": "Check home ownership and your benefit",
+    "unmet": "Check the one-year main-home rule, the one-property rule, paid taxes, and either monthly ODSP or the age and GIS rules."
+   }
+  },
+  {
+   "id": "york-support-person-card",
+   "cities": [
+    "Markham",
+    "Vaughan",
+    "Richmond Hill",
+    "Newmarket",
+    "Aurora",
+    "East Gwillimbury",
+    "Georgina",
+    "King",
+    "Whitchurch-Stouffville"
+   ],
+   "province": "ON",
+   "level": "York Region",
+   "name": "Support Person Assistance Card (York Region)",
+   "category": "Transit",
+   "amount": "One support person rides free with the YRT cardholder",
+   "summary": "York Region Transit offers a photo card for riders who need a support person because of a disability.",
+   "note": "You still pay your fare. Cards last up to 10 years for applicants 16 or older, or up to 5 years if younger. Renew with a new form and photo.",
+   "gate": "route",
+   "eligibility": {
+    "mode": "all",
+    "items": [
+     "A permanent or temporary disability means you need a support person on YRT.",
+     "An authorized regulated health care professional must confirm this need."
+    ]
+   },
+   "applyText": "Apply for a support person card",
+   "applyUrl": "https://www.yrt.ca/fares/support-person-assistance-card/",
+   "source": "https://www.yrt.ca/fares/support-person-assistance-card/",
+   "detail": {
+    "aboutList": {
+     "lead": "Support Person Assistance Card",
+     "items": [
+      "The support person needs to travel with you for the whole trip.",
+      "Other companions pay their fare."
+     ]
+    },
+    "steps": [
+     "Fill out the application.",
+     "Have an authorized health care professional complete their part and certify your passport photo.",
+     "Mail the completed form and photo."
+    ],
+    "documents": [
+     "Support Person Assistance Card application",
+     "Certified current colour passport photo"
+    ],
+    "tips": []
+   },
+   "quotes": [
+    {
+     "claim": "amount",
+     "text": "The card permits a support person to travel on YRT with the eligible customer (cardholder) at no additional cost.",
+     "url": "https://www.yrt.ca/fares/support-person-assistance-card/"
+    },
+    {
+     "claim": "amount",
+     "text": "the Support Person Assistance Card only exempts the fare for one support person.",
+     "url": "https://www.yrt.ca/fares/support-person-assistance-card/"
+    },
+    {
+     "claim": "eligibility",
+     "text": "Customers who need to be accompanied by a support person when travelling on YRT because of their disability (permanent or temporary) may apply",
+     "url": "https://www.yrt.ca/fares/support-person-assistance-card/"
+    },
+    {
+     "claim": "eligibility",
+     "text": "This health care professional must certify that the applicant is a person who, because of their permanent or temporary disability, needs to be accompanied by a support person.",
+     "url": "https://www.yrt.ca/fares/support-person-assistance-card/"
+    },
+    {
+     "claim": "note",
+     "text": "Cardholders must still pay their regular fare when using YRT with a support person.",
+     "url": "https://www.yrt.ca/fares/support-person-assistance-card/"
+    },
+    {
+     "claim": "note",
+     "text": "maximum of 10 years for customers aged 16 years old and over, and for a maximum of five years for customers under the age of 16 at the time of application submission.",
+     "url": "https://www.yrt.ca/fares/support-person-assistance-card/"
+    },
+    {
+     "claim": "note",
+     "text": "The card must be renewed by submitting a new application and photo upon expiry.",
+     "url": "https://www.yrt.ca/fares/support-person-assistance-card/"
+    },
+    {
+     "claim": "detail",
+     "text": "To travel for free, the support person must accompany the cardholder on their entire trip.",
+     "url": "https://www.yrt.ca/fares/support-person-assistance-card/"
+    },
+    {
+     "claim": "detail",
+     "text": "Additional companions must pay a fare.",
+     "url": "https://www.yrt.ca/fares/support-person-assistance-card/"
+    }
+   ],
+   "route": {
+    "short": "Check if you need a support person",
+    "unmet": "An authorized health care professional must confirm that your disability means you need a support person on YRT."
+   }
+  },
+  {
+   "id": "kingston-tax-deferral",
+   "cities": [
+    "Kingston"
+   ],
+   "province": "ON",
+   "level": "Kingston",
+   "name": "Tax Deferral Program (Kingston)",
+   "category": "Tax",
+   "amount": "Put off up to half of annual property tax, to a maximum of $1,000 a year",
+   "summary": "Kingston offers a property tax deferral to eligible homeowners. Interest applies.",
+   "note": "Apply by the end of April each year. Pay taxes that are not deferred on their regular due dates.",
+   "gate": "route",
+   "eligibility": {
+    "mode": "all",
+    "items": [
+     "You live in the property as your main home.",
+     "You or your spouse has owned the home for at least one year.",
+     "You are a property owner who gets ODSP, or you are 65 or older and get GIS."
+    ]
+   },
+   "applyText": "Apply for tax deferral",
+   "applyUrl": "https://www.cityofkingston.ca/property-taxes/tax-assistance-and-rebates/",
+   "source": "https://www.cityofkingston.ca/property-taxes/tax-assistance-and-rebates/",
+   "detail": {
+    "aboutList": {
+     "lead": "Tax Deferral Program",
+     "items": [
+      "This puts off payment but does not cancel the tax.",
+      "The interest rate matches what the city pays for short-term bank loans.",
+      "The city puts a lien on the home and you must repay the deferred tax when you sell it.",
+      "If you get Ontario Works, ask Kingston before you apply because the form and the city page differ.",
+      "Seniors cannot claim both this deferral and the city’s senior property tax credit."
+     ]
+    },
+    "steps": [
+     "Gather proof of ODSP or GIS.",
+     "Complete the Tax Deferral Program application.",
+     "Submit it by the end of April."
+    ],
+    "documents": [
+     "Proof of ODSP or GIS",
+     "Tax Deferral Program application"
+    ],
+    "tips": []
+   },
+   "quotes": [
+    {
+     "claim": "amount",
+     "text": "you can defer up to 50 percent of your annual property tax, to a maximum of $1,000 per year.",
+     "url": "https://www.cityofkingston.ca/property-taxes/tax-assistance-and-rebates/"
+    },
+    {
+     "claim": "summary",
+     "text": "You will be charged interest on the deferred portion of your taxes",
+     "url": "https://www.cityofkingston.ca/property-taxes/tax-assistance-and-rebates/"
+    },
+    {
+     "claim": "deadline",
+     "text": "Application Deadline: End of April each year.",
+     "url": "https://www.cityofkingston.ca/property-taxes/tax-assistance-and-rebates/"
+    },
+    {
+     "claim": "note",
+     "text": "You must pay the balance of your taxes not deferred according to the regular payment due dates.",
+     "url": "https://www.cityofkingston.ca/property-taxes/tax-assistance-and-rebates/"
+    },
+    {
+     "claim": "eligibility",
+     "text": "You must live at the property as your main home.",
+     "url": "https://www.cityofkingston.ca/property-taxes/tax-assistance-and-rebates/"
+    },
+    {
+     "claim": "eligibility",
+     "text": "You and / or your spouse must have owned the property for at least one year before applying.",
+     "url": "https://www.cityofkingston.ca/property-taxes/tax-assistance-and-rebates/"
+    },
+    {
+     "claim": "eligibility",
+     "text": "Property owners 65 year or older, receiving the Guaranteed Income Supplement Property owners receiving ODSP benefits",
+     "url": "https://www.cityofkingston.ca/property-taxes/tax-assistance-and-rebates/"
+    },
+    {
+     "claim": "detail",
+     "text": "at the same interest rate as what we pay for short-term bank loans.",
+     "url": "https://www.cityofkingston.ca/property-taxes/tax-assistance-and-rebates/"
+    },
+    {
+     "claim": "lien and repayment",
+     "text": "repayment to be made at such time as the property is sold.",
+     "url": "https://media-004-ca.cdn.govstack.com/cityofkingston-002-ca/media/ahdki4h0/clerks_form_tax-deferral-program-application.pdf"
+    },
+    {
+     "claim": "conflicting benefits on form",
+     "text": "I receive benefits under the Ontario Works Act.",
+     "url": "https://media-004-ca.cdn.govstack.com/cityofkingston-002-ca/media/ahdki4h0/clerks_form_tax-deferral-program-application.pdf"
+    },
+    {
+     "claim": "benefits on city page",
+     "text": "You must receive benefits from the Guaranteed Income Supplement, under the Old Age Security Act or from ODSP.",
+     "url": "https://www.cityofkingston.ca/property-taxes/tax-assistance-and-rebates/"
+    },
+    {
+     "claim": "cannot combine tax programs",
+     "text": "the Residential Tax Deferral, but not both.",
+     "url": "https://media-004-ca.cdn.govstack.com/cityofkingston-002-ca/media/ahdki4h0/clerks_form_tax-deferral-program-application.pdf"
+    }
+   ],
+   "route": {
+    "short": "Check your home and benefits",
+    "unmet": "You must meet the main-home and ownership rules and receive ODSP, or be 65 or older and receive GIS."
+   }
+  },
+  {
+   "id": "mississauga-outdoor-maintenance",
+   "cities": [
+    "Mississauga"
+   ],
+   "province": "ON",
+   "level": "Mississauga",
+   "name": "Outdoor Maintenance Subsidy for Residents with Low Income (Mississauga)",
+   "category": "Daily living supports",
+   "amount": "Help with paid yard work or snow removal",
+   "summary": "Mississauga helps with some outdoor maintenance costs for residents on GIS or ODSP who meet its housing and income rules.",
+   "note": "For 2026 costs, apply January 1 to March 31, 2027. A building that handles maintenance, or a resident over 16 who can do the work, makes the home ineligible.",
+   "gate": "route",
+   "eligibility": {
+    "mode": "all",
+    "items": [
+     "You are at least 65 or have a disability, and you have a low income.",
+     "You own or rent your main home, or are married to its owner.",
+     "You got GIS or ODSP in the year you are claiming.",
+     "You can show proof of payment for the services you claim.",
+     "No one over 16 living there can do the work, and building management does not do it."
+    ]
+   },
+   "applyText": "Check how to apply for the subsidy",
+   "applyUrl": "https://www.mississauga.ca/services-and-programs/community-support-programs/outdoor-maintenance-subsidy-for-residents-with-low-income/",
+   "source": "https://www.mississauga.ca/services-and-programs/community-support-programs/outdoor-maintenance-subsidy-for-residents-with-low-income/",
+   "detail": {
+    "aboutList": {
+     "lead": "Outdoor Maintenance Subsidy for Residents with Low Income",
+     "items": [
+      "Eligible work includes snow removal, yard cleanup, lawn care and gardening.",
+      "The city can check your receipts with the people who did the work.",
+      "The page lists the payment receipt form but does not link the main form, so ask Mississauga for it."
+     ]
+    },
+    "steps": [
+     "Fill out the outdoor maintenance application.",
+     "Collect receipts and any required benefit documents.",
+     "Submit your application by email, mail or drop box."
+    ],
+    "documents": [
+     "Outdoor Maintenance Subsidy Application Form",
+     "Receipt or proof of payment",
+     "T4A (OAS) with Box 21 payments for the claim year if you get GIS"
+    ],
+    "tips": []
+   },
+   "quotes": [
+    {
+     "claim": "amount",
+     "text": "You can claim a subsidy for eligible services you’ve paid for including: Garden work Lawn care Plant and tree care Yard clean-up Snow removal",
+     "url": "https://www.mississauga.ca/services-and-programs/community-support-programs/outdoor-maintenance-subsidy-for-residents-with-low-income/"
+    },
+    {
+     "claim": "eligibility",
+     "text": "Are at least 65 years old, or have a disability Qualify as having low income",
+     "url": "https://www.mississauga.ca/services-and-programs/community-support-programs/outdoor-maintenance-subsidy-for-residents-with-low-income/"
+    },
+    {
+     "claim": "eligibility",
+     "text": "You own or rent the property, or you’re married to the property owner",
+     "url": "https://www.mississauga.ca/services-and-programs/community-support-programs/outdoor-maintenance-subsidy-for-residents-with-low-income/"
+    },
+    {
+     "claim": "eligibility",
+     "text": "The property you’re claiming expenses for must be your primary residence",
+     "url": "https://www.mississauga.ca/services-and-programs/community-support-programs/outdoor-maintenance-subsidy-for-residents-with-low-income/"
+    },
+    {
+     "claim": "eligibility",
+     "text": "Receive benefits under the Guaranteed Income Supplement (GIS) program or Ontario Disability Support Program (ODSP) during the year you’re claiming the subsidy",
+     "url": "https://www.mississauga.ca/services-and-programs/community-support-programs/outdoor-maintenance-subsidy-for-residents-with-low-income/"
+    },
+    {
+     "claim": "eligibility",
+     "text": "Have proof of payment or a receipt for maintenance services you’re claiming",
+     "url": "https://www.mississauga.ca/services-and-programs/community-support-programs/outdoor-maintenance-subsidy-for-residents-with-low-income/"
+    },
+    {
+     "claim": "eligibility and note",
+     "text": "Someone over the age of 16 lives at the property and can perform outdoor maintenance services at the property",
+     "url": "https://www.mississauga.ca/services-and-programs/community-support-programs/outdoor-maintenance-subsidy-for-residents-with-low-income/"
+    },
+    {
+     "claim": "eligibility and note",
+     "text": "You live in an apartment building or condominium where outdoor maintenance is handled by building management",
+     "url": "https://www.mississauga.ca/services-and-programs/community-support-programs/outdoor-maintenance-subsidy-for-residents-with-low-income/"
+    },
+    {
+     "claim": "deadline",
+     "text": "Applications must be submitted between January 1 and March 31 of the following year.",
+     "url": "https://www.mississauga.ca/services-and-programs/community-support-programs/outdoor-maintenance-subsidy-for-residents-with-low-income/"
+    },
+    {
+     "claim": "deadline",
+     "text": "Applications for 2026 will open on January 1, 2027.",
+     "url": "https://www.mississauga.ca/services-and-programs/community-support-programs/outdoor-maintenance-subsidy-for-residents-with-low-income/"
+    },
+    {
+     "claim": "detail",
+     "text": "The City may audit payment receipts and contact service providers to confirm details of services provided.",
+     "url": "https://www.mississauga.ca/services-and-programs/community-support-programs/outdoor-maintenance-subsidy-for-residents-with-low-income/"
+    },
+    {
+     "claim": "main form",
+     "text": "Complete the Outdoor Maintenance Subsidy Application Form",
+     "url": "https://www.mississauga.ca/services-and-programs/community-support-programs/outdoor-maintenance-subsidy-for-residents-with-low-income/"
+    },
+    {
+     "claim": "receipt form",
+     "text": "Payment receipt form",
+     "url": "https://www.mississauga.ca/services-and-programs/community-support-programs/outdoor-maintenance-subsidy-for-residents-with-low-income/"
+    }
+   ],
+   "route": {
+    "short": "Check income, benefits and help at home",
+    "unmet": "You must meet the low-income and home rules, have GIS or ODSP, and be 65 or older or have a disability."
+   }
+  },
+  {
+   "id": "waterloo-townships-kiwanis-transit",
+   "cities": [
+    "Wellesley",
+    "Wilmot",
+    "Woolwich"
+   ],
+   "province": "ON",
+   "level": "Region of Waterloo",
+   "name": "Kiwanis Transit (Region of Waterloo)",
+   "category": "Transit",
+   "amount": "Specialized rides in Wellesley, Wilmot and Woolwich",
+   "summary": "Kiwanis Transit offers accessible rides for township residents who meet one of its age or disability rules.",
+   "note": "Everyone under 65 needs a mobility assessment. Kiwanis Transit may also ask other riders for one.",
+   "gate": "route",
+   "eligibility": {
+    "mode": "any",
+    "items": [
+     "You are 65 or older and can show proof of age.",
+     "You are registered with CNIB and can show proof.",
+     "You have a physical disability.",
+     "You have a developmental disability.",
+     "You have a temporary disability that affects mobility."
+    ]
+   },
+   "applyText": "Apply to ride",
+   "applyUrl": "https://www.k-transit.com/eligible-riders",
+   "source": "https://www.k-transit.com/eligible-riders",
+   "detail": {
+    "aboutList": {
+     "lead": "Kiwanis Transit",
+     "items": [
+      "You must live in Wellesley, Wilmot or Woolwich.",
+      "A medical professional fills out the mobility assessment, if required."
+     ]
+    },
+    "steps": [
+     "Download and fill in the rider application.",
+     "If required, have a medical professional complete the mobility assessment.",
+     "Mail, email or fax the forms, or drop them off."
+    ],
+    "documents": [
+     "Eligible Rider Application Form",
+     "Mobility Assessment Form if required",
+     "Proof of age or CNIB registration if using that route"
+    ],
+    "tips": [],
+    "phone": "519-669-4533"
+   },
+   "quotes": [
+    {
+     "claim": "amount",
+     "text": "Kiwanis Transit offers specialized transit service to Wellesley, Wilmot and Woolwich townships.",
+     "url": "https://www.grt.ca/mobilityplus/specialized-transit-services-for-township-residents/"
+    },
+    {
+     "claim": "eligibility",
+     "text": "All eligible riders must reside in Wellesley, Wilmot & Woolwich Townships.",
+     "url": "https://www.k-transit.com/eligible-riders"
+    },
+    {
+     "claim": "eligibility",
+     "text": "65 years of age or older (proof of age required)",
+     "url": "https://www.k-transit.com/eligible-riders"
+    },
+    {
+     "claim": "eligibility",
+     "text": "CNIB registrant (proof of registration required)",
+     "url": "https://www.k-transit.com/eligible-riders"
+    },
+    {
+     "claim": "eligibility",
+     "text": "Physically disabled",
+     "url": "https://www.k-transit.com/eligible-riders"
+    },
+    {
+     "claim": "eligibility",
+     "text": "Developmentally disabled",
+     "url": "https://www.k-transit.com/eligible-riders"
+    },
+    {
+     "claim": "eligibility",
+     "text": "Have a temporary disability that affects mobility",
+     "url": "https://www.k-transit.com/eligible-riders"
+    },
+    {
+     "claim": "note",
+     "text": "Mobility Assessment Forms are required by all applicants under the age of 65 and/or as required by the transit.",
+     "url": "https://www.k-transit.com/eligible-riders"
+    },
+    {
+     "claim": "detail",
+     "text": "have it completed by a medical professional",
+     "url": "https://www.k-transit.com/eligible-riders"
+    },
+    {
+     "claim": "phone",
+     "text": "519-669-4533",
+     "url": "https://www.k-transit.com/eligible-riders"
+    },
+    {
+     "claim": "application drop-off",
+     "text": "mail/drop them to:",
+     "url": "https://www.k-transit.com/eligible-riders"
+    }
+   ],
+   "route": {
+    "short": "Check where you live and your age or disability",
+    "unmet": "You must live in Wellesley, Wilmot or Woolwich and meet at least one of the listed age or disability rules."
+   }
+  },
+  {
+   "id": "aurora-recreation-one-to-one-support",
+   "cities": [
+    "Aurora"
+   ],
+   "province": "ON",
+   "level": "Aurora",
+   "name": "1:1 Support for Seasonal Programs (Aurora)",
+   "category": "Recreation",
+   "amount": "Free one-to-one staff support during a registered seasonal program",
+   "summary": "Aurora recreation staff can help with personal care, sensory breaks and adapting activities.",
+   "note": "Register for the activity and matching support date. Space is limited. Give the town at least two weeks’ notice.",
+   "gate": "route",
+   "eligibility": {
+    "mode": "all",
+    "items": [
+     "You live in Aurora.",
+     "For winter 2027, the child is 4 to 12 years old.",
+     "You have a disability and need extra staff help beyond what a large group can provide."
+    ]
+   },
+   "applyText": "Register for one-to-one support",
+   "applyUrl": "https://www.aurora.ca/recreation-arts-and-culture/recreation-programs-and-drop-in-activities/inclusion-services/",
+   "source": "https://www.aurora.ca/media/o5ddmypz/toa-program-guide-winter-2027-inclusion-services.pdf",
+   "detail": {
+    "aboutList": {
+     "lead": "1:1 Support for Seasonal Programs",
+     "items": [
+      "The support is not a separate recreation activity.",
+      "Staff can help adapt an activity to your needs."
+     ]
+    },
+    "steps": [
+     "Fill out the Participant Intake Form and update it at least every two years.",
+     "Choose a seasonal registered program or workshop.",
+     "Find and register for the matching day of one-to-one support.",
+     "Contact the inclusion team if you need help with registration."
+    ],
+    "documents": [
+     "Participant Intake Form"
+    ],
+    "tips": []
+   },
+   "quotes": [
+    {
+     "claim": "amount",
+     "text": "FREE/1",
+     "url": "https://www.aurora.ca/media/o5ddmypz/toa-program-guide-winter-2027-inclusion-services.pdf"
+    },
+    {
+     "claim": "amount and eligibility",
+     "text": "Inclusion 1:1 Support is available for participants with disabilities whose needs are not met within large group supervision ratios and require an additional staff to be integrated into the program.",
+     "url": "https://www.aurora.ca/media/o5ddmypz/toa-program-guide-winter-2027-inclusion-services.pdf"
+    },
+    {
+     "claim": "eligibility",
+     "text": "This 1:1 Support Service is only available to Aurora Residents.",
+     "url": "https://www.aurora.ca/media/o5ddmypz/toa-program-guide-winter-2027-inclusion-services.pdf"
+    },
+    {
+     "claim": "note",
+     "text": "Registrants must register into a seasonal Registered Program or Workshop, in addition to the corresponding day of the 1:1 support.",
+     "url": "https://www.aurora.ca/media/o5ddmypz/toa-program-guide-winter-2027-inclusion-services.pdf"
+    },
+    {
+     "claim": "note",
+     "text": "we ask families to provide at least two weeks notice prior to the start of a program",
+     "url": "https://www.aurora.ca/recreation-arts-and-culture/recreation-programs-and-drop-in-activities/inclusion-services/"
+    },
+    {
+     "claim": "detail",
+     "text": "Inclusion 1:1 Support staff can provide emotional and sensory breaks, assist with personal care, and help adapt programming",
+     "url": "https://www.aurora.ca/media/o5ddmypz/toa-program-guide-winter-2027-inclusion-services.pdf"
+    },
+    {
+     "claim": "detail",
+     "text": "is NOT a program; it is a support service.",
+     "url": "https://www.aurora.ca/media/o5ddmypz/toa-program-guide-winter-2027-inclusion-services.pdf"
+    },
+    {
+     "claim": "winter 2027 age limit",
+     "text": "Age: 4 to 12 years",
+     "url": "https://www.aurora.ca/media/o5ddmypz/toa-program-guide-winter-2027-inclusion-services.pdf"
+    },
+    {
+     "claim": "limited space",
+     "text": "Note: Space is limited.",
+     "url": "https://www.aurora.ca/media/o5ddmypz/toa-program-guide-winter-2027-inclusion-services.pdf"
+    },
+    {
+     "claim": "intake form renewal",
+     "text": "This form should be completed at minimum every 2 years to ensure the most up-to-date and accurate information.",
+     "url": "https://www.aurora.ca/recreation-arts-and-culture/recreation-programs-and-drop-in-activities/inclusion-services/"
+    }
+   ],
+   "route": {
+    "short": "Check residency and your need for staff support",
+    "unmet": "For winter 2027, the child must live in Aurora, be 4 to 12 and need extra staff help because of a disability."
+   }
+  },
+  {
+   "id": "north-dumfries-mobilityplus",
+   "cities": [
+    "North Dumfries"
+   ],
+   "province": "ON",
+   "level": "North Dumfries",
+   "name": "MobilityPLUS North Dumfries (North Dumfries)",
+   "category": "Transit",
+   "amount": "Door-to-door rides in North Dumfries and Cambridge",
+   "summary": "Grand River Transit offers specialized trips to North Dumfries residents who meet an age or disability rule.",
+   "note": "Your pickup or drop-off must be in North Dumfries. Book at least one business day ahead and no more than seven days ahead.",
+   "gate": "route",
+   "eligibility": {
+    "mode": "any",
+    "items": [
+     "You are 65 or older.",
+     "You are registered with CNIB.",
+     "You have a physical disability.",
+     "You have a mental disability.",
+     "You have a temporary or seasonal disability that affects your mobility."
+    ]
+   },
+   "applyText": "Register for MobilityPLUS",
+   "applyUrl": "https://waterloo.form.ca.empro.verintcloudservices.com/form/auto/tesgrt_mpndapp",
+   "source": "https://www.northdumfries.ca/play-and-explore/transportation-and-getting-here/",
+   "detail": {
+    "aboutList": {
+     "lead": "MobilityPLUS North Dumfries",
+     "items": [
+      "Township residency is required for the resident route.",
+      "Visitors can register for a separate visitor program."
+     ]
+    },
+    "steps": [
+     "Open the North Dumfries MobilityPLUS application.",
+     "Complete the application before trying to book a trip.",
+     "Once registered, call to book and give your pickup and drop-off addresses."
+    ],
+    "documents": [
+     "MobilityPLUS North Dumfries application"
+    ],
+    "tips": [],
+    "phone": "519-744-2241"
+   },
+   "quotes": [
+    {
+     "claim": "amount and eligibility",
+     "text": "MobilityPLUS provides specialized door-to-door service to residents of North Dumfries needing transportation to the North Dumfries and Cambridge areas.",
+     "url": "https://www.grt.ca/mobilityplus/specialized-transit-services-for-township-residents/"
+    },
+    {
+     "claim": "eligibility",
+     "text": "65 years of age or older Registered with CNIB Physically challenged Mentally challenged Temporarily or seasonally disabled, affecting your mobility",
+     "url": "https://www.northdumfries.ca/play-and-explore/transportation-and-getting-here/"
+    },
+    {
+     "claim": "note",
+     "text": "Either your pick-up or drop-off address must be a North Dumfries township address.",
+     "url": "https://www.grt.ca/mobilityplus/specialized-transit-services-for-township-residents/"
+    },
+    {
+     "claim": "note",
+     "text": "Trips can be booked seven days in advance and must be booked at least one business day ahead of the trip.",
+     "url": "https://www.grt.ca/mobilityplus/specialized-transit-services-for-township-residents/"
+    },
+    {
+     "claim": "detail",
+     "text": "Visitors to North Dumfries can also register for the MobilityPlus visitor program.",
+     "url": "https://www.northdumfries.ca/play-and-explore/transportation-and-getting-here/"
+    },
+    {
+     "claim": "phone",
+     "text": "519-744-2241",
+     "url": "https://www.grt.ca/mobilityplus/specialized-transit-services-for-township-residents/"
+    },
+    {
+     "claim": "service area",
+     "text": "MobilityPLUS provides specialized door-to-door service to residents of North Dumfries needing transportation to the North Dumfries and Cambridge areas.",
+     "url": "https://www.grt.ca/mobilityplus/specialized-transit-services-for-township-residents/"
+    },
+    {
+     "claim": "application link",
+     "text": "Register for MobilityPlus North Dumfries Application",
+     "url": "https://www.northdumfries.ca/play-and-explore/transportation-and-getting-here/"
+    }
+   ],
+   "route": {
+    "short": "Check residency and the age or disability rules",
+    "unmet": "You must live in North Dumfries and meet one of its listed age or disability rules for the resident route."
+   }
+  }
+ ],
+ "blocked": [
+  {
+   "city": "Ottawa",
+   "program": "property tax deferral rules and application",
+   "url": "https://ottawa.ca/en/living-ottawa/taxes/property-taxes/deferral-programs",
+   "status": "HTTP 403. Could not verify property tax deferral rules and application."
+  },
+  {
+   "city": "London",
+   "program": "low-income transit pass rules and application",
+   "url": "https://london.ca/living-london/roads-sidewalks-transportation/transportation-mobility/transit-subsidies",
+   "status": "HTTP 403. Could not verify low-income transit pass rules and application."
+  },
+  {
+   "city": "London",
+   "program": "recreation fee assistance rules and application",
+   "url": "https://london.ca/living-london/recreation/programs-courses-registration/financial-assistance",
+   "status": "HTTP 403. Could not verify recreation fee assistance rules and application."
+  },
+  {
+   "city": "Vaughan",
+   "program": "municipal recreation fee help and tax relief page discovery",
+   "url": "https://www.vaughan.ca/sitemap.xml",
+   "status": "HTTP 403. Could not verify municipal recreation fee help and tax relief page discovery."
+  }
+ ],
+ "none": [
+  {
+   "city": "Windsor",
+   "checked": [
+    "https://www.citywindsor.ca/residents/transit-windsor",
+    "https://www.citywindsor.ca/residents/transit-windsor/special-services/",
+    "https://www.citywindsor.ca/Search?q=handi-transit"
+   ]
+  }
+ ]
+}

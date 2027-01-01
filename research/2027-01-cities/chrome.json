@@ -1,0 +1,1119 @@
+{
+ "records": [
+  {
+   "id": "leduc-lats",
+   "cities": [
+    "Leduc"
+   ],
+   "province": "AB",
+   "level": "Leduc",
+   "name": "Leduc Assisted Transportation Service (LATS)",
+   "category": "Transit",
+   "amount": "$2 a ride",
+   "summary": "Door-to-door rides in Leduc, with help from the driver, for people with disabilities and people 65 or older.",
+   "note": "You must register before you can book. Each case is reviewed on its own.",
+   "gate": "route",
+   "eligibility": {
+    "mode": "any",
+    "items": [
+     "You are 18 or older with a cognitive or physical disability.",
+     "You are 65 or older."
+    ],
+    "note": "You must live in the City of Leduc, and a temporary disability may also count."
+   },
+   "applyText": "Read about LATS",
+   "applyUrl": "https://www.leduc.ca/residents/leduc-transit/assisted-services",
+   "source": "https://www.leduc.ca/residents/leduc-transit/assisted-services",
+   "detail": {
+    "aboutList": {
+     "lead": "How the service works:",
+     "items": [
+      "You can book up to 10 days ahead.",
+      "You can book by app, online or by phone.",
+      "Hours change by day, and it runs on weekends."
+     ]
+    },
+    "steps": [
+     "Get the LATS application form.",
+     "Fill out Part A. Ask a health care practitioner to fill out Part B.",
+     "Take it to the Civic Centre, or email it to transit@leduc.ca.",
+     "Once registered, call 780-986-7433 to book."
+    ],
+    "documents": [
+     "LATS application form, Parts A and B"
+    ],
+    "tips": [
+     "If you need help with the form, call 780-980-8444."
+    ],
+    "phone": "780-980-8444"
+   },
+   "quotes": [
+    {
+     "claim": "read in browser 2027-01-01",
+     "text": "Only registered LATS clients can book trips with a one-way fare of $2.",
+     "url": "https://www.leduc.ca/residents/leduc-transit/assisted-services"
+    },
+    {
+     "claim": "read in browser 2027-01-01",
+     "text": "Temporary service may be available to individuals with a temporary disability.",
+     "url": "https://www.leduc.ca/residents/leduc-transit/assisted-services"
+    }
+   ],
+   "route": {
+    "short": "Check age or disability",
+    "unmet": "LATS is for people 65 or older, and for people 18 or older with a physical or cognitive disability."
+   }
+  },
+  {
+   "id": "leduc-cnib-free-transit",
+   "cities": [
+    "Leduc"
+   ],
+   "province": "AB",
+   "level": "Leduc",
+   "name": "Free Leduc Transit rides for CNIB cardholders",
+   "category": "Transit",
+   "amount": "Free rides on Leduc Transit buses",
+   "summary": "People with a CNIB card ride free on Leduc Transit buses.",
+   "note": "The fare page lists this for On-Demand, Route 1 and Route 10. It does not list it for LATS.",
+   "gate": "route",
+   "eligibility": {
+    "mode": "all",
+    "items": [
+     "You have a CNIB card."
+    ]
+   },
+   "applyText": "See transit fares",
+   "applyUrl": "https://www.leduc.ca/residents/leduc-transit/transit-fees",
+   "source": "https://www.leduc.ca/residents/leduc-transit/transit-fees",
+   "detail": {
+    "aboutList": {
+     "lead": "It covers:",
+     "items": [
+      "On-Demand Transit in Leduc and Nisku.",
+      "Route 1.",
+      "Route 10."
+     ]
+    },
+    "steps": [
+     "Show your CNIB card when you ride."
+    ],
+    "documents": [
+     "CNIB card"
+    ],
+    "tips": [],
+    "phone": "780-980-7122"
+   },
+   "quotes": [
+    {
+     "claim": "read in browser 2027-01-01",
+     "text": "Canadian National Institute for the Blind (CNIB) cardholders: Free",
+     "url": "https://www.leduc.ca/residents/leduc-transit/transit-fees"
+    }
+   ],
+   "route": {
+    "short": "Check that you have a CNIB card",
+    "unmet": "This free ride is for people who hold a CNIB card."
+   }
+  },
+  {
+   "id": "coaldale-handi-ride",
+   "cities": [
+    "Coaldale"
+   ],
+   "province": "AB",
+   "level": "Coaldale",
+   "name": "Coaldale & District Handi-Ride",
+   "category": "Transit",
+   "amount": "$5 one way in Coaldale; 5 round trips for $25",
+   "summary": "Rides you book ahead for people with mobility challenges in Coaldale, with trips to Lethbridge too.",
+   "note": "The lower round-trip price in Coaldale is a pilot, so it can change. Rides depend on space.",
+   "gate": "transitBarrier",
+   "eligibility": {
+    "mode": "all",
+    "items": [
+     "You have trouble getting around because of a mobility challenge."
+    ],
+    "note": "The website does not list other rules, so ask when you call."
+   },
+   "applyText": "See rates and hours",
+   "applyUrl": "https://www.coaldaletransit.ca/",
+   "source": "https://www.coaldaletransit.ca/",
+   "detail": {
+    "aboutList": {
+     "lead": "What to know:",
+     "items": [
+      "Trips to or from Lethbridge cost $20 to $25 one way.",
+      "Weekday hours are 8 a.m. to 4 p.m.",
+      "Ask about evenings, weekends and holidays."
+     ]
+    },
+    "steps": [
+     "Call 403-360-5917 at least 24 hours ahead.",
+     "For many trips in town, ask for the Handi-Punch Pass at Pharmasave Coaldale."
+    ],
+    "documents": [],
+    "tips": [
+     "A Handi-Punch Pass is good for at least 6 months."
+    ],
+    "phone": "403-360-5917"
+   },
+   "quotes": [
+    {
+     "claim": "read in browser 2027-01-01",
+     "text": "Please allow a minimum 24 hours of notice.",
+     "url": "https://www.coaldaletransit.ca/"
+    },
+    {
+     "claim": "read in browser 2027-01-01",
+     "text": "Handi-Punch Pass for 5 round-trip rides within the Town of Coaldale for $25",
+     "url": "https://www.coaldaletransit.ca/"
+    }
+   ]
+  },
+  {
+   "id": "coaldale-fee-assistance",
+   "cities": [
+    "Coaldale"
+   ],
+   "province": "AB",
+   "level": "Coaldale",
+   "name": "Fee Assistance Program (Coaldale)",
+   "category": "Recreation",
+   "amount": "50% off memberships at the Shift Community Recreation Centre",
+   "summary": "Half-price recreation centre memberships for Coaldale and Lethbridge County residents with a low income.",
+   "note": "It does not cover drop-in visits or Twisted Steel Fitness memberships. City of Lethbridge residents cannot use it.",
+   "gate": "route",
+   "eligibility": {
+    "mode": "all",
+    "items": [
+     "You live in Coaldale or Lethbridge County.",
+     "Your household income is under the limit for your family size."
+    ],
+    "note": "Limits: $40,000 for 1 person, $55,000 for 2, $60,000 for 3, $65,000 for 4, and $70,000 for 5 or more."
+   },
+   "applyText": "Read about Fee Assistance",
+   "applyUrl": "https://www.coaldale.ca/recreation-centre",
+   "source": "https://www.coaldale.ca/recreation-centre",
+   "detail": {
+    "aboutList": {
+     "lead": "What to know:",
+     "items": [
+      "It covers individual and family memberships.",
+      "There is no set deadline."
+     ]
+    },
+    "steps": [
+     "Fill out the form.",
+     "Call or text 403-795-4627 to book an appointment.",
+     "Bring your papers to the appointment.",
+     "Take your approval letter to the recreation centre."
+    ],
+    "documents": [
+     "Photo ID",
+     "Proof of address from the last 60 days",
+     "Proof of income, such as a Notice of Assessment or Alberta Health Benefits Card"
+    ],
+    "tips": [],
+    "phone": "403-795-4627"
+   },
+   "quotes": [
+    {
+     "claim": "read in browser 2027-01-01",
+     "text": "the Town of Coaldale offers a 50% discount on all memberships at the Shift Community Recreation Centre",
+     "url": "https://www.coaldale.ca/recreation-centre"
+    }
+   ],
+   "route": {
+    "short": "Check your household income",
+    "unmet": "Your household income (line 236) must be under the Town's limit for your family size."
+   }
+  },
+  {
+   "id": "coaldale-snow-angels",
+   "cities": [
+    "Coaldale"
+   ],
+   "province": "AB",
+   "level": "Coaldale",
+   "name": "Snow Angels Program (Coaldale)",
+   "category": "Home",
+   "amount": "Free snow shovelling by volunteers, if one is available",
+   "summary": "Volunteers may shovel your sidewalk and driveway if a condition or disability stops you doing it.",
+   "note": "A sign does not promise that someone will come. You must still have your walks cleared within 48 hours of snowfall.",
+   "gate": "route",
+   "eligibility": {
+    "mode": "all",
+    "items": [
+     "You live at the property.",
+     "A condition or disability stops you clearing snow.",
+     "No able-bodied person in your home can help."
+    ]
+   },
+   "applyText": "Read about Snow Angels",
+   "applyUrl": "https://www.coaldale.ca/snow-angels-program",
+   "source": "https://www.coaldale.ca/snow-angels-program",
+   "detail": {
+    "aboutList": {
+     "lead": "How it works:",
+     "items": [
+      "Signs are up from November to mid-April.",
+      "Volunteers clear the sidewalk, driveway and path to the front door."
+     ]
+    },
+    "steps": [
+     "Call FCSS at 403-795-4627 and ask for the form.",
+     "Once approved, FCSS puts a sign at your home.",
+     "Leave a shovel where volunteers can find it."
+    ],
+    "documents": [],
+    "tips": [],
+    "phone": "403-795-4627"
+   },
+   "quotes": [
+    {
+     "claim": "read in browser 2027-01-01",
+     "text": "If you are needing assistance in shoveling snow then please contact FCSS at 403-795-4627",
+     "url": "https://www.coaldale.ca/snow-angels-program"
+    }
+   ],
+   "route": {
+    "short": "Check that no one at home can shovel",
+    "unmet": "You need a condition or disability that stops you shovelling, and no able-bodied person at home."
+   }
+  },
+  {
+   "id": "kelowna-access-pass",
+   "cities": [
+    "Kelowna"
+   ],
+   "province": "BC",
+   "level": "Kelowna",
+   "name": "Recreation Access Pass (Kelowna)",
+   "category": "Recreation",
+   "amount": "$136.94 to $175.54 a year, or $81.00 to $106.92 for six months",
+   "summary": "A lower-cost recreation pass for people with a permanent physical or cognitive disability.",
+   "note": "The Community Recreation Coordinator must approve you before you buy. The Program pass runs January to December.",
+   "gate": "route",
+   "eligibility": {
+    "mode": "all",
+    "items": [
+     "You have a permanent cognitive or physical disability.",
+     "You have papers that confirm it is permanent."
+    ]
+   },
+   "applyText": "Read about the Access Pass",
+   "applyUrl": "https://www.kelowna.ca/parks-recreation/recreation-sport/recreation-programs-registration/adaptive-programs",
+   "source": "https://www.kelowna.ca/parks-recreation/recreation-sport/recreation-programs-registration/adaptive-programs",
+   "detail": {
+    "aboutList": {
+     "lead": "There are three passes:",
+     "items": [
+      "Facility: public swims and the fitness centre, $136.94 a year.",
+      "Program: adaptive programs each season, $136.94 a year.",
+      "Combination: both, plus half off aquatic fitness and some land fitness programs."
+     ]
+    },
+    "steps": [
+     "Get a letter from a medical professional or a disability agency, or a government paper.",
+     "Send it in, or take it to Parkinson Recreation Centre.",
+     "Wait for approval, then buy the pass."
+    ],
+    "documents": [
+     "Letter or government paper that confirms a permanent disability"
+    ],
+    "tips": [
+     "If your income is low, ask about the Financial Assistance Program too."
+    ],
+    "phone": "250-469-8800"
+   },
+   "quotes": [
+    {
+     "claim": "read in browser 2027-01-01",
+     "text": "The Access Pass is a discount recreation pass for persons with a permanent cognitive or physical disability.",
+     "url": "https://www.kelowna.ca/parks-recreation/recreation-sport/recreation-programs-registration/adaptive-programs"
+    },
+    {
+     "claim": "read in browser 2027-01-01",
+     "text": "Cost: $175.54 for one year (January to December) or $106.92 for six months",
+     "url": "https://www.kelowna.ca/parks-recreation/recreation-sport/recreation-programs-registration/adaptive-programs"
+    }
+   ],
+   "route": {
+    "short": "Check that your disability is permanent",
+    "unmet": "The Access Pass needs papers that confirm a permanent physical or cognitive disability."
+   }
+  },
+  {
+   "id": "ottawa-tax-deferral",
+   "cities": [
+    "Ottawa"
+   ],
+   "province": "ON",
+   "level": "Ottawa",
+   "name": "Property Tax Deferral Programs (Ottawa)",
+   "category": "Tax",
+   "amount": "Put off all or part of your property tax; it is a loan at 5% interest",
+   "summary": "Ottawa homeowners with a low income and a disability, or who are older, can put off paying property tax.",
+   "note": "You pay it back with interest when you sell, move the title or stop meeting the rules. Application and legal fees are added to your tax account.",
+   "gate": "route",
+   "eligibility": {
+    "mode": "all",
+    "items": [
+     "Your household's gross income is $59,397.64 or less (2026).",
+     "Your home is assessed at $498,000 or less (2026) and is your main home.",
+     "You have owned it for at least one year.",
+     "You get disability benefits, or you meet an age rule."
+    ],
+    "note": "Age rules are 65 or older, 60 to 64 with the Allowance, or 55 or older with a pension."
+   },
+   "applyText": "Read about the full deferral",
+   "applyUrl": "https://ottawa.ca/en/living-ottawa/taxes/property-taxes/tax-adjustments-rebates-and-deferrals/full-property-tax-deferral-program",
+   "source": "https://ottawa.ca/en/living-ottawa/taxes/property-taxes/tax-adjustments-rebates-and-deferrals/full-property-tax-deferral-program",
+   "detail": {
+    "aboutList": {
+     "lead": "What to know:",
+     "items": [
+      "You can ask for a full or partial deferral.",
+      "Taxes owing can be at most 20% of the home's assessed value.",
+      "There can be no Crown or CRA liens on you or the home.",
+      "All owners who are not spouses must meet the rules."
+     ]
+    },
+    "steps": [
+     "Apply online, by mail, or by email at taxdeferralprogram@ottawa.ca.",
+     "Apply by December 31 of the tax year.",
+     "Renew every year by September 30."
+    ],
+    "documents": [
+     "Notice of Assessment for last year",
+     "Government ID that shows your age, for new applicants",
+     "T4A or T5007 slip, if you get disability benefits"
+    ],
+    "tips": [
+     "Ottawa also lets the same groups put off water bills."
+    ],
+    "phone": "613-580-2444"
+   },
+   "quotes": [
+    {
+     "claim": "read in browser 2027-01-01",
+     "text": "Interest on the deferred amounts will be charged at the rate of 5% per annum.",
+     "url": "https://ottawa.ca/en/living-ottawa/taxes/property-taxes/tax-adjustments-rebates-and-deferrals/full-property-tax-deferral-program"
+    },
+    {
+     "claim": "read in browser 2027-01-01",
+     "text": "Current value assessment may not exceed $498,000 (2026)",
+     "url": "https://ottawa.ca/en/living-ottawa/taxes/property-taxes/tax-adjustments-rebates-and-deferrals/full-property-tax-deferral-program"
+    }
+   ],
+   "route": {
+    "short": "Check income, home value and ownership",
+    "unmet": "For 2026: household income of $59,397.64 or less, and a home assessed at $498,000 or less."
+   }
+  },
+  {
+   "id": "london-income-transit-pass",
+   "cities": [
+    "London"
+   ],
+   "province": "ON",
+   "level": "London",
+   "name": "Income Related Transit Pass (London)",
+   "category": "Transit",
+   "amount": "$72 a month instead of $112",
+   "summary": "A cheaper monthly bus pass for London adults with a low income.",
+   "note": "You cannot reload this pass online. Reload it at a London Transit or City location.",
+   "gate": "route",
+   "eligibility": {
+    "mode": "all",
+    "items": [
+     "You live in London.",
+     "You are 18 or older.",
+     "Your income is under the limit for your household size."
+    ],
+    "note": "City limits are $25,909 for 1 person, $31,533 for 2, $39,265 for 3 and $48,986 for 4."
+   },
+   "applyText": "Read how to apply",
+   "applyUrl": "https://london.ca/living-london/community-services/social-services-supports/income-related-transit-pass-program",
+   "source": "https://london.ca/living-london/community-services/social-services-supports/income-related-transit-pass-program",
+   "detail": {
+    "aboutList": {
+     "lead": "What to know:",
+     "items": [
+      "Low-income seniors can use it too.",
+      "Applying online is fastest.",
+      "Larger households have higher income limits."
+     ]
+    },
+    "steps": [
+     "Apply online, or print the form and drop it at a Social Services office.",
+     "Once approved, buy the pass with photo ID.",
+     "For help with the form, call 519-661-5910."
+    ],
+    "documents": [
+     "Proof of income",
+     "Photo ID for each person in the home",
+     "Proof of address in London"
+    ],
+    "tips": [],
+    "phone": "519-661-5910"
+   },
+   "quotes": [
+    {
+     "claim": "read in browser 2027-01-01",
+     "text": "If you are eligible for the program, your monthly bus pass will be $72 per month.",
+     "url": "https://london.ca/living-london/community-services/social-services-supports/income-related-transit-pass-program"
+    }
+   ],
+   "route": {
+    "short": "Check your household income",
+    "unmet": "Your income must be under the Low Income Cut-Off after tax for your household size."
+   }
+  },
+  {
+   "id": "london-play-your-way",
+   "cities": [
+    "London"
+   ],
+   "province": "ON",
+   "level": "London",
+   "name": "Play Your Way Fund (London)",
+   "category": "Recreation",
+   "amount": "50% or 100% of recreation fees, up to $300 a person a year",
+   "summary": "Helps Londoners with a low income pay for City recreation, swimming, golf, day camp and seniors' programs.",
+   "note": "It does not renew by itself. Apply again every year.",
+   "gate": "route",
+   "eligibility": {
+    "mode": "all",
+    "items": [
+     "You live in London.",
+     "You are 18 or older to apply.",
+     "Your family income is in the City's range."
+    ],
+    "note": "The income limits depend on family size."
+   },
+   "applyText": "Read about the fund",
+   "applyUrl": "https://london.ca/living-london/recreation/play-your-way-fund",
+   "source": "https://london.ca/living-london/recreation/play-your-way-fund",
+   "detail": {
+    "aboutList": {
+     "lead": "What to know:",
+     "items": [
+      "The money is good for 12 months after approval.",
+      "Apply at least a week before registration opens.",
+      "For one person, it pays 100% up to $25,909 of income, or 50% up to $39,002.",
+      "For a family of four, it pays 100% up to $48,986, or 50% up to $73,744."
+     ]
+    },
+    "steps": [
+     "Apply online, or print the form.",
+     "Take or mail the form to a City recreation service desk."
+    ],
+    "documents": [
+     "ID for each family member",
+     "Proof of income",
+     "Proof that you live in London"
+    ],
+    "tips": [
+     "No proof of income? A letter from a social agency or religious group may work."
+    ]
+   },
+   "quotes": [
+    {
+     "claim": "read in browser 2027-01-01",
+     "text": "up to a maximum of $300 per person",
+     "url": "https://london.ca/living-london/recreation/play-your-way-fund"
+    },
+    {
+     "claim": "read in browser 2027-01-01",
+     "text": "you must re-apply to renew your Play Your Way Fund subsidy annually",
+     "url": "https://london.ca/living-london/recreation/play-your-way-fund"
+    }
+   ],
+   "route": {
+    "short": "Check your family income",
+    "unmet": "The City pays all or half of the fee, based on your family size and income."
+   }
+  },
+  {
+   "id": "vaughan-recassist",
+   "cities": [
+    "Vaughan"
+   ],
+   "province": "ON",
+   "level": "Vaughan",
+   "name": "RecAssist fee assistance (Vaughan)",
+   "category": "Recreation",
+   "amount": "Lowers the cost of recreation programs and swim lessons",
+   "summary": "Helps Vaughan residents with a low income pay for City recreation programs and swim lessons.",
+   "note": "It is paid for by donations, so money can run out. The page does not say how much it covers.",
+   "gate": "route",
+   "eligibility": {
+    "mode": "all",
+    "items": [
+     "You live in Vaughan.",
+     "Your total family income is under the Low Income Cut-Offs."
+    ]
+   },
+   "applyText": "Read about RecAssist",
+   "applyUrl": "https://www.vaughan.ca/residential/recreation-programs-and-fitness/fee-assistance-programs",
+   "source": "https://www.vaughan.ca/residential/recreation-programs-and-fitness/fee-assistance-programs",
+   "detail": {
+    "aboutList": {
+     "lead": "What to know:",
+     "items": [
+      "People over 18 fill out their own form.",
+      "York Region also has a recreation subsidy for children."
+     ]
+    },
+    "steps": [
+     "Fill out the RecAssist form.",
+     "Add last year's Notice of Assessment for all income.",
+     "Add proof that you live in Vaughan."
+    ],
+    "documents": [
+     "Notice of Assessment",
+     "Proof of Vaughan address"
+    ],
+    "tips": [],
+    "phone": "905-832-2281"
+   },
+   "quotes": [
+    {
+     "claim": "read in browser 2027-01-01",
+     "text": "Availability of funding is subject to change.",
+     "url": "https://www.vaughan.ca/residential/recreation-programs-and-fitness/fee-assistance-programs"
+    },
+    {
+     "claim": "read in browser 2027-01-01",
+     "text": "Have a combined total family income less than the Low Income Cut-offs (LICO).",
+     "url": "https://www.vaughan.ca/residential/recreation-programs-and-fitness/fee-assistance-programs"
+    }
+   ],
+   "route": {
+    "short": "Check your family income",
+    "unmet": "Your total family income must be under the Low Income Cut-Offs."
+   }
+  },
+  {
+   "id": "vaughan-support-person",
+   "cities": [
+    "Vaughan"
+   ],
+   "province": "ON",
+   "level": "Vaughan",
+   "name": "Support person access to recreation (Vaughan)",
+   "category": "Recreation",
+   "amount": "A caregiver can join your program free",
+   "summary": "If you need support to take part in a Vaughan recreation program, a caregiver can come in free.",
+   "note": "You need an assessment with the City and supporting papers first.",
+   "gate": "route",
+   "eligibility": {
+    "mode": "all",
+    "items": [
+     "You need support to take part in a program.",
+     "You complete an assessment with the City's inclusion staff."
+    ]
+   },
+   "applyText": "Read about inclusion support",
+   "applyUrl": "https://www.vaughan.ca/residential/recreation-programs-and-fitness/inclusive-recreation",
+   "source": "https://www.vaughan.ca/residential/recreation-programs-and-fitness/inclusive-recreation",
+   "detail": {
+    "aboutList": {
+     "lead": "The City also offers:",
+     "items": [
+      "Programs made for people with disabilities, for different ages.",
+      "Free loans of accessibility devices, first come first served."
+     ]
+    },
+    "steps": [
+     "Email inclusion@vaughan.ca or call 905-832-2281, ext. 7408.",
+     "Ask for a Support Person Access assessment.",
+     "Send your supporting papers."
+    ],
+    "documents": [
+     "Papers that support your need for a support person"
+    ],
+    "tips": [],
+    "phone": "905-832-2281"
+   },
+   "quotes": [
+    {
+     "claim": "read in browser 2027-01-01",
+     "text": "a caregiver/guardian can accompany the individual into a program free of charge",
+     "url": "https://www.vaughan.ca/residential/recreation-programs-and-fitness/inclusive-recreation"
+    }
+   ],
+   "route": {
+    "short": "Ask for the City's assessment",
+    "unmet": "The City decides after an assessment and supporting papers."
+   }
+  },
+  {
+   "id": "hvgb-low-income-tax-relief",
+   "cities": [
+    "Happy Valley-Goose Bay"
+   ],
+   "province": "NL",
+   "level": "Happy Valley-Goose Bay",
+   "name": "Property Tax Low Income Relief (Happy Valley-Goose Bay)",
+   "category": "Tax",
+   "amount": "25% to 100% off your property tax, based on income",
+   "summary": "The Town lowers property tax for homeowners with a low household income.",
+   "note": "These limits are from the 2026 form. Ask the Town for the 2027 form.",
+   "gate": "route",
+   "eligibility": {
+    "mode": "all",
+    "items": [
+     "You own a home in Happy Valley-Goose Bay.",
+     "Your gross household income is in the Town's range."
+    ],
+    "note": "2026 form: 100% off up to $26,322, 75% up to $33,761, 50% up to $41,200, and 25% up to $48,639."
+   },
+   "applyText": "Get the 2026 form",
+   "applyUrl": "https://townhvgb.com/wp-content/uploads/2026/03/property_tax_exemption_application_2026.pdf",
+   "source": "https://townhvgb.com/residents/property-tax-assessment/property-tax/",
+   "detail": {
+    "aboutList": {
+     "lead": "What to know:",
+     "items": [
+      "The form counts the income of everyone who lives in the home.",
+      "Early payment discounts may also apply."
+     ]
+    },
+    "steps": [
+     "Call Town Hall at 709-896-3321 and ask for the current form.",
+     "Add a Notice of Assessment for each person with income.",
+     "Return it to Town Hall, 212 Hamilton River Road."
+    ],
+    "documents": [
+     "Canada Revenue Agency Notice of Assessment for everyone in the home"
+    ],
+    "tips": [],
+    "phone": "709-896-3321"
+   },
+   "quotes": [
+    {
+     "claim": "read in browser 2027-01-01",
+     "text": "determined on a sliding scale in relation to your total household income",
+     "url": "https://townhvgb.com/residents/property-tax-assessment/property-tax/"
+    }
+   ],
+   "route": {
+    "short": "Check your household income",
+    "unmet": "The 2026 form covers gross household income up to $48,639."
+   }
+  },
+  {
+   "id": "labrador-city-tax-rebate",
+   "cities": [
+    "Labrador City"
+   ],
+   "province": "NL",
+   "level": "Labrador City",
+   "name": "Residential Property Tax Rebate (Labrador City)",
+   "category": "Tax",
+   "amount": "50% or 90% back on your property tax, based on income",
+   "summary": "Labrador City gives part of your property tax back if your income is low.",
+   "note": "The Town's posted income limits are from 2024. Call the Tax Department for this year's limits.",
+   "gate": "route",
+   "eligibility": {
+    "mode": "all",
+    "items": [
+     "You live in Labrador City for at least six months and a day in the year.",
+     "Your income is under the Town's limit."
+    ],
+    "note": "2024 paper: 90% back up to $36,394, or 50% up to $42,257, plus $7,236 for each dependant."
+   },
+   "applyText": "See the rebate form",
+   "applyUrl": "https://labradorwest.com/labrador-city/wp-content/uploads/sites/2/2024/09/Property-Tax-Rebates-Thresholds-Affadavit.pdf",
+   "source": "https://labradorwest.com/labrador-city/residents/taxes/",
+   "detail": {
+    "aboutList": {
+     "lead": "What to know:",
+     "items": [
+      "It is for your main home.",
+      "You swear an affidavit in front of a witness."
+     ]
+    },
+    "steps": [
+     "Call 709-944-2368 or email taxation1@labradorcity.ca for this year's limits.",
+     "Fill out the affidavit.",
+     "Send it with last year's Notice of Assessment."
+    ],
+    "documents": [
+     "Notice of Assessment for the year before"
+    ],
+    "tips": [],
+    "phone": "709-944-2368"
+   },
+   "quotes": [
+    {
+     "claim": "read in browser 2027-01-01",
+     "text": "Property Tax Rebates Thresholds Affadavit",
+     "url": "https://labradorwest.com/labrador-city/residents/taxes/"
+    }
+   ],
+   "route": {
+    "short": "Check your income with the Town",
+    "unmet": "The Town sets the income limits, and its posted ones are from 2024."
+   }
+  },
+  {
+   "id": "baie-comeau-transport-adapte",
+   "cities": [
+    "Baie-Comeau"
+   ],
+   "province": "QC",
+   "level": "Baie-Comeau",
+   "name": "Transport adapté de Baie-Comeau",
+   "category": "Transit",
+   "amount": "Transport adapté ; les tarifs sont dans le dépliant de la Ville",
+   "summary": "Baie-Comeau offre un transport adapté aux personnes handicapées dont l’incapacité compromet grandement la mobilité.",
+   "note": "Un comité traite les demandes complètes dans les 45 jours suivant leur réception.",
+   "gate": "transitBarrier",
+   "eligibility": {
+    "mode": "all",
+    "items": [
+     "Vous êtes une personne handicapée.",
+     "Votre incapacité compromet grandement votre mobilité."
+    ],
+    "note": "Un comité décide selon la politique d’admissibilité au transport adapté."
+   },
+   "applyText": "Voir la page du transport adapté",
+   "applyUrl": "https://www.ville.baie-comeau.qc.ca/services/services-essentiels/transport/",
+   "source": "https://www.ville.baie-comeau.qc.ca/services/services-essentiels/transport/",
+   "detail": {
+    "aboutList": {
+     "lead": "Ce qu’il faut savoir :",
+     "items": [
+      "Il dessert aussi Pointe-Lebel, Pointe-aux-Outardes, Chute-aux-Outardes et Ragueneau.",
+      "Depuis le 2 janvier 2027, il y a aussi du service le soir en semaine.",
+      "Le samedi, le service va de 9 h à 17 h."
+     ]
+    },
+    "steps": [
+     "Remplissez le formulaire de transport adapté.",
+     "Envoyez-le à transport@ville.baie-comeau.qc.ca.",
+     "Attendez la décision du comité."
+    ],
+    "documents": [
+     "Formulaire de demande de transport adapté"
+    ],
+    "tips": [
+     "Le dépliant explique les réservations, les annulations et les accompagnateurs."
+    ],
+    "phone": "418-589-1516"
+   },
+   "quotes": [
+    {
+     "claim": "read in browser 2027-01-01",
+     "text": "Transport adapté ; 45 jours ; 2 janvier 2027",
+     "url": "https://www.ville.baie-comeau.qc.ca/services/services-essentiels/transport/"
+    }
+   ],
+   "lang": "fr"
+  },
+  {
+   "id": "laval-tarification-loisir",
+   "cities": [
+    "Laval"
+   ],
+   "province": "QC",
+   "level": "Laval",
+   "name": "Programme de tarification sociale en loisir (Laval)",
+   "category": "Recreation",
+   "amount": "50 % de réduction sur les frais d’inscription, à chaque session",
+   "summary": "Laval réduit de moitié les frais de loisir et de camp de jour des personnes et des familles à faible revenu.",
+   "note": "Faites la demande au moins 10 jours avant les inscriptions. Le rabais ne vaut pas pour l’été et s’arrête si le budget est épuisé.",
+   "gate": "route",
+   "eligibility": {
+    "mode": "all",
+    "items": [
+     "Vous résidez à Laval.",
+     "Votre revenu familial avant impôt est inférieur au seuil du programme."
+    ],
+    "note": "Seuils sans enfant : 39 420 $ pour une personne seule et 54 408 $ pour un couple."
+   },
+   "applyText": "Demander le tarif réduit",
+   "applyUrl": "https://www.laval.ca/aides-subventions/programmes-subventions/programme-tarification-sociale-loisir/",
+   "source": "https://www.laval.ca/aides-subventions/programmes-subventions/programme-tarification-sociale-loisir/",
+   "detail": {
+    "aboutList": {
+     "lead": "Activités admissibles :",
+     "items": [
+      "Les loisirs de la programmation régulière des organismes participants.",
+      "Les camps de jour de ces organismes, avec le service de garde.",
+      "Les seuils sont plus élevés avec des enfants.",
+      "L’aide sociale répond d’office au critère de revenu."
+     ]
+    },
+    "steps": [
+     "Choisissez une activité d’un organisme participant et notez la date des inscriptions.",
+     "Remplissez la demande dans Mon dossier, section « Subventions et programmes ».",
+     "Attendez le courriel avec un code pour chaque membre admissible de la famille.",
+     "Donnez le code à l’organisme au moment de l’inscription."
+    ],
+    "documents": [
+     "Avis de cotisation le plus récent de chaque adulte (pages 1 et 2), ou carnet de réclamation d’aide sociale",
+     "Preuve de résidence, si l’adresse a changé ou si vous utilisez le carnet de réclamation"
+    ],
+    "tips": [
+     "Une admissibilité à Accès-Loisirs Laval compte aussi pour ce programme.",
+     "Sans ordinateur, allez au comptoir multiservice ou dans une bibliothèque."
+    ]
+   },
+   "quotes": [
+    {
+     "claim": "read in browser 2027-01-01",
+     "text": "réduction de 50 % sur les frais d’inscription à une activité ou un service de loisir, pour chaque session",
+     "url": "https://www.laval.ca/aides-subventions/programmes-subventions/programme-tarification-sociale-loisir/"
+    },
+    {
+     "claim": "deadline",
+     "text": "Soumettez votre demande au moins 10 jours avant l’ouverture des inscriptions",
+     "url": "https://www.laval.ca/aides-subventions/programmes-subventions/programme-tarification-sociale-loisir/"
+    },
+    {
+     "claim": "limit",
+     "text": "si le budget disponible est épuisé",
+     "url": "https://www.laval.ca/aides-subventions/programmes-subventions/programme-tarification-sociale-loisir/"
+    }
+   ],
+   "lang": "fr",
+   "route": {
+    "short": "Vérifiez votre revenu familial",
+    "unmet": "Le revenu familial avant impôt doit être inférieur au seuil du revenu viable."
+   }
+  },
+  {
+   "id": "laval-subvention-65",
+   "cities": [
+    "Laval"
+   ],
+   "province": "QC",
+   "level": "Laval",
+   "name": "Subvention pour les personnes de 65 ans et plus (Laval)",
+   "category": "Money",
+   "amount": "150 $ ou 300 $ par logement, par an",
+   "summary": "Laval verse une aide annuelle aux logements où vit au moins une personne de 65 ans ou plus.",
+   "note": "La demande doit être transmise au plus tard le 30 avril 2027.",
+   "gate": "route",
+   "eligibility": {
+    "mode": "all",
+    "items": [
+     "Vous avez 65 ans ou plus le 1er mai de l’année de la demande.",
+     "Vous résidez à Laval, et c’est votre résidence principale."
+    ],
+    "note": "Le montant est de 300 $ si vous recevez le Supplément de revenu garanti, avec une preuve."
+   },
+   "applyText": "Voir la subvention",
+   "applyUrl": "https://www.laval.ca/aides-subventions/programmes-subventions/personnes-agees-65-ans-et-plus/",
+   "source": "https://www.laval.ca/aides-subventions/programmes-subventions/personnes-agees-65-ans-et-plus/",
+   "detail": {
+    "aboutList": {
+     "lead": "Ce qu’il faut savoir :",
+     "items": [
+      "Les locataires et les propriétaires peuvent faire une demande.",
+      "Le montant est versé par logement, et non par personne."
+     ]
+    },
+    "steps": [
+     "Connectez-vous à Mon dossier sur le site de Laval.",
+     "Ouvrez la section « Subventions et programmes ».",
+     "Remplissez le formulaire et joignez les documents."
+    ],
+    "documents": [
+     "Pièce d’identité, pour une première demande",
+     "Preuve de résidence qui couvre le 1er mai",
+     "Attestation du propriétaire, si vous êtes locataire",
+     "Feuillet T4A(OAS) ou preuve du Supplément de revenu garanti, pour 300 $"
+    ],
+    "tips": [
+     "La Ville offre de l’aide par appel vidéo, sur rendez-vous."
+    ]
+   },
+   "quotes": [
+    {
+     "claim": "read in browser 2027-01-01",
+     "text": "Vous devez transmettre votre demande au plus tard le 30 avril 2027.",
+     "url": "https://www.laval.ca/aides-subventions/programmes-subventions/personnes-agees-65-ans-et-plus/"
+    }
+   ],
+   "lang": "fr",
+   "route": {
+    "short": "Vérifiez votre âge et votre résidence",
+    "unmet": "Il faut avoir 65 ans ou plus le 1er mai de l’année de la demande et résider à Laval."
+   }
+  },
+  {
+   "id": "longueuil-secours-adapte",
+   "cities": [
+    "Longueuil",
+    "Brossard"
+   ],
+   "province": "QC",
+   "level": "Longueuil",
+   "name": "Programme secours adapté (agglomération de Longueuil)",
+   "category": "Daily living supports",
+   "amount": "Inscription gratuite",
+   "summary": "Les pompiers et policiers savent d’avance que vous pourriez avoir besoin d’aide pour sortir de chez vous en cas d’urgence.",
+   "note": "Ce programme ne remplace pas le 911. Avisez le service si votre adresse ou votre état de santé change.",
+   "gate": "route",
+   "eligibility": {
+    "mode": "any",
+    "items": [
+     "Votre mobilité est limitée.",
+     "Vous ne pouvez pas toujours évacuer votre domicile sans aide."
+    ]
+   },
+   "applyText": "Ouvrir le formulaire",
+   "applyUrl": "https://www.longueuil.quebec/fr/formulaire-secours-adapte",
+   "source": "https://www.longueuil.quebec/fr/formulaire-secours-adapte",
+   "detail": {
+    "aboutList": {
+     "lead": "Ce qu’il faut savoir :",
+     "items": [
+      "Les préposés du 911 voient vos renseignements lors d’un appel.",
+      "Les personnes qui utilisent une canne ou un déambulateur peuvent s’inscrire."
+     ]
+    },
+    "steps": [
+     "Remplissez le formulaire d’adhésion.",
+     "Envoyez-le à la Division des mesures préventives.",
+     "En cas de doute, appelez au 450 463-7038."
+    ],
+    "documents": [
+     "Formulaire d’adhésion"
+    ],
+    "tips": [],
+    "phone": "450-463-7038"
+   },
+   "quotes": [
+    {
+     "claim": "read in browser 2027-01-01",
+     "text": "peuvent s’inscrire à ce programme gratuit",
+     "url": "https://www.longueuil.quebec/fr/formulaire-secours-adapte"
+    }
+   ],
+   "lang": "fr",
+   "route": {
+    "short": "Vérifiez votre besoin d’aide pour évacuer",
+    "unmet": "Le programme vise les personnes à mobilité limitée ou qui ne peuvent pas évacuer seules."
+   }
+  },
+  {
+   "id": "brossard-camp-accompagnement",
+   "cities": [
+    "Brossard"
+   ],
+   "province": "QC",
+   "level": "Brossard",
+   "name": "Programme d’accompagnement en camp de jour (Brossard)",
+   "category": "Children",
+   "amount": "Accompagnateur au camp de jour ; places limitées",
+   "summary": "Un accompagnateur aide les jeunes ayant des besoins particuliers à participer au camp de jour de Brossard.",
+   "note": "Les places sont limitées. La page ne précise pas les frais du camp.",
+   "gate": "route",
+   "eligibility": {
+    "mode": "all",
+    "items": [
+     "Votre enfant habite à Brossard.",
+     "Votre enfant a des besoins particuliers, cognitifs ou physiques."
+    ]
+   },
+   "applyText": "Voir le programme",
+   "applyUrl": "https://brossard.ca/sujets/programme-daccompagnement/",
+   "source": "https://brossard.ca/sujets/programme-daccompagnement/",
+   "detail": {
+    "aboutList": {
+     "lead": "Ce qu’il faut savoir :",
+     "items": [
+      "L’enfant participe au camp Les Frimousses à vos trousses.",
+      "La Ville analyse chaque demande."
+     ]
+    },
+    "steps": [
+     "Communiquez avec l’équipe des camps de jour pour ouvrir un dossier.",
+     "Remplissez le formulaire sur les besoins de votre enfant.",
+     "Faites-le signer par un professionnel."
+    ],
+    "documents": [
+     "Formulaire signé par un professionnel, comme un intervenant ou un professeur"
+    ],
+    "tips": [
+     "Brossard accepte aussi la Carte accompagnement loisir."
+    ]
+   },
+   "quotes": [
+    {
+     "claim": "read in browser 2027-01-01",
+     "text": "les places au programme d’accompagnement sont limitées selon les ressources disponibles",
+     "url": "https://brossard.ca/sujets/programme-daccompagnement/"
+    }
+   ],
+   "lang": "fr",
+   "route": {
+    "short": "Vérifiez que c’est pour un enfant",
+    "unmet": "Ce programme vise les jeunes de Brossard ayant des besoins cognitifs ou physiques particuliers."
+   }
+  },
+  {
+   "id": "anjou-accompagnement-loisir",
+   "cities": [
+    "Montréal"
+   ],
+   "province": "QC",
+   "level": "Montréal",
+   "name": "Accompagnement en loisirs (arrondissement d’Anjou)",
+   "category": "Recreation",
+   "amount": "Accompagnement gratuit ; les frais d’activité restent à payer",
+   "summary": "Un accompagnateur aide les résidents d’Anjou ayant une limitation fonctionnelle à participer aux activités de l’arrondissement.",
+   "note": "Pour la relâche (1er au 5 mars 2027), faites la demande du 14 janvier au 15 février 2027. Les places sont limitées.",
+   "gate": "route",
+   "eligibility": {
+    "mode": "all",
+    "items": [
+     "Vous habitez dans l’arrondissement d’Anjou.",
+     "Vous avez une limitation fonctionnelle ou des besoins particuliers."
+    ],
+    "note": "Pour les camps de jour, l’enfant doit avoir de 5 à 14 ans au 30 septembre."
+   },
+   "applyText": "Voir comment faire une demande",
+   "applyUrl": "https://montreal.ca/articles/integration-en-loisirs-de-personnes-ayant-des-besoins-particuliers-44689",
+   "source": "https://montreal.ca/articles/integration-en-loisirs-de-personnes-ayant-des-besoins-particuliers-44689",
+   "detail": {
+    "aboutList": {
+     "lead": "Ce qu’il faut savoir :",
+     "items": [
+      "Un comité évalue chaque demande.",
+      "Un accompagnateur peut aider plus d’une personne."
+     ]
+    },
+    "steps": [
+     "Pour un camp, remplissez le formulaire d’évaluation sur la page de la Ville.",
+     "Pour une autre activité, écrivez à l’adresse indiquée sur la page.",
+     "Payez les frais d’inscription réguliers."
+    ],
+    "documents": [],
+    "tips": [],
+    "phone": "514-493-8241"
+   },
+   "quotes": [
+    {
+     "claim": "read in browser 2027-01-01",
+     "text": "peut bénéficier d'un service d'accompagnement gratuit afin de participer aux activités de l'arrondissement",
+     "url": "https://montreal.ca/articles/integration-en-loisirs-de-personnes-ayant-des-besoins-particuliers-44689"
+    }
+   ],
+   "lang": "fr",
+   "route": {
+    "short": "Vérifiez que vous habitez à Anjou",
+    "unmet": "Ce service est réservé aux résidents de l’arrondissement d’Anjou."
+   }
+  }
+ ],
+ "blocked": [],
+ "none": []
+}

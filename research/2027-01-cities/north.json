@@ -1,0 +1,771 @@
+{
+ "records": [
+  {
+   "id": "whitehorse-handy-bus",
+   "cities": [
+    "Whitehorse"
+   ],
+   "province": "YT",
+   "level": "Whitehorse",
+   "name": "Handy Bus paratransit (Whitehorse)",
+   "category": "Transit",
+   "amount": "$3.50 a ride, $14 for 10 tickets, $39 a month",
+   "summary": "Door-to-door rides in Whitehorse for people whose condition stops them using the regular bus.",
+   "note": "Reapply when your approval ends. The Handy Bus policy counts a cancellation after 4 p.m. the day before as late. Confirm hours and fares before booking.",
+   "gate": "transitBarrier",
+   "eligibility": {
+    "mode": "all",
+    "items": [
+     "A permanent or temporary physical, mental or medical condition stops you using regular transit."
+    ],
+    "note": "A health professional must fill out part of the form."
+   },
+   "applyText": "Apply for the Handy Bus",
+   "applyUrl": "https://www.whitehorse.ca/living-in-whitehorse/transit/special-services/",
+   "source": "https://www.whitehorse.ca/living-in-whitehorse/transit/special-services/",
+   "detail": {
+    "aboutList": {
+     "lead": "How the service works:",
+     "items": [
+      "It runs seven days a week.",
+      "Weekdays it runs 6:35 a.m. to 10 p.m.",
+      "Weekends it runs 7 a.m. to 7 p.m.",
+      "Visitors with proof from another place can also ride."
+     ]
+    },
+    "steps": [
+     "Read the Handy Bus Policy and get the form online, at City Hall or at the Transit office.",
+     "Ask a medical provider to fill out their part.",
+     "Ask your provider to send the medical form, or submit it in their sealed envelope.",
+     "The City aims to tell you within 15 business days."
+    ],
+    "documents": [
+     "Handy Bus application form",
+     "The part filled out by your medical provider"
+    ],
+    "tips": [],
+    "phone": "867-668-8394"
+   },
+   "quotes": [
+    {
+     "claim": "amount",
+     "text": "Cash fares: $3.50 10-ticket Strip: $14 Monthly Pass: $39",
+     "url": "https://www.whitehorse.ca/living-in-whitehorse/transit/special-services/"
+    },
+    {
+     "claim": "note",
+     "text": "Weekend service is provided only to clients who have made bookings prior to 4:30 p.m. on Friday.",
+     "url": "https://www.whitehorse.ca/living-in-whitehorse/transit/special-services/"
+    },
+    {
+     "claim": "steps",
+     "text": "Applicants will be notified if they are approved within 15 business days.",
+     "url": "https://www.whitehorse.ca/living-in-whitehorse/transit/special-services/"
+    },
+    {
+     "claim": "eligibility",
+     "text": "whose permanent or temporary physical, mental, or medical condition prevents them from using the conventional public transit system",
+     "url": "https://www.whitehorse.ca/wp-content/uploads/2022/06/UpdatedHandyBusPolicyDecem.pdf"
+    },
+    {
+     "claim": "renewal",
+     "text": "Eligible riders are required to re-apply after their eligibility has expired.",
+     "url": "https://www.whitehorse.ca/wp-content/uploads/2022/06/UpdatedHandyBusPolicyDecem.pdf"
+    },
+    {
+     "claim": "medical form submission",
+     "text": "By the applicant, provided that the form is in an unopened envelope sealed and stamped by the office of the Registered Health Professional.",
+     "url": "https://www.whitehorse.ca/wp-content/uploads/2022/06/UpdatedHandyBusPolicyDecem.pdf"
+    }
+   ]
+  },
+  {
+   "id": "whitehorse-games-centre-disability",
+   "cities": [
+    "Whitehorse"
+   ],
+   "province": "YT",
+   "level": "Whitehorse",
+   "name": "Canada Games Centre disabled person rate (Whitehorse)",
+   "category": "Recreation",
+   "amount": "$4.63 a visit or $309.52 a year, before GST",
+   "summary": "Lower admission and membership prices at the Canada Games Centre for people with a permanent disability.",
+   "note": "The doctor's note must say the disability is permanent and name the type. Notes without that are not accepted.",
+   "gate": "route",
+   "eligibility": {
+    "mode": "all",
+    "items": [
+     "You have a permanent physical or cognitive disability.",
+     "You have a doctor's note that says so."
+    ]
+   },
+   "applyText": "See membership prices",
+   "applyUrl": "https://www.whitehorse.ca/living-in-whitehorse/parks-recreation/facilities/canada-games-centre/membership/",
+   "source": "https://www.whitehorse.ca/living-in-whitehorse/parks-recreation/facilities/canada-games-centre/membership/",
+   "detail": {
+    "aboutList": {
+     "lead": "The disabled person rate covers:",
+     "items": [
+      "One visit costs $4.63, and 10 visits cost $41.57.",
+      "30 days costs $32.33, and 6 months costs $170.95.",
+      "A year costs $309.52."
+     ]
+    },
+    "steps": [
+     "Download the letter for your doctor from the membership page.",
+     "Ask your doctor to fill it out.",
+     "Show it at the Canada Games Centre when you buy."
+    ],
+    "documents": [
+     "Doctor's note with your name, the type of disability, and that it is permanent"
+    ],
+    "tips": [
+     "The note is needed only once.",
+     "Bring your own harness to use the ceiling lift in the change room."
+    ]
+   },
+   "quotes": [
+    {
+     "claim": "amount",
+     "text": "Disabled Person Person with cognitive or permanent physical disability. A doctor’s note required. Daily Admission: $4.63 *10 Admission: $41.57 30 Days: $32.33 6 Months: $170.95 1 Year: $309.52",
+     "url": "https://www.whitehorse.ca/living-in-whitehorse/parks-recreation/facilities/canada-games-centre/membership/"
+    },
+    {
+     "claim": "eligibility",
+     "text": "The Disability Pass is available to individuals with a permanent physical or cognitive disability. A doctor’s note is required",
+     "url": "https://www.whitehorse.ca/living-in-whitehorse/parks-recreation/facilities/canada-games-centre/membership/"
+    }
+   ],
+   "route": {
+    "short": "Check that your disability is permanent",
+    "unmet": "This rate is for a permanent physical or cognitive disability, with a doctor's note."
+   }
+  },
+  {
+   "id": "whitehorse-accessible-parking",
+   "cities": [
+    "Whitehorse"
+   ],
+   "province": "YT",
+   "level": "Whitehorse",
+   "name": "Accessible Parking Permit (Whitehorse)",
+   "category": "Parking",
+   "amount": "Permit to use accessible parking spots; $35 fee",
+   "summary": "A permit to park in accessible spots, for people who cannot walk far or who have very low vision.",
+   "note": "Give the City the form within 90 days of your health professional signing it, or you need a new one.",
+   "gate": "route",
+   "eligibility": {
+    "mode": "any",
+    "items": [
+     "You cannot walk 50 metres without help from a person, a device or a wheelchair.",
+     "An arthritic, neurological, musculoskeletal or orthopedic condition severely limits walking 50 metres.",
+     "Your better eye sees 20/200 or worse, or your field of vision is 20 degrees or less."
+    ]
+   },
+   "applyText": "See how to apply",
+   "applyUrl": "https://www.whitehorse.ca/living-in-whitehorse/parking/accessible-parking-permit/",
+   "source": "https://www.whitehorse.ca/living-in-whitehorse/parking/accessible-parking-permit/",
+   "detail": {
+    "aboutList": {
+     "lead": "What to know:",
+     "items": [
+      "The fee is $35.",
+      "A regulated health professional fills out the form.",
+      "You take the form to City Hall."
+     ]
+    },
+    "steps": [
+     "Get the Application for Accessible Parking Permit.",
+     "Ask a regulated health professional to complete it.",
+     "Take it to City Hall, 2121 Second Avenue, within 90 days."
+    ],
+    "documents": [
+     "Completed Application for Accessible Parking Permit"
+    ],
+    "tips": [],
+    "phone": "867-667-6401"
+   },
+   "quotes": [
+    {
+     "claim": "note",
+     "text": "within 90 days, or a new application from your doctor will be required",
+     "url": "https://www.whitehorse.ca/living-in-whitehorse/parking/accessible-parking-permit/"
+    },
+    {
+     "claim": "amount",
+     "text": "A fee of $35.00 is required upon the issuance of an Accessible Parking Permit.",
+     "url": "https://www.whitehorse.ca/living-in-whitehorse/parking/accessible-parking-permit/"
+    },
+    {
+     "claim": "eligibility",
+     "text": "they can not walk 50 metres without the assistance of another person",
+     "url": "https://www.whitehorse.ca/living-in-whitehorse/parking/accessible-parking-permit/"
+    }
+   ],
+   "route": {
+    "short": "Check the walking or vision rule",
+    "unmet": "This permit needs a limit on walking 50 metres, or very low vision, confirmed by a health professional."
+   }
+  },
+  {
+   "id": "yellowknife-ykflex",
+   "cities": [
+    "Yellowknife"
+   ],
+   "province": "NT",
+   "level": "Yellowknife",
+   "name": "YKFlex accessible transit (Yellowknife)",
+   "category": "Transit",
+   "amount": "Door-to-door rides; one required attendant rides free",
+   "summary": "Door-to-door rides for people who cannot safely use regular Yellowknife buses. It used to be called YATS.",
+   "note": "No service on Sundays or holidays. Book and cancel by 3 p.m. the day before. Reapply every 5 years for permanent status or yearly for seasonal status.",
+   "gate": "route",
+   "eligibility": {
+    "mode": "all",
+    "items": [
+     "You live in Yellowknife.",
+     "A temporary or permanent physical or functional disability stops you using regular buses safely."
+    ],
+    "note": "A health care professional must sign the form."
+   },
+   "applyText": "See how to apply",
+   "applyUrl": "https://www.yellowknife.ca/transit/accessible-transit/apply",
+   "source": "https://www.yellowknife.ca/transit/specialized-transit",
+   "detail": {
+    "aboutList": {
+     "lead": "About the service:",
+     "items": [
+      "It runs Monday to Saturday, 6:40 a.m. to 7:10 p.m.",
+      "You can book up to 7 days ahead.",
+      "A required attendant rides free, and guests pay the regular fare."
+     ]
+    },
+    "steps": [
+     "Download the form or ask your health care provider for a paper copy.",
+     "Have a health care professional sign it.",
+     "Return it to the NWT Disabilities Council.",
+     "Once approved, call 867-873-8901 to book."
+    ],
+    "documents": [
+     "YKFlex application form, signed by a health care professional"
+    ],
+    "tips": [
+     "List any required attendant on the form because you cannot ride without them.",
+     "For help with the form, call the NWT Disabilities Council at 867-873-8230.",
+     "Report any change in your ability, address or phone number.",
+     "Your attendant cannot be a registered YKFlex rider, and you must tell staff when you book.",
+     "Cancelling within two hours counts as a no-show."
+    ],
+    "phone": "867-873-8901"
+   },
+   "quotes": [
+    {
+     "claim": "eligibility",
+     "text": "unable to board, ride, or disembark the fixed route transit system with safety and dignity due to a temporary or permanent physical or functional disability",
+     "url": "https://www.yellowknife.ca/transit/specialized-transit"
+    },
+    {
+     "claim": "note",
+     "text": "Trips must be cancelled by 3:00 p.m. the day before a scheduled trip",
+     "url": "https://www.yellowknife.ca/transit/accessible-transit/booking-and-cancellations"
+    },
+    {
+     "claim": "amount",
+     "text": "One attendant may accompany a rider free of charge, when the rider’s eligibility and registration require an attendant",
+     "url": "https://www.yellowknife.ca/transit/accessible-transit/booking-and-cancellations"
+    },
+    {
+     "claim": "note",
+     "text": "Applicants with permanent disability status will be required to reapply for YKFlex service every 5 years.",
+     "url": "https://www.yellowknife.ca/ykflex-application-form"
+    },
+    {
+     "claim": "residency",
+     "text": "Residents can access YKFlex by filling out an application form, having it signed by a health care professional and returning it to the NWT Disabilities Council:",
+     "url": "https://www.yellowknife.ca/transit/specialized-transit"
+    },
+    {
+     "claim": "seasonal renewal",
+     "text": "Applicants with seasonal status will be required to reapply for YKFlex each year.",
+     "url": "https://www.yellowknife.ca/ykflex-application-form"
+    },
+    {
+     "claim": "attendant and booking rule",
+     "text": "Riders must inform YKFlex staff of attendant transportation at the time of booking Attendants cannot be registered YKFlex users",
+     "url": "https://www.yellowknife.ca/transit/accessible-transit/booking-and-cancellations"
+    },
+    {
+     "claim": "no-show window",
+     "text": "Cancellations made within 2 hours of a scheduled pick-up will be marked as a no-show.",
+     "url": "https://www.yellowknife.ca/transit/accessible-transit/booking-and-cancellations"
+    }
+   ],
+   "route": {
+    "short": "Check your address, transit needs and form",
+    "unmet": "You must live in Yellowknife, be unable to use regular buses safely due to disability, and have a health provider sign."
+   }
+  },
+  {
+   "id": "yellowknife-disability-fare",
+   "cities": [
+    "Yellowknife"
+   ],
+   "province": "NT",
+   "level": "Yellowknife",
+   "name": "YKTransit discounted fare (Yellowknife)",
+   "category": "Transit",
+   "amount": "$50 a month instead of $75; 10 rides for $12",
+   "summary": "Yellowknife lists lower pass prices for people with disabilities, registered YKFlex riders, students and seniors.",
+   "note": "Cash fare is $2. Up to 4 children age 12 or under ride free with a fare-paying parent or guardian. The City does not list proof for the discount.",
+   "gate": "route",
+   "eligibility": {
+    "mode": "any",
+    "items": [
+     "You have a disability.",
+     "You are a registered YATS or YKFlex user.",
+     "You are a student.",
+     "You are 60 or older."
+    ]
+   },
+   "applyText": "See transit fares",
+   "applyUrl": "https://www.yellowknife.ca/transit/fares",
+   "source": "https://www.yellowknife.ca/transit/fares",
+   "detail": {
+    "aboutList": {
+     "lead": "Discounted prices:",
+     "items": [
+      "A 10 ride pass is $12 instead of $18.",
+      "A 31 day pass is $50 instead of $75.",
+      "A yearly pass is $500 instead of $750."
+     ]
+    },
+    "steps": [
+     "Ask City Hall what proof to bring.",
+     "Check the City’s list of stores and City facilities that sell 31-day and 10-ride passes.",
+     "Buy a yearly pass or single-ride ticket at City Hall."
+    ],
+    "documents": [],
+    "tips": [
+     "If your income is low, check whether Access for All could cover your fare."
+    ],
+    "phone": "867-920-5600"
+   },
+   "quotes": [
+    {
+     "claim": "amount",
+     "text": "31 Day Pass $75 $50",
+     "url": "https://www.yellowknife.ca/transit/fares"
+    },
+    {
+     "claim": "eligibility",
+     "text": "Riders eligible for a discount: Seniors (60+) Students Persons with disabilities",
+     "url": "https://www.yellowknife.ca/transit/fares"
+    },
+    {
+     "claim": "phone",
+     "text": "(867) 920-5600",
+     "url": "https://www.yellowknife.ca/transit/accessible-transit/apply"
+    },
+    {
+     "claim": "discount groups and child fare",
+     "text": "Riders eligible for a discount: Seniors (60+) Students Persons with disabilities Registered YATS/YKFlex users Children 12 and under ride free with a fare-paying parent or guardian, to a maximum of 4 children.",
+     "url": "https://www.yellowknife.ca/transit/fares"
+    },
+    {
+     "claim": "sales locations",
+     "text": "31 Day Pass and 10 Ride Pass City Hall ATCO Aquatic Centre Fieldhouse Village Reddi-Mart Reddi-Mart (Downtown) Direct Charge Co-op Sutherland's Drugs",
+     "url": "https://www.yellowknife.ca/transit/fares"
+    }
+   ],
+   "route": {
+    "short": "Check the discounted fare categories",
+    "unmet": "Check with the City about proof if you are disabled, a registered YKFlex rider, a student or 60 or older."
+   }
+  },
+  {
+   "id": "yellowknife-access-for-all",
+   "cities": [
+    "Yellowknife"
+   ],
+   "province": "NT",
+   "level": "Yellowknife",
+   "name": "Access for All (Yellowknife)",
+   "category": "Recreation",
+   "amount": "Free transit and recreation passes for three years",
+   "summary": "Free bus travel and drop-in recreation in Yellowknife for people and families with a low income.",
+   "note": "Registered programs and climbing gear are not included. A lost pass costs $5 to replace. Allow 2 weeks. Reapply after 36 months.",
+   "gate": "route",
+   "eligibility": {
+    "mode": "all",
+    "items": [
+     "You live in Yellowknife.",
+     "Your household meets the net income limit, or you get NWT Income Assistance."
+    ],
+    "note": "Limits by household size: $37,750 for 1, $64,500 for 2, $73,000 for 3, $86,000 for 4, and $91,000 for 5 or more."
+   },
+   "applyText": "Read about Access for All",
+   "applyUrl": "https://www.yellowknife.ca/admission-and-passes/access-for-all",
+   "source": "https://www.yellowknife.ca/admission-and-passes/access-for-all",
+   "detail": {
+    "aboutList": {
+     "lead": "What is included:",
+     "items": [
+      "A transit pass for YKTransit, and for YKFlex where it applies.",
+      "Public and family activities at the Aquatic Centre, Multiplex and Fieldhouse.",
+      "All drop-in activities."
+     ]
+    },
+    "steps": [
+     "Fill out the application form.",
+     "Add proof of income for everyone over 18 in the home.",
+     "Take it to City Hall, or email it to the address on the page."
+    ],
+    "documents": [
+     "Notice of Assessment for each person over 18, or an Income Assistance Financial Case Report"
+    ],
+    "tips": [
+     "If your money situation changes after a refusal, you can apply again right away.",
+     "Use your home address, not a PO box.",
+     "The page says net income, but the form lists line 15000, so ask the City which figure to use."
+    ],
+    "phone": "867-920-5686"
+   },
+   "quotes": [
+    {
+     "claim": "amount",
+     "text": "A three-year Transit Pass and Family Flexi Pass membership.",
+     "url": "https://www.yellowknife.ca/admission-and-passes/access-for-all"
+    },
+    {
+     "claim": "eligibility",
+     "text": "$37,750",
+     "url": "https://www.yellowknife.ca/admission-and-passes/access-for-all"
+    },
+    {
+     "claim": "eligibility",
+     "text": "Yellowknife residents qualify for the Access for All Program if any one of the following criteria are met",
+     "url": "https://www.yellowknife.ca/access-all-policy"
+    },
+    {
+     "claim": "note",
+     "text": "Please allow 2 weeks of processing time.",
+     "url": "https://www.yellowknife.ca/admission-and-passes/access-for-all"
+    },
+    {
+     "claim": "residency plus one financial test",
+     "text": "Yellowknife residents qualify for the Access for All Program if any one of the following conditions is met:",
+     "url": "https://www.yellowknife.ca/access-all-policy"
+    },
+    {
+     "claim": "expiry and renewal",
+     "text": "Access for All passes are valid for 36 months; after which time, a resident must reapply.",
+     "url": "https://www.yellowknife.ca/access-all-policy"
+    },
+    {
+     "claim": "no PO boxes",
+     "text": "Residential Address (PO Boxes will NOT be accepted)",
+     "url": "https://www.yellowknife.ca/access-all-application-form"
+    },
+    {
+     "claim": "income figure on application",
+     "text": "Current Canada Revenue Agency Notice of Assessment (Line 15000)",
+     "url": "https://www.yellowknife.ca/access-all-application-form"
+    }
+   ],
+   "route": {
+    "short": "Check your address and household income",
+    "unmet": "You must live in Yellowknife and either meet the net income limit or get NWT Income Assistance."
+   }
+  },
+  {
+   "id": "yellowknife-disability-tax-relief",
+   "cities": [
+    "Yellowknife"
+   ],
+   "province": "NT",
+   "level": "Yellowknife",
+   "name": "Senior and Disabled Tax Relief (Yellowknife)",
+   "category": "Tax",
+   "amount": "50% off property taxes, up to $1,000 under the City bylaw",
+   "summary": "Lower property taxes for Yellowknife homeowners who are 65 or older, or who have a disability.",
+   "note": "It does not cover past years. Another City page says up to $2,000 for seniors, so ask the City for your amount.",
+   "gate": "route",
+   "eligibility": {
+    "mode": "all",
+    "items": [
+     "You own the home and usually live in it.",
+     "You are 65 or older, or you have a disability the bylaw accepts.",
+     "Any other owners are also seniors, disabled, or your dependants."
+    ],
+    "note": "Ask the City which proof applies, because the bylaw and form list different ways to prove disability."
+   },
+   "applyText": "Get the tax relief form",
+   "applyUrl": "https://www.yellowknife.ca/seniors-and-disabled-tax-relief-form",
+   "source": "https://www.yellowknife.ca/property-assessment-and-taxes/senior-and-disabled-tax-relief",
+   "detail": {
+    "aboutList": {
+     "lead": "What to know:",
+     "items": [
+      "It is for a mobile home, or a single family home and its land.",
+      "The City form also asks condo owners for proof that they live there.",
+      "You renew only if another owner is not a senior or disabled."
+     ]
+    },
+    "steps": [
+     "Fill out the Senior and Disabled Tax Relief Form.",
+     "Add photo ID for all owners and the other proof that applies to your case.",
+     "Take it to City Hall, mail it, or email Taxation@yellowknife.ca."
+    ],
+    "documents": [
+     "Photo ID for all owners",
+     "Proof of disability, such as a CPP Disability letter",
+     "Notice of Assessment for all owners, if one is not a senior or disabled",
+     "Proof of your address if you own a condo"
+    ],
+    "tips": [
+     "The bylaw lists at least 25% partial disability for workers’ compensation or 50% for wartime pensions.",
+     "The bylaw also lists CPP Disability or a medical certificate the territorial minister accepts."
+    ]
+   },
+   "quotes": [
+    {
+     "claim": "amount",
+     "text": "exempt the eligible property of a senior citizen or a disabled person from 50% of the taxes to a maximum of $1,000",
+     "url": "https://www.yellowknife.ca/sites/default/files/2026-10/CONSOLIDATED%20TAX%20ADMINISTRATION%20BY-LAW%20NO.%204207.pdf"
+    },
+    {
+     "claim": "note",
+     "text": "This tax relief applies to residential property only and there is no retroactive relief for previous years.",
+     "url": "https://www.yellowknife.ca/seniors-and-disabled-tax-relief-form"
+    },
+    {
+     "claim": "note",
+     "text": "may be eligible for property tax relief of up to $2,000 per year on their primary residence",
+     "url": "https://www.yellowknife.ca/social-services/accessibility"
+    },
+    {
+     "claim": "eligibility",
+     "text": "all other part owners are senior citizens, disabled persons or dependants",
+     "url": "https://www.yellowknife.ca/sites/default/files/2026-10/CONSOLIDATED%20TAX%20ADMINISTRATION%20BY-LAW%20NO.%204207.pdf"
+    },
+    {
+     "claim": "workers’ compensation threshold",
+     "text": "For a total disability or a partial disability of at least 25% under the Workers Compensation Act;",
+     "url": "https://www.yellowknife.ca/sites/default/files/2026-10/CONSOLIDATED%20TAX%20ADMINISTRATION%20BY-LAW%20NO.%204207.pdf"
+    },
+    {
+     "claim": "wartime pension threshold",
+     "text": "For a disability of at least 50% under the War Veterans Allowance Act (Canada) or the Civilian War Pensions Act (Canada); or",
+     "url": "https://www.yellowknife.ca/sites/default/files/2026-10/CONSOLIDATED%20TAX%20ADMINISTRATION%20BY-LAW%20NO.%204207.pdf"
+    },
+    {
+     "claim": "condo proof",
+     "text": "Proof of Residency (Power, Heating or Phone bill) with municipal address identified on the bill",
+     "url": "https://www.yellowknife.ca/seniors-and-disabled-tax-relief-form"
+    },
+    {
+     "claim": "medical certificate",
+     "text": "produces a medical certificate satisfactory to the Minister responsible for Municipal and Community Affairs indicating that the person suffers from a severe and prolonged disability and setting out the nature and extent of the disability.",
+     "url": "https://www.yellowknife.ca/sites/default/files/2026-10/CONSOLIDATED%20TAX%20ADMINISTRATION%20BY-LAW%20NO.%204207.pdf"
+    }
+   ],
+   "route": {
+    "short": "Check home ownership, and age or disability",
+    "unmet": "You must own and live in the home and be 65 or older or meet the bylaw’s disability rules."
+   }
+  },
+  {
+   "id": "iqaluit-attendant-free",
+   "cities": [
+    "Iqaluit"
+   ],
+   "province": "NU",
+   "level": "Iqaluit",
+   "name": "Free attendant admission (Iqaluit recreation)",
+   "category": "Recreation",
+   "amount": "Free entry for an attendant at public skating and the indoor skate park",
+   "summary": "An attendant who comes with a person with a disability gets in free at Iqaluit public skating and the indoor skate park.",
+   "note": "The bylaw lists this for public skating and the skate park only. It does not list it for the Aquatic Centre.",
+   "gate": "route",
+   "eligibility": {
+    "mode": "all",
+    "items": [
+     "You have a disability and an attendant comes with you."
+    ],
+    "note": "The bylaw does not say what proof is needed."
+   },
+   "applyText": "Contact Iqaluit recreation",
+   "applyUrl": "https://iqaluit.ca/residents/recreation",
+   "source": "https://iqaluit.ca/sites/default/files/by-law_no._1034_amendment_to_consolidated_fees_and_charges_by-law_no._813_eng.pdf",
+   "detail": {
+    "aboutList": {
+     "lead": "What the 2026 fee bylaw says:",
+     "items": [
+      "Attendants skate free at public skating.",
+      "Attendants get into the indoor skate park free.",
+      "Adult skating is $5, and youth 18 and under skate free."
+     ]
+    },
+    "steps": [
+     "Call Recreation to ask if you need proof.",
+     "Tell staff at the door that your attendant is with you."
+    ],
+    "documents": [],
+    "tips": [
+     "Ask the Aquatic Centre what it charges an attendant."
+    ],
+    "phone": "867-975-8545"
+   },
+   "quotes": [
+    {
+     "claim": "amount",
+     "text": "Attendant (accompanying person with disability) $ FREE",
+     "url": "https://iqaluit.ca/sites/default/files/by-law_no._1034_amendment_to_consolidated_fees_and_charges_by-law_no._813_eng.pdf"
+    },
+    {
+     "claim": "note",
+     "text": "Attendant (accompanying a person with disability)",
+     "url": "https://iqaluit.ca/sites/default/files/by-law_no._1034_amendment_to_consolidated_fees_and_charges_by-law_no._813_eng.pdf"
+    }
+   ],
+   "route": {
+    "short": "Check that you need an attendant",
+    "unmet": "Free entry is for an attendant who comes with a person with a disability."
+   }
+  },
+  {
+   "id": "iqaluit-accessible-addition-fees",
+   "cities": [
+    "Iqaluit"
+   ],
+   "province": "NU",
+   "level": "Iqaluit",
+   "name": "Lower fees for accessible building work (Iqaluit)",
+   "category": "Home",
+   "amount": "50% off City application fees for a ramp or other accessible addition",
+   "summary": "The City cuts its application fees when you add a ramp, a larger porch or accessible parking, or build an accessible home.",
+   "note": "This lowers City application fees only. It does not pay for the building work.",
+   "gate": "route",
+   "eligibility": {
+    "mode": "any",
+    "items": [
+     "You are adding something accessible, such as a ramp, a bigger porch or deck, or accessible parking.",
+     "You are building one or more accessible homes."
+    ]
+   },
+   "applyText": "Read the fee bylaw",
+   "applyUrl": "https://iqaluit.ca/content/law-no-1034-amendment-consolidated-fees-and-charges-law-no-813",
+   "source": "https://iqaluit.ca/sites/default/files/by-law_no._1034_amendment_to_consolidated_fees_and_charges_by-law_no._813_eng.pdf",
+   "detail": {
+    "aboutList": {
+     "lead": "How much fees drop:",
+     "items": [
+      "An accessible addition gets 50% off all application fees.",
+      "Accessible homes get 10% off for each unit, up to 50%."
+     ]
+    },
+    "steps": [
+     "Ask the City which application your project needs.",
+     "Tell them the work is for accessibility before you pay."
+    ],
+    "documents": [],
+    "tips": [],
+    "phone": "867-979-5600"
+   },
+   "quotes": [
+    {
+     "claim": "amount",
+     "text": "Accessible addition (e.g., ramp, new or enlarged porch/deck, accessible parking spaces) All application fees reduced by 50%",
+     "url": "https://iqaluit.ca/sites/default/files/by-law_no._1034_amendment_to_consolidated_fees_and_charges_by-law_no._813_eng.pdf"
+    },
+    {
+     "claim": "about",
+     "text": "Accessible dwelling unit(s) All application fees reduced by 10% per unit, up to a max 50% reduction",
+     "url": "https://iqaluit.ca/sites/default/files/by-law_no._1034_amendment_to_consolidated_fees_and_charges_by-law_no._813_eng.pdf"
+    }
+   ],
+   "route": {
+    "short": "Check that the work is an accessible addition",
+    "unmet": "The lower fee is for accessible additions or accessible homes that need a City application."
+   }
+  },
+  {
+   "id": "iqaluit-fee-reduction",
+   "cities": [
+    "Iqaluit"
+   ],
+   "province": "NU",
+   "level": "Iqaluit",
+   "name": "Reduction of Fees and Charges for hardship (Iqaluit)",
+   "category": "Daily living supports",
+   "amount": "A lower City fee or charge; a committee decides",
+   "summary": "You can ask the City of Iqaluit to lower a City fee or charge if paying it would cause financial hardship.",
+   "note": "The form is from 2019. Call the City first to make sure you have the current one.",
+   "gate": "route",
+   "eligibility": {
+    "mode": "all",
+    "items": [
+     "You have a City invoice you cannot afford.",
+     "You can prove financial hardship."
+    ],
+    "note": "A three-person committee decides and can ask for more papers."
+   },
+   "applyText": "Get the application",
+   "applyUrl": "https://iqaluit.ca/content/application-reduction-fees-and-charges",
+   "source": "https://iqaluit.ca/sites/default/files/consolidated_fees_charges_by-law_813.pdf",
+   "detail": {
+    "aboutList": {
+     "lead": "What to know:",
+     "items": [
+      "It covers fees and charges listed in Schedule A of the City’s fee bylaw.",
+      "The form asks how much you owe and how much you can pay."
+     ]
+    },
+    "steps": [
+     "Call the City to ask for the current form.",
+     "Fill in all fields, including what you owe, what you can pay and why.",
+     "Attach the invoice and proof of income."
+    ],
+    "documents": [
+     "Copy of the invoice",
+     "Proof of income, such as a letter from your employer or Income Support"
+    ],
+    "tips": [],
+    "phone": "867-979-5600"
+   },
+   "quotes": [
+    {
+     "claim": "amount",
+     "text": "The Fees and/or Charges set out in Schedule \"A\" to this By-law may be reduced.",
+     "url": "https://iqaluit.ca/sites/default/files/consolidated_fees_charges_by-law_813.pdf"
+    },
+    {
+     "claim": "eligibility",
+     "text": "prove financial hardship to the Committee and shall produce relevant documents as requested by the Committee",
+     "url": "https://iqaluit.ca/sites/default/files/consolidated_fees_charges_by-law_813.pdf"
+    },
+    {
+     "claim": "documents",
+     "text": "A proof of income can be a letter from employer or a letter from Income Support.",
+     "url": "https://iqaluit.ca/sites/default/files/eng_-_application_for_a_reduction_in_fees_and_charges_002.docx"
+    },
+    {
+     "claim": "all fields required",
+     "text": "(PLEASE PRINT CLEARLY. ALL FIELDS ARE MANDATORY.)",
+     "url": "https://iqaluit.ca/sites/default/files/eng_-_application_for_a_reduction_in_fees_and_charges_002.docx"
+    },
+    {
+     "claim": "scope of fee reduction",
+     "text": "The Fees and/or Charges set out in Schedule “A” of By-law 813 may be reduced.",
+     "url": "https://iqaluit.ca/sites/default/files/eng_-_application_for_a_reduction_in_fees_and_charges_002.docx"
+    }
+   ],
+   "route": {
+    "short": "Check that the fee causes financial hardship",
+    "unmet": "You must show a City committee that paying the fee or charge would cause financial hardship."
+   }
+  }
+ ],
+ "blocked": [],
+ "none": []
+}

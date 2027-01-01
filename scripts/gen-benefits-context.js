@@ -176,7 +176,7 @@ const { provinces, abbreviations } = vm.runInNewContext(
   scopeInputs.join("\n") + "\n({ provinces: _SCOPE_FULL, abbreviations: _SCOPE_ABBR })"
 );
 const scope = {
-  label: `Federal programs across Canada, plus selected programs in ${provinces.join(", ")} and their listed cities. In the territories, AbilityFinder lists federal and territorial programs, but no city programs.`,
+  label: `Federal programs across Canada, plus selected programs in ${provinces.join(", ")} and their listed cities. In the territories, AbilityFinder lists federal and territorial programs and only a few city programs.`,
   provinces,
   places: Object.fromEntries(provinces.map((province, i) => {
     const code = ({ Alberta: "AB", PEI: "PE" })[abbreviations[i]] || abbreviations[i];

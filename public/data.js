@@ -54,6 +54,9 @@ const ALBERTA_CITIES = [
   "Red Deer", "Redcliff", "Rocky Mountain House", "Sherwood Park", "Slave Lake",
   "Spruce Grove", "St. Albert", "Stettler", "Stony Plain", "Strathmore",
   "Sylvan Lake", "Taber", "Vegreville", "Wainwright", "Wetaskiwin", "Whitecourt",
+  "Anzac",
+  "Janvier",
+  "Parkland County",
   "Other / my town isn't listed",
 ];
 
@@ -67,6 +70,10 @@ const BC_CITIES = [
   "Powell River", "Prince George", "Prince Rupert", "Quesnel", "Richmond",
   "Saanich", "Salmon Arm", "Squamish", "Surrey", "Terrace", "Vancouver",
   "Vernon", "Victoria", "West Vancouver", "White Rock", "Williams Lake",
+  "Esquimalt",
+  "North Saanich",
+  "Oak Bay",
+  "Sooke",
   "Other / my town isn't listed",
 ];
 
@@ -92,7 +99,7 @@ resolveBcTransitHandyDartUrl.staticUrl = BC_TRANSIT_HANDYDART_CHOOSER;
 /* Ontario regional municipalities that deliver programs on behalf of their member cities.
    These are NOT city options in the questionnaire — nobody selects "York Region" — but a
    record can carry one as its `level`, so the province filter has to know about them. */
-const ON_REGIONS = ["York Region", "Region of Waterloo", "Niagara Region", "Halton Region", "Durham Region"];
+const ON_REGIONS = ["York Region", "Region of Waterloo", "Niagara Region", "Halton Region", "Durham Region", "Peel Region"];
 
 const ON_CITIES = [
   "Ajax", "Aurora", "Barrie", "Belleville", "Brampton", "Brantford", "Burlington",
@@ -102,6 +109,24 @@ const ON_CITIES = [
   "Peterborough", "Pickering", "Richmond Hill", "Sarnia", "Sault Ste. Marie",
   "St. Catharines", "Stratford", "Thunder Bay", "Timmins", "Toronto", "Vaughan",
   "Waterloo", "Welland", "Wellesley", "Whitby", "Wilmot", "Windsor", "Woolwich", "Woodstock",
+  "Brockville",
+  "Caledon",
+  "East Gwillimbury",
+  "Fort Erie",
+  "Georgina",
+  "Grimsby",
+  "King",
+  "Lincoln",
+  "Niagara-on-the-Lake",
+  "Orillia",
+  "Pelham",
+  "Point Edward",
+  "Port Colborne",
+  "St. Thomas",
+  "Thorold",
+  "Wainfleet",
+  "West Lincoln",
+  "Whitchurch-Stouffville",
   "Other / my town isn't listed",
 ];
 /* Every province in COVERED_PROVINCES gets a key here, even when its list is still
@@ -187,9 +212,90 @@ const QC_CITIES = [
   "Brossard", "Drummondville", "Saint-J\u00e9r\u00f4me", "Granby",
   "Saint-Lambert-de-Lauzon", "Saint-Cyrille-de-Wendover", "Roxton Pond", "Saint-Alphonse-de-Granby",
   "Sainte-C\u00e9cile-de-Milton", "Saint-Paul-d'Abbotsford",
+  "Austin",
+  "Ayer's Cliff",
+  "Baie-Comeau",
+  "Blainville",
+  "Bolton-Est",
+  "Canton de Hatley",
+  "Canton de Stanstead",
+  "Chambly",
+  "Charette",
+  "Châteauguay",
+  "Coteau-du-Lac",
+  "Crabtree",
+  "Eastman",
+  "Joliette",
+  "L'Ancienne-Lorette",
+  "La Présentation",
+  "Les Coteaux",
+  "Magog",
+  "Mirabel",
+  "North Hatley",
+  "Notre-Dame-de-Lourdes",
+  "Notre-Dame-des-Prairies",
+  "Orford",
+  "Potton",
+  "Rimouski",
+  "Rivière-Beaudette",
+  "Rouyn-Noranda",
+  "Saint-Ambroise-de-Kildare",
+  "Saint-Augustin-de-Desmaures",
+  "Saint-Barnabé-Sud",
+  "Saint-Bernard-de-Michaudville",
+  "Saint-Boniface",
+  "Saint-Charles-Borromée",
+  "Saint-Damase",
+  "Saint-Denis-sur-Richelieu",
+  "Saint-Dominique",
+  "Saint-Élie-de-Caxton",
+  "Saint-Étienne-de-Beauharnois",
+  "Saint-Georges",
+  "Saint-Hugues",
+  "Saint-Hyacinthe",
+  "Saint-Jude",
+  "Saint-Liboire",
+  "Saint-Louis",
+  "Saint-Louis-de-Gonzague",
+  "Saint-Marcel-de-Richelieu",
+  "Saint-Mathieu-du-Parc",
+  "Saint-Paul",
+  "Saint-Pie",
+  "Saint-Polycarpe",
+  "Saint-Simon",
+  "Saint-Stanislas-de-Kostka",
+  "Saint-Télesphore",
+  "Saint-Thomas",
+  "Saint-Valérien-de-Milton",
+  "Saint-Zotique",
+  "Sainte-Catherine-de-Hatley",
+  "Sainte-Hélène-de-Bagot",
+  "Sainte-Madeleine",
+  "Sainte-Marie-Madeleine",
+  "Sainte-Mélanie",
+  "Salaberry-de-Valleyfield",
+  "Sept-Îles",
+  "Shawinigan",
+  "Stanstead",
+  "Thetford Mines",
+  "Victoriaville",
+  "Village Saint-Pierre",
+  "Wendake",
   "Other / my town isn't listed",
 ];
-const CITIES_BY_PROVINCE = { AB: ALBERTA_CITIES, BC: BC_CITIES, ON: ON_CITIES, SK: SK_CITIES, MB: MB_CITIES, NB: NB_CITIES, NS: NS_CITIES, PE: PE_CITIES, NL: NL_CITIES, QC: QC_CITIES };
+const YT_CITIES = [
+  "Whitehorse",
+  "Other / my town isn't listed",
+];
+const NT_CITIES = [
+  "Yellowknife",
+  "Other / my town isn't listed",
+];
+const NU_CITIES = [
+  "Iqaluit",
+  "Other / my town isn't listed",
+];
+const CITIES_BY_PROVINCE = { AB: ALBERTA_CITIES, BC: BC_CITIES, ON: ON_CITIES, SK: SK_CITIES, MB: MB_CITIES, NB: NB_CITIES, NS: NS_CITIES, PE: PE_CITIES, NL: NL_CITIES, QC: QC_CITIES, YT: YT_CITIES, NT: NT_CITIES, NU: NU_CITIES };
 const COVERED_PROVINCES = ["AB", "BC", "ON", "SK", "MB", "NB", "NS", "PE", "NL", "QC", "YT", "NT", "NU"];
 
 /* national fallbacks (used when a jurisdiction isn't in the maps yet) */
@@ -239,6 +345,136 @@ const EMPLOYMENT = {
    official source). These are ESTIMATES — actual amounts depend on the person.
    ========================================================================== */
 const BENEFIT_VALUES = {
+  "calgary-transit-access": { kind: "access", note: "Shared door-to-door rides" },
+  "edmonton-dats": { kind: "access", note: "Shared door-to-door rides" },
+  "edmonton-dats-companion": { kind: "access", note: "Free companion fare on regular Edmonton Transit" },
+  "edmonton-arc-tap-exemption": { kind: "access", note: "An alternative fare pass you show instead of tapping" },
+  "red-deer-action-bus": { kind: "access", note: "Shared door-to-door rides" },
+  "lethbridge-access-a-ride": { kind: "access", note: "Shared door-to-door rides within Lethbridge; $3 cash fare" },
+  "medicine-hat-adaptive-transit": { kind: "access", note: "Shared curb-to-curb rides" },
+  "grande-prairie-accessgp": { kind: "access", note: "Door-to-door accessible transit rides" },
+  "st-albert-handibus": { kind: "access", note: "Specialized Handibus rides" },
+  "strathcona-mobility-bus": { kind: "access", note: "Shared door-to-door rides" },
+  "parkland-accessible-transportation": { kind: "access", note: "Door-to-door rides for medical, essential and social trips" },
+  "wood-buffalo-specialized-transit": { kind: "access", note: "Curb-to-curb rides; $2.25 cash or $14 one way to Anzac or Janvier" },
+  "airdrie-access": { kind: "access", note: "Shared curb-to-curb rides; $30.50 one way to Calgary for medical care" },
+  "fort-sask-transit-companion": { kind: "access", note: "Free local bus fare for a support person" },
+  "fort-sask-accessible-minivan": { kind: "access", note: "$5 one way or $10 round trip in town; call for out-of-town medical fares" },
+  "chilliwack-leisure-access-pass": { kind: "access", note: "Free or low-cost recreation" },
+  "winnipeg-transit-plus-attendant": { kind: "access", note: "Free Transit Plus fare for a required attendant" },
+  "calgary-transit-travel-training": { kind: "access", note: "Three to five one-on-one transit practice sessions" },
+  "victoria-summer-camp-inclusion": { kind: "access", note: "Up to two weeks of inclusion support at no added cost" },
+  "greater-victoria-leisure-assistant-pass": { kind: "access", note: "Free or reduced admission for one support person" },
+  "regina-paratransit-attendant": { kind: "access", note: "Free fare for an attendant when there is room, with some exceptions" },
+  "calgary-low-income-market-permit": { kind: "access", note: "$2.50 a month plus GST for a street parking permit" },
+  "saskatoon-access-transit-attendant": { kind: "access", note: "Free fare for an attendant you need on Access Transit" },
+  "selkirk-mobility": { kind: "access", note: "$9.75 per person one way in Selkirk; add GST for non-medical trips" },
+  "comox-trip": { kind: "access", note: "Up to $425 a year toward 50% off eligible programs and Fitness Studio memberships" },
+  "pitt-meadows-access-support-pass": { kind: "access", note: "Free drop-in admission for a support worker" },
+  "new-westminster-support-pass": { kind: "access", note: "Free recreation admission for your support person" },
+  "surrey-day-camp-support": { kind: "access", note: "Free staff support in selected spring and summer day camps" },
+  "burnaby-one-to-one-recreation-support": { kind: "access", note: "Up to 4 weeks or 120 hours of support a year at no added cost" },
+  "toronto-wheel-trans": { kind: "access", note: "Accessible TTC trips; door-to-door service depends on approval" },
+  "toronto-ttc-support-person": { kind: "access", note: "One support person rides free with the cardholder" },
+  "ottawa-para-transpo": { kind: "access", note: "Shared accessible transit by advance booking" },
+  "ottawa-para-taxi-coupons": { kind: "access", note: "$40 in taxi coupons for $18" },
+  "peel-transhelp": { kind: "access", note: "Specialized door-to-door transit in Peel" },
+  "hamilton-darts": { kind: "access", note: "Door-to-door shared transit between accessible entrances" },
+  "london-specialized-transit": { kind: "access", note: "Shared door-to-door transit" },
+  "york-mor-paratransit": { kind: "access", note: "Shared accessible trips, including door-to-door service" },
+  "york-transit-assistance": { kind: "access", note: "50% off single adult YRT fares with PRESTO" },
+  "kingston-access-bus": { kind: "access", note: "Door-to-door accessible trips" },
+  "oakville-care-a-van": { kind: "access", note: "Door-to-door specialized transit" },
+  "burlington-specialized-transit": { kind: "access", note: "Book-ahead, door-to-door trips in Burlington" },
+  "milton-access-plus": { kind: "access", note: "Shared door-to-door accessible trips" },
+  "niagara-specialized-transit": { kind: "access", note: "$3.50 per trip for shared door-to-door rides across Niagara" },
+  "peterborough-accessible-van": { kind: "access", note: "Door-to-door rides by reservation" },
+  "belleville-mobility-bus": { kind: "access", note: "Shared door-to-door transit in Belleville" },
+  "halton-hills-activan": { kind: "access", note: "Specialized transportation in Halton Hills" },
+  "brantford-lift": { kind: "access", note: "Shared, prebooked door-to-door rides" },
+  "sarnia-care-a-van": { kind: "access", note: "Door-to-door accessible rides using vehicles with lifts" },
+  "cornwall-specialized-service": { kind: "access", note: "Shared, door-to-door rides within Cornwall" },
+  "chatham-kent-specialized-transit": { kind: "access", note: "Prebooked, shared curb-to-curb rides in urban Chatham" },
+  "stratford-parallel-transit": { kind: "access", note: "Shared trips between accessible entrances" },
+  "woodstock-specialized-transit": { kind: "access", note: "$2.75 cash for a single shared door-to-door ride" },
+  "st-thomas-parallel-transit": { kind: "access", note: "Door-to-door accessible transportation" },
+  "orillia-owls": { kind: "access", note: "$2 adult or senior single ride through March 31, 2027" },
+  "brockville-para-transit": { kind: "access", note: "$5 per trip or $40 for 10 tickets" },
+  "peel-affordable-transit": { kind: "access", note: "Half-price eligible MiWay or Brampton Transit fares for 12 months" },
+  "peel-transhelp-taxi-vouchers": { kind: "access", note: "$40 in taxi vouchers for $25" },
+  "mississauga-low-income-tax-rebate": { kind: "access", note: "Property tax rebate and automatic stormwater charge subsidy" },
+  "hamilton-taxi-scrip": { kind: "access", note: "$40 in taxi coupons for $24" },
+  "hamilton-recreation-assistance": { kind: "access", note: "Free or discounted recreation passes and discounts for children’s programs" },
+  "newmarket-care": { kind: "access", note: "Up to 50% off recreation program or membership registration" },
+  "newmarket-water-wastewater-rebate": { kind: "access", note: "$41.99 per month off the water and wastewater bill" },
+  "markham-assisted-recycling": { kind: "access", note: "Pickup of household waste from an agreed spot on your property" },
+  "richmond-hill-fee-assistance": { kind: "access", note: "Up to $200 per family member for city recreation and culture" },
+  "burlington-low-income-tax-reduction": { kind: "access", note: "$575 off property taxes under the city bylaw" },
+  "york-support-person-card": { kind: "access", note: "One support person rides free with the YRT cardholder" },
+  "kingston-tax-deferral": { kind: "access", note: "Put off up to half of annual property tax, to a maximum of $1,000 a year" },
+  "mississauga-outdoor-maintenance": { kind: "access", note: "Help with paid yard work or snow removal" },
+  "waterloo-townships-kiwanis-transit": { kind: "access", note: "Specialized rides in Wellesley, Wilmot and Woolwich" },
+  "aurora-recreation-one-to-one-support": { kind: "access", note: "Free one-to-one staff support during a registered seasonal program" },
+  "north-dumfries-mobilityplus": { kind: "access", note: "Door-to-door rides in North Dumfries and Cambridge" },
+  "quebec-stac": { kind: "access", note: "Trajets de porte à porte sur réservation, à 2,05 $ le passage ou 51 $ par mois." },
+  "quebec-rtc-accompagnateur": { kind: "access", note: "Trajet gratuit pour la personne qui vous aide dans l’autobus du RTC." },
+  "rimouski-transport-adapte": { kind: "access", note: "Trajets de porte à porte sur réservation, à 4 $ le passage au tarif courant." },
+  "shawinigan-transport-adapte": { kind: "access", note: "Trajets partagés de porte à porte sur réservation." },
+  "victoriaville-service-tac": { kind: "access", note: "Trajets de porte à porte entre des lieux déterminés." },
+  "rouyn-noranda-transport-adapte": { kind: "access", note: "Trajets gratuits sur réservation en minibus adapté." },
+  "rouyn-noranda-acces-loisirs": { kind: "access", note: "Places gratuites dans des activités de loisir." },
+  "joliette-transport-adapte": { kind: "access", note: "Trajets de porte à porte en minibus ou en taxi." },
+  "sept-iles-transport-adapte": { kind: "access", note: "Trajets payants de porte à porte sur réservation." },
+  "valleyfield-camp-integration": { kind: "access", note: "Aide pour prendre part aux activités du camp de jour." },
+  "valleyfield-transport-adapte": { kind: "access", note: "Aller simple au tarif courant : 4,60 $ dans votre ville ou 8,25 $ dans la zone B." },
+  "saint-hyacinthe-transport-adapte": { kind: "access", note: "Trajets de porte à porte en autobus, minibus ou taxi." },
+  "magog-transport-adapte": { kind: "access", note: "Trajets de porte à porte à 5 $ dans la MRC, ou 45 $ pour 10 trajets." },
+  "thetford-mines-transport-adapte": { kind: "access", note: "Trajets de transport adapté à Thetford Mines." },
+  "saint-georges-camp-integration": { kind: "access", note: "Soutien d’un animateur pour participer aux activités du camp de jour." },
+  "blainville-loisirs-entree-accompagnateur": { kind: "access", note: "Entrée gratuite pour la personne qui accompagne un titulaire de la CAL." },
+  "mirabel-loisirs-entree-accompagnateur": { kind: "access", note: "Entrée gratuite pour la personne qui vous accompagne aux activités de la Ville." },
+  "chateauguay-camp-integration": { kind: "access", note: "Soutien d’un animateur pour participer aux activités du camp de jour." },
+  "chambly-camp-accompagnement": { kind: "access", note: "Soutien pour participer au camp de jour et à la Semaine des voyageurs." },
+  "bridgewater-low-income-tax-exemption": { kind: "access", note: "Up to half your property tax bill, with an income-based cap of $100 to $800." },
+  "halifax-property-tax-exemption-deferral": { kind: "access", note: "A property tax rebate and an option to delay paying the rest of the bill." },
+  "halifax-snow-removal": { kind: "access", note: "The program pays for snow clearing on steps, walkways and ramps." },
+  "halifax-recreation-inclusion-support": { kind: "access", note: "Adapted equipment, changes to activities or one-to-one recreation support." },
+  "halifax-recreation-asl": { kind: "access", note: "Request an American Sign Language interpreter for a municipal program." },
+  "cornwall-pei-everybody-plays": { kind: "access", note: "Help with registration, equipment and program costs for children and youth." },
+  "st-johns-adaptive-equipment": { kind: "access", note: "Free loans of adaptive recreation gear, when gear is available." },
+  "st-johns-seniors-tax-reduction": { kind: "access", note: "A reduction in city property tax. The city page does not list the amount." },
+  "cbs-accessible-transit": { kind: "access", note: "Free door-to-door rides within town limits, with one companion at no extra cost." },
+  "mount-pearl-pearl-recreation-aid": { kind: "access", note: "Help paying for one city recreation activity per person per season." },
+  "st-johns-recreation-support": { kind: "access", note: "Adaptations, staff help or one-to-one support in city recreation programs." },
+  "whitehorse-handy-bus": { kind: "access", note: "$3.50 a ride, $14 for 10 tickets, $39 a month" },
+  "whitehorse-games-centre-disability": { kind: "access", note: "$4.63 a visit or $309.52 a year, before GST" },
+  "whitehorse-accessible-parking": { kind: "access", note: "Permit to use accessible parking spots; $35 fee" },
+  "yellowknife-ykflex": { kind: "access", note: "Door-to-door rides; one required attendant rides free" },
+  "yellowknife-disability-fare": { kind: "access", note: "$50 a month instead of $75; 10 rides for $12" },
+  "yellowknife-access-for-all": { kind: "access", note: "Free transit and recreation passes for three years" },
+  "yellowknife-disability-tax-relief": { kind: "access", note: "50% off property taxes, up to $1,000 under the City bylaw" },
+  "iqaluit-attendant-free": { kind: "access", note: "Free entry for an attendant at public skating and the indoor skate park" },
+  "iqaluit-accessible-addition-fees": { kind: "access", note: "50% off City application fees for a ramp or other accessible addition" },
+  "iqaluit-fee-reduction": { kind: "access", note: "A lower City fee or charge; a committee decides" },
+  "leduc-lats": { kind: "access", note: "$2 a ride" },
+  "leduc-cnib-free-transit": { kind: "access", note: "Free rides on Leduc Transit buses" },
+  "coaldale-handi-ride": { kind: "access", note: "$5 one way in Coaldale; 5 round trips for $25" },
+  "coaldale-fee-assistance": { kind: "access", note: "50% off memberships at the Shift Community Recreation Centre" },
+  "coaldale-snow-angels": { kind: "access", note: "Free snow shovelling by volunteers, if one is available" },
+  "kelowna-access-pass": { kind: "access", note: "$136.94 to $175.54 a year, or $81.00 to $106.92 for six months" },
+  "ottawa-tax-deferral": { kind: "access", note: "Put off all or part of your property tax; it is a loan at 5% interest" },
+  "london-income-transit-pass": { kind: "access", note: "$72 a month instead of $112" },
+  "london-play-your-way": { kind: "access", note: "50% or 100% of recreation fees, up to $300 a person a year" },
+  "vaughan-recassist": { kind: "access", note: "Lowers the cost of recreation programs and swim lessons" },
+  "vaughan-support-person": { kind: "access", note: "A caregiver can join your program free" },
+  "hvgb-low-income-tax-relief": { kind: "access", note: "25% to 100% off your property tax, based on income" },
+  "labrador-city-tax-rebate": { kind: "access", note: "50% or 90% back on your property tax, based on income" },
+  "baie-comeau-transport-adapte": { kind: "access", note: "Transport adapté ; les tarifs sont dans le dépliant de la Ville" },
+  "laval-tarification-loisir": { kind: "access", note: "50 % de réduction sur les frais d’inscription, à chaque session" },
+  "laval-subvention-65": { kind: "access", note: "150 $ ou 300 $ par logement, par an" },
+  "longueuil-secours-adapte": { kind: "access", note: "Inscription gratuite" },
+  "brossard-camp-accompagnement": { kind: "access", note: "Accompagnateur au camp de jour ; places limitées" },
+  "anjou-accompagnement-loisir": { kind: "access", note: "Accompagnement gratuit ; les frais d’activité restent à payer" },
   "yt-social-assistance": { kind: "grant", note: "Helps pay for basic living costs when you do not have enough money to live on." },
   "yt-supplementary-allowance": { kind: "grant", note: "Extra monthly money for people who get, or could get, social assistance and have a severe or long-term disability, or are at Old Age Security age." },
   "yt-seniors-income-supplement": { kind: "grant", note: "Extra monthly money for Yukon seniors with a low income who get the Guaranteed Income Supplement." },
@@ -1118,6 +1354,136 @@ const BENEFIT_RENEWALS = {
 };
 
 const BENEFIT_META = {
+  "calgary-transit-access": { difficulty: 1, effort: "Form and papers", wait: "Not published" },
+  "edmonton-dats": { difficulty: 2, effort: "Short form or call", wait: "Not published" },
+  "edmonton-dats-companion": { difficulty: 1, effort: "Short form or call", wait: "Not published" },
+  "edmonton-arc-tap-exemption": { difficulty: 1, effort: "Short form or call", wait: "Not published" },
+  "red-deer-action-bus": { difficulty: 1, effort: "Form and papers", wait: "Not published" },
+  "lethbridge-access-a-ride": { difficulty: 1, effort: "Form and papers", wait: "Not published" },
+  "medicine-hat-adaptive-transit": { difficulty: 1, effort: "Short form or call", wait: "Not published" },
+  "grande-prairie-accessgp": { difficulty: 1, effort: "Short form or call", wait: "Not published" },
+  "st-albert-handibus": { difficulty: 1, effort: "Form and papers", wait: "Not published" },
+  "strathcona-mobility-bus": { difficulty: 1, effort: "Short form or call", wait: "Not published" },
+  "parkland-accessible-transportation": { difficulty: 1, effort: "Form and papers", wait: "Not published" },
+  "wood-buffalo-specialized-transit": { difficulty: 1, effort: "Short form or call", wait: "Not published" },
+  "airdrie-access": { difficulty: 1, effort: "Form and papers", wait: "Not published" },
+  "fort-sask-transit-companion": { difficulty: 1, effort: "Short form or call", wait: "Not published" },
+  "fort-sask-accessible-minivan": { difficulty: 1, effort: "Short form or call", wait: "Not published" },
+  "chilliwack-leisure-access-pass": { difficulty: 1, effort: "Short form or call", wait: "Not published" },
+  "winnipeg-transit-plus-attendant": { difficulty: 1, effort: "Short form or call", wait: "Not published" },
+  "calgary-transit-travel-training": { difficulty: 1, effort: "Short form or call", wait: "Not published" },
+  "victoria-summer-camp-inclusion": { difficulty: 1, effort: "Short form or call", wait: "Not published" },
+  "greater-victoria-leisure-assistant-pass": { difficulty: 1, effort: "Short form or call", wait: "Not published" },
+  "regina-paratransit-attendant": { difficulty: 1, effort: "Short form or call", wait: "Not published" },
+  "calgary-low-income-market-permit": { difficulty: 1, effort: "Short form or call", wait: "Not published" },
+  "saskatoon-access-transit-attendant": { difficulty: 1, effort: "Short form or call", wait: "Not published" },
+  "selkirk-mobility": { difficulty: 1, effort: "Short form or call", wait: "Not published" },
+  "comox-trip": { difficulty: 1, effort: "Short form or call", wait: "Not published" },
+  "pitt-meadows-access-support-pass": { difficulty: 1, effort: "Short form or call", wait: "Not published" },
+  "new-westminster-support-pass": { difficulty: 1, effort: "Short form or call", wait: "Not published" },
+  "surrey-day-camp-support": { difficulty: 1, effort: "Short form or call", wait: "Not published" },
+  "burnaby-one-to-one-recreation-support": { difficulty: 1, effort: "Short form or call", wait: "Not published" },
+  "toronto-wheel-trans": { difficulty: 2, effort: "Short form or call", wait: "Not published" },
+  "toronto-ttc-support-person": { difficulty: 1, effort: "Short form or call", wait: "Not published" },
+  "ottawa-para-transpo": { difficulty: 2, effort: "Short form or call", wait: "Not published" },
+  "ottawa-para-taxi-coupons": { difficulty: 1, effort: "Short form or call", wait: "Not published" },
+  "peel-transhelp": { difficulty: 1, effort: "Short form or call", wait: "Not published" },
+  "hamilton-darts": { difficulty: 2, effort: "Short form or call", wait: "Not published" },
+  "london-specialized-transit": { difficulty: 1, effort: "Short form or call", wait: "Not published" },
+  "york-mor-paratransit": { difficulty: 1, effort: "Short form or call", wait: "Not published" },
+  "york-transit-assistance": { difficulty: 1, effort: "Short form or call", wait: "Not published" },
+  "kingston-access-bus": { difficulty: 1, effort: "Short form or call", wait: "Not published" },
+  "oakville-care-a-van": { difficulty: 2, effort: "Short form or call", wait: "Not published" },
+  "burlington-specialized-transit": { difficulty: 2, effort: "Short form or call", wait: "Not published" },
+  "milton-access-plus": { difficulty: 2, effort: "Short form or call", wait: "Not published" },
+  "niagara-specialized-transit": { difficulty: 1, effort: "Short form or call", wait: "Not published" },
+  "peterborough-accessible-van": { difficulty: 1, effort: "Short form or call", wait: "Not published" },
+  "belleville-mobility-bus": { difficulty: 1, effort: "Short form or call", wait: "Not published" },
+  "halton-hills-activan": { difficulty: 1, effort: "Short form or call", wait: "Not published" },
+  "brantford-lift": { difficulty: 2, effort: "Short form or call", wait: "Not published" },
+  "sarnia-care-a-van": { difficulty: 1, effort: "Short form or call", wait: "Not published" },
+  "cornwall-specialized-service": { difficulty: 1, effort: "Short form or call", wait: "Not published" },
+  "chatham-kent-specialized-transit": { difficulty: 2, effort: "Short form or call", wait: "Not published" },
+  "stratford-parallel-transit": { difficulty: 2, effort: "Short form or call", wait: "Not published" },
+  "woodstock-specialized-transit": { difficulty: 2, effort: "Short form or call", wait: "Not published" },
+  "st-thomas-parallel-transit": { difficulty: 1, effort: "Short form or call", wait: "Not published" },
+  "orillia-owls": { difficulty: 1, effort: "Short form or call", wait: "Not published" },
+  "brockville-para-transit": { difficulty: 1, effort: "Short form or call", wait: "Not published" },
+  "peel-affordable-transit": { difficulty: 1, effort: "Short form or call", wait: "Not published" },
+  "peel-transhelp-taxi-vouchers": { difficulty: 1, effort: "Short form or call", wait: "Not published" },
+  "mississauga-low-income-tax-rebate": { difficulty: 1, effort: "Short form or call", wait: "Not published" },
+  "hamilton-taxi-scrip": { difficulty: 1, effort: "Short form or call", wait: "Not published" },
+  "hamilton-recreation-assistance": { difficulty: 1, effort: "Short form or call", wait: "Not published" },
+  "newmarket-care": { difficulty: 1, effort: "Short form or call", wait: "Not published" },
+  "newmarket-water-wastewater-rebate": { difficulty: 1, effort: "Short form or call", wait: "Not published" },
+  "markham-assisted-recycling": { difficulty: 1, effort: "Short form or call", wait: "Not published" },
+  "richmond-hill-fee-assistance": { difficulty: 1, effort: "Short form or call", wait: "Not published" },
+  "burlington-low-income-tax-reduction": { difficulty: 1, effort: "Short form or call", wait: "Not published" },
+  "york-support-person-card": { difficulty: 1, effort: "Short form or call", wait: "Not published" },
+  "kingston-tax-deferral": { difficulty: 1, effort: "Short form or call", wait: "Not published" },
+  "mississauga-outdoor-maintenance": { difficulty: 1, effort: "Short form or call", wait: "Not published" },
+  "waterloo-townships-kiwanis-transit": { difficulty: 1, effort: "Short form or call", wait: "Not published" },
+  "aurora-recreation-one-to-one-support": { difficulty: 1, effort: "Form and papers", wait: "Not published" },
+  "north-dumfries-mobilityplus": { difficulty: 1, effort: "Short form or call", wait: "Not published" },
+  "quebec-stac": { difficulty: 1, effort: "Form and papers", wait: "Not published" },
+  "quebec-rtc-accompagnateur": { difficulty: 1, effort: "Short form or call", wait: "Not published" },
+  "rimouski-transport-adapte": { difficulty: 1, effort: "Form and papers", wait: "Not published" },
+  "shawinigan-transport-adapte": { difficulty: 1, effort: "Form and papers", wait: "Not published" },
+  "victoriaville-service-tac": { difficulty: 1, effort: "Short form or call", wait: "Not published" },
+  "rouyn-noranda-transport-adapte": { difficulty: 1, effort: "Short form or call", wait: "Not published" },
+  "rouyn-noranda-acces-loisirs": { difficulty: 1, effort: "Short form or call", wait: "Not published" },
+  "joliette-transport-adapte": { difficulty: 1, effort: "Short form or call", wait: "Not published" },
+  "sept-iles-transport-adapte": { difficulty: 1, effort: "Short form or call", wait: "Not published" },
+  "valleyfield-camp-integration": { difficulty: 1, effort: "Form and papers", wait: "Not published" },
+  "valleyfield-transport-adapte": { difficulty: 1, effort: "Short form or call", wait: "Not published" },
+  "saint-hyacinthe-transport-adapte": { difficulty: 1, effort: "Short form or call", wait: "Not published" },
+  "magog-transport-adapte": { difficulty: 1, effort: "Short form or call", wait: "Not published" },
+  "thetford-mines-transport-adapte": { difficulty: 1, effort: "Short form or call", wait: "Not published" },
+  "saint-georges-camp-integration": { difficulty: 1, effort: "Short form or call", wait: "Not published" },
+  "blainville-loisirs-entree-accompagnateur": { difficulty: 1, effort: "Short form or call", wait: "Not published" },
+  "mirabel-loisirs-entree-accompagnateur": { difficulty: 1, effort: "Short form or call", wait: "Not published" },
+  "chateauguay-camp-integration": { difficulty: 1, effort: "Form and papers", wait: "Not published" },
+  "chambly-camp-accompagnement": { difficulty: 1, effort: "Form and papers", wait: "Not published" },
+  "bridgewater-low-income-tax-exemption": { difficulty: 1, effort: "Short form or call", wait: "Not published" },
+  "halifax-property-tax-exemption-deferral": { difficulty: 1, effort: "Form and papers", wait: "Not published" },
+  "halifax-snow-removal": { difficulty: 1, effort: "Short form or call", wait: "Not published" },
+  "halifax-recreation-inclusion-support": { difficulty: 1, effort: "Form and papers", wait: "Not published" },
+  "halifax-recreation-asl": { difficulty: 1, effort: "Short form or call", wait: "Not published" },
+  "cornwall-pei-everybody-plays": { difficulty: 1, effort: "Short form or call", wait: "Not published" },
+  "st-johns-adaptive-equipment": { difficulty: 1, effort: "Short form or call", wait: "Not published" },
+  "st-johns-seniors-tax-reduction": { difficulty: 1, effort: "Short form or call", wait: "Not published" },
+  "cbs-accessible-transit": { difficulty: 1, effort: "Short form or call", wait: "Not published" },
+  "mount-pearl-pearl-recreation-aid": { difficulty: 1, effort: "Form and papers", wait: "Not published" },
+  "st-johns-recreation-support": { difficulty: 1, effort: "Form and papers", wait: "Not published" },
+  "whitehorse-handy-bus": { difficulty: 2, effort: "Form and papers", wait: "Not published" },
+  "whitehorse-games-centre-disability": { difficulty: 1, effort: "Short form or call", wait: "Not published" },
+  "whitehorse-accessible-parking": { difficulty: 1, effort: "Short form or call", wait: "Not published" },
+  "yellowknife-ykflex": { difficulty: 1, effort: "Form and papers", wait: "Not published" },
+  "yellowknife-disability-fare": { difficulty: 1, effort: "Short form or call", wait: "Not published" },
+  "yellowknife-access-for-all": { difficulty: 1, effort: "Short form or call", wait: "Not published" },
+  "yellowknife-disability-tax-relief": { difficulty: 1, effort: "Short form or call", wait: "Not published" },
+  "iqaluit-attendant-free": { difficulty: 1, effort: "Short form or call", wait: "Not published" },
+  "iqaluit-accessible-addition-fees": { difficulty: 1, effort: "Short form or call", wait: "Not published" },
+  "iqaluit-fee-reduction": { difficulty: 1, effort: "Short form or call", wait: "Not published" },
+  "leduc-lats": { difficulty: 1, effort: "Form and papers", wait: "Not published" },
+  "leduc-cnib-free-transit": { difficulty: 1, effort: "Short form or call", wait: "Not published" },
+  "coaldale-handi-ride": { difficulty: 2, effort: "Short form or call", wait: "Not published" },
+  "coaldale-fee-assistance": { difficulty: 1, effort: "Form and papers", wait: "Not published" },
+  "coaldale-snow-angels": { difficulty: 1, effort: "Short form or call", wait: "Not published" },
+  "kelowna-access-pass": { difficulty: 1, effort: "Short form or call", wait: "Not published" },
+  "ottawa-tax-deferral": { difficulty: 1, effort: "Short form or call", wait: "Not published" },
+  "london-income-transit-pass": { difficulty: 1, effort: "Short form or call", wait: "Not published" },
+  "london-play-your-way": { difficulty: 1, effort: "Short form or call", wait: "Not published" },
+  "vaughan-recassist": { difficulty: 1, effort: "Short form or call", wait: "Not published" },
+  "vaughan-support-person": { difficulty: 1, effort: "Short form or call", wait: "Not published" },
+  "hvgb-low-income-tax-relief": { difficulty: 1, effort: "Short form or call", wait: "Not published" },
+  "labrador-city-tax-rebate": { difficulty: 1, effort: "Short form or call", wait: "Not published" },
+  "baie-comeau-transport-adapte": { difficulty: 2, effort: "Short form or call", wait: "Not published" },
+  "laval-tarification-loisir": { difficulty: 1, effort: "Form and papers", wait: "Not published" },
+  "laval-subvention-65": { difficulty: 1, effort: "Short form or call", wait: "Not published" },
+  "longueuil-secours-adapte": { difficulty: 1, effort: "Short form or call", wait: "Not published" },
+  "brossard-camp-accompagnement": { difficulty: 1, effort: "Short form or call", wait: "Not published" },
+  "anjou-accompagnement-loisir": { difficulty: 1, effort: "Short form or call", wait: "Not published" },
   "yt-social-assistance": { difficulty: 3, effort: "Application and review of your needs", wait: "Not published" },
   "yt-supplementary-allowance": { difficulty: 2, effort: "Talk to your case manager", wait: "Not published" },
   "yt-seniors-income-supplement": { difficulty: 1, effort: "No separate form if you get the federal supplement", wait: "Not published" },
@@ -32280,7 +32646,8 @@ const BENEFITS = [
       "aboutList": {
         "lead": "Where you apply depends on where you live:",
         "items": [
-          "Fort Simpson, Fort Smith, Hay River, Inuvik, Norman Wells and Yellowknife: ask your community government.",
+          "Yellowknife has its own tax relief, listed here as a separate program.",
+          "Fort Simpson, Fort Smith, Hay River, Inuvik and Norman Wells: ask your community government.",
           "Everywhere else: use the territorial form."
         ]
       },
@@ -32959,6 +33326,5991 @@ const BENEFITS = [
       ]
     }
   },
+  {
+    "id": "calgary-transit-access",
+    "name": "Calgary Transit Access",
+    "level": "Calgary",
+    "category": "Transit",
+    "amount": "Shared door-to-door rides",
+    "summary": "Calgary Transit Access offers shared rides for people who cannot take city buses or CTrains because of a disability.",
+    "note": "Calgary Transit looks at other travel options. You must attend an in-person interview and arrange your own ride there. CTA does not take senior passes.",
+    "requires": [
+      "ab",
+      "calgary",
+      "calgaryTransitAccessRoute"
+    ],
+    "eligibility": {
+      "mode": "all",
+      "items": [
+        "You live in Calgary or use accessible transit in your home city and are visiting Calgary.",
+        "A disability stops you from using buses and CTrains.",
+        "If you are 12 or younger, this must be true even with a responsible caregiver."
+      ],
+      "note": ""
+    },
+    "applyText": "See how to apply",
+    "applyUrl": "https://www.calgarytransit.com/calgary-transit-access/eligibility-and-how-to-apply.html",
+    "source": "https://www.calgarytransit.com/calgary-transit-access/eligibility-and-how-to-apply.html",
+    "detail": {
+      "aboutList": {
+        "lead": "What to know",
+        "items": [
+          "Rides are shared.",
+          "A medical professional fills out part of the form."
+        ]
+      },
+      "steps": [
+        "Fill in parts A to F of the form.",
+        "Ask a medical professional to fill in part G.",
+        "Send the form by email, fax or mail.",
+        "Attend the required in-person interview and travel assessment."
+      ],
+      "documents": [
+        "Calgary Transit Access application form"
+      ],
+      "tips": [
+        "The City mails a renewal form about 30 days before your approval ends.",
+        "Visitors who use accessible transit at home can call about service for up to 30 days."
+      ],
+      "phone": "403-537-7770"
+    }
+  },
+  {
+    "id": "edmonton-dats",
+    "name": "Dedicated Accessible Transit Service (Edmonton)",
+    "level": "Edmonton",
+    "category": "Transit",
+    "amount": "Shared door-to-door rides",
+    "summary": "Edmonton Transit offers shared rides if a disability stops you from taking regular transit.",
+    "note": "Approval can be limited to certain trips or times. Rides depend on availability and can be booked up to 3 days ahead.",
+    "requires": [
+      "ab",
+      "edmonton",
+      "transitBarrier",
+      "transitServiceApproval"
+    ],
+    "eligibility": {
+      "mode": "all",
+      "items": [
+        "You live in Edmonton or are approved for visitor service.",
+        "A physical, mental, cognitive or sensory disability stops you using regular transit for some or all trips."
+      ],
+      "note": ""
+    },
+    "applyText": "See how to apply",
+    "applyUrl": "https://www.edmonton.ca/ets/dedicated-accessible-transit-service",
+    "source": "https://www.edmonton.ca/ets/dedicated-accessible-transit-service",
+    "detail": {
+      "aboutList": {
+        "lead": "What to know",
+        "items": [
+          "You need to register first.",
+          "Pay cash or use a valid transfer, Arc card or Arc ticket.",
+          "A mandatory attendant rides free."
+        ]
+      },
+      "steps": [
+        "Call registration and choose option 3.",
+        "Ask which forms you need.",
+        "Send in the forms for review."
+      ],
+      "documents": [],
+      "tips": [
+        "Call about visitor service if you do not live in Edmonton.",
+        "Some riders are approved for winter trips only, from Nov. 1 to May 1."
+      ],
+      "phone": "780-496-4567 (option 3)"
+    }
+  },
+  {
+    "id": "edmonton-dats-companion",
+    "name": "DATS companion fare (Edmonton)",
+    "level": "Edmonton",
+    "category": "Transit",
+    "amount": "Free companion fare on regular Edmonton Transit",
+    "summary": "A fare-paying DATS rider can bring a companion for free on regular transit.",
+    "note": "Be ready to show your DATS registration card if asked.",
+    "requires": [
+      "ab",
+      "edmonton",
+      "edmontonDatsCompanionRoute"
+    ],
+    "eligibility": {
+      "mode": "all",
+      "items": [
+        "You are a registered DATS rider.",
+        "You pay your fare on regular transit."
+      ],
+      "note": ""
+    },
+    "applyText": "Read the companion fare rule",
+    "applyUrl": "https://www.edmonton.ca/ets/dedicated-accessible-transit-service",
+    "source": "https://www.edmonton.ca/ets/dedicated-accessible-transit-service",
+    "detail": {
+      "aboutList": {
+        "lead": "What to know",
+        "items": [
+          "The free fare is for your companion.",
+          "A mandatory attendant also rides free on DATS."
+        ]
+      },
+      "steps": [
+        "Register with DATS if you are not already a rider.",
+        "Pay your fare when you take regular transit.",
+        "Show your DATS registration card if asked."
+      ],
+      "documents": [
+        "DATS registration card"
+      ],
+      "tips": []
+    }
+  },
+  {
+    "id": "edmonton-arc-tap-exemption",
+    "name": "Arc Tap Exemption Program (Edmonton)",
+    "level": "Edmonton",
+    "category": "Transit",
+    "amount": "An alternative fare pass you show instead of tapping",
+    "summary": "Edmonton Transit offers an Arc display pass to riders who cannot tap an Arc card because of a disability.",
+    "note": "The pass works only on Edmonton Transit vehicles. ETS may ask for proof from a health care professional.",
+    "requires": [
+      "ab",
+      "edmonton",
+      "edmontonArcTapExemptionRoute"
+    ],
+    "eligibility": {
+      "mode": "all",
+      "items": [
+        "A physical or cognitive disability makes it impossible for you to tap an Arc card."
+      ],
+      "note": ""
+    },
+    "applyText": "See how to apply",
+    "applyUrl": "https://www.edmonton.ca/ets/accessibility#arcdisplaypass",
+    "source": "https://www.edmonton.ca/ets/accessibility",
+    "detail": {
+      "aboutList": {
+        "lead": "What to know",
+        "items": [
+          "You must declare that your disability stops you from tapping.",
+          "ETS gives fare payment instructions if it approves your request."
+        ]
+      },
+      "steps": [
+        "Call or email ETS Customer Programs for the form.",
+        "Fill it in or ask someone to fill it in for you.",
+        "Send it by email or mail, or drop it off."
+      ],
+      "documents": [
+        "Arc Tap Exemption application form"
+      ],
+      "tips": [],
+      "phone": "780-496-8321"
+    }
+  },
+  {
+    "id": "red-deer-action-bus",
+    "name": "Action Bus (Red Deer)",
+    "level": "Red Deer",
+    "category": "Transit",
+    "amount": "Shared door-to-door rides",
+    "summary": "The Action Bus is for Red Deer residents who cannot use regular buses because of a physical or cognitive disability.",
+    "note": "Approval can be temporary or last up to 3 years. If you go 120 days without using the service, you must apply again.",
+    "requires": [
+      "ab",
+      "reddeer",
+      "redDeerActionBusRoute"
+    ],
+    "eligibility": {
+      "mode": "all",
+      "items": [
+        "You live in Red Deer.",
+        "A physical or cognitive disability stops you from using regular transit for the trip."
+      ],
+      "note": ""
+    },
+    "applyText": "See how to apply",
+    "applyUrl": "https://www.reddeer.ca/city-services/transit/action-bus-paratransit-transportation/applying-to-ride-the-action-bus/",
+    "source": "https://www.reddeer.ca/city-services/transit/action-bus-paratransit-transportation/",
+    "detail": {
+      "aboutList": {
+        "lead": "What to know",
+        "items": [
+          "You must register before riding.",
+          "Vehicles have wheelchair lifts.",
+          "The bus also makes some trips to Red Deer County."
+        ]
+      },
+      "steps": [
+        "Open the Action Bus application page.",
+        "Fill in the form and ask a health professional to fill in their part.",
+        "Send the signed form by email, fax or mail, or drop it off.",
+        "Call the application team at 403-342-8225 for help with the form."
+      ],
+      "documents": [
+        "Action Bus application form"
+      ],
+      "tips": [
+        "The City says service is temporarily reduced due to a vehicle recall.",
+        "Keep a copy of your form and expect a decision in 5 to 10 business days."
+      ],
+      "phone": "403-309-8400"
+    }
+  },
+  {
+    "id": "lethbridge-access-a-ride",
+    "name": "Access-A-Ride (Lethbridge)",
+    "level": "Lethbridge",
+    "category": "Transit",
+    "amount": "Shared door-to-door rides within Lethbridge; $3 cash fare",
+    "summary": "Access-A-Ride is for people who cannot use regular transit safely and with dignity.",
+    "note": "There is no fee to apply, but your health care provider may charge for the form. Approval may be temporary, or you may need another assessment.",
+    "requires": [
+      "ab",
+      "lethbridge",
+      "lethbridgeAccessARideRoute"
+    ],
+    "eligibility": {
+      "mode": "all",
+      "items": [
+        "You cannot use regular public transit safely and with dignity.",
+        "A qualified health care provider must complete a medical assessment."
+      ],
+      "note": ""
+    },
+    "applyText": "See how to apply",
+    "applyUrl": "https://www.lifemarkoccupationalhealth.ca/city-of-lethbridge-access-a-ride",
+    "source": "https://www.lethbridge.ca/roads-parking-transit/transit/access-a-ride/",
+    "detail": {
+      "aboutList": {
+        "lead": "What to know",
+        "items": [
+          "Trips are shared and stay within Lethbridge.",
+          "You must register before booking."
+        ]
+      },
+      "steps": [
+        "Get the application form from Lifemark.",
+        "Have a qualified health care provider complete and sign the form.",
+        "Upload your papers, mail them or drop them off at Lifemark.",
+        "Attend the travel assessment when Lifemark contacts you."
+      ],
+      "documents": [
+        "Access-A-Ride application form",
+        "Medical documentation"
+      ],
+      "tips": [
+        "If the City says you need an attendant, they must stay with you from start to finish."
+      ]
+    }
+  },
+  {
+    "id": "medicine-hat-adaptive-transit",
+    "name": "Adaptive Transit (Medicine Hat)",
+    "level": "Medicine Hat",
+    "category": "Transit",
+    "amount": "Shared curb-to-curb rides",
+    "summary": "Medicine Hat Transit offers shared rides for people who cannot take regular transit because of a disability.",
+    "note": "No service on Sundays or statutory holidays. Book up to 14 days ahead. Reapply if you do not ride for 12 months.",
+    "requires": [
+      "ab",
+      "medicinehat",
+      "medicineHatAdaptiveTransitRoute"
+    ],
+    "eligibility": {
+      "mode": "all",
+      "items": [
+        "You have a physical or cognitive disability that stops you from using regular transit.",
+        "You must pass an assessment of how you travel and register."
+      ],
+      "note": ""
+    },
+    "applyText": "See how to apply",
+    "applyUrl": "https://www.medicinehat.ca/roads-parking-transportation/transit/adaptive-transit/",
+    "source": "https://www.medicinehat.ca/roads-parking-transportation/transit/adaptive-transit/",
+    "detail": {
+      "aboutList": {
+        "lead": "What to know",
+        "items": [
+          "You can apply online or use the paper form.",
+          "Medical, work and school trips get priority during peak hours."
+        ]
+      },
+      "steps": [
+        "Fill out the application to register.",
+        "Take part in the assessment.",
+        "Call to book once you are registered."
+      ],
+      "documents": [
+        "Adaptive Transit application"
+      ],
+      "tips": [],
+      "phone": "403-529-8214, ext. 2"
+    }
+  },
+  {
+    "id": "grande-prairie-accessgp",
+    "name": "AccessGP (Grande Prairie)",
+    "level": "Grande Prairie",
+    "category": "Transit",
+    "amount": "Door-to-door accessible transit rides",
+    "summary": "AccessGP provides accessible rides and checks how physical or cognitive limits affect your use of regular buses.",
+    "note": "The City does not charge to apply. If a professional charges to fill in the form, you pay that cost.",
+    "requires": [
+      "ab",
+      "grandeprairie",
+      "grandePrairieAccessgpRoute"
+    ],
+    "eligibility": {
+      "mode": "all",
+      "items": [
+        "A physical or cognitive limit stops you from using regular buses for some or all trips."
+      ],
+      "note": ""
+    },
+    "applyText": "See how to apply",
+    "applyUrl": "https://cityofgp.com/city-services/permits-licenses-forms/transit/accessible-transit-application",
+    "source": "https://cityofgp.com/city-services/permits-licenses-forms/transit/accessible-transit-application",
+    "detail": {
+      "aboutList": {
+        "lead": "What to know",
+        "items": [
+          "A qualified professional who knows your mobility needs must complete the form.",
+          "Sending a form does not mean you are approved."
+        ]
+      },
+      "steps": [
+        "Get the Accessible Transit application form.",
+        "Fill in your section and ask a health or social services professional to complete theirs.",
+        "Send it online, by email, by fax or by mail."
+      ],
+      "documents": [
+        "Accessible Transit application form"
+      ],
+      "tips": [
+        "If you get seasonal approval from Nov. 1 to Apr. 30, reapply each year."
+      ],
+      "phone": "780-538-0300"
+    }
+  },
+  {
+    "id": "st-albert-handibus",
+    "name": "Handibus Service (St. Albert)",
+    "level": "St. Albert",
+    "category": "Transit",
+    "amount": "Specialized Handibus rides",
+    "summary": "St. Albert offers Handibus rides to residents who cannot use regular transit because of a disability.",
+    "note": "Register before booking. Interviews are handled in the order applications arrive, and wait times vary.",
+    "requires": [
+      "ab",
+      "stAlbert",
+      "stAlbertHandibusRoute"
+    ],
+    "eligibility": {
+      "mode": "all",
+      "items": [
+        "You live in St. Albert.",
+        "You are 16 or older.",
+        "A physical or cognitive disability stops you from using regular transit."
+      ],
+      "note": ""
+    },
+    "applyText": "See how to apply",
+    "applyUrl": "https://stalbert.ca/city/transit/handibus/eligibility-registration/",
+    "source": "https://stalbert.ca/city/transit/handibus/eligibility-registration/",
+    "detail": {
+      "aboutList": {
+        "lead": "What to know",
+        "items": [
+          "A medical professional must fill in part B.",
+          "A legal guardian must fill in the form if you cannot.",
+          "A one-way fare is $3.75 in St. Albert or $6.25 to or from Edmonton."
+        ]
+      },
+      "steps": [
+        "Get the registration form online or from the Transit Office.",
+        "Fill in part A and have a medical professional fill in part B.",
+        "Send the form to St. Albert Transit or drop it off.",
+        "Attend the in-person meeting.",
+        "Watch for a letter with the decision."
+      ],
+      "documents": [
+        "Handibus application form"
+      ],
+      "tips": [],
+      "phone": "780-418-6060"
+    }
+  },
+  {
+    "id": "strathcona-mobility-bus",
+    "name": "Mobility Bus (Strathcona County)",
+    "level": "Sherwood Park",
+    "category": "Transit",
+    "amount": "Shared door-to-door rides",
+    "summary": "Strathcona County Transit offers shared rides to people who cannot use local or commuter buses.",
+    "note": "Approval may be temporary or limited to certain trips. Book up to two weeks ahead. Rural trips on weekends and holidays are for rural residents only.",
+    "requires": [
+      "ab",
+      "strathcona",
+      "strathconaMobilityBusRoute"
+    ],
+    "eligibility": {
+      "mode": "all",
+      "items": [
+        "You are 18 or older.",
+        "A physical or functional limitation stops you from using fixed-route transit."
+      ],
+      "note": ""
+    },
+    "applyText": "See how to apply",
+    "applyUrl": "https://www.strathcona.ca/transportation-roads/transportation/strathcona-county-accessible-transit/",
+    "source": "https://www.strathcona.ca/transportation-roads/transportation/strathcona-county-accessible-transit/",
+    "detail": {
+      "aboutList": {
+        "lead": "What to know",
+        "items": [
+          "Fares depend on where your trip starts and ends.",
+          "A required attendant rides free if a health care provider lists them on your form.",
+          "Service covers parts of Sherwood Park, Edmonton and rural Strathcona County."
+        ]
+      },
+      "steps": [
+        "Get the Mobility Bus application online or request a paper copy.",
+        "Register before booking.",
+        "Book by phone, in the app or online."
+      ],
+      "documents": [
+        "Mobility Bus application"
+      ],
+      "tips": [
+        "Not all addresses with Sherwood Park mail are served, so call to check."
+      ],
+      "phone": "780-449-9680"
+    }
+  },
+  {
+    "id": "parkland-accessible-transportation",
+    "name": "Accessible Transportation Service (Spruce Grove and Stony Plain)",
+    "level": "Spruce Grove",
+    "category": "Transit",
+    "amount": "Door-to-door rides for medical, essential and social trips",
+    "summary": "This shared municipal service helps riders who cannot use regular transit because of a disability.",
+    "note": "Book local trips at least 7 days ahead and other trips at least 14 days ahead. Medical trips take priority. Other trips depend on the schedule.",
+    "requires": [
+      "ab",
+      "parklandAccessibleTransportationArea",
+      "parklandAccessibleTransportationRoute"
+    ],
+    "eligibility": {
+      "mode": "all",
+      "items": [
+        "You live in Spruce Grove, Stony Plain or Parkland County.",
+        "You are 16 or older.",
+        "A physical or cognitive disability stops you from using regular transit."
+      ],
+      "note": "The form also lists age 65 or older, so ask how that fits with the Town’s disability rule."
+    },
+    "applyText": "See how to apply",
+    "applyUrl": "https://www.stonyplain.com/live/transportation/",
+    "source": "https://www.stonyplain.com/live/transportation/",
+    "detail": {
+      "aboutList": {
+        "lead": "What to know",
+        "items": [
+          "Vehicles have a lift or ramp for mobility devices.",
+          "Service runs Monday to Friday."
+        ]
+      },
+      "steps": [
+        "Complete the eligibility form.",
+        "Ask a health care provider who knows your disability to fill in their part.",
+        "Send it by email or mail, or drop it off.",
+        "Once registered, email or call to book."
+      ],
+      "documents": [
+        "ATS Eligibility Form"
+      ],
+      "tips": [
+        "Trips must start and end at accessible locations.",
+        "The form does not allow children who need a car seat.",
+        "The form also lists age 65 or older, so call if you do not meet the disability rule."
+      ],
+      "phone": "780-963-5444"
+    }
+  },
+  {
+    "id": "wood-buffalo-specialized-transit",
+    "name": "Specialized Transit (Wood Buffalo)",
+    "level": "Fort McMurray",
+    "category": "Transit",
+    "amount": "Curb-to-curb rides; $2.25 cash or $14 one way to Anzac or Janvier",
+    "summary": "Wood Buffalo Transit offers curb-to-curb rides for residents with mobility challenges who cannot take a regular bus.",
+    "note": "Book before boarding. Same-day rides may be available. Book up to 7 days ahead. The City lists two cutoffs for next-day trips, so book by 3:45 p.m.",
+    "requires": [
+      "ab",
+      "woodBuffaloSpecializedTransitArea",
+      "woodBuffaloSpecializedTransitRoute"
+    ],
+    "eligibility": {
+      "mode": "all",
+      "items": [
+        "You live in Wood Buffalo.",
+        "A mobility challenge stops you from using regular bus service."
+      ],
+      "note": ""
+    },
+    "applyText": "See how to apply",
+    "applyUrl": "https://www.rmwb.ca/programs-and-services/transit/specialized-transit/",
+    "source": "https://www.rmwb.ca/programs-and-services/transit/specialized-transit/",
+    "detail": {
+      "aboutList": {
+        "lead": "What to know",
+        "items": [
+          "This service was previously called SMART Bus.",
+          "You can book by phone, online or in the app.",
+          "The pickup window is now five minutes.",
+          "Anzac trips run on Wednesdays and Janvier trips on Thursdays."
+        ]
+      },
+      "steps": [
+        "Fill out and sign the application and cancellation policy.",
+        "After approval, book a ride in advance or ask for a same-day ride."
+      ],
+      "documents": [
+        "Specialized Transit Application and Cancellation Policy"
+      ],
+      "tips": [
+        "For Anzac or Janvier trips, call 780-743-7909."
+      ],
+      "phone": "780-743-7000"
+    }
+  },
+  {
+    "id": "airdrie-access",
+    "name": "ACCESS Airdrie",
+    "level": "Airdrie",
+    "category": "Transit",
+    "amount": "Shared curb-to-curb rides; $30.50 one way to Calgary for medical care",
+    "summary": "ACCESS Airdrie offers local rides and trips to Calgary for specialized medical appointments.",
+    "note": "Use the current form. Older versions are returned. All trips require a fare.",
+    "requires": [
+      "ab",
+      "airdrie",
+      "airdrieAccessRoute"
+    ],
+    "eligibility": {
+      "mode": "all",
+      "items": [
+        "You live in Airdrie.",
+        "A physical or cognitive limit stops you from using regular transit for some or all trips."
+      ],
+      "note": ""
+    },
+    "applyText": "See how to apply",
+    "applyUrl": "https://www.airdrie.ca/index.cfm?serviceID=2067",
+    "source": "https://www.airdrie.ca/index.cfm?serviceID=2067",
+    "detail": {
+      "aboutList": {
+        "lead": "What to know",
+        "items": [
+          "Calgary trips are for specialized medical appointments only.",
+          "You must be approved before booking.",
+          "Local trips cost the regular local fare."
+        ]
+      },
+      "steps": [
+        "Fill in the current ACCESS Airdrie form.",
+        "Ask a health care professional to fill in their section.",
+        "Send the form by email, fax or mail.",
+        "Once approved, call to book."
+      ],
+      "documents": [
+        "Current ACCESS Airdrie application form"
+      ],
+      "tips": [
+        "If denied, you can apply again if your ability to use regular transit changes."
+      ],
+      "phone": "403-948-8875"
+    }
+  },
+  {
+    "id": "fort-sask-transit-companion",
+    "name": "Free support person fare (Fort Sask Transit)",
+    "level": "Fort Saskatchewan",
+    "category": "Transit",
+    "amount": "Free local bus fare for a support person",
+    "summary": "A person who helps a rider with a disability can ride the local Fort Sask Transit service for free.",
+    "note": "The City lists this benefit for local service.",
+    "requires": [
+      "ab",
+      "fortsask",
+      "fortSaskTransitCompanionRoute"
+    ],
+    "eligibility": {
+      "mode": "all",
+      "items": [
+        "The rider has a disability.",
+        "The companion or support person is there to help the rider."
+      ],
+      "note": ""
+    },
+    "applyText": "Read the local fare rule",
+    "applyUrl": "https://www.fortsask.ca/residents/transit/transit-accessibility/",
+    "source": "https://www.fortsask.ca/residents/transit/transit-accessibility/",
+    "detail": {
+      "aboutList": {
+        "lead": "What to know",
+        "items": [
+          "The free fare is for the person helping.",
+          "Fort Sask Transit lists this benefit for its local service."
+        ]
+      },
+      "steps": [
+        "Plan a trip on local Fort Sask Transit.",
+        "Have your support person ride with you."
+      ],
+      "documents": [],
+      "tips": []
+    }
+  },
+  {
+    "id": "fort-sask-accessible-minivan",
+    "name": "Accessible Minivan Service (Fort Saskatchewan)",
+    "level": "Fort Saskatchewan",
+    "category": "Transit",
+    "amount": "$5 one way or $10 round trip in town; call for out-of-town medical fares",
+    "summary": "The Fort Lions Transportation Society operates a minivan for residents who cannot use the subsidized taxi program because of a physical disability.",
+    "note": "Medical trips go to Edmonton, Sherwood Park, St. Albert or Lamont. Prices depend on the destination. Register first, no matter your age.",
+    "requires": [
+      "ab",
+      "fortsask",
+      "fortSaskAccessibleMinivanRoute"
+    ],
+    "eligibility": {
+      "mode": "all",
+      "items": [
+        "You live in Fort Saskatchewan.",
+        "You use a wheelchair, scooter or walker.",
+        "A physical disability prevents you from using the subsidized taxi program."
+      ],
+      "note": ""
+    },
+    "applyText": "Open the Fort Lions application",
+    "applyUrl": "https://www.fortsasklions.com/uploads/1/1/8/3/118390054/flts_application.pdf",
+    "source": "https://www.fortsask.ca/residents/transit/transit-accessibility/",
+    "detail": {
+      "aboutList": {
+        "lead": "What to know",
+        "items": [
+          "Rides are subsidized.",
+          "You must register with the Fort Lions Transportation Society.",
+          "Out-of-town medical trips run Tuesday through Thursday."
+        ]
+      },
+      "steps": [
+        "Fill in and sign part A of the Fort Lions form.",
+        "Ask a doctor, physiotherapist or occupational therapist to fill in and sign part B.",
+        "Mail or email the completed form to Fort Lions."
+      ],
+      "documents": [
+        "Completed Fort Lions Accessible Van application"
+      ],
+      "tips": [
+        "The City lists scooters, but the form names wheelchairs and walkers, so call if you use a scooter."
+      ],
+      "phone": "780-940-5247"
+    }
+  },
+  {
+    "id": "chilliwack-leisure-access-pass",
+    "name": "Leisure Access Pass (Chilliwack)",
+    "level": "Chilliwack",
+    "category": "Recreation",
+    "amount": "Free or low-cost recreation",
+    "summary": "The City offers eligible residents a pass for free or low-cost recreation.",
+    "note": "The City still links a 2026 form. Ask for 2027 limits before applying. The 2026 form gives smaller discounts up to $2,000 over its income limits. Reapply when your card expires.",
+    "requires": [
+      "bc",
+      "chilliwack",
+      "chilliwackLeisureAccessPassRoute"
+    ],
+    "eligibility": {
+      "mode": "all",
+      "items": [
+        "You live in Chilliwack.",
+        "You meet the household income rule, receive listed income assistance or have a listed agency letter."
+      ],
+      "note": "Gross income cutoffs for 2026 are listed by family size below."
+    },
+    "applyText": "Open the 2026 form and check for updates",
+    "applyUrl": "https://www.chilliwack.com/main/attachments/fileView.cfm?fileId=B978817B%2D1271%2D4DFA%2D80FA%2D406DF7BE2031",
+    "source": "https://www.chilliwack.com/main/page.cfm?id=1729",
+    "detail": {
+      "aboutList": {
+        "lead": "What to know",
+        "items": [
+          "The City looks at all sources of household income.",
+          "Bring the form and supporting papers to one of the two leisure centres.",
+          "2026 cutoffs for 1 to 4 people: $25,375, $31,213, $38,080 and $43,030.",
+          "2026 cutoffs for 5 to 7 people: $48,624, $53,973 and $59,322, so ask for the 2027 ones."
+        ]
+      },
+      "steps": [
+        "Ask the Chilliwack Landing or Cheam leisure centre for the current form.",
+        "Fill in the form and gather your supporting papers.",
+        "Apply in person at either centre."
+      ],
+      "documents": [
+        "Government Notice of Assessment",
+        "One month of utility bills or a rental agreement",
+        "Photo ID for adults and a birth certificate or Care Card for minors",
+        "Disability letter if it applies",
+        "Signed agency letter if you use the agency route"
+      ],
+      "tips": [
+        "For the agency route, ask for a signed letter from one of the three agencies listed on the form."
+      ]
+    }
+  },
+  {
+    "id": "winnipeg-transit-plus-attendant",
+    "name": "Mandatory attendant fare (Winnipeg Transit Plus)",
+    "level": "Winnipeg",
+    "category": "Transit",
+    "amount": "Free Transit Plus fare for a required attendant",
+    "summary": "A support person rides free when Transit Plus decides a rider must travel with an attendant.",
+    "note": "You must bring your own attendant on every trip. They must be able to travel on their own and give the help you need. Other guests pay.",
+    "requires": [
+      "mb",
+      "winnipeg",
+      "winnipegTransitPlusAttendantRoute"
+    ],
+    "eligibility": {
+      "mode": "all",
+      "items": [
+        "You use Winnipeg Transit Plus.",
+        "Transit Plus has decided you need an attendant to travel safely or get help the driver cannot give."
+      ],
+      "note": ""
+    },
+    "applyText": "Read the attendant policy",
+    "applyUrl": "https://info.winnipegtransit.com/en/winnipeg-transit-plus/registrant-information/registrant-responsibilities/attendant-and-companion-policy/",
+    "source": "https://info.winnipegtransit.com/en/winnipeg-transit-plus/registrant-information/registrant-responsibilities/attendant-and-companion-policy/",
+    "detail": {
+      "aboutList": {
+        "lead": "What to know",
+        "items": [
+          "Transit Plus occupational therapists assess your support needs.",
+          "Drivers assist registered riders, not attendants."
+        ]
+      },
+      "steps": [
+        "Check the attendant policy if you need help travelling.",
+        "Take part in the Transit Plus assessment.",
+        "Bring your attendant on every trip if Transit Plus requires one."
+      ],
+      "documents": [],
+      "tips": []
+    }
+  },
+  {
+    "id": "calgary-transit-travel-training",
+    "name": "One-on-One Travel Training (Calgary Transit)",
+    "level": "Calgary",
+    "category": "Transit",
+    "amount": "Three to five one-on-one transit practice sessions",
+    "summary": "Calgary Transit offers hands-on help for people with disabilities learning to use buses and CTrains.",
+    "note": "This is short-term training.",
+    "requires": [
+      "ab",
+      "calgary",
+      "calgaryTransitTravelTrainingRoute"
+    ],
+    "eligibility": {
+      "mode": "all",
+      "items": [
+        "You have a disability and want to learn to use Calgary Transit."
+      ],
+      "note": ""
+    },
+    "applyText": "Contact the Travel Trainer team",
+    "applyUrl": "https://www.calgarytransit.com/rider-information/accessibility/travel-training.html",
+    "source": "https://www.calgarytransit.com/rider-information/accessibility/travel-training.html",
+    "detail": {
+      "aboutList": {
+        "lead": "What to know",
+        "items": [
+          "Practise on buses and CTrains.",
+          "Learn to plan a trip, pay fares and use features like ramps.",
+          "Training is available year-round across Calgary."
+        ]
+      },
+      "steps": [
+        "Email the Travel Trainer team to ask for one-on-one training.",
+        "Tell the team what you want to practise."
+      ],
+      "documents": [],
+      "tips": []
+    }
+  },
+  {
+    "id": "victoria-summer-camp-inclusion",
+    "name": "Summer Camp Inclusion Program (Victoria)",
+    "level": "Victoria",
+    "category": "Recreation",
+    "amount": "Up to two weeks of inclusion support at no added cost",
+    "summary": "Victoria provides staff support for children who need help to take part safely in City summer camps.",
+    "note": "Spaces are limited. Intake opens when camp registration opens. Camp fees still apply. Staff do not provide complex care such as feeding, toileting or lifting.",
+    "requires": [
+      "bc",
+      "victoria",
+      "victoriaSummerCampInclusionRoute"
+    ],
+    "eligibility": {
+      "mode": "all",
+      "items": [
+        "Your child needs extra support to take part safely and fully in camp.",
+        "Staff review whether they can meet your child’s needs safely."
+      ],
+      "note": ""
+    },
+    "applyText": "See how to apply",
+    "applyUrl": "https://www.victoria.ca/parks-recreation/recreation/accessibility-inclusion",
+    "source": "https://www.victoria.ca/parks-recreation/recreation/accessibility-inclusion",
+    "detail": {
+      "aboutList": {
+        "lead": "What to know",
+        "items": [
+          "Staff may support one or two children at a time.",
+          "Join the waitlist if intake is full."
+        ]
+      },
+      "steps": [
+        "Register for Inclusion Intake first, not individual camps.",
+        "Share your top camp choices and complete the care plan when asked.",
+        "If confirmed, follow the email instructions to pay for camp."
+      ],
+      "documents": [
+        "Care plan"
+      ],
+      "tips": [
+        "If bringing your own support worker, contact the City at least three weeks before camp.",
+        "Outside support workers must complete a criminal record check."
+      ]
+    }
+  },
+  {
+    "id": "greater-victoria-leisure-assistant-pass",
+    "name": "Greater Victoria Leisure Assistant Pass",
+    "level": "Victoria",
+    "category": "Recreation",
+    "amount": "Free or reduced admission for one support person",
+    "summary": "People with disabilities can use this pass to bring a support person to participating leisure venues.",
+    "note": "The pass lasts three years. Use it only where you need help and stay with your support person. Check the venue list first.",
+    "requires": [
+      "bc",
+      "greaterVictoriaLeisureAssistantPassArea",
+      "greaterVictoriaLeisureAssistantPassRoute"
+    ],
+    "eligibility": {
+      "mode": "all",
+      "items": [
+        "You live in Greater Victoria.",
+        "You have a disability and need a support person to take part in leisure activities."
+      ],
+      "note": ""
+    },
+    "applyText": "Open the Leisure Assistant Pass form",
+    "applyUrl": "https://www.victoria.ca/media/file/leisure-assistant-pass-2024",
+    "source": "https://www.victoria.ca/parks-recreation/recreation/accessibility-inclusion",
+    "detail": {
+      "aboutList": {
+        "lead": "What to know",
+        "items": [
+          "People of any age can use the pass.",
+          "The discount applies to one support person."
+        ]
+      },
+      "steps": [
+        "For a first pass, fill in sections 1 to 3 and attach the requested proof.",
+        "For renewal, fill in sections 1 and 2 and attach a copy of your old pass or other proof.",
+        "Send your form, proof and photo to a partner recreation centre."
+      ],
+      "documents": [
+        "Photo for your pass",
+        "New applicants: listed disability proof or the part filled in by a health care professional",
+        "Renewals: copy of your old pass or other proof"
+      ],
+      "tips": [
+        "Check the list of partner centres in the form to find the best place to send it."
+      ]
+    }
+  },
+  {
+    "id": "regina-paratransit-attendant",
+    "name": "Paratransit attendant fare (Regina)",
+    "level": "Regina",
+    "category": "Transit",
+    "amount": "Free fare for an attendant when there is room, with some exceptions",
+    "summary": "Regina Paratransit lets most attendants ride free when a customer needs help during a trip or at the destination.",
+    "note": "Registered riders approved to act as attendants must pay. Two attendants ride free if both are needed for health or safety. Other companions pay.",
+    "requires": [
+      "sk",
+      "regina",
+      "reginaParatransitAttendantRoute"
+    ],
+    "eligibility": {
+      "mode": "all",
+      "items": [
+        "You are a Regina Paratransit rider who needs extra help during the trip or at the destination.",
+        "Your attendant can give that help without needing help themselves."
+      ],
+      "note": ""
+    },
+    "applyText": "Tell Regina Paratransit when booking",
+    "applyUrl": "https://www.regina.ca/transportation-roads-parking/transit/paratransit/",
+    "source": "https://www.regina.ca/export/sites/Regina.ca/transportation-roads-parking/transit/.galleries/Transit-Route-PDF/Paratransit-Policy-and-Procedure-Guide.pdf",
+    "detail": {
+      "aboutList": {
+        "lead": "What to know",
+        "items": [
+          "Your attendant must stay with you for the whole trip.",
+          "Tell the booking clerk you are bringing an attendant."
+        ]
+      },
+      "steps": [
+        "Choose an attendant who can give you the help you need.",
+        "Tell the clerk you are bringing an attendant when you book.",
+        "Have your attendant travel with you from start to finish."
+      ],
+      "documents": [],
+      "tips": [
+        "If you must bring an attendant and no seat is free, you cannot take that trip.",
+        "If you no longer need a required attendant, ask to change your registration in writing."
+      ],
+      "phone": "306-777-7007"
+    }
+  },
+  {
+    "id": "calgary-low-income-market-permit",
+    "name": "Low-Income Market Permit (Calgary)",
+    "level": "Calgary",
+    "category": "Parking",
+    "amount": "$2.50 a month plus GST for a street parking permit",
+    "summary": "Calgary Parking offers a lower-cost permit to Fair Entry participants who live in eligible buildings in a Residential Parking Zone.",
+    "note": "One permit per address for one vehicle. No visitor parking or guaranteed space. It renews until cancelled or the last day of the month your Fair Entry approval ends.",
+    "requires": [
+      "ab",
+      "calgary",
+      "calgaryLowIncomeMarketPermitRoute"
+    ],
+    "eligibility": {
+      "mode": "all",
+      "items": [
+        "You have Fair Entry approval.",
+        "You live in an eligible large building in a Residential Parking Zone.",
+        "The vehicle owner is on your Fair Entry application.",
+        "You do not have a valid Residential Parking Permit."
+      ],
+      "note": ""
+    },
+    "applyText": "See how to apply",
+    "applyUrl": "https://www.calgaryparking.com/permits/market-permit.html",
+    "source": "https://www.calgaryparking.com/permits/market-permit.html",
+    "detail": {
+      "aboutList": {
+        "lead": "What to know",
+        "items": [
+          "The permit covers street parking within 150 metres of your address.",
+          "Eligible buildings are built after 1945 and are at least four storeys or have over 20 units."
+        ]
+      },
+      "steps": [
+        "Apply for Fair Entry first.",
+        "Sign in to Calgary Parking and choose Apply for permits.",
+        "Select the permit type and follow the instructions."
+      ],
+      "documents": [
+        "Valid Alberta vehicle registration or supporting papers",
+        "SAMS ID number"
+      ],
+      "tips": [
+        "Do not park before approval, or you could get a ticket.",
+        "The permit can be cancelled if your payment is declined more than once in a row."
+      ],
+      "phone": "403-537-7000"
+    }
+  },
+  {
+    "id": "saskatoon-access-transit-attendant",
+    "name": "Access Transit attendant fare (Saskatoon)",
+    "level": "Saskatoon",
+    "category": "Transit",
+    "amount": "Free fare for an attendant you need on Access Transit",
+    "summary": "An attendant who provides help beyond what the Access Transit driver can give rides without paying a fare.",
+    "note": "A friend or family member who is not a required attendant pays regular fare.",
+    "requires": [
+      "sk",
+      "saskatoon",
+      "saskatoonAccessTransitAttendantRoute"
+    ],
+    "eligibility": {
+      "mode": "all",
+      "items": [
+        "You are an Access Transit rider.",
+        "You need help during the trip for a medical or behavioural reason that the driver cannot meet."
+      ],
+      "note": ""
+    },
+    "applyText": "Contact Access Transit to book",
+    "applyUrl": "https://saskatoontransit.ca/access-transit/booking-trip",
+    "source": "https://saskatoontransit.ca/access-transit/about-access-transit",
+    "detail": {
+      "aboutList": {
+        "lead": "What to know",
+        "items": [
+          "The attendant rides with you.",
+          "The attendant gives direction when booking the trip."
+        ]
+      },
+      "steps": [
+        "Arrange for an attendant if you need help beyond what the driver can give.",
+        "Have your attendant help book the trip."
+      ],
+      "documents": [],
+      "tips": [
+        "You can book up to seven days ahead, with a limit of four one-way trips a day."
+      ],
+      "phone": "306-975-3555"
+    }
+  },
+  {
+    "id": "selkirk-mobility",
+    "name": "Selkirk Mobility",
+    "level": "Selkirk",
+    "category": "Transit",
+    "amount": "$9.75 per person one way in Selkirk; add GST for non-medical trips",
+    "summary": "Selkirk Mobility offers assisted rides to eligible city residents for medical care, work, school, shopping and recreation.",
+    "note": "Book weekday rides at least 24 hours ahead and weekend rides before Friday. Weekend service may not be available. Cancel at least one hour before your ride to avoid a charge.",
+    "requires": [
+      "mb",
+      "selkirk",
+      "selkirkMobilityRoute"
+    ],
+    "eligibility": {
+      "mode": "all",
+      "items": [
+        "You live within the City of Selkirk."
+      ],
+      "note": ""
+    },
+    "applyText": "Read how to register and book",
+    "applyUrl": "https://mysta.ca/mobility/reservation-procedures/",
+    "source": "https://mysta.ca/mobility/",
+    "detail": {
+      "aboutList": {
+        "lead": "What to know",
+        "items": [
+          "Weekend service depends on staff and vehicles.",
+          "Tell staff when you book if a registered care attendant will ride with you."
+        ]
+      },
+      "steps": [
+        "Complete the first-time registration form.",
+        "Call or visit the office to reserve your trip."
+      ],
+      "documents": [
+        "First Time Registration Form"
+      ],
+      "tips": [],
+      "phone": "204-482-1234"
+    }
+  },
+  {
+    "id": "comox-trip",
+    "name": "TRIP (Comox)",
+    "level": "Comox",
+    "category": "Recreation",
+    "amount": "Up to $425 a year toward 50% off eligible programs and Fitness Studio memberships",
+    "summary": "The Town of Comox lists TRIP for residents with low incomes. This is separate from the regional LEAP pass.",
+    "note": "TRIP expires Dec. 31 each year and is not transferable. Contract programs may be excluded. The linked form is from 2025, so call for current terms.",
+    "requires": [
+      "bc",
+      "comox",
+      "comoxTripRoute"
+    ],
+    "eligibility": {
+      "mode": "all",
+      "items": [
+        "You live in the Town of Comox.",
+        "Your household income meets the program limit.",
+        "You are not a post-secondary student."
+      ],
+      "note": ""
+    },
+    "applyText": "See how to apply",
+    "applyUrl": "https://www.comox.ca/accessible-rec",
+    "source": "https://www.comox.ca/accessible-rec",
+    "detail": {
+      "aboutList": {
+        "lead": "What to know",
+        "items": [
+          "Ask for the current form and income limit.",
+          "Each family member can apply for their own pass."
+        ]
+      },
+      "steps": [
+        "Call the Community Centre for the current form.",
+        "Gather proof of your Comox address and a BC ID or BC Services Card for each family member.",
+        "Bring the completed form and papers to the Community Centre."
+      ],
+      "documents": [
+        "Proof of Comox residency",
+        "BC ID or BC Services Card for each family member"
+      ],
+      "tips": [
+        "Ask about using an approved person to sign the form if you cannot prove income or address."
+      ],
+      "phone": "250-339-2255"
+    }
+  },
+  {
+    "id": "pitt-meadows-access-support-pass",
+    "name": "Access Support Pass (Pitt Meadows)",
+    "level": "Pitt Meadows",
+    "category": "Recreation",
+    "amount": "Free drop-in admission for a support worker",
+    "summary": "People who need support can apply for a pass to bring their support worker to drop-in programs for free.",
+    "note": "The City describes the pass for drop-in programs.",
+    "requires": [
+      "bc",
+      "pittMeadows",
+      "pittMeadowsAccessSupportPassRoute"
+    ],
+    "eligibility": {
+      "mode": "all",
+      "items": [
+        "You need a support worker to take part."
+      ],
+      "note": ""
+    },
+    "applyText": "Contact Parks and Recreation",
+    "applyUrl": "https://www.pittmeadows.ca/parks-recreation-and-culture/recreation-programs/registration-and-membership/memberships-and-rates",
+    "source": "https://www.pittmeadows.ca/parks-recreation-and-culture/recreation-programs/registration-and-membership/memberships-and-rates",
+    "detail": {
+      "aboutList": {
+        "lead": "What to know",
+        "items": [
+          "The free admission is for your support worker.",
+          "The City gives a phone and email contact for the pass."
+        ]
+      },
+      "steps": [
+        "Call or email Parks and Recreation to ask for the pass.",
+        "Ask which drop-in programs your support worker can attend with you."
+      ],
+      "documents": [],
+      "tips": [],
+      "phone": "604-465-2452"
+    }
+  },
+  {
+    "id": "new-westminster-support-pass",
+    "name": "Support Pass (New Westminster)",
+    "level": "New Westminster",
+    "category": "Recreation",
+    "amount": "Free recreation admission for your support person",
+    "summary": "If you cannot take part on your own, New Westminster can offer a pass that lets your own support person enter for free.",
+    "note": "You pay the regular service fee. Your support person must stay with you and help throughout your visit.",
+    "requires": [
+      "bc",
+      "newWestminster",
+      "newWestminsterSupportPassRoute"
+    ],
+    "eligibility": {
+      "mode": "all",
+      "items": [
+        "You cannot take part in the service on your own.",
+        "You can take part safely with your own support person."
+      ],
+      "note": ""
+    },
+    "applyText": "Contact the facility manager",
+    "applyUrl": "https://www.newwestcity.ca/parks-recreation/strategies-plans-policies/policies-faqs/access-inclusion",
+    "source": "https://www.newwestcity.ca/parks-recreation/strategies-plans-policies/policies-faqs/access-inclusion",
+    "detail": {
+      "aboutList": {
+        "lead": "What to know",
+        "items": [
+          "The free admission covers your support person, not your own fee.",
+          "Ask the facility manager about the pass before you visit."
+        ]
+      },
+      "steps": [
+        "Choose the City facility you want to visit.",
+        "Contact the facility manager to ask about a Support Pass.",
+        "Bring your support person with you."
+      ],
+      "documents": [],
+      "tips": []
+    }
+  },
+  {
+    "id": "surrey-day-camp-support",
+    "name": "Support for Day Camps (Surrey)",
+    "level": "Surrey",
+    "category": "Recreation",
+    "amount": "Free staff support in selected spring and summer day camps",
+    "summary": "Surrey provides one-to-one or shared support for children with disabilities at selected day camps.",
+    "note": "Space and staff are limited. Support is for one spring break week and up to two summer weeks. Camp fees still apply.",
+    "requires": [
+      "bc",
+      "surrey",
+      "surreyDayCampSupportRoute"
+    ],
+    "eligibility": {
+      "mode": "all",
+      "items": [
+        "Your child has a disability.",
+        "Your child is 6 to 12 years old."
+      ],
+      "note": ""
+    },
+    "applyText": "See how to apply",
+    "applyUrl": "https://www.surrey.ca/parks-recreation/recreation-programs/adapted-programs",
+    "source": "https://www.surrey.ca/parks-recreation/recreation-programs/adapted-programs",
+    "detail": {
+      "aboutList": {
+        "lead": "What to know",
+        "items": [
+          "The Accessibility and Inclusion team reviews your child’s profile.",
+          "You may bring your own support to any camp."
+        ]
+      },
+      "steps": [
+        "Register your child in Request for Support – Camp – Child.",
+        "Complete the required profile form.",
+        "Wait for the City to email you about registering for camp."
+      ],
+      "documents": [
+        "Participant profile form"
+      ],
+      "tips": [
+        "The City no longer accepts camp support requests by email."
+      ]
+    }
+  },
+  {
+    "id": "burnaby-one-to-one-recreation-support",
+    "name": "1:1 Support in Parks, Recreation and Culture (Burnaby)",
+    "level": "Burnaby",
+    "category": "Recreation",
+    "amount": "Up to 4 weeks or 120 hours of support a year at no added cost",
+    "summary": "Burnaby offers one-to-one staff support for children who need help taking part in eligible City activities.",
+    "note": "Support depends on staff availability. Staff do not provide personal care such as toileting, feeding or giving medication.",
+    "requires": [
+      "bc",
+      "burnaby",
+      "burnabyOneToOneRecreationSupportRoute"
+    ],
+    "eligibility": {
+      "mode": "all",
+      "items": [
+        "Your child needs one-to-one help to take part in a City activity."
+      ],
+      "note": ""
+    },
+    "applyText": "See how to apply",
+    "applyUrl": "https://www.burnaby.ca/recreation-and-arts/activities-and-registration/adapted-activities",
+    "source": "https://www.burnaby.ca/recreation-and-arts/activities-and-registration/adapted-activities",
+    "detail": {
+      "aboutList": {
+        "lead": "What to know",
+        "items": [
+          "Programs can include camps, preschool and after-school activities.",
+          "Day camps have a separate support registration and require a support package."
+        ]
+      },
+      "steps": [
+        "Ask for support during activity registration, or use the separate camp support listing.",
+        "For other activities, call the Access Coordinator at least two weeks before it starts.",
+        "For camps, complete the support package before the first day."
+      ],
+      "documents": [
+        "1:1 Program Support Package for day camp"
+      ],
+      "tips": [
+        "Camp support is first come, first served, so join the waitlist if it is full.",
+        "Tell Access Services before camp if you bring your own support worker."
+      ],
+      "phone": "604-294-7904"
+    }
+  },
+  {
+    "id": "toronto-wheel-trans",
+    "name": "Wheel-Trans (Toronto)",
+    "level": "Toronto",
+    "category": "Transit",
+    "amount": "Accessible TTC trips; door-to-door service depends on approval",
+    "summary": "Wheel-Trans lets you book accessible trips with the TTC.",
+    "note": "Depending on your needs, part or all of a trip may be on regular TTC service.",
+    "requires": [
+      "on",
+      "toronto",
+      "transitBarrier",
+      "transitServiceApproval"
+    ],
+    "eligibility": {
+      "mode": "all",
+      "items": [
+        "A disability prevents you from using regular TTC transit for all or part of your trip."
+      ],
+      "note": ""
+    },
+    "applyText": "Apply for Wheel-Trans",
+    "applyUrl": "https://www.ttc.ca/wheel-trans/how-to-apply",
+    "source": "https://www.ttc.ca/wheel-trans/how-to-apply",
+    "detail": {
+      "aboutList": {
+        "lead": "Wheel-Trans",
+        "items": [
+          "Wheel-Trans is Toronto’s specialized transit service.",
+          "Temporary and permanent disabilities can be considered.",
+          "The TTC does not use your age or income to decide.",
+          "If TTC says you need a support person, you must bring your own when you ride."
+        ]
+      },
+      "steps": [
+        "Open the Wheel-Trans registration page or get an application form.",
+        "Fill out your sections and ask a health care professional to fill in Section C.",
+        "Submit it online or send it by email, fax or mail."
+      ],
+      "documents": [
+        "Completed Wheel-Trans application"
+      ],
+      "tips": []
+    }
+  },
+  {
+    "id": "toronto-ttc-support-person",
+    "name": "TTC Support Person Assistance Card (Toronto)",
+    "level": "Toronto",
+    "category": "Transit",
+    "amount": "One support person rides free with the cardholder",
+    "summary": "The TTC photo card lets a support person ride with you at no extra cost.",
+    "note": "Pay your own fare if required. The card expires on your birthday every five years, or on the date shown for a temporary card. Use a new application to renew.",
+    "requires": [
+      "on",
+      "toronto",
+      "torontoTtcSupportPersonRoute"
+    ],
+    "eligibility": {
+      "mode": "all",
+      "items": [
+        "You need someone to travel with you because of a disability.",
+        "An authorized health care professional must certify that you need this support."
+      ],
+      "note": ""
+    },
+    "applyText": "Apply for the card",
+    "applyUrl": "https://www.ttc.ca/Fares-and-passes/Support-Person-Assistance-Card",
+    "source": "https://www.ttc.ca/Fares-and-passes/Support-Person-Assistance-Card",
+    "detail": {
+      "aboutList": {
+        "lead": "TTC Support Person Assistance Card",
+        "items": [
+          "The card belongs to the rider who needs help.",
+          "You can bring a different support person on each trip.",
+          "Children 12 and under and their support person both ride free.",
+          "Visitors can apply by mail and should allow two to four weeks."
+        ]
+      },
+      "steps": [
+        "Complete an application form.",
+        "Ask an authorized health care professional to fill out their section.",
+        "Get your photo taken at Bathurst Station or mail a colour passport photo with the form."
+      ],
+      "documents": [
+        "Application form",
+        "One colour passport photo if applying by mail"
+      ],
+      "tips": [],
+      "phone": "416-393-3030"
+    }
+  },
+  {
+    "id": "ottawa-para-transpo",
+    "name": "Para Transpo (Ottawa)",
+    "level": "Ottawa",
+    "category": "Transit",
+    "amount": "Shared accessible transit by advance booking",
+    "summary": "Shared rides you book ahead, for people whose disability keeps them off buses or the O-Train.",
+    "note": "Service may be temporary or limited to certain trips. Trips between urban and rural addresses cost more.",
+    "requires": [
+      "on",
+      "ottawa",
+      "transitBarrier",
+      "transitServiceApproval"
+    ],
+    "eligibility": {
+      "mode": "all",
+      "items": [
+        "A disability stops you from using regular buses and the O-Train some or all of the time."
+      ],
+      "note": ""
+    },
+    "applyText": "Apply for Para Transpo",
+    "applyUrl": "https://www.octranspo.com/en/para-transpo/para-registration/",
+    "source": "https://www.octranspo.com/en/para-transpo/para-registration/",
+    "detail": {
+      "aboutList": {
+        "lead": "Para Transpo",
+        "items": [
+          "Book shared rides in advance.",
+          "An application decision is made within 14 calendar days of getting a complete form.",
+          "Visitors approved for specialized transit at home can ask about access for visits under four weeks a year.",
+          "If a complete form takes more than 14 days to review, you can use the service until there is a decision.",
+          "Para Transpo serves some spots in the Hull area of Gatineau."
+        ]
+      },
+      "steps": [
+        "Download the application form or call Lifemark to ask for a copy.",
+        "Fill out and sign your part and ask a health care professional to do theirs.",
+        "Mail, fax or drop off the form."
+      ],
+      "documents": [
+        "Completed Para Transpo application"
+      ],
+      "tips": [],
+      "phone": "613-218-8417"
+    }
+  },
+  {
+    "id": "ottawa-para-taxi-coupons",
+    "name": "Taxi Coupon Program (Ottawa)",
+    "level": "Ottawa",
+    "category": "Transit",
+    "amount": "$40 in taxi coupons for $18",
+    "summary": "Para Transpo riders can use these coupons to pay for rides with participating Ottawa taxi companies.",
+    "note": "Buy up to 8 books a month. Coupons are for your own use. Taxi drivers do not give change for coupons.",
+    "requires": [
+      "on",
+      "ottawa",
+      "ottawaParaTaxiCouponsRoute"
+    ],
+    "eligibility": {
+      "mode": "all",
+      "items": [
+        "You are registered with Para Transpo."
+      ],
+      "note": ""
+    },
+    "applyText": "Order taxi coupons",
+    "applyUrl": "https://www.octranspo.com/en/para-transpo/taxi-coupons/",
+    "source": "https://www.octranspo.com/en/para-transpo/taxi-coupons/",
+    "detail": {
+      "aboutList": {
+        "lead": "Taxi Coupon Program",
+        "items": [
+          "Friends or family can ride with you at no extra cost if there is room.",
+          "You can order by phone or mail."
+        ]
+      },
+      "steps": [
+        "Order the coupon books and allow two weeks for delivery.",
+        "Book directly with a participating Ottawa taxi company.",
+        "Tell the taxi company you are using coupons."
+      ],
+      "documents": [
+        "Para Transpo registration number for mail orders",
+        "Cheque or money order if ordering by mail"
+      ],
+      "tips": [],
+      "phone": "613-842-3670"
+    }
+  },
+  {
+    "id": "peel-transhelp",
+    "name": "TransHelp (Region of Peel)",
+    "level": "Peel Region",
+    "category": "Transit",
+    "amount": "Specialized door-to-door transit in Peel",
+    "summary": "TransHelp offers accessible trips in Brampton, Caledon and Mississauga.",
+    "note": "A health care professional must complete their part within 90 days of submission. You may be asked to attend an assessment.",
+    "requires": [
+      "on",
+      "peelTranshelpArea",
+      "peelTranshelpRoute"
+    ],
+    "eligibility": {
+      "mode": "all",
+      "items": [
+        "You live in Brampton, Caledon or Mississauga.",
+        "You have a confirmed disability under the Ontario Human Rights Code.",
+        "Your disability stops you from using regular public transit some or all of the time."
+      ],
+      "note": ""
+    },
+    "applyText": "Apply for TransHelp",
+    "applyUrl": "https://peelregion.ca/services/transhelp-eligibility",
+    "source": "https://peelregion.ca/transhelp/eligibility-categories-application-guidelines/transhelp-eligibility-application-guidelines",
+    "detail": {
+      "aboutList": {
+        "lead": "TransHelp",
+        "items": [
+          "People with temporary or permanent disabilities can apply.",
+          "Service may be approved only for certain conditions.",
+          "Use a Passenger Update if your approval is conditional, or the full form if it is temporary.",
+          "If you are new and use a mobility aid, TransHelp must inspect it before your first ride."
+        ]
+      },
+      "steps": [
+        "Review the eligibility and application guidelines.",
+        "Fill out the form and ask a health care professional to complete their section.",
+        "Submit the full application."
+      ],
+      "documents": [
+        "TransHelp application with health care information"
+      ],
+      "tips": []
+    }
+  },
+  {
+    "id": "hamilton-darts",
+    "name": "Accessible Transportation Services (DARTS) (Hamilton)",
+    "level": "Hamilton",
+    "category": "Transit",
+    "amount": "Door-to-door shared transit between accessible entrances",
+    "summary": "Hamilton registers eligible riders for accessible trips on DARTS.",
+    "note": "DARTS drivers do not give on-board care or help past an accessible entrance.",
+    "requires": [
+      "on",
+      "hamilton",
+      "transitBarrier",
+      "transitServiceApproval"
+    ],
+    "eligibility": {
+      "mode": "all",
+      "items": [
+        "A physical or functional disability stops you from using fixed-route transit."
+      ],
+      "note": ""
+    },
+    "applyText": "Apply for DARTS",
+    "applyUrl": "https://www.hamilton.ca/home-neighbourhood/hsr/accessible-transit/ats-eligibility-registration",
+    "source": "https://www.hamilton.ca/home-neighbourhood/hsr/accessible-transit/ats-eligibility-registration",
+    "detail": {
+      "aboutList": {
+        "lead": "Accessible Transportation Services (DARTS)",
+        "items": [
+          "One support person may ride free with a registered passenger.",
+          "Register medical certification with ATS before bringing a support person.",
+          "If a complete form takes more than 14 days to review, you can use the service until there is a decision."
+        ]
+      },
+      "steps": [
+        "Print the current ATS form or use the separate form for long-term care residents.",
+        "Complete your part and ask a health care professional to complete theirs.",
+        "Send the form by mail, fax or email."
+      ],
+      "documents": [
+        "Completed ATS form"
+      ],
+      "tips": [],
+      "phone": "905-529-1212"
+    }
+  },
+  {
+    "id": "london-specialized-transit",
+    "name": "Specialized Transit (London)",
+    "level": "London",
+    "category": "Transit",
+    "amount": "Shared door-to-door transit",
+    "summary": "London Transit offers door-to-door trips if a disability keeps you from using regular transit on a regular basis.",
+    "note": "You need your registration number each time you book. A support person rides free with confirmed eligibility.",
+    "requires": [
+      "on",
+      "london",
+      "londonSpecializedTransitRoute"
+    ],
+    "eligibility": {
+      "mode": "all",
+      "items": [
+        "You live in London.",
+        "A disability keeps you from using regular London Transit on a regular basis."
+      ],
+      "note": ""
+    },
+    "applyText": "Apply for Specialized Transit",
+    "applyUrl": "https://www.londontransit.ca/our-services/specialized-transit/",
+    "source": "https://www.londontransit.ca/our-services/specialized-transit/",
+    "detail": {
+      "aboutList": {
+        "lead": "Specialized Transit",
+        "items": [
+          "You may share your ride with other passengers.",
+          "Companions can ride if space is available and pay the same fare as you."
+        ]
+      },
+      "steps": [
+        "Get the application form.",
+        "Fill out sections A to C and ask a health care professional to fill out section D.",
+        "Mail or drop off the completed form."
+      ],
+      "documents": [
+        "Specialized transit application"
+      ],
+      "tips": [],
+      "phone": "519-451-1347"
+    }
+  },
+  {
+    "id": "york-mor-paratransit",
+    "name": "Mobility On-Request Paratransit (York Region)",
+    "level": "York Region",
+    "category": "Transit",
+    "amount": "Shared accessible trips, including door-to-door service",
+    "summary": "York Region offers accessible rides for people who face certain barriers to using regular transit.",
+    "note": "Some trips use regular or on-request transit for part or all of the trip. Visitors with proof of eligibility can use a separate process.",
+    "requires": [
+      "on",
+      "yorkMorParatransitArea",
+      "yorkMorParatransitRoute"
+    ],
+    "eligibility": {
+      "mode": "any",
+      "items": [
+        "You have a cognitive disability that affects your ability to use regular transit.",
+        "You cannot walk 175 metres.",
+        "You are legally blind or have a visual impairment that may stop you using regular transit."
+      ],
+      "note": ""
+    },
+    "applyText": "Apply for paratransit",
+    "applyUrl": "https://www.yrt.ca/schedules-routes-and-services/morparatransit-mor-paratransit/mobility-on-request-paratransit-registration-and-eligibility/",
+    "source": "https://www.yrt.ca/schedules-routes-and-services/morparatransit-mor-paratransit/mobility-on-request-paratransit-registration-and-eligibility/",
+    "detail": {
+      "aboutList": {
+        "lead": "Mobility On-Request Paratransit",
+        "items": [
+          "There is no registration fee.",
+          "A required support person rides free and must come on every trip.",
+          "Riders under 18 need a support person unless York Region makes an exception.",
+          "Children 12 or younger cannot travel alone.",
+          "Send the health care section within three months of the date the professional fills it out."
+        ]
+      },
+      "steps": [
+        "Get the application package or call for a paper copy.",
+        "Complete and submit the package.",
+        "Watch for a decision by phone or mail."
+      ],
+      "documents": [
+        "Mobility On-Request Paratransit application package"
+      ],
+      "tips": [],
+      "phone": "1-888-762-2950"
+    }
+  },
+  {
+    "id": "york-transit-assistance",
+    "name": "Transit Assistance Program (York Region)",
+    "level": "York Region",
+    "category": "Transit",
+    "amount": "50% off single adult YRT fares with PRESTO",
+    "summary": "Riders in the program pay half price. After 40 trips in a calendar month, the rest of that month is free.",
+    "note": "The 2027 program has limited spots and runs through December 31, 2027. Reapply each year. You may share your card with household members, but not on the same trip.",
+    "requires": [
+      "on",
+      "yorkTransitAssistanceArea",
+      "yorkTransitAssistanceRoute"
+    ],
+    "eligibility": {
+      "mode": "all",
+      "items": [
+        "You live in York Region and are 18 to 64 years old.",
+        "You do not get transit assistance through Ontario Works or ODSP.",
+        "Your household meets the 2027 income limit, such as $41,224 for one person or $58,299 for two."
+      ],
+      "note": ""
+    },
+    "applyText": "Call to apply",
+    "applyUrl": "https://www.yrt.ca/fares/fare-assistance-and-discounts/transit-assistance-program/",
+    "source": "https://www.yrt.ca/fares/fare-assistance-and-discounts/transit-assistance-program/",
+    "detail": {
+      "aboutList": {
+        "lead": "Transit Assistance Program",
+        "items": [
+          "The fare includes a two-hour transfer window.",
+          "The program uses a PRESTO card for single rides.",
+          "Couples living together and parents or guardians with children under 18 apply as a family."
+        ]
+      },
+      "steps": [
+        "Check the income table for your household size.",
+        "Call York Region to apply for the 2027 program.",
+        "Send the documents the region asks for."
+      ],
+      "documents": [
+        "2025 Notice of Assessment",
+        "Proof of current York Region residence"
+      ],
+      "tips": [],
+      "phone": "1-877-464-9675 ext. 75581"
+    }
+  },
+  {
+    "id": "kingston-access-bus",
+    "name": "Kingston Access Bus (Kingston)",
+    "level": "Kingston",
+    "category": "Transit",
+    "amount": "Door-to-door accessible trips",
+    "summary": "Kingston Access Bus offers trips if a disability keeps you from using regular transit.",
+    "note": "Some riders only have access at certain times, such as in winter.",
+    "requires": [
+      "on",
+      "kingston",
+      "kingstonAccessBusRoute"
+    ],
+    "eligibility": {
+      "mode": "all",
+      "items": [
+        "You live in or are visiting Kingston.",
+        "You have a disability under the AODA that prevents you from using regular transit."
+      ],
+      "note": ""
+    },
+    "applyText": "Apply for service",
+    "applyUrl": "https://www.kingstonaccessbus.net/registration",
+    "source": "https://www.kingstontransit.ca/accessibility/",
+    "detail": {
+      "aboutList": {
+        "lead": "Kingston Access Bus",
+        "items": [
+          "Applications are reviewed one at a time.",
+          "The application asks how your disability affects your use of regular transit.",
+          "Kingston may cancel your registration after three years without a trip, so you may need to apply again.",
+          "Send Part B within three months of the date your health care provider fills it out.",
+          "After a denied appeal, wait six months to apply again unless you can show a major change."
+        ]
+      },
+      "steps": [
+        "Get the application package.",
+        "Fill out Part A and have your health care professional complete Part B.",
+        "Submit both completed parts."
+      ],
+      "documents": [
+        "Application form, Parts A and B"
+      ],
+      "tips": []
+    }
+  },
+  {
+    "id": "oakville-care-a-van",
+    "name": "care-A-van (Oakville)",
+    "level": "Oakville",
+    "category": "Transit",
+    "amount": "Door-to-door specialized transit",
+    "summary": "Oakville Transit offers accessible trips for people who cannot use regular transit because of a disability.",
+    "note": "Book before you travel. For same-day trips, book at least 30 minutes before pickup.",
+    "requires": [
+      "on",
+      "oakville",
+      "transitBarrier",
+      "transitServiceApproval"
+    ],
+    "eligibility": {
+      "mode": "all",
+      "items": [
+        "A disability prevents you from using regular transit."
+      ],
+      "note": ""
+    },
+    "applyText": "Apply for service",
+    "applyUrl": "https://www.oakvilletransit.ca/accessibility/care-a-van/",
+    "source": "https://www.oakvilletransit.ca/accessibility/care-a-van/",
+    "detail": {
+      "aboutList": {
+        "lead": "care-A-van",
+        "items": [
+          "A medical practitioner must certify your form.",
+          "The same application can be used for Burlington and Milton specialized transit.",
+          "After a denied appeal, wait 12 months to apply again unless you can show a major change."
+        ]
+      },
+      "steps": [
+        "Get the Specialized Transit Application Form.",
+        "Ask a medical practitioner to certify your application.",
+        "Send the completed form to the application office."
+      ],
+      "documents": [
+        "Specialized Transit Application Form"
+      ],
+      "tips": []
+    }
+  },
+  {
+    "id": "burlington-specialized-transit",
+    "name": "Specialized Transit (Burlington)",
+    "level": "Burlington",
+    "category": "Transit",
+    "amount": "Book-ahead, door-to-door trips in Burlington",
+    "summary": "Burlington Transit offers door-to-door rides to people who cannot use a regular bus.",
+    "note": "You may need an in-person assessment. Temporary approval has a fixed end date.",
+    "requires": [
+      "on",
+      "burlington",
+      "transitBarrier",
+      "transitServiceApproval"
+    ],
+    "eligibility": {
+      "mode": "all",
+      "items": [
+        "You cannot use regular buses because of a temporary condition or a disability."
+      ],
+      "note": ""
+    },
+    "applyText": "Apply for service",
+    "applyUrl": "https://www.burlington.ca/transit/specialized-transit/",
+    "source": "https://www.burlington.ca/transit/specialized-transit/",
+    "detail": {
+      "aboutList": {
+        "lead": "Specialized Transit",
+        "items": [
+          "The same form can be used for Burlington, Oakville and Milton.",
+          "A health care professional must complete and sign their part.",
+          "Burlington can approve all trips, only some trips or trips for a set time."
+        ]
+      },
+      "steps": [
+        "Download the form or pick up a copy at Burlington GO Station.",
+        "Complete the form with your health care professional.",
+        "Send it to the central application office."
+      ],
+      "documents": [
+        "Specialized Transit application"
+      ],
+      "tips": []
+    }
+  },
+  {
+    "id": "milton-access-plus",
+    "name": "Milton access+ (Milton)",
+    "level": "Milton",
+    "category": "Transit",
+    "amount": "Shared door-to-door accessible trips",
+    "summary": "Milton access+ is for riders whose disability affects their ability to use regular transit.",
+    "note": "Visitors registered for specialized transit elsewhere may get service for up to three weeks with proof.",
+    "requires": [
+      "on",
+      "milton",
+      "transitBarrier",
+      "transitServiceApproval"
+    ],
+    "eligibility": {
+      "mode": "all",
+      "items": [
+        "A disability prevents you from using regular public transit consistently."
+      ],
+      "note": ""
+    },
+    "applyText": "Apply for service",
+    "applyUrl": "https://www.milton.ca/parking-transportation/transit/schedules/milton-accessplus/",
+    "source": "https://www.milton.ca/parking-transportation/transit/schedules/milton-accessplus/",
+    "detail": {
+      "aboutList": {
+        "lead": "Milton access+",
+        "items": [
+          "You and your health care professional must sign the form.",
+          "The town reviews completed applications within 14 days of receipt.",
+          "After a denied appeal, wait 12 months to apply again unless your disability changes a lot."
+        ]
+      },
+      "steps": [
+        "Review the pre-application information.",
+        "Fill in the form and have your health care professional sign it.",
+        "Submit it by email, fax or mail."
+      ],
+      "documents": [
+        "Milton access+ application form"
+      ],
+      "tips": []
+    }
+  },
+  {
+    "id": "niagara-specialized-transit",
+    "name": "Specialized Transit (Niagara Region)",
+    "level": "Niagara Region",
+    "category": "Transit",
+    "amount": "$3.50 per trip for shared door-to-door rides across Niagara",
+    "summary": "Niagara Transit Plus offers accessible rides to people who cannot take regular buses because of a disability.",
+    "note": "If approved with a support person requirement, bring them on every trip. Accounts close after 24 months of no use.",
+    "requires": [
+      "on",
+      "niagaraSpecializedTransitArea",
+      "niagaraSpecializedTransitRoute"
+    ],
+    "eligibility": {
+      "mode": "all",
+      "items": [
+        "You live in Niagara Region.",
+        "A disability prevents you from using regular buses."
+      ],
+      "note": ""
+    },
+    "applyText": "Apply for service",
+    "applyUrl": "https://niagaratransit.ca/specialized/",
+    "source": "https://niagaratransit.ca/specialized/",
+    "detail": {
+      "aboutList": {
+        "lead": "Specialized Transit",
+        "items": [
+          "The service operates across all 12 Niagara municipalities.",
+          "Your diagnosis alone does not decide eligibility."
+        ]
+      },
+      "steps": [
+        "Fill out Part 1 online or on paper.",
+        "Have a health care professional fill in Part 2.",
+        "Submit both parts."
+      ],
+      "documents": [
+        "Specialized Transit application, Parts 1 and 2"
+      ],
+      "tips": []
+    }
+  },
+  {
+    "id": "peterborough-accessible-van",
+    "name": "Accessible Van Service (Peterborough)",
+    "level": "Peterborough",
+    "category": "Transit",
+    "amount": "Door-to-door rides by reservation",
+    "summary": "Peterborough Transit offers van trips if a mobility impairment stops you from using the regular bus.",
+    "note": "Register before booking. Devices can be up to 36 by 48 inches. The lift holds up to 700 pounds with the rider and device.",
+    "requires": [
+      "on",
+      "peterborough",
+      "peterboroughAccessibleVanRoute"
+    ],
+    "eligibility": {
+      "mode": "all",
+      "items": [
+        "You live in Peterborough, or you are a visitor asking about temporary access.",
+        "A mobility impairment prevents you from using regular buses."
+      ],
+      "note": ""
+    },
+    "applyText": "Apply for service",
+    "applyUrl": "https://www.peterborough.ca/living-in-peterborough/transit/accessible-van-service/",
+    "source": "https://www.peterborough.ca/living-in-peterborough/transit/accessible-van-service/",
+    "detail": {
+      "aboutList": {
+        "lead": "Accessible Van Service",
+        "items": [
+          "Make a reservation for each trip.",
+          "You and your health care professional must sign the form."
+        ]
+      },
+      "steps": [
+        "Download the form or call Peterborough Transit for a paper copy.",
+        "Fill in the form with your health care professional.",
+        "Submit it and wait for approval before booking."
+      ],
+      "documents": [
+        "Accessible Van Service application"
+      ],
+      "tips": [],
+      "phone": "705-745-5801"
+    }
+  },
+  {
+    "id": "belleville-mobility-bus",
+    "name": "Mobility Bus (Belleville)",
+    "level": "Belleville",
+    "category": "Transit",
+    "amount": "Shared door-to-door transit in Belleville",
+    "summary": "The Mobility Bus offers bookable rides to residents who face disability-related barriers to using regular transit.",
+    "note": "Register and have a valid Mobility Identification Card before booking.",
+    "requires": [
+      "on",
+      "belleville",
+      "bellevilleMobilityBusRoute"
+    ],
+    "eligibility": {
+      "mode": "all",
+      "items": [
+        "You live in Belleville, in Ward 1 or 2.",
+        "A disability stops you from using regular transit on some or all trips."
+      ],
+      "note": ""
+    },
+    "applyText": "Apply for service",
+    "applyUrl": "https://www.belleville.ca/walk-ride-and-drive/transit/mobility-bus/",
+    "source": "https://www.belleville.ca/walk-ride-and-drive/transit/mobility-bus/",
+    "detail": {
+      "aboutList": {
+        "lead": "Mobility Bus",
+        "items": [
+          "There is no fee to apply.",
+          "You may share your ride with other passengers.",
+          "Visitors can ask about access using proof from their home service or Belleville’s own rules."
+        ]
+      },
+      "steps": [
+        "Get an application online or on paper.",
+        "Have a health care professional sign your form.",
+        "Submit the form online, by mail or in person."
+      ],
+      "documents": [
+        "Mobility Bus application with medical section"
+      ],
+      "tips": [],
+      "phone": "613-962-1925 option 2"
+    }
+  },
+  {
+    "id": "halton-hills-activan",
+    "name": "ActiVan (Halton Hills)",
+    "level": "Halton Hills",
+    "category": "Transit",
+    "amount": "Specialized transportation in Halton Hills",
+    "summary": "ActiVan offers accessible rides for people with disabilities and for people aged 65 or older.",
+    "note": "You must register and show your card to use the service.",
+    "requires": [
+      "on",
+      "haltonHills",
+      "haltonHillsActivanRoute"
+    ],
+    "eligibility": {
+      "mode": "any",
+      "items": [
+        "You are 65 or older.",
+        "You have a disability."
+      ],
+      "note": ""
+    },
+    "applyText": "Apply for service",
+    "applyUrl": "https://www.haltonhills.ca/activan",
+    "source": "https://www.haltonhills.ca/activan",
+    "detail": {
+      "aboutList": {
+        "lead": "ActiVan",
+        "items": [
+          "For the disability route, a health care professional must complete and sign Part B.",
+          "For the age route, you need proof of age."
+        ]
+      },
+      "steps": [
+        "Open the ActiVan application and choose the disability or seniors option.",
+        "Complete the required sections and collect any required proof.",
+        "Mail your application to the town."
+      ],
+      "documents": [
+        "ActiVan application",
+        "Proof of age if applying on the age route"
+      ],
+      "tips": [],
+      "phone": "905-702-6435"
+    }
+  },
+  {
+    "id": "brantford-lift",
+    "name": "Brantford Lift (Brantford)",
+    "level": "Brantford",
+    "category": "Transit",
+    "amount": "Shared, prebooked door-to-door rides",
+    "summary": "Brantford Lift is for people who cannot take fixed-route buses on some or all trips because of a disability.",
+    "note": "Some approvals only cover certain conditions. The service is shared and must be booked ahead.",
+    "requires": [
+      "on",
+      "brantford",
+      "transitBarrier",
+      "transitServiceApproval"
+    ],
+    "eligibility": {
+      "mode": "all",
+      "items": [
+        "A disability prevents you from using Brantford’s regular buses on some or all trips."
+      ],
+      "note": ""
+    },
+    "applyText": "Apply for service",
+    "applyUrl": "https://www.brantford.ca/transportation/brantford-lift/",
+    "source": "https://media-004-ca.cdn.govstack.com/brantford-ca/media/ekobmrzc/brantford-lift-application-final-2023.pdf",
+    "detail": {
+      "aboutList": {
+        "lead": "Brantford Lift",
+        "items": [
+          "Rides are shared and must be booked ahead.",
+          "The city says it mails an update within 14 days of getting your application."
+        ]
+      },
+      "steps": [
+        "Complete sections A and B.",
+        "Ask a health care provider to fill in section C.",
+        "Mail or email the completed application."
+      ],
+      "documents": [
+        "Brantford Lift application"
+      ],
+      "tips": [],
+      "phone": "519-752-4444"
+    }
+  },
+  {
+    "id": "sarnia-care-a-van",
+    "name": "Care-a-Van (City of Sarnia)",
+    "level": "Sarnia",
+    "category": "Transit",
+    "amount": "Door-to-door accessible rides using vehicles with lifts",
+    "summary": "Sarnia Transit offers accessible rides in Sarnia and Point Edward.",
+    "note": "Register before riding. The driver cannot help carry your parcels or shopping.",
+    "requires": [
+      "on",
+      "sarniaCareAVanArea",
+      "sarniaCareAVanRoute"
+    ],
+    "eligibility": {
+      "mode": "all",
+      "items": [
+        "You live in Sarnia for the resident application.",
+        "A physical disability prevents you from using regular Sarnia Transit."
+      ],
+      "note": ""
+    },
+    "applyText": "Apply for service",
+    "applyUrl": "https://www.sarnia.ca/care-a-van-registration-instructions-checklist/",
+    "source": "https://www.sarnia.ca/living-here/getting-around/sarnia-transit/care-a-van-3/",
+    "detail": {
+      "aboutList": {
+        "lead": "Care-a-Van",
+        "items": [
+          "Vehicles have lifts.",
+          "A registered health care professional must fill out and sign the disability section.",
+          "Visitors can show proof of registration at home or apply if they are not registered."
+        ]
+      },
+      "steps": [
+        "Download the 2027 form or get a copy from City Hall customer service.",
+        "Fill out your part and ask your health care professional to complete Section B.",
+        "Submit the form by email, mail or in person."
+      ],
+      "documents": [
+        "Care-a-Van registration form",
+        "Waiver and Indemnity Form signed by you and a witness"
+      ],
+      "tips": []
+    }
+  },
+  {
+    "id": "cornwall-specialized-service",
+    "name": "Specialized Service (Cornwall)",
+    "level": "Cornwall",
+    "category": "Transit",
+    "amount": "Shared, door-to-door rides within Cornwall",
+    "summary": "Cornwall Transit offers accessible trips for residents who cannot use the regular bus because of a disability.",
+    "note": "The service stays within city limits. Cornwall reviews eligibility every three years.",
+    "requires": [
+      "on",
+      "cornwall",
+      "cornwallSpecializedServiceRoute"
+    ],
+    "eligibility": {
+      "mode": "all",
+      "items": [
+        "You live in the City of Cornwall.",
+        "A disability prevents you from using the regular bus."
+      ],
+      "note": ""
+    },
+    "applyText": "Apply for service",
+    "applyUrl": "https://www.cornwall.ca/en/public-safety-transportation/transit/accessible-transit/",
+    "source": "https://www.cornwall.ca/en/public-safety-transportation/transit/accessible-transit/",
+    "detail": {
+      "aboutList": {
+        "lead": "Specialized Service",
+        "items": [
+          "You and your health care professional both sign the form.",
+          "Visitors can ask for temporary access.",
+          "Cornwall says it will decide within 14 calendar days of getting a complete form."
+        ]
+      },
+      "steps": [
+        "Download and fill out the application package.",
+        "Ask your health care professional to fill in and sign their part.",
+        "Drop it off or fax it to Cornwall Transit."
+      ],
+      "documents": [
+        "Specialized Service application package"
+      ],
+      "tips": []
+    }
+  },
+  {
+    "id": "chatham-kent-specialized-transit",
+    "name": "Chatham Specialized Transit (Chatham-Kent)",
+    "level": "Chatham-Kent",
+    "category": "Transit",
+    "amount": "Prebooked, shared curb-to-curb rides in urban Chatham",
+    "summary": "Chatham offers accessible trips if its regular transit features cannot meet your disability needs.",
+    "note": "Trips stay within the Chatham urban service boundary. You must be approved and book ahead.",
+    "requires": [
+      "on",
+      "chathamKent",
+      "transitBarrier",
+      "transitServiceApproval"
+    ],
+    "eligibility": {
+      "mode": "all",
+      "items": [
+        "Your disability cannot be accommodated on Chatham’s regular transit buses."
+      ],
+      "note": ""
+    },
+    "applyText": "Apply for service",
+    "applyUrl": "https://www.chatham-kent.ca/transit/specialized/Pages/Chatham-Accessible.aspx",
+    "source": "https://www.chatham-kent.ca/transit/specialized/Pages/Chatham-Accessible.aspx",
+    "detail": {
+      "aboutList": {
+        "lead": "Chatham Specialized Transit",
+        "items": [
+          "You may share the vehicle with other riders.",
+          "Your health care professional must sign the application."
+        ]
+      },
+      "steps": [
+        "Download the application package or pick it up at a service centre.",
+        "Sign the form and have your health care professional sign it.",
+        "Send the form by email or mail."
+      ],
+      "documents": [
+        "Specialized transit application package"
+      ],
+      "tips": []
+    }
+  },
+  {
+    "id": "stratford-parallel-transit",
+    "name": "Parallel Transit (Stratford)",
+    "level": "Stratford",
+    "category": "Transit",
+    "amount": "Shared trips between accessible entrances",
+    "summary": "Parallel Transit has buses with lifts for people who cannot use regular Stratford buses due to a disability or mobility need.",
+    "note": "Some approvals are temporary or only cover certain trips. Your health care professional may charge to fill out the form.",
+    "requires": [
+      "on",
+      "stratford",
+      "transitBarrier",
+      "transitServiceApproval"
+    ],
+    "eligibility": {
+      "mode": "all",
+      "items": [
+        "A disability or mobility need prevents you from using regular Stratford buses on some or all trips."
+      ],
+      "note": ""
+    },
+    "applyText": "Get paper application instructions",
+    "applyUrl": "https://www.stratford.ca/live-here/transportation/parallel-transit/",
+    "source": "https://www.stratford.ca/live-here/transportation/parallel-transit/",
+    "detail": {
+      "aboutList": {
+        "lead": "Parallel Transit",
+        "items": [
+          "The service picks up and drops off at accessible entrances in its service area.",
+          "There is no application fee from Parallel Transit.",
+          "Visitors with a mobility need can ask about service without applying as a resident."
+        ]
+      },
+      "steps": [
+        "Ask your health care professional to complete the health care form.",
+        "Pick up and fill in the passenger application from 60 Corcoran Street.",
+        "Drop off both forms or send them by email or fax."
+      ],
+      "documents": [
+        "Passenger Application",
+        "Healthcare Form"
+      ],
+      "tips": [],
+      "phone": "519-271-4000"
+    }
+  },
+  {
+    "id": "woodstock-specialized-transit",
+    "name": "Specialized Transit (Woodstock)",
+    "level": "Woodstock",
+    "category": "Transit",
+    "amount": "$2.75 cash for a single shared door-to-door ride",
+    "summary": "Woodstock offers a shared ride when a disability or functional limit keeps you from taking a regular bus.",
+    "note": "Call dispatch at least 24 hours ahead. Check your ID pass expiry date and apply again several weeks before it expires.",
+    "requires": [
+      "on",
+      "woodstock",
+      "transitBarrier",
+      "transitServiceApproval"
+    ],
+    "eligibility": {
+      "mode": "all",
+      "items": [
+        "A disability or functional limit stops you from using Woodstock’s regular buses."
+      ],
+      "note": ""
+    },
+    "applyText": "Apply for service",
+    "applyUrl": "https://www.cityofwoodstock.ca/parking-roads-transit/woodstock-transit/specialized-transit/",
+    "source": "https://www.cityofwoodstock.ca/parking-roads-transit/woodstock-transit/specialized-transit/",
+    "detail": {
+      "aboutList": {
+        "lead": "Specialized Transit",
+        "items": [
+          "This is a shared ride, not a taxi service.",
+          "A health care provider fills out Part B of the application.",
+          "Approval may be for all trips, a set period or certain conditions, such as winter."
+        ]
+      },
+      "steps": [
+        "Fill out Part A of the application.",
+        "Have a health care provider fill out Part B.",
+        "Submit the form in person or by email."
+      ],
+      "documents": [
+        "Specialized Transit Application"
+      ],
+      "tips": [],
+      "phone": "519-539-2382 ext. 2510"
+    }
+  },
+  {
+    "id": "st-thomas-parallel-transit",
+    "name": "Parallel Transit (St. Thomas)",
+    "level": "St. Thomas",
+    "category": "Transit",
+    "amount": "Door-to-door accessible transportation",
+    "summary": "Parallel Transit offers rides for St. Thomas residents who cannot use regular transit because of a disability.",
+    "note": "If you do not use a valid Ontario Accessible Parking Permit to apply, a regulated health care practitioner must complete Part C.",
+    "requires": [
+      "on",
+      "stThomas",
+      "stThomasParallelTransitRoute"
+    ],
+    "eligibility": {
+      "mode": "all",
+      "items": [
+        "You live in St. Thomas.",
+        "You cannot use regular transit because of a disability."
+      ],
+      "note": ""
+    },
+    "applyText": "Apply for service",
+    "applyUrl": "https://www.stthomas.ca/media/m0sh5u2d/para-transit-application-fillable-pdf.pdf",
+    "source": "https://www.stthomas.ca/living-in-st-thomas/transit/accessible-transit/parallel-transit-services/",
+    "detail": {
+      "aboutList": {
+        "lead": "Parallel Transit",
+        "items": [
+          "There is no fee to apply.",
+          "The city typically processes complete applications within 14 calendar days."
+        ]
+      },
+      "steps": [
+        "Fill out Part A of the application.",
+        "Give your Ontario Accessible Parking Permit number and expiry date, or have a practitioner fill out Part C.",
+        "Submit the form and bring your permit for review if you used Part B."
+      ],
+      "documents": [
+        "Parallel Transit Application",
+        "Ontario Accessible Parking Permit details if using Part B"
+      ],
+      "tips": []
+    }
+  },
+  {
+    "id": "orillia-owls",
+    "name": "Orillia Wheelchair Limousine Service (OWLS) (Orillia)",
+    "level": "Orillia",
+    "category": "Transit",
+    "amount": "$2 adult or senior single ride through March 31, 2027",
+    "summary": "Orillia offers specialized trips for residents who cannot use regular buses and need an accessible vehicle.",
+    "note": "Request rides from 24 hours to one month ahead. Reduced fares are listed through March 31, 2027.",
+    "requires": [
+      "on",
+      "orillia",
+      "orilliaOwlsRoute"
+    ],
+    "eligibility": {
+      "mode": "all",
+      "items": [
+        "You live in Orillia.",
+        "You cannot use regular transit and need a wheelchair-accessible vehicle."
+      ],
+      "note": ""
+    },
+    "applyText": "Apply for service",
+    "applyUrl": "https://www.orillia.ca/roads-and-environment/getting-around/transit/accessible-transportation/",
+    "source": "https://www.orillia.ca/roads-and-environment/getting-around/transit/accessible-transportation/",
+    "detail": {
+      "aboutList": {
+        "lead": "Orillia Wheelchair Limousine Service (OWLS)",
+        "items": [
+          "Trips are scheduled on a first-come, first-served basis.",
+          "Registered riders can pay with exact cash or a cOnnect pass.",
+          "Membership lasts four years, and you must apply again before it expires.",
+          "Visitors already approved for specialized transit at home can ask for a cross-boundary form.",
+          "An adult must meet a child under 13 who travels without an attendant.",
+          "Teens aged 13 to 19 ride free with a cOnnect pass during the reduced-fare period."
+        ]
+      },
+      "steps": [
+        "Get the ridership application.",
+        "Ask your treating health care professional to fill out Part B.",
+        "Send or deliver the completed form."
+      ],
+      "documents": [
+        "OWLS ridership application"
+      ],
+      "tips": [],
+      "phone": "705-327-0411"
+    }
+  },
+  {
+    "id": "brockville-para-transit",
+    "name": "Para Transit (Brockville)",
+    "level": "Brockville",
+    "category": "Transit",
+    "amount": "$5 per trip or $40 for 10 tickets",
+    "summary": "Brockville Para Transit is for residents who cannot use regular buses due to a mobility or cognitive disability.",
+    "note": "Only registered riders and their support people or companions can ride. If your form says you need a support person, they must come.",
+    "requires": [
+      "on",
+      "brockville",
+      "brockvilleParaTransitRoute"
+    ],
+    "eligibility": {
+      "mode": "all",
+      "items": [
+        "You live in Brockville.",
+        "A mobility or cognitive disability prevents you from using regular transit."
+      ],
+      "note": ""
+    },
+    "applyText": "Apply for service",
+    "applyUrl": "https://brockville.com/city-services/transit/",
+    "source": "https://brockville.com/city-services/transit/",
+    "detail": {
+      "aboutList": {
+        "lead": "Para Transit",
+        "items": [
+          "A medical professional must fill in Part B.",
+          "A support person required by your application rides free.",
+          "Service also goes to St. Lawrence Lodge and Sherwood Park Manor.",
+          "Arrange your own help past the accessible entrance."
+        ]
+      },
+      "steps": [
+        "Get the Para Transit application.",
+        "Complete your part and have a medical professional complete Part B.",
+        "Submit the form before you book a trip."
+      ],
+      "documents": [
+        "Paratransit Application Form"
+      ],
+      "tips": []
+    }
+  },
+  {
+    "id": "peel-affordable-transit",
+    "name": "Affordable Transit Program (Region of Peel)",
+    "level": "Peel Region",
+    "category": "Transit",
+    "amount": "Half-price eligible MiWay or Brampton Transit fares for 12 months",
+    "summary": "Adults can choose a monthly pass or single fares. Youth aged 13 to 19 and Caledon seniors can get single-fare discounts.",
+    "note": "Each rider needs a registered PRESTO card. The discount lasts 12 months. Apply again if you still need it.",
+    "requires": [
+      "on",
+      "peelAffordableTransitArea",
+      "peelAffordableTransitRoute"
+    ],
+    "eligibility": {
+      "mode": "all",
+      "items": [
+        "You live in Brampton, Caledon or Mississauga.",
+        "You are a Canadian citizen or can show permanent residence, sponsorship or a refugee claim.",
+        "Adults apply from age 20. Youth aged 16 to 19 apply with their household unless they live alone.",
+        "Peel counts net income for household members aged 20 to 64 and checks it against its limit."
+      ],
+      "note": ""
+    },
+    "applyText": "Apply for the fare discount",
+    "applyUrl": "https://peelregion.ca/services/bus-fare-discounts",
+    "source": "https://peelregion.ca/services/bus-fare-discounts",
+    "detail": {
+      "aboutList": {
+        "lead": "Affordable Transit Program",
+        "items": [
+          "Use the discount on MiWay if you live in Mississauga.",
+          "Use the discount on Brampton Transit if you live in Brampton or Caledon.",
+          "The income limit is $30,255 for one person and $42,787 for two.",
+          "With a monthly pass, adult GO fares can be half price if you tap PRESTO within 30 days."
+        ]
+      },
+      "steps": [
+        "Check the income table and create a Peel Region account.",
+        "Submit the online form, or call if a disability prevents you from applying online.",
+        "If approved, take your registered PRESTO card to a listed site to load the discount."
+      ],
+      "documents": [
+        "Registered PRESTO card",
+        "Proof of income or valid OW or ODSP member ID",
+        "Proof of residency or immigration status as required"
+      ],
+      "tips": [],
+      "phone": "905-793-9200"
+    }
+  },
+  {
+    "id": "peel-transhelp-taxi-vouchers",
+    "name": "TransHelp Taxi Vouchers (Region of Peel)",
+    "level": "Peel Region",
+    "category": "Transit",
+    "amount": "$40 in taxi vouchers for $25",
+    "summary": "TransHelp passengers can use vouchers to pay participating taxi companies.",
+    "note": "Buy up to 5 books a month in advance. Vouchers cannot be transferred or refunded. No change is given for voucher-only payments.",
+    "requires": [
+      "on",
+      "peelTranshelpTaxiVouchersArea",
+      "peelTranshelpTaxiVouchersRoute"
+    ],
+    "eligibility": {
+      "mode": "all",
+      "items": [
+        "You are a TransHelp passenger.",
+        "Your TransHelp account is in good standing."
+      ],
+      "note": ""
+    },
+    "applyText": "Buy taxi vouchers",
+    "applyUrl": "https://peelregion.ca/transhelp/fares-payments/taxi-vouchers",
+    "source": "https://peelregion.ca/transhelp/fares-payments/taxi-vouchers",
+    "detail": {
+      "aboutList": {
+        "lead": "TransHelp Taxi Vouchers",
+        "items": [
+          "You can pay with vouchers alone or add cash.",
+          "Not all taxi companies offer return trips from outside Peel.",
+          "Ask about the fare and return trip before leaving Peel, since you cannot use vouchers outside Peel."
+        ]
+      },
+      "steps": [
+        "Buy vouchers by phone or in person.",
+        "Call a participating taxi company to book your ride.",
+        "Ask for the type of vehicle you need when you book."
+      ],
+      "documents": [
+        "Taxi Voucher ID",
+        "Government-issued photo ID"
+      ],
+      "tips": []
+    }
+  },
+  {
+    "id": "mississauga-low-income-tax-rebate",
+    "name": "Tax Rebate for Residents with Low Income (Mississauga)",
+    "level": "Mississauga",
+    "category": "Tax",
+    "amount": "Property tax rebate and automatic stormwater charge subsidy",
+    "summary": "Mississauga offers a tax rebate for eligible homeowners who have a disability or are 65 or older and have a low income.",
+    "note": "Apply by December 31 every year. Previous years are not accepted. If you own with someone other than a spouse, all co-owners must get GIS or ODSP.",
+    "requires": [
+      "on",
+      "mississauga",
+      "mississaugaLowIncomeTaxRebateRoute"
+    ],
+    "eligibility": {
+      "mode": "all",
+      "items": [
+        "You or your spouse is 65 or older and gets GIS, or has a disability and gets ODSP.",
+        "You or your spouse has owned and lived in the home for at least one year."
+      ],
+      "note": ""
+    },
+    "applyText": "Apply for the tax rebate",
+    "applyUrl": "https://www.mississauga.ca/services-and-programs/property-taxes/apply-for-a-tax-rebate/tax-rebate-for-residents-with-low-income/",
+    "source": "https://www.mississauga.ca/services-and-programs/property-taxes/apply-for-a-tax-rebate/tax-rebate-for-residents-with-low-income/",
+    "detail": {
+      "aboutList": {
+        "lead": "Tax Rebate for Residents with Low Income",
+        "items": [
+          "The rebate is for homeowners.",
+          "The stormwater subsidy is automatic if you are approved for the tax rebate.",
+          "The city links a 2026 form and says it does not take claims for past years.",
+          "Use your main home and do not claim a rebate for a second property in the same year."
+        ]
+      },
+      "steps": [
+        "Fill out the tax rebate form.",
+        "Gather the supporting documents for your benefit.",
+        "Send the form and documents by email, mail or drop box."
+      ],
+      "documents": [
+        "Tax rebate application form",
+        "Previous year’s T4A (OAS) slip showing Box 21 if you receive GIS"
+      ],
+      "tips": []
+    }
+  },
+  {
+    "id": "hamilton-taxi-scrip",
+    "name": "Taxi Scrip Program (Hamilton)",
+    "level": "Hamilton",
+    "category": "Transit",
+    "amount": "$40 in taxi coupons for $24",
+    "summary": "Hamilton offers discounted taxi rides for eligible residents through Accessible Transportation Services.",
+    "note": "Buy up to 3 books a month. Show your ATS photo ID when buying or using coupons. Trips stay in Hamilton or go to a listed transfer point.",
+    "requires": [
+      "on",
+      "hamilton",
+      "hamiltonTaxiScripRoute"
+    ],
+    "eligibility": {
+      "mode": "all",
+      "items": [
+        "You live in the City of Hamilton.",
+        "You meet the disability and transit rules used for DARTS.",
+        "You are registered for Taxi Scrip and have an ATS photo ID card."
+      ],
+      "note": ""
+    },
+    "applyText": "Apply for Taxi Scrip",
+    "applyUrl": "https://www.hamilton.ca/home-neighbourhood/hsr/accessible-transit/ats-eligibility-registration",
+    "source": "https://www.hamilton.ca/home-neighbourhood/hsr/accessible-transit/taxi-scrip-program",
+    "detail": {
+      "aboutList": {
+        "lead": "Taxi Scrip Program",
+        "items": [
+          "Coupons do not expire.",
+          "Taxi drivers do not give change for coupons.",
+          "Without a valid ATS photo ID and your passenger number, the driver will not take your coupons."
+        ]
+      },
+      "steps": [
+        "Apply for Accessible Transportation Services.",
+        "Get your ATS photo ID card and buy coupons.",
+        "Write your passenger number on each coupon before using it."
+      ],
+      "documents": [
+        "ATS application",
+        "ATS photo ID card"
+      ],
+      "tips": []
+    }
+  },
+  {
+    "id": "hamilton-recreation-assistance",
+    "name": "Recreation Assistance Program (Hamilton)",
+    "level": "Hamilton",
+    "category": "Recreation",
+    "amount": "Free or discounted recreation passes and discounts for children’s programs",
+    "summary": "Hamilton helps residents with low incomes pay for city recreation, skating, sports and camp.",
+    "note": "Benefits last 12 months. Adults choose one discounted pass. Children’s registered city program discounts are capped at $150 per child.",
+    "requires": [
+      "on",
+      "hamilton",
+      "hamiltonRecreationAssistanceRoute"
+    ],
+    "eligibility": {
+      "mode": "all",
+      "items": [
+        "You live in Hamilton.",
+        "The total after-tax income of all adults in your home is below the limit for your household.",
+        "You do not have a visitor permit."
+      ],
+      "note": ""
+    },
+    "applyText": "Apply for recreation help",
+    "applyUrl": "https://www.hamilton.ca/things-do/recreation/customer-service/recreation-assistance-program",
+    "source": "https://www.hamilton.ca/things-do/recreation/customer-service/recreation-assistance-program",
+    "detail": {
+      "aboutList": {
+        "lead": "Recreation Assistance Program",
+        "items": [
+          "Families can get free drop-in recreation and skating passes.",
+          "Adults can choose a discounted recreation, skating or Waterfit pass.",
+          "Children can get 65% off base camp fees for up to 15 days.",
+          "If you have a study or work permit, only pass discounts are available.",
+          "The program offers 90% off registered city programs for children under 18, up to $150 each.",
+          "The city offers 50% off some youth leagues, up to $100 or $150 depending on the sport."
+        ]
+      },
+      "steps": [
+        "Check Hamilton’s income table for your family size.",
+        "Get proof of your address and household income.",
+        "Complete and submit the application."
+      ],
+      "documents": [
+        "Proof of address dated within 60 days",
+        "Accepted proof of household income or benefit status"
+      ],
+      "tips": [],
+      "phone": "905-546-3747"
+    }
+  },
+  {
+    "id": "newmarket-care",
+    "name": "CARE (Newmarket)",
+    "level": "Newmarket",
+    "category": "Recreation",
+    "amount": "Up to 50% off recreation program or membership registration",
+    "summary": "Newmarket residents can apply for help with the cost of town recreation.",
+    "note": "Apply at least four weeks before registration starts. Funding does not cover past fees. Check the current income cutoff with the town before you apply.",
+    "requires": [
+      "on",
+      "newmarket",
+      "newmarketCareRoute"
+    ],
+    "eligibility": {
+      "mode": "all",
+      "items": [
+        "You live in Newmarket.",
+        "Your family income meets the low-income cutoff on the CARE application form."
+      ],
+      "note": ""
+    },
+    "applyText": "Apply for CARE",
+    "applyUrl": "https://www.newmarket.ca/recreation-parks/fee-assistance-programs",
+    "source": "https://www.newmarket.ca/recreation-parks/fee-assistance-programs",
+    "detail": {
+      "aboutList": {
+        "lead": "CARE",
+        "items": [
+          "The discount applies each calendar year.",
+          "The town says review takes three to four weeks."
+        ]
+      },
+      "steps": [
+        "Gather income documents for family members aged 18 or older.",
+        "If you have children, gather the required child benefit or GST/HST notice.",
+        "Submit an online or paper application."
+      ],
+      "documents": [
+        "CRA Notice of Assessment for each family member aged 18 or older",
+        "Child Tax Benefit notice or GST/HST Credit notice for families with children"
+      ],
+      "tips": []
+    }
+  },
+  {
+    "id": "newmarket-water-wastewater-rebate",
+    "name": "Water and Wastewater Rebate (Newmarket)",
+    "level": "Newmarket",
+    "category": "Daily living supports",
+    "amount": "$41.99 per month off the water and wastewater bill",
+    "summary": "Newmarket offers a bill rebate to residents on certain income support programs.",
+    "note": "Send proof that you still receive a listed benefit every year.",
+    "requires": [
+      "on",
+      "newmarket",
+      "newmarketWaterWastewaterRebateRoute"
+    ],
+    "eligibility": {
+      "mode": "all",
+      "items": [
+        "You live in Newmarket and pay the residential water and wastewater bill for the property.",
+        "You get GIS, ODSP or Ontario Works, or the town accepts your similar income support benefit."
+      ],
+      "note": ""
+    },
+    "applyText": "Apply for the bill rebate",
+    "applyUrl": "https://www.newmarket.ca/resident-services/property-taxes/property-tax-rebates",
+    "source": "https://www.newmarket.ca/resident-services/property-taxes/property-tax-rebates",
+    "detail": {
+      "aboutList": {
+        "lead": "Water and Wastewater Rebate",
+        "items": [
+          "The rebate adds up to $503.88 per year.",
+          "Town staff contact NT Power to have the bill adjusted.",
+          "Owners and tenants can apply."
+        ]
+      },
+      "steps": [
+        "Fill out the Water and Wastewater Rebate Application.",
+        "Send the form and proof of your benefit to the town’s Property Tax department."
+      ],
+      "documents": [
+        "Water and Wastewater Rebate Application",
+        "Proof of GIS, ODSP or Ontario Works"
+      ],
+      "tips": []
+    }
+  },
+  {
+    "id": "markham-assisted-recycling",
+    "name": "Assisted Recycling Collection Service (Markham)",
+    "level": "Markham",
+    "category": "Daily living supports",
+    "amount": "Pickup of household waste from an agreed spot on your property",
+    "summary": "Markham can collect garbage and recycling from an agreed spot if a physical disability stops you from putting them at the curb.",
+    "note": "The city reviews your application every 12 months. You still need to follow the city’s set-out rules.",
+    "requires": [
+      "on",
+      "markham",
+      "markhamAssistedRecyclingRoute"
+    ],
+    "eligibility": {
+      "mode": "all",
+      "items": [
+        "A temporary or permanent physical disability prevents you from putting waste at the curb.",
+        "A physician must certify your application.",
+        "Nobody at home or outside your home is available to put the waste out for you."
+      ],
+      "note": ""
+    },
+    "applyText": "Apply for assisted collection",
+    "applyUrl": "https://www.markham.ca/neighbourhood-services/recycling-garbage/assisted-collection-service",
+    "source": "https://www.markham.ca/neighbourhood-services/recycling-garbage/assisted-collection-service",
+    "detail": {
+      "aboutList": {
+        "lead": "Assisted Recycling Collection Service",
+        "items": [
+          "The service can pick up green bins, blue boxes and clear garbage bags.",
+          "An approved applicant gets a home visit to agree on a pickup spot.",
+          "If your disability is temporary, staff will review your need for the service on a date you agree to."
+        ]
+      },
+      "steps": [
+        "Download the form or call for a copy.",
+        "Get the physician’s certification and send the form to the city.",
+        "If approved, agree on a pickup spot and sign the waiver during the home visit."
+      ],
+      "documents": [
+        "Assisted Recycling Collection Application Form",
+        "Physician’s certification",
+        "Liability waiver after approval"
+      ],
+      "tips": [],
+      "phone": "905-477-5530"
+    }
+  },
+  {
+    "id": "richmond-hill-fee-assistance",
+    "name": "Fee Assistance Program (Richmond Hill)",
+    "level": "Richmond Hill",
+    "category": "Recreation",
+    "amount": "Up to $200 per family member for city recreation and culture",
+    "summary": "Eligible families can apply for a credit for Richmond Hill recreation and culture.",
+    "note": "Use the credit by December 31 of the approval year. It cannot be carried over or transferred. Apply again each year.",
+    "requires": [
+      "on",
+      "richmondHill",
+      "richmondHillFeeAssistanceRoute"
+    ],
+    "eligibility": {
+      "mode": "all",
+      "items": [
+        "You live in Richmond Hill and can give two proofs of address.",
+        "Your individual or combined family income is below the limit for your family size.",
+        "You can provide accepted proof of income.",
+        "You do not get other funding, or you get York Region PLAY and need a top-up."
+      ],
+      "note": ""
+    },
+    "applyText": "Apply for fee assistance",
+    "applyUrl": "https://www.richmondhill.ca/parks-recreation-culture/recreation-and-sports/fee-assistance/",
+    "source": "https://www.richmondhill.ca/parks-recreation-culture/recreation-and-sports/fee-assistance/",
+    "detail": {
+      "aboutList": {
+        "lead": "Fee Assistance Program",
+        "items": [
+          "Funds go into your ActiveRH account after approval.",
+          "Richmond Hill staff review the application.",
+          "Roommates and other people outside your immediate family apply on their own unless they study full time.",
+          "The city lists income limits of $21,637 for one person and $26,336 for two."
+        ]
+      },
+      "steps": [
+        "Check the income table for your family size.",
+        "Get two proofs of address and proof of income.",
+        "Submit the fee assistance application."
+      ],
+      "documents": [
+        "Two recent proofs of Richmond Hill residency",
+        "CRA Notice of Assessment for each adult aged 18 or older in your immediate family"
+      ],
+      "tips": []
+    }
+  },
+  {
+    "id": "burlington-low-income-tax-reduction",
+    "name": "Low-Income Property Tax Reduction Program (Burlington)",
+    "level": "Burlington",
+    "category": "Tax",
+    "amount": "$575 off property taxes under the city bylaw",
+    "summary": "Burlington offers a property tax reduction for eligible owners who receive ODSP or meet its seniors’ rules.",
+    "note": "Apply each year by December 31. The city page still shows 2026. CPP disability or the Disability Tax Credit alone is not enough.",
+    "requires": [
+      "on",
+      "burlington",
+      "burlingtonLowIncomeTaxReductionRoute"
+    ],
+    "eligibility": {
+      "mode": "all",
+      "items": [
+        "You have owned and lived in your main home in Burlington for at least one year.",
+        "Neither you nor your spouse owns more than one Burlington property, and your taxes are paid in full.",
+        "You get monthly ODSP, or you or your spouse is 65 or older and gets GIS.",
+        "You still own the home on December 31 of the year you claim."
+      ],
+      "note": ""
+    },
+    "applyText": "Apply for the tax reduction",
+    "applyUrl": "https://www.burlington.ca/property-taxes/rebates-and-deferrals/low-income-property-tax-reduction-program/",
+    "source": "https://www.burlington.ca/property-taxes/rebates-and-deferrals/low-income-property-tax-reduction-program/",
+    "detail": {
+      "aboutList": {
+        "lead": "Low-Income Property Tax Reduction Program",
+        "items": [
+          "ODSP applicants need their prior-year T5007 and ministry confirmation.",
+          "GIS applicants need their prior-year T4A (OAS) or GIS entitlement letter.",
+          "Only one reduction applies to each property per year, and the city does not issue refunds."
+        ]
+      },
+      "steps": [
+        "Gather proof of your benefit.",
+        "Fill out the online or print form.",
+        "Submit it by December 31 of the current tax year."
+      ],
+      "documents": [
+        "Prior-year T5007 with Box 11 payments and ministry confirmation for ODSP",
+        "Prior-year T4A (OAS) with Box 21 payments or GIS entitlement letter for GIS"
+      ],
+      "tips": []
+    }
+  },
+  {
+    "id": "york-support-person-card",
+    "name": "Support Person Assistance Card (York Region)",
+    "level": "York Region",
+    "category": "Transit",
+    "amount": "One support person rides free with the YRT cardholder",
+    "summary": "York Region Transit offers a photo card for riders who need a support person because of a disability.",
+    "note": "You still pay your fare. Cards last up to 10 years for applicants 16 or older, or up to 5 years if younger. Renew with a new form and photo.",
+    "requires": [
+      "on",
+      "yorkSupportPersonCardArea",
+      "yorkSupportPersonCardRoute"
+    ],
+    "eligibility": {
+      "mode": "all",
+      "items": [
+        "A permanent or temporary disability means you need a support person on YRT.",
+        "An authorized regulated health care professional must confirm this need."
+      ],
+      "note": ""
+    },
+    "applyText": "Apply for a support person card",
+    "applyUrl": "https://www.yrt.ca/fares/support-person-assistance-card/",
+    "source": "https://www.yrt.ca/fares/support-person-assistance-card/",
+    "detail": {
+      "aboutList": {
+        "lead": "Support Person Assistance Card",
+        "items": [
+          "The support person needs to travel with you for the whole trip.",
+          "Other companions pay their fare."
+        ]
+      },
+      "steps": [
+        "Fill out the application.",
+        "Have an authorized health care professional complete their part and certify your passport photo.",
+        "Mail the completed form and photo."
+      ],
+      "documents": [
+        "Support Person Assistance Card application",
+        "Certified current colour passport photo"
+      ],
+      "tips": []
+    }
+  },
+  {
+    "id": "kingston-tax-deferral",
+    "name": "Tax Deferral Program (Kingston)",
+    "level": "Kingston",
+    "category": "Tax",
+    "amount": "Put off up to half of annual property tax, to a maximum of $1,000 a year",
+    "summary": "Kingston offers a property tax deferral to eligible homeowners. Interest applies.",
+    "note": "Apply by the end of April each year. Pay taxes that are not deferred on their regular due dates.",
+    "requires": [
+      "on",
+      "kingston",
+      "kingstonTaxDeferralRoute"
+    ],
+    "eligibility": {
+      "mode": "all",
+      "items": [
+        "You live in the property as your main home.",
+        "You or your spouse has owned the home for at least one year.",
+        "You are a property owner who gets ODSP, or you are 65 or older and get GIS."
+      ],
+      "note": ""
+    },
+    "applyText": "Apply for tax deferral",
+    "applyUrl": "https://www.cityofkingston.ca/property-taxes/tax-assistance-and-rebates/",
+    "source": "https://www.cityofkingston.ca/property-taxes/tax-assistance-and-rebates/",
+    "detail": {
+      "aboutList": {
+        "lead": "Tax Deferral Program",
+        "items": [
+          "This puts off payment but does not cancel the tax.",
+          "The interest rate matches what the city pays for short-term bank loans.",
+          "The city puts a lien on the home and you must repay the deferred tax when you sell it.",
+          "If you get Ontario Works, ask Kingston before you apply because the form and the city page differ.",
+          "Seniors cannot claim both this deferral and the city’s senior property tax credit."
+        ]
+      },
+      "steps": [
+        "Gather proof of ODSP or GIS.",
+        "Complete the Tax Deferral Program application.",
+        "Submit it by the end of April."
+      ],
+      "documents": [
+        "Proof of ODSP or GIS",
+        "Tax Deferral Program application"
+      ],
+      "tips": []
+    }
+  },
+  {
+    "id": "mississauga-outdoor-maintenance",
+    "name": "Outdoor Maintenance Subsidy for Residents with Low Income (Mississauga)",
+    "level": "Mississauga",
+    "category": "Daily living supports",
+    "amount": "Help with paid yard work or snow removal",
+    "summary": "Mississauga helps with some outdoor maintenance costs for residents on GIS or ODSP who meet its housing and income rules.",
+    "note": "For 2026 costs, apply January 1 to March 31, 2027. A building that handles maintenance, or a resident over 16 who can do the work, makes the home ineligible.",
+    "requires": [
+      "on",
+      "mississauga",
+      "mississaugaOutdoorMaintenanceRoute"
+    ],
+    "eligibility": {
+      "mode": "all",
+      "items": [
+        "You are at least 65 or have a disability, and you have a low income.",
+        "You own or rent your main home, or are married to its owner.",
+        "You got GIS or ODSP in the year you are claiming.",
+        "You can show proof of payment for the services you claim.",
+        "No one over 16 living there can do the work, and building management does not do it."
+      ],
+      "note": ""
+    },
+    "applyText": "Check how to apply for the subsidy",
+    "applyUrl": "https://www.mississauga.ca/services-and-programs/community-support-programs/outdoor-maintenance-subsidy-for-residents-with-low-income/",
+    "source": "https://www.mississauga.ca/services-and-programs/community-support-programs/outdoor-maintenance-subsidy-for-residents-with-low-income/",
+    "detail": {
+      "aboutList": {
+        "lead": "Outdoor Maintenance Subsidy for Residents with Low Income",
+        "items": [
+          "Eligible work includes snow removal, yard cleanup, lawn care and gardening.",
+          "The city can check your receipts with the people who did the work.",
+          "The page lists the payment receipt form but does not link the main form, so ask Mississauga for it."
+        ]
+      },
+      "steps": [
+        "Fill out the outdoor maintenance application.",
+        "Collect receipts and any required benefit documents.",
+        "Submit your application by email, mail or drop box."
+      ],
+      "documents": [
+        "Outdoor Maintenance Subsidy Application Form",
+        "Receipt or proof of payment",
+        "T4A (OAS) with Box 21 payments for the claim year if you get GIS"
+      ],
+      "tips": []
+    }
+  },
+  {
+    "id": "waterloo-townships-kiwanis-transit",
+    "name": "Kiwanis Transit (Region of Waterloo)",
+    "level": "Region of Waterloo",
+    "category": "Transit",
+    "amount": "Specialized rides in Wellesley, Wilmot and Woolwich",
+    "summary": "Kiwanis Transit offers accessible rides for township residents who meet one of its age or disability rules.",
+    "note": "Everyone under 65 needs a mobility assessment. Kiwanis Transit may also ask other riders for one.",
+    "requires": [
+      "on",
+      "waterlooTownshipsKiwanisTransitArea",
+      "waterlooTownshipsKiwanisTransitRoute"
+    ],
+    "eligibility": {
+      "mode": "any",
+      "items": [
+        "You are 65 or older and can show proof of age.",
+        "You are registered with CNIB and can show proof.",
+        "You have a physical disability.",
+        "You have a developmental disability.",
+        "You have a temporary disability that affects mobility."
+      ],
+      "note": ""
+    },
+    "applyText": "Apply to ride",
+    "applyUrl": "https://www.k-transit.com/eligible-riders",
+    "source": "https://www.k-transit.com/eligible-riders",
+    "detail": {
+      "aboutList": {
+        "lead": "Kiwanis Transit",
+        "items": [
+          "You must live in Wellesley, Wilmot or Woolwich.",
+          "A medical professional fills out the mobility assessment, if required."
+        ]
+      },
+      "steps": [
+        "Download and fill in the rider application.",
+        "If required, have a medical professional complete the mobility assessment.",
+        "Mail, email or fax the forms, or drop them off."
+      ],
+      "documents": [
+        "Eligible Rider Application Form",
+        "Mobility Assessment Form if required",
+        "Proof of age or CNIB registration if using that route"
+      ],
+      "tips": [],
+      "phone": "519-669-4533"
+    }
+  },
+  {
+    "id": "aurora-recreation-one-to-one-support",
+    "name": "1:1 Support for Seasonal Programs (Aurora)",
+    "level": "Aurora",
+    "category": "Recreation",
+    "amount": "Free one-to-one staff support during a registered seasonal program",
+    "summary": "Aurora recreation staff can help with personal care, sensory breaks and adapting activities.",
+    "note": "Register for the activity and matching support date. Space is limited. Give the town at least two weeks’ notice.",
+    "requires": [
+      "on",
+      "aurora",
+      "auroraRecreationOneToOneSupportRoute"
+    ],
+    "eligibility": {
+      "mode": "all",
+      "items": [
+        "You live in Aurora.",
+        "For winter 2027, the child is 4 to 12 years old.",
+        "You have a disability and need extra staff help beyond what a large group can provide."
+      ],
+      "note": ""
+    },
+    "applyText": "Register for one-to-one support",
+    "applyUrl": "https://www.aurora.ca/recreation-arts-and-culture/recreation-programs-and-drop-in-activities/inclusion-services/",
+    "source": "https://www.aurora.ca/media/o5ddmypz/toa-program-guide-winter-2027-inclusion-services.pdf",
+    "detail": {
+      "aboutList": {
+        "lead": "1:1 Support for Seasonal Programs",
+        "items": [
+          "The support is not a separate recreation activity.",
+          "Staff can help adapt an activity to your needs."
+        ]
+      },
+      "steps": [
+        "Fill out the Participant Intake Form and update it at least every two years.",
+        "Choose a seasonal registered program or workshop.",
+        "Find and register for the matching day of one-to-one support.",
+        "Contact the inclusion team if you need help with registration."
+      ],
+      "documents": [
+        "Participant Intake Form"
+      ],
+      "tips": []
+    }
+  },
+  {
+    "id": "north-dumfries-mobilityplus",
+    "name": "MobilityPLUS North Dumfries (North Dumfries)",
+    "level": "North Dumfries",
+    "category": "Transit",
+    "amount": "Door-to-door rides in North Dumfries and Cambridge",
+    "summary": "Grand River Transit offers specialized trips to North Dumfries residents who meet an age or disability rule.",
+    "note": "Your pickup or drop-off must be in North Dumfries. Book at least one business day ahead and no more than seven days ahead.",
+    "requires": [
+      "on",
+      "northDumfries",
+      "northDumfriesMobilityplusRoute"
+    ],
+    "eligibility": {
+      "mode": "any",
+      "items": [
+        "You are 65 or older.",
+        "You are registered with CNIB.",
+        "You have a physical disability.",
+        "You have a mental disability.",
+        "You have a temporary or seasonal disability that affects your mobility."
+      ],
+      "note": ""
+    },
+    "applyText": "Register for MobilityPLUS",
+    "applyUrl": "https://waterloo.form.ca.empro.verintcloudservices.com/form/auto/tesgrt_mpndapp",
+    "source": "https://www.northdumfries.ca/play-and-explore/transportation-and-getting-here/",
+    "detail": {
+      "aboutList": {
+        "lead": "MobilityPLUS North Dumfries",
+        "items": [
+          "Township residency is required for the resident route.",
+          "Visitors can register for a separate visitor program."
+        ]
+      },
+      "steps": [
+        "Open the North Dumfries MobilityPLUS application.",
+        "Complete the application before trying to book a trip.",
+        "Once registered, call to book and give your pickup and drop-off addresses."
+      ],
+      "documents": [
+        "MobilityPLUS North Dumfries application"
+      ],
+      "tips": [],
+      "phone": "519-744-2241"
+    }
+  },
+  {
+    "id": "quebec-stac",
+    "name": "Service de transport adapté de la Capitale (STAC) (Ville de Québec)",
+    "level": "Ville de Québec",
+    "lang": "fr",
+    "category": "Transit",
+    "amount": "Trajets de porte à porte sur réservation, à 2,05 $ le passage ou 51 $ par mois.",
+    "summary": "Le STAC offre des déplacements aux personnes dont le handicap limite beaucoup la mobilité.",
+    "note": "Le comité a 45 jours pour traiter la demande. Une difficulté à communiquer ne suffit pas seule. La carte OPUS-STAC est gratuite et valide 7 ans.",
+    "requires": [
+      "qc",
+      "quebecStacArea",
+      "quebecStacRoute"
+    ],
+    "eligibility": {
+      "mode": "all",
+      "items": [
+        "Votre handicap entraîne une incapacité importante et durable qui gêne les activités courantes.",
+        "Votre mobilité est limitée au point de nécessiter le transport adapté."
+      ],
+      "note": ""
+    },
+    "applyText": "Remplir le formulaire",
+    "applyUrl": "https://www.rtcquebec.ca/transport-adapte-stac/admission",
+    "source": "https://www.rtcquebec.ca/transport-adapte-stac/admission",
+    "detail": {
+      "aboutList": {
+        "lead": "Le STAC examine chaque demande.",
+        "items": [
+          "Le comité d’admission se réunit une fois par mois.",
+          "Les personnes admises reçoivent une carte et un numéro d’utilisateur."
+        ]
+      },
+      "steps": [
+        "Imprimez le formulaire ou demandez-le au STAC.",
+        "Faites remplir la partie 2 par un professionnel de la santé ou de l’école qui connaît votre diagnostic.",
+        "Postez le formulaire signé avec une photo récente et une preuve d’âge.",
+        "Après admission, réservez un déplacement."
+      ],
+      "documents": [
+        "Formulaire de demande d’admission signé",
+        "Photo récente de format passeport",
+        "Preuve d’âge"
+      ],
+      "tips": [
+        "Si vous habitez hors du territoire, demandez au STAC d’ouvrir un dossier de visiteur."
+      ],
+      "phone": "418 687-2641, option 2"
+    }
+  },
+  {
+    "id": "quebec-rtc-accompagnateur",
+    "name": "Laissez-passer Accompagnateur du RTC (Ville de Québec)",
+    "level": "Ville de Québec",
+    "lang": "fr",
+    "category": "Transit",
+    "amount": "Trajet gratuit pour la personne qui vous aide dans l’autobus du RTC.",
+    "summary": "Le laissez-passer est pour les personnes qui ont besoin d’aide pour prendre l’autobus.",
+    "note": "Vous payez votre trajet. Le laissez-passer est valide 3 ans et ne se prête pas. Montrez-le au chauffeur à chaque montée.",
+    "requires": [
+      "qc",
+      "villeDeQuebec",
+      "quebecRtcAccompagnateurRoute"
+    ],
+    "eligibility": {
+      "mode": "all",
+      "items": [
+        "Vous avez un handicap ou une mobilité réduite.",
+        "Vous ne pouvez pas utiliser l’autobus du RTC sans aide."
+      ],
+      "note": ""
+    },
+    "applyText": "Demander à votre spécialiste",
+    "applyUrl": "https://www.rtcquebec.ca/informations-pratiques/accessibilite/accompagnateur",
+    "source": "https://www.rtcquebec.ca/informations-pratiques/accessibilite/accompagnateur",
+    "detail": {
+      "aboutList": {
+        "lead": "Le laissez-passer est à votre nom.",
+        "items": [
+          "La personne qui vous aide ne paie pas son trajet.",
+          "Une carte d’admission du STAC peut aussi servir dans les autobus du RTC."
+        ]
+      },
+      "steps": [
+        "Demandez à votre spécialiste d’envoyer la demande à info@rtcquebec.ca.",
+        "Joignez une photo couleur de vous sur fond blanc.",
+        "Présentez le laissez-passer au chauffeur."
+      ],
+      "documents": [
+        "Photo couleur sur fond blanc"
+      ],
+      "tips": [],
+      "phone": "418 627-2511"
+    }
+  },
+  {
+    "id": "rimouski-transport-adapte",
+    "name": "Transport adapté (Rimouski)",
+    "level": "Rimouski",
+    "lang": "fr",
+    "category": "Transit",
+    "amount": "Trajets de porte à porte sur réservation, à 4 $ le passage au tarif courant.",
+    "summary": "Le chauffeur aide à monter et à descendre. Un comité local examine les demandes.",
+    "note": "Le tarif réduit vise les 65 ans et plus et les étudiants. Les enfants de 0 à 12 ans voyagent sans frais avec une personne de 16 ans ou plus, dans les limites fixées par la Société.",
+    "requires": [
+      "qc",
+      "rimouski",
+      "rimouskiTransportAdapteRoute"
+    ],
+    "eligibility": {
+      "mode": "all",
+      "items": [
+        "Votre handicap entraîne une incapacité importante et durable qui gêne les activités courantes.",
+        "Votre mobilité est limitée au point de nécessiter le transport adapté."
+      ],
+      "note": ""
+    },
+    "applyText": "Voir le formulaire",
+    "applyUrl": "https://www.rimouskibus.com/upload/kcfinder/files/Formulaire%20transport%20adapte.pdf",
+    "source": "https://www.rimouskibus.com/pages/transport-adapte/admissibilite",
+    "detail": {
+      "aboutList": {
+        "lead": "La Société des transports de Rimouski offre ce service.",
+        "items": [
+          "Le service est offert tous les jours.",
+          "Le chauffeur peut aider à monter et à descendre."
+        ]
+      },
+      "steps": [
+        "Remplissez votre partie du formulaire.",
+        "Faites remplir l’attestation par un professionnel et joignez une photo et une preuve d’âge.",
+        "Attendez la décision du comité.",
+        "Réservez votre trajet après votre admission."
+      ],
+      "documents": [
+        "Formulaire avec l’attestation des incapacités",
+        "Photo récente et preuve d’âge"
+      ],
+      "tips": [],
+      "phone": "418-723-5555"
+    }
+  },
+  {
+    "id": "shawinigan-transport-adapte",
+    "name": "Transport adapté de la RTCS (Shawinigan)",
+    "level": "Shawinigan",
+    "lang": "fr",
+    "category": "Transit",
+    "amount": "Trajets partagés de porte à porte sur réservation.",
+    "summary": "La régie de transport combine les trajets de plusieurs personnes dans un autobus adapté.",
+    "note": "Avisez le transporteur si vous annulez. Sinon, vous risquez de perdre l’accès au service.",
+    "requires": [
+      "qc",
+      "shawiniganTransportAdapteArea",
+      "shawiniganTransportAdapteRoute"
+    ],
+    "eligibility": {
+      "mode": "all",
+      "items": [
+        "Vous avez un handicap qui gêne vos activités de façon importante et durable.",
+        "Vous avez une limite de mobilité prévue par la politique du Québec."
+      ],
+      "note": ""
+    },
+    "applyText": "Faire une demande",
+    "applyUrl": "https://www.shawinigan.ca/services-aux-citoyens/transport/transport-adapte/",
+    "source": "https://www.shawinigan.ca/services-aux-citoyens/transport/transport-adapte/",
+    "detail": {
+      "aboutList": {
+        "lead": "Un comité examine votre demande.",
+        "items": [
+          "Le comité rend sa décision dans les 45 jours suivant la réception.",
+          "Le service dessert Shawinigan et quatre autres municipalités."
+        ]
+      },
+      "steps": [
+        "Remplissez le formulaire de demande.",
+        "Demandez à un professionnel de la santé ou de l’école qui connaît votre diagnostic de remplir la partie 2.",
+        "Joignez une photo récente et une preuve d’âge.",
+        "Envoyez le tout par courriel ou par la poste."
+      ],
+      "documents": [
+        "Formulaire de demande",
+        "Photo récente",
+        "Preuve d’âge"
+      ],
+      "tips": []
+    }
+  },
+  {
+    "id": "victoriaville-service-tac",
+    "name": "Service TAC (Transport adapté) (Victoriaville)",
+    "level": "Victoriaville",
+    "lang": "fr",
+    "category": "Transit",
+    "amount": "Trajets de porte à porte entre des lieux déterminés.",
+    "summary": "Le service vise les personnes qui ne peuvent pas prendre le transport régulier à cause d’un handicap physique, intellectuel ou visuel.",
+    "note": "Les limites temporaires ne sont pas acceptées. Les trajets occasionnels dépendent des places libres.",
+    "requires": [
+      "qc",
+      "victoriaville",
+      "victoriavilleServiceTacRoute"
+    ],
+    "eligibility": {
+      "mode": "all",
+      "items": [
+        "Votre handicap entraîne une incapacité importante et durable qui gêne les activités courantes.",
+        "Votre handicap vous empêche de prendre le transport en commun régulier."
+      ],
+      "note": ""
+    },
+    "applyText": "Remplir le formulaire",
+    "applyUrl": "https://victoriaville.ca/transport-collectif/rouli-bus",
+    "source": "https://victoriaville.ca/transport-collectif/rouli-bus",
+    "detail": {
+      "aboutList": {
+        "lead": "Le service fonctionne sur réservation.",
+        "items": [
+          "Le personnel aide à monter et à descendre.",
+          "Seuls les membres peuvent utiliser le service."
+        ]
+      },
+      "steps": [
+        "Remplissez le formulaire officiel.",
+        "Demandez à votre médecin traitant de remplir sa section.",
+        "Après l’admission, appelez pour réserver."
+      ],
+      "documents": [
+        "Formulaire d’admission avec la section du médecin"
+      ],
+      "tips": [],
+      "phone": "819-758-5959"
+    }
+  },
+  {
+    "id": "rouyn-noranda-transport-adapte",
+    "name": "Transport adapté Rouyn-Noranda (Rouyn-Noranda)",
+    "level": "Rouyn-Noranda",
+    "lang": "fr",
+    "category": "Transit",
+    "amount": "Trajets gratuits sur réservation en minibus adapté.",
+    "summary": "La Ville confie le service à Transport adapté Rouyn-Noranda.",
+    "note": "Il faut être admis ici ou à un autre service de transport adapté du Québec. Réservez ou annulez au moins 24 heures à l’avance.",
+    "requires": [
+      "qc",
+      "rouynNoranda",
+      "rouynNorandaTransportAdapteRoute"
+    ],
+    "eligibility": {
+      "mode": "all",
+      "items": [
+        "Vous avez un handicap ou une perte d’autonomie.",
+        "Vous êtes admis au transport adapté à Rouyn-Noranda ou ailleurs au Québec."
+      ],
+      "note": ""
+    },
+    "applyText": "Télécharger le formulaire",
+    "applyUrl": "https://www.rouyn-noranda.ca/citoyens/transports/transport-adapte",
+    "source": "https://www.rouyn-noranda.ca/citoyens/transports/transport-adapte",
+    "detail": {
+      "aboutList": {
+        "lead": "Le service utilise un minibus adapté.",
+        "items": [
+          "Le minibus peut servir pour aller au travail, aux études ou à des soins.",
+          "Les trajets sont gratuits."
+        ]
+      },
+      "steps": [
+        "Remplissez le formulaire et joignez les attestations demandées.",
+        "Envoyez la demande par courriel ou par la poste.",
+        "Après admission, appelez pour réserver."
+      ],
+      "documents": [
+        "Formulaire de demande",
+        "Attestations demandées dans le formulaire"
+      ],
+      "tips": [],
+      "phone": "819 762-7368"
+    }
+  },
+  {
+    "id": "rouyn-noranda-acces-loisirs",
+    "name": "Programme Accès-Loisirs Rouyn-Noranda (Rouyn-Noranda)",
+    "level": "Rouyn-Noranda",
+    "lang": "fr",
+    "category": "Recreation",
+    "amount": "Places gratuites dans des activités de loisir.",
+    "summary": "Le programme aide les personnes à faible revenu à faire des activités sans frais.",
+    "note": "Inscrivez-vous en personne le 7 janvier 2027 de 17 h à 19 h ou le 8 janvier de 9 h à midi. Les places varient selon l’activité.",
+    "requires": [
+      "qc",
+      "rouynNoranda",
+      "rouynNorandaAccesLoisirsRoute"
+    ],
+    "eligibility": {
+      "mode": "all",
+      "items": [
+        "Vous avez entre 0 et 99 ans.",
+        "Votre revenu familial avant impôt est sous le seuil affiché."
+      ],
+      "note": ""
+    },
+    "applyText": "Voir les heures d’inscription",
+    "applyUrl": "https://www.rouyn-noranda.ca/loisirs-et-culture/vie-communautaire-et-jeunesse/programme-acces-loisirs",
+    "source": "https://www.rouyn-noranda.ca/loisirs-et-culture/vie-communautaire-et-jeunesse/programme-acces-loisirs",
+    "detail": {
+      "aboutList": {
+        "lead": "Les places viennent des organismes partenaires.",
+        "items": [
+          "Les activités offertes dépendent des places libres.",
+          "L’inscription d’hiver se fait sans rendez-vous."
+        ]
+      },
+      "steps": [
+        "Vérifiez le seuil de revenu dans le tableau.",
+        "Apportez vos preuves aux inscriptions à la bibliothèque municipale."
+      ],
+      "documents": [
+        "Preuve de revenu",
+        "Preuve d’identité"
+      ],
+      "tips": [],
+      "phone": "819 797-7110, poste 7387"
+    }
+  },
+  {
+    "id": "joliette-transport-adapte",
+    "name": "Transport adapté de la MRC de Joliette (Joliette)",
+    "level": "Joliette",
+    "lang": "fr",
+    "category": "Transit",
+    "amount": "Trajets de porte à porte en minibus ou en taxi.",
+    "summary": "Le service est offert sur demande aux résidents admis de la MRC de Joliette.",
+    "note": "Réservez avant 15 h la veille pour mardi à vendredi. Pour samedi à lundi, réservez avant 15 h le vendredi. Les jours fériés peuvent changer l’horaire.",
+    "requires": [
+      "qc",
+      "jolietteTransportAdapteArea",
+      "jolietteTransportAdapteRoute"
+    ],
+    "eligibility": {
+      "mode": "all",
+      "items": [
+        "Vous habitez dans la MRC de Joliette.",
+        "Vous avez un handicap important et durable.",
+        "Votre mobilité est limitée au point de nécessiter le transport adapté."
+      ],
+      "note": ""
+    },
+    "applyText": "Ouvrir le formulaire",
+    "applyUrl": "https://mrcjoliette.qc.ca/transport-mrc-joliette/transport-adapte/inscription/",
+    "source": "https://mrcjoliette.qc.ca/transport-mrc-joliette/transport-adapte/admissibilite/",
+    "detail": {
+      "aboutList": {
+        "lead": "La MRC utilise des minibus et des taxis.",
+        "items": [
+          "Le véhicule dépend des disponibilités.",
+          "Le comité répond par écrit dans les 45 jours ouvrables après réception du formulaire."
+        ]
+      },
+      "steps": [
+        "Remplissez le formulaire.",
+        "Faites remplir la partie sur les incapacités par un professionnel de la santé.",
+        "Renvoyez le formulaire avec une photo, ou faites prendre la photo au terminus."
+      ],
+      "documents": [
+        "Formulaire de demande",
+        "Attestation des incapacités",
+        "Photo"
+      ],
+      "tips": [],
+      "phone": "450 759-8931"
+    }
+  },
+  {
+    "id": "sept-iles-transport-adapte",
+    "name": "Transport adapté de la CTASI (Sept-Îles)",
+    "level": "Sept-Îles",
+    "lang": "fr",
+    "category": "Transit",
+    "amount": "Trajets payants de porte à porte sur réservation.",
+    "summary": "La Corporation de transport adapté de Sept-Îles offre des trajets aux personnes admises.",
+    "note": "Réservez au moins 24 heures à l’avance. À Moisie, Clarke et Gallix, le service se fait sur demande en dehors des heures les plus occupées.",
+    "requires": [
+      "qc",
+      "septIles",
+      "septIlesTransportAdapteRoute"
+    ],
+    "eligibility": {
+      "mode": "any",
+      "items": [
+        "Vous avez un handicap durable qui limite votre mobilité.",
+        "Votre mobilité est réduite de façon temporaire ou permanente.",
+        "Vous êtes en perte d’autonomie."
+      ],
+      "note": ""
+    },
+    "applyText": "Appeler pour faire une demande",
+    "applyUrl": "https://www.septiles.ca/fr/transport_75/",
+    "source": "https://www.septiles.ca/CLIENTS/1-villesi/docs/upload/sys_docs/CTASI_depliant_2019.pdf",
+    "detail": {
+      "aboutList": {
+        "lead": "Appelez la CTASI pour demander votre admission.",
+        "items": [
+          "L’admission peut être permanente, saisonnière ou temporaire pour une durée de 6 à 18 mois.",
+          "Le service facture chaque trajet."
+        ]
+      },
+      "steps": [
+        "Appelez la CTASI pour faire votre demande.",
+        "Une fois admis, appelez pendant les heures de bureau pour réserver."
+      ],
+      "documents": [],
+      "tips": [],
+      "phone": "418 962-7111"
+    }
+  },
+  {
+    "id": "valleyfield-camp-integration",
+    "name": "Programme d’intégration - Camp de jour (Salaberry-de-Valleyfield)",
+    "level": "Salaberry-de-Valleyfield",
+    "lang": "fr",
+    "category": "Recreation",
+    "amount": "Aide pour prendre part aux activités du camp de jour.",
+    "summary": "Le camp peut offrir un accompagnateur ou adapter les activités selon les besoins de l’enfant.",
+    "note": "Demandes du 11 janvier au 26 février 2027. Ce n’est pas un service spécialisé, de répit ou de gardiennage.",
+    "requires": [
+      "qc",
+      "salaberryDeValleyfield",
+      "valleyfieldCampIntegrationRoute"
+    ],
+    "eligibility": {
+      "mode": "all",
+      "items": [
+        "L’enfant réside à Salaberry-de-Valleyfield.",
+        "L’enfant a de 5 à 12 ans, ou a 4 ans et a terminé la maternelle 4 ans avant le début du camp.",
+        "L’enfant a un handicap ou des besoins particuliers."
+      ],
+      "note": ""
+    },
+    "applyText": "Remplir le formulaire Métaprisme",
+    "applyUrl": "https://salaberry-de-valleyfield.metaprisme.com/",
+    "source": "https://www.ville.valleyfield.qc.ca/camps?r=camp",
+    "detail": {
+      "aboutList": {
+        "lead": "L’enfant reste avec son groupe au camp.",
+        "items": [
+          "La personne qui accompagne l’enfant ne remplace pas l’animateur.",
+          "Le camp peut aussi adapter le matériel, les lieux ou l’organisation."
+        ]
+      },
+      "steps": [
+        "Écrivez à cdj@ville.valleyfield.qc.ca si votre enfant a des besoins particuliers.",
+        "Remplissez le formulaire Métaprisme.",
+        "Attendez la réponse du camp, prévue avant le 1er avril.",
+        "Si le camp accepte la demande, inscrivez l’enfant à partir du 1er avril 2027."
+      ],
+      "documents": [],
+      "tips": [],
+      "phone": "450 370-4300, option 2"
+    }
+  },
+  {
+    "id": "valleyfield-transport-adapte",
+    "name": "Transport adapté de la STSV (Salaberry-de-Valleyfield)",
+    "level": "Salaberry-de-Valleyfield",
+    "lang": "fr",
+    "category": "Transit",
+    "amount": "Aller simple au tarif courant : 4,60 $ dans votre ville ou 8,25 $ dans la zone B.",
+    "summary": "La STSV gère les demandes d’admission et les réservations pour ce service municipal.",
+    "note": "Réservez au moins quatre heures à l’avance. La difficulté à communiquer ne suffit pas à elle seule.",
+    "requires": [
+      "qc",
+      "valleyfieldTransportAdapteArea",
+      "valleyfieldTransportAdapteRoute"
+    ],
+    "eligibility": {
+      "mode": "all",
+      "items": [
+        "Une incapacité limite vos déplacements en transport régulier.",
+        "Votre situation répond aux critères de la politique de transport adapté du Québec."
+      ],
+      "note": ""
+    },
+    "applyText": "Remplir le formulaire d’admission",
+    "applyUrl": "https://stsv.ca/transport-adapte",
+    "source": "https://stsv.ca/transport-adapte",
+    "detail": {
+      "aboutList": {
+        "lead": "Le service est offert toute l’année.",
+        "items": [
+          "La STSV reçoit les demandes d’admission.",
+          "Les tarifs varient selon la destination."
+        ]
+      },
+      "steps": [
+        "Demandez à un professionnel de la santé de remplir le formulaire.",
+        "Envoyez la demande à la STSV par courriel.",
+        "Après admission, réservez auprès de la STSV."
+      ],
+      "documents": [
+        "Formulaire de demande d’admission",
+        "Attestation des incapacités"
+      ],
+      "tips": [],
+      "phone": "450 370-0155"
+    }
+  },
+  {
+    "id": "saint-hyacinthe-transport-adapte",
+    "name": "Transport adapté de la MRC des Maskoutains (Saint-Hyacinthe)",
+    "level": "Saint-Hyacinthe",
+    "lang": "fr",
+    "category": "Transit",
+    "amount": "Trajets de porte à porte en autobus, minibus ou taxi.",
+    "summary": "La MRC dessert les personnes dont le handicap limite la mobilité. Il faut être admis avant de voyager.",
+    "note": "La difficulté à communiquer ne suffit pas seule. Montrez votre carte au transporteur en montant.",
+    "requires": [
+      "qc",
+      "saintHyacintheTransportAdapteArea",
+      "saintHyacintheTransportAdapteRoute"
+    ],
+    "eligibility": {
+      "mode": "all",
+      "items": [
+        "Vous avez un handicap durable qui limite vos activités courantes.",
+        "Vous avez une des limites de mobilité reconnues par la politique.",
+        "Un professionnel de la santé atteste vos limites."
+      ],
+      "note": ""
+    },
+    "applyText": "Télécharger le formulaire",
+    "applyUrl": "https://www.mrcmaskoutains.qc.ca/transport-adapte-admission",
+    "source": "https://www.mrcmaskoutains.qc.ca/transport-adapte-admission",
+    "detail": {
+      "aboutList": {
+        "lead": "La MRC examine les demandes d’admission.",
+        "items": [
+          "Le service est de porte à porte.",
+          "La carte indique si vous pouvez être accompagné.",
+          "Si votre admission est temporaire, envoyez un nouveau formulaire à la fin de la période.",
+          "Une admission saisonnière est valide du 1er octobre au 30 avril.",
+          "Après plus d’un an sans trajet, demandez la réouverture de votre dossier.",
+          "Après plus de sept ans sans trajet, faites une nouvelle demande."
+        ]
+      },
+      "steps": [
+        "Téléchargez le formulaire.",
+        "Demandez à un professionnel de la santé de le remplir.",
+        "Présentez votre carte au transporteur après admission."
+      ],
+      "documents": [
+        "Formulaire d’admission"
+      ],
+      "tips": [],
+      "phone": "450 774-8810, option 3"
+    }
+  },
+  {
+    "id": "magog-transport-adapte",
+    "name": "Transport adapté de la MRC de Memphrémagog (Magog)",
+    "level": "Magog",
+    "lang": "fr",
+    "category": "Transit",
+    "amount": "Trajets de porte à porte à 5 $ dans la MRC, ou 45 $ pour 10 trajets.",
+    "summary": "Acti-Bus gère le service de la MRC. Un comité examine les demandes des personnes qui ont un handicap et des limites de mobilité.",
+    "note": "Une difficulté à communiquer ne suffit pas seule. Le comité répond dans les 45 jours suivant la réception du formulaire.",
+    "requires": [
+      "qc",
+      "magogTransportAdapteArea",
+      "magogTransportAdapteRoute"
+    ],
+    "eligibility": {
+      "mode": "all",
+      "items": [
+        "Votre handicap est important et durable et gêne vos activités courantes.",
+        "Vous avez une des limites de mobilité reconnues pour le transport adapté."
+      ],
+      "note": ""
+    },
+    "applyText": "Remplir une demande",
+    "applyUrl": "https://transportmemphremagog.com/demande-dadmission/",
+    "source": "https://transportmemphremagog.com/transport-adapte/",
+    "detail": {
+      "aboutList": {
+        "lead": "Un comité examine la demande.",
+        "items": [
+          "Les déplacements de porte à porte couvrent les municipalités qui participent.",
+          "Les demandes incomplètes sont retournées.",
+          "Réservez avant midi un jour ouvrable avant le trajet.",
+          "Pour un trajet du samedi au lundi, réservez avant midi le vendredi.",
+          "Annulez par téléphone au moins une heure avant le trajet pour éviter des frais."
+        ]
+      },
+      "steps": [
+        "Remplissez le formulaire.",
+        "Joignez les documents demandés dans le formulaire.",
+        "Envoyez le dossier à Transport MRC de Memphrémagog."
+      ],
+      "documents": [
+        "Formulaire d’admission",
+        "Documents demandés dans le formulaire"
+      ],
+      "tips": [],
+      "phone": "819 849-3024, poste 3"
+    }
+  },
+  {
+    "id": "thetford-mines-transport-adapte",
+    "name": "Transport adapté de la région de Thetford (Thetford Mines)",
+    "level": "Thetford Mines",
+    "lang": "fr",
+    "category": "Transit",
+    "amount": "Trajets de transport adapté à Thetford Mines.",
+    "summary": "Une corporation créée par des municipalités offre des trajets aux personnes handicapées admises.",
+    "note": "Réservez par téléphone au moins un jour ouvrable à l’avance. Le bureau ferme les jours fériés.",
+    "requires": [
+      "qc",
+      "thetfordMines",
+      "thetfordMinesTransportAdapteRoute"
+    ],
+    "eligibility": {
+      "mode": "all",
+      "items": [
+        "Vous avez un handicap qui vous empêche parfois ou toujours de prendre le transport régulier ou de conduire.",
+        "Le comité a accepté votre demande d’admission."
+      ],
+      "note": ""
+    },
+    "applyText": "Consulter le formulaire",
+    "applyUrl": "https://www.villethetford.ca/vivre-a-thetford/deplacements/transport-adapte/",
+    "source": "https://www.villethetford.ca/vivre-a-thetford/deplacements/transport-adapte/",
+    "detail": {
+      "aboutList": {
+        "lead": "Le service fonctionne sur réservation.",
+        "items": [
+          "Le comité examine la demande selon les règles du Québec.",
+          "Le service peut annuler les trajets quand les écoles ferment pour une tempête."
+        ]
+      },
+      "steps": [
+        "Remplissez le formulaire d’admission.",
+        "Renvoyez-le au bureau du transport adapté.",
+        "Après admission, appelez le bureau pour réserver."
+      ],
+      "documents": [
+        "Formulaire de demande d’admission"
+      ],
+      "tips": [
+        "Un trajet hors de la ville, mais dans la MRC, dépend des places libres et se paie au coût réel."
+      ],
+      "phone": "418 338-6599, poste 1"
+    }
+  },
+  {
+    "id": "saint-georges-camp-integration",
+    "name": "Programme d’intégration au camp de jour (Saint-Georges)",
+    "level": "Saint-Georges",
+    "lang": "fr",
+    "category": "Recreation",
+    "amount": "Soutien d’un animateur pour participer aux activités du camp de jour.",
+    "summary": "La Ville aide les enfants ayant des besoins particuliers à prendre part aux activités avec leur groupe.",
+    "note": "Faites une nouvelle demande au plus tard le dernier vendredi de février chaque année. Le nombre de places dépend du personnel disponible. Le camp ne donne pas de soins médicaux.",
+    "requires": [
+      "qc",
+      "saintGeorges",
+      "saintGeorgesCampIntegrationRoute"
+    ],
+    "eligibility": {
+      "mode": "all",
+      "items": [
+        "L’enfant réside à Saint-Georges.",
+        "L’enfant a de 6 à 12 ans au 30 septembre de l’année en cours.",
+        "L’enfant a des besoins particuliers et doit être accompagné au camp.",
+        "L’enfant veut et peut participer à la plupart des activités avec l’aide de l’animateur.",
+        "Le parent lit la politique et signe une autorisation de partager les renseignements.",
+        "L’enfant respecte les règles de sécurité du camp."
+      ],
+      "note": ""
+    },
+    "applyText": "Consulter le guide du programme",
+    "applyUrl": "https://loisirs.saint-georges.ca/camp-de-jour/programme-dintegration/",
+    "source": "https://loisirs.saint-georges.ca/camp-de-jour/programme-dintegration/",
+    "detail": {
+      "aboutList": {
+        "lead": "Le camp aide l’enfant à participer avec son groupe.",
+        "items": [
+          "Le service n’est pas un camp spécialisé.",
+          "Il faut déposer une demande chaque année."
+        ]
+      },
+      "steps": [
+        "Lisez la politique d’intégration.",
+        "Remplissez la demande avant la date limite et signez l’autorisation.",
+        "Inscrivez votre enfant au camp durant la période d’inscription."
+      ],
+      "documents": [
+        "Formulaire de demande",
+        "Autorisation de partager les renseignements"
+      ],
+      "tips": [],
+      "phone": "418 228-8155, poste 4689"
+    }
+  },
+  {
+    "id": "blainville-loisirs-entree-accompagnateur",
+    "name": "Entrée gratuite pour la personne qui accompagne un titulaire de la CAL (Blainville)",
+    "level": "Blainville",
+    "lang": "fr",
+    "category": "Recreation",
+    "amount": "Entrée gratuite pour la personne qui accompagne un titulaire de la CAL.",
+    "summary": "La Ville de Blainville accepte la Carte accompagnement loisir pour les activités qu’elle offre.",
+    "note": "La gratuité vise la personne qui accompagne le titulaire, pas le titulaire lui-même.",
+    "requires": [
+      "qc",
+      "blainville",
+      "blainvilleLoisirsEntreeAccompagnateurRoute"
+    ],
+    "eligibility": {
+      "mode": "all",
+      "items": [
+        "Vous avez au moins 5 ans.",
+        "Vous avez un handicap ou un trouble de santé mentale permanent.",
+        "Vous détenez la Carte accompagnement loisir et participez à une activité de la Ville."
+      ],
+      "note": ""
+    },
+    "applyText": "Voir les activités et la règle de la Ville",
+    "applyUrl": "https://blainville.ca/services/services-aux-citoyens/accessibilite",
+    "source": "https://blainville.ca/services/services-aux-citoyens/accessibilite",
+    "detail": {
+      "aboutList": {
+        "lead": "La Ville accepte la carte pour ses activités.",
+        "items": [
+          "La carte sert à faire entrer gratuitement la personne qui vous accompagne.",
+          "La Ville indique qu’elle accepte la carte en tout temps pour ses activités.",
+          "Pour demander la carte, il faut habiter au Québec et avoir besoin d’aide pour participer.",
+          "La carte est valide 5 ans et vous devez demander son renouvellement."
+        ]
+      },
+      "steps": [
+        "Procurez-vous la carte si vous ne l’avez pas.",
+        "Choisissez une activité offerte par la Ville.",
+        "Présentez la carte pour l’entrée de la personne qui vous accompagne."
+      ],
+      "documents": [
+        "Carte accompagnement loisir"
+      ],
+      "tips": []
+    }
+  },
+  {
+    "id": "mirabel-loisirs-entree-accompagnateur",
+    "name": "Entrée gratuite pour la personne qui accompagne un titulaire de la CAL (Mirabel)",
+    "level": "Mirabel",
+    "lang": "fr",
+    "category": "Recreation",
+    "amount": "Entrée gratuite pour la personne qui vous accompagne aux activités de la Ville.",
+    "summary": "La Ville accepte la Carte accompagnement loisir pour ses activités culturelles, physiques et sportives.",
+    "note": "Il faut détenir la carte. La gratuité vise la personne qui vous accompagne.",
+    "requires": [
+      "qc",
+      "mirabel",
+      "mirabelLoisirsEntreeAccompagnateurRoute"
+    ],
+    "eligibility": {
+      "mode": "all",
+      "items": [
+        "Vous détenez la Carte accompagnement loisir.",
+        "Vous participez à une activité culturelle, physique ou sportive offerte par la Ville."
+      ],
+      "note": ""
+    },
+    "applyText": "Consulter la page de la Ville",
+    "applyUrl": "https://mirabel.ca/services/services-aux-citoyens/accessibilite",
+    "source": "https://mirabel.ca/services/services-aux-citoyens/accessibilite",
+    "detail": {
+      "aboutList": {
+        "lead": "Mirabel participe à la Carte accompagnement loisir.",
+        "items": [
+          "La personne qui vous accompagne peut entrer sans payer.",
+          "Pour demander la carte, il faut avoir au moins 5 ans, habiter au Québec et avoir un handicap durable.",
+          "Il faut aussi avoir besoin d’aide pour participer aux activités.",
+          "La carte est valide 5 ans et vous devez demander son renouvellement."
+        ]
+      },
+      "steps": [
+        "Demandez la carte si vous ne l’avez pas.",
+        "Choisissez une activité culturelle, physique ou sportive de la Ville.",
+        "Présentez la carte pour l’entrée de la personne qui vous accompagne."
+      ],
+      "documents": [
+        "Carte accompagnement loisir"
+      ],
+      "tips": []
+    }
+  },
+  {
+    "id": "chateauguay-camp-integration",
+    "name": "Programme Intégration (Châteauguay)",
+    "level": "Châteauguay",
+    "lang": "fr",
+    "category": "Recreation",
+    "amount": "Soutien d’un animateur pour participer aux activités du camp de jour.",
+    "summary": "Le programme aide les jeunes ayant un handicap ou des besoins particuliers à participer avec leur groupe.",
+    "note": "Pour 2027, demandez l’aide au plus tard le 23 janvier pour la relâche et le 15 février pour l’été. Une demande ne garantit pas une place.",
+    "requires": [
+      "qc",
+      "chateauguay",
+      "chateauguayCampIntegrationRoute"
+    ],
+    "eligibility": {
+      "mode": "all",
+      "items": [
+        "L’enfant réside à Châteauguay.",
+        "L’enfant a de 5 à 15 ans pour le camp régulier ou de 12 à 15 ans pour La Centrale.",
+        "L’enfant a des besoins particuliers ou un handicap. Aucun diagnostic n’est exigé."
+      ],
+      "note": ""
+    },
+    "applyText": "Ouvrir le portail métaPRISME",
+    "applyUrl": "https://chateauguay.metaprisme.com/Security/Account/Login?ReturnUrl=%2F",
+    "source": "https://ville.chateauguay.qc.ca/camp-de-jour/camp-ete/integration/",
+    "detail": {
+      "aboutList": {
+        "lead": "L’équipe évalue les besoins de l’enfant.",
+        "items": [
+          "Le comité évalue si l’enfant veut et peut participer à la plupart des activités.",
+          "Le comité examine la capacité du camp à répondre aux besoins.",
+          "L’offre de service ne remplace pas l’inscription au camp."
+        ]
+      },
+      "steps": [
+        "Faites la demande dans le portail métaPRISME.",
+        "Avisez les intervenants de l’enfant que l’équipe du camp les contactera.",
+        "Acceptez ou refusez l’offre si vous en recevez une.",
+        "Inscrivez l’enfant au camp selon l’offre."
+      ],
+      "documents": [
+        "Formulaire de demande de service"
+      ],
+      "tips": [],
+      "phone": "450 698-3079"
+    }
+  },
+  {
+    "id": "chambly-camp-accompagnement",
+    "name": "Programme d’accompagnement (Chambly)",
+    "level": "Chambly",
+    "lang": "fr",
+    "category": "Recreation",
+    "amount": "Soutien pour participer au camp de jour et à la Semaine des voyageurs.",
+    "summary": "Le camp adapte son soutien pour les enfants ayant un handicap ou des besoins particuliers.",
+    "note": "Inscrivez l’enfant au camp dès 18 h le 20 avril 2027. L’offre de soutien arrive la semaine du 26 avril ou du 3 mai. Acceptez-la pour confirmer le soutien.",
+    "requires": [
+      "qc",
+      "chambly",
+      "chamblyCampAccompagnementRoute"
+    ],
+    "eligibility": {
+      "mode": "all",
+      "items": [
+        "L’enfant réside à Chambly.",
+        "L’enfant a de 4 à 12 ans au 30 septembre 2027.",
+        "Si l’enfant a 4 ans, il doit avoir terminé la maternelle 4 ans en juin 2027.",
+        "L’enfant a des besoins particuliers ou un handicap."
+      ],
+      "note": ""
+    },
+    "applyText": "Ouvrir le portail métaPRISME",
+    "applyUrl": "https://chambly.metaprisme.com/Security/Account/Login?ReturnUrl=%2F",
+    "source": "https://ville.chambly.qc.ca/loisirs/camps-de-jour/programme-daccompagnement",
+    "detail": {
+      "aboutList": {
+        "lead": "L’enfant participe aux activités avec son groupe.",
+        "items": [
+          "Une personne peut accompagner jusqu’à trois enfants.",
+          "L’offre de service ne remplace pas l’inscription au camp.",
+          "Il n’est pas nécessaire d’avoir un diagnostic pour faire une demande."
+        ]
+      },
+      "steps": [
+        "Faites la demande d’accompagnement dans métaPRISME.",
+        "Remplissez la fiche de santé sur la plateforme du camp.",
+        "Inscrivez l’enfant au camp le 20 avril.",
+        "Acceptez l’offre de soutien dans métaPRISME si vous en recevez une."
+      ],
+      "documents": [
+        "Formulaire métaPRISME",
+        "Fiche de santé"
+      ],
+      "tips": []
+    }
+  },
+  {
+    "id": "bridgewater-low-income-tax-exemption",
+    "name": "Low-Income Tax Exemption (Bridgewater)",
+    "level": "Bridgewater",
+    "category": "Tax",
+    "amount": "Up to half your property tax bill, with an income-based cap of $100 to $800.",
+    "summary": "The town reduces residential property tax for owners with low household income.",
+    "note": "For 2026–27, the town asked for forms by August 31, 2026. It will not accept them after March 31, 2027.",
+    "requires": [
+      "ns",
+      "bridgewater",
+      "bridgewaterLowIncomeTaxExemptionRoute"
+    ],
+    "eligibility": {
+      "mode": "all",
+      "items": [
+        "You own the property and live there as your permanent home.",
+        "The gross household income for adults living on the property is $35,000 or less."
+      ],
+      "note": ""
+    },
+    "applyText": "Download the town form",
+    "applyUrl": "https://www.bridgewater.ca/document-library/finance/licenses-fees-and-forms/3128-low-income-exemption-application-2026-27",
+    "source": "https://www.bridgewater.ca/document-library/finance/licenses-fees-and-forms/3128-low-income-exemption-application-2026-27",
+    "detail": {
+      "aboutList": {
+        "lead": "The amount depends on your household income.",
+        "items": [
+          "The exemption cannot be more than half of this year’s property tax.",
+          "Use line 15000 of the CRA notices to show the income of each resident over age 18.",
+          "The 2026–27 cap is $800 if household income is $20,000 or less.",
+          "The cap is $500 for $20,001 to $25,000, or $300 for $25,001 to $30,000.",
+          "The cap is $100 for $30,001 to $35,000."
+        ]
+      },
+      "steps": [
+        "Gather the 2025 notices of assessment.",
+        "Fill in and sign the application.",
+        "Contact Town Hall if you need help with the form."
+      ],
+      "documents": [
+        "2025 Canada Revenue Agency notices of assessment"
+      ],
+      "tips": [],
+      "phone": "902-541-4360"
+    }
+  },
+  {
+    "id": "halifax-property-tax-exemption-deferral",
+    "name": "Property Tax Exemption and Deferral Program (Halifax Regional Municipality)",
+    "level": "Halifax",
+    "category": "Tax",
+    "amount": "A property tax rebate and an option to delay paying the rest of the bill.",
+    "summary": "The rebate depends on your income and tax bill. Interest applies if you defer payment.",
+    "note": "Apply each year from June 1 to December 31. Apply by August 15 for the final tax bill. If you defer taxes, the interest rate goes up if you do not reapply.",
+    "requires": [
+      "ns",
+      "halifaxPropertyTaxExemptionDeferralArea",
+      "halifaxPropertyTaxExemptionDeferralRoute"
+    ],
+    "eligibility": {
+      "mode": "all",
+      "items": [
+        "You are a registered owner or co-owner of the home.",
+        "The property is your main home in Halifax Regional Municipality.",
+        "The 2026–27 limit on gross household income is $59,000.",
+        "The 2026–27 taxable home value cap is $425,000, with possible exceptions for GIS or disability income."
+      ],
+      "note": ""
+    },
+    "applyText": "Check the next intake and get the form",
+    "applyUrl": "https://www.halifax.ca/home-property/property-taxes/affordable-access-tax-program",
+    "source": "https://www.halifax.ca/home-property/property-taxes/affordable-access-tax-program",
+    "detail": {
+      "aboutList": {
+        "lead": "The rebate reduces the amount you owe.",
+        "items": [
+          "Ask the municipality about proof of GIS or disability income if your assessed value is over the cap.",
+          "If you own a mobile home but not the land, you can ask for a rebate but not a deferral."
+        ]
+      },
+      "steps": [
+        "Check the current Affordable Access guide.",
+        "List everyone who lives in the home.",
+        "Gather income papers and have owners sign as required.",
+        "Submit the form and your documents."
+      ],
+      "documents": [
+        "CRA notice of assessment or proof of income statement",
+        "Rental or business income statements, if applicable",
+        "Ownership or legal papers, if requested"
+      ],
+      "tips": [],
+      "phone": "311"
+    }
+  },
+  {
+    "id": "halifax-snow-removal",
+    "name": "Snow Removal Program for Seniors and Persons with Disabilities (Halifax Regional Municipality)",
+    "level": "Halifax",
+    "category": "Daily living supports",
+    "amount": "The program pays for snow clearing on steps, walkways and ramps.",
+    "summary": "The municipality funds the YMCA to help people get safely in and out of their homes.",
+    "note": "The subsidy does not cover driveways. Spots go in order of application. If you apply after November 1, allow two weeks for a reply. The YMCA calls past clients to renew.",
+    "requires": [
+      "ns",
+      "halifaxSnowRemovalArea",
+      "halifaxSnowRemovalRoute"
+    ],
+    "eligibility": {
+      "mode": "all",
+      "items": [
+        "You live in Halifax Regional Municipality and are 65 or older or have a disability.",
+        "You live in a single dwelling home that you own or rent, and are not a landlord applicant.",
+        "The total gross income of all adults living in the home is $35,000 or less."
+      ],
+      "note": ""
+    },
+    "applyText": "Get the 2026–27 application",
+    "applyUrl": "https://ymcahfx.ca/wp-content/uploads/SSR-Application-Form-2026-27.pdf",
+    "source": "https://ymcahfx.ca/wp-content/uploads/SSR-Application-Form-2026-27.pdf",
+    "detail": {
+      "aboutList": {
+        "lead": "The YMCA pays the snow removal contractor.",
+        "items": [
+          "Clearing can include front and back steps, ramps and paths to fuel tanks.",
+          "Keep steps, ramps and paths clear of objects.",
+          "If the program is full, the YMCA puts new applicants on a wait-list."
+        ]
+      },
+      "steps": [
+        "Fill in and sign the application.",
+        "Attach the 2025 notices of assessment for adults in the home.",
+        "Email, mail or drop off the package to the YMCA."
+      ],
+      "documents": [
+        "2025 notices of assessment"
+      ],
+      "tips": [],
+      "phone": "902-483-3678"
+    }
+  },
+  {
+    "id": "halifax-recreation-inclusion-support",
+    "name": "Inclusion and Accessibility For Recreation Programs (Halifax Regional Municipality)",
+    "level": "Halifax",
+    "category": "Recreation",
+    "amount": "Adapted equipment, changes to activities or one-to-one recreation support.",
+    "summary": "Municipal recreation staff can discuss what support you or your child need to take part.",
+    "note": "One-to-one support depends on staff. Fall, winter and spring programs do not offer personal care, except full-day PD and March break camps.",
+    "requires": [
+      "ns",
+      "halifaxRecreationInclusionSupportArea",
+      "halifaxRecreationInclusionSupportRoute"
+    ],
+    "eligibility": {
+      "mode": "all",
+      "items": [
+        "You or your family member need support to take part in municipal recreation."
+      ],
+      "note": ""
+    },
+    "applyText": "Contact your recreation centre",
+    "applyUrl": "https://www.halifax.ca/parks-recreation/programs-activities/recreation-activities/inclusion-accessibility",
+    "source": "https://www.halifax.ca/parks-recreation/programs-activities/recreation-activities/inclusion-accessibility",
+    "detail": {
+      "aboutList": {
+        "lead": "Ask your centre what support is available.",
+        "items": [
+          "Register for inclusion swim lessons if your child needs extra support due to a disability.",
+          "Staff may ask you for a form about your child’s needs.",
+          "If staff cannot offer personal care, be available to help your child during the program.",
+          "Check the page for separate registration steps for summer camps."
+        ]
+      },
+      "steps": [
+        "Register for the recreation program.",
+        "If your child needs one-to-one help, select yes to that question.",
+        "Call the recreation centre as soon as you register.",
+        "Complete the intake form if staff ask for it."
+      ],
+      "documents": [
+        "Inclusion Support Intake Form, if requested"
+      ],
+      "tips": []
+    }
+  },
+  {
+    "id": "halifax-recreation-asl",
+    "name": "ASL Interpretation Request (Halifax Regional Municipality)",
+    "level": "Halifax",
+    "category": "Recreation",
+    "amount": "Request an American Sign Language interpreter for a municipal program.",
+    "summary": "The municipality takes requests for interpretation at its own recreation programs.",
+    "note": "Ask at least one month before the program starts. Look for programs marked with a star (*). An interpreter may not be available.",
+    "requires": [
+      "ns",
+      "halifaxRecreationAslArea",
+      "halifaxRecreationAslRoute"
+    ],
+    "eligibility": {
+      "mode": "all",
+      "items": [
+        "You need an ASL interpreter for a municipal recreation program.",
+        "The person who needs an interpreter must register before one can be booked."
+      ],
+      "note": ""
+    },
+    "applyText": "Submit the ASL request form",
+    "applyUrl": "https://www.halifax.ca/parks-recreation/programs-activities/inclusion-support-advisory-group/asl-interpretation-request",
+    "source": "https://www.halifax.ca/parks-recreation/programs-activities/inclusion-support-advisory-group/asl-interpretation-request",
+    "detail": {
+      "aboutList": {
+        "lead": "Tell the municipality which program needs interpretation.",
+        "items": [
+          "The form asks for the program name, place and start date.",
+          "You can request an interpreter for yourself or another person."
+        ]
+      },
+      "steps": [
+        "Register for a program run by the municipality.",
+        "Fill in the form with your contact and program information.",
+        "Send the request at least one month before the start date."
+      ],
+      "documents": [],
+      "tips": []
+    }
+  },
+  {
+    "id": "cornwall-pei-everybody-plays",
+    "name": "Everybody Plays (Cornwall, PEI)",
+    "level": "Cornwall, PEI",
+    "category": "Recreation",
+    "amount": "Help with registration, equipment and program costs for children and youth.",
+    "summary": "The town helps families who have trouble paying for recreation, sports and community programs.",
+    "note": "The town page does not list a dollar cap, income cut-off or deadline.",
+    "requires": [
+      "pe",
+      "cornwallPEI",
+      "cornwallPeiEverybodyPlaysRoute"
+    ],
+    "eligibility": {
+      "mode": "all",
+      "items": [
+        "The request is for a child or youth who faces a financial barrier to taking part."
+      ],
+      "note": ""
+    },
+    "applyText": "Call the town about Everybody Plays",
+    "applyUrl": "https://cornwallpe.ca/residents/financial-support/",
+    "source": "https://cornwallpe.ca/residents/financial-support/",
+    "detail": {
+      "aboutList": {
+        "lead": "The initiative helps children and youth take part.",
+        "items": [
+          "The town lists registration fees and equipment as examples of costs it can help with.",
+          "Families can call the town about the help available."
+        ]
+      },
+      "steps": [
+        "Decide which program or cost you need help with.",
+        "Call the town and ask how to request help through Everybody Plays."
+      ],
+      "documents": [],
+      "tips": [],
+      "phone": "902-894-3696"
+    }
+  },
+  {
+    "id": "st-johns-adaptive-equipment",
+    "name": "Adaptive Equipment Lending Program (St. John's)",
+    "level": "St. John's",
+    "category": "Recreation",
+    "amount": "Free loans of adaptive recreation gear, when gear is available.",
+    "summary": "Borrow gear such as an all-terrain wheelchair, a handcycle or an ice sledge.",
+    "note": "Reserve at least one week ahead. The city page says loans last up to two weeks, but the agreement says up to one week. Ask staff before you book.",
+    "requires": [
+      "nl",
+      "stJohnS",
+      "stJohnsAdaptiveEquipmentRoute"
+    ],
+    "eligibility": {
+      "mode": "all",
+      "items": [
+        "The adaptive gear helps with a mobility-related disability.",
+        "Reserve gear at least one week ahead and ask staff about the required orientation."
+      ],
+      "note": ""
+    },
+    "applyText": "Reserve gear",
+    "applyUrl": "https://www.stjohns.ca/recreation-culture/accessible-inclusive-recreation/adaptive-equipment-lending-program/",
+    "source": "https://www.stjohns.ca/recreation-culture/accessible-inclusive-recreation/adaptive-equipment-lending-program/",
+    "detail": {
+      "aboutList": {
+        "lead": "The city lends gear for recreation.",
+        "items": [
+          "The loan agreement calls for an orientation every time you borrow gear.",
+          "Pick up and return gear at Kenmount Terrace Community Centre.",
+          "You may have to pay for repairs beyond normal wear."
+        ]
+      },
+      "steps": [
+        "Call or email the inclusion team.",
+        "Ask staff when to attend the orientation.",
+        "Send in the loan request form."
+      ],
+      "documents": [
+        "Adaptive Equipment Lending Request",
+        "Copy of government ID for the person who picks up the gear"
+      ],
+      "tips": [],
+      "phone": "709-576-6972"
+    }
+  },
+  {
+    "id": "st-johns-seniors-tax-reduction",
+    "name": "Seniors Tax Reductions (St. John's)",
+    "level": "St. John's",
+    "category": "Tax",
+    "amount": "A reduction in city property tax. The city page does not list the amount.",
+    "summary": "The city offers a tax reduction for some older homeowners who receive a federal income benefit.",
+    "note": "Include a federal letter that confirms the benefit you receive.",
+    "requires": [
+      "nl",
+      "stJohnS",
+      "stJohnsSeniorsTaxReductionRoute"
+    ],
+    "eligibility": {
+      "mode": "all",
+      "items": [
+        "You are a registered owner and live in the home as your main home year-round.",
+        "You receive the GIS at 65 or older, or the Allowance for the Survivor at 60 to 64."
+      ],
+      "note": ""
+    },
+    "applyText": "Open the tax reduction form",
+    "applyUrl": "https://www.stjohns.ca/media/piwpikk3/senior-citizens-tax-reduction.pdf",
+    "source": "https://www.stjohns.ca/resident-services/property-taxes-assessments/seniors-tax-reductions/",
+    "detail": {
+      "aboutList": {
+        "lead": "The city uses your federal benefit to check eligibility.",
+        "items": [
+          "The home must be your main residence.",
+          "The form asks for the tax year or years you are applying for."
+        ]
+      },
+      "steps": [
+        "Ask Service Canada for a letter that confirms your benefit.",
+        "Fill in the city form.",
+        "Attach the letter to your application."
+      ],
+      "documents": [
+        "Federal letter confirming the Guaranteed Income Supplement or Allowance for the Survivor"
+      ],
+      "tips": [],
+      "phone": "709-576-8251"
+    }
+  },
+  {
+    "id": "cbs-accessible-transit",
+    "name": "Accessible Transit Pilot Program (Conception Bay South)",
+    "level": "Conception Bay South",
+    "category": "Transit",
+    "amount": "Free door-to-door rides within town limits, with one companion at no extra cost.",
+    "summary": "The town partners with Jiffy Cabs to help residents who have trouble using regular transportation.",
+    "note": "You pay $2.40 per km for the part outside town. Rides depend on availability. Approval lasts up to one year. The town may ask for a new assessment.",
+    "requires": [
+      "nl",
+      "conceptionBaySouth",
+      "cbsAccessibleTransitRoute"
+    ],
+    "eligibility": {
+      "mode": "all",
+      "items": [
+        "You live within Conception Bay South town limits.",
+        "A physical, cognitive, sensory or visual limitation affects your use of regular transportation.",
+        "You complete the town application and a functional assessment with Central Rehab."
+      ],
+      "note": ""
+    },
+    "applyText": "Open the application and assessment form",
+    "applyUrl": "https://www.conceptionbaysouth.ca/recreation/programs/accessible-transit-program/",
+    "source": "https://www.conceptionbaysouth.ca/recreation/programs/accessible-transit-program/",
+    "detail": {
+      "aboutList": {
+        "lead": "The town makes the admission decision.",
+        "items": [
+          "A diagnosis alone does not determine admission.",
+          "Approved riders must show their program card on each trip."
+        ]
+      },
+      "steps": [
+        "Fill in the application and consent form.",
+        "Contact Central Rehab to book an assessment.",
+        "After approval, use the booking instructions from the town."
+      ],
+      "documents": [
+        "Accessible Transit Program application",
+        "Privacy and information sharing consent",
+        "Functional assessment",
+        "Newfoundland and Labrador health card (MCP) number and expiry date",
+        "Name and phone number of an emergency contact"
+      ],
+      "tips": [],
+      "phone": "709-834-6500 ext. 601"
+    }
+  },
+  {
+    "id": "mount-pearl-pearl-recreation-aid",
+    "name": "P.E.A.R.L Program (Mount Pearl)",
+    "level": "Mount Pearl",
+    "category": "Recreation",
+    "amount": "Help paying for one city recreation activity per person per season.",
+    "summary": "The city helps residents of all ages who have trouble paying full program fees.",
+    "note": "Apply by April 15 for summer, July 15 for fall or November 15 for winter and spring. Your reference cannot be a relative.",
+    "requires": [
+      "nl",
+      "mountPearl",
+      "mountPearlPearlRecreationAidRoute"
+    ],
+    "eligibility": {
+      "mode": "all",
+      "items": [
+        "You live in Mount Pearl.",
+        "Your finances make it hard to pay the full fee.",
+        "You have a reference from a community leader who is not a relative."
+      ],
+      "note": ""
+    },
+    "applyText": "Download the P.E.A.R.L form",
+    "applyUrl": "https://www.mountpearl.ca/media/file/application-pearl-program",
+    "source": "https://www.mountpearl.ca/programs-recreation/recreation-programs/program-financial-aid",
+    "detail": {
+      "aboutList": {
+        "lead": "The program is open to all ages.",
+        "items": [
+          "It helps with fees for city-run programs.",
+          "A reference can come from a coach, teacher or social worker."
+        ]
+      },
+      "steps": [
+        "Choose a city recreation activity.",
+        "Ask a community leader for a reference.",
+        "Fill out the P.E.A.R.L application and have an adult sign it.",
+        "Send the form to the P.E.A.R.L. Program at 3 Centennial Street, Mount Pearl, NL A1N 1G4."
+      ],
+      "documents": [
+        "P.E.A.R.L Program application",
+        "Reference from a community leader"
+      ],
+      "tips": [],
+      "phone": "709-748-1000, ext. 1213"
+    }
+  },
+  {
+    "id": "st-johns-recreation-support",
+    "name": "Recreation Support Services (St. John's)",
+    "level": "St. John's",
+    "category": "Recreation",
+    "amount": "Adaptations, staff help or one-to-one support in city recreation programs.",
+    "summary": "City staff decide the type of help based on the person’s needs and level of independence.",
+    "note": "Apply by Feb. 1 for spring, Mar. 1 for after school, Mar. 17 for summer, July 17 for fall or Nov. 17 for winter. Weekend and holiday dates move to the next business day.",
+    "requires": [
+      "nl",
+      "stJohnS",
+      "stJohnsRecreationSupportRoute"
+    ],
+    "eligibility": {
+      "mode": "all",
+      "items": [
+        "You need support to take part in a city recreation program.",
+        "Apply if you need one-to-one city staff or will bring your own support or respite worker."
+      ],
+      "note": ""
+    },
+    "applyText": "Complete the support application",
+    "applyUrl": "https://www.stjohns.ca/recreation-culture/accessible-inclusive-recreation/recreation-support-services/",
+    "source": "https://www.stjohns.ca/recreation-culture/accessible-inclusive-recreation/recreation-support-services/",
+    "detail": {
+      "aboutList": {
+        "lead": "Support depends on available staff and resources.",
+        "items": [
+          "A spot in the queue does not promise one-to-one staff or your choice of weeks.",
+          "Staff review the application, references and the intake meeting to decide what support to offer."
+        ]
+      },
+      "steps": [
+        "Fill in the Recreation Support Services application.",
+        "Send it by the deadline for your program.",
+        "Follow staff instructions for the queue and intake meeting.",
+        "Wait for Inclusion Services to tell you when you can register for recreation."
+      ],
+      "documents": [
+        "Recreation Support Services Application",
+        "At least one professional reference",
+        "Respite Support Worker Agreement if you bring a support or respite worker"
+      ],
+      "tips": [],
+      "phone": "709-576-6972"
+    }
+  },
+  {
+    "id": "whitehorse-handy-bus",
+    "name": "Handy Bus paratransit (Whitehorse)",
+    "level": "Whitehorse",
+    "category": "Transit",
+    "amount": "$3.50 a ride, $14 for 10 tickets, $39 a month",
+    "summary": "Door-to-door rides in Whitehorse for people whose condition stops them using the regular bus.",
+    "note": "Reapply when your approval ends. The Handy Bus policy counts a cancellation after 4 p.m. the day before as late. Confirm hours and fares before booking.",
+    "requires": [
+      "yt",
+      "whitehorse",
+      "transitBarrier",
+      "transitServiceApproval"
+    ],
+    "eligibility": {
+      "mode": "all",
+      "items": [
+        "A permanent or temporary physical, mental or medical condition stops you using regular transit."
+      ],
+      "note": "A health professional must fill out part of the form."
+    },
+    "applyText": "Apply for the Handy Bus",
+    "applyUrl": "https://www.whitehorse.ca/living-in-whitehorse/transit/special-services/",
+    "source": "https://www.whitehorse.ca/living-in-whitehorse/transit/special-services/",
+    "detail": {
+      "aboutList": {
+        "lead": "How the service works:",
+        "items": [
+          "It runs seven days a week.",
+          "Weekdays it runs 6:35 a.m. to 10 p.m.",
+          "Weekends it runs 7 a.m. to 7 p.m.",
+          "Visitors with proof from another place can also ride."
+        ]
+      },
+      "steps": [
+        "Read the Handy Bus Policy and get the form online, at City Hall or at the Transit office.",
+        "Ask a medical provider to fill out their part.",
+        "Ask your provider to send the medical form, or submit it in their sealed envelope.",
+        "The City aims to tell you within 15 business days."
+      ],
+      "documents": [
+        "Handy Bus application form",
+        "The part filled out by your medical provider"
+      ],
+      "tips": [],
+      "phone": "867-668-8394"
+    }
+  },
+  {
+    "id": "whitehorse-games-centre-disability",
+    "name": "Canada Games Centre disabled person rate (Whitehorse)",
+    "level": "Whitehorse",
+    "category": "Recreation",
+    "amount": "$4.63 a visit or $309.52 a year, before GST",
+    "summary": "Lower admission and membership prices at the Canada Games Centre for people with a permanent disability.",
+    "note": "The doctor's note must say the disability is permanent and name the type. Notes without that are not accepted.",
+    "requires": [
+      "yt",
+      "whitehorse",
+      "whitehorseGamesCentreDisabilityRoute"
+    ],
+    "eligibility": {
+      "mode": "all",
+      "items": [
+        "You have a permanent physical or cognitive disability.",
+        "You have a doctor's note that says so."
+      ],
+      "note": ""
+    },
+    "applyText": "See membership prices",
+    "applyUrl": "https://www.whitehorse.ca/living-in-whitehorse/parks-recreation/facilities/canada-games-centre/membership/",
+    "source": "https://www.whitehorse.ca/living-in-whitehorse/parks-recreation/facilities/canada-games-centre/membership/",
+    "detail": {
+      "aboutList": {
+        "lead": "The disabled person rate covers:",
+        "items": [
+          "One visit costs $4.63, and 10 visits cost $41.57.",
+          "30 days costs $32.33, and 6 months costs $170.95.",
+          "A year costs $309.52."
+        ]
+      },
+      "steps": [
+        "Download the letter for your doctor from the membership page.",
+        "Ask your doctor to fill it out.",
+        "Show it at the Canada Games Centre when you buy."
+      ],
+      "documents": [
+        "Doctor's note with your name, the type of disability, and that it is permanent"
+      ],
+      "tips": [
+        "The note is needed only once.",
+        "Bring your own harness to use the ceiling lift in the change room."
+      ]
+    }
+  },
+  {
+    "id": "whitehorse-accessible-parking",
+    "name": "Accessible Parking Permit (Whitehorse)",
+    "level": "Whitehorse",
+    "category": "Parking",
+    "amount": "Permit to use accessible parking spots; $35 fee",
+    "summary": "A permit to park in accessible spots, for people who cannot walk far or who have very low vision.",
+    "note": "Give the City the form within 90 days of your health professional signing it, or you need a new one.",
+    "requires": [
+      "yt",
+      "whitehorse",
+      "whitehorseAccessibleParkingRoute"
+    ],
+    "eligibility": {
+      "mode": "any",
+      "items": [
+        "You cannot walk 50 metres without help from a person, a device or a wheelchair.",
+        "An arthritic, neurological, musculoskeletal or orthopedic condition severely limits walking 50 metres.",
+        "Your better eye sees 20/200 or worse, or your field of vision is 20 degrees or less."
+      ],
+      "note": ""
+    },
+    "applyText": "See how to apply",
+    "applyUrl": "https://www.whitehorse.ca/living-in-whitehorse/parking/accessible-parking-permit/",
+    "source": "https://www.whitehorse.ca/living-in-whitehorse/parking/accessible-parking-permit/",
+    "detail": {
+      "aboutList": {
+        "lead": "What to know:",
+        "items": [
+          "The fee is $35.",
+          "A regulated health professional fills out the form.",
+          "You take the form to City Hall."
+        ]
+      },
+      "steps": [
+        "Get the Application for Accessible Parking Permit.",
+        "Ask a regulated health professional to complete it.",
+        "Take it to City Hall, 2121 Second Avenue, within 90 days."
+      ],
+      "documents": [
+        "Completed Application for Accessible Parking Permit"
+      ],
+      "tips": [],
+      "phone": "867-667-6401"
+    }
+  },
+  {
+    "id": "yellowknife-ykflex",
+    "name": "YKFlex accessible transit (Yellowknife)",
+    "level": "Yellowknife",
+    "category": "Transit",
+    "amount": "Door-to-door rides; one required attendant rides free",
+    "summary": "Door-to-door rides for people who cannot safely use regular Yellowknife buses. It used to be called YATS.",
+    "note": "No service on Sundays or holidays. Book and cancel by 3 p.m. the day before. Reapply every 5 years for permanent status or yearly for seasonal status.",
+    "requires": [
+      "nt",
+      "yellowknife",
+      "yellowknifeYkflexRoute"
+    ],
+    "eligibility": {
+      "mode": "all",
+      "items": [
+        "You live in Yellowknife.",
+        "A temporary or permanent physical or functional disability stops you using regular buses safely."
+      ],
+      "note": "A health care professional must sign the form."
+    },
+    "applyText": "See how to apply",
+    "applyUrl": "https://www.yellowknife.ca/transit/accessible-transit/apply",
+    "source": "https://www.yellowknife.ca/transit/specialized-transit",
+    "detail": {
+      "aboutList": {
+        "lead": "About the service:",
+        "items": [
+          "It runs Monday to Saturday, 6:40 a.m. to 7:10 p.m.",
+          "You can book up to 7 days ahead.",
+          "A required attendant rides free, and guests pay the regular fare."
+        ]
+      },
+      "steps": [
+        "Download the form or ask your health care provider for a paper copy.",
+        "Have a health care professional sign it.",
+        "Return it to the NWT Disabilities Council.",
+        "Once approved, call 867-873-8901 to book."
+      ],
+      "documents": [
+        "YKFlex application form, signed by a health care professional"
+      ],
+      "tips": [
+        "List any required attendant on the form because you cannot ride without them.",
+        "For help with the form, call the NWT Disabilities Council at 867-873-8230.",
+        "Report any change in your ability, address or phone number.",
+        "Your attendant cannot be a registered YKFlex rider, and you must tell staff when you book.",
+        "Cancelling within two hours counts as a no-show."
+      ],
+      "phone": "867-873-8901"
+    }
+  },
+  {
+    "id": "yellowknife-disability-fare",
+    "name": "YKTransit discounted fare (Yellowknife)",
+    "level": "Yellowknife",
+    "category": "Transit",
+    "amount": "$50 a month instead of $75; 10 rides for $12",
+    "summary": "Yellowknife lists lower pass prices for people with disabilities, registered YKFlex riders, students and seniors.",
+    "note": "Cash fare is $2. Up to 4 children age 12 or under ride free with a fare-paying parent or guardian. The City does not list proof for the discount.",
+    "requires": [
+      "nt",
+      "yellowknife",
+      "yellowknifeDisabilityFareRoute"
+    ],
+    "eligibility": {
+      "mode": "any",
+      "items": [
+        "You have a disability.",
+        "You are a registered YATS or YKFlex user.",
+        "You are a student.",
+        "You are 60 or older."
+      ],
+      "note": ""
+    },
+    "applyText": "See transit fares",
+    "applyUrl": "https://www.yellowknife.ca/transit/fares",
+    "source": "https://www.yellowknife.ca/transit/fares",
+    "detail": {
+      "aboutList": {
+        "lead": "Discounted prices:",
+        "items": [
+          "A 10 ride pass is $12 instead of $18.",
+          "A 31 day pass is $50 instead of $75.",
+          "A yearly pass is $500 instead of $750."
+        ]
+      },
+      "steps": [
+        "Ask City Hall what proof to bring.",
+        "Check the City’s list of stores and City facilities that sell 31-day and 10-ride passes.",
+        "Buy a yearly pass or single-ride ticket at City Hall."
+      ],
+      "documents": [],
+      "tips": [
+        "If your income is low, check whether Access for All could cover your fare."
+      ],
+      "phone": "867-920-5600"
+    }
+  },
+  {
+    "id": "yellowknife-access-for-all",
+    "name": "Access for All (Yellowknife)",
+    "level": "Yellowknife",
+    "category": "Recreation",
+    "amount": "Free transit and recreation passes for three years",
+    "summary": "Free bus travel and drop-in recreation in Yellowknife for people and families with a low income.",
+    "note": "Registered programs and climbing gear are not included. A lost pass costs $5 to replace. Allow 2 weeks. Reapply after 36 months.",
+    "requires": [
+      "nt",
+      "yellowknife",
+      "yellowknifeAccessForAllRoute"
+    ],
+    "eligibility": {
+      "mode": "all",
+      "items": [
+        "You live in Yellowknife.",
+        "Your household meets the net income limit, or you get NWT Income Assistance."
+      ],
+      "note": "Limits by household size: $37,750 for 1, $64,500 for 2, $73,000 for 3, $86,000 for 4, and $91,000 for 5 or more."
+    },
+    "applyText": "Read about Access for All",
+    "applyUrl": "https://www.yellowknife.ca/admission-and-passes/access-for-all",
+    "source": "https://www.yellowknife.ca/admission-and-passes/access-for-all",
+    "detail": {
+      "aboutList": {
+        "lead": "What is included:",
+        "items": [
+          "A transit pass for YKTransit, and for YKFlex where it applies.",
+          "Public and family activities at the Aquatic Centre, Multiplex and Fieldhouse.",
+          "All drop-in activities."
+        ]
+      },
+      "steps": [
+        "Fill out the application form.",
+        "Add proof of income for everyone over 18 in the home.",
+        "Take it to City Hall, or email it to the address on the page."
+      ],
+      "documents": [
+        "Notice of Assessment for each person over 18, or an Income Assistance Financial Case Report"
+      ],
+      "tips": [
+        "If your money situation changes after a refusal, you can apply again right away.",
+        "Use your home address, not a PO box.",
+        "The page says net income, but the form lists line 15000, so ask the City which figure to use."
+      ],
+      "phone": "867-920-5686"
+    }
+  },
+  {
+    "id": "yellowknife-disability-tax-relief",
+    "name": "Senior and Disabled Tax Relief (Yellowknife)",
+    "level": "Yellowknife",
+    "category": "Tax",
+    "amount": "50% off property taxes, up to $1,000 under the City bylaw",
+    "summary": "Lower property taxes for Yellowknife homeowners who are 65 or older, or who have a disability.",
+    "note": "It does not cover past years. Another City page says up to $2,000 for seniors, so ask the City for your amount.",
+    "requires": [
+      "nt",
+      "yellowknife",
+      "yellowknifeDisabilityTaxReliefRoute"
+    ],
+    "eligibility": {
+      "mode": "all",
+      "items": [
+        "You own the home and usually live in it.",
+        "You are 65 or older, or you have a disability the bylaw accepts.",
+        "Any other owners are also seniors, disabled, or your dependants."
+      ],
+      "note": "Ask the City which proof applies, because the bylaw and form list different ways to prove disability."
+    },
+    "applyText": "Get the tax relief form",
+    "applyUrl": "https://www.yellowknife.ca/seniors-and-disabled-tax-relief-form",
+    "source": "https://www.yellowknife.ca/property-assessment-and-taxes/senior-and-disabled-tax-relief",
+    "detail": {
+      "aboutList": {
+        "lead": "What to know:",
+        "items": [
+          "It is for a mobile home, or a single family home and its land.",
+          "The City form also asks condo owners for proof that they live there.",
+          "You renew only if another owner is not a senior or disabled."
+        ]
+      },
+      "steps": [
+        "Fill out the Senior and Disabled Tax Relief Form.",
+        "Add photo ID for all owners and the other proof that applies to your case.",
+        "Take it to City Hall, mail it, or email Taxation@yellowknife.ca."
+      ],
+      "documents": [
+        "Photo ID for all owners",
+        "Proof of disability, such as a CPP Disability letter",
+        "Notice of Assessment for all owners, if one is not a senior or disabled",
+        "Proof of your address if you own a condo"
+      ],
+      "tips": [
+        "The bylaw lists at least 25% partial disability for workers’ compensation or 50% for wartime pensions.",
+        "The bylaw also lists CPP Disability or a medical certificate the territorial minister accepts."
+      ]
+    }
+  },
+  {
+    "id": "iqaluit-attendant-free",
+    "name": "Free attendant admission (Iqaluit recreation)",
+    "level": "Iqaluit",
+    "category": "Recreation",
+    "amount": "Free entry for an attendant at public skating and the indoor skate park",
+    "summary": "An attendant who comes with a person with a disability gets in free at Iqaluit public skating and the indoor skate park.",
+    "note": "The bylaw lists this for public skating and the skate park only. It does not list it for the Aquatic Centre.",
+    "requires": [
+      "nu",
+      "iqaluit",
+      "iqaluitAttendantFreeRoute"
+    ],
+    "eligibility": {
+      "mode": "all",
+      "items": [
+        "You have a disability and an attendant comes with you."
+      ],
+      "note": "The bylaw does not say what proof is needed."
+    },
+    "applyText": "Contact Iqaluit recreation",
+    "applyUrl": "https://iqaluit.ca/residents/recreation",
+    "source": "https://iqaluit.ca/sites/default/files/by-law_no._1034_amendment_to_consolidated_fees_and_charges_by-law_no._813_eng.pdf",
+    "detail": {
+      "aboutList": {
+        "lead": "What the 2026 fee bylaw says:",
+        "items": [
+          "Attendants skate free at public skating.",
+          "Attendants get into the indoor skate park free.",
+          "Adult skating is $5, and youth 18 and under skate free."
+        ]
+      },
+      "steps": [
+        "Call Recreation to ask if you need proof.",
+        "Tell staff at the door that your attendant is with you."
+      ],
+      "documents": [],
+      "tips": [
+        "Ask the Aquatic Centre what it charges an attendant."
+      ],
+      "phone": "867-975-8545"
+    }
+  },
+  {
+    "id": "iqaluit-accessible-addition-fees",
+    "name": "Lower fees for accessible building work (Iqaluit)",
+    "level": "Iqaluit",
+    "category": "Home",
+    "amount": "50% off City application fees for a ramp or other accessible addition",
+    "summary": "The City cuts its application fees when you add a ramp, a larger porch or accessible parking, or build an accessible home.",
+    "note": "This lowers City application fees only. It does not pay for the building work.",
+    "requires": [
+      "nu",
+      "iqaluit",
+      "iqaluitAccessibleAdditionFeesRoute"
+    ],
+    "eligibility": {
+      "mode": "any",
+      "items": [
+        "You are adding something accessible, such as a ramp, a bigger porch or deck, or accessible parking.",
+        "You are building one or more accessible homes."
+      ],
+      "note": ""
+    },
+    "applyText": "Read the fee bylaw",
+    "applyUrl": "https://iqaluit.ca/content/law-no-1034-amendment-consolidated-fees-and-charges-law-no-813",
+    "source": "https://iqaluit.ca/sites/default/files/by-law_no._1034_amendment_to_consolidated_fees_and_charges_by-law_no._813_eng.pdf",
+    "detail": {
+      "aboutList": {
+        "lead": "How much fees drop:",
+        "items": [
+          "An accessible addition gets 50% off all application fees.",
+          "Accessible homes get 10% off for each unit, up to 50%."
+        ]
+      },
+      "steps": [
+        "Ask the City which application your project needs.",
+        "Tell them the work is for accessibility before you pay."
+      ],
+      "documents": [],
+      "tips": [],
+      "phone": "867-979-5600"
+    }
+  },
+  {
+    "id": "iqaluit-fee-reduction",
+    "name": "Reduction of Fees and Charges for hardship (Iqaluit)",
+    "level": "Iqaluit",
+    "category": "Daily living supports",
+    "amount": "A lower City fee or charge; a committee decides",
+    "summary": "You can ask the City of Iqaluit to lower a City fee or charge if paying it would cause financial hardship.",
+    "note": "The form is from 2019. Call the City first to make sure you have the current one.",
+    "requires": [
+      "nu",
+      "iqaluit",
+      "iqaluitFeeReductionRoute"
+    ],
+    "eligibility": {
+      "mode": "all",
+      "items": [
+        "You have a City invoice you cannot afford.",
+        "You can prove financial hardship."
+      ],
+      "note": "A three-person committee decides and can ask for more papers."
+    },
+    "applyText": "Get the application",
+    "applyUrl": "https://iqaluit.ca/content/application-reduction-fees-and-charges",
+    "source": "https://iqaluit.ca/sites/default/files/consolidated_fees_charges_by-law_813.pdf",
+    "detail": {
+      "aboutList": {
+        "lead": "What to know:",
+        "items": [
+          "It covers fees and charges listed in Schedule A of the City’s fee bylaw.",
+          "The form asks how much you owe and how much you can pay."
+        ]
+      },
+      "steps": [
+        "Call the City to ask for the current form.",
+        "Fill in all fields, including what you owe, what you can pay and why.",
+        "Attach the invoice and proof of income."
+      ],
+      "documents": [
+        "Copy of the invoice",
+        "Proof of income, such as a letter from your employer or Income Support"
+      ],
+      "tips": [],
+      "phone": "867-979-5600"
+    }
+  },
+  {
+    "id": "leduc-lats",
+    "name": "Leduc Assisted Transportation Service (LATS)",
+    "level": "Leduc",
+    "category": "Transit",
+    "amount": "$2 a ride",
+    "summary": "Door-to-door rides in Leduc, with help from the driver, for people with disabilities and people 65 or older.",
+    "note": "You must register before you can book. Each case is reviewed on its own.",
+    "requires": [
+      "ab",
+      "leduc",
+      "leducLatsRoute"
+    ],
+    "eligibility": {
+      "mode": "any",
+      "items": [
+        "You are 18 or older with a cognitive or physical disability.",
+        "You are 65 or older."
+      ],
+      "note": "You must live in the City of Leduc, and a temporary disability may also count."
+    },
+    "applyText": "Read about LATS",
+    "applyUrl": "https://www.leduc.ca/residents/leduc-transit/assisted-services",
+    "source": "https://www.leduc.ca/residents/leduc-transit/assisted-services",
+    "detail": {
+      "aboutList": {
+        "lead": "How the service works:",
+        "items": [
+          "You can book up to 10 days ahead.",
+          "You can book by app, online or by phone.",
+          "Hours change by day, and it runs on weekends."
+        ]
+      },
+      "steps": [
+        "Get the LATS application form.",
+        "Fill out Part A. Ask a health care practitioner to fill out Part B.",
+        "Take it to the Civic Centre, or email it to transit@leduc.ca.",
+        "Once registered, call 780-986-7433 to book."
+      ],
+      "documents": [
+        "LATS application form, Parts A and B"
+      ],
+      "tips": [
+        "If you need help with the form, call 780-980-8444."
+      ],
+      "phone": "780-980-8444"
+    }
+  },
+  {
+    "id": "leduc-cnib-free-transit",
+    "name": "Free Leduc Transit rides for CNIB cardholders",
+    "level": "Leduc",
+    "category": "Transit",
+    "amount": "Free rides on Leduc Transit buses",
+    "summary": "People with a CNIB card ride free on Leduc Transit buses.",
+    "note": "The fare page lists this for On-Demand, Route 1 and Route 10. It does not list it for LATS.",
+    "requires": [
+      "ab",
+      "leduc",
+      "leducCnibFreeTransitRoute"
+    ],
+    "eligibility": {
+      "mode": "all",
+      "items": [
+        "You have a CNIB card."
+      ],
+      "note": ""
+    },
+    "applyText": "See transit fares",
+    "applyUrl": "https://www.leduc.ca/residents/leduc-transit/transit-fees",
+    "source": "https://www.leduc.ca/residents/leduc-transit/transit-fees",
+    "detail": {
+      "aboutList": {
+        "lead": "It covers:",
+        "items": [
+          "On-Demand Transit in Leduc and Nisku.",
+          "Route 1.",
+          "Route 10."
+        ]
+      },
+      "steps": [
+        "Show your CNIB card when you ride."
+      ],
+      "documents": [
+        "CNIB card"
+      ],
+      "tips": [],
+      "phone": "780-980-7122"
+    }
+  },
+  {
+    "id": "coaldale-handi-ride",
+    "name": "Coaldale & District Handi-Ride",
+    "level": "Coaldale",
+    "category": "Transit",
+    "amount": "$5 one way in Coaldale; 5 round trips for $25",
+    "summary": "Rides you book ahead for people with mobility challenges in Coaldale, with trips to Lethbridge too.",
+    "note": "The lower round-trip price in Coaldale is a pilot, so it can change. Rides depend on space.",
+    "requires": [
+      "ab",
+      "coaldale",
+      "transitBarrier",
+      "transitServiceApproval"
+    ],
+    "eligibility": {
+      "mode": "all",
+      "items": [
+        "You have trouble getting around because of a mobility challenge."
+      ],
+      "note": "The website does not list other rules, so ask when you call."
+    },
+    "applyText": "See rates and hours",
+    "applyUrl": "https://www.coaldaletransit.ca/",
+    "source": "https://www.coaldaletransit.ca/",
+    "detail": {
+      "aboutList": {
+        "lead": "What to know:",
+        "items": [
+          "Trips to or from Lethbridge cost $20 to $25 one way.",
+          "Weekday hours are 8 a.m. to 4 p.m.",
+          "Ask about evenings, weekends and holidays."
+        ]
+      },
+      "steps": [
+        "Call 403-360-5917 at least 24 hours ahead.",
+        "For many trips in town, ask for the Handi-Punch Pass at Pharmasave Coaldale."
+      ],
+      "documents": [],
+      "tips": [
+        "A Handi-Punch Pass is good for at least 6 months."
+      ],
+      "phone": "403-360-5917"
+    }
+  },
+  {
+    "id": "coaldale-fee-assistance",
+    "name": "Fee Assistance Program (Coaldale)",
+    "level": "Coaldale",
+    "category": "Recreation",
+    "amount": "50% off memberships at the Shift Community Recreation Centre",
+    "summary": "Half-price recreation centre memberships for Coaldale and Lethbridge County residents with a low income.",
+    "note": "It does not cover drop-in visits or Twisted Steel Fitness memberships. City of Lethbridge residents cannot use it.",
+    "requires": [
+      "ab",
+      "coaldale",
+      "coaldaleFeeAssistanceRoute"
+    ],
+    "eligibility": {
+      "mode": "all",
+      "items": [
+        "You live in Coaldale or Lethbridge County.",
+        "Your household income is under the limit for your family size."
+      ],
+      "note": "Limits: $40,000 for 1 person, $55,000 for 2, $60,000 for 3, $65,000 for 4, and $70,000 for 5 or more."
+    },
+    "applyText": "Read about Fee Assistance",
+    "applyUrl": "https://www.coaldale.ca/recreation-centre",
+    "source": "https://www.coaldale.ca/recreation-centre",
+    "detail": {
+      "aboutList": {
+        "lead": "What to know:",
+        "items": [
+          "It covers individual and family memberships.",
+          "There is no set deadline."
+        ]
+      },
+      "steps": [
+        "Fill out the form.",
+        "Call or text 403-795-4627 to book an appointment.",
+        "Bring your papers to the appointment.",
+        "Take your approval letter to the recreation centre."
+      ],
+      "documents": [
+        "Photo ID",
+        "Proof of address from the last 60 days",
+        "Proof of income, such as a Notice of Assessment or Alberta Health Benefits Card"
+      ],
+      "tips": [],
+      "phone": "403-795-4627"
+    }
+  },
+  {
+    "id": "coaldale-snow-angels",
+    "name": "Snow Angels Program (Coaldale)",
+    "level": "Coaldale",
+    "category": "Home",
+    "amount": "Free snow shovelling by volunteers, if one is available",
+    "summary": "Volunteers may shovel your sidewalk and driveway if a condition or disability stops you doing it.",
+    "note": "A sign does not promise that someone will come. You must still have your walks cleared within 48 hours of snowfall.",
+    "requires": [
+      "ab",
+      "coaldale",
+      "coaldaleSnowAngelsRoute"
+    ],
+    "eligibility": {
+      "mode": "all",
+      "items": [
+        "You live at the property.",
+        "A condition or disability stops you clearing snow.",
+        "No able-bodied person in your home can help."
+      ],
+      "note": ""
+    },
+    "applyText": "Read about Snow Angels",
+    "applyUrl": "https://www.coaldale.ca/snow-angels-program",
+    "source": "https://www.coaldale.ca/snow-angels-program",
+    "detail": {
+      "aboutList": {
+        "lead": "How it works:",
+        "items": [
+          "Signs are up from November to mid-April.",
+          "Volunteers clear the sidewalk, driveway and path to the front door."
+        ]
+      },
+      "steps": [
+        "Call FCSS at 403-795-4627 and ask for the form.",
+        "Once approved, FCSS puts a sign at your home.",
+        "Leave a shovel where volunteers can find it."
+      ],
+      "documents": [],
+      "tips": [],
+      "phone": "403-795-4627"
+    }
+  },
+  {
+    "id": "kelowna-access-pass",
+    "name": "Recreation Access Pass (Kelowna)",
+    "level": "Kelowna",
+    "category": "Recreation",
+    "amount": "$136.94 to $175.54 a year, or $81.00 to $106.92 for six months",
+    "summary": "A lower-cost recreation pass for people with a permanent physical or cognitive disability.",
+    "note": "The Community Recreation Coordinator must approve you before you buy. The Program pass runs January to December.",
+    "requires": [
+      "bc",
+      "kelowna",
+      "kelownaAccessPassRoute"
+    ],
+    "eligibility": {
+      "mode": "all",
+      "items": [
+        "You have a permanent cognitive or physical disability.",
+        "You have papers that confirm it is permanent."
+      ],
+      "note": ""
+    },
+    "applyText": "Read about the Access Pass",
+    "applyUrl": "https://www.kelowna.ca/parks-recreation/recreation-sport/recreation-programs-registration/adaptive-programs",
+    "source": "https://www.kelowna.ca/parks-recreation/recreation-sport/recreation-programs-registration/adaptive-programs",
+    "detail": {
+      "aboutList": {
+        "lead": "There are three passes:",
+        "items": [
+          "Facility: public swims and the fitness centre, $136.94 a year.",
+          "Program: adaptive programs each season, $136.94 a year.",
+          "Combination: both, plus half off aquatic fitness and some land fitness programs."
+        ]
+      },
+      "steps": [
+        "Get a letter from a medical professional or a disability agency, or a government paper.",
+        "Send it in, or take it to Parkinson Recreation Centre.",
+        "Wait for approval, then buy the pass."
+      ],
+      "documents": [
+        "Letter or government paper that confirms a permanent disability"
+      ],
+      "tips": [
+        "If your income is low, ask about the Financial Assistance Program too."
+      ],
+      "phone": "250-469-8800"
+    }
+  },
+  {
+    "id": "ottawa-tax-deferral",
+    "name": "Property Tax Deferral Programs (Ottawa)",
+    "level": "Ottawa",
+    "category": "Tax",
+    "amount": "Put off all or part of your property tax; it is a loan at 5% interest",
+    "summary": "Ottawa homeowners with a low income and a disability, or who are older, can put off paying property tax.",
+    "note": "You pay it back with interest when you sell, move the title or stop meeting the rules. Application and legal fees are added to your tax account.",
+    "requires": [
+      "on",
+      "ottawa",
+      "ottawaTaxDeferralRoute"
+    ],
+    "eligibility": {
+      "mode": "all",
+      "items": [
+        "Your household's gross income is $59,397.64 or less (2026).",
+        "Your home is assessed at $498,000 or less (2026) and is your main home.",
+        "You have owned it for at least one year.",
+        "You get disability benefits, or you meet an age rule."
+      ],
+      "note": "Age rules are 65 or older, 60 to 64 with the Allowance, or 55 or older with a pension."
+    },
+    "applyText": "Read about the full deferral",
+    "applyUrl": "https://ottawa.ca/en/living-ottawa/taxes/property-taxes/tax-adjustments-rebates-and-deferrals/full-property-tax-deferral-program",
+    "source": "https://ottawa.ca/en/living-ottawa/taxes/property-taxes/tax-adjustments-rebates-and-deferrals/full-property-tax-deferral-program",
+    "detail": {
+      "aboutList": {
+        "lead": "What to know:",
+        "items": [
+          "You can ask for a full or partial deferral.",
+          "Taxes owing can be at most 20% of the home's assessed value.",
+          "There can be no Crown or CRA liens on you or the home.",
+          "All owners who are not spouses must meet the rules."
+        ]
+      },
+      "steps": [
+        "Apply online, by mail, or by email at taxdeferralprogram@ottawa.ca.",
+        "Apply by December 31 of the tax year.",
+        "Renew every year by September 30."
+      ],
+      "documents": [
+        "Notice of Assessment for last year",
+        "Government ID that shows your age, for new applicants",
+        "T4A or T5007 slip, if you get disability benefits"
+      ],
+      "tips": [
+        "Ottawa also lets the same groups put off water bills."
+      ],
+      "phone": "613-580-2444"
+    }
+  },
+  {
+    "id": "london-income-transit-pass",
+    "name": "Income Related Transit Pass (London)",
+    "level": "London",
+    "category": "Transit",
+    "amount": "$72 a month instead of $112",
+    "summary": "A cheaper monthly bus pass for London adults with a low income.",
+    "note": "You cannot reload this pass online. Reload it at a London Transit or City location.",
+    "requires": [
+      "on",
+      "london",
+      "londonIncomeTransitPassRoute"
+    ],
+    "eligibility": {
+      "mode": "all",
+      "items": [
+        "You live in London.",
+        "You are 18 or older.",
+        "Your income is under the limit for your household size."
+      ],
+      "note": "City limits are $25,909 for 1 person, $31,533 for 2, $39,265 for 3 and $48,986 for 4."
+    },
+    "applyText": "Read how to apply",
+    "applyUrl": "https://london.ca/living-london/community-services/social-services-supports/income-related-transit-pass-program",
+    "source": "https://london.ca/living-london/community-services/social-services-supports/income-related-transit-pass-program",
+    "detail": {
+      "aboutList": {
+        "lead": "What to know:",
+        "items": [
+          "Low-income seniors can use it too.",
+          "Applying online is fastest.",
+          "Larger households have higher income limits."
+        ]
+      },
+      "steps": [
+        "Apply online, or print the form and drop it at a Social Services office.",
+        "Once approved, buy the pass with photo ID.",
+        "For help with the form, call 519-661-5910."
+      ],
+      "documents": [
+        "Proof of income",
+        "Photo ID for each person in the home",
+        "Proof of address in London"
+      ],
+      "tips": [],
+      "phone": "519-661-5910"
+    }
+  },
+  {
+    "id": "london-play-your-way",
+    "name": "Play Your Way Fund (London)",
+    "level": "London",
+    "category": "Recreation",
+    "amount": "50% or 100% of recreation fees, up to $300 a person a year",
+    "summary": "Helps Londoners with a low income pay for City recreation, swimming, golf, day camp and seniors' programs.",
+    "note": "It does not renew by itself. Apply again every year.",
+    "requires": [
+      "on",
+      "london",
+      "londonPlayYourWayRoute"
+    ],
+    "eligibility": {
+      "mode": "all",
+      "items": [
+        "You live in London.",
+        "You are 18 or older to apply.",
+        "Your family income is in the City's range."
+      ],
+      "note": "The income limits depend on family size."
+    },
+    "applyText": "Read about the fund",
+    "applyUrl": "https://london.ca/living-london/recreation/play-your-way-fund",
+    "source": "https://london.ca/living-london/recreation/play-your-way-fund",
+    "detail": {
+      "aboutList": {
+        "lead": "What to know:",
+        "items": [
+          "The money is good for 12 months after approval.",
+          "Apply at least a week before registration opens.",
+          "For one person, it pays 100% up to $25,909 of income, or 50% up to $39,002.",
+          "For a family of four, it pays 100% up to $48,986, or 50% up to $73,744."
+        ]
+      },
+      "steps": [
+        "Apply online, or print the form.",
+        "Take or mail the form to a City recreation service desk."
+      ],
+      "documents": [
+        "ID for each family member",
+        "Proof of income",
+        "Proof that you live in London"
+      ],
+      "tips": [
+        "No proof of income? A letter from a social agency or religious group may work."
+      ]
+    }
+  },
+  {
+    "id": "vaughan-recassist",
+    "name": "RecAssist fee assistance (Vaughan)",
+    "level": "Vaughan",
+    "category": "Recreation",
+    "amount": "Lowers the cost of recreation programs and swim lessons",
+    "summary": "Helps Vaughan residents with a low income pay for City recreation programs and swim lessons.",
+    "note": "It is paid for by donations, so money can run out. The page does not say how much it covers.",
+    "requires": [
+      "on",
+      "vaughan",
+      "vaughanRecassistRoute"
+    ],
+    "eligibility": {
+      "mode": "all",
+      "items": [
+        "You live in Vaughan.",
+        "Your total family income is under the Low Income Cut-Offs."
+      ],
+      "note": ""
+    },
+    "applyText": "Read about RecAssist",
+    "applyUrl": "https://www.vaughan.ca/residential/recreation-programs-and-fitness/fee-assistance-programs",
+    "source": "https://www.vaughan.ca/residential/recreation-programs-and-fitness/fee-assistance-programs",
+    "detail": {
+      "aboutList": {
+        "lead": "What to know:",
+        "items": [
+          "People over 18 fill out their own form.",
+          "York Region also has a recreation subsidy for children."
+        ]
+      },
+      "steps": [
+        "Fill out the RecAssist form.",
+        "Add last year's Notice of Assessment for all income.",
+        "Add proof that you live in Vaughan."
+      ],
+      "documents": [
+        "Notice of Assessment",
+        "Proof of Vaughan address"
+      ],
+      "tips": [],
+      "phone": "905-832-2281"
+    }
+  },
+  {
+    "id": "vaughan-support-person",
+    "name": "Support person access to recreation (Vaughan)",
+    "level": "Vaughan",
+    "category": "Recreation",
+    "amount": "A caregiver can join your program free",
+    "summary": "If you need support to take part in a Vaughan recreation program, a caregiver can come in free.",
+    "note": "You need an assessment with the City and supporting papers first.",
+    "requires": [
+      "on",
+      "vaughan",
+      "vaughanSupportPersonRoute"
+    ],
+    "eligibility": {
+      "mode": "all",
+      "items": [
+        "You need support to take part in a program.",
+        "You complete an assessment with the City's inclusion staff."
+      ],
+      "note": ""
+    },
+    "applyText": "Read about inclusion support",
+    "applyUrl": "https://www.vaughan.ca/residential/recreation-programs-and-fitness/inclusive-recreation",
+    "source": "https://www.vaughan.ca/residential/recreation-programs-and-fitness/inclusive-recreation",
+    "detail": {
+      "aboutList": {
+        "lead": "The City also offers:",
+        "items": [
+          "Programs made for people with disabilities, for different ages.",
+          "Free loans of accessibility devices, first come first served."
+        ]
+      },
+      "steps": [
+        "Email inclusion@vaughan.ca or call 905-832-2281, ext. 7408.",
+        "Ask for a Support Person Access assessment.",
+        "Send your supporting papers."
+      ],
+      "documents": [
+        "Papers that support your need for a support person"
+      ],
+      "tips": [],
+      "phone": "905-832-2281"
+    }
+  },
+  {
+    "id": "hvgb-low-income-tax-relief",
+    "name": "Property Tax Low Income Relief (Happy Valley-Goose Bay)",
+    "level": "Happy Valley-Goose Bay",
+    "category": "Tax",
+    "amount": "25% to 100% off your property tax, based on income",
+    "summary": "The Town lowers property tax for homeowners with a low household income.",
+    "note": "These limits are from the 2026 form. Ask the Town for the 2027 form.",
+    "requires": [
+      "nl",
+      "happyValleyGooseBay",
+      "hvgbLowIncomeTaxReliefRoute"
+    ],
+    "eligibility": {
+      "mode": "all",
+      "items": [
+        "You own a home in Happy Valley-Goose Bay.",
+        "Your gross household income is in the Town's range."
+      ],
+      "note": "2026 form: 100% off up to $26,322, 75% up to $33,761, 50% up to $41,200, and 25% up to $48,639."
+    },
+    "applyText": "Get the 2026 form",
+    "applyUrl": "https://townhvgb.com/wp-content/uploads/2026/03/property_tax_exemption_application_2026.pdf",
+    "source": "https://townhvgb.com/residents/property-tax-assessment/property-tax/",
+    "detail": {
+      "aboutList": {
+        "lead": "What to know:",
+        "items": [
+          "The form counts the income of everyone who lives in the home.",
+          "Early payment discounts may also apply."
+        ]
+      },
+      "steps": [
+        "Call Town Hall at 709-896-3321 and ask for the current form.",
+        "Add a Notice of Assessment for each person with income.",
+        "Return it to Town Hall, 212 Hamilton River Road."
+      ],
+      "documents": [
+        "Canada Revenue Agency Notice of Assessment for everyone in the home"
+      ],
+      "tips": [],
+      "phone": "709-896-3321"
+    }
+  },
+  {
+    "id": "labrador-city-tax-rebate",
+    "name": "Residential Property Tax Rebate (Labrador City)",
+    "level": "Labrador City",
+    "category": "Tax",
+    "amount": "50% or 90% back on your property tax, based on income",
+    "summary": "Labrador City gives part of your property tax back if your income is low.",
+    "note": "The Town's posted income limits are from 2024. Call the Tax Department for this year's limits.",
+    "requires": [
+      "nl",
+      "labradorCity",
+      "labradorCityTaxRebateRoute"
+    ],
+    "eligibility": {
+      "mode": "all",
+      "items": [
+        "You live in Labrador City for at least six months and a day in the year.",
+        "Your income is under the Town's limit."
+      ],
+      "note": "2024 paper: 90% back up to $36,394, or 50% up to $42,257, plus $7,236 for each dependant."
+    },
+    "applyText": "See the rebate form",
+    "applyUrl": "https://labradorwest.com/labrador-city/wp-content/uploads/sites/2/2024/09/Property-Tax-Rebates-Thresholds-Affadavit.pdf",
+    "source": "https://labradorwest.com/labrador-city/residents/taxes/",
+    "detail": {
+      "aboutList": {
+        "lead": "What to know:",
+        "items": [
+          "It is for your main home.",
+          "You swear an affidavit in front of a witness."
+        ]
+      },
+      "steps": [
+        "Call 709-944-2368 or email taxation1@labradorcity.ca for this year's limits.",
+        "Fill out the affidavit.",
+        "Send it with last year's Notice of Assessment."
+      ],
+      "documents": [
+        "Notice of Assessment for the year before"
+      ],
+      "tips": [],
+      "phone": "709-944-2368"
+    }
+  },
+  {
+    "id": "baie-comeau-transport-adapte",
+    "name": "Transport adapté de Baie-Comeau",
+    "level": "Baie-Comeau",
+    "lang": "fr",
+    "category": "Transit",
+    "amount": "Transport adapté ; les tarifs sont dans le dépliant de la Ville",
+    "summary": "Baie-Comeau offre un transport adapté aux personnes handicapées dont l’incapacité compromet grandement la mobilité.",
+    "note": "Un comité traite les demandes complètes dans les 45 jours suivant leur réception.",
+    "requires": [
+      "qc",
+      "baieComeau",
+      "transitBarrier",
+      "transportAdapteAdmission"
+    ],
+    "eligibility": {
+      "mode": "all",
+      "items": [
+        "Vous êtes une personne handicapée.",
+        "Votre incapacité compromet grandement votre mobilité."
+      ],
+      "note": "Un comité décide selon la politique d’admissibilité au transport adapté."
+    },
+    "applyText": "Voir la page du transport adapté",
+    "applyUrl": "https://www.ville.baie-comeau.qc.ca/services/services-essentiels/transport/",
+    "source": "https://www.ville.baie-comeau.qc.ca/services/services-essentiels/transport/",
+    "detail": {
+      "aboutList": {
+        "lead": "Ce qu’il faut savoir :",
+        "items": [
+          "Il dessert aussi Pointe-Lebel, Pointe-aux-Outardes, Chute-aux-Outardes et Ragueneau.",
+          "Depuis le 2 janvier 2027, il y a aussi du service le soir en semaine.",
+          "Le samedi, le service va de 9 h à 17 h."
+        ]
+      },
+      "steps": [
+        "Remplissez le formulaire de transport adapté.",
+        "Envoyez-le à transport@ville.baie-comeau.qc.ca.",
+        "Attendez la décision du comité."
+      ],
+      "documents": [
+        "Formulaire de demande de transport adapté"
+      ],
+      "tips": [
+        "Le dépliant explique les réservations, les annulations et les accompagnateurs."
+      ],
+      "phone": "418-589-1516"
+    }
+  },
+  {
+    "id": "laval-tarification-loisir",
+    "name": "Programme de tarification sociale en loisir (Laval)",
+    "level": "Laval",
+    "lang": "fr",
+    "category": "Recreation",
+    "amount": "50 % de réduction sur les frais d’inscription, à chaque session",
+    "summary": "Laval réduit de moitié les frais de loisir et de camp de jour des personnes et des familles à faible revenu.",
+    "note": "Faites la demande au moins 10 jours avant les inscriptions. Le rabais ne vaut pas pour l’été et s’arrête si le budget est épuisé.",
+    "requires": [
+      "qc",
+      "laval",
+      "lavalTarificationLoisirRoute"
+    ],
+    "eligibility": {
+      "mode": "all",
+      "items": [
+        "Vous résidez à Laval.",
+        "Votre revenu familial avant impôt est inférieur au seuil du programme."
+      ],
+      "note": "Seuils sans enfant : 39 420 $ pour une personne seule et 54 408 $ pour un couple."
+    },
+    "applyText": "Demander le tarif réduit",
+    "applyUrl": "https://www.laval.ca/aides-subventions/programmes-subventions/programme-tarification-sociale-loisir/",
+    "source": "https://www.laval.ca/aides-subventions/programmes-subventions/programme-tarification-sociale-loisir/",
+    "detail": {
+      "aboutList": {
+        "lead": "Activités admissibles :",
+        "items": [
+          "Les loisirs de la programmation régulière des organismes participants.",
+          "Les camps de jour de ces organismes, avec le service de garde.",
+          "Les seuils sont plus élevés avec des enfants.",
+          "L’aide sociale répond d’office au critère de revenu."
+        ]
+      },
+      "steps": [
+        "Choisissez une activité d’un organisme participant et notez la date des inscriptions.",
+        "Remplissez la demande dans Mon dossier, section « Subventions et programmes ».",
+        "Attendez le courriel avec un code pour chaque membre admissible de la famille.",
+        "Donnez le code à l’organisme au moment de l’inscription."
+      ],
+      "documents": [
+        "Avis de cotisation le plus récent de chaque adulte (pages 1 et 2), ou carnet de réclamation d’aide sociale",
+        "Preuve de résidence, si l’adresse a changé ou si vous utilisez le carnet de réclamation"
+      ],
+      "tips": [
+        "Une admissibilité à Accès-Loisirs Laval compte aussi pour ce programme.",
+        "Sans ordinateur, allez au comptoir multiservice ou dans une bibliothèque."
+      ]
+    }
+  },
+  {
+    "id": "laval-subvention-65",
+    "name": "Subvention pour les personnes de 65 ans et plus (Laval)",
+    "level": "Laval",
+    "lang": "fr",
+    "category": "Money",
+    "amount": "150 $ ou 300 $ par logement, par an",
+    "summary": "Laval verse une aide annuelle aux logements où vit au moins une personne de 65 ans ou plus.",
+    "note": "La demande doit être transmise au plus tard le 30 avril 2027.",
+    "requires": [
+      "qc",
+      "laval",
+      "lavalSubvention65Route"
+    ],
+    "eligibility": {
+      "mode": "all",
+      "items": [
+        "Vous avez 65 ans ou plus le 1er mai de l’année de la demande.",
+        "Vous résidez à Laval, et c’est votre résidence principale."
+      ],
+      "note": "Le montant est de 300 $ si vous recevez le Supplément de revenu garanti, avec une preuve."
+    },
+    "applyText": "Voir la subvention",
+    "applyUrl": "https://www.laval.ca/aides-subventions/programmes-subventions/personnes-agees-65-ans-et-plus/",
+    "source": "https://www.laval.ca/aides-subventions/programmes-subventions/personnes-agees-65-ans-et-plus/",
+    "detail": {
+      "aboutList": {
+        "lead": "Ce qu’il faut savoir :",
+        "items": [
+          "Les locataires et les propriétaires peuvent faire une demande.",
+          "Le montant est versé par logement, et non par personne."
+        ]
+      },
+      "steps": [
+        "Connectez-vous à Mon dossier sur le site de Laval.",
+        "Ouvrez la section « Subventions et programmes ».",
+        "Remplissez le formulaire et joignez les documents."
+      ],
+      "documents": [
+        "Pièce d’identité, pour une première demande",
+        "Preuve de résidence qui couvre le 1er mai",
+        "Attestation du propriétaire, si vous êtes locataire",
+        "Feuillet T4A(OAS) ou preuve du Supplément de revenu garanti, pour 300 $"
+      ],
+      "tips": [
+        "La Ville offre de l’aide par appel vidéo, sur rendez-vous."
+      ]
+    }
+  },
+  {
+    "id": "longueuil-secours-adapte",
+    "name": "Programme secours adapté (agglomération de Longueuil)",
+    "level": "Longueuil",
+    "lang": "fr",
+    "category": "Daily living supports",
+    "amount": "Inscription gratuite",
+    "summary": "Les pompiers et policiers savent d’avance que vous pourriez avoir besoin d’aide pour sortir de chez vous en cas d’urgence.",
+    "note": "Ce programme ne remplace pas le 911. Avisez le service si votre adresse ou votre état de santé change.",
+    "requires": [
+      "qc",
+      "longueuilSecoursAdapteArea",
+      "longueuilSecoursAdapteRoute"
+    ],
+    "eligibility": {
+      "mode": "any",
+      "items": [
+        "Votre mobilité est limitée.",
+        "Vous ne pouvez pas toujours évacuer votre domicile sans aide."
+      ],
+      "note": ""
+    },
+    "applyText": "Ouvrir le formulaire",
+    "applyUrl": "https://www.longueuil.quebec/fr/formulaire-secours-adapte",
+    "source": "https://www.longueuil.quebec/fr/formulaire-secours-adapte",
+    "detail": {
+      "aboutList": {
+        "lead": "Ce qu’il faut savoir :",
+        "items": [
+          "Les préposés du 911 voient vos renseignements lors d’un appel.",
+          "Les personnes qui utilisent une canne ou un déambulateur peuvent s’inscrire."
+        ]
+      },
+      "steps": [
+        "Remplissez le formulaire d’adhésion.",
+        "Envoyez-le à la Division des mesures préventives.",
+        "En cas de doute, appelez au 450 463-7038."
+      ],
+      "documents": [
+        "Formulaire d’adhésion"
+      ],
+      "tips": [],
+      "phone": "450-463-7038"
+    }
+  },
+  {
+    "id": "brossard-camp-accompagnement",
+    "name": "Programme d’accompagnement en camp de jour (Brossard)",
+    "level": "Brossard",
+    "lang": "fr",
+    "category": "Children",
+    "amount": "Accompagnateur au camp de jour ; places limitées",
+    "summary": "Un accompagnateur aide les jeunes ayant des besoins particuliers à participer au camp de jour de Brossard.",
+    "note": "Les places sont limitées. La page ne précise pas les frais du camp.",
+    "requires": [
+      "qc",
+      "brossard",
+      "brossardCampAccompagnementRoute"
+    ],
+    "eligibility": {
+      "mode": "all",
+      "items": [
+        "Votre enfant habite à Brossard.",
+        "Votre enfant a des besoins particuliers, cognitifs ou physiques."
+      ],
+      "note": ""
+    },
+    "applyText": "Voir le programme",
+    "applyUrl": "https://brossard.ca/sujets/programme-daccompagnement/",
+    "source": "https://brossard.ca/sujets/programme-daccompagnement/",
+    "detail": {
+      "aboutList": {
+        "lead": "Ce qu’il faut savoir :",
+        "items": [
+          "L’enfant participe au camp Les Frimousses à vos trousses.",
+          "La Ville analyse chaque demande."
+        ]
+      },
+      "steps": [
+        "Communiquez avec l’équipe des camps de jour pour ouvrir un dossier.",
+        "Remplissez le formulaire sur les besoins de votre enfant.",
+        "Faites-le signer par un professionnel."
+      ],
+      "documents": [
+        "Formulaire signé par un professionnel, comme un intervenant ou un professeur"
+      ],
+      "tips": [
+        "Brossard accepte aussi la Carte accompagnement loisir."
+      ]
+    }
+  },
+  {
+    "id": "anjou-accompagnement-loisir",
+    "name": "Accompagnement en loisirs (arrondissement d’Anjou)",
+    "level": "Montréal",
+    "lang": "fr",
+    "category": "Recreation",
+    "amount": "Accompagnement gratuit ; les frais d’activité restent à payer",
+    "summary": "Un accompagnateur aide les résidents d’Anjou ayant une limitation fonctionnelle à participer aux activités de l’arrondissement.",
+    "note": "Pour la relâche (1er au 5 mars 2027), faites la demande du 14 janvier au 15 février 2027. Les places sont limitées.",
+    "requires": [
+      "qc",
+      "montreal",
+      "anjouAccompagnementLoisirRoute"
+    ],
+    "eligibility": {
+      "mode": "all",
+      "items": [
+        "Vous habitez dans l’arrondissement d’Anjou.",
+        "Vous avez une limitation fonctionnelle ou des besoins particuliers."
+      ],
+      "note": "Pour les camps de jour, l’enfant doit avoir de 5 à 14 ans au 30 septembre."
+    },
+    "applyText": "Voir comment faire une demande",
+    "applyUrl": "https://montreal.ca/articles/integration-en-loisirs-de-personnes-ayant-des-besoins-particuliers-44689",
+    "source": "https://montreal.ca/articles/integration-en-loisirs-de-personnes-ayant-des-besoins-particuliers-44689",
+    "detail": {
+      "aboutList": {
+        "lead": "Ce qu’il faut savoir :",
+        "items": [
+          "Un comité évalue chaque demande.",
+          "Un accompagnateur peut aider plus d’une personne."
+        ]
+      },
+      "steps": [
+        "Pour un camp, remplissez le formulaire d’évaluation sur la page de la Ville.",
+        "Pour une autre activité, écrivez à l’adresse indiquée sur la page.",
+        "Payez les frais d’inscription réguliers."
+      ],
+      "documents": [],
+      "tips": [],
+      "phone": "514-493-8241"
+    }
+  },
 ];
 
 /* Time-limited programs: one plain status line, shown as a badge on result
@@ -33173,6 +39525,136 @@ const BENEFIT_STATUS = {
 };
 
 const BENEFIT_VERIFIED = {
+  "calgary-transit-access": "2027-01", // official page read 2027-01-01 (research/2027-01-cities)
+  "edmonton-dats": "2027-01", // official page read 2027-01-01 (research/2027-01-cities)
+  "edmonton-dats-companion": "2027-01", // official page read 2027-01-01 (research/2027-01-cities)
+  "edmonton-arc-tap-exemption": "2027-01", // official page read 2027-01-01 (research/2027-01-cities)
+  "red-deer-action-bus": "2027-01", // official page read 2027-01-01 (research/2027-01-cities)
+  "lethbridge-access-a-ride": "2027-01", // official page read 2027-01-01 (research/2027-01-cities)
+  "medicine-hat-adaptive-transit": "2027-01", // official page read 2027-01-01 (research/2027-01-cities)
+  "grande-prairie-accessgp": "2027-01", // official page read 2027-01-01 (research/2027-01-cities)
+  "st-albert-handibus": "2027-01", // official page read 2027-01-01 (research/2027-01-cities)
+  "strathcona-mobility-bus": "2027-01", // official page read 2027-01-01 (research/2027-01-cities)
+  "parkland-accessible-transportation": "2027-01", // official page read 2027-01-01 (research/2027-01-cities)
+  "wood-buffalo-specialized-transit": "2027-01", // official page read 2027-01-01 (research/2027-01-cities)
+  "airdrie-access": "2027-01", // official page read 2027-01-01 (research/2027-01-cities)
+  "fort-sask-transit-companion": "2027-01", // official page read 2027-01-01 (research/2027-01-cities)
+  "fort-sask-accessible-minivan": "2027-01", // official page read 2027-01-01 (research/2027-01-cities)
+  "chilliwack-leisure-access-pass": "2027-01", // official page read 2027-01-01 (research/2027-01-cities)
+  "winnipeg-transit-plus-attendant": "2027-01", // official page read 2027-01-01 (research/2027-01-cities)
+  "calgary-transit-travel-training": "2027-01", // official page read 2027-01-01 (research/2027-01-cities)
+  "victoria-summer-camp-inclusion": "2027-01", // official page read 2027-01-01 (research/2027-01-cities)
+  "greater-victoria-leisure-assistant-pass": "2027-01", // official page read 2027-01-01 (research/2027-01-cities)
+  "regina-paratransit-attendant": "2027-01", // official page read 2027-01-01 (research/2027-01-cities)
+  "calgary-low-income-market-permit": "2027-01", // official page read 2027-01-01 (research/2027-01-cities)
+  "saskatoon-access-transit-attendant": "2027-01", // official page read 2027-01-01 (research/2027-01-cities)
+  "selkirk-mobility": "2027-01", // official page read 2027-01-01 (research/2027-01-cities)
+  "comox-trip": "2027-01", // official page read 2027-01-01 (research/2027-01-cities)
+  "pitt-meadows-access-support-pass": "2027-01", // official page read 2027-01-01 (research/2027-01-cities)
+  "new-westminster-support-pass": "2027-01", // official page read 2027-01-01 (research/2027-01-cities)
+  "surrey-day-camp-support": "2027-01", // official page read 2027-01-01 (research/2027-01-cities)
+  "burnaby-one-to-one-recreation-support": "2027-01", // official page read 2027-01-01 (research/2027-01-cities)
+  "toronto-wheel-trans": "2027-01", // official page read 2027-01-01 (research/2027-01-cities)
+  "toronto-ttc-support-person": "2027-01", // official page read 2027-01-01 (research/2027-01-cities)
+  "ottawa-para-transpo": "2027-01", // official page read 2027-01-01 (research/2027-01-cities)
+  "ottawa-para-taxi-coupons": "2027-01", // official page read 2027-01-01 (research/2027-01-cities)
+  "peel-transhelp": "2027-01", // official page read 2027-01-01 (research/2027-01-cities)
+  "hamilton-darts": "2027-01", // official page read 2027-01-01 (research/2027-01-cities)
+  "london-specialized-transit": "2027-01", // official page read 2027-01-01 (research/2027-01-cities)
+  "york-mor-paratransit": "2027-01", // official page read 2027-01-01 (research/2027-01-cities)
+  "york-transit-assistance": "2027-01", // official page read 2027-01-01 (research/2027-01-cities)
+  "kingston-access-bus": "2027-01", // official page read 2027-01-01 (research/2027-01-cities)
+  "oakville-care-a-van": "2027-01", // official page read 2027-01-01 (research/2027-01-cities)
+  "burlington-specialized-transit": "2027-01", // official page read 2027-01-01 (research/2027-01-cities)
+  "milton-access-plus": "2027-01", // official page read 2027-01-01 (research/2027-01-cities)
+  "niagara-specialized-transit": "2027-01", // official page read 2027-01-01 (research/2027-01-cities)
+  "peterborough-accessible-van": "2027-01", // official page read 2027-01-01 (research/2027-01-cities)
+  "belleville-mobility-bus": "2027-01", // official page read 2027-01-01 (research/2027-01-cities)
+  "halton-hills-activan": "2027-01", // official page read 2027-01-01 (research/2027-01-cities)
+  "brantford-lift": "2027-01", // official page read 2027-01-01 (research/2027-01-cities)
+  "sarnia-care-a-van": "2027-01", // official page read 2027-01-01 (research/2027-01-cities)
+  "cornwall-specialized-service": "2027-01", // official page read 2027-01-01 (research/2027-01-cities)
+  "chatham-kent-specialized-transit": "2027-01", // official page read 2027-01-01 (research/2027-01-cities)
+  "stratford-parallel-transit": "2027-01", // official page read 2027-01-01 (research/2027-01-cities)
+  "woodstock-specialized-transit": "2027-01", // official page read 2027-01-01 (research/2027-01-cities)
+  "st-thomas-parallel-transit": "2027-01", // official page read 2027-01-01 (research/2027-01-cities)
+  "orillia-owls": "2027-01", // official page read 2027-01-01 (research/2027-01-cities)
+  "brockville-para-transit": "2027-01", // official page read 2027-01-01 (research/2027-01-cities)
+  "peel-affordable-transit": "2027-01", // official page read 2027-01-01 (research/2027-01-cities)
+  "peel-transhelp-taxi-vouchers": "2027-01", // official page read 2027-01-01 (research/2027-01-cities)
+  "mississauga-low-income-tax-rebate": "2027-01", // official page read 2027-01-01 (research/2027-01-cities)
+  "hamilton-taxi-scrip": "2027-01", // official page read 2027-01-01 (research/2027-01-cities)
+  "hamilton-recreation-assistance": "2027-01", // official page read 2027-01-01 (research/2027-01-cities)
+  "newmarket-care": "2027-01", // official page read 2027-01-01 (research/2027-01-cities)
+  "newmarket-water-wastewater-rebate": "2027-01", // official page read 2027-01-01 (research/2027-01-cities)
+  "markham-assisted-recycling": "2027-01", // official page read 2027-01-01 (research/2027-01-cities)
+  "richmond-hill-fee-assistance": "2027-01", // official page read 2027-01-01 (research/2027-01-cities)
+  "burlington-low-income-tax-reduction": "2027-01", // official page read 2027-01-01 (research/2027-01-cities)
+  "york-support-person-card": "2027-01", // official page read 2027-01-01 (research/2027-01-cities)
+  "kingston-tax-deferral": "2027-01", // official page read 2027-01-01 (research/2027-01-cities)
+  "mississauga-outdoor-maintenance": "2027-01", // official page read 2027-01-01 (research/2027-01-cities)
+  "waterloo-townships-kiwanis-transit": "2027-01", // official page read 2027-01-01 (research/2027-01-cities)
+  "aurora-recreation-one-to-one-support": "2027-01", // official page read 2027-01-01 (research/2027-01-cities)
+  "north-dumfries-mobilityplus": "2027-01", // official page read 2027-01-01 (research/2027-01-cities)
+  "quebec-stac": "2027-01", // official page read 2027-01-01 (research/2027-01-cities)
+  "quebec-rtc-accompagnateur": "2027-01", // official page read 2027-01-01 (research/2027-01-cities)
+  "rimouski-transport-adapte": "2027-01", // official page read 2027-01-01 (research/2027-01-cities)
+  "shawinigan-transport-adapte": "2027-01", // official page read 2027-01-01 (research/2027-01-cities)
+  "victoriaville-service-tac": "2027-01", // official page read 2027-01-01 (research/2027-01-cities)
+  "rouyn-noranda-transport-adapte": "2027-01", // official page read 2027-01-01 (research/2027-01-cities)
+  "rouyn-noranda-acces-loisirs": "2027-01", // official page read 2027-01-01 (research/2027-01-cities)
+  "joliette-transport-adapte": "2027-01", // official page read 2027-01-01 (research/2027-01-cities)
+  "sept-iles-transport-adapte": "2027-01", // official page read 2027-01-01 (research/2027-01-cities)
+  "valleyfield-camp-integration": "2027-01", // official page read 2027-01-01 (research/2027-01-cities)
+  "valleyfield-transport-adapte": "2027-01", // official page read 2027-01-01 (research/2027-01-cities)
+  "saint-hyacinthe-transport-adapte": "2027-01", // official page read 2027-01-01 (research/2027-01-cities)
+  "magog-transport-adapte": "2027-01", // official page read 2027-01-01 (research/2027-01-cities)
+  "thetford-mines-transport-adapte": "2027-01", // official page read 2027-01-01 (research/2027-01-cities)
+  "saint-georges-camp-integration": "2027-01", // official page read 2027-01-01 (research/2027-01-cities)
+  "blainville-loisirs-entree-accompagnateur": "2027-01", // official page read 2027-01-01 (research/2027-01-cities)
+  "mirabel-loisirs-entree-accompagnateur": "2027-01", // official page read 2027-01-01 (research/2027-01-cities)
+  "chateauguay-camp-integration": "2027-01", // official page read 2027-01-01 (research/2027-01-cities)
+  "chambly-camp-accompagnement": "2027-01", // official page read 2027-01-01 (research/2027-01-cities)
+  "bridgewater-low-income-tax-exemption": "2027-01", // official page read 2027-01-01 (research/2027-01-cities)
+  "halifax-property-tax-exemption-deferral": "2027-01", // official page read 2027-01-01 (research/2027-01-cities)
+  "halifax-snow-removal": "2027-01", // official page read 2027-01-01 (research/2027-01-cities)
+  "halifax-recreation-inclusion-support": "2027-01", // official page read 2027-01-01 (research/2027-01-cities)
+  "halifax-recreation-asl": "2027-01", // official page read 2027-01-01 (research/2027-01-cities)
+  "cornwall-pei-everybody-plays": "2027-01", // official page read 2027-01-01 (research/2027-01-cities)
+  "st-johns-adaptive-equipment": "2027-01", // official page read 2027-01-01 (research/2027-01-cities)
+  "st-johns-seniors-tax-reduction": "2027-01", // official page read 2027-01-01 (research/2027-01-cities)
+  "cbs-accessible-transit": "2027-01", // official page read 2027-01-01 (research/2027-01-cities)
+  "mount-pearl-pearl-recreation-aid": "2027-01", // official page read 2027-01-01 (research/2027-01-cities)
+  "st-johns-recreation-support": "2027-01", // official page read 2027-01-01 (research/2027-01-cities)
+  "whitehorse-handy-bus": "2027-01", // official page read 2027-01-01 (research/2027-01-cities)
+  "whitehorse-games-centre-disability": "2027-01", // official page read 2027-01-01 (research/2027-01-cities)
+  "whitehorse-accessible-parking": "2027-01", // official page read 2027-01-01 (research/2027-01-cities)
+  "yellowknife-ykflex": "2027-01", // official page read 2027-01-01 (research/2027-01-cities)
+  "yellowknife-disability-fare": "2027-01", // official page read 2027-01-01 (research/2027-01-cities)
+  "yellowknife-access-for-all": "2027-01", // official page read 2027-01-01 (research/2027-01-cities)
+  "yellowknife-disability-tax-relief": "2027-01", // official page read 2027-01-01 (research/2027-01-cities)
+  "iqaluit-attendant-free": "2027-01", // official page read 2027-01-01 (research/2027-01-cities)
+  "iqaluit-accessible-addition-fees": "2027-01", // official page read 2027-01-01 (research/2027-01-cities)
+  "iqaluit-fee-reduction": "2027-01", // official page read 2027-01-01 (research/2027-01-cities)
+  "leduc-lats": "2027-01", // official page read 2027-01-01 (research/2027-01-cities)
+  "leduc-cnib-free-transit": "2027-01", // official page read 2027-01-01 (research/2027-01-cities)
+  "coaldale-handi-ride": "2027-01", // official page read 2027-01-01 (research/2027-01-cities)
+  "coaldale-fee-assistance": "2027-01", // official page read 2027-01-01 (research/2027-01-cities)
+  "coaldale-snow-angels": "2027-01", // official page read 2027-01-01 (research/2027-01-cities)
+  "kelowna-access-pass": "2027-01", // official page read 2027-01-01 (research/2027-01-cities)
+  "ottawa-tax-deferral": "2027-01", // official page read 2027-01-01 (research/2027-01-cities)
+  "london-income-transit-pass": "2027-01", // official page read 2027-01-01 (research/2027-01-cities)
+  "london-play-your-way": "2027-01", // official page read 2027-01-01 (research/2027-01-cities)
+  "vaughan-recassist": "2027-01", // official page read 2027-01-01 (research/2027-01-cities)
+  "vaughan-support-person": "2027-01", // official page read 2027-01-01 (research/2027-01-cities)
+  "hvgb-low-income-tax-relief": "2027-01", // official page read 2027-01-01 (research/2027-01-cities)
+  "labrador-city-tax-rebate": "2027-01", // official page read 2027-01-01 (research/2027-01-cities)
+  "baie-comeau-transport-adapte": "2027-01", // official page read 2027-01-01 (research/2027-01-cities)
+  "laval-tarification-loisir": "2027-01", // official page read 2027-01-01 (research/2027-01-cities)
+  "laval-subvention-65": "2027-01", // official page read 2027-01-01 (research/2027-01-cities)
+  "longueuil-secours-adapte": "2027-01", // official page read 2027-01-01 (research/2027-01-cities)
+  "brossard-camp-accompagnement": "2027-01", // official page read 2027-01-01 (research/2027-01-cities)
+  "anjou-accompagnement-loisir": "2027-01", // official page read 2027-01-01 (research/2027-01-cities)
   "yt-social-assistance": "2027-01", // official page read 2027-01-01 (research/2027-01-territories)
   "yt-supplementary-allowance": "2027-01", // official page read 2027-01-01 (research/2027-01-territories)
   "yt-seniors-income-supplement": "2027-01", // official page read 2027-01-01 (research/2027-01-territories)

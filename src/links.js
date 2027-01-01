@@ -3,7 +3,7 @@
 // Sources of truth: public/data.js (BENEFITS.applyUrl/.source, HELP_ORGS),
 // public/grants-data.js (GRANTS_DIRECTORY), public/orgs-data.js (ORGS_DIRECTORY)
 //
-// 812 links. The monitor checks a bounded rotating batch every
+// 968 links. The monitor checks a bounded rotating batch every
 // three hours, so this catalog can grow past the Workers FREE plan's 50
 // external-subrequest per-invocation limit without dropping coverage.
 // 4 dynamic (function) URLs are skipped — they depend on the
@@ -3243,6 +3243,786 @@ export const LINKS = [
   {
     "url": "https://www.gov.nu.ca/en/education-and-schools/financial-assistance-nunavut-students-fans",
     "label": "FANS Disability Grant — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://www.calgarytransit.com/calgary-transit-access/eligibility-and-how-to-apply.html",
+    "label": "Calgary Transit Access — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://www.edmonton.ca/ets/dedicated-accessible-transit-service",
+    "label": "Dedicated Accessible Transit Service (Edmonton) — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://www.edmonton.ca/ets/accessibility#arcdisplaypass",
+    "label": "Arc Tap Exemption Program (Edmonton) — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://www.edmonton.ca/ets/accessibility",
+    "label": "Arc Tap Exemption Program (Edmonton) — official source",
+    "kind": "source"
+  },
+  {
+    "url": "https://www.reddeer.ca/city-services/transit/action-bus-paratransit-transportation/applying-to-ride-the-action-bus/",
+    "label": "Action Bus (Red Deer) — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://www.reddeer.ca/city-services/transit/action-bus-paratransit-transportation/",
+    "label": "Action Bus (Red Deer) — official source",
+    "kind": "source"
+  },
+  {
+    "url": "https://www.lifemarkoccupationalhealth.ca/city-of-lethbridge-access-a-ride",
+    "label": "Access-A-Ride (Lethbridge) — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://www.lethbridge.ca/roads-parking-transit/transit/access-a-ride/",
+    "label": "Access-A-Ride (Lethbridge) — official source",
+    "kind": "source"
+  },
+  {
+    "url": "https://www.medicinehat.ca/roads-parking-transportation/transit/adaptive-transit/",
+    "label": "Adaptive Transit (Medicine Hat) — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://cityofgp.com/city-services/permits-licenses-forms/transit/accessible-transit-application",
+    "label": "AccessGP (Grande Prairie) — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://stalbert.ca/city/transit/handibus/eligibility-registration/",
+    "label": "Handibus Service (St. Albert) — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://www.strathcona.ca/transportation-roads/transportation/strathcona-county-accessible-transit/",
+    "label": "Mobility Bus (Strathcona County) — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://www.stonyplain.com/live/transportation/",
+    "label": "Accessible Transportation Service (Spruce Grove and Stony Plain) — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://www.rmwb.ca/programs-and-services/transit/specialized-transit/",
+    "label": "Specialized Transit (Wood Buffalo) — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://www.airdrie.ca/index.cfm?serviceID=2067",
+    "label": "ACCESS Airdrie — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://www.fortsask.ca/residents/transit/transit-accessibility/",
+    "label": "Free support person fare (Fort Sask Transit) — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://www.fortsasklions.com/uploads/1/1/8/3/118390054/flts_application.pdf",
+    "label": "Accessible Minivan Service (Fort Saskatchewan) — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://www.chilliwack.com/main/attachments/fileView.cfm?fileId=B978817B%2D1271%2D4DFA%2D80FA%2D406DF7BE2031",
+    "label": "Leisure Access Pass (Chilliwack) — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://www.chilliwack.com/main/page.cfm?id=1729",
+    "label": "Leisure Access Pass (Chilliwack) — official source",
+    "kind": "source"
+  },
+  {
+    "url": "https://info.winnipegtransit.com/en/winnipeg-transit-plus/registrant-information/registrant-responsibilities/attendant-and-companion-policy/",
+    "label": "Mandatory attendant fare (Winnipeg Transit Plus) — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://www.calgarytransit.com/rider-information/accessibility/travel-training.html",
+    "label": "One-on-One Travel Training (Calgary Transit) — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://www.victoria.ca/parks-recreation/recreation/accessibility-inclusion",
+    "label": "Summer Camp Inclusion Program (Victoria) — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://www.victoria.ca/media/file/leisure-assistant-pass-2024",
+    "label": "Greater Victoria Leisure Assistant Pass — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://www.regina.ca/export/sites/Regina.ca/transportation-roads-parking/transit/.galleries/Transit-Route-PDF/Paratransit-Policy-and-Procedure-Guide.pdf",
+    "label": "Paratransit attendant fare (Regina) — official source",
+    "kind": "source"
+  },
+  {
+    "url": "https://www.calgaryparking.com/permits/market-permit.html",
+    "label": "Low-Income Market Permit (Calgary) — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://saskatoontransit.ca/access-transit/booking-trip",
+    "label": "Access Transit attendant fare (Saskatoon) — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://mysta.ca/mobility/reservation-procedures/",
+    "label": "Selkirk Mobility — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://mysta.ca/mobility/",
+    "label": "Selkirk Mobility — official source",
+    "kind": "source"
+  },
+  {
+    "url": "https://www.comox.ca/accessible-rec",
+    "label": "TRIP (Comox) — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://www.pittmeadows.ca/parks-recreation-and-culture/recreation-programs/registration-and-membership/memberships-and-rates",
+    "label": "Access Support Pass (Pitt Meadows) — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://www.newwestcity.ca/parks-recreation/strategies-plans-policies/policies-faqs/access-inclusion",
+    "label": "Support Pass (New Westminster) — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://www.surrey.ca/parks-recreation/recreation-programs/adapted-programs",
+    "label": "Support for Day Camps (Surrey) — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://www.burnaby.ca/recreation-and-arts/activities-and-registration/adapted-activities",
+    "label": "1:1 Support in Parks, Recreation and Culture (Burnaby) — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://www.ttc.ca/wheel-trans/how-to-apply",
+    "label": "Wheel-Trans (Toronto) — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://www.ttc.ca/Fares-and-passes/Support-Person-Assistance-Card",
+    "label": "TTC Support Person Assistance Card (Toronto) — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://www.octranspo.com/en/para-transpo/para-registration/",
+    "label": "Para Transpo (Ottawa) — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://www.octranspo.com/en/para-transpo/taxi-coupons/",
+    "label": "Taxi Coupon Program (Ottawa) — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://peelregion.ca/services/transhelp-eligibility",
+    "label": "TransHelp (Region of Peel) — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://peelregion.ca/transhelp/eligibility-categories-application-guidelines/transhelp-eligibility-application-guidelines",
+    "label": "TransHelp (Region of Peel) — official source",
+    "kind": "source"
+  },
+  {
+    "url": "https://www.hamilton.ca/home-neighbourhood/hsr/accessible-transit/ats-eligibility-registration",
+    "label": "Accessible Transportation Services (DARTS) (Hamilton) — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://www.londontransit.ca/our-services/specialized-transit/",
+    "label": "Specialized Transit (London) — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://www.yrt.ca/schedules-routes-and-services/morparatransit-mor-paratransit/mobility-on-request-paratransit-registration-and-eligibility/",
+    "label": "Mobility On-Request Paratransit (York Region) — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://www.yrt.ca/fares/fare-assistance-and-discounts/transit-assistance-program/",
+    "label": "Transit Assistance Program (York Region) — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://www.kingstonaccessbus.net/registration",
+    "label": "Kingston Access Bus (Kingston) — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://www.kingstontransit.ca/accessibility/",
+    "label": "Kingston Access Bus (Kingston) — official source",
+    "kind": "source"
+  },
+  {
+    "url": "https://www.oakvilletransit.ca/accessibility/care-a-van/",
+    "label": "care-A-van (Oakville) — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://www.burlington.ca/transit/specialized-transit/",
+    "label": "Specialized Transit (Burlington) — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://www.milton.ca/parking-transportation/transit/schedules/milton-accessplus/",
+    "label": "Milton access+ (Milton) — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://niagaratransit.ca/specialized/",
+    "label": "Specialized Transit (Niagara Region) — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://www.peterborough.ca/living-in-peterborough/transit/accessible-van-service/",
+    "label": "Accessible Van Service (Peterborough) — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://www.belleville.ca/walk-ride-and-drive/transit/mobility-bus/",
+    "label": "Mobility Bus (Belleville) — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://www.haltonhills.ca/activan",
+    "label": "ActiVan (Halton Hills) — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://www.brantford.ca/transportation/brantford-lift/",
+    "label": "Brantford Lift (Brantford) — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://media-004-ca.cdn.govstack.com/brantford-ca/media/ekobmrzc/brantford-lift-application-final-2023.pdf",
+    "label": "Brantford Lift (Brantford) — official source",
+    "kind": "source"
+  },
+  {
+    "url": "https://www.sarnia.ca/care-a-van-registration-instructions-checklist/",
+    "label": "Care-a-Van (City of Sarnia) — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://www.sarnia.ca/living-here/getting-around/sarnia-transit/care-a-van-3/",
+    "label": "Care-a-Van (City of Sarnia) — official source",
+    "kind": "source"
+  },
+  {
+    "url": "https://www.cornwall.ca/en/public-safety-transportation/transit/accessible-transit/",
+    "label": "Specialized Service (Cornwall) — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://www.chatham-kent.ca/transit/specialized/Pages/Chatham-Accessible.aspx",
+    "label": "Chatham Specialized Transit (Chatham-Kent) — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://www.stratford.ca/live-here/transportation/parallel-transit/",
+    "label": "Parallel Transit (Stratford) — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://www.cityofwoodstock.ca/parking-roads-transit/woodstock-transit/specialized-transit/",
+    "label": "Specialized Transit (Woodstock) — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://www.stthomas.ca/media/m0sh5u2d/para-transit-application-fillable-pdf.pdf",
+    "label": "Parallel Transit (St. Thomas) — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://www.stthomas.ca/living-in-st-thomas/transit/accessible-transit/parallel-transit-services/",
+    "label": "Parallel Transit (St. Thomas) — official source",
+    "kind": "source"
+  },
+  {
+    "url": "https://www.orillia.ca/roads-and-environment/getting-around/transit/accessible-transportation/",
+    "label": "Orillia Wheelchair Limousine Service (OWLS) (Orillia) — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://brockville.com/city-services/transit/",
+    "label": "Para Transit (Brockville) — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://peelregion.ca/services/bus-fare-discounts",
+    "label": "Affordable Transit Program (Region of Peel) — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://peelregion.ca/transhelp/fares-payments/taxi-vouchers",
+    "label": "TransHelp Taxi Vouchers (Region of Peel) — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://www.mississauga.ca/services-and-programs/property-taxes/apply-for-a-tax-rebate/tax-rebate-for-residents-with-low-income/",
+    "label": "Tax Rebate for Residents with Low Income (Mississauga) — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://www.hamilton.ca/home-neighbourhood/hsr/accessible-transit/taxi-scrip-program",
+    "label": "Taxi Scrip Program (Hamilton) — official source",
+    "kind": "source"
+  },
+  {
+    "url": "https://www.hamilton.ca/things-do/recreation/customer-service/recreation-assistance-program",
+    "label": "Recreation Assistance Program (Hamilton) — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://www.newmarket.ca/recreation-parks/fee-assistance-programs",
+    "label": "CARE (Newmarket) — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://www.newmarket.ca/resident-services/property-taxes/property-tax-rebates",
+    "label": "Water and Wastewater Rebate (Newmarket) — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://www.markham.ca/neighbourhood-services/recycling-garbage/assisted-collection-service",
+    "label": "Assisted Recycling Collection Service (Markham) — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://www.richmondhill.ca/parks-recreation-culture/recreation-and-sports/fee-assistance/",
+    "label": "Fee Assistance Program (Richmond Hill) — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://www.burlington.ca/property-taxes/rebates-and-deferrals/low-income-property-tax-reduction-program/",
+    "label": "Low-Income Property Tax Reduction Program (Burlington) — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://www.yrt.ca/fares/support-person-assistance-card/",
+    "label": "Support Person Assistance Card (York Region) — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://www.cityofkingston.ca/property-taxes/tax-assistance-and-rebates/",
+    "label": "Tax Deferral Program (Kingston) — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://www.mississauga.ca/services-and-programs/community-support-programs/outdoor-maintenance-subsidy-for-residents-with-low-income/",
+    "label": "Outdoor Maintenance Subsidy for Residents with Low Income (Mississauga) — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://www.k-transit.com/eligible-riders",
+    "label": "Kiwanis Transit (Region of Waterloo) — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://www.aurora.ca/recreation-arts-and-culture/recreation-programs-and-drop-in-activities/inclusion-services/",
+    "label": "1:1 Support for Seasonal Programs (Aurora) — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://www.aurora.ca/media/o5ddmypz/toa-program-guide-winter-2027-inclusion-services.pdf",
+    "label": "1:1 Support for Seasonal Programs (Aurora) — official source",
+    "kind": "source"
+  },
+  {
+    "url": "https://waterloo.form.ca.empro.verintcloudservices.com/form/auto/tesgrt_mpndapp",
+    "label": "MobilityPLUS North Dumfries (North Dumfries) — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://www.northdumfries.ca/play-and-explore/transportation-and-getting-here/",
+    "label": "MobilityPLUS North Dumfries (North Dumfries) — official source",
+    "kind": "source"
+  },
+  {
+    "url": "https://www.rtcquebec.ca/transport-adapte-stac/admission",
+    "label": "Service de transport adapté de la Capitale (STAC) (Ville de Québec) — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://www.rtcquebec.ca/informations-pratiques/accessibilite/accompagnateur",
+    "label": "Laissez-passer Accompagnateur du RTC (Ville de Québec) — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://www.rimouskibus.com/upload/kcfinder/files/Formulaire%20transport%20adapte.pdf",
+    "label": "Transport adapté (Rimouski) — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://www.rimouskibus.com/pages/transport-adapte/admissibilite",
+    "label": "Transport adapté (Rimouski) — official source",
+    "kind": "source"
+  },
+  {
+    "url": "https://www.shawinigan.ca/services-aux-citoyens/transport/transport-adapte/",
+    "label": "Transport adapté de la RTCS (Shawinigan) — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://victoriaville.ca/transport-collectif/rouli-bus",
+    "label": "Service TAC (Transport adapté) (Victoriaville) — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://www.rouyn-noranda.ca/citoyens/transports/transport-adapte",
+    "label": "Transport adapté Rouyn-Noranda (Rouyn-Noranda) — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://www.rouyn-noranda.ca/loisirs-et-culture/vie-communautaire-et-jeunesse/programme-acces-loisirs",
+    "label": "Programme Accès-Loisirs Rouyn-Noranda (Rouyn-Noranda) — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://mrcjoliette.qc.ca/transport-mrc-joliette/transport-adapte/inscription/",
+    "label": "Transport adapté de la MRC de Joliette (Joliette) — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://mrcjoliette.qc.ca/transport-mrc-joliette/transport-adapte/admissibilite/",
+    "label": "Transport adapté de la MRC de Joliette (Joliette) — official source",
+    "kind": "source"
+  },
+  {
+    "url": "https://www.septiles.ca/fr/transport_75/",
+    "label": "Transport adapté de la CTASI (Sept-Îles) — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://www.septiles.ca/CLIENTS/1-villesi/docs/upload/sys_docs/CTASI_depliant_2019.pdf",
+    "label": "Transport adapté de la CTASI (Sept-Îles) — official source",
+    "kind": "source"
+  },
+  {
+    "url": "https://salaberry-de-valleyfield.metaprisme.com/",
+    "label": "Programme d’intégration - Camp de jour (Salaberry-de-Valleyfield) — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://www.ville.valleyfield.qc.ca/camps?r=camp",
+    "label": "Programme d’intégration - Camp de jour (Salaberry-de-Valleyfield) — official source",
+    "kind": "source"
+  },
+  {
+    "url": "https://stsv.ca/transport-adapte",
+    "label": "Transport adapté de la STSV (Salaberry-de-Valleyfield) — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://www.mrcmaskoutains.qc.ca/transport-adapte-admission",
+    "label": "Transport adapté de la MRC des Maskoutains (Saint-Hyacinthe) — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://transportmemphremagog.com/demande-dadmission/",
+    "label": "Transport adapté de la MRC de Memphrémagog (Magog) — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://transportmemphremagog.com/transport-adapte/",
+    "label": "Transport adapté de la MRC de Memphrémagog (Magog) — official source",
+    "kind": "source"
+  },
+  {
+    "url": "https://www.villethetford.ca/vivre-a-thetford/deplacements/transport-adapte/",
+    "label": "Transport adapté de la région de Thetford (Thetford Mines) — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://loisirs.saint-georges.ca/camp-de-jour/programme-dintegration/",
+    "label": "Programme d’intégration au camp de jour (Saint-Georges) — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://blainville.ca/services/services-aux-citoyens/accessibilite",
+    "label": "Entrée gratuite pour la personne qui accompagne un titulaire de la CAL (Blainville) — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://mirabel.ca/services/services-aux-citoyens/accessibilite",
+    "label": "Entrée gratuite pour la personne qui accompagne un titulaire de la CAL (Mirabel) — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://chateauguay.metaprisme.com/Security/Account/Login?ReturnUrl=%2F",
+    "label": "Programme Intégration (Châteauguay) — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://ville.chateauguay.qc.ca/camp-de-jour/camp-ete/integration/",
+    "label": "Programme Intégration (Châteauguay) — official source",
+    "kind": "source"
+  },
+  {
+    "url": "https://chambly.metaprisme.com/Security/Account/Login?ReturnUrl=%2F",
+    "label": "Programme d’accompagnement (Chambly) — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://ville.chambly.qc.ca/loisirs/camps-de-jour/programme-daccompagnement",
+    "label": "Programme d’accompagnement (Chambly) — official source",
+    "kind": "source"
+  },
+  {
+    "url": "https://www.bridgewater.ca/document-library/finance/licenses-fees-and-forms/3128-low-income-exemption-application-2026-27",
+    "label": "Low-Income Tax Exemption (Bridgewater) — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://www.halifax.ca/home-property/property-taxes/affordable-access-tax-program",
+    "label": "Property Tax Exemption and Deferral Program (Halifax Regional Municipality) — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://ymcahfx.ca/wp-content/uploads/SSR-Application-Form-2026-27.pdf",
+    "label": "Snow Removal Program for Seniors and Persons with Disabilities (Halifax Regional Municipality) — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://www.halifax.ca/parks-recreation/programs-activities/recreation-activities/inclusion-accessibility",
+    "label": "Inclusion and Accessibility For Recreation Programs (Halifax Regional Municipality) — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://www.halifax.ca/parks-recreation/programs-activities/inclusion-support-advisory-group/asl-interpretation-request",
+    "label": "ASL Interpretation Request (Halifax Regional Municipality) — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://cornwallpe.ca/residents/financial-support/",
+    "label": "Everybody Plays (Cornwall, PEI) — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://www.stjohns.ca/recreation-culture/accessible-inclusive-recreation/adaptive-equipment-lending-program/",
+    "label": "Adaptive Equipment Lending Program (St. John's) — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://www.stjohns.ca/media/piwpikk3/senior-citizens-tax-reduction.pdf",
+    "label": "Seniors Tax Reductions (St. John's) — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://www.stjohns.ca/resident-services/property-taxes-assessments/seniors-tax-reductions/",
+    "label": "Seniors Tax Reductions (St. John's) — official source",
+    "kind": "source"
+  },
+  {
+    "url": "https://www.conceptionbaysouth.ca/recreation/programs/accessible-transit-program/",
+    "label": "Accessible Transit Pilot Program (Conception Bay South) — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://www.mountpearl.ca/media/file/application-pearl-program",
+    "label": "P.E.A.R.L Program (Mount Pearl) — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://www.mountpearl.ca/programs-recreation/recreation-programs/program-financial-aid",
+    "label": "P.E.A.R.L Program (Mount Pearl) — official source",
+    "kind": "source"
+  },
+  {
+    "url": "https://www.stjohns.ca/recreation-culture/accessible-inclusive-recreation/recreation-support-services/",
+    "label": "Recreation Support Services (St. John's) — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://www.whitehorse.ca/living-in-whitehorse/transit/special-services/",
+    "label": "Handy Bus paratransit (Whitehorse) — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://www.whitehorse.ca/living-in-whitehorse/parks-recreation/facilities/canada-games-centre/membership/",
+    "label": "Canada Games Centre disabled person rate (Whitehorse) — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://www.whitehorse.ca/living-in-whitehorse/parking/accessible-parking-permit/",
+    "label": "Accessible Parking Permit (Whitehorse) — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://www.yellowknife.ca/transit/accessible-transit/apply",
+    "label": "YKFlex accessible transit (Yellowknife) — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://www.yellowknife.ca/transit/specialized-transit",
+    "label": "YKFlex accessible transit (Yellowknife) — official source",
+    "kind": "source"
+  },
+  {
+    "url": "https://www.yellowknife.ca/transit/fares",
+    "label": "YKTransit discounted fare (Yellowknife) — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://www.yellowknife.ca/admission-and-passes/access-for-all",
+    "label": "Access for All (Yellowknife) — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://www.yellowknife.ca/seniors-and-disabled-tax-relief-form",
+    "label": "Senior and Disabled Tax Relief (Yellowknife) — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://www.yellowknife.ca/property-assessment-and-taxes/senior-and-disabled-tax-relief",
+    "label": "Senior and Disabled Tax Relief (Yellowknife) — official source",
+    "kind": "source"
+  },
+  {
+    "url": "https://iqaluit.ca/residents/recreation",
+    "label": "Free attendant admission (Iqaluit recreation) — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://iqaluit.ca/sites/default/files/by-law_no._1034_amendment_to_consolidated_fees_and_charges_by-law_no._813_eng.pdf",
+    "label": "Free attendant admission (Iqaluit recreation) — official source",
+    "kind": "source"
+  },
+  {
+    "url": "https://iqaluit.ca/content/law-no-1034-amendment-consolidated-fees-and-charges-law-no-813",
+    "label": "Lower fees for accessible building work (Iqaluit) — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://iqaluit.ca/content/application-reduction-fees-and-charges",
+    "label": "Reduction of Fees and Charges for hardship (Iqaluit) — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://iqaluit.ca/sites/default/files/consolidated_fees_charges_by-law_813.pdf",
+    "label": "Reduction of Fees and Charges for hardship (Iqaluit) — official source",
+    "kind": "source"
+  },
+  {
+    "url": "https://www.leduc.ca/residents/leduc-transit/assisted-services",
+    "label": "Leduc Assisted Transportation Service (LATS) — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://www.leduc.ca/residents/leduc-transit/transit-fees",
+    "label": "Free Leduc Transit rides for CNIB cardholders — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://www.coaldaletransit.ca/",
+    "label": "Coaldale & District Handi-Ride — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://www.coaldale.ca/recreation-centre",
+    "label": "Fee Assistance Program (Coaldale) — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://www.coaldale.ca/snow-angels-program",
+    "label": "Snow Angels Program (Coaldale) — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://www.kelowna.ca/parks-recreation/recreation-sport/recreation-programs-registration/adaptive-programs",
+    "label": "Recreation Access Pass (Kelowna) — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://ottawa.ca/en/living-ottawa/taxes/property-taxes/tax-adjustments-rebates-and-deferrals/full-property-tax-deferral-program",
+    "label": "Property Tax Deferral Programs (Ottawa) — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://london.ca/living-london/community-services/social-services-supports/income-related-transit-pass-program",
+    "label": "Income Related Transit Pass (London) — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://london.ca/living-london/recreation/play-your-way-fund",
+    "label": "Play Your Way Fund (London) — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://www.vaughan.ca/residential/recreation-programs-and-fitness/fee-assistance-programs",
+    "label": "RecAssist fee assistance (Vaughan) — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://www.vaughan.ca/residential/recreation-programs-and-fitness/inclusive-recreation",
+    "label": "Support person access to recreation (Vaughan) — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://townhvgb.com/wp-content/uploads/2026/03/property_tax_exemption_application_2026.pdf",
+    "label": "Property Tax Low Income Relief (Happy Valley-Goose Bay) — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://townhvgb.com/residents/property-tax-assessment/property-tax/",
+    "label": "Property Tax Low Income Relief (Happy Valley-Goose Bay) — official source",
+    "kind": "source"
+  },
+  {
+    "url": "https://labradorwest.com/labrador-city/wp-content/uploads/sites/2/2024/09/Property-Tax-Rebates-Thresholds-Affadavit.pdf",
+    "label": "Residential Property Tax Rebate (Labrador City) — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://labradorwest.com/labrador-city/residents/taxes/",
+    "label": "Residential Property Tax Rebate (Labrador City) — official source",
+    "kind": "source"
+  },
+  {
+    "url": "https://www.ville.baie-comeau.qc.ca/services/services-essentiels/transport/",
+    "label": "Transport adapté de Baie-Comeau — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://www.laval.ca/aides-subventions/programmes-subventions/programme-tarification-sociale-loisir/",
+    "label": "Programme de tarification sociale en loisir (Laval) — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://www.laval.ca/aides-subventions/programmes-subventions/personnes-agees-65-ans-et-plus/",
+    "label": "Subvention pour les personnes de 65 ans et plus (Laval) — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://www.longueuil.quebec/fr/formulaire-secours-adapte",
+    "label": "Programme secours adapté (agglomération de Longueuil) — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://brossard.ca/sujets/programme-daccompagnement/",
+    "label": "Programme d’accompagnement en camp de jour (Brossard) — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://montreal.ca/articles/integration-en-loisirs-de-personnes-ayant-des-besoins-particuliers-44689",
+    "label": "Accompagnement en loisirs (arrondissement d’Anjou) — apply",
     "kind": "apply"
   },
   {

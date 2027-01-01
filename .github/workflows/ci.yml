@@ -158,7 +158,7 @@ jobs:
   # The scope job picks the engines. The `if` is needed because GitHub Actions
   # treats an empty matrix as an error.
   browser:
-    name: Browser tests (${{ matrix.engine }})
+    name: Browser tests (${{ matrix.engine }}, ${{ matrix.shard }} of 2)
     needs: scope
     if: needs.scope.outputs.browsers != '[]'
     runs-on: ubuntu-latest
@@ -169,6 +169,10 @@ jobs:
       fail-fast: false
       matrix:
         engine: ${{ fromJSON(needs.scope.outputs.browsers) }}
+        # Two halves per engine: on 2027-01-01 a 12-minute apt install plus the full
+        # WebKit suite passed the 45-minute cap and cancelled a healthy release.
+        # Every test still runs; needs.browser is green only if all halves pass.
+        shard: [1, 2]
 
     steps:
       - name: Check out the repository
@@ -261,7 +265,7 @@ jobs:
       # and left annotations saying only "exit code 1". The config already picks
       # github + line when CI is set.
       - name: Browser and Worker tests
-        run: npx playwright test --project=app-${{ matrix.engine }} --project=worker-${{ matrix.engine }}
+        run: npx playwright test --project=app-${{ matrix.engine }} --project=worker-${{ matrix.engine }} --shard=${{ matrix.shard }}/2
         env:
           # Wrangler otherwise prompts about telemetry on first run, which would
           # hang a non-interactive runner.
@@ -275,7 +279,7 @@ jobs:
         if: failure()
         uses: actions/upload-artifact@v4
         with:
-          name: playwright-report-${{ matrix.engine }}
+          name: playwright-report-${{ matrix.engine }}-${{ matrix.shard }}
           path: |
             playwright-report/
             test-results/

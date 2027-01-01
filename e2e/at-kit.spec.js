@@ -36,8 +36,9 @@ for (const persona of personas) {
       // 2027-01-01, launch check: Alberta Income Support and Ontario Works moved from ready to
       // check, because basic needs and assets are never asked.
       // 2027-01-01: EI sickness and EI caregiving added as checks (caregiving only, under 12).
-      'ab-self': [1, 28], 'bc-child': [4, 30], 'on-family': [4, 26],
-      'bc-self': [10, 27], 'no-matches': [0, 13], returning: [1, 28],
+      // 2027-01-01: city programs added as checks: three in Calgary, two in Victoria, one in Ontario.
+      'ab-self': [1, 31], 'bc-child': [4, 30], 'on-family': [4, 27],
+      'bc-self': [10, 29], 'no-matches': [0, 13], returning: [1, 31],
     };
     const [ready, almost] = counts[persona.id];
     await expect(page.locator('.benefit.ready')).toHaveCount(ready);

@@ -1,0 +1,3453 @@
+{
+ "records": [
+  {
+   "id": "quebec-stac",
+   "cities": [
+    "Ville de Québec",
+    "L’Ancienne-Lorette",
+    "Saint-Augustin-de-Desmaures",
+    "Wendake"
+   ],
+   "province": "QC",
+   "level": "Ville de Québec",
+   "name": "Service de transport adapté de la Capitale (STAC) (Ville de Québec)",
+   "category": "Transit",
+   "amount": "Trajets de porte à porte sur réservation, à 2,05 $ le passage ou 51 $ par mois.",
+   "summary": "Le STAC offre des déplacements aux personnes dont le handicap limite beaucoup la mobilité.",
+   "note": "Le comité a 45 jours pour traiter la demande. Une difficulté à communiquer ne suffit pas seule. La carte OPUS-STAC est gratuite et valide 7 ans.",
+   "gate": "route",
+   "route": {
+    "short": "Vérifiez les critères du STAC.",
+    "unmet": "Il faut un handicap avec incapacité durable et une limite de mobilité reconnue par le STAC."
+   },
+   "eligibility": {
+    "mode": "all",
+    "items": [
+     "Votre handicap entraîne une incapacité importante et durable qui gêne les activités courantes.",
+     "Votre mobilité est limitée au point de nécessiter le transport adapté."
+    ]
+   },
+   "applyText": "Remplir le formulaire",
+   "applyUrl": "https://www.rtcquebec.ca/transport-adapte-stac/admission",
+   "source": "https://www.rtcquebec.ca/transport-adapte-stac/admission",
+   "detail": {
+    "aboutList": {
+     "lead": "Le STAC examine chaque demande.",
+     "items": [
+      "Le comité d’admission se réunit une fois par mois.",
+      "Les personnes admises reçoivent une carte et un numéro d’utilisateur."
+     ]
+    },
+    "steps": [
+     "Imprimez le formulaire ou demandez-le au STAC.",
+     "Faites remplir la partie 2 par un professionnel de la santé ou de l’école qui connaît votre diagnostic.",
+     "Postez le formulaire signé avec une photo récente et une preuve d’âge.",
+     "Après admission, réservez un déplacement."
+    ],
+    "documents": [
+     "Formulaire de demande d’admission signé",
+     "Photo récente de format passeport",
+     "Preuve d’âge"
+    ],
+    "tips": [
+     "Si vous habitez hors du territoire, demandez au STAC d’ouvrir un dossier de visiteur."
+    ],
+    "phone": "418 687-2641, option 2"
+   },
+   "quotes": [
+    {
+     "claim": "steps",
+     "text": "À remplir par un professionnel du réseau de la santé ou du réseau scolaire qui a accès au diagnostic du demandeur",
+     "url": "https://www.rtcquebec.ca/sites/default/files/2026-11/Demande%20admission%20transport%20adapt%C3%A9%20complet_0.pdf"
+    },
+    {
+     "claim": "documents",
+     "text": "Envoyez votre formulaire rempli, la photo en format passeport et une preuve d’âge",
+     "url": "https://www.rtcquebec.ca/sites/default/files/2026-11/Demande%20admission%20transport%20adapt%C3%A9%20complet_0.pdf"
+    },
+    {
+     "claim": "detail",
+     "text": "le client visiteur doit préalablement faire une demande d’ouverture de dossier au STAC.",
+     "url": "https://www.rtcquebec.ca/transport-adapte-stac/admission"
+    },
+    {
+     "claim": "amount",
+     "text": "Pour réserver votre prochain transport, téléphonez au 418 687-2641, option 0.",
+     "url": "https://www.rtcquebec.ca/transport-adapte-stac/reserver-un-transport"
+    },
+    {
+     "claim": "eligibility",
+     "text": "toute personne ayant une déficience entraînant une incapacité significative et persistante et qui est sujette à rencontrer des obstacles dans l'accomplissement d'activités courantes",
+     "url": "https://www.rtcquebec.ca/transport-adapte-stac/admission"
+    },
+    {
+     "claim": "eligibility",
+     "text": "Avoir, sur le plan de la mobilité, des limitations justifiant l'utilisation d'un service de transport adapté.",
+     "url": "https://www.rtcquebec.ca/transport-adapte-stac/admission"
+    },
+    {
+     "claim": "note",
+     "text": "Suite à la réception du formulaire, le comité d’admission a 45 jours pour traiter votre demande.",
+     "url": "https://www.rtcquebec.ca/transport-adapte-stac/admission"
+    },
+    {
+     "claim": "phone",
+     "text": "418 687-2641, option 2",
+     "url": "https://www.rtcquebec.ca/transport-adapte-stac/admission"
+    },
+    {
+     "claim": "detail",
+     "text": "Le STAC remet aux personnes admises une carte d'admission avec un numéro d'utilisateur.",
+     "url": "https://www.rtcquebec.ca/transport-adapte-stac/admission"
+    },
+    {
+     "claim": "amount",
+     "text": "Garantir un service porte-à-porte",
+     "url": "https://cdn.rtcquebec.ca/sites/default/files/2025-11/Guide_STAC_Simplifie-VF-Web_11-2025.pdf"
+    },
+    {
+     "claim": "amount",
+     "text": "1 passage : 2,05$",
+     "url": "https://www.rtcquebec.ca/transport-adapte-stac/tarifs"
+    },
+    {
+     "claim": "amount",
+     "text": "Laissez-passer mensuel : 51,00$",
+     "url": "https://www.rtcquebec.ca/transport-adapte-stac/tarifs"
+    },
+    {
+     "claim": "note",
+     "text": "Elle est gratuite et sera valide pendant 7 ans.",
+     "url": "https://www.rtcquebec.ca/transport-adapte-stac/tarifs"
+    },
+    {
+     "claim": "cities",
+     "text": "Territoire desservi",
+     "url": "https://www.rtcquebec.ca/transport-adapte-stac/propos-stac"
+    },
+    {
+     "claim": "note",
+     "text": "toutefois, cette incapacité ne peut à elle seule être retenue aux fins d’admission.",
+     "url": "https://www.rtcquebec.ca/transport-adapte-stac/admission"
+    }
+   ]
+  },
+  {
+   "id": "quebec-rtc-accompagnateur",
+   "cities": [
+    "Ville de Québec"
+   ],
+   "province": "QC",
+   "level": "Ville de Québec",
+   "name": "Laissez-passer Accompagnateur du RTC (Ville de Québec)",
+   "category": "Transit",
+   "amount": "Trajet gratuit pour la personne qui vous aide dans l’autobus du RTC.",
+   "summary": "Le laissez-passer est pour les personnes qui ont besoin d’aide pour prendre l’autobus.",
+   "note": "Vous payez votre trajet. Le laissez-passer est valide 3 ans et ne se prête pas. Montrez-le au chauffeur à chaque montée.",
+   "gate": "route",
+   "route": {
+    "short": "Vérifiez les règles du laissez-passer.",
+    "unmet": "Il faut un handicap ou une mobilité réduite qui empêche de prendre l’autobus du RTC sans aide."
+   },
+   "eligibility": {
+    "mode": "all",
+    "items": [
+     "Vous avez un handicap ou une mobilité réduite.",
+     "Vous ne pouvez pas utiliser l’autobus du RTC sans aide."
+    ]
+   },
+   "applyText": "Demander à votre spécialiste",
+   "applyUrl": "https://www.rtcquebec.ca/informations-pratiques/accessibilite/accompagnateur",
+   "source": "https://www.rtcquebec.ca/informations-pratiques/accessibilite/accompagnateur",
+   "detail": {
+    "aboutList": {
+     "lead": "Le laissez-passer est à votre nom.",
+     "items": [
+      "La personne qui vous aide ne paie pas son trajet.",
+      "Une carte d’admission du STAC peut aussi servir dans les autobus du RTC."
+     ]
+    },
+    "steps": [
+     "Demandez à votre spécialiste d’envoyer la demande à info@rtcquebec.ca.",
+     "Joignez une photo couleur de vous sur fond blanc.",
+     "Présentez le laissez-passer au chauffeur."
+    ],
+    "documents": [
+     "Photo couleur sur fond blanc"
+    ],
+    "tips": [],
+    "phone": "418 627-2511"
+   },
+   "quotes": [
+    {
+     "claim": "eligibility",
+     "text": "Le laissez-passer Accompagnateur est émis à une personne handicapée ou à mobilité réduite (demandeur) qui n'est pas en mesure d'utiliser les services du RTC sans l'aide d'une autre personne (accompagnateur).",
+     "url": "https://www.rtcquebec.ca/informations-pratiques/accessibilite/accompagnateur"
+    },
+    {
+     "claim": "amount",
+     "text": "Il permet à l'accompagnateur de se déplacer gratuitement avec la personne qu'il accompagne. La personne accompagnée doit payer son passage.",
+     "url": "https://www.rtcquebec.ca/informations-pratiques/accessibilite/accompagnateur"
+    },
+    {
+     "claim": "note",
+     "text": "Ce laissez-passer est valide pour 3 ans. Il ne peut être transféré à une autre personne que la personne accompagnée et il doit être présenté au chauffeur à chaque montée.",
+     "url": "https://www.rtcquebec.ca/informations-pratiques/accessibilite/accompagnateur"
+    },
+    {
+     "claim": "phone",
+     "text": "Pour en savoir plus : 418 627-2511.",
+     "url": "https://www.rtcquebec.ca/informations-pratiques/accessibilite/accompagnateur"
+    },
+    {
+     "claim": "documents",
+     "text": "La demande doit inclure une photo couleur sur fond blanc de la personne accompagnée.",
+     "url": "https://www.rtcquebec.ca/informations-pratiques/accessibilite/accompagnateur"
+    },
+    {
+     "claim": "steps",
+     "text": "Le demandeur doit communiquer avec son spécialiste qui pourra faire la demande par écrit au Service à la clientèle du RTC : info@rtcquebec.ca",
+     "url": "https://www.rtcquebec.ca/informations-pratiques/accessibilite/accompagnateur"
+    },
+    {
+     "claim": "detail",
+     "text": "Si vous êtes admis au transport adapté, vous pouvez être accompagné gratuitement dans le transport en commun régulier du RTC.",
+     "url": "https://www.rtcquebec.ca/informations-pratiques/accessibilite/accompagnateur"
+    }
+   ]
+  },
+  {
+   "id": "rimouski-transport-adapte",
+   "cities": [
+    "Rimouski"
+   ],
+   "province": "QC",
+   "level": "Rimouski",
+   "name": "Transport adapté (Rimouski)",
+   "category": "Transit",
+   "amount": "Trajets de porte à porte sur réservation, à 4 $ le passage au tarif courant.",
+   "summary": "Le chauffeur aide à monter et à descendre. Un comité local examine les demandes.",
+   "note": "Le tarif réduit vise les 65 ans et plus et les étudiants. Les enfants de 0 à 12 ans voyagent sans frais avec une personne de 16 ans ou plus, dans les limites fixées par la Société.",
+   "gate": "route",
+   "route": {
+    "short": "Vérifiez les critères du transport adapté.",
+    "unmet": "Il faut un handicap durable et une limite de mobilité reconnue."
+   },
+   "eligibility": {
+    "mode": "all",
+    "items": [
+     "Votre handicap entraîne une incapacité importante et durable qui gêne les activités courantes.",
+     "Votre mobilité est limitée au point de nécessiter le transport adapté."
+    ]
+   },
+   "applyText": "Voir le formulaire",
+   "applyUrl": "https://www.rimouskibus.com/upload/kcfinder/files/Formulaire%20transport%20adapte.pdf",
+   "source": "https://www.rimouskibus.com/pages/transport-adapte/admissibilite",
+   "detail": {
+    "aboutList": {
+     "lead": "La Société des transports de Rimouski offre ce service.",
+     "items": [
+      "Le service est offert tous les jours.",
+      "Le chauffeur peut aider à monter et à descendre."
+     ]
+    },
+    "steps": [
+     "Remplissez votre partie du formulaire.",
+     "Faites remplir l’attestation par un professionnel et joignez une photo et une preuve d’âge.",
+     "Attendez la décision du comité.",
+     "Réservez votre trajet après votre admission."
+    ],
+    "documents": [
+     "Formulaire avec l’attestation des incapacités",
+     "Photo récente et preuve d’âge"
+    ],
+    "tips": [],
+    "phone": "418-723-5555"
+   },
+   "quotes": [
+    {
+     "claim": "amount",
+     "text": "Il s’agit d’un service de porte-à-porte avec assistance du chauffeur pour l’embarquement et le débarquement, qui exige une réservation au préalable.",
+     "url": "https://www.rimouskibus.com/pages/transport-adapte"
+    },
+    {
+     "claim": "eligibility",
+     "text": "toute personne ayant une déficience entraînant une incapacité significative et persistante et qui est sujette à rencontrer des obstacles dans l'accomplissement d'activités courantes",
+     "url": "https://www.rimouskibus.com/pages/transport-adapte/admissibilite"
+    },
+    {
+     "claim": "eligibility",
+     "text": "Avoir, sur le plan de la mobilité, des limitations justifiant l’utilisation d’un service de transport adapté.",
+     "url": "https://www.rimouskibus.com/pages/transport-adapte/admissibilite"
+    },
+    {
+     "claim": "phone",
+     "text": "418-723-5555",
+     "url": "https://www.rimouskibus.com/pages/transport-adapte/admissibilite"
+    },
+    {
+     "claim": "detail",
+     "text": "7 jours sur 7, avec un premier départ à 7 heures et un dernier retour à minuit, et ce, tout au long de l’année.",
+     "url": "https://www.rimouskibus.com/pages/transport-adapte"
+    },
+    {
+     "claim": "amount",
+     "text": "Aller simple : 4,00 $, au comptant et en monnaie exacte",
+     "url": "https://www.rimouskibus.com/pages/transport-adapte/tarifs-4"
+    },
+    {
+     "claim": "documents",
+     "text": "Partie 2 - Attestation des incapacités (à remplir par le professionnel)",
+     "url": "https://www.rimouskibus.com/upload/kcfinder/files/Formulaire%20transport%20adapte.pdf"
+    },
+    {
+     "claim": "documents",
+     "text": "Une preuve d’âge",
+     "url": "https://www.rimouskibus.com/upload/kcfinder/files/Formulaire%20transport%20adapte.pdf"
+    },
+    {
+     "claim": "note",
+     "text": "Être âgé de 65 ans ou plus (pièce d'identité nécessaire)",
+     "url": "https://www.rimouskibus.com/pages/transport-adapte/tarifs-4"
+    },
+    {
+     "claim": "note",
+     "text": "Être étudiant à temps plein ou temps partiel dans un établissement reconnu (carte étudiante obligatoire à l'embarquement)",
+     "url": "https://www.rimouskibus.com/pages/transport-adapte/tarifs-4"
+    },
+    {
+     "claim": "note",
+     "text": "Gratuits, accompagnés d'une personne agée de 16 ans et +",
+     "url": "https://www.rimouskibus.com/pages/transport-adapte/tarifs-4"
+    }
+   ]
+  },
+  {
+   "id": "shawinigan-transport-adapte",
+   "cities": [
+    "Shawinigan",
+    "Saint-Mathieu-du-Parc",
+    "Saint-Boniface",
+    "Saint-Élie-de-Caxton",
+    "Charette"
+   ],
+   "province": "QC",
+   "level": "Régie de transport en commun de Shawinigan",
+   "name": "Transport adapté de la RTCS (Shawinigan)",
+   "category": "Transit",
+   "amount": "Trajets partagés de porte à porte sur réservation.",
+   "summary": "La régie de transport combine les trajets de plusieurs personnes dans un autobus adapté.",
+   "note": "Avisez le transporteur si vous annulez. Sinon, vous risquez de perdre l’accès au service.",
+   "gate": "route",
+   "route": {
+    "short": "Vérifiez les règles d’admission.",
+    "unmet": "Le comité vérifie si une incapacité durable gêne vos activités et limite vos déplacements."
+   },
+   "eligibility": {
+    "mode": "all",
+    "items": [
+     "Vous avez un handicap qui gêne vos activités de façon importante et durable.",
+     "Vous avez une limite de mobilité prévue par la politique du Québec."
+    ]
+   },
+   "applyText": "Faire une demande",
+   "applyUrl": "https://www.shawinigan.ca/services-aux-citoyens/transport/transport-adapte/",
+   "source": "https://www.shawinigan.ca/services-aux-citoyens/transport/transport-adapte/",
+   "detail": {
+    "aboutList": {
+     "lead": "Un comité examine votre demande.",
+     "items": [
+      "Le comité rend sa décision dans les 45 jours suivant la réception.",
+      "Le service dessert Shawinigan et quatre autres municipalités."
+     ]
+    },
+    "steps": [
+     "Remplissez le formulaire de demande.",
+     "Demandez à un professionnel de la santé ou de l’école qui connaît votre diagnostic de remplir la partie 2.",
+     "Joignez une photo récente et une preuve d’âge.",
+     "Envoyez le tout par courriel ou par la poste."
+    ],
+    "documents": [
+     "Formulaire de demande",
+     "Photo récente",
+     "Preuve d’âge"
+    ],
+    "tips": []
+   },
+   "quotes": [
+    {
+     "claim": "amount",
+     "text": "La RTCS exploite un service collectif de transport spécial pour personnes handicapées de type « porte à porte ». Il s’agit de transport en commun jumelant les déplacements de plusieurs personnes, et fonctionnant sur réservation.",
+     "url": "https://www.shawinigan.ca/services-aux-citoyens/transport/transport-adapte/"
+    },
+    {
+     "claim": "eligibility",
+     "text": "Puisque seules les personnes admises au transport adapté peuvent utiliser ce service, la personne qui souhaite en bénéficier doit compléter une demande d’admission.",
+     "url": "https://www.shawinigan.ca/services-aux-citoyens/transport/transport-adapte/"
+    },
+    {
+     "claim": "eligibility",
+     "text": "entraînant une incapacité significative et persistante",
+     "url": "https://cdn-contenu.quebec.ca/cdn-contenu/adm/min/transports/transports/transport_adapte/politique-admissibilite-transport-adapte-depliant.pdf?1655478950"
+    },
+    {
+     "claim": "eligibility",
+     "text": "limitations justifiant l’utilisation d’un service",
+     "url": "https://cdn-contenu.quebec.ca/cdn-contenu/adm/min/transports/transports/transport_adapte/politique-admissibilite-transport-adapte-depliant.pdf?1655478950"
+    },
+    {
+     "claim": "note",
+     "text": "Si vous devez annuler votre réservation, il est primordial d’aviser le transporteur, faute de quoi votre droit au transport adapté pourrait vous être retiré.",
+     "url": "https://www.shawinigan.ca/services-aux-citoyens/transport/transport-adapte/"
+    },
+    {
+     "claim": "detail",
+     "text": "Le comité rend la décision dans les 45 jours suivant la réception de la demande.",
+     "url": "https://www.shawinigan.ca/services-aux-citoyens/transport/transport-adapte/"
+    },
+    {
+     "claim": "cities",
+     "text": "Le territoire desservi par le service de transport adapté de la RTCS comprend tous les secteurs de Shawinigan, de même que les municipalités de Saint-Mathieu-du-Parc, Saint-Boniface, Saint-Élie-de-Caxton et Charette.",
+     "url": "https://www.shawinigan.ca/services-aux-citoyens/transport/transport-adapte/"
+    },
+    {
+     "claim": "documents",
+     "text": "Transmettez à la RTCS le formulaire complété, accompagné d’une preuve d’âge, soit par courriel ou par la poste.",
+     "url": "https://www.shawinigan.ca/services-aux-citoyens/transport/transport-adapte/"
+    },
+    {
+     "claim": "steps",
+     "text": "Partie 2 : à remplir par un professionnel du réseau de la santé ou du réseau scolaire qui a accès au diagnostic du demandeur.",
+     "url": "https://shawinigan.ca/wp-content/uploads/2021/04/Formulaire_admission_Transport_adapte_FR.pdf"
+    },
+    {
+     "claim": "documents",
+     "text": "acheminez le formulaire avec une photo récente, ainsi qu'une preuve d'âge",
+     "url": "https://shawinigan.ca/wp-content/uploads/2021/04/Formulaire_admission_Transport_adapte_FR.pdf"
+    }
+   ]
+  },
+  {
+   "id": "victoriaville-service-tac",
+   "cities": [
+    "Victoriaville"
+   ],
+   "province": "QC",
+   "level": "MRC d’Arthabaska",
+   "name": "Service TAC (Transport adapté) (Victoriaville)",
+   "category": "Transit",
+   "amount": "Trajets de porte à porte entre des lieux déterminés.",
+   "summary": "Le service vise les personnes qui ne peuvent pas prendre le transport régulier à cause d’un handicap physique, intellectuel ou visuel.",
+   "note": "Les limites temporaires ne sont pas acceptées. Les trajets occasionnels dépendent des places libres.",
+   "gate": "route",
+   "route": {
+    "short": "Vérifiez les critères du Service TAC.",
+    "unmet": "Il faut un handicap durable et une limite de mobilité qui empêche de prendre le transport régulier."
+   },
+   "eligibility": {
+    "mode": "all",
+    "items": [
+     "Votre handicap entraîne une incapacité importante et durable qui gêne les activités courantes.",
+     "Votre handicap vous empêche de prendre le transport en commun régulier."
+    ]
+   },
+   "applyText": "Remplir le formulaire",
+   "applyUrl": "https://victoriaville.ca/transport-collectif/rouli-bus",
+   "source": "https://victoriaville.ca/transport-collectif/rouli-bus",
+   "detail": {
+    "aboutList": {
+     "lead": "Le service fonctionne sur réservation.",
+     "items": [
+      "Le personnel aide à monter et à descendre.",
+      "Seuls les membres peuvent utiliser le service."
+     ]
+    },
+    "steps": [
+     "Remplissez le formulaire officiel.",
+     "Demandez à votre médecin traitant de remplir sa section.",
+     "Après l’admission, appelez pour réserver."
+    ],
+    "documents": [
+     "Formulaire d’admission avec la section du médecin"
+    ],
+    "tips": [],
+    "phone": "819-758-5959"
+   },
+   "quotes": [
+    {
+     "claim": "summary",
+     "text": "Le transport adapté est offert aux personnes vivant avec une déficience physique, intellectuelle ou visuelle qui ne peuvent pas utiliser le transport en commun régulier.",
+     "url": "https://victoriaville.ca/transport-collectif/rouli-bus"
+    },
+    {
+     "claim": "amount",
+     "text": "Ce service fonctionne sur réservation et offre un transport porte à porte entre des lieux déterminés.",
+     "url": "https://victoriaville.ca/transport-collectif/rouli-bus"
+    },
+    {
+     "claim": "eligibility",
+     "text": "toute personne ayant une déficience entraînant une incapacité significative et persistante et qui est sujette à rencontrer des obstacles dans l’accomplissement d’activités courantes",
+     "url": "https://victoriaville.ca/transport-collectif/rouli-bus"
+    },
+    {
+     "claim": "eligibility",
+     "text": "Le transport adapté est offert aux personnes vivant avec une déficience physique, intellectuelle ou visuelle qui ne peuvent pas utiliser le transport en commun régulier.",
+     "url": "https://victoriaville.ca/transport-collectif/rouli-bus"
+    },
+    {
+     "claim": "note",
+     "text": "Par conséquent, toute limitation temporaire (exemple: jambe fracturée) ne peut faire l'objet d'une demande d'admission.",
+     "url": "https://victoriaville.ca/transport-collectif/rouli-bus"
+    },
+    {
+     "claim": "note",
+     "text": "Il est aussi possible de demander des transports occasionnels, selon les disponibilités du service.",
+     "url": "https://victoriaville.ca/transport-collectif/rouli-bus"
+    },
+    {
+     "claim": "detail",
+     "text": "Seuls les membres peuvent bénéficier du Service TAC.",
+     "url": "https://victoriaville.ca/transport-collectif/rouli-bus"
+    },
+    {
+     "claim": "phone",
+     "text": "819-758-5959",
+     "url": "https://victoriaville.ca/transport-collectif/rouli-bus"
+    }
+   ]
+  },
+  {
+   "id": "rouyn-noranda-transport-adapte",
+   "cities": [
+    "Rouyn-Noranda"
+   ],
+   "province": "QC",
+   "level": "Rouyn-Noranda",
+   "name": "Transport adapté Rouyn-Noranda (Rouyn-Noranda)",
+   "category": "Transit",
+   "amount": "Trajets gratuits sur réservation en minibus adapté.",
+   "summary": "La Ville confie le service à Transport adapté Rouyn-Noranda.",
+   "note": "Il faut être admis ici ou à un autre service de transport adapté du Québec. Réservez ou annulez au moins 24 heures à l’avance.",
+   "gate": "route",
+   "route": {
+    "short": "Vérifiez votre admission au transport adapté.",
+    "unmet": "Il faut un handicap ou une perte d’autonomie et une admission au transport adapté."
+   },
+   "eligibility": {
+    "mode": "all",
+    "items": [
+     "Vous avez un handicap ou une perte d’autonomie.",
+     "Vous êtes admis au transport adapté à Rouyn-Noranda ou ailleurs au Québec."
+    ]
+   },
+   "applyText": "Télécharger le formulaire",
+   "applyUrl": "https://www.rouyn-noranda.ca/citoyens/transports/transport-adapte",
+   "source": "https://www.rouyn-noranda.ca/citoyens/transports/transport-adapte",
+   "detail": {
+    "aboutList": {
+     "lead": "Le service utilise un minibus adapté.",
+     "items": [
+      "Le minibus peut servir pour aller au travail, aux études ou à des soins.",
+      "Les trajets sont gratuits."
+     ]
+    },
+    "steps": [
+     "Remplissez le formulaire et joignez les attestations demandées.",
+     "Envoyez la demande par courriel ou par la poste.",
+     "Après admission, appelez pour réserver."
+    ],
+    "documents": [
+     "Formulaire de demande",
+     "Attestations demandées dans le formulaire"
+    ],
+    "tips": [],
+    "phone": "819 762-7368"
+   },
+   "quotes": [
+    {
+     "claim": "note",
+     "text": "Important : les réservations doivent être faites 24 heures à l’avance.",
+     "url": "https://www.rouyn-noranda.ca/citoyens/transports/transport-adapte"
+    },
+    {
+     "claim": "note",
+     "text": "L’usager doit annuler une réservation au minimum 24 heures à l’avance.",
+     "url": "https://www.rouyn-noranda.ca/citoyens/transports/transport-adapte"
+    },
+    {
+     "claim": "amount",
+     "text": "Le transport adapté est gratuit!",
+     "url": "https://www.rouyn-noranda.ca/citoyens/transports/transport-adapte"
+    },
+    {
+     "claim": "amount",
+     "text": "Service de transport en minibus adapté disponible pour augmenter l’autonomie et l’intégration des personnes handicapées pour se déplacer vers leurs lieux de travail, d’étude et de santé.",
+     "url": "https://www.rouyn-noranda.ca/citoyens/transports/transport-adapte"
+    },
+    {
+     "claim": "eligibility",
+     "text": "Transport adapté Rouyn-Noranda est offert aux personnes handicapées et/ou en perte d’autonomie qui sont admises au transport adapté.",
+     "url": "https://www.rouyn-noranda.ca/citoyens/transports/transport-adapte"
+    },
+    {
+     "claim": "note",
+     "text": "Vous pouvez être usager au Transport adapté Rouyn-Noranda ou être un usager d’un autre transporteur adapté du Québec pour bénéficier du service de transport.",
+     "url": "https://www.rouyn-noranda.ca/citoyens/transports/transport-adapte"
+    },
+    {
+     "claim": "phone",
+     "text": "Pour réserver, composez le 819 762-7368",
+     "url": "https://www.rouyn-noranda.ca/citoyens/transports/transport-adapte"
+    }
+   ]
+  },
+  {
+   "id": "rouyn-noranda-acces-loisirs",
+   "cities": [
+    "Rouyn-Noranda"
+   ],
+   "province": "QC",
+   "level": "Rouyn-Noranda",
+   "name": "Programme Accès-Loisirs Rouyn-Noranda (Rouyn-Noranda)",
+   "category": "Recreation",
+   "amount": "Places gratuites dans des activités de loisir.",
+   "summary": "Le programme aide les personnes à faible revenu à faire des activités sans frais.",
+   "note": "Inscrivez-vous en personne le 7 janvier 2027 de 17 h à 19 h ou le 8 janvier de 9 h à midi. Les places varient selon l’activité.",
+   "gate": "route",
+   "route": {
+    "short": "Vérifiez le seuil de revenu du programme.",
+    "unmet": "Le revenu avant impôt doit être sous le seuil qui correspond à la taille de votre famille."
+   },
+   "eligibility": {
+    "mode": "all",
+    "items": [
+     "Vous avez entre 0 et 99 ans.",
+     "Votre revenu familial avant impôt est sous le seuil affiché."
+    ]
+   },
+   "applyText": "Voir les heures d’inscription",
+   "applyUrl": "https://www.rouyn-noranda.ca/loisirs-et-culture/vie-communautaire-et-jeunesse/programme-acces-loisirs",
+   "source": "https://www.rouyn-noranda.ca/loisirs-et-culture/vie-communautaire-et-jeunesse/programme-acces-loisirs",
+   "detail": {
+    "aboutList": {
+     "lead": "Les places viennent des organismes partenaires.",
+     "items": [
+      "Les activités offertes dépendent des places libres.",
+      "L’inscription d’hiver se fait sans rendez-vous."
+     ]
+    },
+    "steps": [
+     "Vérifiez le seuil de revenu dans le tableau.",
+     "Apportez vos preuves aux inscriptions à la bibliothèque municipale."
+    ],
+    "documents": [
+     "Preuve de revenu",
+     "Preuve d’identité"
+    ],
+    "tips": [],
+    "phone": "819 797-7110, poste 7387"
+   },
+   "quotes": [
+    {
+     "claim": "amount",
+     "text": "Il n'y a aucuns frais, c'est GRATUIT!",
+     "url": "https://www.rouyn-noranda.ca/loisirs-et-culture/vie-communautaire-et-jeunesse/programme-acces-loisirs"
+    },
+    {
+     "claim": "eligibility",
+     "text": "Il s'adresse aux personnes de 0 à 99 ans vivant une situation de faible revenu",
+     "url": "https://www.rouyn-noranda.ca/loisirs-et-culture/vie-communautaire-et-jeunesse/programme-acces-loisirs"
+    },
+    {
+     "claim": "eligibility",
+     "text": "Pour être admissible, le revenu avant impôt doit être inférieur au seuil indiqué dans le tableau ci-dessous.",
+     "url": "https://www.rouyn-noranda.ca/loisirs-et-culture/vie-communautaire-et-jeunesse/programme-acces-loisirs"
+    },
+    {
+     "claim": "note",
+     "text": "7 janvier 2027 de 17 h à 19 h (formule 5 à 7)",
+     "url": "https://www.rouyn-noranda.ca/loisirs-et-culture/vie-communautaire-et-jeunesse/programme-acces-loisirs"
+    },
+    {
+     "claim": "note",
+     "text": "8 janvier 2027, de 9 h à 12 h",
+     "url": "https://www.rouyn-noranda.ca/loisirs-et-culture/vie-communautaire-et-jeunesse/programme-acces-loisirs"
+    },
+    {
+     "claim": "note",
+     "text": "Les places disponibles varient d'un loisir à l'autre et sont à la discrétion des organismes qui collaborent au programme Accès-Loisirs Rouyn-Noranda.",
+     "url": "https://www.rouyn-noranda.ca/loisirs-et-culture/vie-communautaire-et-jeunesse/programme-acces-loisirs"
+    },
+    {
+     "claim": "phone",
+     "text": "819 797-7110, poste 7387",
+     "url": "https://www.rouyn-noranda.ca/loisirs-et-culture/vie-communautaire-et-jeunesse/programme-acces-loisirs"
+    }
+   ]
+  },
+  {
+   "id": "joliette-transport-adapte",
+   "cities": [
+    "Joliette",
+    "Crabtree",
+    "Notre-Dame-de-Lourdes",
+    "Notre-Dame-des-Prairies",
+    "Saint-Ambroise-de-Kildare",
+    "Saint-Charles-Borromée",
+    "Sainte-Mélanie",
+    "Saint-Paul",
+    "Saint-Thomas",
+    "Village Saint-Pierre"
+   ],
+   "province": "QC",
+   "level": "MRC de Joliette",
+   "name": "Transport adapté de la MRC de Joliette (Joliette)",
+   "category": "Transit",
+   "amount": "Trajets de porte à porte en minibus ou en taxi.",
+   "summary": "Le service est offert sur demande aux résidents admis de la MRC de Joliette.",
+   "note": "Réservez avant 15 h la veille pour mardi à vendredi. Pour samedi à lundi, réservez avant 15 h le vendredi. Les jours fériés peuvent changer l’horaire.",
+   "gate": "route",
+   "route": {
+    "short": "Vérifiez les critères de la MRC.",
+    "unmet": "Il faut habiter dans la MRC et avoir un handicap durable qui limite la mobilité."
+   },
+   "eligibility": {
+    "mode": "all",
+    "items": [
+     "Vous habitez dans la MRC de Joliette.",
+     "Vous avez un handicap important et durable.",
+     "Votre mobilité est limitée au point de nécessiter le transport adapté."
+    ]
+   },
+   "applyText": "Ouvrir le formulaire",
+   "applyUrl": "https://mrcjoliette.qc.ca/transport-mrc-joliette/transport-adapte/inscription/",
+   "source": "https://mrcjoliette.qc.ca/transport-mrc-joliette/transport-adapte/admissibilite/",
+   "detail": {
+    "aboutList": {
+     "lead": "La MRC utilise des minibus et des taxis.",
+     "items": [
+      "Le véhicule dépend des disponibilités.",
+      "Le comité répond par écrit dans les 45 jours ouvrables après réception du formulaire."
+     ]
+    },
+    "steps": [
+     "Remplissez le formulaire.",
+     "Faites remplir la partie sur les incapacités par un professionnel de la santé.",
+     "Renvoyez le formulaire avec une photo, ou faites prendre la photo au terminus."
+    ],
+    "documents": [
+     "Formulaire de demande",
+     "Attestation des incapacités",
+     "Photo"
+    ],
+    "tips": [],
+    "phone": "450 759-8931"
+   },
+   "quotes": [
+    {
+     "claim": "amount",
+     "text": "Service de transport collectif offert aux résidents admissibles de la MRC de Joliette, de porte à porte, sur demande, effectué soit par un minibus, par taxi adapté ou taxi conventionnel selon les disponibilités établies par le répartiteur du service de transport adapté.",
+     "url": "https://mrcjoliette.qc.ca/transport-mrc-joliette/transport-adapte/"
+    },
+    {
+     "claim": "eligibility",
+     "text": "Être une personne handicapée, c’est-à-dire, avoir une déficience persistante et significative.",
+     "url": "https://mrcjoliette.qc.ca/transport-mrc-joliette/transport-adapte/admissibilite/"
+    },
+    {
+     "claim": "eligibility",
+     "text": "Avoir sur le plan de la mobilité des limitations justifiant l’utilisation d’un tel service de transport.",
+     "url": "https://mrcjoliette.qc.ca/transport-mrc-joliette/transport-adapte/admissibilite/"
+    },
+    {
+     "claim": "note",
+     "text": "Pour les déplacements du mardi au vendredi : au plus tard la veille avant 15 h",
+     "url": "https://mrcjoliette.qc.ca/transport-mrc-joliette/transport-adapte/"
+    },
+    {
+     "claim": "note",
+     "text": "Pour les déplacements du samedi, dimanche et lundi : au plus tard le vendredi avant 15 h.",
+     "url": "https://mrcjoliette.qc.ca/transport-mrc-joliette/transport-adapte/"
+    },
+    {
+     "claim": "note",
+     "text": "Lors de congés fériés, vous devez contacter le service afin de connaître les horaires de réservations.",
+     "url": "https://mrcjoliette.qc.ca/transport-mrc-joliette/transport-adapte/"
+    },
+    {
+     "claim": "detail",
+     "text": "Le comité d’admission vous fera part de sa décision par écrit dans les 45 jours ouvrables suivant la réception de votre formulaire.",
+     "url": "https://mrcjoliette.qc.ca/transport-mrc-joliette/transport-adapte/inscription/"
+    },
+    {
+     "claim": "phone",
+     "text": "450 759-8931",
+     "url": "https://mrcjoliette.qc.ca/transport-mrc-joliette/transport-adapte/inscription/"
+    },
+    {
+     "claim": "cities",
+     "text": "Uniquement pour les usagers admis résidant sur le territoire de la MRC de Joliette. Tout le territoire de la MRC de Joliette : Crabtree ; Joliette ; Notre-Dame-de-Lourdes ; Notre-Dame-des-Prairies ; Saint-Ambroise-de-Kildare ; Saint-Charles-Borromée ; Sainte-Mélanie ; Saint-Paul ; Saint-Thomas ; Village Saint-Pierre.",
+     "url": "https://mrcjoliette.qc.ca/transport-mrc-joliette/transport-adapte/territoire/"
+    }
+   ]
+  },
+  {
+   "id": "sept-iles-transport-adapte",
+   "cities": [
+    "Sept-Îles"
+   ],
+   "province": "QC",
+   "level": "Sept-Îles",
+   "name": "Transport adapté de la CTASI (Sept-Îles)",
+   "category": "Transit",
+   "amount": "Trajets payants de porte à porte sur réservation.",
+   "summary": "La Corporation de transport adapté de Sept-Îles offre des trajets aux personnes admises.",
+   "note": "Réservez au moins 24 heures à l’avance. À Moisie, Clarke et Gallix, le service se fait sur demande en dehors des heures les plus occupées.",
+   "gate": "route",
+   "route": {
+    "short": "Vérifiez vos besoins avec la CTASI.",
+    "unmet": "Il faut un handicap qui limite la mobilité, une mobilité réduite ou une perte d’autonomie."
+   },
+   "eligibility": {
+    "mode": "any",
+    "items": [
+     "Vous avez un handicap durable qui limite votre mobilité.",
+     "Votre mobilité est réduite de façon temporaire ou permanente.",
+     "Vous êtes en perte d’autonomie."
+    ]
+   },
+   "applyText": "Appeler pour faire une demande",
+   "applyUrl": "https://www.septiles.ca/fr/transport_75/",
+   "source": "https://www.septiles.ca/CLIENTS/1-villesi/docs/upload/sys_docs/CTASI_depliant_2019.pdf",
+   "detail": {
+    "aboutList": {
+     "lead": "Appelez la CTASI pour demander votre admission.",
+     "items": [
+      "L’admission peut être permanente, saisonnière ou temporaire pour une durée de 6 à 18 mois.",
+      "Le service facture chaque trajet."
+     ]
+    },
+    "steps": [
+     "Appelez la CTASI pour faire votre demande.",
+     "Une fois admis, appelez pendant les heures de bureau pour réserver."
+    ],
+    "documents": [],
+    "tips": [],
+    "phone": "418 962-7111"
+   },
+   "quotes": [
+    {
+     "claim": "amount",
+     "text": "« de porte à porte »",
+     "url": "https://www.septiles.ca/CLIENTS/1-villesi/docs/upload/sys_docs/CTASI_depliant_2019.pdf"
+    },
+    {
+     "claim": "amount",
+     "text": "L’usager doit défrayer à chaque passage le coût du transport.",
+     "url": "https://www.septiles.ca/CLIENTS/1-villesi/docs/upload/sys_docs/CTASI_depliant_2019.pdf"
+    },
+    {
+     "claim": "eligibility",
+     "text": "Aux personnes vivant avec un handicap persistant qui limite leur mobilité;",
+     "url": "https://www.septiles.ca/CLIENTS/1-villesi/docs/upload/sys_docs/CTASI_depliant_2019.pdf"
+    },
+    {
+     "claim": "eligibility",
+     "text": "Aux personnes à mobilité réduite, que ce soit de façon permanente ou temporaire",
+     "url": "https://www.septiles.ca/CLIENTS/1-villesi/docs/upload/sys_docs/CTASI_depliant_2019.pdf"
+    },
+    {
+     "claim": "eligibility",
+     "text": "Aux personnes en perte d’autonomie.",
+     "url": "https://www.septiles.ca/CLIENTS/1-villesi/docs/upload/sys_docs/CTASI_depliant_2019.pdf"
+    },
+    {
+     "claim": "note",
+     "text": "Les réservations doivent être faites au moins 24 heures à l’avance",
+     "url": "https://www.septiles.ca/CLIENTS/1-villesi/docs/upload/sys_docs/CTASI_depliant_2019.pdf"
+    },
+    {
+     "claim": "note",
+     "text": "service dans les secteurs Moisie, Clarke et Gallix, mais uniquement sur demande et en dehors des heures achalandées.",
+     "url": "https://www.septiles.ca/CLIENTS/1-villesi/docs/upload/sys_docs/CTASI_depliant_2019.pdf"
+    },
+    {
+     "claim": "detail",
+     "text": "(permanente), temporaire (de 6 à 18 mois) ou encore saisonnière (ex. hiver).",
+     "url": "https://www.septiles.ca/CLIENTS/1-villesi/docs/upload/sys_docs/CTASI_depliant_2019.pdf"
+    },
+    {
+     "claim": "phone",
+     "text": "418 962-7111",
+     "url": "https://www.septiles.ca/CLIENTS/1-villesi/docs/upload/sys_docs/CTASI_depliant_2019.pdf"
+    }
+   ]
+  },
+  {
+   "id": "valleyfield-camp-integration",
+   "cities": [
+    "Salaberry-de-Valleyfield"
+   ],
+   "province": "QC",
+   "level": "Salaberry-de-Valleyfield",
+   "name": "Programme d’intégration - Camp de jour (Salaberry-de-Valleyfield)",
+   "category": "Recreation",
+   "amount": "Aide pour prendre part aux activités du camp de jour.",
+   "summary": "Le camp peut offrir un accompagnateur ou adapter les activités selon les besoins de l’enfant.",
+   "note": "Demandes du 11 janvier au 26 février 2027. Ce n’est pas un service spécialisé, de répit ou de gardiennage.",
+   "gate": "route",
+   "route": {
+    "short": "Vérifiez les critères du camp de jour.",
+    "unmet": "Il faut résider dans la ville et avoir un handicap ou des besoins particuliers, et respecter l’âge du camp."
+   },
+   "eligibility": {
+    "mode": "all",
+    "items": [
+     "L’enfant réside à Salaberry-de-Valleyfield.",
+     "L’enfant a de 5 à 12 ans, ou a 4 ans et a terminé la maternelle 4 ans avant le début du camp.",
+     "L’enfant a un handicap ou des besoins particuliers."
+    ]
+   },
+   "applyText": "Remplir le formulaire Métaprisme",
+   "applyUrl": "https://salaberry-de-valleyfield.metaprisme.com/",
+   "source": "https://www.ville.valleyfield.qc.ca/camps?r=camp",
+   "detail": {
+    "aboutList": {
+     "lead": "L’enfant reste avec son groupe au camp.",
+     "items": [
+      "La personne qui accompagne l’enfant ne remplace pas l’animateur.",
+      "Le camp peut aussi adapter le matériel, les lieux ou l’organisation."
+     ]
+    },
+    "steps": [
+     "Écrivez à cdj@ville.valleyfield.qc.ca si votre enfant a des besoins particuliers.",
+     "Remplissez le formulaire Métaprisme.",
+     "Attendez la réponse du camp, prévue avant le 1er avril.",
+     "Si le camp accepte la demande, inscrivez l’enfant à partir du 1er avril 2027."
+    ],
+    "documents": [],
+    "tips": [],
+    "phone": "450 370-4300, option 2"
+   },
+   "quotes": [
+    {
+     "claim": "steps",
+     "text": "Avant le 1er avril Courriel confirmant l’acceptation de votre enfant et accès à la plate-forme d’inscription 1er avril Début des inscriptions officielles au camp de jour.",
+     "url": "https://www.ville.valleyfield.qc.ca/camps?r=camp"
+    },
+    {
+     "claim": "phone",
+     "text": "Téléphone : 450 370-4300 option 2",
+     "url": "https://www.ville.valleyfield.qc.ca/camps?r=camp"
+    },
+    {
+     "claim": "amount",
+     "text": "Le programme d’intégration vise à permettre aux enfants ayant des besoins particuliers ou vivant avec un handicap de participer aux activités régulières du camp de jour, avec le soutien nécessaire à leur intégration.",
+     "url": "https://www.ville.valleyfield.qc.ca/camps?r=camp"
+    },
+    {
+     "claim": "eligibility",
+     "text": "Le camp s’adresse aux jeunes résidents de Salaberry-de-Valleyfield âgés de 5 à 12 ans. Les enfants de 4 ans sont également admissibles s’ils ont complété la maternelle 4 ans avant le début des activités du camp de jour.",
+     "url": "https://www.ville.valleyfield.qc.ca/camps?r=camp"
+    },
+    {
+     "claim": "note",
+     "text": "La période d'inscription aura lieu du 11 janvier au 26 février 2027.",
+     "url": "https://www.ville.valleyfield.qc.ca/camps?r=camp"
+    },
+    {
+     "claim": "note",
+     "text": "Le programme ne représente pas un service spécialisé, ni un service de répit ou de gardiennage.",
+     "url": "https://www.ville.valleyfield.qc.ca/camps?r=camp"
+    },
+    {
+     "claim": "detail",
+     "text": "Des adaptations matérielles, environnementales ou organisationnelles peuvent aussi être mises en place, selon les besoins de l’enfant.",
+     "url": "https://www.ville.valleyfield.qc.ca/camps?r=camp"
+    }
+   ]
+  },
+  {
+   "id": "valleyfield-transport-adapte",
+   "cities": [
+    "Salaberry-de-Valleyfield",
+    "Coteau-du-Lac",
+    "Les Coteaux",
+    "Rivière-Beaudette",
+    "Saint-Louis-de-Gonzague",
+    "Saint-Polycarpe",
+    "Saint-Stanislas-de-Kostka",
+    "Saint-Zotique",
+    "Saint-Étienne-de-Beauharnois",
+    "Saint-Télesphore"
+   ],
+   "province": "QC",
+   "level": "Société de transport de Salaberry-de-Valleyfield",
+   "name": "Transport adapté de la STSV (Salaberry-de-Valleyfield)",
+   "category": "Transit",
+   "amount": "Aller simple au tarif courant : 4,60 $ dans votre ville ou 8,25 $ dans la zone B.",
+   "summary": "La STSV gère les demandes d’admission et les réservations pour ce service municipal.",
+   "note": "Réservez au moins quatre heures à l’avance. La difficulté à communiquer ne suffit pas à elle seule.",
+   "gate": "route",
+   "route": {
+    "short": "Vérifiez les critères de transport adapté.",
+    "unmet": "Il faut une incapacité qui limite les déplacements et qui répond aux critères du transport adapté."
+   },
+   "eligibility": {
+    "mode": "all",
+    "items": [
+     "Une incapacité limite vos déplacements en transport régulier.",
+     "Votre situation répond aux critères de la politique de transport adapté du Québec."
+    ]
+   },
+   "applyText": "Remplir le formulaire d’admission",
+   "applyUrl": "https://stsv.ca/transport-adapte",
+   "source": "https://stsv.ca/transport-adapte",
+   "detail": {
+    "aboutList": {
+     "lead": "Le service est offert toute l’année.",
+     "items": [
+      "La STSV reçoit les demandes d’admission.",
+      "Les tarifs varient selon la destination."
+     ]
+    },
+    "steps": [
+     "Demandez à un professionnel de la santé de remplir le formulaire.",
+     "Envoyez la demande à la STSV par courriel.",
+     "Après admission, réservez auprès de la STSV."
+    ],
+    "documents": [
+     "Formulaire de demande d’admission",
+     "Attestation des incapacités"
+    ],
+    "tips": [],
+    "phone": "450 370-0155"
+   },
+   "quotes": [
+    {
+     "claim": "amount",
+     "text": "Un service dédié aux personnes dont une incapacité limite les déplacements en transport régulier.",
+     "url": "https://stsv.ca/transport-adapte"
+    },
+    {
+     "claim": "eligibility",
+     "text": "L’admissibilité relève de la politique du ministère des Transports du Québec.",
+     "url": "https://stsv.ca/transport-adapte"
+    },
+    {
+     "claim": "note",
+     "text": "Les usagers doivent réserver quatre heures à l’avance, minimalement.",
+     "url": "https://www.ville.valleyfield.qc.ca/transport-adapte"
+    },
+    {
+     "claim": "note",
+     "text": "Incapacité de communiquer de façon verbale ou gestuelle. Cette incapacité ne peut toutefois pas être retenue seule aux fins d’admission.",
+     "url": "https://stsv.ca/transport-adapte"
+    },
+    {
+     "claim": "detail",
+     "text": "365 jours par année",
+     "url": "https://www.ville.valleyfield.qc.ca/transport-adapte"
+    },
+    {
+     "claim": "phone",
+     "text": "Par téléphone, le transport adapté a sa propre ligne : 450 370-0155",
+     "url": "https://stsv.ca/transport-adapte"
+    },
+    {
+     "claim": "cities",
+     "text": "Municipalités desservies sur le territoire Coteau-du-Lac Les Coteaux Rivière-Beaudette Saint-Louis-de-Gonzague Saint-Polycarpe Saint-Stanislas-de-Kostka Saint-Zotique Salaberry-de-Valleyfield Saint-Étienne-de-Beauharnois Saint-Télesphore",
+     "url": "https://stsv.ca/transport-adapte"
+    },
+    {
+     "claim": "amount",
+     "text": "1 passage 4,60 $ 2,85 $",
+     "url": "https://stsv.ca/transport-adapte"
+    },
+    {
+     "claim": "amount",
+     "text": "1 passage 8,25 $ 6,20 $",
+     "url": "https://stsv.ca/transport-adapte"
+    }
+   ]
+  },
+  {
+   "id": "saint-hyacinthe-transport-adapte",
+   "cities": [
+    "Saint-Hyacinthe",
+    "La Présentation",
+    "Saint-Barnabé-Sud",
+    "Saint-Bernard-de-Michaudville",
+    "Saint-Damase",
+    "Saint-Denis-sur-Richelieu",
+    "Saint-Dominique",
+    "Sainte-Hélène-de-Bagot",
+    "Sainte-Madeleine",
+    "Sainte-Marie-Madeleine",
+    "Saint-Hugues",
+    "Saint-Jude",
+    "Saint-Liboire",
+    "Saint-Louis",
+    "Saint-Marcel-de-Richelieu",
+    "Saint-Pie",
+    "Saint-Simon",
+    "Saint-Valérien-de-Milton"
+   ],
+   "province": "QC",
+   "level": "MRC des Maskoutains",
+   "name": "Transport adapté de la MRC des Maskoutains (Saint-Hyacinthe)",
+   "category": "Transit",
+   "amount": "Trajets de porte à porte en autobus, minibus ou taxi.",
+   "summary": "La MRC dessert les personnes dont le handicap limite la mobilité. Il faut être admis avant de voyager.",
+   "note": "La difficulté à communiquer ne suffit pas seule. Montrez votre carte au transporteur en montant.",
+   "gate": "route",
+   "route": {
+    "short": "Vérifiez les critères de transport adapté.",
+    "unmet": "Il faut un handicap durable et une limite de mobilité reconnue, attestée par un professionnel de la santé."
+   },
+   "eligibility": {
+    "mode": "all",
+    "items": [
+     "Vous avez un handicap durable qui limite vos activités courantes.",
+     "Vous avez une des limites de mobilité reconnues par la politique.",
+     "Un professionnel de la santé atteste vos limites."
+    ]
+   },
+   "applyText": "Télécharger le formulaire",
+   "applyUrl": "https://www.mrcmaskoutains.qc.ca/transport-adapte-admission",
+   "source": "https://www.mrcmaskoutains.qc.ca/transport-adapte-admission",
+   "detail": {
+    "aboutList": {
+     "lead": "La MRC examine les demandes d’admission.",
+     "items": [
+      "Le service est de porte à porte.",
+      "La carte indique si vous pouvez être accompagné.",
+      "Si votre admission est temporaire, envoyez un nouveau formulaire à la fin de la période.",
+      "Une admission saisonnière est valide du 1er octobre au 30 avril.",
+      "Après plus d’un an sans trajet, demandez la réouverture de votre dossier.",
+      "Après plus de sept ans sans trajet, faites une nouvelle demande."
+     ]
+    },
+    "steps": [
+     "Téléchargez le formulaire.",
+     "Demandez à un professionnel de la santé de le remplir.",
+     "Présentez votre carte au transporteur après admission."
+    ],
+    "documents": [
+     "Formulaire d’admission"
+    ],
+    "tips": [],
+    "phone": "450 774-8810, option 3"
+   },
+   "quotes": [
+    {
+     "claim": "amount",
+     "text": "Assuré par des autobus, des minibus et des taxis réguliers et adaptés, ce service est disponible sur inscription et offert selon une formule porte à porte.",
+     "url": "https://www.st-hyacinthe.ca/services-aux-citoyens/transport-collectif/transport-regional-et-adapte"
+    },
+    {
+     "claim": "eligibility",
+     "text": "avoir une déficience significative et persistante et être limitée dans l’accomplissement de ses activités normales",
+     "url": "https://www.mrcmaskoutains.qc.ca/transport-adapte-admission"
+    },
+    {
+     "claim": "eligibility",
+     "text": "Être une personne qui, sur le plan de la mobilité, a l’une des limitations reconnues justifiant l’utilisation d’un tel service.",
+     "url": "https://www.mrcmaskoutains.qc.ca/transport-adapte-admission"
+    },
+    {
+     "claim": "eligibility",
+     "text": "Ces limitations doivent être attestées par un professionnel de la santé.",
+     "url": "https://www.mrcmaskoutains.qc.ca/transport-adapte-admission"
+    },
+    {
+     "claim": "note",
+     "text": "Avoir une incapacité à communiquer de façon verbale ou gestuelle (cette incapacité doit être jumelée à un des critères ci-dessus).",
+     "url": "https://www.mrcmaskoutains.qc.ca/transport-adapte-admission"
+    },
+    {
+     "claim": "note",
+     "text": "Nous vous demandons de la présenter au transporteur lors de vos embarquements.",
+     "url": "https://www.mrcmaskoutains.qc.ca/transport-adapte-admission"
+    },
+    {
+     "claim": "detail",
+     "text": "Cette carte désigne votre type d’admission ainsi que votre droit à l’accompagnement.",
+     "url": "https://www.mrcmaskoutains.qc.ca/transport-adapte-admission"
+    },
+    {
+     "claim": "phone",
+     "text": "450 774-8810, option 3",
+     "url": "https://www.mrcmaskoutains.qc.ca/transport-adapte-admission"
+    },
+    {
+     "claim": "cities",
+     "text": "Municipalités desservies par le transport adapté",
+     "url": "https://www.mrcmaskoutains.qc.ca/transport-adapte-admission"
+    },
+    {
+     "claim": "detail",
+     "text": "À la date d’échéance, nous vous demanderons de nous faire parvenir un nouveau formulaire.",
+     "url": "https://www.mrcmaskoutains.qc.ca/transport-adapte-admission"
+    },
+    {
+     "claim": "detail",
+     "text": "Valide pour les mois d’hiver, soit du 1er octobre au 30 avril de chaque année.",
+     "url": "https://www.mrcmaskoutains.qc.ca/transport-adapte-admission"
+    },
+    {
+     "claim": "detail",
+     "text": "Si vous n’utilisez pas le transport pendant plus d’un an, votre dossier sera fermé mais conservé à nos bureaux.",
+     "url": "https://www.mrcmaskoutains.qc.ca/transport-adapte-admission"
+    },
+    {
+     "claim": "detail",
+     "text": "Noter que si le service n’a pas été utiliser depuis plus de 7 ans, le dossier est détruit. Une nouvelle demande d’admission est alors requise.",
+     "url": "https://www.mrcmaskoutains.qc.ca/transport-adapte-admission"
+    }
+   ]
+  },
+  {
+   "id": "magog-transport-adapte",
+   "cities": [
+    "Magog",
+    "Austin",
+    "Ayer’s Cliff",
+    "Bolton-Est",
+    "Canton de Hatley",
+    "Canton de Stanstead",
+    "Eastman",
+    "North Hatley",
+    "Orford",
+    "Potton",
+    "Sainte-Catherine-de-Hatley",
+    "Stanstead"
+   ],
+   "province": "QC",
+   "level": "MRC de Memphrémagog",
+   "name": "Transport adapté de la MRC de Memphrémagog (Magog)",
+   "category": "Transit",
+   "amount": "Trajets de porte à porte à 5 $ dans la MRC, ou 45 $ pour 10 trajets.",
+   "summary": "Acti-Bus gère le service de la MRC. Un comité examine les demandes des personnes qui ont un handicap et des limites de mobilité.",
+   "note": "Une difficulté à communiquer ne suffit pas seule. Le comité répond dans les 45 jours suivant la réception du formulaire.",
+   "gate": "route",
+   "route": {
+    "short": "Vérifiez les critères de transport adapté.",
+    "unmet": "Il faut un handicap durable et une limite de mobilité reconnue qui justifie le transport adapté."
+   },
+   "eligibility": {
+    "mode": "all",
+    "items": [
+     "Votre handicap est important et durable et gêne vos activités courantes.",
+     "Vous avez une des limites de mobilité reconnues pour le transport adapté."
+    ]
+   },
+   "applyText": "Remplir une demande",
+   "applyUrl": "https://transportmemphremagog.com/demande-dadmission/",
+   "source": "https://transportmemphremagog.com/transport-adapte/",
+   "detail": {
+    "aboutList": {
+     "lead": "Un comité examine la demande.",
+     "items": [
+      "Les déplacements de porte à porte couvrent les municipalités qui participent.",
+      "Les demandes incomplètes sont retournées.",
+      "Réservez avant midi un jour ouvrable avant le trajet.",
+      "Pour un trajet du samedi au lundi, réservez avant midi le vendredi.",
+      "Annulez par téléphone au moins une heure avant le trajet pour éviter des frais."
+     ]
+    },
+    "steps": [
+     "Remplissez le formulaire.",
+     "Joignez les documents demandés dans le formulaire.",
+     "Envoyez le dossier à Transport MRC de Memphrémagog."
+    ],
+    "documents": [
+     "Formulaire d’admission",
+     "Documents demandés dans le formulaire"
+    ],
+    "tips": [],
+    "phone": "819 849-3024, poste 3"
+   },
+   "quotes": [
+    {
+     "claim": "summary",
+     "text": "À compter du 6 juillet 2026, l’ensemble des opérations sera officiellement pris en charge par Acti-Bus.",
+     "url": "https://transportmemphremagog.com/transport-adapte/la-mrc-de-memphremagog-annonce-la-transition-des-activites-de-transport-collectif-et-adapte-vers-acti-bus/"
+    },
+    {
+     "claim": "phone",
+     "text": "Les usagers sont invités à joindre le service de transport d’Acti-Bus au 819 849-3024, poste 3.",
+     "url": "https://transportmemphremagog.com/transport-adapte/la-mrc-de-memphremagog-annonce-la-transition-des-activites-de-transport-collectif-et-adapte-vers-acti-bus/"
+    },
+    {
+     "claim": "cities",
+     "text": "Horaire de service en transport adapté (en vigueur à compter du 26 mai 2023)",
+     "url": "https://transportmemphremagog.com/wp-content/uploads/2023/04/Avis-de-modification-des-horaires-de-services-en-vigueur-le-26-mai-2023.pdf"
+    },
+    {
+     "claim": "amount",
+     "text": "5$ / déplacement 45$ / laissez-passer de 10 voyages",
+     "url": "https://transportmemphremagog.com/transport-adapte-deplacement-sur-le-territoire-de-la-mrc/"
+    },
+    {
+     "claim": "detail",
+     "text": "Requises avant midi et un jour ouvrable avant votre déplacement. Pour les déplacements du samedi, dimanche et lundi, les réservations sont nécessaires avant midi le vendredi.",
+     "url": "https://transportmemphremagog.com/transport-adapte-deplacement-sur-le-territoire-de-la-mrc/"
+    },
+    {
+     "claim": "detail",
+     "text": "En cas d’annulation, il est de votre responsabilité de nous en aviser par téléphone au moins 1h d’avance, et ainsi éviter une pénalité.",
+     "url": "https://transportmemphremagog.com/transport-adapte-deplacement-sur-le-territoire-de-la-mrc/"
+    },
+    {
+     "claim": "amount",
+     "text": "De type porte à porte pour les 12 municipalités participantes.",
+     "url": "https://transportmemphremagog.com/transport-adapte/"
+    },
+    {
+     "claim": "eligibility",
+     "text": "Être une personne handicapée, c’est-à-dire avoir une déficience significative et persistante et être limitée dans l’accomplissement des activités normales;",
+     "url": "https://transportmemphremagog.com/transport-adapte/"
+    },
+    {
+     "claim": "eligibility",
+     "text": "Avoir des limitations sur le plan de la mobilité justifiant l’utilisation d’un tel service.",
+     "url": "https://transportmemphremagog.com/transport-adapte/"
+    },
+    {
+     "claim": "note",
+     "text": "Toutefois, cette incapacité ne peut, à elle seule, être retenue aux fins d'admission;",
+     "url": "https://transportmemphremagog.com/transport-adapte/"
+    },
+    {
+     "claim": "note",
+     "text": "Le comité d’admission vous fera part de sa décision par écrit dans les 45 jours suivant la réception de votre formulaire.",
+     "url": "https://transportmemphremagog.com/demande-dadmission/"
+    },
+    {
+     "claim": "detail",
+     "text": "Veuillez noter que toute demande incomplète sera retournée à l’expéditeur",
+     "url": "https://transportmemphremagog.com/demande-dadmission/"
+    },
+    {
+     "claim": "phone",
+     "text": "Téléphonez-nous au 819 849-3024.",
+     "url": "https://transportmemphremagog.com/transport-adapte/"
+    }
+   ]
+  },
+  {
+   "id": "thetford-mines-transport-adapte",
+   "cities": [
+    "Thetford Mines"
+   ],
+   "province": "QC",
+   "level": "Thetford Mines",
+   "name": "Transport adapté de la région de Thetford (Thetford Mines)",
+   "category": "Transit",
+   "amount": "Trajets de transport adapté à Thetford Mines.",
+   "summary": "Une corporation créée par des municipalités offre des trajets aux personnes handicapées admises.",
+   "note": "Réservez par téléphone au moins un jour ouvrable à l’avance. Le bureau ferme les jours fériés.",
+   "gate": "route",
+   "route": {
+    "short": "Vérifiez les critères et demandez l’admission.",
+    "unmet": "Il faut un handicap qui empêche certains trajets en transport régulier ou en voiture et une admission."
+   },
+   "eligibility": {
+    "mode": "all",
+    "items": [
+     "Vous avez un handicap qui vous empêche parfois ou toujours de prendre le transport régulier ou de conduire.",
+     "Le comité a accepté votre demande d’admission."
+    ]
+   },
+   "applyText": "Consulter le formulaire",
+   "applyUrl": "https://www.villethetford.ca/vivre-a-thetford/deplacements/transport-adapte/",
+   "source": "https://www.villethetford.ca/vivre-a-thetford/deplacements/transport-adapte/",
+   "detail": {
+    "aboutList": {
+     "lead": "Le service fonctionne sur réservation.",
+     "items": [
+      "Le comité examine la demande selon les règles du Québec.",
+      "Le service peut annuler les trajets quand les écoles ferment pour une tempête."
+     ]
+    },
+    "steps": [
+     "Remplissez le formulaire d’admission.",
+     "Renvoyez-le au bureau du transport adapté.",
+     "Après admission, appelez le bureau pour réserver."
+    ],
+    "documents": [
+     "Formulaire de demande d’admission"
+    ],
+    "tips": [
+     "Un trajet hors de la ville, mais dans la MRC, dépend des places libres et se paie au coût réel."
+    ],
+    "phone": "418 338-6599, poste 1"
+   },
+   "quotes": [
+    {
+     "claim": "phone",
+     "text": "Admission et réservation : poste 1",
+     "url": "https://www.villethetford.ca/wp-content/uploads/2026/03/plan-transport-2025-Ville-TM.pdf"
+    },
+    {
+     "claim": "detail",
+     "text": "La possibilité pour un usager de bénéficier du Transport pour se rendre à l’extérieur de la Ville, mais dans les limites de la MRC sera géré en dehors du présent plan, sur disponibilité et au réel prix coûtant.",
+     "url": "https://www.villethetford.ca/wp-content/uploads/2026/03/plan-transport-2025-Ville-TM.pdf"
+    },
+    {
+     "claim": "amount",
+     "text": "offrir un service collectif de transport adapté aux personnes handicapées de la Ville de Thetford.",
+     "url": "https://www.villethetford.ca/vivre-a-thetford/deplacements/transport-adapte/"
+    },
+    {
+     "claim": "eligibility",
+     "text": "personnes handicapées ne pouvant, en tout temps ou dans certaines conditions, utiliser le transport en commun régulier ou conduire son propre véhicule.",
+     "url": "https://www.villethetford.ca/vivre-a-thetford/deplacements/transport-adapte/"
+    },
+    {
+     "claim": "eligibility",
+     "text": "la personne devra avoir reçu une réponse positive à sa demande d'admission",
+     "url": "https://www.villethetford.ca/wp-content/uploads/2026/03/plan-transport-2025-Ville-TM.pdf"
+    },
+    {
+     "claim": "note",
+     "text": "Toute réservation devra être faite au minimum une journée ouvrable à l’avance",
+     "url": "https://www.villethetford.ca/wp-content/uploads/2026/03/plan-transport-2025-Ville-TM.pdf"
+    },
+    {
+     "claim": "note",
+     "text": "Il n’est pas possible d’effectuer une réservation lors de jours fériés",
+     "url": "https://www.villethetford.ca/wp-content/uploads/2026/03/plan-transport-2025-Ville-TM.pdf"
+    },
+    {
+     "claim": "detail",
+     "text": "Les services sont annulés lorsque les écoles de la région sont fermées pour cause de tempête.",
+     "url": "https://www.villethetford.ca/wp-content/uploads/2026/03/plan-transport-2025-Ville-TM.pdf"
+    },
+    {
+     "claim": "phone",
+     "text": "418 338-6599",
+     "url": "https://www.villethetford.ca/vivre-a-thetford/deplacements/transport-adapte/"
+    }
+   ]
+  },
+  {
+   "id": "saint-georges-camp-integration",
+   "cities": [
+    "Saint-Georges"
+   ],
+   "province": "QC",
+   "level": "Saint-Georges",
+   "name": "Programme d’intégration au camp de jour (Saint-Georges)",
+   "category": "Recreation",
+   "amount": "Soutien d’un animateur pour participer aux activités du camp de jour.",
+   "summary": "La Ville aide les enfants ayant des besoins particuliers à prendre part aux activités avec leur groupe.",
+   "note": "Faites une nouvelle demande au plus tard le dernier vendredi de février chaque année. Le nombre de places dépend du personnel disponible. Le camp ne donne pas de soins médicaux.",
+   "gate": "route",
+   "route": {
+    "short": "Vérifiez l’âge, le lieu de résidence et les besoins.",
+    "unmet": "Il faut habiter à Saint-Georges, avoir de 6 à 12 ans et pouvoir participer à la plupart des activités avec du soutien."
+   },
+   "eligibility": {
+    "mode": "all",
+    "items": [
+     "L’enfant réside à Saint-Georges.",
+     "L’enfant a de 6 à 12 ans au 30 septembre de l’année en cours.",
+     "L’enfant a des besoins particuliers et doit être accompagné au camp.",
+     "L’enfant veut et peut participer à la plupart des activités avec l’aide de l’animateur.",
+     "Le parent lit la politique et signe une autorisation de partager les renseignements.",
+     "L’enfant respecte les règles de sécurité du camp."
+    ]
+   },
+   "applyText": "Consulter le guide du programme",
+   "applyUrl": "https://loisirs.saint-georges.ca/camp-de-jour/programme-dintegration/",
+   "source": "https://loisirs.saint-georges.ca/camp-de-jour/programme-dintegration/",
+   "detail": {
+    "aboutList": {
+     "lead": "Le camp aide l’enfant à participer avec son groupe.",
+     "items": [
+      "Le service n’est pas un camp spécialisé.",
+      "Il faut déposer une demande chaque année."
+     ]
+    },
+    "steps": [
+     "Lisez la politique d’intégration.",
+     "Remplissez la demande avant la date limite et signez l’autorisation.",
+     "Inscrivez votre enfant au camp durant la période d’inscription."
+    ],
+    "documents": [
+     "Formulaire de demande",
+     "Autorisation de partager les renseignements"
+    ],
+    "tips": [],
+    "phone": "418 228-8155, poste 4689"
+   },
+   "quotes": [
+    {
+     "claim": "amount",
+     "text": "Son rôle est de favoriser l’intégration de l’enfant en adaptant les activités et le déroulement de la journée selon ses capacités et ses besoins",
+     "url": "https://loisirs.saint-georges.ca/camp-de-jour/programme-dintegration/"
+    },
+    {
+     "claim": "eligibility",
+     "text": "Être résident de la Ville de Saint-Georges;",
+     "url": "https://loisirs.saint-georges.ca/camp-de-jour/programme-dintegration/"
+    },
+    {
+     "claim": "eligibility",
+     "text": "Être âgé de 6 à 12 ans au 30 septembre de l’année en cours;",
+     "url": "https://loisirs.saint-georges.ca/camp-de-jour/programme-dintegration/"
+    },
+    {
+     "claim": "eligibility",
+     "text": "Favoriser l’accès au camp de jour des enfants résidents de Saint-Georges présentant des besoins particuliers qui nécessitent un service d’accompagnement pour participer aux activités.",
+     "url": "https://loisirs.saint-georges.ca/camp-de-jour/programme-dintegration/"
+    },
+    {
+     "claim": "eligibility",
+     "text": "L’enfant doit avoir l’intérêt et la capacité de participer à la majorité des activités avec le soutien de l’animateur spécialisé;",
+     "url": "https://loisirs.saint-georges.ca/camp-de-jour/programme-dintegration/"
+    },
+    {
+     "claim": "eligibility",
+     "text": "Signer une autorisation permettant le partage des renseignements personnels inscrits au dossier de l’enfant;",
+     "url": "https://loisirs.saint-georges.ca/camp-de-jour/programme-dintegration/"
+    },
+    {
+     "claim": "eligibility",
+     "text": "Le parent doit s’engager à lire la politique d’intégration pour bien comprendre le programme.",
+     "url": "https://loisirs.saint-georges.ca/camp-de-jour/programme-dintegration/"
+    },
+    {
+     "claim": "eligibility",
+     "text": "L’enfant ne doit pas présenter un danger pour lui ou pour les autres",
+     "url": "https://loisirs.saint-georges.ca/camp-de-jour/programme-dintegration/"
+    },
+    {
+     "claim": "note",
+     "text": "au plus tard le dernier vendredi du mois de février de chaque année;",
+     "url": "https://loisirs.saint-georges.ca/camp-de-jour/programme-dintegration/"
+    },
+    {
+     "claim": "note",
+     "text": "Le personnel du camp ne peut pas effectuer des soins médicaux.",
+     "url": "https://loisirs.saint-georges.ca/camp-de-jour/programme-dintegration/"
+    },
+    {
+     "claim": "note",
+     "text": "Advenant un nombre de demandes plus élevé que le nombre d’animateurs spécialisés disponibles, le Service des loisirs et de la culture pourrait contingenter le nombre de participants",
+     "url": "https://loisirs.saint-georges.ca/camp-de-jour/programme-dintegration/"
+    },
+    {
+     "claim": "detail",
+     "text": "L’admission d’un enfant au programme d’intégration est annuelle et n’est pas considérée comme renouvelée automatiquement l’année suivante;",
+     "url": "https://loisirs.saint-georges.ca/camp-de-jour/programme-dintegration/"
+    },
+    {
+     "claim": "phone",
+     "text": "418 228-8155, poste 4689",
+     "url": "https://loisirs.saint-georges.ca/camp-de-jour/programme-dintegration/"
+    }
+   ]
+  },
+  {
+   "id": "blainville-loisirs-entree-accompagnateur",
+   "cities": [
+    "Blainville"
+   ],
+   "province": "QC",
+   "level": "Blainville",
+   "name": "Entrée gratuite pour la personne qui accompagne un titulaire de la CAL (Blainville)",
+   "category": "Recreation",
+   "amount": "Entrée gratuite pour la personne qui accompagne un titulaire de la CAL.",
+   "summary": "La Ville de Blainville accepte la Carte accompagnement loisir pour les activités qu’elle offre.",
+   "note": "La gratuité vise la personne qui accompagne le titulaire, pas le titulaire lui-même.",
+   "gate": "route",
+   "route": {
+    "short": "Vérifiez les règles de la carte et de l’activité.",
+    "unmet": "Il faut avoir au moins 5 ans, avoir un handicap ou un trouble de santé mentale permanent et détenir la CAL."
+   },
+   "eligibility": {
+    "mode": "all",
+    "items": [
+     "Vous avez au moins 5 ans.",
+     "Vous avez un handicap ou un trouble de santé mentale permanent.",
+     "Vous détenez la Carte accompagnement loisir et participez à une activité de la Ville."
+    ]
+   },
+   "applyText": "Voir les activités et la règle de la Ville",
+   "applyUrl": "https://blainville.ca/services/services-aux-citoyens/accessibilite",
+   "source": "https://blainville.ca/services/services-aux-citoyens/accessibilite",
+   "detail": {
+    "aboutList": {
+     "lead": "La Ville accepte la carte pour ses activités.",
+     "items": [
+      "La carte sert à faire entrer gratuitement la personne qui vous accompagne.",
+      "La Ville indique qu’elle accepte la carte en tout temps pour ses activités.",
+      "Pour demander la carte, il faut habiter au Québec et avoir besoin d’aide pour participer.",
+      "La carte est valide 5 ans et vous devez demander son renouvellement."
+     ]
+    },
+    "steps": [
+     "Procurez-vous la carte si vous ne l’avez pas.",
+     "Choisissez une activité offerte par la Ville.",
+     "Présentez la carte pour l’entrée de la personne qui vous accompagne."
+    ],
+    "documents": [
+     "Carte accompagnement loisir"
+    ],
+    "tips": []
+   },
+   "quotes": [
+    {
+     "claim": "detail",
+     "text": "Être une personne résidente du Québec.",
+     "url": "https://carteloisir.ca/preparer-ma-demande/repondre-aux-criteres-pour-obtenir-votre-cal/"
+    },
+    {
+     "claim": "detail",
+     "text": "Avoir besoin de l’aide d’une personne qui vous accompagne pour participer à une activité touristique, culturelle ou de loisir.",
+     "url": "https://carteloisir.ca/preparer-ma-demande/repondre-aux-criteres-pour-obtenir-votre-cal/"
+    },
+    {
+     "claim": "detail",
+     "text": "Votre Carte accompagnement loisir (CAL) est valide pour une période de 5 ans.",
+     "url": "https://carteloisir.ca/renouveler-ma-cal/"
+    },
+    {
+     "claim": "detail",
+     "text": "Le renouvellement de votre CAL n’est pas automatique.",
+     "url": "https://carteloisir.ca/renouveler-ma-cal/"
+    },
+    {
+     "claim": "amount",
+     "text": "La Carte accompagnement loisir (CAL), qui accorde la gratuité d’entrée à l’accompagnateur d’une personne de 5 ans et plus atteinte d’un handicap ou d’un trouble de santé mentale permanent, est acceptée en tout temps pour les activités offertes par la Ville.",
+     "url": "https://blainville.ca/services/services-aux-citoyens/accessibilite"
+    },
+    {
+     "claim": "eligibility",
+     "text": "une personne de 5 ans et plus atteinte d’un handicap ou d’un trouble de santé mentale permanent",
+     "url": "https://blainville.ca/services/services-aux-citoyens/accessibilite"
+    },
+    {
+     "claim": "note",
+     "text": "accorde la gratuité d’entrée à l’accompagnateur",
+     "url": "https://blainville.ca/services/services-aux-citoyens/accessibilite"
+    }
+   ]
+  },
+  {
+   "id": "mirabel-loisirs-entree-accompagnateur",
+   "cities": [
+    "Mirabel"
+   ],
+   "province": "QC",
+   "level": "Mirabel",
+   "name": "Entrée gratuite pour la personne qui accompagne un titulaire de la CAL (Mirabel)",
+   "category": "Recreation",
+   "amount": "Entrée gratuite pour la personne qui vous accompagne aux activités de la Ville.",
+   "summary": "La Ville accepte la Carte accompagnement loisir pour ses activités culturelles, physiques et sportives.",
+   "note": "Il faut détenir la carte. La gratuité vise la personne qui vous accompagne.",
+   "gate": "route",
+   "route": {
+    "short": "Vérifiez si vous avez la carte et le type d’activité.",
+    "unmet": "Il faut la Carte accompagnement loisir et une activité culturelle, physique ou sportive de la Ville."
+   },
+   "eligibility": {
+    "mode": "all",
+    "items": [
+     "Vous détenez la Carte accompagnement loisir.",
+     "Vous participez à une activité culturelle, physique ou sportive offerte par la Ville."
+    ]
+   },
+   "applyText": "Consulter la page de la Ville",
+   "applyUrl": "https://mirabel.ca/services/services-aux-citoyens/accessibilite",
+   "source": "https://mirabel.ca/services/services-aux-citoyens/accessibilite",
+   "detail": {
+    "aboutList": {
+     "lead": "Mirabel participe à la Carte accompagnement loisir.",
+     "items": [
+      "La personne qui vous accompagne peut entrer sans payer.",
+      "Pour demander la carte, il faut avoir au moins 5 ans, habiter au Québec et avoir un handicap durable.",
+      "Il faut aussi avoir besoin d’aide pour participer aux activités.",
+      "La carte est valide 5 ans et vous devez demander son renouvellement."
+     ]
+    },
+    "steps": [
+     "Demandez la carte si vous ne l’avez pas.",
+     "Choisissez une activité culturelle, physique ou sportive de la Ville.",
+     "Présentez la carte pour l’entrée de la personne qui vous accompagne."
+    ],
+    "documents": [
+     "Carte accompagnement loisir"
+    ],
+    "tips": []
+   },
+   "quotes": [
+    {
+     "claim": "detail",
+     "text": "Être une personne résidente du Québec.",
+     "url": "https://carteloisir.ca/preparer-ma-demande/repondre-aux-criteres-pour-obtenir-votre-cal/"
+    },
+    {
+     "claim": "detail",
+     "text": "Avoir besoin de l’aide d’une personne qui vous accompagne pour participer à une activité touristique, culturelle ou de loisir.",
+     "url": "https://carteloisir.ca/preparer-ma-demande/repondre-aux-criteres-pour-obtenir-votre-cal/"
+    },
+    {
+     "claim": "detail",
+     "text": "Votre Carte accompagnement loisir (CAL) est valide pour une période de 5 ans.",
+     "url": "https://carteloisir.ca/renouveler-ma-cal/"
+    },
+    {
+     "claim": "detail",
+     "text": "Le renouvellement de votre CAL n’est pas automatique.",
+     "url": "https://carteloisir.ca/renouveler-ma-cal/"
+    },
+    {
+     "claim": "amount",
+     "text": "Les titulaires d'une carte peuvent être accompagnés gratuitement dans le cadre de nos activités culturelles, physiques et sportives.",
+     "url": "https://mirabel.ca/services/services-aux-citoyens/accessibilite"
+    },
+    {
+     "claim": "eligibility",
+     "text": "Les titulaires d'une carte peuvent être accompagnés gratuitement dans le cadre de nos activités culturelles, physiques et sportives.",
+     "url": "https://mirabel.ca/services/services-aux-citoyens/accessibilite"
+    },
+    {
+     "claim": "detail",
+     "text": "Pour en savoir plus sur la CAL ou pour faire une demande, visitez carteloisir.ca",
+     "url": "https://mirabel.ca/services/services-aux-citoyens/accessibilite"
+    }
+   ]
+  },
+  {
+   "id": "chateauguay-camp-integration",
+   "cities": [
+    "Châteauguay"
+   ],
+   "province": "QC",
+   "level": "Châteauguay",
+   "name": "Programme Intégration (Châteauguay)",
+   "category": "Recreation",
+   "amount": "Soutien d’un animateur pour participer aux activités du camp de jour.",
+   "summary": "Le programme aide les jeunes ayant un handicap ou des besoins particuliers à participer avec leur groupe.",
+   "note": "Pour 2027, demandez l’aide au plus tard le 23 janvier pour la relâche et le 15 février pour l’été. Une demande ne garantit pas une place.",
+   "gate": "route",
+   "route": {
+    "short": "Vérifiez l’âge, la résidence et les besoins.",
+    "unmet": "Il faut vivre à Châteauguay, avoir des besoins particuliers ou un handicap, et respecter l’âge du camp."
+   },
+   "eligibility": {
+    "mode": "all",
+    "items": [
+     "L’enfant réside à Châteauguay.",
+     "L’enfant a de 5 à 15 ans pour le camp régulier ou de 12 à 15 ans pour La Centrale.",
+     "L’enfant a des besoins particuliers ou un handicap. Aucun diagnostic n’est exigé."
+    ]
+   },
+   "applyText": "Ouvrir le portail métaPRISME",
+   "applyUrl": "https://chateauguay.metaprisme.com/Security/Account/Login?ReturnUrl=%2F",
+   "source": "https://ville.chateauguay.qc.ca/camp-de-jour/camp-ete/integration/",
+   "detail": {
+    "aboutList": {
+     "lead": "L’équipe évalue les besoins de l’enfant.",
+     "items": [
+      "Le comité évalue si l’enfant veut et peut participer à la plupart des activités.",
+      "Le comité examine la capacité du camp à répondre aux besoins.",
+      "L’offre de service ne remplace pas l’inscription au camp."
+     ]
+    },
+    "steps": [
+     "Faites la demande dans le portail métaPRISME.",
+     "Avisez les intervenants de l’enfant que l’équipe du camp les contactera.",
+     "Acceptez ou refusez l’offre si vous en recevez une.",
+     "Inscrivez l’enfant au camp selon l’offre."
+    ],
+    "documents": [
+     "Formulaire de demande de service"
+    ],
+    "tips": [],
+    "phone": "450 698-3079"
+   },
+   "quotes": [
+    {
+     "claim": "amount",
+     "text": "l’enfant sera jumelé à un animateur qui lui apportera le soutien nécessaire afin de faciliter son intégration au groupe.",
+     "url": "https://ville.chateauguay.qc.ca/camp-de-jour/camp-ete/integration/"
+    },
+    {
+     "claim": "eligibility",
+     "text": "Être résident de Châteauguay",
+     "url": "https://ville.chateauguay.qc.ca/camp-de-jour/camp-ete/integration/"
+    },
+    {
+     "claim": "eligibility",
+     "text": "Être âgé entre 5 et 15 ans (camp de jour régulier) et 12 à 15 ans (La Centrale)",
+     "url": "https://ville.chateauguay.qc.ca/camp-de-jour/camp-ete/integration/"
+    },
+    {
+     "claim": "eligibility",
+     "text": "Être un enfant ayant des besoins particuliers ou des handicaps (diagnostique non-requis)",
+     "url": "https://ville.chateauguay.qc.ca/camp-de-jour/camp-ete/integration/"
+    },
+    {
+     "claim": "note",
+     "text": "Pour la relâche scolaire de mars 2027, la date limite pour les demandes d’accompagnement est fixée au 23 janvier 2027.",
+     "url": "https://ville.chateauguay.qc.ca/camp-de-jour/camp-ete/integration/"
+    },
+    {
+     "claim": "note",
+     "text": "Pour la saison estivale 2027, la date limite pour les demandes d’accompagnement est fixée au 15 février 2027.",
+     "url": "https://ville.chateauguay.qc.ca/camp-de-jour/camp-ete/integration/"
+    },
+    {
+     "claim": "note",
+     "text": "Répondre à ces conditions ne donne pas automatiquement une place au programme d’intégration.",
+     "url": "https://ville.chateauguay.qc.ca/camp-de-jour/camp-ete/integration/"
+    },
+    {
+     "claim": "detail",
+     "text": "IMPORTANT : l’offre de service n’est PAS une inscription au camp de jour.",
+     "url": "https://ville.chateauguay.qc.ca/camp-de-jour/camp-ete/integration/"
+    },
+    {
+     "claim": "detail",
+     "text": "l’équipe de coordination évaluera la capacité et l’intérêt de l’enfant à participer à la majorité des activités offertes",
+     "url": "https://ville.chateauguay.qc.ca/camp-de-jour/camp-ete/integration/"
+    },
+    {
+     "claim": "phone",
+     "text": "Téléphone : 450 698-3079",
+     "url": "https://ville.chateauguay.qc.ca/camp-de-jour/camp-ete/integration/"
+    }
+   ]
+  },
+  {
+   "id": "chambly-camp-accompagnement",
+   "cities": [
+    "Chambly"
+   ],
+   "province": "QC",
+   "level": "Chambly",
+   "name": "Programme d’accompagnement (Chambly)",
+   "category": "Recreation",
+   "amount": "Soutien pour participer au camp de jour et à la Semaine des voyageurs.",
+   "summary": "Le camp adapte son soutien pour les enfants ayant un handicap ou des besoins particuliers.",
+   "note": "Inscrivez l’enfant au camp dès 18 h le 20 avril 2027. L’offre de soutien arrive la semaine du 26 avril ou du 3 mai. Acceptez-la pour confirmer le soutien.",
+   "gate": "route",
+   "route": {
+    "short": "Vérifiez l’âge, la résidence et les besoins.",
+    "unmet": "Il faut résider à Chambly, avoir des besoins particuliers ou un handicap et respecter l’âge du camp."
+   },
+   "eligibility": {
+    "mode": "all",
+    "items": [
+     "L’enfant réside à Chambly.",
+     "L’enfant a de 4 à 12 ans au 30 septembre 2027.",
+     "Si l’enfant a 4 ans, il doit avoir terminé la maternelle 4 ans en juin 2027.",
+     "L’enfant a des besoins particuliers ou un handicap."
+    ]
+   },
+   "applyText": "Ouvrir le portail métaPRISME",
+   "applyUrl": "https://chambly.metaprisme.com/Security/Account/Login?ReturnUrl=%2F",
+   "source": "https://ville.chambly.qc.ca/loisirs/camps-de-jour/programme-daccompagnement",
+   "detail": {
+    "aboutList": {
+     "lead": "L’enfant participe aux activités avec son groupe.",
+     "items": [
+      "Une personne peut accompagner jusqu’à trois enfants.",
+      "L’offre de service ne remplace pas l’inscription au camp.",
+      "Il n’est pas nécessaire d’avoir un diagnostic pour faire une demande."
+     ]
+    },
+    "steps": [
+     "Faites la demande d’accompagnement dans métaPRISME.",
+     "Remplissez la fiche de santé sur la plateforme du camp.",
+     "Inscrivez l’enfant au camp le 20 avril.",
+     "Acceptez l’offre de soutien dans métaPRISME si vous en recevez une."
+    ],
+    "documents": [
+     "Formulaire métaPRISME",
+     "Fiche de santé"
+    ],
+    "tips": []
+   },
+   "quotes": [
+    {
+     "claim": "note",
+     "text": "Au cours de la semaine du 26 avril ou de celle du 3 mai 2027, à la suite de l’inscription massive du mardi 20 avril, une offre de services vous sera transmise par l’intermédiaire de la plateforme métaPRISME.",
+     "url": "https://chambly.ca/loisirs/camps-de-jour/programme-daccompagnement"
+    },
+    {
+     "claim": "detail",
+     "text": "Que votre enfant ait un diagnostic ou non, nous souhaitons lui offrir une expérience de camp répondant à ses besoins",
+     "url": "https://chambly.ca/loisirs/camps-de-jour/programme-daccompagnement"
+    },
+    {
+     "claim": "amount",
+     "text": "Il vise à favoriser leur intégration et leur participation aux activités des camps de jour de la Ville de Chambly et de la Semaine des voyageurs.",
+     "url": "https://ville.chambly.qc.ca/loisirs/camps-de-jour/programme-daccompagnement"
+    },
+    {
+     "claim": "eligibility",
+     "text": "Résider à Chambly;",
+     "url": "https://ville.chambly.qc.ca/loisirs/camps-de-jour/programme-daccompagnement"
+    },
+    {
+     "claim": "eligibility",
+     "text": "Être âgé entre 4 et 12 ans (en date du 30 septembre 2027). Pour les jeunes de 4 ans, avoir complété la maternelle 4 ans en juin 2027;",
+     "url": "https://ville.chambly.qc.ca/loisirs/camps-de-jour/programme-daccompagnement"
+    },
+    {
+     "claim": "eligibility",
+     "text": "Être un enfant ayant des besoins particuliers ou des handicaps.",
+     "url": "https://ville.chambly.qc.ca/loisirs/camps-de-jour/programme-daccompagnement"
+    },
+    {
+     "claim": "note",
+     "text": "Selon leurs besoins et les accommodements qui peuvent être mis en place, le ratio peut être d’une personne accompagnatrice pour un, deux ou trois enfants.",
+     "url": "https://ville.chambly.qc.ca/loisirs/camps-de-jour/programme-daccompagnement"
+    },
+    {
+     "claim": "note",
+     "text": "Les parents (tuteurs) devront inscrire leur enfant au camp de jour lors de l’inscription massive prévue le mardi 20 avril 2027 à compter de 18h.",
+     "url": "https://ville.chambly.qc.ca/loisirs/camps-de-jour/programme-daccompagnement"
+    },
+    {
+     "claim": "note",
+     "text": "Vous devrez accepter cette offre afin de confirmer la participation de votre enfant au programme d’accompagnement.",
+     "url": "https://ville.chambly.qc.ca/loisirs/camps-de-jour/programme-daccompagnement"
+    },
+    {
+     "claim": "detail",
+     "text": "L’offre de service N’EST PAS une inscription au camp de jour.",
+     "url": "https://ville.chambly.qc.ca/loisirs/camps-de-jour/programme-daccompagnement"
+    }
+   ]
+  },
+  {
+   "id": "bridgewater-low-income-tax-exemption",
+   "cities": [
+    "Bridgewater"
+   ],
+   "province": "NS",
+   "level": "Bridgewater",
+   "name": "Low-Income Tax Exemption (Bridgewater)",
+   "category": "Tax",
+   "amount": "Up to half your property tax bill, with an income-based cap of $100 to $800.",
+   "summary": "The town reduces residential property tax for owners with low household income.",
+   "note": "For 2026–27, the town asked for forms by August 31, 2026. It will not accept them after March 31, 2027.",
+   "gate": "route",
+   "route": {
+    "short": "Check your home and income.",
+    "unmet": "You must own and live in the home and have gross household income of $35,000 or less."
+   },
+   "eligibility": {
+    "mode": "all",
+    "items": [
+     "You own the property and live there as your permanent home.",
+     "The gross household income for adults living on the property is $35,000 or less."
+    ]
+   },
+   "applyText": "Download the town form",
+   "applyUrl": "https://www.bridgewater.ca/document-library/finance/licenses-fees-and-forms/3128-low-income-exemption-application-2026-27",
+   "source": "https://www.bridgewater.ca/document-library/finance/licenses-fees-and-forms/3128-low-income-exemption-application-2026-27",
+   "detail": {
+    "aboutList": {
+     "lead": "The amount depends on your household income.",
+     "items": [
+      "The exemption cannot be more than half of this year’s property tax.",
+      "Use line 15000 of the CRA notices to show the income of each resident over age 18.",
+      "The 2026–27 cap is $800 if household income is $20,000 or less.",
+      "The cap is $500 for $20,001 to $25,000, or $300 for $25,001 to $30,000.",
+      "The cap is $100 for $30,001 to $35,000."
+     ]
+    },
+    "steps": [
+     "Gather the 2025 notices of assessment.",
+     "Fill in and sign the application.",
+     "Contact Town Hall if you need help with the form."
+    ],
+    "documents": [
+     "2025 Canada Revenue Agency notices of assessment"
+    ],
+    "tips": [],
+    "phone": "902-541-4360"
+   },
+   "quotes": [
+    {
+     "claim": "amount",
+     "text": "Lesser of one-half of the current year's tax or the sum detailed in the following",
+     "url": "https://www.bridgewater.ca/document-library/finance/licenses-fees-and-forms/3128-low-income-exemption-application-2026-27"
+    },
+    {
+     "claim": "amount",
+     "text": "$0 - $20,000",
+     "url": "https://www.bridgewater.ca/document-library/finance/licenses-fees-and-forms/3128-low-income-exemption-application-2026-27"
+    },
+    {
+     "claim": "amount",
+     "text": "$800",
+     "url": "https://www.bridgewater.ca/document-library/finance/licenses-fees-and-forms/3128-low-income-exemption-application-2026-27"
+    },
+    {
+     "claim": "amount",
+     "text": "$30,001 - $35,000",
+     "url": "https://www.bridgewater.ca/document-library/finance/licenses-fees-and-forms/3128-low-income-exemption-application-2026-27"
+    },
+    {
+     "claim": "amount",
+     "text": "$100",
+     "url": "https://www.bridgewater.ca/document-library/finance/licenses-fees-and-forms/3128-low-income-exemption-application-2026-27"
+    },
+    {
+     "claim": "eligibility",
+     "text": "I hereby certify that I am the owner and permanent resident of the property",
+     "url": "https://www.bridgewater.ca/document-library/finance/licenses-fees-and-forms/3128-low-income-exemption-application-2026-27"
+    },
+    {
+     "claim": "eligibility",
+     "text": "use total income from all residents on the property who are over the age of 18.",
+     "url": "https://www.bridgewater.ca/document-library/finance/licenses-fees-and-forms/3128-low-income-exemption-application-2026-27"
+    },
+    {
+     "claim": "eligibility",
+     "text": "Not to exceed $35,000",
+     "url": "https://www.bridgewater.ca/document-library/finance/licenses-fees-and-forms/3128-low-income-exemption-application-2026-27"
+    },
+    {
+     "claim": "note",
+     "text": "Applications will NOT be accepted AFTER March 31st, 2027",
+     "url": "https://www.bridgewater.ca/document-library/finance/licenses-fees-and-forms/3128-low-income-exemption-application-2026-27"
+    },
+    {
+     "claim": "note",
+     "text": "Applications are Requested to be Returned by AUGUST 31st, 2026",
+     "url": "https://www.bridgewater.ca/document-library/finance/licenses-fees-and-forms/3128-low-income-exemption-application-2026-27"
+    },
+    {
+     "claim": "phone",
+     "text": "please call (902) 541-4360",
+     "url": "https://www.bridgewater.ca/document-library/finance/licenses-fees-and-forms/3128-low-income-exemption-application-2026-27"
+    }
+   ]
+  },
+  {
+   "id": "halifax-property-tax-exemption-deferral",
+   "cities": [
+    "Halifax",
+    "Dartmouth"
+   ],
+   "province": "NS",
+   "level": "Halifax Regional Municipality",
+   "name": "Property Tax Exemption and Deferral Program (Halifax Regional Municipality)",
+   "category": "Tax",
+   "amount": "A property tax rebate and an option to delay paying the rest of the bill.",
+   "summary": "The rebate depends on your income and tax bill. Interest applies if you defer payment.",
+   "note": "Apply each year from June 1 to December 31. Apply by August 15 for the final tax bill. If you defer taxes, the interest rate goes up if you do not reapply.",
+   "gate": "route",
+   "route": {
+    "short": "Check your home value, income and ownership.",
+    "unmet": "You must own and live in the home, and meet the current limits on household income and taxable home value."
+   },
+   "eligibility": {
+    "mode": "all",
+    "items": [
+     "You are a registered owner or co-owner of the home.",
+     "The property is your main home in Halifax Regional Municipality.",
+     "The 2026–27 limit on gross household income is $59,000.",
+     "The 2026–27 taxable home value cap is $425,000, with possible exceptions for GIS or disability income."
+    ]
+   },
+   "applyText": "Check the next intake and get the form",
+   "applyUrl": "https://www.halifax.ca/home-property/property-taxes/affordable-access-tax-program",
+   "source": "https://www.halifax.ca/home-property/property-taxes/affordable-access-tax-program",
+   "detail": {
+    "aboutList": {
+     "lead": "The rebate reduces the amount you owe.",
+     "items": [
+      "Ask the municipality about proof of GIS or disability income if your assessed value is over the cap.",
+      "If you own a mobile home but not the land, you can ask for a rebate but not a deferral."
+     ]
+    },
+    "steps": [
+     "Check the current Affordable Access guide.",
+     "List everyone who lives in the home.",
+     "Gather income papers and have owners sign as required.",
+     "Submit the form and your documents."
+    ],
+    "documents": [
+     "CRA notice of assessment or proof of income statement",
+     "Rental or business income statements, if applicable",
+     "Ownership or legal papers, if requested"
+    ],
+    "tips": [],
+    "phone": "311"
+   },
+   "quotes": [
+    {
+     "claim": "amount",
+     "text": "The amount of rebate varies with income and residential taxes billed.",
+     "url": "https://www.halifax.ca/home-property/property-taxes/affordable-access-tax-program"
+    },
+    {
+     "claim": "amount",
+     "text": "after the rebate has been applied to your tax account you can postpone payment of the remaining current year taxes.",
+     "url": "https://www.halifax.ca/home-property/property-taxes/affordable-access-tax-program"
+    },
+    {
+     "claim": "detail",
+     "text": "Interest is charged on the deferred tax amount at the rate set by Regional Council.",
+     "url": "https://www.halifax.ca/home-property/property-taxes/affordable-access-tax-program"
+    },
+    {
+     "claim": "eligibility",
+     "text": "You must be the registered owner or co-owner of the property.",
+     "url": "https://www.halifax.ca/home-property/property-taxes/affordable-access-tax-program"
+    },
+    {
+     "claim": "eligibility",
+     "text": "The property must be your permanent place of residence",
+     "url": "https://www.halifax.ca/home-property/property-taxes/affordable-access-tax-program"
+    },
+    {
+     "claim": "eligibility",
+     "text": "The combined gross household income of all persons living on the property must be $59,000 or less.",
+     "url": "https://www.halifax.ca/home-property/property-taxes/affordable-access-tax-program"
+    },
+    {
+     "claim": "eligibility",
+     "text": "Your principal residence is located within the Halifax region and has a maximum taxable property accessed value of $425,000 for the current year.",
+     "url": "https://www.halifax.ca/sites/default/files/documents/about-halifax/cc_affordable-access-program_2026-guidebook.pdf"
+    },
+    {
+     "claim": "detail",
+     "text": "proof of GIS and/or Disability income is required if your capped assessed value is over the annual maximum capped value.",
+     "url": "https://www.halifax.ca/home-property/property-taxes/affordable-access-tax-program"
+    },
+    {
+     "claim": "note",
+     "text": "The program accepts applications from June 1 to December 31 each year.",
+     "url": "https://www.halifax.ca/sites/default/files/documents/about-halifax/cc_affordable-access-program_2026-guidebook.pdf"
+    },
+    {
+     "claim": "note",
+     "text": "Final tax bill exemption: August 15 each year.",
+     "url": "https://www.halifax.ca/sites/default/files/documents/about-halifax/cc_affordable-access-program_2026-guidebook.pdf"
+    },
+    {
+     "claim": "detail",
+     "text": "you cannot apply for a deferral of property if the property is a mobile home on land not owned by you.",
+     "url": "https://www.halifax.ca/home-property/property-taxes/affordable-access-tax-program"
+    },
+    {
+     "claim": "note",
+     "text": "The interest rate is Prime -2% for customers in the program and Prime +2% for customers who did not reapply.",
+     "url": "https://www.halifax.ca/home-property/property-taxes/affordable-access-tax-program"
+    },
+    {
+     "claim": "detail",
+     "text": "Current year/interim tax bill exemption: December 31 of each year for an exemption applied to the current year or to next yearʼs interim bill.",
+     "url": "https://www.halifax.ca/sites/default/files/documents/about-halifax/cc_affordable-access-program_2026-guidebook.pdf"
+    },
+    {
+     "claim": "steps",
+     "text": "All persons residing on the property must be disclosed on the application form.",
+     "url": "https://www.halifax.ca/home-property/property-taxes/affordable-access-tax-program"
+    },
+    {
+     "claim": "phone",
+     "text": "call 311 for details.",
+     "url": "https://www.halifax.ca/home-property/property-taxes/affordable-access-tax-program"
+    }
+   ]
+  },
+  {
+   "id": "halifax-snow-removal",
+   "cities": [
+    "Halifax",
+    "Dartmouth"
+   ],
+   "province": "NS",
+   "level": "Halifax Regional Municipality",
+   "name": "Snow Removal Program for Seniors and Persons with Disabilities (Halifax Regional Municipality)",
+   "category": "Daily living supports",
+   "amount": "The program pays for snow clearing on steps, walkways and ramps.",
+   "summary": "The municipality funds the YMCA to help people get safely in and out of their homes.",
+   "note": "The subsidy does not cover driveways. Spots go in order of application. If you apply after November 1, allow two weeks for a reply. The YMCA calls past clients to renew.",
+   "gate": "route",
+   "route": {
+    "short": "Check the age or disability, home and income rules.",
+    "unmet": "You must have a disability or be 65 or older, and meet the 2026–27 home and income rules."
+   },
+   "eligibility": {
+    "mode": "all",
+    "items": [
+     "You live in Halifax Regional Municipality and are 65 or older or have a disability.",
+     "You live in a single dwelling home that you own or rent, and are not a landlord applicant.",
+     "The total gross income of all adults living in the home is $35,000 or less."
+    ]
+   },
+   "applyText": "Get the 2026–27 application",
+   "applyUrl": "https://ymcahfx.ca/wp-content/uploads/SSR-Application-Form-2026-27.pdf",
+   "source": "https://ymcahfx.ca/wp-content/uploads/SSR-Application-Form-2026-27.pdf",
+   "detail": {
+    "aboutList": {
+     "lead": "The YMCA pays the snow removal contractor.",
+     "items": [
+      "Clearing can include front and back steps, ramps and paths to fuel tanks.",
+      "Keep steps, ramps and paths clear of objects.",
+      "If the program is full, the YMCA puts new applicants on a wait-list."
+     ]
+    },
+    "steps": [
+     "Fill in and sign the application.",
+     "Attach the 2025 notices of assessment for adults in the home.",
+     "Email, mail or drop off the package to the YMCA."
+    ],
+    "documents": [
+     "2025 notices of assessment"
+    ],
+    "tips": [],
+    "phone": "902-483-3678"
+   },
+   "quotes": [
+    {
+     "claim": "amount",
+     "text": "The program will pay the contractor directly for this service.",
+     "url": "https://ymcahfx.ca/wp-content/uploads/SSR-Application-Form-2026-27.pdf"
+    },
+    {
+     "claim": "amount",
+     "text": "This includes front and back steps, walkways, ramps and access to fuel tanks",
+     "url": "https://ymcahfx.ca/wp-content/uploads/SSR-Application-Form-2026-27.pdf"
+    },
+    {
+     "claim": "eligibility",
+     "text": "The program is available to all seniors (65yrs. +) and persons with disabilities residing in Halifax Regional Municipality",
+     "url": "https://ymcahfx.ca/wp-content/uploads/SSR-Application-Form-2026-27.pdf"
+    },
+    {
+     "claim": "eligibility",
+     "text": "The program is NOT available to Landlords.",
+     "url": "https://ymcahfx.ca/wp-content/uploads/SSR-Application-Form-2026-27.pdf"
+    },
+    {
+     "claim": "eligibility",
+     "text": "You must reside in a single dwelling home that you own or rent.",
+     "url": "https://ymcahfx.ca/wp-content/uploads/SSR-Application-Form-2026-27.pdf"
+    },
+    {
+     "claim": "eligibility",
+     "text": "The total gross household income of all people living on the premises aged 18 or over must not exceed $35,000.",
+     "url": "https://ymcahfx.ca/wp-content/uploads/SSR-Application-Form-2026-27.pdf"
+    },
+    {
+     "claim": "note",
+     "text": "The subsidy does NOT apply to the cost of clearing driveways.",
+     "url": "https://ymcahfx.ca/wp-content/uploads/SSR-Application-Form-2026-27.pdf"
+    },
+    {
+     "claim": "note",
+     "text": "once we meet our maximum capacity the program will be closed, and new applicants will be placed on a waitlist.",
+     "url": "https://ymcahfx.ca/wp-content/uploads/SSR-Application-Form-2026-27.pdf"
+    },
+    {
+     "claim": "note",
+     "text": "If you send in your application after November 1, 2026, please allow 2 weeks for processing",
+     "url": "https://ymcahfx.ca/wp-content/uploads/SSR-Application-Form-2026-27.pdf"
+    },
+    {
+     "claim": "note",
+     "text": "All previous years clients will be called directly to ensure their renewal in the program.",
+     "url": "https://ymcahfx.ca/wp-content/uploads/SSR-Application-Form-2026-27.pdf"
+    },
+    {
+     "claim": "phone",
+     "text": "Phone (902) 483-3678",
+     "url": "https://ymcahfx.ca/wp-content/uploads/SSR-Application-Form-2026-27.pdf"
+    },
+    {
+     "claim": "detail",
+     "text": "and the client is responsible for keeping these areas free of obstructions.",
+     "url": "https://ymcahfx.ca/wp-content/uploads/SSR-Application-Form-2026-27.pdf"
+    },
+    {
+     "claim": "level",
+     "text": "The Halifax Regional Municipality provides an annual contribution of $600,000 in support of the YMCA",
+     "url": "https://www.halifax.ca/transportation/winter-operations/senior-snow-removal"
+    }
+   ]
+  },
+  {
+   "id": "halifax-recreation-inclusion-support",
+   "cities": [
+    "Halifax",
+    "Dartmouth"
+   ],
+   "province": "NS",
+   "level": "Halifax Regional Municipality",
+   "name": "Inclusion and Accessibility For Recreation Programs (Halifax Regional Municipality)",
+   "category": "Recreation",
+   "amount": "Adapted equipment, changes to activities or one-to-one recreation support.",
+   "summary": "Municipal recreation staff can discuss what support you or your child need to take part.",
+   "note": "One-to-one support depends on staff. Fall, winter and spring programs do not offer personal care, except full-day PD and March break camps.",
+   "gate": "route",
+   "route": {
+    "short": "Check support needs and staff availability.",
+    "unmet": "You or your family member must need help to take part in a municipal recreation program."
+   },
+   "eligibility": {
+    "mode": "all",
+    "items": [
+     "You or your family member need support to take part in municipal recreation."
+    ]
+   },
+   "applyText": "Contact your recreation centre",
+   "applyUrl": "https://www.halifax.ca/parks-recreation/programs-activities/recreation-activities/inclusion-accessibility",
+   "source": "https://www.halifax.ca/parks-recreation/programs-activities/recreation-activities/inclusion-accessibility",
+   "detail": {
+    "aboutList": {
+     "lead": "Ask your centre what support is available.",
+     "items": [
+      "Register for inclusion swim lessons if your child needs extra support due to a disability.",
+      "Staff may ask you for a form about your child’s needs.",
+      "If staff cannot offer personal care, be available to help your child during the program.",
+      "Check the page for separate registration steps for summer camps."
+     ]
+    },
+    "steps": [
+     "Register for the recreation program.",
+     "If your child needs one-to-one help, select yes to that question.",
+     "Call the recreation centre as soon as you register.",
+     "Complete the intake form if staff ask for it."
+    ],
+    "documents": [
+     "Inclusion Support Intake Form, if requested"
+    ],
+    "tips": []
+   },
+   "quotes": [
+    {
+     "claim": "detail",
+     "text": "If your child requires personal care, you will need be available to assist them during the program.",
+     "url": "https://www.halifax.ca/parks-recreation/programs-activities/recreation-activities/inclusion-accessibility"
+    },
+    {
+     "claim": "detail",
+     "text": "2027 summer camps",
+     "url": "https://www.halifax.ca/parks-recreation/programs-activities/recreation-activities/inclusion-accessibility"
+    },
+    {
+     "claim": "amount",
+     "text": "We recognize that some of our residents will require assistance to participate via adapted equipment, program modification, and/or through the provision of one-to-one Inclusion support.",
+     "url": "https://www.halifax.ca/parks-recreation/programs-activities/recreation-activities/inclusion-accessibility"
+    },
+    {
+     "claim": "eligibility",
+     "text": "Throughout the year, if you or a family member requires assistance to participate, please call your local recreation centre directly to schedule a meeting to discuss available supports.",
+     "url": "https://www.halifax.ca/parks-recreation/programs-activities/recreation-activities/inclusion-accessibility"
+    },
+    {
+     "claim": "note",
+     "text": "Please note availability to offer inclusion support is based upon the ability to find qualified staff.",
+     "url": "https://www.halifax.ca/parks-recreation/programs-activities/recreation-activities/inclusion-accessibility"
+    },
+    {
+     "claim": "note",
+     "text": "We do not provide support for personal care during our Fall/Winter/Spring programs (with the exception of full-day PD and March break camps).",
+     "url": "https://www.halifax.ca/parks-recreation/programs-activities/recreation-activities/inclusion-accessibility"
+    },
+    {
+     "claim": "detail",
+     "text": "If your child requires extra support due to a disability, you will need to register your child for “Inclusion Swimming Lessons”.",
+     "url": "https://www.halifax.ca/parks-recreation/programs-activities/recreation-activities/inclusion-accessibility"
+    },
+    {
+     "claim": "detail",
+     "text": "These lessons are designed as one-to-one and adapted to meet the needs of your child.",
+     "url": "https://www.halifax.ca/parks-recreation/programs-activities/recreation-activities/inclusion-accessibility"
+    }
+   ]
+  },
+  {
+   "id": "halifax-recreation-asl",
+   "cities": [
+    "Halifax",
+    "Dartmouth"
+   ],
+   "province": "NS",
+   "level": "Halifax Regional Municipality",
+   "name": "ASL Interpretation Request (Halifax Regional Municipality)",
+   "category": "Recreation",
+   "amount": "Request an American Sign Language interpreter for a municipal program.",
+   "summary": "The municipality takes requests for interpretation at its own recreation programs.",
+   "note": "Ask at least one month before the program starts. Look for programs marked with a star (*). An interpreter may not be available.",
+   "gate": "route",
+   "route": {
+    "short": "Check the program and registration.",
+    "unmet": "The program must be run by the municipality, and the person needing an interpreter must register before booking."
+   },
+   "eligibility": {
+    "mode": "all",
+    "items": [
+     "You need an ASL interpreter for a municipal recreation program.",
+     "The person who needs an interpreter must register before one can be booked."
+    ]
+   },
+   "applyText": "Submit the ASL request form",
+   "applyUrl": "https://www.halifax.ca/parks-recreation/programs-activities/inclusion-support-advisory-group/asl-interpretation-request",
+   "source": "https://www.halifax.ca/parks-recreation/programs-activities/inclusion-support-advisory-group/asl-interpretation-request",
+   "detail": {
+    "aboutList": {
+     "lead": "Tell the municipality which program needs interpretation.",
+     "items": [
+      "The form asks for the program name, place and start date.",
+      "You can request an interpreter for yourself or another person."
+     ]
+    },
+    "steps": [
+     "Register for a program run by the municipality.",
+     "Fill in the form with your contact and program information.",
+     "Send the request at least one month before the start date."
+    ],
+    "documents": [],
+    "tips": []
+   },
+   "quotes": [
+    {
+     "claim": "amount",
+     "text": "This form is to assist individuals to request American Sign Language Interpreter for programs that are run by the Halifax Regional Municipality (HRM).",
+     "url": "https://www.halifax.ca/parks-recreation/programs-activities/inclusion-support-advisory-group/asl-interpretation-request"
+    },
+    {
+     "claim": "eligibility",
+     "text": "The interpretation requests are currently only available for HRM operated programs (programs with a *)",
+     "url": "https://www.halifax.ca/parks-recreation/programs-activities/inclusion-support-advisory-group/asl-interpretation-request"
+    },
+    {
+     "claim": "eligibility",
+     "text": "If you (or the person requesting interpretation) are not registered for the program, you will need to do so before an interpreter is booked.",
+     "url": "https://www.halifax.ca/parks-recreation/programs-activities/inclusion-support-advisory-group/asl-interpretation-request"
+    },
+    {
+     "claim": "note",
+     "text": "Please request an interpreter at least 1 month before the program starts. The availability of interpreters depends on our vendor.",
+     "url": "https://www.halifax.ca/parks-recreation/programs-activities/inclusion-support-advisory-group/asl-interpretation-request"
+    }
+   ]
+  },
+  {
+   "id": "cornwall-pei-everybody-plays",
+   "cities": [
+    "Cornwall, PEI"
+   ],
+   "province": "PE",
+   "level": "Cornwall, PEI",
+   "name": "Everybody Plays (Cornwall, PEI)",
+   "category": "Recreation",
+   "amount": "Help with registration, equipment and program costs for children and youth.",
+   "summary": "The town helps families who have trouble paying for recreation, sports and community programs.",
+   "note": "The town page does not list a dollar cap, income cut-off or deadline.",
+   "gate": "route",
+   "route": {
+    "short": "Ask the town about financial need.",
+    "unmet": "The town offers help for children and youth who face financial barriers to taking part."
+   },
+   "eligibility": {
+    "mode": "all",
+    "items": [
+     "The request is for a child or youth who faces a financial barrier to taking part."
+    ]
+   },
+   "applyText": "Call the town about Everybody Plays",
+   "applyUrl": "https://cornwallpe.ca/residents/financial-support/",
+   "source": "https://cornwallpe.ca/residents/financial-support/",
+   "detail": {
+    "aboutList": {
+     "lead": "The initiative helps children and youth take part.",
+     "items": [
+      "The town lists registration fees and equipment as examples of costs it can help with.",
+      "Families can call the town about the help available."
+     ]
+    },
+    "steps": [
+     "Decide which program or cost you need help with.",
+     "Call the town and ask how to request help through Everybody Plays."
+    ],
+    "documents": [],
+    "tips": [],
+    "phone": "902-894-3696"
+   },
+   "quotes": [
+    {
+     "claim": "amount",
+     "text": "This initiative helps cover costs such as registration fees, equipment, and program expenses",
+     "url": "https://cornwallpe.ca/residents/financial-support/"
+    },
+    {
+     "claim": "eligibility",
+     "text": "We understand that not all families qualify for traditional funding programs but may still need a little extra support.",
+     "url": "https://cornwallpe.ca/residents/financial-support/"
+    },
+    {
+     "claim": "phone",
+     "text": "or by calling 902-894-3696.",
+     "url": "https://cornwallpe.ca/residents/financial-support/"
+    }
+   ]
+  },
+  {
+   "id": "st-johns-adaptive-equipment",
+   "cities": [
+    "St. John's"
+   ],
+   "province": "NL",
+   "level": "St. John's",
+   "name": "Adaptive Equipment Lending Program (St. John's)",
+   "category": "Recreation",
+   "amount": "Free loans of adaptive recreation gear, when gear is available.",
+   "summary": "Borrow gear such as an all-terrain wheelchair, a handcycle or an ice sledge.",
+   "note": "Reserve at least one week ahead. The city page says loans last up to two weeks, but the agreement says up to one week. Ask staff before you book.",
+   "gate": "route",
+   "route": {
+    "short": "Check the loan and reservation rules.",
+    "unmet": "The service lends adaptive gear for mobility disabilities, by reservation and when gear is available."
+   },
+   "eligibility": {
+    "mode": "all",
+    "items": [
+     "The adaptive gear helps with a mobility-related disability.",
+     "Reserve gear at least one week ahead and ask staff about the required orientation."
+    ]
+   },
+   "applyText": "Reserve gear",
+   "applyUrl": "https://www.stjohns.ca/recreation-culture/accessible-inclusive-recreation/adaptive-equipment-lending-program/",
+   "source": "https://www.stjohns.ca/recreation-culture/accessible-inclusive-recreation/adaptive-equipment-lending-program/",
+   "detail": {
+    "aboutList": {
+     "lead": "The city lends gear for recreation.",
+     "items": [
+      "The loan agreement calls for an orientation every time you borrow gear.",
+      "Pick up and return gear at Kenmount Terrace Community Centre.",
+      "You may have to pay for repairs beyond normal wear."
+     ]
+    },
+    "steps": [
+     "Call or email the inclusion team.",
+     "Ask staff when to attend the orientation.",
+     "Send in the loan request form."
+    ],
+    "documents": [
+     "Adaptive Equipment Lending Request",
+     "Copy of government ID for the person who picks up the gear"
+    ],
+    "tips": [],
+    "phone": "709-576-6972"
+   },
+   "quotes": [
+    {
+     "claim": "note",
+     "text": "Items may be borrowed for up to one week, depending on demand.",
+     "url": "https://www.stjohns.ca/media/xxmfvd2o/adaptive-equipment-lending-request.pdf"
+    },
+    {
+     "claim": "detail",
+     "text": "Orientations to equipment must be done each time the equipment is loaned.",
+     "url": "https://www.stjohns.ca/media/xxmfvd2o/adaptive-equipment-lending-request.pdf"
+    },
+    {
+     "claim": "detail",
+     "text": "If equipment breaks down beyond regular wear & tear, the borrower is responsible for repairs.",
+     "url": "https://www.stjohns.ca/media/xxmfvd2o/adaptive-equipment-lending-request.pdf"
+    },
+    {
+     "claim": "documents",
+     "text": "The Recreation Division requires a copy of a Driver’s License or Government issued ID of the transporter.",
+     "url": "https://www.stjohns.ca/media/xxmfvd2o/adaptive-equipment-lending-request.pdf"
+    },
+    {
+     "claim": "amount",
+     "text": "This free, lending service is based on availability and reservation. Equipment may be borrowed for up to two weeks.",
+     "url": "https://www.stjohns.ca/recreation-culture/accessible-inclusive-recreation/adaptive-equipment-lending-program/"
+    },
+    {
+     "claim": "eligibility",
+     "text": "Adaptive equipment improves accessibility for those with mobility related disabilities.",
+     "url": "https://www.stjohns.ca/recreation-culture/accessible-inclusive-recreation/adaptive-equipment-lending-program/"
+    },
+    {
+     "claim": "eligibility",
+     "text": "New users must schedule an equipment orientation with staff.",
+     "url": "https://www.stjohns.ca/recreation-culture/accessible-inclusive-recreation/adaptive-equipment-lending-program/"
+    },
+    {
+     "claim": "note",
+     "text": "Please note: A minimum of one weeks' notice is required for requests.",
+     "url": "https://www.stjohns.ca/recreation-culture/accessible-inclusive-recreation/adaptive-equipment-lending-program/"
+    },
+    {
+     "claim": "note",
+     "text": "Equipment pick up and drop off is the responsibility of the borrower.",
+     "url": "https://www.stjohns.ca/recreation-culture/accessible-inclusive-recreation/adaptive-equipment-lending-program/"
+    },
+    {
+     "claim": "detail",
+     "text": "Pick up and drop off of equipment will be located at the Kenmount Terrace Community Centre (85 Messenger Dr.).",
+     "url": "https://www.stjohns.ca/recreation-culture/accessible-inclusive-recreation/adaptive-equipment-lending-program/"
+    },
+    {
+     "claim": "phone",
+     "text": "Email inclusion@stjohns.ca or call 709-576-6972.",
+     "url": "https://www.stjohns.ca/recreation-culture/accessible-inclusive-recreation/adaptive-equipment-lending-program/"
+    }
+   ]
+  },
+  {
+   "id": "st-johns-seniors-tax-reduction",
+   "cities": [
+    "St. John's"
+   ],
+   "province": "NL",
+   "level": "St. John's",
+   "name": "Seniors Tax Reductions (St. John's)",
+   "category": "Tax",
+   "amount": "A reduction in city property tax. The city page does not list the amount.",
+   "summary": "The city offers a tax reduction for some older homeowners who receive a federal income benefit.",
+   "note": "Include a federal letter that confirms the benefit you receive.",
+   "gate": "route",
+   "route": {
+    "short": "Check your age, benefit and home ownership.",
+    "unmet": "You must own and live in the home and receive the GIS at age 65 or older, or the Allowance for the Survivor at 60 to 64."
+   },
+   "eligibility": {
+    "mode": "all",
+    "items": [
+     "You are a registered owner and live in the home as your main home year-round.",
+     "You receive the GIS at 65 or older, or the Allowance for the Survivor at 60 to 64."
+    ]
+   },
+   "applyText": "Open the tax reduction form",
+   "applyUrl": "https://www.stjohns.ca/media/piwpikk3/senior-citizens-tax-reduction.pdf",
+   "source": "https://www.stjohns.ca/resident-services/property-taxes-assessments/seniors-tax-reductions/",
+   "detail": {
+    "aboutList": {
+     "lead": "The city uses your federal benefit to check eligibility.",
+     "items": [
+      "The home must be your main residence.",
+      "The form asks for the tax year or years you are applying for."
+     ]
+    },
+    "steps": [
+     "Ask Service Canada for a letter that confirms your benefit.",
+     "Fill in the city form.",
+     "Attach the letter to your application."
+    ],
+    "documents": [
+     "Federal letter confirming the Guaranteed Income Supplement or Allowance for the Survivor"
+    ],
+    "tips": [],
+    "phone": "709-576-8251"
+   },
+   "quotes": [
+    {
+     "claim": "amount",
+     "text": "A property tax reduction is available to senior citizens.",
+     "url": "https://www.stjohns.ca/resident-services/property-taxes-assessments/seniors-tax-reductions/"
+    },
+    {
+     "claim": "eligibility",
+     "text": "aged 65 years of age or older and in receipt of the Guaranteed Income Supplement; or",
+     "url": "https://www.stjohns.ca/resident-services/property-taxes-assessments/seniors-tax-reductions/"
+    },
+    {
+     "claim": "eligibility",
+     "text": "between the ages of 60 and 64, and in receipt of the Allowance for the Survivor provided under the Old Age Security Act.",
+     "url": "https://www.stjohns.ca/resident-services/property-taxes-assessments/seniors-tax-reductions/"
+    },
+    {
+     "claim": "eligibility",
+     "text": "You must be the registered owner and principal resident.",
+     "url": "https://www.stjohns.ca/resident-services/property-taxes-assessments/seniors-tax-reductions/"
+    },
+    {
+     "claim": "note",
+     "text": "All applications must include a letter of confirmation from the Government of Canada that you receive the Guaranteed Income Supplement or the Allowance for the Survivor.",
+     "url": "https://www.stjohns.ca/resident-services/property-taxes-assessments/seniors-tax-reductions/"
+    },
+    {
+     "claim": "phone",
+     "text": "Phone: (709)-576-8251",
+     "url": "https://www.stjohns.ca/media/piwpikk3/senior-citizens-tax-reduction.pdf"
+    },
+    {
+     "claim": "eligibility",
+     "text": "I occupy the property as my principal year-round residence.",
+     "url": "https://www.stjohns.ca/media/piwpikk3/senior-citizens-tax-reduction.pdf"
+    }
+   ]
+  },
+  {
+   "id": "cbs-accessible-transit",
+   "cities": [
+    "Conception Bay South"
+   ],
+   "province": "NL",
+   "level": "Conception Bay South",
+   "name": "Accessible Transit Pilot Program (Conception Bay South)",
+   "category": "Transit",
+   "amount": "Free door-to-door rides within town limits, with one companion at no extra cost.",
+   "summary": "The town partners with Jiffy Cabs to help residents who have trouble using regular transportation.",
+   "note": "You pay $2.40 per km for the part outside town. Rides depend on availability. Approval lasts up to one year. The town may ask for a new assessment.",
+   "gate": "route",
+   "route": {
+    "short": "Check residence, transit needs and assessment.",
+    "unmet": "You must live in town, have a limitation that affects regular travel, and complete a functional assessment."
+   },
+   "eligibility": {
+    "mode": "all",
+    "items": [
+     "You live within Conception Bay South town limits.",
+     "A physical, cognitive, sensory or visual limitation affects your use of regular transportation.",
+     "You complete the town application and a functional assessment with Central Rehab."
+    ]
+   },
+   "applyText": "Open the application and assessment form",
+   "applyUrl": "https://www.conceptionbaysouth.ca/recreation/programs/accessible-transit-program/",
+   "source": "https://www.conceptionbaysouth.ca/recreation/programs/accessible-transit-program/",
+   "detail": {
+    "aboutList": {
+     "lead": "The town makes the admission decision.",
+     "items": [
+      "A diagnosis alone does not determine admission.",
+      "Approved riders must show their program card on each trip."
+     ]
+    },
+    "steps": [
+     "Fill in the application and consent form.",
+     "Contact Central Rehab to book an assessment.",
+     "After approval, use the booking instructions from the town."
+    ],
+    "documents": [
+     "Accessible Transit Program application",
+     "Privacy and information sharing consent",
+     "Functional assessment",
+     "Newfoundland and Labrador health card (MCP) number and expiry date",
+     "Name and phone number of an emergency contact"
+    ],
+    "tips": [],
+    "phone": "709-834-6500 ext. 601"
+   },
+   "quotes": [
+    {
+     "claim": "documents",
+     "text": "MCP Expiry:",
+     "url": "https://www.conceptionbaysouth.ca/recreation/programs/accessible-transit-program/"
+    },
+    {
+     "claim": "documents",
+     "text": "Emergency Contact:",
+     "url": "https://www.conceptionbaysouth.ca/recreation/programs/accessible-transit-program/"
+    },
+    {
+     "claim": "amount",
+     "text": "The service provides door-to-door transportation for approved participants.",
+     "url": "https://www.conceptionbaysouth.ca/recreation/programs/accessible-transit-program/"
+    },
+    {
+     "claim": "amount",
+     "text": "There is no charge to the participant for the portion of an eligible trip that takes place within the municipal boundaries of Conception Bay South.",
+     "url": "https://www.conceptionbaysouth.ca/recreation/programs/accessible-transit-program/"
+    },
+    {
+     "claim": "amount",
+     "text": "One companion or support person may travel with the participant at no additional cost.",
+     "url": "https://www.conceptionbaysouth.ca/recreation/programs/accessible-transit-program/"
+    },
+    {
+     "claim": "eligibility",
+     "text": "Live within the municipal boundaries of Conception Bay South.",
+     "url": "https://www.conceptionbaysouth.ca/recreation/programs/accessible-transit-program/"
+    },
+    {
+     "claim": "eligibility",
+     "text": "Have a physical, cognitive, sensory, or visual limitation that affects their ability to use conventional transportation.",
+     "url": "https://www.conceptionbaysouth.ca/recreation/programs/accessible-transit-program/"
+    },
+    {
+     "claim": "eligibility",
+     "text": "Complete the Town’s application and a functional assessment with a health practitioner at Central Rehab.",
+     "url": "https://www.conceptionbaysouth.ca/recreation/programs/accessible-transit-program/"
+    },
+    {
+     "claim": "note",
+     "text": "The participant pays the fare for the portion outside CBS directly to the driver. The rate for this will be $2.40/km.",
+     "url": "https://www.conceptionbaysouth.ca/recreation/programs/accessible-transit-program/"
+    },
+    {
+     "claim": "note",
+     "text": "all requests are subject to vehicle and driver availability.",
+     "url": "https://www.conceptionbaysouth.ca/recreation/programs/accessible-transit-program/"
+    },
+    {
+     "claim": "note",
+     "text": "The eligibility period is based on the health practitioner’s recommendation and has a maximum of one year.",
+     "url": "https://www.conceptionbaysouth.ca/recreation/programs/accessible-transit-program/"
+    },
+    {
+     "claim": "detail",
+     "text": "A diagnosis alone does not determine eligibility.",
+     "url": "https://www.conceptionbaysouth.ca/recreation/programs/accessible-transit-program/"
+    },
+    {
+     "claim": "detail",
+     "text": "Present your Accessible Transit Program card for every trip.",
+     "url": "https://www.conceptionbaysouth.ca/recreation/programs/accessible-transit-program/"
+    },
+    {
+     "claim": "note",
+     "text": "The Town may request a reassessment if needed.",
+     "url": "https://www.conceptionbaysouth.ca/recreation/programs/accessible-transit-program/"
+    },
+    {
+     "claim": "phone",
+     "text": "709-834-6500 ext. 601",
+     "url": "https://www.conceptionbaysouth.ca/recreation/programs/accessible-transit-program/"
+    }
+   ]
+  },
+  {
+   "id": "mount-pearl-pearl-recreation-aid",
+   "cities": [
+    "Mount Pearl"
+   ],
+   "province": "NL",
+   "level": "Mount Pearl",
+   "name": "P.E.A.R.L Program (Mount Pearl)",
+   "category": "Recreation",
+   "amount": "Help paying for one city recreation activity per person per season.",
+   "summary": "The city helps residents of all ages who have trouble paying full program fees.",
+   "note": "Apply by April 15 for summer, July 15 for fall or November 15 for winter and spring. Your reference cannot be a relative.",
+   "gate": "route",
+   "route": {
+    "short": "Check residence, financial need and reference.",
+    "unmet": "You must live in Mount Pearl, have trouble paying the full fee and supply a community leader’s reference."
+   },
+   "eligibility": {
+    "mode": "all",
+    "items": [
+     "You live in Mount Pearl.",
+     "Your finances make it hard to pay the full fee.",
+     "You have a reference from a community leader who is not a relative."
+    ]
+   },
+   "applyText": "Download the P.E.A.R.L form",
+   "applyUrl": "https://www.mountpearl.ca/media/file/application-pearl-program",
+   "source": "https://www.mountpearl.ca/programs-recreation/recreation-programs/program-financial-aid",
+   "detail": {
+    "aboutList": {
+     "lead": "The program is open to all ages.",
+     "items": [
+      "It helps with fees for city-run programs.",
+      "A reference can come from a coach, teacher or social worker."
+     ]
+    },
+    "steps": [
+     "Choose a city recreation activity.",
+     "Ask a community leader for a reference.",
+     "Fill out the P.E.A.R.L application and have an adult sign it.",
+     "Send the form to the P.E.A.R.L. Program at 3 Centennial Street, Mount Pearl, NL A1N 1G4."
+    ],
+    "documents": [
+     "P.E.A.R.L Program application",
+     "Reference from a community leader"
+    ],
+    "tips": [],
+    "phone": "709-748-1000, ext. 1213"
+   },
+   "quotes": [
+    {
+     "claim": "steps",
+     "text": "Signature of Adult:",
+     "url": "https://www.mountpearl.ca/media/file/application-pearl-program"
+    },
+    {
+     "claim": "steps",
+     "text": "Please submit application to: Pearl Program, Recreation and Community Safety Dept., City of Mount Pearl, 3 Centennial Street, Mount Pearl, NL A1N 1G4",
+     "url": "https://www.mountpearl.ca/media/file/application-pearl-program"
+    },
+    {
+     "claim": "amount",
+     "text": "Subsidy is available for one activity, per person, per season.",
+     "url": "https://www.mountpearl.ca/programs-recreation/recreation-programs/program-financial-aid"
+    },
+    {
+     "claim": "eligibility",
+     "text": "This program is designed for residents of Mount Pearl.",
+     "url": "https://www.mountpearl.ca/programs-recreation/recreation-programs/program-financial-aid"
+    },
+    {
+     "claim": "eligibility",
+     "text": "If your financial circumstances make it difficult for you to pay the full fee for programs, you may qualify for a subsidy.",
+     "url": "https://www.mountpearl.ca/programs-recreation/recreation-programs/program-financial-aid"
+    },
+    {
+     "claim": "eligibility",
+     "text": "A reference must be provided from a community leader (e.g., social worker, teacher, clergy, coach). A reference cannot be a family member or relative.",
+     "url": "https://www.mountpearl.ca/programs-recreation/recreation-programs/program-financial-aid"
+    },
+    {
+     "claim": "detail",
+     "text": "This program is available for people of all ages.",
+     "url": "https://www.mountpearl.ca/programs-recreation/recreation-programs/program-financial-aid"
+    },
+    {
+     "claim": "phone",
+     "text": "709-748-1000, ext. 1213",
+     "url": "https://www.mountpearl.ca/programs-recreation/recreation-programs/program-financial-aid"
+    },
+    {
+     "claim": "note",
+     "text": "Funding Application Deadlines - Summer April 15th",
+     "url": "https://www.mountpearl.ca/media/file/application-pearl-program"
+    },
+    {
+     "claim": "note",
+     "text": "Fall July 15th",
+     "url": "https://www.mountpearl.ca/media/file/application-pearl-program"
+    },
+    {
+     "claim": "note",
+     "text": "Winter/Spring November 15th",
+     "url": "https://www.mountpearl.ca/media/file/application-pearl-program"
+    }
+   ]
+  },
+  {
+   "id": "st-johns-recreation-support",
+   "cities": [
+    "St. John's"
+   ],
+   "province": "NL",
+   "level": "St. John's",
+   "name": "Recreation Support Services (St. John's)",
+   "category": "Recreation",
+   "amount": "Adaptations, staff help or one-to-one support in city recreation programs.",
+   "summary": "City staff decide the type of help based on the person’s needs and level of independence.",
+   "note": "Apply by Feb. 1 for spring, Mar. 1 for after school, Mar. 17 for summer, July 17 for fall or Nov. 17 for winter. Weekend and holiday dates move to the next business day.",
+   "gate": "route",
+   "route": {
+    "short": "Check recreation support needs and deadlines.",
+    "unmet": "Apply by the deadline if you need one-to-one city staff or plan to bring your own support worker."
+   },
+   "eligibility": {
+    "mode": "all",
+    "items": [
+     "You need support to take part in a city recreation program.",
+     "Apply if you need one-to-one city staff or will bring your own support or respite worker."
+    ]
+   },
+   "applyText": "Complete the support application",
+   "applyUrl": "https://www.stjohns.ca/recreation-culture/accessible-inclusive-recreation/recreation-support-services/",
+   "source": "https://www.stjohns.ca/recreation-culture/accessible-inclusive-recreation/recreation-support-services/",
+   "detail": {
+    "aboutList": {
+     "lead": "Support depends on available staff and resources.",
+     "items": [
+      "A spot in the queue does not promise one-to-one staff or your choice of weeks.",
+      "Staff review the application, references and the intake meeting to decide what support to offer."
+     ]
+    },
+    "steps": [
+     "Fill in the Recreation Support Services application.",
+     "Send it by the deadline for your program.",
+     "Follow staff instructions for the queue and intake meeting.",
+     "Wait for Inclusion Services to tell you when you can register for recreation."
+    ],
+    "documents": [
+     "Recreation Support Services Application",
+     "At least one professional reference",
+     "Respite Support Worker Agreement if you bring a support or respite worker"
+    ],
+    "tips": [],
+    "phone": "709-576-6972"
+   },
+   "quotes": [
+    {
+     "claim": "documents",
+     "text": "At lease one professional reference who can provide additional information to support participation is required.",
+     "url": "https://www.stjohns.ca/media/0bvpiz2b/inclusion-support-application.pdf"
+    },
+    {
+     "claim": "phone",
+     "text": "Phone: 709-576-6972",
+     "url": "https://www.stjohns.ca/media/0bvpiz2b/inclusion-support-application.pdf"
+    },
+    {
+     "claim": "steps",
+     "text": "Applicants who submit a Recreation Support Services Application are unable to register for recreation and leisure programs until informed by Inclusion Services.",
+     "url": "https://www.stjohns.ca/media/0bvpiz2b/inclusion-support-application.pdf"
+    },
+    {
+     "claim": "documents",
+     "text": "Respite Support Worker Agreement is required.",
+     "url": "https://www.stjohns.ca/media/0bvpiz2b/inclusion-support-application.pdf"
+    },
+    {
+     "claim": "amount",
+     "text": "Minor adaptations and accommodations.",
+     "url": "https://www.stjohns.ca/recreation-culture/accessible-inclusive-recreation/recreation-support-services/"
+    },
+    {
+     "claim": "amount",
+     "text": "One-on-one inclusion support staff provided by the City of St. John’s (resources are limited and registration required).",
+     "url": "https://www.stjohns.ca/recreation-culture/accessible-inclusive-recreation/recreation-support-services/"
+    },
+    {
+     "claim": "eligibility",
+     "text": "The level of Recreation Support Services is determined based on an individual’s strengths, needs and level of independence",
+     "url": "https://www.stjohns.ca/recreation-culture/accessible-inclusive-recreation/recreation-support-services/"
+    },
+    {
+     "claim": "eligibility",
+     "text": "Participants seeking a City-provided one-on-one inclusion support staff and those who provide their own support and/or respite worker are required to apply through this process.",
+     "url": "https://www.stjohns.ca/recreation-culture/accessible-inclusive-recreation/recreation-support-services/"
+    },
+    {
+     "claim": "note",
+     "text": "Spring programs and Spring Camp: February 1",
+     "url": "https://www.stjohns.ca/recreation-culture/accessible-inclusive-recreation/recreation-support-services/"
+    },
+    {
+     "claim": "note",
+     "text": "After school program: March 1",
+     "url": "https://www.stjohns.ca/recreation-culture/accessible-inclusive-recreation/recreation-support-services/"
+    },
+    {
+     "claim": "note",
+     "text": "Summer programs: March 17",
+     "url": "https://www.stjohns.ca/recreation-culture/accessible-inclusive-recreation/recreation-support-services/"
+    },
+    {
+     "claim": "note",
+     "text": "Fall programs: July 17",
+     "url": "https://www.stjohns.ca/recreation-culture/accessible-inclusive-recreation/recreation-support-services/"
+    },
+    {
+     "claim": "note",
+     "text": "Winter programs: November 17",
+     "url": "https://www.stjohns.ca/recreation-culture/accessible-inclusive-recreation/recreation-support-services/"
+    },
+    {
+     "claim": "note",
+     "text": "Deadline dates occurring on a weekend or holiday are extended to the next business day.",
+     "url": "https://www.stjohns.ca/recreation-culture/accessible-inclusive-recreation/recreation-support-services/"
+    },
+    {
+     "claim": "detail",
+     "text": "A space in the Recreation Support Services queue does not guarantee a City-provided 1:1 inclusion support staff or space in weeks of program of choice.",
+     "url": "https://www.stjohns.ca/recreation-culture/accessible-inclusive-recreation/recreation-support-services/"
+    },
+    {
+     "claim": "phone",
+     "text": "Call: 709-576-2574",
+     "url": "https://www.stjohns.ca/recreation-culture/accessible-inclusive-recreation/recreation-support-services/"
+    }
+   ]
+  }
+ ],
+ "blocked": [
+  {
+   "city": "Montréal",
+   "program": "Recherche de programmes municipaux de logement et de tarifs sociaux",
+   "url": "https://montreal.ca/sitemap.xml",
+   "status": "HTTP 403 sur le plan du site municipal."
+  },
+  {
+   "city": "Longueuil",
+   "program": "Recherche de programmes municipaux de loisirs accessibles",
+   "url": "https://www.longueuil.quebec/fr",
+   "status": "HTTP 403 sur le site municipal."
+  },
+  {
+   "city": "Laval",
+   "program": "Recherche de programmes municipaux de loisirs accessibles",
+   "url": "https://www.laval.ca/",
+   "status": "HTTP 403 sur le site municipal."
+  },
+  {
+   "city": "Brossard",
+   "program": "Recherche de transport adapté et de loisirs accessibles",
+   "url": "https://www.brossard.ca/",
+   "status": "HTTP 403 sur le site municipal."
+  },
+  {
+   "city": "Charlottetown",
+   "program": "Municipal recreation fee assistance",
+   "url": "https://www.charlottetown.ca/",
+   "status": "HTTP 403 on the city website."
+  },
+  {
+   "city": "Summerside",
+   "program": "Municipal recreation fee assistance",
+   "url": "https://www.summerside.ca/",
+   "status": "HTTP 403 on the city website."
+  },
+  {
+   "city": "Happy Valley-Goose Bay",
+   "program": "Low-income property tax or recreation relief",
+   "url": "https://www.townhvgb.com/",
+   "status": "HTTP 403 on the town website."
+  },
+  {
+   "city": "Labrador City",
+   "program": "Current municipal tax relief rules",
+   "url": "https://labradorwest.com/labrador-city/",
+   "status": "HTTP 403 on the town website."
+  },
+  {
+   "city": "Oromocto",
+   "program": "Municipal recreation fee help",
+   "url": "https://www.oromocto.ca/",
+   "status": "Redirect did not reach a readable page (HTTP 301, then connection failure)."
+  },
+  {
+   "city": "Vaudreuil-Dorion",
+   "program": "Transport Soleil, formulaire d’admission",
+   "url": "https://transportsoleil.qc.ca/",
+   "status": "Le site du service n’a pas répondu (HTTP 000)."
+  },
+  {
+   "city": "Baie-Comeau",
+   "program": "Formulaire PDF du transport adapté",
+   "url": "https://www.ville.baie-comeau.qc.ca/wp-content/uploads/2025/12/V-2851-FORMULAIRE-TRANSPORT-QUEBEC-Francais-2022-08-02.pdf",
+   "status": "HTTP 403 sur le formulaire lié par la Ville. La page municipale donne un contact."
+  },
+  {
+   "city": "Stephenville",
+   "program": "Low-income property tax reduction and application rules",
+   "url": "https://stephenville.ca/",
+   "status": "HTTP 403 on the municipal website."
+  },
+  {
+   "city": "Kensington",
+   "program": "Municipal recreation fee assistance",
+   "url": "https://kensington.ca/",
+   "status": "HTTP 403 on the town website."
+  },
+  {
+   "city": "Baie-Comeau",
+   "program": "Transport adapté, critères et zone desservie",
+   "url": "https://www.ville.baie-comeau.qc.ca/services/services-essentiels/transport/",
+   "status": "HTTP 403 à la réouverture de la page municipale. Les citations n’ont pas pu être revérifiées."
+  },
+  {
+   "city": "Baie-Comeau",
+   "program": "Dépliant du transport adapté, conditions et réservations",
+   "url": "https://www.ville.baie-comeau.qc.ca/wp-content/uploads/2025/12/V4_10064-i11-Depliant-transport-adapte.pdf",
+   "status": "HTTP 403 à la réouverture du dépliant. Les citations n’ont pas pu être revérifiées."
+  },
+  {
+   "city": "Campbellton",
+   "program": "Municipal recreation fee help or specialized transit",
+   "url": "https://www.campbellton.ca/",
+   "status": "The municipal site did not return a page (HTTP 000)."
+  },
+  {
+   "city": "New Glasgow",
+   "program": "CHAD Transit eligibility and application",
+   "url": "https://chadtransit.ca/",
+   "status": "The transit provider connection did not return a page (HTTP 000)."
+  },
+  {
+   "city": "Terrebonne",
+   "program": "Recherche de soutien aux loisirs en plus du transport adapté exo",
+   "url": "https://www.terrebonne.ca/",
+   "status": "HTTP 403 sur le site municipal."
+  },
+  {
+   "city": "Saint-Lambert-de-Lauzon",
+   "program": "Recherche de transport adapté et de loisirs accessibles",
+   "url": "https://www.saint-lambert-de-lauzon.ca/",
+   "status": "Le site n’a pas répondu (HTTP 000)."
+  },
+  {
+   "city": "Saint-Cyrille-de-Wendover",
+   "program": "Recherche de transport adapté et de loisirs accessibles",
+   "url": "https://www.stcyrille.qc.ca/",
+   "status": "Le site n’a pas répondu (HTTP 000)."
+  },
+  {
+   "city": "Saint-Alphonse-de-Granby",
+   "program": "Recherche de transport adapté et de loisirs accessibles",
+   "url": "https://saintalphonsedegranby.ca/",
+   "status": "Le site n’a pas répondu (HTTP 000)."
+  },
+  {
+   "city": "Sainte-Cécile-de-Milton",
+   "program": "Recherche de transport adapté et de loisirs accessibles",
+   "url": "https://saintececiledemilton.qc.ca/",
+   "status": "Le site n’a pas répondu (HTTP 000)."
+  },
+  {
+   "city": "Saint-Paul-d'Abbotsford",
+   "program": "Recherche de transport adapté et de loisirs accessibles",
+   "url": "https://saint-paul-dabbotsford.ca/",
+   "status": "Le site n’a pas répondu (HTTP 000)."
+  }
+ ],
+ "none": [
+  {
+   "city": "Gatineau",
+   "checked": [
+    "https://www.gatineau.ca/portail/default.aspx?p=activites_evenements_idees_sorties/activites_sport_loisir&ref=navigation-secondaire",
+    "https://www.gatineau.ca/portail/default.aspx?p=activites_evenements_idees_sorties/programme_culture_loisirs&ref=navigation-secondaire",
+    "https://www.gatineau.ca/portail/default.aspx?p=plan_du_site&ref=bas-de-page"
+   ]
+  },
+  {
+   "city": "Trois-Rivières",
+   "checked": [
+    "https://www.v3r.net/activites-et-loisirs",
+    "https://www.v3r.net/activites-et-loisirs/camp-de-jour",
+    "https://sttr.qc.ca/"
+   ]
+  },
+  {
+   "city": "Repentigny",
+   "checked": [
+    "https://repentigny.ca/culture-loisirs/sports/camps-de-jour",
+    "https://repentigny.ca/culture-loisirs/sports/camps-de-jour/programmes-aide-integration"
+   ]
+  },
+  {
+   "city": "Mascouche",
+   "checked": [
+    "https://mascouche.ca/ville/vivre-a-mascouche/accessibilite",
+    "https://mascouche.ca/loisirs-et-culture/activites-et-vie-de-quartier/camps-de-jour"
+   ]
+  },
+  {
+   "city": "Roxton Pond",
+   "checked": [
+    "https://www.roxtonpond.ca/transport-collectif/"
+   ]
+  },
+  {
+   "city": "Moncton",
+   "checked": [
+    "https://www.codiactranspo.ca/moncton-transport/accessibility",
+    "https://www.moncton.ca/en/my-govt-work/diversity-equity-and-inclusion",
+    "https://www.moncton.ca/en/things-to-do/sports"
+   ]
+  },
+  {
+   "city": "Saint John",
+   "checked": [
+    "https://saintjohn.ca/en/parks-and-recreation/recreation",
+    "https://saintjohn.ca/en/parks-and-recreation/recreation/financial-assistance"
+   ]
+  },
+  {
+   "city": "Fredericton",
+   "checked": [
+    "https://www.fredericton.ca/recreation-leisure/programs-activities/passes-program-fees",
+    "https://www.fredericton.ca/recreation-leisure/programs-activities/seasonal-programs",
+    "https://www.fredericton.ca/resident-services/fredericton-transit/fares/transit-fare-assistance-program"
+   ]
+  },
+  {
+   "city": "Miramichi",
+   "checked": [
+    "https://www.miramichi.org/public-transit",
+    "https://miramichitransit.ca/fares"
+   ]
+  },
+  {
+   "city": "Quispamsis",
+   "checked": [
+    "https://www.quispamsis.ca/recreation/",
+    "https://saintjohn.ca/en/parks-and-recreation/recreation/financial-assistance"
+   ]
+  },
+  {
+   "city": "Rothesay",
+   "checked": [
+    "https://www.rothesay.ca/recreation/seasonal-programs/",
+    "https://saintjohn.ca/en/parks-and-recreation/recreation/financial-assistance"
+   ]
+  },
+  {
+   "city": "Grand Bay-Westfield",
+   "checked": [
+    "https://grandbaywestfield.ca/recreation/"
+   ]
+  },
+  {
+   "city": "Memramcook",
+   "checked": [
+    "https://www.memramcook.com/",
+    "https://www.dieppe.ca/en/explorer-et-s-amuser/organismes-et-benevolat/p-r-o-jeunesse/"
+   ]
+  },
+  {
+   "city": "Kentville",
+   "checked": [
+    "https://kentville.ca/streets-and-parking/transit",
+    "https://kppt.ruralrides.ca/"
+   ]
+  },
+  {
+   "city": "Wolfville",
+   "checked": [
+    "https://wolfville.ca/transit/accessible-transit",
+    "https://kppt.ruralrides.ca/"
+   ]
+  },
+  {
+   "city": "Truro",
+   "checked": [
+    "https://truro.ca/programs.html",
+    "https://truro.ca/financial-assistance-grants.html"
+   ]
+  },
+  {
+   "city": "Yarmouth",
+   "checked": [
+    "https://townofyarmouth.ca/transit-services.html",
+    "https://townofyarmouth.ca/transportation.html"
+   ]
+  },
+  {
+   "city": "Antigonish",
+   "checked": [
+    "https://www.townofantigonish.ca/antigonish-community-transit.html"
+   ]
+  },
+  {
+   "city": "Lunenburg",
+   "checked": [
+    "https://townoflunenburg.ca/"
+   ]
+  },
+  {
+   "city": "Amherst",
+   "checked": [
+    "https://www.amherst.ca/"
+   ]
+  },
+  {
+   "city": "Stratford, PEI",
+   "checked": [
+    "https://townofstratford.ca/resident-services/transportation/",
+    "https://townofstratford.ca/recreation-and-culture/programs-town-schedules/",
+    "https://www.t3transit.ca/fares"
+   ]
+  },
+  {
+   "city": "Montague",
+   "checked": [
+    "https://threeriverspei.com/recreation-festivals-and-culture/recreation/"
+   ]
+  },
+  {
+   "city": "Souris",
+   "checked": [
+    "https://sourispei.com/facilities-and-recreation/"
+   ]
+  },
+  {
+   "city": "Alberton",
+   "checked": [
+    "http://www.townofalberton.ca/townhall/recreation/"
+   ]
+  },
+  {
+   "city": "Tignish",
+   "checked": [
+    "https://www.tignish.com/"
+   ]
+  },
+  {
+   "city": "Grand Falls-Windsor",
+   "checked": [
+    "https://grandfallswindsor.com/residents/residential-taxes/",
+    "https://grandfallswindsor.com/residents/recreational-programs/inclusion-programs/",
+    "https://grandfallswindsor.com/residents/recreational-programs/children/"
+   ]
+  },
+  {
+   "city": "Gander",
+   "checked": [
+    "https://www.gander.ca/recreation-activities-and-visitors/recreation-programs/",
+    "https://www.gander.ca/recreation-activities-and-visitors/getting-here-and-getting-around/"
+   ]
+  },
+  {
+   "city": "Corner Brook",
+   "checked": [
+    "https://www.cornerbrook.com/recreation/",
+    "https://www.cornerbrook.com/"
+   ]
+  },
+  {
+   "city": "Paradise",
+   "checked": [
+    "https://www.paradise.ca/"
+   ]
+  },
+  {
+   "city": "Portugal Cove-St. Philip's",
+   "checked": [
+    "https://pcsp.ca/"
+   ]
+  },
+  {
+   "city": "Torbay",
+   "checked": [
+    "https://www.torbay.ca/"
+   ]
+  },
+  {
+   "city": "Clarenville",
+   "checked": [
+    "https://clarenville.ca/"
+   ]
+  },
+  {
+   "city": "Saint-Jérôme",
+   "checked": [
+    "https://www.vsj.ca/transport-collectif/",
+    "https://www.vsj.ca/loisirs/camps-de-jour/"
+   ]
+  },
+  {
+   "city": "Drummondville",
+   "checked": [
+    "https://www.drummondville.ca/citoyens/accessibilite-et-famille/",
+    "https://www.drummondville.ca/culture-loisirs-et-sports/carte-acces-loisir/",
+    "https://www.drummondville.ca/culture-loisirs-et-sports/subventions/"
+   ]
+  },
+  {
+   "city": "Sydney",
+   "checked": [
+    "https://cbrm.ns.ca/transportation/transit-cape-breton/access-a-bus/",
+    "https://cbrm.ns.ca/transportation/transit-cape-breton/passenger-information/",
+    "https://cbrm.ns.ca/recreation/",
+    "https://cbrm.ns.ca/about-cbrm/community-grants-funding/"
+   ]
+  },
+  {
+   "city": "Glace Bay",
+   "checked": [
+    "https://cbrm.ns.ca/transportation/transit-cape-breton/access-a-bus/",
+    "https://cbrm.ns.ca/transportation/transit-cape-breton/passenger-information/",
+    "https://cbrm.ns.ca/recreation/",
+    "https://cbrm.ns.ca/about-cbrm/community-grants-funding/"
+   ]
+  }
+ ]
+}

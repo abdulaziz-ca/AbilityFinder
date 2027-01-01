@@ -2,7 +2,7 @@
 // Regenerate with:  npm run gen:context
 // Sources: public/data.js (BENEFITS, CITIES_BY_PROVINCE) + public/app.js (REQS, PRACTITIONER_FORMS)
 //
-// 623 benefits. Figures are redacted on purpose — the assistant is
+// 753 benefits. Figures are redacted on purpose — the assistant is
 // told never to state an amount, and the surest way to hold a small model to
 // that is to never show it one. It explains the concept and points at the guide.
 
@@ -630,7 +630,137 @@ export const BENEFIT_SEARCH = {
   "nu-emergency-repair": ["Emergency Repair Program","Nunavut","Home","nu-emergency-repair",["Emergency Repair Program"],[],{"NU":true},"Pays for urgent home repairs that affect your health or safety."],
   "nu-housing-benefit": ["Canada-Nunavut Housing Benefit","Nunavut","Housing","nu-housing-benefit",["Canada-Nunavut Housing Benefit"],[],{"NU":true},"Temporary rent help for people in private rentals who are in crisis or leaving a shelter."],
   "nu-public-housing": ["Public Housing Program","Nunavut","Housing","nu-public-housing",["Public Housing Program"],[],{"NU":true},"Homes with rent based on income, in all 25 Nunavut communities."],
-  "nu-student-disability-grant": ["FANS Disability Grant","Nunavut","Education","nu-student-disability-grant",["FANS Disability Grant"],[],{"NU":true},"Extra school money for Nunavut students with a disability."]
+  "nu-student-disability-grant": ["FANS Disability Grant","Nunavut","Education","nu-student-disability-grant",["FANS Disability Grant"],[],{"NU":true},"Extra school money for Nunavut students with a disability."],
+  "calgary-transit-access": ["Calgary Transit Access","Calgary","Transit","calgary-transit-access",["Calgary Transit Access"],[],{"AB":{"cities":["Calgary"]}},"Calgary Transit Access offers shared rides for people who cannot take city buses or CTrains because of a disability."],
+  "edmonton-dats": ["Dedicated Accessible Transit Service (Edmonton)","Edmonton","Transit","edmonton-dats",["Dedicated Accessible Transit Service"],[],{"AB":{"cities":["Edmonton"]}},"Edmonton Transit offers shared rides if a disability stops you from taking regular transit."],
+  "edmonton-dats-companion": ["DATS companion fare (Edmonton)","Edmonton","Transit","edmonton-dats-companion",["DATS companion fare"],[],{"AB":{"cities":["Edmonton"]}},"A fare-paying DATS rider can bring a companion for free on regular transit."],
+  "edmonton-arc-tap-exemption": ["Arc Tap Exemption Program (Edmonton)","Edmonton","Transit","edmonton-arc-tap-exemption",["Arc Tap Exemption Program"],[],{"AB":{"cities":["Edmonton"]}},"Edmonton Transit offers an Arc display pass to riders who cannot tap an Arc card because of a disability."],
+  "red-deer-action-bus": ["Action Bus (Red Deer)","Red Deer","Transit","red-deer-action-bus",["Action Bus"],[],{"AB":{"cities":["Red Deer"]}},"The Action Bus is for Red Deer residents who cannot use regular buses because of a physical or cognitive disability."],
+  "lethbridge-access-a-ride": ["Access-A-Ride (Lethbridge)","Lethbridge","Transit","lethbridge-access-a-ride",["Access-A-Ride"],[],{"AB":{"cities":["Lethbridge"]}},"Access-A-Ride is for people who cannot use regular transit safely and with dignity."],
+  "medicine-hat-adaptive-transit": ["Adaptive Transit (Medicine Hat)","Medicine Hat","Transit","medicine-hat-adaptive-transit",["Adaptive Transit"],[],{"AB":{"cities":["Medicine Hat"]}},"Medicine Hat Transit offers shared rides for people who cannot take regular transit because of a disability."],
+  "grande-prairie-accessgp": ["AccessGP (Grande Prairie)","Grande Prairie","Transit","grande-prairie-accessgp",["AccessGP"],[],{"AB":{"cities":["Grande Prairie"]}},"AccessGP provides accessible rides and checks how physical or cognitive limits affect your use of regular buses."],
+  "st-albert-handibus": ["Handibus Service (St. Albert)","St. Albert","Transit","st-albert-handibus",["Handibus Service"],[],{"AB":{"cities":["St. Albert"]}},"St. Albert offers Handibus rides to residents who cannot use regular transit because of a disability."],
+  "strathcona-mobility-bus": ["Mobility Bus (Strathcona County)","Sherwood Park","Transit","strathcona-mobility-bus",["Mobility Bus"],[],{"AB":{"cities":["Sherwood Park"]}},"Strathcona County Transit offers shared rides to people who cannot use local or commuter buses."],
+  "parkland-accessible-transportation": ["Accessible Transportation Service (Spruce Grove and Stony Plain)","Spruce Grove","Transit","parkland-accessible-transportation",["Accessible Transportation Service"],[],{"AB":{"cities":["Spruce Grove","Stony Plain","Parkland County"]}},"This shared municipal service helps riders who cannot use regular transit because of a disability."],
+  "wood-buffalo-specialized-transit": ["Specialized Transit (Wood Buffalo)","Fort McMurray","Transit","wood-buffalo-specialized-transit",["Specialized Transit"],[],{"AB":{"cities":["Fort McMurray","Anzac","Janvier"]}},"Wood Buffalo Transit offers curb-to-curb rides for residents with mobility challenges who cannot take a regular bus."],
+  "airdrie-access": ["ACCESS Airdrie","Airdrie","Transit","airdrie-access",["ACCESS Airdrie"],[],{"AB":{"cities":["Airdrie"]}},"ACCESS Airdrie offers local rides and trips to Calgary for specialized medical appointments."],
+  "fort-sask-transit-companion": ["Free support person fare (Fort Sask Transit)","Fort Saskatchewan","Transit","fort-sask-transit-companion",["Free support person fare"],[],{"AB":{"cities":["Fort Saskatchewan"]}},"A person who helps a rider with a disability can ride the local Fort Sask Transit service for free."],
+  "fort-sask-accessible-minivan": ["Accessible Minivan Service (Fort Saskatchewan)","Fort Saskatchewan","Transit","fort-sask-accessible-minivan",["Accessible Minivan Service"],[],{"AB":{"cities":["Fort Saskatchewan"]}},"The Fort Lions Transportation Society operates a minivan for residents who cannot use the subsidized taxi program because of a physical disability."],
+  "chilliwack-leisure-access-pass": ["Leisure Access Pass (Chilliwack)","Chilliwack","Recreation","chilliwack-leisure-access-pass",["Leisure Access Pass"],[],{"BC":{"cities":["Chilliwack"]}},"The City offers eligible residents a pass for free or low-cost recreation."],
+  "winnipeg-transit-plus-attendant": ["Mandatory attendant fare (Winnipeg Transit Plus)","Winnipeg","Transit","winnipeg-transit-plus-attendant",["Mandatory attendant fare"],[],{"MB":{"cities":["Winnipeg"]}},"A support person rides free when Transit Plus decides a rider must travel with an attendant."],
+  "calgary-transit-travel-training": ["One-on-One Travel Training (Calgary Transit)","Calgary","Transit","calgary-transit-travel-training",["One-on-One Travel Training"],[],{"AB":{"cities":["Calgary"]}},"Calgary Transit offers hands-on help for people with disabilities learning to use buses and CTrains."],
+  "victoria-summer-camp-inclusion": ["Summer Camp Inclusion Program (Victoria)","Victoria","Recreation","victoria-summer-camp-inclusion",["Summer Camp Inclusion Program"],[],{"BC":{"cities":["Victoria"]}},"Victoria provides staff support for children who need help to take part safely in City summer camps."],
+  "greater-victoria-leisure-assistant-pass": ["Greater Victoria Leisure Assistant Pass","Victoria","Recreation","greater-victoria-leisure-assistant-pass",["Greater Victoria Leisure Assistant Pass"],[],{"BC":{"cities":["Colwood","Saanich","Victoria","Esquimalt","North Saanich","Oak Bay","Sooke"]}},"People with disabilities can use this pass to bring a support person to participating leisure venues."],
+  "regina-paratransit-attendant": ["Paratransit attendant fare (Regina)","Regina","Transit","regina-paratransit-attendant",["Paratransit attendant fare"],[],{"SK":{"cities":["Regina"]}},"Regina Paratransit lets most attendants ride free when a customer needs help during a trip or at the destination."],
+  "calgary-low-income-market-permit": ["Low-Income Market Permit (Calgary)","Calgary","Parking","calgary-low-income-market-permit",["Low-Income Market Permit"],[],{"AB":{"cities":["Calgary"]}},"Calgary Parking offers a lower-cost permit to Fair Entry participants who live in eligible buildings in a Residential Parking Zone."],
+  "saskatoon-access-transit-attendant": ["Access Transit attendant fare (Saskatoon)","Saskatoon","Transit","saskatoon-access-transit-attendant",["Access Transit attendant fare"],[],{"SK":{"cities":["Saskatoon"]}},"An attendant who provides help beyond what the Access Transit driver can give rides without paying a fare."],
+  "selkirk-mobility": ["Selkirk Mobility","Selkirk","Transit","selkirk-mobility",["Selkirk Mobility"],[],{"MB":{"cities":["Selkirk"]}},"Selkirk Mobility offers assisted rides to eligible city residents for medical care, work, school, shopping and recreation."],
+  "comox-trip": ["TRIP (Comox)","Comox","Recreation","comox-trip",[],[],{"BC":{"cities":["Comox"]}},"The Town of Comox lists TRIP for residents with low incomes. This is separate from the regional LEAP pass."],
+  "pitt-meadows-access-support-pass": ["Access Support Pass (Pitt Meadows)","Pitt Meadows","Recreation","pitt-meadows-access-support-pass",["Access Support Pass"],[],{"BC":{"cities":["Pitt Meadows"]}},"People who need support can apply for a pass to bring their support worker to drop-in programs for free."],
+  "new-westminster-support-pass": ["Support Pass (New Westminster)","New Westminster","Recreation","new-westminster-support-pass",["Support Pass"],[],{"BC":{"cities":["New Westminster"]}},"If you cannot take part on your own, New Westminster can offer a pass that lets your own support person enter for free."],
+  "surrey-day-camp-support": ["Support for Day Camps (Surrey)","Surrey","Recreation","surrey-day-camp-support",["Support for Day Camps"],[],{"BC":{"cities":["Surrey"]}},"Surrey provides one-to-one or shared support for children with disabilities at selected day camps."],
+  "burnaby-one-to-one-recreation-support": ["1:1 Support in Parks, Recreation and Culture (Burnaby)","Burnaby","Recreation","burnaby-one-to-one-recreation-support",["1:1 Support in Parks, Recreation and Culture"],[],{"BC":{"cities":["Burnaby"]}},"Burnaby offers one-to-one staff support for children who need help taking part in eligible City activities."],
+  "toronto-wheel-trans": ["Wheel-Trans (Toronto)","Toronto","Transit","toronto-wheel-trans",["Wheel-Trans"],[],{"ON":{"cities":["Toronto"]}},"Wheel-Trans lets you book accessible trips with the TTC."],
+  "toronto-ttc-support-person": ["TTC Support Person Assistance Card (Toronto)","Toronto","Transit","toronto-ttc-support-person",["TTC Support Person Assistance Card"],[],{"ON":{"cities":["Toronto"]}},"The TTC photo card lets a support person ride with you at no extra cost."],
+  "ottawa-para-transpo": ["Para Transpo (Ottawa)","Ottawa","Transit","ottawa-para-transpo",["Para Transpo"],[],{"ON":{"cities":["Ottawa"]}},"Shared rides you book ahead, for people whose disability keeps them off buses or the O-Train."],
+  "ottawa-para-taxi-coupons": ["Taxi Coupon Program (Ottawa)","Ottawa","Transit","ottawa-para-taxi-coupons",["Taxi Coupon Program"],[],{"ON":{"cities":["Ottawa"]}},"Para Transpo riders can use these coupons to pay for rides with participating Ottawa taxi companies."],
+  "peel-transhelp": ["TransHelp (Region of Peel)","Peel Region","Transit","peel-transhelp",["TransHelp"],[],{"ON":{"cities":["Brampton","Mississauga","Caledon"]}},"TransHelp offers accessible trips in Brampton, Caledon and Mississauga."],
+  "hamilton-darts": ["Accessible Transportation Services (DARTS) (Hamilton)","Hamilton","Transit","hamilton-darts",["Accessible Transportation Services"],["DARTS"],{"ON":{"cities":["Hamilton"]}},"Hamilton registers eligible riders for accessible trips on DARTS."],
+  "london-specialized-transit": ["Specialized Transit (London)","London","Transit","london-specialized-transit",["Specialized Transit"],[],{"ON":{"cities":["London"]}},"London Transit offers door-to-door trips if a disability keeps you from using regular transit on a regular basis."],
+  "york-mor-paratransit": ["Mobility On-Request Paratransit (York Region)","York Region","Transit","york-mor-paratransit",["Mobility On-Request Paratransit"],[],{"ON":{"cities":["Aurora","Markham","Newmarket","Richmond Hill","Vaughan","East Gwillimbury","Georgina","King","Whitchurch-Stouffville"]}},"York Region offers accessible rides for people who face certain barriers to using regular transit."],
+  "york-transit-assistance": ["Transit Assistance Program (York Region)","York Region","Transit","york-transit-assistance",["Transit Assistance Program"],[],{"ON":{"cities":["Aurora","Markham","Newmarket","Richmond Hill","Vaughan","East Gwillimbury","Georgina","King","Whitchurch-Stouffville"]}},"Riders in the program pay [percentage — see the guide]. After 40 trips in a calendar month, the rest of that month is free."],
+  "kingston-access-bus": ["Kingston Access Bus (Kingston)","Kingston","Transit","kingston-access-bus",["Kingston Access Bus"],[],{"ON":{"cities":["Kingston"]}},"Kingston Access Bus offers trips if a disability keeps you from using regular transit."],
+  "oakville-care-a-van": ["care-A-van (Oakville)","Oakville","Transit","oakville-care-a-van",["care-A-van"],[],{"ON":{"cities":["Oakville"]}},"Oakville Transit offers accessible trips for people who cannot use regular transit because of a disability."],
+  "burlington-specialized-transit": ["Specialized Transit (Burlington)","Burlington","Transit","burlington-specialized-transit",["Specialized Transit"],[],{"ON":{"cities":["Burlington"]}},"Burlington Transit offers door-to-door rides to people who cannot use a regular bus."],
+  "milton-access-plus": ["Milton access+ (Milton)","Milton","Transit","milton-access-plus",["Milton access+"],[],{"ON":{"cities":["Milton"]}},"Milton access+ is for riders whose disability affects their ability to use regular transit."],
+  "niagara-specialized-transit": ["Specialized Transit (Niagara Region)","Niagara Region","Transit","niagara-specialized-transit",["Specialized Transit"],[],{"ON":{"cities":["Niagara Falls","St. Catharines","Welland","Fort Erie","Grimsby","Lincoln","Niagara-on-the-Lake","Pelham","Port Colborne","Thorold","Wainfleet","West Lincoln"]}},"Niagara Transit Plus offers accessible rides to people who cannot take regular buses because of a disability."],
+  "peterborough-accessible-van": ["Accessible Van Service (Peterborough)","Peterborough","Transit","peterborough-accessible-van",["Accessible Van Service"],[],{"ON":{"cities":["Peterborough"]}},"Peterborough Transit offers van trips if a mobility impairment stops you from using the regular bus."],
+  "belleville-mobility-bus": ["Mobility Bus (Belleville)","Belleville","Transit","belleville-mobility-bus",["Mobility Bus"],[],{"ON":{"cities":["Belleville"]}},"The Mobility Bus offers bookable rides to residents who face disability-related barriers to using regular transit."],
+  "halton-hills-activan": ["ActiVan (Halton Hills)","Halton Hills","Transit","halton-hills-activan",["ActiVan"],[],{"ON":{"cities":["Halton Hills"]}},"ActiVan offers accessible rides for people with disabilities and for people [age limit — see the guide] or older."],
+  "brantford-lift": ["Brantford Lift (Brantford)","Brantford","Transit","brantford-lift",["Brantford Lift"],[],{"ON":{"cities":["Brantford"]}},"Brantford Lift is for people who cannot take fixed-route buses on some or all trips because of a disability."],
+  "sarnia-care-a-van": ["Care-a-Van (City of Sarnia)","Sarnia","Transit","sarnia-care-a-van",["Care-a-Van"],[],{"ON":{"cities":["Sarnia","Point Edward"]}},"Sarnia Transit offers accessible rides in Sarnia and Point Edward."],
+  "cornwall-specialized-service": ["Specialized Service (Cornwall)","Cornwall","Transit","cornwall-specialized-service",["Specialized Service"],[],{"ON":{"cities":["Cornwall"]}},"Cornwall Transit offers accessible trips for residents who cannot use the regular bus because of a disability."],
+  "chatham-kent-specialized-transit": ["Chatham Specialized Transit (Chatham-Kent)","Chatham-Kent","Transit","chatham-kent-specialized-transit",["Chatham Specialized Transit"],[],{"ON":{"cities":["Chatham-Kent"]}},"Chatham offers accessible trips if its regular transit features cannot meet your disability needs."],
+  "stratford-parallel-transit": ["Parallel Transit (Stratford)","Stratford","Transit","stratford-parallel-transit",["Parallel Transit"],[],{"ON":{"cities":["Stratford"]}},"Parallel Transit has buses with lifts for people who cannot use regular Stratford buses due to a disability or mobility need."],
+  "woodstock-specialized-transit": ["Specialized Transit (Woodstock)","Woodstock","Transit","woodstock-specialized-transit",["Specialized Transit"],[],{"ON":{"cities":["Woodstock"]}},"Woodstock offers a shared ride when a disability or functional limit keeps you from taking a regular bus."],
+  "st-thomas-parallel-transit": ["Parallel Transit (St. Thomas)","St. Thomas","Transit","st-thomas-parallel-transit",["Parallel Transit"],[],{"ON":{"cities":["St. Thomas"]}},"Parallel Transit offers rides for St. Thomas residents who cannot use regular transit because of a disability."],
+  "orillia-owls": ["Orillia Wheelchair Limousine Service (OWLS) (Orillia)","Orillia","Transit","orillia-owls",["Orillia Wheelchair Limousine Service"],["OWLS"],{"ON":{"cities":["Orillia"]}},"Orillia offers specialized trips for residents who cannot use regular buses and need an accessible vehicle."],
+  "brockville-para-transit": ["Para Transit (Brockville)","Brockville","Transit","brockville-para-transit",["Para Transit"],[],{"ON":{"cities":["Brockville"]}},"Brockville Para Transit is for residents who cannot use regular buses due to a mobility or cognitive disability."],
+  "peel-affordable-transit": ["Affordable Transit Program (Region of Peel)","Peel Region","Transit","peel-affordable-transit",["Affordable Transit Program"],[],{"ON":{"cities":["Brampton","Mississauga","Caledon"]}},"Adults can choose a monthly pass or single fares. Youth aged [age limit — see the guide] and Caledon seniors can get single-fare discounts."],
+  "peel-transhelp-taxi-vouchers": ["TransHelp Taxi Vouchers (Region of Peel)","Peel Region","Transit","peel-transhelp-taxi-vouchers",["TransHelp Taxi Vouchers"],[],{"ON":{"cities":["Brampton","Mississauga","Caledon"]}},"TransHelp passengers can use vouchers to pay participating taxi companies."],
+  "mississauga-low-income-tax-rebate": ["Tax Rebate for Residents with Low Income (Mississauga)","Mississauga","Tax","mississauga-low-income-tax-rebate",["Tax Rebate for Residents with Low Income"],[],{"ON":{"cities":["Mississauga"]}},"Mississauga offers a tax rebate for eligible homeowners who have a disability or are [age limit — see the guide] and have a low income."],
+  "hamilton-taxi-scrip": ["Taxi Scrip Program (Hamilton)","Hamilton","Transit","hamilton-taxi-scrip",["Taxi Scrip Program"],[],{"ON":{"cities":["Hamilton"]}},"Hamilton offers discounted taxi rides for eligible residents through Accessible Transportation Services."],
+  "hamilton-recreation-assistance": ["Recreation Assistance Program (Hamilton)","Hamilton","Recreation","hamilton-recreation-assistance",["Recreation Assistance Program"],[],{"ON":{"cities":["Hamilton"]}},"Hamilton helps residents with low incomes pay for city recreation, skating, sports and camp."],
+  "newmarket-care": ["CARE (Newmarket)","Newmarket","Recreation","newmarket-care",[],[],{"ON":{"cities":["Newmarket"]}},"Newmarket residents can apply for help with the cost of town recreation."],
+  "newmarket-water-wastewater-rebate": ["Water and Wastewater Rebate (Newmarket)","Newmarket","Daily living supports","newmarket-water-wastewater-rebate",["Water and Wastewater Rebate"],[],{"ON":{"cities":["Newmarket"]}},"Newmarket offers a bill rebate to residents on certain income support programs."],
+  "markham-assisted-recycling": ["Assisted Recycling Collection Service (Markham)","Markham","Daily living supports","markham-assisted-recycling",["Assisted Recycling Collection Service"],[],{"ON":{"cities":["Markham"]}},"Markham can collect garbage and recycling from an agreed spot if a physical disability stops you from putting them at the curb."],
+  "richmond-hill-fee-assistance": ["Fee Assistance Program (Richmond Hill)","Richmond Hill","Recreation","richmond-hill-fee-assistance",["Fee Assistance Program"],[],{"ON":{"cities":["Richmond Hill"]}},"Eligible families can apply for a credit for Richmond Hill recreation and culture."],
+  "burlington-low-income-tax-reduction": ["Low-Income Property Tax Reduction Program (Burlington)","Burlington","Tax","burlington-low-income-tax-reduction",["Low-Income Property Tax Reduction Program"],[],{"ON":{"cities":["Burlington"]}},"Burlington offers a property tax reduction for eligible owners who receive ODSP or meet its seniors’ rules."],
+  "york-support-person-card": ["Support Person Assistance Card (York Region)","York Region","Transit","york-support-person-card",["Support Person Assistance Card"],[],{"ON":{"cities":["Aurora","Markham","Newmarket","Richmond Hill","Vaughan","East Gwillimbury","Georgina","King","Whitchurch-Stouffville"]}},"York Region Transit offers a photo card for riders who need a support person because of a disability."],
+  "kingston-tax-deferral": ["Tax Deferral Program (Kingston)","Kingston","Tax","kingston-tax-deferral",["Tax Deferral Program"],[],{"ON":{"cities":["Kingston"]}},"Kingston offers a property tax deferral to eligible homeowners. Interest applies."],
+  "mississauga-outdoor-maintenance": ["Outdoor Maintenance Subsidy for Residents with Low Income (Mississauga)","Mississauga","Daily living supports","mississauga-outdoor-maintenance",["Outdoor Maintenance Subsidy for Residents with Low Income"],[],{"ON":{"cities":["Mississauga"]}},"Mississauga helps with some outdoor maintenance costs for residents on GIS or ODSP who meet its housing and income rules."],
+  "waterloo-townships-kiwanis-transit": ["Kiwanis Transit (Region of Waterloo)","Region of Waterloo","Transit","waterloo-townships-kiwanis-transit",["Kiwanis Transit"],[],{"ON":{"cities":["Wellesley","Wilmot","Woolwich"]}},"Kiwanis Transit offers accessible rides for township residents who meet one of its age or disability rules."],
+  "aurora-recreation-one-to-one-support": ["1:1 Support for Seasonal Programs (Aurora)","Aurora","Recreation","aurora-recreation-one-to-one-support",["1:1 Support for Seasonal Programs"],[],{"ON":{"cities":["Aurora"]}},"Aurora recreation staff can help with personal care, sensory breaks and adapting activities."],
+  "north-dumfries-mobilityplus": ["MobilityPLUS North Dumfries (North Dumfries)","North Dumfries","Transit","north-dumfries-mobilityplus",["MobilityPLUS North Dumfries"],[],{"ON":{"cities":["North Dumfries"]}},"Grand River Transit offers specialized trips to North Dumfries residents who meet an age or disability rule."],
+  "quebec-stac": ["Service de transport adapté de la Capitale (STAC) (Ville de Québec)","Ville de Québec","Transit","quebec-stac",["Service de transport adapté de la Capitale"],["STAC"],{"QC":{"cities":["Ville de Québec","L'Ancienne-Lorette","Saint-Augustin-de-Desmaures","Wendake"]}},"Le STAC offre des déplacements aux personnes dont le handicap limite beaucoup la mobilité."],
+  "quebec-rtc-accompagnateur": ["Laissez-passer Accompagnateur du RTC (Ville de Québec)","Ville de Québec","Transit","quebec-rtc-accompagnateur",["Laissez-passer Accompagnateur du RTC"],[],{"QC":{"cities":["Ville de Québec"]}},"Le laissez-passer est pour les personnes qui ont besoin d’aide pour prendre l’autobus."],
+  "rimouski-transport-adapte": ["Transport adapté (Rimouski)","Rimouski","Transit","rimouski-transport-adapte",["Transport adapté"],[],{"QC":{"cities":["Rimouski"]}},"Le chauffeur aide à monter et à descendre. Un comité local examine les demandes."],
+  "shawinigan-transport-adapte": ["Transport adapté de la RTCS (Shawinigan)","Shawinigan","Transit","shawinigan-transport-adapte",["Transport adapté de la RTCS"],[],{"QC":{"cities":["Charette","Saint-Boniface","Saint-Élie-de-Caxton","Saint-Mathieu-du-Parc","Shawinigan"]}},"La régie de transport combine les trajets de plusieurs personnes dans un autobus adapté."],
+  "victoriaville-service-tac": ["Service TAC (Transport adapté) (Victoriaville)","Victoriaville","Transit","victoriaville-service-tac",["Service TAC"],[],{"QC":{"cities":["Victoriaville"]}},"Le service vise les personnes qui ne peuvent pas prendre le transport régulier à cause d’un handicap physique, intellectuel ou visuel."],
+  "rouyn-noranda-transport-adapte": ["Transport adapté Rouyn-Noranda (Rouyn-Noranda)","Rouyn-Noranda","Transit","rouyn-noranda-transport-adapte",["Transport adapté Rouyn-Noranda"],[],{"QC":{"cities":["Rouyn-Noranda"]}},"La Ville confie le service à Transport adapté Rouyn-Noranda."],
+  "rouyn-noranda-acces-loisirs": ["Programme Accès-Loisirs Rouyn-Noranda (Rouyn-Noranda)","Rouyn-Noranda","Recreation","rouyn-noranda-acces-loisirs",["Programme Accès-Loisirs Rouyn-Noranda"],[],{"QC":{"cities":["Rouyn-Noranda"]}},"Le programme aide les personnes à faible revenu à faire des activités sans frais."],
+  "joliette-transport-adapte": ["Transport adapté de la MRC de Joliette (Joliette)","Joliette","Transit","joliette-transport-adapte",["Transport adapté de la MRC de Joliette"],[],{"QC":{"cities":["Crabtree","Joliette","Notre-Dame-de-Lourdes","Notre-Dame-des-Prairies","Saint-Ambroise-de-Kildare","Saint-Charles-Borromée","Saint-Paul","Saint-Thomas","Sainte-Mélanie","Village Saint-Pierre"]}},"Le service est offert sur demande aux résidents admis de la MRC de Joliette."],
+  "sept-iles-transport-adapte": ["Transport adapté de la CTASI (Sept-Îles)","Sept-Îles","Transit","sept-iles-transport-adapte",["Transport adapté de la CTASI"],[],{"QC":{"cities":["Sept-Îles"]}},"La Corporation de transport adapté de Sept-Îles offre des trajets aux personnes admises."],
+  "valleyfield-camp-integration": ["Programme d’intégration - Camp de jour (Salaberry-de-Valleyfield)","Salaberry-de-Valleyfield","Recreation","valleyfield-camp-integration",["Programme d’intégration - Camp de jour"],[],{"QC":{"cities":["Salaberry-de-Valleyfield"]}},"Le camp peut offrir un accompagnateur ou adapter les activités selon les besoins de l’enfant."],
+  "valleyfield-transport-adapte": ["Transport adapté de la STSV (Salaberry-de-Valleyfield)","Salaberry-de-Valleyfield","Transit","valleyfield-transport-adapte",["Transport adapté de la STSV"],[],{"QC":{"cities":["Coteau-du-Lac","Les Coteaux","Rivière-Beaudette","Saint-Étienne-de-Beauharnois","Saint-Louis-de-Gonzague","Saint-Polycarpe","Saint-Stanislas-de-Kostka","Saint-Télesphore","Saint-Zotique","Salaberry-de-Valleyfield"]}},"La STSV gère les demandes d’admission et les réservations pour ce service municipal."],
+  "saint-hyacinthe-transport-adapte": ["Transport adapté de la MRC des Maskoutains (Saint-Hyacinthe)","Saint-Hyacinthe","Transit","saint-hyacinthe-transport-adapte",["Transport adapté de la MRC des Maskoutains"],[],{"QC":{"cities":["La Présentation","Saint-Barnabé-Sud","Saint-Bernard-de-Michaudville","Saint-Damase","Saint-Denis-sur-Richelieu","Saint-Dominique","Saint-Hugues","Saint-Hyacinthe","Saint-Jude","Saint-Liboire","Saint-Louis","Saint-Marcel-de-Richelieu","Saint-Pie","Saint-Simon","Saint-Valérien-de-Milton","Sainte-Hélène-de-Bagot","Sainte-Madeleine","Sainte-Marie-Madeleine"]}},"La MRC dessert les personnes dont le handicap limite la mobilité. Il faut être admis avant de voyager."],
+  "magog-transport-adapte": ["Transport adapté de la MRC de Memphrémagog (Magog)","Magog","Transit","magog-transport-adapte",["Transport adapté de la MRC de Memphrémagog"],[],{"QC":{"cities":["Austin","Ayer's Cliff","Bolton-Est","Canton de Hatley","Canton de Stanstead","Eastman","Magog","North Hatley","Orford","Potton","Sainte-Catherine-de-Hatley","Stanstead"]}},"Acti-Bus gère le service de la MRC. Un comité examine les demandes des personnes qui ont un handicap et des limites de mobilité."],
+  "thetford-mines-transport-adapte": ["Transport adapté de la région de Thetford (Thetford Mines)","Thetford Mines","Transit","thetford-mines-transport-adapte",["Transport adapté de la région de Thetford"],[],{"QC":{"cities":["Thetford Mines"]}},"Une corporation créée par des municipalités offre des trajets aux personnes handicapées admises."],
+  "saint-georges-camp-integration": ["Programme d’intégration au camp de jour (Saint-Georges)","Saint-Georges","Recreation","saint-georges-camp-integration",["Programme d’intégration au camp de jour"],[],{"QC":{"cities":["Saint-Georges"]}},"La Ville aide les enfants ayant des besoins particuliers à prendre part aux activités avec leur groupe."],
+  "blainville-loisirs-entree-accompagnateur": ["Entrée gratuite pour la personne qui accompagne un titulaire de la CAL (Blainville)","Blainville","Recreation","blainville-loisirs-entree-accompagnateur",["Entrée gratuite pour la personne qui accompagne un titulaire de la CAL"],[],{"QC":{"cities":["Blainville"]}},"La Ville de Blainville accepte la Carte accompagnement loisir pour les activités qu’elle offre."],
+  "mirabel-loisirs-entree-accompagnateur": ["Entrée gratuite pour la personne qui accompagne un titulaire de la CAL (Mirabel)","Mirabel","Recreation","mirabel-loisirs-entree-accompagnateur",["Entrée gratuite pour la personne qui accompagne un titulaire de la CAL"],[],{"QC":{"cities":["Mirabel"]}},"La Ville accepte la Carte accompagnement loisir pour ses activités culturelles, physiques et sportives."],
+  "chateauguay-camp-integration": ["Programme Intégration (Châteauguay)","Châteauguay","Recreation","chateauguay-camp-integration",["Programme Intégration"],[],{"QC":{"cities":["Châteauguay"]}},"Le programme aide les jeunes ayant un handicap ou des besoins particuliers à participer avec leur groupe."],
+  "chambly-camp-accompagnement": ["Programme d’accompagnement (Chambly)","Chambly","Recreation","chambly-camp-accompagnement",["Programme d’accompagnement"],[],{"QC":{"cities":["Chambly"]}},"Le camp adapte son soutien pour les enfants ayant un handicap ou des besoins particuliers."],
+  "bridgewater-low-income-tax-exemption": ["Low-Income Tax Exemption (Bridgewater)","Bridgewater","Tax","bridgewater-low-income-tax-exemption",["Low-Income Tax Exemption"],[],{"NS":{"cities":["Bridgewater"]}},"The town reduces residential property tax for owners with low household income."],
+  "halifax-property-tax-exemption-deferral": ["Property Tax Exemption and Deferral Program (Halifax Regional Municipality)","Halifax","Tax","halifax-property-tax-exemption-deferral",["Property Tax Exemption and Deferral Program"],[],{"NS":{"cities":["Dartmouth","Halifax"]}},"The rebate depends on your income and tax bill. Interest applies if you defer payment."],
+  "halifax-snow-removal": ["Snow Removal Program for Seniors and Persons with Disabilities (Halifax Regional Municipality)","Halifax","Daily living supports","halifax-snow-removal",["Snow Removal Program for Seniors and Persons with Disabilities"],[],{"NS":{"cities":["Dartmouth","Halifax"]}},"The municipality funds the YMCA to help people get safely in and out of their homes."],
+  "halifax-recreation-inclusion-support": ["Inclusion and Accessibility For Recreation Programs (Halifax Regional Municipality)","Halifax","Recreation","halifax-recreation-inclusion-support",["Inclusion and Accessibility For Recreation Programs"],[],{"NS":{"cities":["Dartmouth","Halifax"]}},"Municipal recreation staff can discuss what support you or your child need to take part."],
+  "halifax-recreation-asl": ["ASL Interpretation Request (Halifax Regional Municipality)","Halifax","Recreation","halifax-recreation-asl",["ASL Interpretation Request"],[],{"NS":{"cities":["Dartmouth","Halifax"]}},"The municipality takes requests for interpretation at its own recreation programs."],
+  "cornwall-pei-everybody-plays": ["Everybody Plays (Cornwall, PEI)","Cornwall, PEI","Recreation","cornwall-pei-everybody-plays",["Everybody Plays"],[],{"PE":{"cities":["Cornwall, PEI"]}},"The town helps families who have trouble paying for recreation, sports and community programs."],
+  "st-johns-adaptive-equipment": ["Adaptive Equipment Lending Program (St. John's)","St. John's","Recreation","st-johns-adaptive-equipment",["Adaptive Equipment Lending Program"],[],{"NL":{"cities":["St. John's"]}},"Borrow gear such as an all-terrain wheelchair, a handcycle or an ice sledge."],
+  "st-johns-seniors-tax-reduction": ["Seniors Tax Reductions (St. John's)","St. John's","Tax","st-johns-seniors-tax-reduction",["Seniors Tax Reductions"],[],{"NL":{"cities":["St. John's"]}},"The city offers a tax reduction for some older homeowners who receive a federal income benefit."],
+  "cbs-accessible-transit": ["Accessible Transit Pilot Program (Conception Bay South)","Conception Bay South","Transit","cbs-accessible-transit",["Accessible Transit Pilot Program"],[],{"NL":{"cities":["Conception Bay South"]}},"The town partners with Jiffy Cabs to help residents who have trouble using regular transportation."],
+  "mount-pearl-pearl-recreation-aid": ["P.E.A.R.L Program (Mount Pearl)","Mount Pearl","Recreation","mount-pearl-pearl-recreation-aid",["P.E.A.R.L Program"],[],{"NL":{"cities":["Mount Pearl"]}},"The city helps residents of all ages who have trouble paying full program fees."],
+  "st-johns-recreation-support": ["Recreation Support Services (St. John's)","St. John's","Recreation","st-johns-recreation-support",["Recreation Support Services"],[],{"NL":{"cities":["St. John's"]}},"City staff decide the type of help based on the person’s needs and level of independence."],
+  "whitehorse-handy-bus": ["Handy Bus paratransit (Whitehorse)","Whitehorse","Transit","whitehorse-handy-bus",["Handy Bus paratransit"],[],{"YT":{"cities":["Whitehorse"]}},"Door-to-door rides in Whitehorse for people whose condition stops them using the regular bus."],
+  "whitehorse-games-centre-disability": ["Canada Games Centre disabled person rate (Whitehorse)","Whitehorse","Recreation","whitehorse-games-centre-disability",["Canada Games Centre disabled person rate"],[],{"YT":{"cities":["Whitehorse"]}},"Lower admission and membership prices at the Canada Games Centre for people with a permanent disability."],
+  "whitehorse-accessible-parking": ["Accessible Parking Permit (Whitehorse)","Whitehorse","Parking","whitehorse-accessible-parking",["Accessible Parking Permit"],[],{"YT":{"cities":["Whitehorse"]}},"A permit to park in accessible spots, for people who cannot walk far or who have very low vision."],
+  "yellowknife-ykflex": ["YKFlex accessible transit (Yellowknife)","Yellowknife","Transit","yellowknife-ykflex",["YKFlex accessible transit"],[],{"NT":{"cities":["Yellowknife"]}},"Door-to-door rides for people who cannot safely use regular Yellowknife buses. It used to be called YATS."],
+  "yellowknife-disability-fare": ["YKTransit discounted fare (Yellowknife)","Yellowknife","Transit","yellowknife-disability-fare",["YKTransit discounted fare"],[],{"NT":{"cities":["Yellowknife"]}},"Yellowknife lists lower pass prices for people with disabilities, registered YKFlex riders, students and seniors."],
+  "yellowknife-access-for-all": ["Access for All (Yellowknife)","Yellowknife","Recreation","yellowknife-access-for-all",["Access for All"],[],{"NT":{"cities":["Yellowknife"]}},"Free bus travel and drop-in recreation in Yellowknife for people and families with a low income."],
+  "yellowknife-disability-tax-relief": ["Senior and Disabled Tax Relief (Yellowknife)","Yellowknife","Tax","yellowknife-disability-tax-relief",["Senior and Disabled Tax Relief"],[],{"NT":{"cities":["Yellowknife"]}},"Lower property taxes for Yellowknife homeowners who are [age limit — see the guide], or who have a disability."],
+  "iqaluit-attendant-free": ["Free attendant admission (Iqaluit recreation)","Iqaluit","Recreation","iqaluit-attendant-free",["Free attendant admission"],[],{"NU":{"cities":["Iqaluit"]}},"An attendant who comes with a person with a disability gets in free at Iqaluit public skating and the indoor skate park."],
+  "iqaluit-accessible-addition-fees": ["Lower fees for accessible building work (Iqaluit)","Iqaluit","Home","iqaluit-accessible-addition-fees",["Lower fees for accessible building work"],[],{"NU":{"cities":["Iqaluit"]}},"The City cuts its application fees when you add a ramp, a larger porch or accessible parking, or build an accessible home."],
+  "iqaluit-fee-reduction": ["Reduction of Fees and Charges for hardship (Iqaluit)","Iqaluit","Daily living supports","iqaluit-fee-reduction",["Reduction of Fees and Charges for hardship"],[],{"NU":{"cities":["Iqaluit"]}},"You can ask the City of Iqaluit to lower a City fee or charge if paying it would cause financial hardship."],
+  "leduc-lats": ["Leduc Assisted Transportation Service (LATS)","Leduc","Transit","leduc-lats",["Leduc Assisted Transportation Service"],["LATS"],{"AB":{"cities":["Leduc"]}},"Door-to-door rides in Leduc, with help from the driver, for people with disabilities and people [age limit — see the guide]."],
+  "leduc-cnib-free-transit": ["Free Leduc Transit rides for CNIB cardholders","Leduc","Transit","leduc-cnib-free-transit",["Free Leduc Transit rides for CNIB cardholders"],[],{"AB":{"cities":["Leduc"]}},"People with a CNIB card ride free on Leduc Transit buses."],
+  "coaldale-handi-ride": ["Coaldale & District Handi-Ride","Coaldale","Transit","coaldale-handi-ride",["Coaldale & District Handi-Ride"],[],{"AB":{"cities":["Coaldale"]}},"Rides you book ahead for people with mobility challenges in Coaldale, with trips to Lethbridge too."],
+  "coaldale-fee-assistance": ["Fee Assistance Program (Coaldale)","Coaldale","Recreation","coaldale-fee-assistance",["Fee Assistance Program"],[],{"AB":{"cities":["Coaldale"]}},"[percentage — see the guide] recreation centre memberships for Coaldale and Lethbridge County residents with a low income."],
+  "coaldale-snow-angels": ["Snow Angels Program (Coaldale)","Coaldale","Home","coaldale-snow-angels",["Snow Angels Program"],[],{"AB":{"cities":["Coaldale"]}},"Volunteers may shovel your sidewalk and driveway if a condition or disability stops you doing it."],
+  "kelowna-access-pass": ["Recreation Access Pass (Kelowna)","Kelowna","Recreation","kelowna-access-pass",["Recreation Access Pass"],[],{"BC":{"cities":["Kelowna"]}},"A lower-cost recreation pass for people with a permanent physical or cognitive disability."],
+  "ottawa-tax-deferral": ["Property Tax Deferral Programs (Ottawa)","Ottawa","Tax","ottawa-tax-deferral",["Property Tax Deferral Programs"],[],{"ON":{"cities":["Ottawa"]}},"Ottawa homeowners with a low income and a disability, or who are older, can put off paying property tax."],
+  "london-income-transit-pass": ["Income Related Transit Pass (London)","London","Transit","london-income-transit-pass",["Income Related Transit Pass"],[],{"ON":{"cities":["London"]}},"A cheaper monthly bus pass for London adults with a low income."],
+  "london-play-your-way": ["Play Your Way Fund (London)","London","Recreation","london-play-your-way",["Play Your Way Fund"],[],{"ON":{"cities":["London"]}},"Helps Londoners with a low income pay for City recreation, swimming, golf, day camp and seniors' programs."],
+  "vaughan-recassist": ["RecAssist fee assistance (Vaughan)","Vaughan","Recreation","vaughan-recassist",["RecAssist fee assistance"],[],{"ON":{"cities":["Vaughan"]}},"Helps Vaughan residents with a low income pay for City recreation programs and swim lessons."],
+  "vaughan-support-person": ["Support person access to recreation (Vaughan)","Vaughan","Recreation","vaughan-support-person",["Support person access to recreation"],[],{"ON":{"cities":["Vaughan"]}},"If you need support to take part in a Vaughan recreation program, a caregiver can come in free."],
+  "hvgb-low-income-tax-relief": ["Property Tax Low Income Relief (Happy Valley-Goose Bay)","Happy Valley-Goose Bay","Tax","hvgb-low-income-tax-relief",["Property Tax Low Income Relief"],[],{"NL":{"cities":["Happy Valley-Goose Bay"]}},"The Town lowers property tax for homeowners with a low household income."],
+  "labrador-city-tax-rebate": ["Residential Property Tax Rebate (Labrador City)","Labrador City","Tax","labrador-city-tax-rebate",["Residential Property Tax Rebate"],[],{"NL":{"cities":["Labrador City"]}},"Labrador City gives part of your property tax back if your income is low."],
+  "baie-comeau-transport-adapte": ["Transport adapté de Baie-Comeau","Baie-Comeau","Transit","baie-comeau-transport-adapte",["Transport adapté de Baie-Comeau"],[],{"QC":{"cities":["Baie-Comeau"]}},"Baie-Comeau offre un transport adapté aux personnes handicapées dont l’incapacité compromet grandement la mobilité."],
+  "laval-tarification-loisir": ["Programme de tarification sociale en loisir (Laval)","Laval","Recreation","laval-tarification-loisir",["Programme de tarification sociale en loisir"],[],{"QC":{"cities":["Laval"]}},"Laval réduit de moitié les frais de loisir et de camp de jour des personnes et des familles à faible revenu."],
+  "laval-subvention-65": ["Subvention pour les personnes de [age limit — see the guide] (Laval)","Laval","Money","laval-subvention-65",["Subvention pour les personnes de 65 ans et plus"],[],{"QC":{"cities":["Laval"]}},"Laval verse une aide annuelle aux logements où vit au moins une personne de [age limit — see the guide] ou plus."],
+  "longueuil-secours-adapte": ["Programme secours adapté (agglomération de Longueuil)","Longueuil","Daily living supports","longueuil-secours-adapte",["Programme secours adapté"],[],{"QC":{"cities":["Longueuil","Brossard"]}},"Les pompiers et policiers savent d’avance que vous pourriez avoir besoin d’aide pour sortir de chez vous en cas d’urgence."],
+  "brossard-camp-accompagnement": ["Programme d’accompagnement en camp de jour (Brossard)","Brossard","Children","brossard-camp-accompagnement",["Programme d’accompagnement en camp de jour"],[],{"QC":{"cities":["Brossard"]}},"Un accompagnateur aide les jeunes ayant des besoins particuliers à participer au camp de jour de Brossard."],
+  "anjou-accompagnement-loisir": ["Accompagnement en loisirs (arrondissement d’Anjou)","Montréal","Recreation","anjou-accompagnement-loisir",["Accompagnement en loisirs"],[],{"QC":{"cities":["Montréal"]}},"Un accompagnateur aide les résidents d’Anjou ayant une limitation fonctionnelle à participer aux activités de l’arrondissement."]
 };
 
 /** Allowed exact form facts are kept separate from redacted narrative text. */
@@ -2868,10 +2998,485 @@ export const BENEFIT_DETAILS = {
   },
   "nu-student-disability-grant": {
     "text": "What it is: Nunavut has its own student aid instead of the Canada Student Grants. Non-Inuit students with a permanent disability can also get half of tuition and books as a grant and half as a loan.\nHow to apply:\n  1. Apply to Financial Assistance for Nunavut Students. You can apply before a school accepts you.\n  2. Apply for the disability grant.\n  3. Phone [phone — see the guide] or email fans@gov.nu.ca for help.\nWhat you need:\n  - Disability grant form and supporting papers\nPractical tips:\n  - Apply again every school year."
+  },
+  "calgary-transit-access": {
+    "text": "What it is: Calgary Transit Access offers shared rides for people who cannot take city buses or CTrains because of a disability.\nHow to apply:\n  1. Fill in parts A to F of the form.\n  2. Ask a medical professional to fill in part G.\n  3. Send the form by email, fax or mail.\n  4. Attend the required in-person interview and travel assessment.\nWhat you need:\n  - Calgary Transit Access application form\nPractical tips:\n  - The City mails a renewal form about 30 days before your approval ends.\n  - Visitors who use accessible transit at home can call about service for up to 30 days.",
+    "phone": "403-537-7770"
+  },
+  "edmonton-dats": {
+    "text": "What it is: Edmonton Transit offers shared rides if a disability stops you from taking regular transit.\nHow to apply:\n  1. Call registration and choose option 3.\n  2. Ask which forms you need.\n  3. Send in the forms for review.\nPractical tips:\n  - Call about visitor service if you do not live in Edmonton.\n  - Some riders are approved for winter trips only, from Nov. 1 to May 1.",
+    "phone": "780-496-4567 (option 3)"
+  },
+  "edmonton-dats-companion": {
+    "text": "What it is: A fare-paying DATS rider can bring a companion for free on regular transit.\nHow to apply:\n  1. Register with DATS if you are not already a rider.\n  2. Pay your fare when you take regular transit.\n  3. Show your DATS registration card if asked.\nWhat you need:\n  - DATS registration card"
+  },
+  "edmonton-arc-tap-exemption": {
+    "text": "What it is: Edmonton Transit offers an Arc display pass to riders who cannot tap an Arc card because of a disability.\nHow to apply:\n  1. Call or email ETS Customer Programs for the form.\n  2. Fill it in or ask someone to fill it in for you.\n  3. Send it by email or mail, or drop it off.\nWhat you need:\n  - Arc Tap Exemption application form",
+    "phone": "780-496-8321"
+  },
+  "red-deer-action-bus": {
+    "text": "What it is: The Action Bus is for Red Deer residents who cannot use regular buses because of a physical or cognitive disability.\nHow to apply:\n  1. Open the Action Bus application page.\n  2. Fill in the form and ask a health professional to fill in their part.\n  3. Send the signed form by email, fax or mail, or drop it off.\n  4. Call the application team at [phone — see the guide] for help with the form.\nWhat you need:\n  - Action Bus application form\nPractical tips:\n  - The City says service is temporarily reduced due to a vehicle recall.\n  - Keep a copy of your form and expect a decision in [age limit — see the guide] business days.",
+    "phone": "403-309-8400"
+  },
+  "lethbridge-access-a-ride": {
+    "text": "What it is: Access-A-Ride is for people who cannot use regular transit safely and with dignity.\nHow to apply:\n  1. Get the application form from Lifemark.\n  2. Have a qualified health care provider complete and sign the form.\n  3. Upload your papers, mail them or drop them off at Lifemark.\n  4. Attend the travel assessment when Lifemark contacts you.\nWhat you need:\n  - Access-A-Ride application form\n  - Medical documentation\nPractical tips:\n  - If the City says you need an attendant, they must stay with you from start to finish."
+  },
+  "medicine-hat-adaptive-transit": {
+    "text": "What it is: Medicine Hat Transit offers shared rides for people who cannot take regular transit because of a disability.\nHow to apply:\n  1. Fill out the application to register.\n  2. Take part in the assessment.\n  3. Call to book once you are registered.\nWhat you need:\n  - Adaptive Transit application",
+    "phone": "403-529-8214, ext. 2"
+  },
+  "grande-prairie-accessgp": {
+    "text": "What it is: AccessGP provides accessible rides and checks how physical or cognitive limits affect your use of regular buses.\nHow to apply:\n  1. Get the Accessible Transit application form.\n  2. Fill in your section and ask a health or social services professional to complete theirs.\n  3. Send it online, by email, by fax or by mail.\nWhat you need:\n  - Accessible Transit application form\nPractical tips:\n  - If you get seasonal approval from Nov. 1 to Apr. 30, reapply each year.",
+    "phone": "780-538-0300"
+  },
+  "st-albert-handibus": {
+    "text": "What it is: St. Albert offers Handibus rides to residents who cannot use regular transit because of a disability.\nHow to apply:\n  1. Get the registration form online or from the Transit Office.\n  2. Fill in part A and have a medical professional fill in part B.\n  3. Send the form to St. Albert Transit or drop it off.\n  4. Attend the in-person meeting.\n  5. Watch for a letter with the decision.\nWhat you need:\n  - Handibus application form",
+    "phone": "780-418-6060"
+  },
+  "strathcona-mobility-bus": {
+    "text": "What it is: Strathcona County Transit offers shared rides to people who cannot use local or commuter buses.\nHow to apply:\n  1. Get the Mobility Bus application online or request a paper copy.\n  2. Register before booking.\n  3. Book by phone, in the app or online.\nWhat you need:\n  - Mobility Bus application\nPractical tips:\n  - Not all addresses with Sherwood Park mail are served, so call to check.",
+    "phone": "780-449-9680"
+  },
+  "parkland-accessible-transportation": {
+    "text": "What it is: This shared municipal service helps riders who cannot use regular transit because of a disability.\nHow to apply:\n  1. Complete the eligibility form.\n  2. Ask a health care provider who knows your disability to fill in their part.\n  3. Send it by email or mail, or drop it off.\n  4. Once registered, email or call to book.\nWhat you need:\n  - ATS Eligibility Form\nPractical tips:\n  - Trips must start and end at accessible locations.\n  - The form does not allow children who need a car seat.\n  - The form also lists [age limit — see the guide] or older, so call if you do not meet the disability rule.",
+    "phone": "780-963-5444"
+  },
+  "wood-buffalo-specialized-transit": {
+    "text": "What it is: Wood Buffalo Transit offers curb-to-curb rides for residents with mobility challenges who cannot take a regular bus.\nHow to apply:\n  1. Fill out and sign the application and cancellation policy.\n  2. After approval, book a ride in advance or ask for a same-day ride.\nWhat you need:\n  - Specialized Transit Application and Cancellation Policy\nPractical tips:\n  - For Anzac or Janvier trips, call [phone — see the guide].",
+    "phone": "780-743-7000"
+  },
+  "airdrie-access": {
+    "text": "What it is: ACCESS Airdrie offers local rides and trips to Calgary for specialized medical appointments.\nHow to apply:\n  1. Fill in the current ACCESS Airdrie form.\n  2. Ask a health care professional to fill in their section.\n  3. Send the form by email, fax or mail.\n  4. Once approved, call to book.\nWhat you need:\n  - Current ACCESS Airdrie application form\nPractical tips:\n  - If denied, you can apply again if your ability to use regular transit changes.",
+    "phone": "403-948-8875"
+  },
+  "fort-sask-transit-companion": {
+    "text": "What it is: A person who helps a rider with a disability can ride the local Fort Sask Transit service for free.\nHow to apply:\n  1. Plan a trip on local Fort Sask Transit.\n  2. Have your support person ride with you."
+  },
+  "fort-sask-accessible-minivan": {
+    "text": "What it is: The Fort Lions Transportation Society operates a minivan for residents who cannot use the subsidized taxi program because of a physical disability.\nHow to apply:\n  1. Fill in and sign part A of the Fort Lions form.\n  2. Ask a doctor, physiotherapist or occupational therapist to fill in and sign part B.\n  3. Mail or email the completed form to Fort Lions.\nWhat you need:\n  - Completed Fort Lions Accessible Van application\nPractical tips:\n  - The City lists scooters, but the form names wheelchairs and walkers, so call if you use a scooter.",
+    "phone": "780-940-5247"
+  },
+  "chilliwack-leisure-access-pass": {
+    "text": "What it is: The City offers eligible residents a pass for free or low-cost recreation.\nHow to apply:\n  1. Ask the Chilliwack Landing or Cheam leisure centre for the current form.\n  2. Fill in the form and gather your supporting papers.\n  3. Apply in person at either centre.\nWhat you need:\n  - Government Notice of Assessment\n  - One month of utility bills or a rental agreement\n  - Photo ID for adults and a birth certificate or Care Card for minors\n  - Disability letter if it applies\n  - Signed agency letter if you use the agency route\nPractical tips:\n  - For the agency route, ask for a signed letter from one of the three agencies listed on the form."
+  },
+  "winnipeg-transit-plus-attendant": {
+    "text": "What it is: A support person rides free when Transit Plus decides a rider must travel with an attendant.\nHow to apply:\n  1. Check the attendant policy if you need help travelling.\n  2. Take part in the Transit Plus assessment.\n  3. Bring your attendant on every trip if Transit Plus requires one."
+  },
+  "calgary-transit-travel-training": {
+    "text": "What it is: Calgary Transit offers hands-on help for people with disabilities learning to use buses and CTrains.\nHow to apply:\n  1. Email the Travel Trainer team to ask for one-on-one training.\n  2. Tell the team what you want to practise."
+  },
+  "victoria-summer-camp-inclusion": {
+    "text": "What it is: Victoria provides staff support for children who need help to take part safely in City summer camps.\nHow to apply:\n  1. Register for Inclusion Intake first, not individual camps.\n  2. Share your top camp choices and complete the care plan when asked.\n  3. If confirmed, follow the email instructions to pay for camp.\nWhat you need:\n  - Care plan\nPractical tips:\n  - If bringing your own support worker, contact the City at least three weeks before camp.\n  - Outside support workers must complete a criminal record check."
+  },
+  "greater-victoria-leisure-assistant-pass": {
+    "text": "What it is: People with disabilities can use this pass to bring a support person to participating leisure venues.\nHow to apply:\n  1. For a first pass, fill in sections [age limit — see the guide] and attach the requested proof.\n  2. For renewal, fill in sections 1 and 2 and attach a copy of your old pass or other proof.\n  3. Send your form, proof and photo to a partner recreation centre.\nWhat you need:\n  - Photo for your pass\n  - New applicants: listed disability proof or the part filled in by a health care professional\n  - Renewals: copy of your old pass or other proof\nPractical tips:\n  - Check the list of partner centres in the form to find the best place to send it."
+  },
+  "regina-paratransit-attendant": {
+    "text": "What it is: Regina Paratransit lets most attendants ride free when a customer needs help during a trip or at the destination.\nHow to apply:\n  1. Choose an attendant who can give you the help you need.\n  2. Tell the clerk you are bringing an attendant when you book.\n  3. Have your attendant travel with you from start to finish.\nPractical tips:\n  - If you must bring an attendant and no seat is free, you cannot take that trip.\n  - If you no longer need a required attendant, ask to change your registration in writing.",
+    "phone": "306-777-7007"
+  },
+  "calgary-low-income-market-permit": {
+    "text": "What it is: Calgary Parking offers a lower-cost permit to Fair Entry participants who live in eligible buildings in a Residential Parking Zone.\nHow to apply:\n  1. Apply for Fair Entry first.\n  2. Sign in to Calgary Parking and choose Apply for permits.\n  3. Select the permit type and follow the instructions.\nWhat you need:\n  - Valid Alberta vehicle registration or supporting papers\n  - SAMS ID number\nPractical tips:\n  - Do not park before approval, or you could get a ticket.\n  - The permit can be cancelled if your payment is declined more than once in a row.",
+    "phone": "403-537-7000"
+  },
+  "saskatoon-access-transit-attendant": {
+    "text": "What it is: An attendant who provides help beyond what the Access Transit driver can give rides without paying a fare.\nHow to apply:\n  1. Arrange for an attendant if you need help beyond what the driver can give.\n  2. Have your attendant help book the trip.\nPractical tips:\n  - You can book up to seven days ahead, with a limit of four one-way trips a day.",
+    "phone": "306-975-3555"
+  },
+  "selkirk-mobility": {
+    "text": "What it is: Selkirk Mobility offers assisted rides to eligible city residents for medical care, work, school, shopping and recreation.\nHow to apply:\n  1. Complete the first-time registration form.\n  2. Call or visit the office to reserve your trip.\nWhat you need:\n  - First Time Registration Form",
+    "phone": "204-482-1234"
+  },
+  "comox-trip": {
+    "text": "What it is: The Town of Comox lists TRIP for residents with low incomes. This is separate from the regional LEAP pass.\nHow to apply:\n  1. Call the Community Centre for the current form.\n  2. Gather proof of your Comox address and a BC ID or BC Services Card for each family member.\n  3. Bring the completed form and papers to the Community Centre.\nWhat you need:\n  - Proof of Comox residency\n  - BC ID or BC Services Card for each family member\nPractical tips:\n  - Ask about using an approved person to sign the form if you cannot prove income or address.",
+    "phone": "250-339-2255"
+  },
+  "pitt-meadows-access-support-pass": {
+    "text": "What it is: People who need support can apply for a pass to bring their support worker to drop-in programs for free.\nHow to apply:\n  1. Call or email Parks and Recreation to ask for the pass.\n  2. Ask which drop-in programs your support worker can attend with you.",
+    "phone": "604-465-2452"
+  },
+  "new-westminster-support-pass": {
+    "text": "What it is: If you cannot take part on your own, New Westminster can offer a pass that lets your own support person enter for free.\nHow to apply:\n  1. Choose the City facility you want to visit.\n  2. Contact the facility manager to ask about a Support Pass.\n  3. Bring your support person with you."
+  },
+  "surrey-day-camp-support": {
+    "text": "What it is: Surrey provides one-to-one or shared support for children with disabilities at selected day camps.\nHow to apply:\n  1. Register your child in Request for Support – Camp – Child.\n  2. Complete the required profile form.\n  3. Wait for the City to email you about registering for camp.\nWhat you need:\n  - Participant profile form\nPractical tips:\n  - The City no longer accepts camp support requests by email."
+  },
+  "burnaby-one-to-one-recreation-support": {
+    "text": "What it is: Burnaby offers one-to-one staff support for children who need help taking part in eligible City activities.\nHow to apply:\n  1. Ask for support during activity registration, or use the separate camp support listing.\n  2. For other activities, call the Access Coordinator at least two weeks before it starts.\n  3. For camps, complete the support package before the first day.\nWhat you need:\n  - 1:1 Program Support Package for day camp\nPractical tips:\n  - Camp support is first come, first served, so join the waitlist if it is full.\n  - Tell Access Services before camp if you bring your own support worker.",
+    "phone": "604-294-7904"
+  },
+  "toronto-wheel-trans": {
+    "text": "What it is: Wheel-Trans lets you book accessible trips with the TTC.\nHow to apply:\n  1. Open the Wheel-Trans registration page or get an application form.\n  2. Fill out your sections and ask a health care professional to fill in Section C.\n  3. Submit it online or send it by email, fax or mail.\nWhat you need:\n  - Completed Wheel-Trans application"
+  },
+  "toronto-ttc-support-person": {
+    "text": "What it is: The TTC photo card lets a support person ride with you at no extra cost.\nHow to apply:\n  1. Complete an application form.\n  2. Ask an authorized health care professional to fill out their section.\n  3. Get your photo taken at Bathurst Station or mail a colour passport photo with the form.\nWhat you need:\n  - Application form\n  - One colour passport photo if applying by mail",
+    "phone": "416-393-3030"
+  },
+  "ottawa-para-transpo": {
+    "text": "What it is: Shared rides you book ahead, for people whose disability keeps them off buses or the O-Train.\nHow to apply:\n  1. Download the application form or call Lifemark to ask for a copy.\n  2. Fill out and sign your part and ask a health care professional to do theirs.\n  3. Mail, fax or drop off the form.\nWhat you need:\n  - Completed Para Transpo application",
+    "phone": "613-218-8417"
+  },
+  "ottawa-para-taxi-coupons": {
+    "text": "What it is: Para Transpo riders can use these coupons to pay for rides with participating Ottawa taxi companies.\nHow to apply:\n  1. Order the coupon books and allow two weeks for delivery.\n  2. Book directly with a participating Ottawa taxi company.\n  3. Tell the taxi company you are using coupons.\nWhat you need:\n  - Para Transpo registration number for mail orders\n  - Cheque or money order if ordering by mail",
+    "phone": "613-842-3670"
+  },
+  "peel-transhelp": {
+    "text": "What it is: TransHelp offers accessible trips in Brampton, Caledon and Mississauga.\nHow to apply:\n  1. Review the eligibility and application guidelines.\n  2. Fill out the form and ask a health care professional to complete their section.\n  3. Submit the full application.\nWhat you need:\n  - TransHelp application with health care information"
+  },
+  "hamilton-darts": {
+    "text": "What it is: Hamilton registers eligible riders for accessible trips on DARTS.\nHow to apply:\n  1. Print the current ATS form or use the separate form for long-term care residents.\n  2. Complete your part and ask a health care professional to complete theirs.\n  3. Send the form by mail, fax or email.\nWhat you need:\n  - Completed ATS form",
+    "phone": "905-529-1212"
+  },
+  "london-specialized-transit": {
+    "text": "What it is: London Transit offers door-to-door trips if a disability keeps you from using regular transit on a regular basis.\nHow to apply:\n  1. Get the application form.\n  2. Fill out sections A to C and ask a health care professional to fill out section D.\n  3. Mail or drop off the completed form.\nWhat you need:\n  - Specialized transit application",
+    "phone": "519-451-1347"
+  },
+  "york-mor-paratransit": {
+    "text": "What it is: York Region offers accessible rides for people who face certain barriers to using regular transit.\nHow to apply:\n  1. Get the application package or call for a paper copy.\n  2. Complete and submit the package.\n  3. Watch for a decision by phone or mail.\nWhat you need:\n  - Mobility On-Request Paratransit application package",
+    "phone": "1-888-762-2950"
+  },
+  "york-transit-assistance": {
+    "text": "What it is: Riders in the program pay [percentage — see the guide]. After 40 trips in a calendar month, the rest of that month is free.\nHow to apply:\n  1. Check the income table for your household size.\n  2. Call York Region to apply for the 2027 program.\n  3. Send the documents the region asks for.\nWhat you need:\n  - 2025 Notice of Assessment\n  - Proof of current York Region residence",
+    "phone": "1-877-464-9675 ext. 75581"
+  },
+  "kingston-access-bus": {
+    "text": "What it is: Kingston Access Bus offers trips if a disability keeps you from using regular transit.\nHow to apply:\n  1. Get the application package.\n  2. Fill out Part A and have your health care professional complete Part B.\n  3. Submit both completed parts.\nWhat you need:\n  - Application form, Parts A and B"
+  },
+  "oakville-care-a-van": {
+    "text": "What it is: Oakville Transit offers accessible trips for people who cannot use regular transit because of a disability.\nHow to apply:\n  1. Get the Specialized Transit Application Form.\n  2. Ask a medical practitioner to certify your application.\n  3. Send the completed form to the application office.\nWhat you need:\n  - Specialized Transit Application Form"
+  },
+  "burlington-specialized-transit": {
+    "text": "What it is: Burlington Transit offers door-to-door rides to people who cannot use a regular bus.\nHow to apply:\n  1. Download the form or pick up a copy at Burlington GO Station.\n  2. Complete the form with your health care professional.\n  3. Send it to the central application office.\nWhat you need:\n  - Specialized Transit application"
+  },
+  "milton-access-plus": {
+    "text": "What it is: Milton access+ is for riders whose disability affects their ability to use regular transit.\nHow to apply:\n  1. Review the pre-application information.\n  2. Fill in the form and have your health care professional sign it.\n  3. Submit it by email, fax or mail.\nWhat you need:\n  - Milton access+ application form"
+  },
+  "niagara-specialized-transit": {
+    "text": "What it is: Niagara Transit Plus offers accessible rides to people who cannot take regular buses because of a disability.\nHow to apply:\n  1. Fill out Part 1 online or on paper.\n  2. Have a health care professional fill in Part 2.\n  3. Submit both parts.\nWhat you need:\n  - Specialized Transit application, Parts 1 and 2"
+  },
+  "peterborough-accessible-van": {
+    "text": "What it is: Peterborough Transit offers van trips if a mobility impairment stops you from using the regular bus.\nHow to apply:\n  1. Download the form or call Peterborough Transit for a paper copy.\n  2. Fill in the form with your health care professional.\n  3. Submit it and wait for approval before booking.\nWhat you need:\n  - Accessible Van Service application",
+    "phone": "705-745-5801"
+  },
+  "belleville-mobility-bus": {
+    "text": "What it is: The Mobility Bus offers bookable rides to residents who face disability-related barriers to using regular transit.\nHow to apply:\n  1. Get an application online or on paper.\n  2. Have a health care professional sign your form.\n  3. Submit the form online, by mail or in person.\nWhat you need:\n  - Mobility Bus application with medical section",
+    "phone": "613-962-1925 option 2"
+  },
+  "halton-hills-activan": {
+    "text": "What it is: ActiVan offers accessible rides for people with disabilities and for people [age limit — see the guide] or older.\nHow to apply:\n  1. Open the ActiVan application and choose the disability or seniors option.\n  2. Complete the required sections and collect any required proof.\n  3. Mail your application to the town.\nWhat you need:\n  - ActiVan application\n  - Proof of age if applying on the age route",
+    "phone": "905-702-6435"
+  },
+  "brantford-lift": {
+    "text": "What it is: Brantford Lift is for people who cannot take fixed-route buses on some or all trips because of a disability.\nHow to apply:\n  1. Complete sections A and B.\n  2. Ask a health care provider to fill in section C.\n  3. Mail or email the completed application.\nWhat you need:\n  - Brantford Lift application",
+    "phone": "519-752-4444"
+  },
+  "sarnia-care-a-van": {
+    "text": "What it is: Sarnia Transit offers accessible rides in Sarnia and Point Edward.\nHow to apply:\n  1. Download the 2027 form or get a copy from City Hall customer service.\n  2. Fill out your part and ask your health care professional to complete Section B.\n  3. Submit the form by email, mail or in person.\nWhat you need:\n  - Care-a-Van registration form\n  - Waiver and Indemnity Form signed by you and a witness"
+  },
+  "cornwall-specialized-service": {
+    "text": "What it is: Cornwall Transit offers accessible trips for residents who cannot use the regular bus because of a disability.\nHow to apply:\n  1. Download and fill out the application package.\n  2. Ask your health care professional to fill in and sign their part.\n  3. Drop it off or fax it to Cornwall Transit.\nWhat you need:\n  - Specialized Service application package"
+  },
+  "chatham-kent-specialized-transit": {
+    "text": "What it is: Chatham offers accessible trips if its regular transit features cannot meet your disability needs.\nHow to apply:\n  1. Download the application package or pick it up at a service centre.\n  2. Sign the form and have your health care professional sign it.\n  3. Send the form by email or mail.\nWhat you need:\n  - Specialized transit application package"
+  },
+  "stratford-parallel-transit": {
+    "text": "What it is: Parallel Transit has buses with lifts for people who cannot use regular Stratford buses due to a disability or mobility need.\nHow to apply:\n  1. Ask your health care professional to complete the health care form.\n  2. Pick up and fill in the passenger application from 60 Corcoran Street.\n  3. Drop off both forms or send them by email or fax.\nWhat you need:\n  - Passenger Application\n  - Healthcare Form",
+    "phone": "519-271-4000"
+  },
+  "woodstock-specialized-transit": {
+    "text": "What it is: Woodstock offers a shared ride when a disability or functional limit keeps you from taking a regular bus.\nHow to apply:\n  1. Fill out Part A of the application.\n  2. Have a health care provider fill out Part B.\n  3. Submit the form in person or by email.\nWhat you need:\n  - Specialized Transit Application",
+    "phone": "519-539-2382 ext. 2510"
+  },
+  "st-thomas-parallel-transit": {
+    "text": "What it is: Parallel Transit offers rides for St. Thomas residents who cannot use regular transit because of a disability.\nHow to apply:\n  1. Fill out Part A of the application.\n  2. Give your Ontario Accessible Parking Permit number and expiry date, or have a practitioner fill out Part C.\n  3. Submit the form and bring your permit for review if you used Part B.\nWhat you need:\n  - Parallel Transit Application\n  - Ontario Accessible Parking Permit details if using Part B"
+  },
+  "orillia-owls": {
+    "text": "What it is: Orillia offers specialized trips for residents who cannot use regular buses and need an accessible vehicle.\nHow to apply:\n  1. Get the ridership application.\n  2. Ask your treating health care professional to fill out Part B.\n  3. Send or deliver the completed form.\nWhat you need:\n  - OWLS ridership application",
+    "phone": "705-327-0411"
+  },
+  "brockville-para-transit": {
+    "text": "What it is: Brockville Para Transit is for residents who cannot use regular buses due to a mobility or cognitive disability.\nHow to apply:\n  1. Get the Para Transit application.\n  2. Complete your part and have a medical professional complete Part B.\n  3. Submit the form before you book a trip.\nWhat you need:\n  - Paratransit Application Form"
+  },
+  "peel-affordable-transit": {
+    "text": "What it is: Adults can choose a monthly pass or single fares. Youth aged [age limit — see the guide] and Caledon seniors can get single-fare discounts.\nHow to apply:\n  1. Check the income table and create a Peel Region account.\n  2. Submit the online form, or call if a disability prevents you from applying online.\n  3. If approved, take your registered PRESTO card to a listed site to load the discount.\nWhat you need:\n  - Registered PRESTO card\n  - Proof of income or valid OW or ODSP member ID\n  - Proof of residency or immigration status as required",
+    "phone": "905-793-9200"
+  },
+  "peel-transhelp-taxi-vouchers": {
+    "text": "What it is: TransHelp passengers can use vouchers to pay participating taxi companies.\nHow to apply:\n  1. Buy vouchers by phone or in person.\n  2. Call a participating taxi company to book your ride.\n  3. Ask for the type of vehicle you need when you book.\nWhat you need:\n  - Taxi Voucher ID\n  - Government-issued photo ID"
+  },
+  "mississauga-low-income-tax-rebate": {
+    "text": "What it is: Mississauga offers a tax rebate for eligible homeowners who have a disability or are [age limit — see the guide] and have a low income.\nHow to apply:\n  1. Fill out the tax rebate form.\n  2. Gather the supporting documents for your benefit.\n  3. Send the form and documents by email, mail or drop box.\nWhat you need:\n  - Tax rebate application form\n  - Previous year’s T4A (OAS) slip showing Box 21 if you receive GIS"
+  },
+  "hamilton-taxi-scrip": {
+    "text": "What it is: Hamilton offers discounted taxi rides for eligible residents through Accessible Transportation Services.\nHow to apply:\n  1. Apply for Accessible Transportation Services.\n  2. Get your ATS photo ID card and buy coupons.\n  3. Write your passenger number on each coupon before using it.\nWhat you need:\n  - ATS application\n  - ATS photo ID card"
+  },
+  "hamilton-recreation-assistance": {
+    "text": "What it is: Hamilton helps residents with low incomes pay for city recreation, skating, sports and camp.\nHow to apply:\n  1. Check Hamilton’s income table for your family size.\n  2. Get proof of your address and household income.\n  3. Complete and submit the application.\nWhat you need:\n  - Proof of address dated within 60 days\n  - Accepted proof of household income or benefit status",
+    "phone": "905-546-3747"
+  },
+  "newmarket-care": {
+    "text": "What it is: Newmarket residents can apply for help with the cost of town recreation.\nHow to apply:\n  1. Gather income documents for family members [age limit — see the guide] or older.\n  2. If you have children, gather the required child benefit or GST/HST notice.\n  3. Submit an online or paper application.\nWhat you need:\n  - CRA Notice of Assessment for each family member [age limit — see the guide] or older\n  - Child Tax Benefit notice or GST/HST Credit notice for families with children"
+  },
+  "newmarket-water-wastewater-rebate": {
+    "text": "What it is: Newmarket offers a bill rebate to residents on certain income support programs.\nHow to apply:\n  1. Fill out the Water and Wastewater Rebate Application.\n  2. Send the form and proof of your benefit to the town’s Property Tax department.\nWhat you need:\n  - Water and Wastewater Rebate Application\n  - Proof of GIS, ODSP or Ontario Works"
+  },
+  "markham-assisted-recycling": {
+    "text": "What it is: Markham can collect garbage and recycling from an agreed spot if a physical disability stops you from putting them at the curb.\nHow to apply:\n  1. Download the form or call for a copy.\n  2. Get the physician’s certification and send the form to the city.\n  3. If approved, agree on a pickup spot and sign the waiver during the home visit.\nWhat you need:\n  - Assisted Recycling Collection Application Form\n  - Physician’s certification\n  - Liability waiver after approval",
+    "phone": "905-477-5530"
+  },
+  "richmond-hill-fee-assistance": {
+    "text": "What it is: Eligible families can apply for a credit for Richmond Hill recreation and culture.\nHow to apply:\n  1. Check the income table for your family size.\n  2. Get two proofs of address and proof of income.\n  3. Submit the fee assistance application.\nWhat you need:\n  - Two recent proofs of Richmond Hill residency\n  - CRA Notice of Assessment for each adult [age limit — see the guide] or older in your immediate family"
+  },
+  "burlington-low-income-tax-reduction": {
+    "text": "What it is: Burlington offers a property tax reduction for eligible owners who receive ODSP or meet its seniors’ rules.\nHow to apply:\n  1. Gather proof of your benefit.\n  2. Fill out the online or print form.\n  3. Submit it by December 31 of the current tax year.\nWhat you need:\n  - Prior-year T5007 with Box 11 payments and ministry confirmation for ODSP\n  - Prior-year T4A (OAS) with Box 21 payments or GIS entitlement letter for GIS"
+  },
+  "york-support-person-card": {
+    "text": "What it is: York Region Transit offers a photo card for riders who need a support person because of a disability.\nHow to apply:\n  1. Fill out the application.\n  2. Have an authorized health care professional complete their part and certify your passport photo.\n  3. Mail the completed form and photo.\nWhat you need:\n  - Support Person Assistance Card application\n  - Certified current colour passport photo"
+  },
+  "kingston-tax-deferral": {
+    "text": "What it is: Kingston offers a property tax deferral to eligible homeowners. Interest applies.\nHow to apply:\n  1. Gather proof of ODSP or GIS.\n  2. Complete the Tax Deferral Program application.\n  3. Submit it by the end of April.\nWhat you need:\n  - Proof of ODSP or GIS\n  - Tax Deferral Program application"
+  },
+  "mississauga-outdoor-maintenance": {
+    "text": "What it is: Mississauga helps with some outdoor maintenance costs for residents on GIS or ODSP who meet its housing and income rules.\nHow to apply:\n  1. Fill out the outdoor maintenance application.\n  2. Collect receipts and any required benefit documents.\n  3. Submit your application by email, mail or drop box.\nWhat you need:\n  - Outdoor Maintenance Subsidy Application Form\n  - Receipt or proof of payment\n  - T4A (OAS) with Box 21 payments for the claim year if you get GIS"
+  },
+  "waterloo-townships-kiwanis-transit": {
+    "text": "What it is: Kiwanis Transit offers accessible rides for township residents who meet one of its age or disability rules.\nHow to apply:\n  1. Download and fill in the rider application.\n  2. If required, have a medical professional complete the mobility assessment.\n  3. Mail, email or fax the forms, or drop them off.\nWhat you need:\n  - Eligible Rider Application Form\n  - Mobility Assessment Form if required\n  - Proof of age or CNIB registration if using that route",
+    "phone": "519-669-4533"
+  },
+  "aurora-recreation-one-to-one-support": {
+    "text": "What it is: Aurora recreation staff can help with personal care, sensory breaks and adapting activities.\nHow to apply:\n  1. Fill out the Participant Intake Form and update it at least every two years.\n  2. Choose a seasonal registered program or workshop.\n  3. Find and register for the matching day of one-to-one support.\n  4. Contact the inclusion team if you need help with registration.\nWhat you need:\n  - Participant Intake Form"
+  },
+  "north-dumfries-mobilityplus": {
+    "text": "What it is: Grand River Transit offers specialized trips to North Dumfries residents who meet an age or disability rule.\nHow to apply:\n  1. Open the North Dumfries MobilityPLUS application.\n  2. Complete the application before trying to book a trip.\n  3. Once registered, call to book and give your pickup and drop-off addresses.\nWhat you need:\n  - MobilityPLUS North Dumfries application",
+    "phone": "519-744-2241"
+  },
+  "quebec-stac": {
+    "text": "What it is: Le STAC offre des déplacements aux personnes dont le handicap limite beaucoup la mobilité.\nHow to apply:\n  1. Imprimez le formulaire ou demandez-le au STAC.\n  2. Faites remplir la partie 2 par un professionnel de la santé ou de l’école qui connaît votre diagnostic.\n  3. Postez le formulaire signé avec une photo récente et une preuve d’âge.\n  4. Après admission, réservez un déplacement.\nWhat you need:\n  - Formulaire de demande d’admission signé\n  - Photo récente de format passeport\n  - Preuve d’âge\nPractical tips:\n  - Si vous habitez hors du territoire, demandez au STAC d’ouvrir un dossier de visiteur.",
+    "phone": "418 687-2641, option 2"
+  },
+  "quebec-rtc-accompagnateur": {
+    "text": "What it is: Le laissez-passer est pour les personnes qui ont besoin d’aide pour prendre l’autobus.\nHow to apply:\n  1. Demandez à votre spécialiste d’envoyer la demande à info@rtcquebec.ca.\n  2. Joignez une photo couleur de vous sur fond blanc.\n  3. Présentez le laissez-passer au chauffeur.\nWhat you need:\n  - Photo couleur sur fond blanc",
+    "phone": "418 627-2511"
+  },
+  "rimouski-transport-adapte": {
+    "text": "What it is: Le chauffeur aide à monter et à descendre. Un comité local examine les demandes.\nHow to apply:\n  1. Remplissez votre partie du formulaire.\n  2. Faites remplir l’attestation par un professionnel et joignez une photo et une preuve d’âge.\n  3. Attendez la décision du comité.\n  4. Réservez votre trajet après votre admission.\nWhat you need:\n  - Formulaire avec l’attestation des incapacités\n  - Photo récente et preuve d’âge",
+    "phone": "418-723-5555"
+  },
+  "shawinigan-transport-adapte": {
+    "text": "What it is: La régie de transport combine les trajets de plusieurs personnes dans un autobus adapté.\nHow to apply:\n  1. Remplissez le formulaire de demande.\n  2. Demandez à un professionnel de la santé ou de l’école qui connaît votre diagnostic de remplir la partie 2.\n  3. Joignez une photo récente et une preuve d’âge.\n  4. Envoyez le tout par courriel ou par la poste.\nWhat you need:\n  - Formulaire de demande\n  - Photo récente\n  - Preuve d’âge"
+  },
+  "victoriaville-service-tac": {
+    "text": "What it is: Le service vise les personnes qui ne peuvent pas prendre le transport régulier à cause d’un handicap physique, intellectuel ou visuel.\nHow to apply:\n  1. Remplissez le formulaire officiel.\n  2. Demandez à votre médecin traitant de remplir sa section.\n  3. Après l’admission, appelez pour réserver.\nWhat you need:\n  - Formulaire d’admission avec la section du médecin",
+    "phone": "819-758-5959"
+  },
+  "rouyn-noranda-transport-adapte": {
+    "text": "What it is: La Ville confie le service à Transport adapté Rouyn-Noranda.\nHow to apply:\n  1. Remplissez le formulaire et joignez les attestations demandées.\n  2. Envoyez la demande par courriel ou par la poste.\n  3. Après admission, appelez pour réserver.\nWhat you need:\n  - Formulaire de demande\n  - Attestations demandées dans le formulaire",
+    "phone": "819 762-7368"
+  },
+  "rouyn-noranda-acces-loisirs": {
+    "text": "What it is: Le programme aide les personnes à faible revenu à faire des activités sans frais.\nHow to apply:\n  1. Vérifiez le seuil de revenu dans le tableau.\n  2. Apportez vos preuves aux inscriptions à la bibliothèque municipale.\nWhat you need:\n  - Preuve de revenu\n  - Preuve d’identité",
+    "phone": "819 797-7110, poste 7387"
+  },
+  "joliette-transport-adapte": {
+    "text": "What it is: Le service est offert sur demande aux résidents admis de la MRC de Joliette.\nHow to apply:\n  1. Remplissez le formulaire.\n  2. Faites remplir la partie sur les incapacités par un professionnel de la santé.\n  3. Renvoyez le formulaire avec une photo, ou faites prendre la photo au terminus.\nWhat you need:\n  - Formulaire de demande\n  - Attestation des incapacités\n  - Photo",
+    "phone": "450 759-8931"
+  },
+  "sept-iles-transport-adapte": {
+    "text": "What it is: La Corporation de transport adapté de Sept-Îles offre des trajets aux personnes admises.\nHow to apply:\n  1. Appelez la CTASI pour faire votre demande.\n  2. Une fois admis, appelez pendant les heures de bureau pour réserver.",
+    "phone": "418 962-7111"
+  },
+  "valleyfield-camp-integration": {
+    "text": "What it is: Le camp peut offrir un accompagnateur ou adapter les activités selon les besoins de l’enfant.\nHow to apply:\n  1. Écrivez à cdj@ville.valleyfield.qc.ca si votre enfant a des besoins particuliers.\n  2. Remplissez le formulaire Métaprisme.\n  3. Attendez la réponse du camp, prévue avant le 1er avril.\n  4. Si le camp accepte la demande, inscrivez l’enfant à partir du 1er avril 2027.",
+    "phone": "450 370-4300, option 2"
+  },
+  "valleyfield-transport-adapte": {
+    "text": "What it is: La STSV gère les demandes d’admission et les réservations pour ce service municipal.\nHow to apply:\n  1. Demandez à un professionnel de la santé de remplir le formulaire.\n  2. Envoyez la demande à la STSV par courriel.\n  3. Après admission, réservez auprès de la STSV.\nWhat you need:\n  - Formulaire de demande d’admission\n  - Attestation des incapacités",
+    "phone": "450 370-0155"
+  },
+  "saint-hyacinthe-transport-adapte": {
+    "text": "What it is: La MRC dessert les personnes dont le handicap limite la mobilité. Il faut être admis avant de voyager.\nHow to apply:\n  1. Téléchargez le formulaire.\n  2. Demandez à un professionnel de la santé de le remplir.\n  3. Présentez votre carte au transporteur après admission.\nWhat you need:\n  - Formulaire d’admission",
+    "phone": "450 774-8810, option 3"
+  },
+  "magog-transport-adapte": {
+    "text": "What it is: Acti-Bus gère le service de la MRC. Un comité examine les demandes des personnes qui ont un handicap et des limites de mobilité.\nHow to apply:\n  1. Remplissez le formulaire.\n  2. Joignez les documents demandés dans le formulaire.\n  3. Envoyez le dossier à Transport MRC de Memphrémagog.\nWhat you need:\n  - Formulaire d’admission\n  - Documents demandés dans le formulaire",
+    "phone": "819 849-3024, poste 3"
+  },
+  "thetford-mines-transport-adapte": {
+    "text": "What it is: Une corporation créée par des municipalités offre des trajets aux personnes handicapées admises.\nHow to apply:\n  1. Remplissez le formulaire d’admission.\n  2. Renvoyez-le au bureau du transport adapté.\n  3. Après admission, appelez le bureau pour réserver.\nWhat you need:\n  - Formulaire de demande d’admission\nPractical tips:\n  - Un trajet hors de la ville, mais dans la MRC, dépend des places libres et se paie au coût réel.",
+    "phone": "418 338-6599, poste 1"
+  },
+  "saint-georges-camp-integration": {
+    "text": "What it is: La Ville aide les enfants ayant des besoins particuliers à prendre part aux activités avec leur groupe.\nHow to apply:\n  1. Lisez la politique d’intégration.\n  2. Remplissez la demande avant la date limite et signez l’autorisation.\n  3. Inscrivez votre enfant au camp durant la période d’inscription.\nWhat you need:\n  - Formulaire de demande\n  - Autorisation de partager les renseignements",
+    "phone": "418 228-8155, poste 4689"
+  },
+  "blainville-loisirs-entree-accompagnateur": {
+    "text": "What it is: La Ville de Blainville accepte la Carte accompagnement loisir pour les activités qu’elle offre.\nHow to apply:\n  1. Procurez-vous la carte si vous ne l’avez pas.\n  2. Choisissez une activité offerte par la Ville.\n  3. Présentez la carte pour l’entrée de la personne qui vous accompagne.\nWhat you need:\n  - Carte accompagnement loisir"
+  },
+  "mirabel-loisirs-entree-accompagnateur": {
+    "text": "What it is: La Ville accepte la Carte accompagnement loisir pour ses activités culturelles, physiques et sportives.\nHow to apply:\n  1. Demandez la carte si vous ne l’avez pas.\n  2. Choisissez une activité culturelle, physique ou sportive de la Ville.\n  3. Présentez la carte pour l’entrée de la personne qui vous accompagne.\nWhat you need:\n  - Carte accompagnement loisir"
+  },
+  "chateauguay-camp-integration": {
+    "text": "What it is: Le programme aide les jeunes ayant un handicap ou des besoins particuliers à participer avec leur groupe.\nHow to apply:\n  1. Faites la demande dans le portail métaPRISME.\n  2. Avisez les intervenants de l’enfant que l’équipe du camp les contactera.\n  3. Acceptez ou refusez l’offre si vous en recevez une.\n  4. Inscrivez l’enfant au camp selon l’offre.\nWhat you need:\n  - Formulaire de demande de service",
+    "phone": "450 698-3079"
+  },
+  "chambly-camp-accompagnement": {
+    "text": "What it is: Le camp adapte son soutien pour les enfants ayant un handicap ou des besoins particuliers.\nHow to apply:\n  1. Faites la demande d’accompagnement dans métaPRISME.\n  2. Remplissez la fiche de santé sur la plateforme du camp.\n  3. Inscrivez l’enfant au camp le 20 avril.\n  4. Acceptez l’offre de soutien dans métaPRISME si vous en recevez une.\nWhat you need:\n  - Formulaire métaPRISME\n  - Fiche de santé"
+  },
+  "bridgewater-low-income-tax-exemption": {
+    "text": "What it is: The town reduces residential property tax for owners with low household income.\nHow to apply:\n  1. Gather the 2025 notices of assessment.\n  2. Fill in and sign the application.\n  3. Contact Town Hall if you need help with the form.\nWhat you need:\n  - 2025 Canada Revenue Agency notices of assessment",
+    "phone": "902-541-4360"
+  },
+  "halifax-property-tax-exemption-deferral": {
+    "text": "What it is: The rebate depends on your income and tax bill. Interest applies if you defer payment.\nHow to apply:\n  1. Check the current Affordable Access guide.\n  2. List everyone who lives in the home.\n  3. Gather income papers and have owners sign as required.\n  4. Submit the form and your documents.\nWhat you need:\n  - CRA notice of assessment or proof of income statement\n  - Rental or business income statements, if applicable\n  - Ownership or legal papers, if requested",
+    "phone": "311"
+  },
+  "halifax-snow-removal": {
+    "text": "What it is: The municipality funds the YMCA to help people get safely in and out of their homes.\nHow to apply:\n  1. Fill in and sign the application.\n  2. Attach the 2025 notices of assessment for adults in the home.\n  3. Email, mail or drop off the package to the YMCA.\nWhat you need:\n  - 2025 notices of assessment",
+    "phone": "902-483-3678"
+  },
+  "halifax-recreation-inclusion-support": {
+    "text": "What it is: Municipal recreation staff can discuss what support you or your child need to take part.\nHow to apply:\n  1. Register for the recreation program.\n  2. If your child needs one-to-one help, select yes to that question.\n  3. Call the recreation centre as soon as you register.\n  4. Complete the intake form if staff ask for it.\nWhat you need:\n  - Inclusion Support Intake Form, if requested"
+  },
+  "halifax-recreation-asl": {
+    "text": "What it is: The municipality takes requests for interpretation at its own recreation programs.\nHow to apply:\n  1. Register for a program run by the municipality.\n  2. Fill in the form with your contact and program information.\n  3. Send the request at least one month before the start date."
+  },
+  "cornwall-pei-everybody-plays": {
+    "text": "What it is: The town helps families who have trouble paying for recreation, sports and community programs.\nHow to apply:\n  1. Decide which program or cost you need help with.\n  2. Call the town and ask how to request help through Everybody Plays.",
+    "phone": "902-894-3696"
+  },
+  "st-johns-adaptive-equipment": {
+    "text": "What it is: Borrow gear such as an all-terrain wheelchair, a handcycle or an ice sledge.\nHow to apply:\n  1. Call or email the inclusion team.\n  2. Ask staff when to attend the orientation.\n  3. Send in the loan request form.\nWhat you need:\n  - Adaptive Equipment Lending Request\n  - Copy of government ID for the person who picks up the gear",
+    "phone": "709-576-6972"
+  },
+  "st-johns-seniors-tax-reduction": {
+    "text": "What it is: The city offers a tax reduction for some older homeowners who receive a federal income benefit.\nHow to apply:\n  1. Ask Service Canada for a letter that confirms your benefit.\n  2. Fill in the city form.\n  3. Attach the letter to your application.\nWhat you need:\n  - Federal letter confirming the Guaranteed Income Supplement or Allowance for the Survivor",
+    "phone": "709-576-8251"
+  },
+  "cbs-accessible-transit": {
+    "text": "What it is: The town partners with Jiffy Cabs to help residents who have trouble using regular transportation.\nHow to apply:\n  1. Fill in the application and consent form.\n  2. Contact Central Rehab to book an assessment.\n  3. After approval, use the booking instructions from the town.\nWhat you need:\n  - Accessible Transit Program application\n  - Privacy and information sharing consent\n  - Functional assessment\n  - Newfoundland and Labrador health card (MCP) number and expiry date\n  - Name and phone number of an emergency contact",
+    "phone": "709-834-6500 ext. 601"
+  },
+  "mount-pearl-pearl-recreation-aid": {
+    "text": "What it is: The city helps residents of all ages who have trouble paying full program fees.\nHow to apply:\n  1. Choose a city recreation activity.\n  2. Ask a community leader for a reference.\n  3. Fill out the P.E.A.R.L application and have an adult sign it.\n  4. Send the form to the P.E.A.R.L. Program at 3 Centennial Street, Mount Pearl, NL A1N 1G4.\nWhat you need:\n  - P.E.A.R.L Program application\n  - Reference from a community leader",
+    "phone": "709-748-1000, ext. 1213"
+  },
+  "st-johns-recreation-support": {
+    "text": "What it is: City staff decide the type of help based on the person’s needs and level of independence.\nHow to apply:\n  1. Fill in the Recreation Support Services application.\n  2. Send it by the deadline for your program.\n  3. Follow staff instructions for the queue and intake meeting.\n  4. Wait for Inclusion Services to tell you when you can register for recreation.\nWhat you need:\n  - Recreation Support Services Application\n  - At least one professional reference\n  - Respite Support Worker Agreement if you bring a support or respite worker",
+    "phone": "709-576-6972"
+  },
+  "whitehorse-handy-bus": {
+    "text": "What it is: Door-to-door rides in Whitehorse for people whose condition stops them using the regular bus.\nHow to apply:\n  1. Read the Handy Bus Policy and get the form online, at City Hall or at the Transit office.\n  2. Ask a medical provider to fill out their part.\n  3. Ask your provider to send the medical form, or submit it in their sealed envelope.\n  4. The City aims to tell you within 15 business days.\nWhat you need:\n  - Handy Bus application form\n  - The part filled out by your medical provider",
+    "phone": "867-668-8394"
+  },
+  "whitehorse-games-centre-disability": {
+    "text": "What it is: Lower admission and membership prices at the Canada Games Centre for people with a permanent disability.\nHow to apply:\n  1. Download the letter for your doctor from the membership page.\n  2. Ask your doctor to fill it out.\n  3. Show it at the Canada Games Centre when you buy.\nWhat you need:\n  - Doctor's note with your name, the type of disability, and that it is permanent\nPractical tips:\n  - The note is needed only once.\n  - Bring your own harness to use the ceiling lift in the change room."
+  },
+  "whitehorse-accessible-parking": {
+    "text": "What it is: A permit to park in accessible spots, for people who cannot walk far or who have very low vision.\nHow to apply:\n  1. Get the Application for Accessible Parking Permit.\n  2. Ask a regulated health professional to complete it.\n  3. Take it to City Hall, 2121 Second Avenue, within 90 days.\nWhat you need:\n  - Completed Application for Accessible Parking Permit",
+    "phone": "867-667-6401"
+  },
+  "yellowknife-ykflex": {
+    "text": "What it is: Door-to-door rides for people who cannot safely use regular Yellowknife buses. It used to be called YATS.\nHow to apply:\n  1. Download the form or ask your health care provider for a paper copy.\n  2. Have a health care professional sign it.\n  3. Return it to the NWT Disabilities Council.\n  4. Once approved, call [phone — see the guide] to book.\nWhat you need:\n  - YKFlex application form, signed by a health care professional\nPractical tips:\n  - List any required attendant on the form because you cannot ride without them.\n  - For help with the form, call the NWT Disabilities Council at [phone — see the guide].\n  - Report any change in your ability, address or phone number.\n  - Your attendant cannot be a registered YKFlex rider, and you must tell staff when you book.\n  - Cancelling within two hours counts as a no-show.",
+    "phone": "867-873-8901"
+  },
+  "yellowknife-disability-fare": {
+    "text": "What it is: Yellowknife lists lower pass prices for people with disabilities, registered YKFlex riders, students and seniors.\nHow to apply:\n  1. Ask City Hall what proof to bring.\n  2. Check the City’s list of stores and City facilities that sell 31-day and 10-ride passes.\n  3. Buy a yearly pass or single-ride ticket at City Hall.\nPractical tips:\n  - If your income is low, check whether Access for All could cover your fare.",
+    "phone": "867-920-5600"
+  },
+  "yellowknife-access-for-all": {
+    "text": "What it is: Free bus travel and drop-in recreation in Yellowknife for people and families with a low income.\nHow to apply:\n  1. Fill out the application form.\n  2. Add proof of income for everyone [age limit — see the guide] in the home.\n  3. Take it to City Hall, or email it to the address on the page.\nWhat you need:\n  - Notice of Assessment for each person [age limit — see the guide], or an Income Assistance Financial Case Report\nPractical tips:\n  - If your money situation changes after a refusal, you can apply again right away.\n  - Use your home address, not a PO box.\n  - The page says net income, but the form lists line 15000, so ask the City which figure to use.",
+    "phone": "867-920-5686"
+  },
+  "yellowknife-disability-tax-relief": {
+    "text": "What it is: Lower property taxes for Yellowknife homeowners who are [age limit — see the guide], or who have a disability.\nHow to apply:\n  1. Fill out the Senior and Disabled Tax Relief Form.\n  2. Add photo ID for all owners and the other proof that applies to your case.\n  3. Take it to City Hall, mail it, or email Taxation@yellowknife.ca.\nWhat you need:\n  - Photo ID for all owners\n  - Proof of disability, such as a CPP Disability letter\n  - Notice of Assessment for all owners, if one is not a senior or disabled\n  - Proof of your address if you own a condo\nPractical tips:\n  - The bylaw lists at least [percentage — see the guide] partial disability for workers’ compensation or [percentage — see the guide] for wartime pensions.\n  - The bylaw also lists CPP Disability or a medical certificate the territorial minister accepts."
+  },
+  "iqaluit-attendant-free": {
+    "text": "What it is: An attendant who comes with a person with a disability gets in free at Iqaluit public skating and the indoor skate park.\nHow to apply:\n  1. Call Recreation to ask if you need proof.\n  2. Tell staff at the door that your attendant is with you.\nPractical tips:\n  - Ask the Aquatic Centre what it charges an attendant.",
+    "phone": "867-975-8545"
+  },
+  "iqaluit-accessible-addition-fees": {
+    "text": "What it is: The City cuts its application fees when you add a ramp, a larger porch or accessible parking, or build an accessible home.\nHow to apply:\n  1. Ask the City which application your project needs.\n  2. Tell them the work is for accessibility before you pay.",
+    "phone": "867-979-5600"
+  },
+  "iqaluit-fee-reduction": {
+    "text": "What it is: You can ask the City of Iqaluit to lower a City fee or charge if paying it would cause financial hardship.\nHow to apply:\n  1. Call the City to ask for the current form.\n  2. Fill in all fields, including what you owe, what you can pay and why.\n  3. Attach the invoice and proof of income.\nWhat you need:\n  - Copy of the invoice\n  - Proof of income, such as a letter from your employer or Income Support",
+    "phone": "867-979-5600"
+  },
+  "leduc-lats": {
+    "text": "What it is: Door-to-door rides in Leduc, with help from the driver, for people with disabilities and people [age limit — see the guide].\nHow to apply:\n  1. Get the LATS application form.\n  2. Fill out Part A. Ask a health care practitioner to fill out Part B.\n  3. Take it to the Civic Centre, or email it to transit@leduc.ca.\n  4. Once registered, call [phone — see the guide] to book.\nWhat you need:\n  - LATS application form, Parts A and B\nPractical tips:\n  - If you need help with the form, call [phone — see the guide].",
+    "phone": "780-980-8444"
+  },
+  "leduc-cnib-free-transit": {
+    "text": "What it is: People with a CNIB card ride free on Leduc Transit buses.\nHow to apply:\n  1. Show your CNIB card when you ride.\nWhat you need:\n  - CNIB card",
+    "phone": "780-980-7122"
+  },
+  "coaldale-handi-ride": {
+    "text": "What it is: Rides you book ahead for people with mobility challenges in Coaldale, with trips to Lethbridge too.\nHow to apply:\n  1. Call [phone — see the guide] at least 24 hours ahead.\n  2. For many trips in town, ask for the Handi-Punch Pass at Pharmasave Coaldale.\nPractical tips:\n  - A Handi-Punch Pass is good for at least 6 months.",
+    "phone": "403-360-5917"
+  },
+  "coaldale-fee-assistance": {
+    "text": "What it is: [percentage — see the guide] recreation centre memberships for Coaldale and Lethbridge County residents with a low income.\nHow to apply:\n  1. Fill out the form.\n  2. Call or text [phone — see the guide] to book an appointment.\n  3. Bring your papers to the appointment.\n  4. Take your approval letter to the recreation centre.\nWhat you need:\n  - Photo ID\n  - Proof of address from the last 60 days\n  - Proof of income, such as a Notice of Assessment or Alberta Health Benefits Card",
+    "phone": "403-795-4627"
+  },
+  "coaldale-snow-angels": {
+    "text": "What it is: Volunteers may shovel your sidewalk and driveway if a condition or disability stops you doing it.\nHow to apply:\n  1. Call FCSS at [phone — see the guide] and ask for the form.\n  2. Once approved, FCSS puts a sign at your home.\n  3. Leave a shovel where volunteers can find it.",
+    "phone": "403-795-4627"
+  },
+  "kelowna-access-pass": {
+    "text": "What it is: A lower-cost recreation pass for people with a permanent physical or cognitive disability.\nHow to apply:\n  1. Get a letter from a medical professional or a disability agency, or a government paper.\n  2. Send it in, or take it to Parkinson Recreation Centre.\n  3. Wait for approval, then buy the pass.\nWhat you need:\n  - Letter or government paper that confirms a permanent disability\nPractical tips:\n  - If your income is low, ask about the Financial Assistance Program too.",
+    "phone": "250-469-8800"
+  },
+  "ottawa-tax-deferral": {
+    "text": "What it is: Ottawa homeowners with a low income and a disability, or who are older, can put off paying property tax.\nHow to apply:\n  1. Apply online, by mail, or by email at taxdeferralprogram@ottawa.ca.\n  2. Apply by December 31 of the tax year.\n  3. Renew every year by September 30.\nWhat you need:\n  - Notice of Assessment for last year\n  - Government ID that shows your age, for new applicants\n  - T4A or T5007 slip, if you get disability benefits\nPractical tips:\n  - Ottawa also lets the same groups put off water bills.",
+    "phone": "613-580-2444"
+  },
+  "london-income-transit-pass": {
+    "text": "What it is: A cheaper monthly bus pass for London adults with a low income.\nHow to apply:\n  1. Apply online, or print the form and drop it at a Social Services office.\n  2. Once approved, buy the pass with photo ID.\n  3. For help with the form, call [phone — see the guide].\nWhat you need:\n  - Proof of income\n  - Photo ID for each person in the home\n  - Proof of address in London",
+    "phone": "519-661-5910"
+  },
+  "london-play-your-way": {
+    "text": "What it is: Helps Londoners with a low income pay for City recreation, swimming, golf, day camp and seniors' programs.\nHow to apply:\n  1. Apply online, or print the form.\n  2. Take or mail the form to a City recreation service desk.\nWhat you need:\n  - ID for each family member\n  - Proof of income\n  - Proof that you live in London\nPractical tips:\n  - No proof of income? A letter from a social agency or religious group may work."
+  },
+  "vaughan-recassist": {
+    "text": "What it is: Helps Vaughan residents with a low income pay for City recreation programs and swim lessons.\nHow to apply:\n  1. Fill out the RecAssist form.\n  2. Add last year's Notice of Assessment for all income.\n  3. Add proof that you live in Vaughan.\nWhat you need:\n  - Notice of Assessment\n  - Proof of Vaughan address",
+    "phone": "905-832-2281"
+  },
+  "vaughan-support-person": {
+    "text": "What it is: If you need support to take part in a Vaughan recreation program, a caregiver can come in free.\nHow to apply:\n  1. Email inclusion@vaughan.ca or call [phone — see the guide], ext. 7408.\n  2. Ask for a Support Person Access assessment.\n  3. Send your supporting papers.\nWhat you need:\n  - Papers that support your need for a support person",
+    "phone": "905-832-2281"
+  },
+  "hvgb-low-income-tax-relief": {
+    "text": "What it is: The Town lowers property tax for homeowners with a low household income.\nHow to apply:\n  1. Call Town Hall at [phone — see the guide] and ask for the current form.\n  2. Add a Notice of Assessment for each person with income.\n  3. Return it to Town Hall, 212 Hamilton River Road.\nWhat you need:\n  - Canada Revenue Agency Notice of Assessment for everyone in the home",
+    "phone": "709-896-3321"
+  },
+  "labrador-city-tax-rebate": {
+    "text": "What it is: Labrador City gives part of your property tax back if your income is low.\nHow to apply:\n  1. Call [phone — see the guide] or email taxation1@labradorcity.ca for this year's limits.\n  2. Fill out the affidavit.\n  3. Send it with last year's Notice of Assessment.\nWhat you need:\n  - Notice of Assessment for the year before",
+    "phone": "709-944-2368"
+  },
+  "baie-comeau-transport-adapte": {
+    "text": "What it is: Baie-Comeau offre un transport adapté aux personnes handicapées dont l’incapacité compromet grandement la mobilité.\nHow to apply:\n  1. Remplissez le formulaire de transport adapté.\n  2. Envoyez-le à transport@ville.baie-comeau.qc.ca.\n  3. Attendez la décision du comité.\nWhat you need:\n  - Formulaire de demande de transport adapté\nPractical tips:\n  - Le dépliant explique les réservations, les annulations et les accompagnateurs.",
+    "phone": "418-589-1516"
+  },
+  "laval-tarification-loisir": {
+    "text": "What it is: Laval réduit de moitié les frais de loisir et de camp de jour des personnes et des familles à faible revenu.\nHow to apply:\n  1. Choisissez une activité d’un organisme participant et notez la date des inscriptions.\n  2. Remplissez la demande dans Mon dossier, section « Subventions et programmes ».\n  3. Attendez le courriel avec un code pour chaque membre admissible de la famille.\n  4. Donnez le code à l’organisme au moment de l’inscription.\nWhat you need:\n  - Avis de cotisation le plus récent de chaque adulte (pages 1 et 2), ou carnet de réclamation d’aide sociale\n  - Preuve de résidence, si l’adresse a changé ou si vous utilisez le carnet de réclamation\nPractical tips:\n  - Une admissibilité à Accès-Loisirs Laval compte aussi pour ce programme.\n  - Sans ordinateur, allez au comptoir multiservice ou dans une bibliothèque."
+  },
+  "laval-subvention-65": {
+    "text": "What it is: Laval verse une aide annuelle aux logements où vit au moins une personne de [age limit — see the guide] ou plus.\nHow to apply:\n  1. Connectez-vous à Mon dossier sur le site de Laval.\n  2. Ouvrez la section « Subventions et programmes ».\n  3. Remplissez le formulaire et joignez les documents.\nWhat you need:\n  - Pièce d’identité, pour une première demande\n  - Preuve de résidence qui couvre le 1er mai\n  - Attestation du propriétaire, si vous êtes locataire\n  - Feuillet T4A(OAS) ou preuve du Supplément de revenu garanti, pour [amount — see the guide]\nPractical tips:\n  - La Ville offre de l’aide par appel vidéo, sur rendez-vous."
+  },
+  "longueuil-secours-adapte": {
+    "text": "What it is: Les pompiers et policiers savent d’avance que vous pourriez avoir besoin d’aide pour sortir de chez vous en cas d’urgence.\nHow to apply:\n  1. Remplissez le formulaire d’adhésion.\n  2. Envoyez-le à la Division des mesures préventives.\n  3. En cas de doute, appelez au [phone — see the guide].\nWhat you need:\n  - Formulaire d’adhésion",
+    "phone": "450-463-7038"
+  },
+  "brossard-camp-accompagnement": {
+    "text": "What it is: Un accompagnateur aide les jeunes ayant des besoins particuliers à participer au camp de jour de Brossard.\nHow to apply:\n  1. Communiquez avec l’équipe des camps de jour pour ouvrir un dossier.\n  2. Remplissez le formulaire sur les besoins de votre enfant.\n  3. Faites-le signer par un professionnel.\nWhat you need:\n  - Formulaire signé par un professionnel, comme un intervenant ou un professeur\nPractical tips:\n  - Brossard accepte aussi la Carte accompagnement loisir."
+  },
+  "anjou-accompagnement-loisir": {
+    "text": "What it is: Un accompagnateur aide les résidents d’Anjou ayant une limitation fonctionnelle à participer aux activités de l’arrondissement.\nHow to apply:\n  1. Pour un camp, remplissez le formulaire d’évaluation sur la page de la Ville.\n  2. Pour une autre activité, écrivez à l’adresse indiquée sur la page.\n  3. Payez les frais d’inscription réguliers.",
+    "phone": "514-493-8241"
   }
 };
 
 /** Generated from the live province switches that control catalogue inclusion. */
-export const BENEFITS_SCOPE = Object.freeze({"label":"Federal programs across Canada, plus selected programs in Alberta, British Columbia, Ontario, Saskatchewan, Manitoba, New Brunswick, Nova Scotia, Prince Edward Island, Newfoundland and Labrador, Quebec, Yukon, Northwest Territories, Nunavut and their listed cities. In the territories, AbilityFinder lists federal and territorial programs, but no city programs.","provinces":["Alberta","British Columbia","Ontario","Saskatchewan","Manitoba","New Brunswick","Nova Scotia","Prince Edward Island","Newfoundland and Labrador","Quebec","Yukon","Northwest Territories","Nunavut"],"places":{"Alberta":["AB","Airdrie","Banff","Beaumont","Blackfalds","Bonnyville","Brooks","Calgary","Camrose","Canmore","Chestermere","Coaldale","Cochrane","Cold Lake","County of Newell","Devon","Didsbury","Drayton Valley","Edmonton","Edson","Fort McMurray","Fort Saskatchewan","Grande Prairie","High River","Hinton","Innisfail","Lacombe","Leduc","Lethbridge","Lloydminster","MD of Lesser Slave River","Medicine Hat","Morinville","Okotoks","Olds","Peace River","Ponoka","Red Deer","Redcliff","Rocky Mountain House","Sherwood Park","Slave Lake","Spruce Grove","St. Albert","Stettler","Stony Plain","Strathmore","Sylvan Lake","Taber","Vegreville","Wainwright","Wetaskiwin","Whitecourt","Spruce Grove area"],"British Columbia":["BC","Abbotsford","Burnaby","Campbell River","Chilliwack","Coldstream","Colwood","Comox","Coquitlam","Courtenay","Cranbrook","Dawson Creek","Delta","Duncan","Fort St. John","Kamloops","Kelowna","Langford","Langley","Maple Ridge","Mission","Nanaimo","Nelson","New Westminster","North Vancouver","Parksville","Penticton","Pitt Meadows","Port Coquitlam","Port Moody","Powell River","Prince George","Prince Rupert","Quesnel","Richmond","Saanich","Salmon Arm","Squamish","Surrey","Terrace","Vancouver","Vernon","Victoria","West Vancouver","White Rock","Williams Lake","Metro Vancouver"],"Ontario":["ON","Ajax","Aurora","Barrie","Belleville","Brampton","Brantford","Burlington","Cambridge","Chatham-Kent","Clarington","Cornwall","Greater Sudbury","Guelph","Halton Hills","Hamilton","Kingston","Kitchener","London","Markham","Milton","Mississauga","Newmarket","Niagara Falls","North Bay","North Dumfries","Oakville","Oshawa","Ottawa","Peterborough","Pickering","Richmond Hill","Sarnia","Sault Ste. Marie","St. Catharines","Stratford","Thunder Bay","Timmins","Toronto","Vaughan","Waterloo","Welland","Wellesley","Whitby","Wilmot","Windsor","Woolwich","Woodstock","York Region","Region of Waterloo","Niagara Region","Halton Region","Durham Region"],"Saskatchewan":["SK","Dalmeny","Estevan","Langham","Lloydminster","Martensville","Moose Jaw","North Battleford","Osler","Prince Albert","Regina","Saskatoon","Swift Current","Warman","Weyburn","Yorkton"],"Manitoba":["MB","Brandon","Dauphin","Morden","Portage la Prairie","Selkirk","Steinbach","Thompson","Winkler","Winnipeg"],"New Brunswick":["NB","Bathurst","Campbellton","Dieppe","Edmundston","Fredericton","Grand Bay-Westfield","Memramcook","Miramichi","Moncton","Oromocto","Quispamsis","Riverview","Rothesay","Saint John"],"Nova Scotia":["NS","Amherst","Antigonish","Bridgewater","Dartmouth","Glace Bay","Halifax","Kentville","Lunenburg","New Glasgow","Sydney","Truro","Wolfville","Yarmouth"],"Prince Edward Island":["PE","Charlottetown","Cornwall, PEI","Kensington","Montague","Souris","Stratford, PEI","Summerside","Alberton","Tignish"],"Newfoundland and Labrador":["NL","St. John's","Conception Bay South","Paradise","Mount Pearl","Corner Brook","Grand Falls-Windsor","Gander","Portugal Cove-St. Philip's","Happy Valley-Goose Bay","Torbay","Labrador City","Clarenville","Stephenville"],"Quebec":["QC","Montréal","Ville de Québec","Laval","Gatineau","Longueuil","Sherbrooke","Saguenay","Lévis","Trois-Rivières","Terrebonne","Saint-Jean-sur-Richelieu","Repentigny","Brossard","Drummondville","Saint-Jérôme","Granby","Saint-Lambert-de-Lauzon","Saint-Cyrille-de-Wendover","Roxton Pond","Saint-Alphonse-de-Granby","Sainte-Cécile-de-Milton","Saint-Paul-d'Abbotsford"],"Yukon":["YT"],"Northwest Territories":["NT"],"Nunavut":["NU"]},"regions":{"Region of Waterloo":["Cambridge","Kitchener","North Dumfries","Waterloo","Wellesley","Wilmot","Woolwich"],"York Region":["Aurora","Markham","Newmarket","Richmond Hill","Vaughan"],"Spruce Grove area":["Spruce Grove","Stony Plain"],"Metro Vancouver":["Burnaby","Coquitlam","Delta","Langley","Maple Ridge","New Westminster","North Vancouver","Pitt Meadows","Port Coquitlam","Port Moody","Richmond","Surrey","Vancouver","West Vancouver","White Rock"],"Niagara Region":["Niagara Falls","St. Catharines","Welland"],"Halton Region":["Burlington","Halton Hills","Milton","Oakville"],"Durham Region":["Ajax","Clarington","Oshawa","Pickering","Whitby"]}});
+export const BENEFITS_SCOPE = Object.freeze({"label":"Federal programs across Canada, plus selected programs in Alberta, British Columbia, Ontario, Saskatchewan, Manitoba, New Brunswick, Nova Scotia, Prince Edward Island, Newfoundland and Labrador, Quebec, Yukon, Northwest Territories, Nunavut and their listed cities. In the territories, AbilityFinder lists federal and territorial programs and only a few city programs.","provinces":["Alberta","British Columbia","Ontario","Saskatchewan","Manitoba","New Brunswick","Nova Scotia","Prince Edward Island","Newfoundland and Labrador","Quebec","Yukon","Northwest Territories","Nunavut"],"places":{"Alberta":["AB","Airdrie","Banff","Beaumont","Blackfalds","Bonnyville","Brooks","Calgary","Camrose","Canmore","Chestermere","Coaldale","Cochrane","Cold Lake","County of Newell","Devon","Didsbury","Drayton Valley","Edmonton","Edson","Fort McMurray","Fort Saskatchewan","Grande Prairie","High River","Hinton","Innisfail","Lacombe","Leduc","Lethbridge","Lloydminster","MD of Lesser Slave River","Medicine Hat","Morinville","Okotoks","Olds","Peace River","Ponoka","Red Deer","Redcliff","Rocky Mountain House","Sherwood Park","Slave Lake","Spruce Grove","St. Albert","Stettler","Stony Plain","Strathmore","Sylvan Lake","Taber","Vegreville","Wainwright","Wetaskiwin","Whitecourt","Anzac","Janvier","Parkland County","Spruce Grove area"],"British Columbia":["BC","Abbotsford","Burnaby","Campbell River","Chilliwack","Coldstream","Colwood","Comox","Coquitlam","Courtenay","Cranbrook","Dawson Creek","Delta","Duncan","Fort St. John","Kamloops","Kelowna","Langford","Langley","Maple Ridge","Mission","Nanaimo","Nelson","New Westminster","North Vancouver","Parksville","Penticton","Pitt Meadows","Port Coquitlam","Port Moody","Powell River","Prince George","Prince Rupert","Quesnel","Richmond","Saanich","Salmon Arm","Squamish","Surrey","Terrace","Vancouver","Vernon","Victoria","West Vancouver","White Rock","Williams Lake","Esquimalt","North Saanich","Oak Bay","Sooke","Metro Vancouver"],"Ontario":["ON","Ajax","Aurora","Barrie","Belleville","Brampton","Brantford","Burlington","Cambridge","Chatham-Kent","Clarington","Cornwall","Greater Sudbury","Guelph","Halton Hills","Hamilton","Kingston","Kitchener","London","Markham","Milton","Mississauga","Newmarket","Niagara Falls","North Bay","North Dumfries","Oakville","Oshawa","Ottawa","Peterborough","Pickering","Richmond Hill","Sarnia","Sault Ste. Marie","St. Catharines","Stratford","Thunder Bay","Timmins","Toronto","Vaughan","Waterloo","Welland","Wellesley","Whitby","Wilmot","Windsor","Woolwich","Woodstock","Brockville","Caledon","East Gwillimbury","Fort Erie","Georgina","Grimsby","King","Lincoln","Niagara-on-the-Lake","Orillia","Pelham","Point Edward","Port Colborne","St. Thomas","Thorold","Wainfleet","West Lincoln","Whitchurch-Stouffville","York Region","Region of Waterloo","Niagara Region","Halton Region","Durham Region","Peel Region"],"Saskatchewan":["SK","Dalmeny","Estevan","Langham","Lloydminster","Martensville","Moose Jaw","North Battleford","Osler","Prince Albert","Regina","Saskatoon","Swift Current","Warman","Weyburn","Yorkton"],"Manitoba":["MB","Brandon","Dauphin","Morden","Portage la Prairie","Selkirk","Steinbach","Thompson","Winkler","Winnipeg"],"New Brunswick":["NB","Bathurst","Campbellton","Dieppe","Edmundston","Fredericton","Grand Bay-Westfield","Memramcook","Miramichi","Moncton","Oromocto","Quispamsis","Riverview","Rothesay","Saint John"],"Nova Scotia":["NS","Amherst","Antigonish","Bridgewater","Dartmouth","Glace Bay","Halifax","Kentville","Lunenburg","New Glasgow","Sydney","Truro","Wolfville","Yarmouth"],"Prince Edward Island":["PE","Charlottetown","Cornwall, PEI","Kensington","Montague","Souris","Stratford, PEI","Summerside","Alberton","Tignish"],"Newfoundland and Labrador":["NL","St. John's","Conception Bay South","Paradise","Mount Pearl","Corner Brook","Grand Falls-Windsor","Gander","Portugal Cove-St. Philip's","Happy Valley-Goose Bay","Torbay","Labrador City","Clarenville","Stephenville"],"Quebec":["QC","Montréal","Ville de Québec","Laval","Gatineau","Longueuil","Sherbrooke","Saguenay","Lévis","Trois-Rivières","Terrebonne","Saint-Jean-sur-Richelieu","Repentigny","Brossard","Drummondville","Saint-Jérôme","Granby","Saint-Lambert-de-Lauzon","Saint-Cyrille-de-Wendover","Roxton Pond","Saint-Alphonse-de-Granby","Sainte-Cécile-de-Milton","Saint-Paul-d'Abbotsford","Austin","Ayer's Cliff","Baie-Comeau","Blainville","Bolton-Est","Canton de Hatley","Canton de Stanstead","Chambly","Charette","Châteauguay","Coteau-du-Lac","Crabtree","Eastman","Joliette","L'Ancienne-Lorette","La Présentation","Les Coteaux","Magog","Mirabel","North Hatley","Notre-Dame-de-Lourdes","Notre-Dame-des-Prairies","Orford","Potton","Rimouski","Rivière-Beaudette","Rouyn-Noranda","Saint-Ambroise-de-Kildare","Saint-Augustin-de-Desmaures","Saint-Barnabé-Sud","Saint-Bernard-de-Michaudville","Saint-Boniface","Saint-Charles-Borromée","Saint-Damase","Saint-Denis-sur-Richelieu","Saint-Dominique","Saint-Élie-de-Caxton","Saint-Étienne-de-Beauharnois","Saint-Georges","Saint-Hugues","Saint-Hyacinthe","Saint-Jude","Saint-Liboire","Saint-Louis","Saint-Louis-de-Gonzague","Saint-Marcel-de-Richelieu","Saint-Mathieu-du-Parc","Saint-Paul","Saint-Pie","Saint-Polycarpe","Saint-Simon","Saint-Stanislas-de-Kostka","Saint-Télesphore","Saint-Thomas","Saint-Valérien-de-Milton","Saint-Zotique","Sainte-Catherine-de-Hatley","Sainte-Hélène-de-Bagot","Sainte-Madeleine","Sainte-Marie-Madeleine","Sainte-Mélanie","Salaberry-de-Valleyfield","Sept-Îles","Shawinigan","Stanstead","Thetford Mines","Victoriaville","Village Saint-Pierre","Wendake"],"Yukon":["YT","Whitehorse"],"Northwest Territories":["NT","Yellowknife"],"Nunavut":["NU","Iqaluit"]},"regions":{"Region of Waterloo":["Cambridge","Kitchener","North Dumfries","Waterloo","Wellesley","Wilmot","Woolwich"],"York Region":["Aurora","Markham","Newmarket","Richmond Hill","Vaughan","East Gwillimbury","Georgina","King","Whitchurch-Stouffville"],"Spruce Grove area":["Spruce Grove","Stony Plain"],"Metro Vancouver":["Burnaby","Coquitlam","Delta","Langley","Maple Ridge","New Westminster","North Vancouver","Pitt Meadows","Port Coquitlam","Port Moody","Richmond","Surrey","Vancouver","West Vancouver","White Rock"],"Niagara Region":["Niagara Falls","St. Catharines","Welland","Fort Erie","Grimsby","Lincoln","Niagara-on-the-Lake","Pelham","Port Colborne","Thorold","Wainfleet","West Lincoln"],"Halton Region":["Burlington","Halton Hills","Milton","Oakville"],"Durham Region":["Ajax","Clarington","Oshawa","Pickering","Whitby"],"Peel Region":["Brampton","Mississauga","Caledon"]}});
 
-export const BENEFIT_COUNT = 623;
+export const BENEFIT_COUNT = 753;

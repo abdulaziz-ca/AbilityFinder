@@ -3097,5 +3097,590 @@
     "short": "Check that you get, or can get, Nunavut student aid",
     "who": ["you", "program"],
     "reason": "Territorial record, its own rule (2027-01-01)"
+  },
+  "transitServiceApproval": {
+    "short": "Apply to the transit service, which approves each rider",
+    "who": ["you", "program"],
+    "reason": "City record, its own rule (2027-01-01)"
+  },
+  "calgaryTransitAccessRoute": {
+    "short": "Check if you can use buses or CTrains",
+    "who": ["you"],
+    "reason": "City record, its own rule (2027-01-01)"
+  },
+  "edmontonDatsCompanionRoute": {
+    "short": "Check your DATS registration and fare",
+    "who": ["you"],
+    "reason": "City record, its own rule (2027-01-01)"
+  },
+  "edmontonArcTapExemptionRoute": {
+    "short": "Check if a disability prevents tapping",
+    "who": ["you"],
+    "reason": "City record, its own rule (2027-01-01)"
+  },
+  "redDeerActionBusRoute": {
+    "short": "Check where you live and why you need the bus",
+    "who": ["you"],
+    "reason": "City record, its own rule (2027-01-01)"
+  },
+  "lethbridgeAccessARideRoute": {
+    "short": "Check if you can use regular transit",
+    "who": ["you"],
+    "reason": "City record, its own rule (2027-01-01)"
+  },
+  "medicineHatAdaptiveTransitRoute": {
+    "short": "Check regular bus access and the assessment",
+    "who": ["you"],
+    "reason": "City record, its own rule (2027-01-01)"
+  },
+  "grandePrairieAccessgpRoute": {
+    "short": "Check how you use regular buses",
+    "who": ["you"],
+    "reason": "City record, its own rule (2027-01-01)"
+  },
+  "stAlbertHandibusRoute": {
+    "short": "Check your age, address and transit needs",
+    "who": ["you"],
+    "reason": "City record, its own rule (2027-01-01)"
+  },
+  "strathconaMobilityBusRoute": {
+    "short": "Check your age and bus access",
+    "who": ["you"],
+    "reason": "City record, its own rule (2027-01-01)"
+  },
+  "parklandAccessibleTransportationRoute": {
+    "short": "Check your age, address and transit needs",
+    "who": ["you"],
+    "reason": "City record, its own rule (2027-01-01)"
+  },
+  "woodBuffaloSpecializedTransitRoute": {
+    "short": "Check if a mobility issue stops you using the bus",
+    "who": ["you"],
+    "reason": "City record, its own rule (2027-01-01)"
+  },
+  "airdrieAccessRoute": {
+    "short": "Check your address and access to regular buses",
+    "who": ["you"],
+    "reason": "City record, its own rule (2027-01-01)"
+  },
+  "fortSaskTransitCompanionRoute": {
+    "short": "Check the local support person rule",
+    "who": ["you"],
+    "reason": "City record, its own rule (2027-01-01)"
+  },
+  "fortSaskAccessibleMinivanRoute": {
+    "short": "Check your address and mobility needs",
+    "who": ["you"],
+    "reason": "City record, its own rule (2027-01-01)"
+  },
+  "chilliwackLeisureAccessPassRoute": {
+    "short": "Check residency and the income or referral rule",
+    "who": ["you"],
+    "reason": "City record, its own rule (2027-01-01)"
+  },
+  "winnipegTransitPlusAttendantRoute": {
+    "short": "Check if Transit Plus requires an attendant",
+    "who": ["you"],
+    "reason": "City record, its own rule (2027-01-01)"
+  },
+  "calgaryTransitTravelTrainingRoute": {
+    "short": "Check if transit training matches your needs",
+    "who": ["you"],
+    "reason": "City record, its own rule (2027-01-01)"
+  },
+  "victoriaSummerCampInclusionRoute": {
+    "short": "Check your child’s camp support needs",
+    "who": ["you"],
+    "reason": "City record, its own rule (2027-01-01)"
+  },
+  "greaterVictoriaLeisureAssistantPassRoute": {
+    "short": "Check where you live and the help you need",
+    "who": ["you"],
+    "reason": "City record, its own rule (2027-01-01)"
+  },
+  "reginaParatransitAttendantRoute": {
+    "short": "Check if you need an attendant",
+    "who": ["you"],
+    "reason": "City record, its own rule (2027-01-01)"
+  },
+  "calgaryLowIncomeMarketPermitRoute": {
+    "short": "Check Fair Entry and building eligibility",
+    "who": ["you"],
+    "reason": "City record, its own rule (2027-01-01)"
+  },
+  "saskatoonAccessTransitAttendantRoute": {
+    "short": "Check if you need an Access Transit attendant",
+    "who": ["you"],
+    "reason": "City record, its own rule (2027-01-01)"
+  },
+  "selkirkMobilityRoute": {
+    "short": "Check your Selkirk address and call to confirm",
+    "who": ["you"],
+    "reason": "City record, its own rule (2027-01-01)"
+  },
+  "comoxTripRoute": {
+    "short": "Check Comox residence, income and student status",
+    "who": ["you"],
+    "reason": "City record, its own rule (2027-01-01)"
+  },
+  "pittMeadowsAccessSupportPassRoute": {
+    "short": "Check if you need support at drop-in programs",
+    "who": ["you"],
+    "reason": "City record, its own rule (2027-01-01)"
+  },
+  "newWestminsterSupportPassRoute": {
+    "short": "Check if your support person can help",
+    "who": ["you"],
+    "reason": "City record, its own rule (2027-01-01)"
+  },
+  "surreyDayCampSupportRoute": {
+    "short": "Check your child’s age and support needs",
+    "who": ["you"],
+    "reason": "City record, its own rule (2027-01-01)"
+  },
+  "burnabyOneToOneRecreationSupportRoute": {
+    "short": "Check if you need individual support",
+    "who": ["you"],
+    "reason": "City record, its own rule (2027-01-01)"
+  },
+  "torontoTtcSupportPersonRoute": {
+    "short": "Check if you need a support person",
+    "who": ["you"],
+    "reason": "City record, its own rule (2027-01-01)"
+  },
+  "ottawaParaTaxiCouponsRoute": {
+    "short": "Check your Para Transpo registration",
+    "who": ["you"],
+    "reason": "City record, its own rule (2027-01-01)"
+  },
+  "peelTranshelpRoute": {
+    "short": "Check where you live and your transit needs",
+    "who": ["you"],
+    "reason": "City record, its own rule (2027-01-01)"
+  },
+  "londonSpecializedTransitRoute": {
+    "short": "Check where you live and your transit needs",
+    "who": ["you"],
+    "reason": "City record, its own rule (2027-01-01)"
+  },
+  "yorkMorParatransitRoute": {
+    "short": "Check which transit barriers apply to you",
+    "who": ["you"],
+    "reason": "City record, its own rule (2027-01-01)"
+  },
+  "yorkTransitAssistanceRoute": {
+    "short": "Check your age, income and transit benefits",
+    "who": ["you"],
+    "reason": "City record, its own rule (2027-01-01)"
+  },
+  "kingstonAccessBusRoute": {
+    "short": "Check your location and transit needs",
+    "who": ["you"],
+    "reason": "City record, its own rule (2027-01-01)"
+  },
+  "niagaraSpecializedTransitRoute": {
+    "short": "Check where you live and your transit needs",
+    "who": ["you"],
+    "reason": "City record, its own rule (2027-01-01)"
+  },
+  "peterboroughAccessibleVanRoute": {
+    "short": "Check your location and transit needs",
+    "who": ["you"],
+    "reason": "City record, its own rule (2027-01-01)"
+  },
+  "bellevilleMobilityBusRoute": {
+    "short": "Check where you live and your transit needs",
+    "who": ["you"],
+    "reason": "City record, its own rule (2027-01-01)"
+  },
+  "haltonHillsActivanRoute": {
+    "short": "Check whether the age or disability rule applies",
+    "who": ["you"],
+    "reason": "City record, its own rule (2027-01-01)"
+  },
+  "sarniaCareAVanRoute": {
+    "short": "Check where you live and your transit needs",
+    "who": ["you"],
+    "reason": "City record, its own rule (2027-01-01)"
+  },
+  "cornwallSpecializedServiceRoute": {
+    "short": "Check where you live and your transit needs",
+    "who": ["you"],
+    "reason": "City record, its own rule (2027-01-01)"
+  },
+  "stThomasParallelTransitRoute": {
+    "short": "Check where you live and your transit needs",
+    "who": ["you"],
+    "reason": "City record, its own rule (2027-01-01)"
+  },
+  "orilliaOwlsRoute": {
+    "short": "Check where you live and your transit needs",
+    "who": ["you"],
+    "reason": "City record, its own rule (2027-01-01)"
+  },
+  "brockvilleParaTransitRoute": {
+    "short": "Check where you live and your transit needs",
+    "who": ["you"],
+    "reason": "City record, its own rule (2027-01-01)"
+  },
+  "peelAffordableTransitRoute": {
+    "short": "Check your age, household income and status",
+    "who": ["you"],
+    "reason": "City record, its own rule (2027-01-01)"
+  },
+  "peelTranshelpTaxiVouchersRoute": {
+    "short": "Check your TransHelp account",
+    "who": ["you"],
+    "reason": "City record, its own rule (2027-01-01)"
+  },
+  "mississaugaLowIncomeTaxRebateRoute": {
+    "short": "Check your home, income and benefit status",
+    "who": ["you"],
+    "reason": "City record, its own rule (2027-01-01)"
+  },
+  "hamiltonTaxiScripRoute": {
+    "short": "Check DARTS eligibility and where you live",
+    "who": ["you"],
+    "reason": "City record, its own rule (2027-01-01)"
+  },
+  "hamiltonRecreationAssistanceRoute": {
+    "short": "Check where you live and your family income",
+    "who": ["you"],
+    "reason": "City record, its own rule (2027-01-01)"
+  },
+  "newmarketCareRoute": {
+    "short": "Check where you live and your proof of income",
+    "who": ["you"],
+    "reason": "City record, its own rule (2027-01-01)"
+  },
+  "newmarketWaterWastewaterRebateRoute": {
+    "short": "Check your water bill and benefit",
+    "who": ["you"],
+    "reason": "City record, its own rule (2027-01-01)"
+  },
+  "markhamAssistedRecyclingRoute": {
+    "short": "Check if you need help putting waste out",
+    "who": ["you"],
+    "reason": "City record, its own rule (2027-01-01)"
+  },
+  "richmondHillFeeAssistanceRoute": {
+    "short": "Check residency, income and other funding",
+    "who": ["you"],
+    "reason": "City record, its own rule (2027-01-01)"
+  },
+  "burlingtonLowIncomeTaxReductionRoute": {
+    "short": "Check home ownership and your benefit",
+    "who": ["you"],
+    "reason": "City record, its own rule (2027-01-01)"
+  },
+  "yorkSupportPersonCardRoute": {
+    "short": "Check if you need a support person",
+    "who": ["you"],
+    "reason": "City record, its own rule (2027-01-01)"
+  },
+  "kingstonTaxDeferralRoute": {
+    "short": "Check your home and benefits",
+    "who": ["you"],
+    "reason": "City record, its own rule (2027-01-01)"
+  },
+  "mississaugaOutdoorMaintenanceRoute": {
+    "short": "Check income, benefits and help at home",
+    "who": ["you"],
+    "reason": "City record, its own rule (2027-01-01)"
+  },
+  "waterlooTownshipsKiwanisTransitRoute": {
+    "short": "Check where you live and your age or disability",
+    "who": ["you"],
+    "reason": "City record, its own rule (2027-01-01)"
+  },
+  "auroraRecreationOneToOneSupportRoute": {
+    "short": "Check residency and your need for staff support",
+    "who": ["you"],
+    "reason": "City record, its own rule (2027-01-01)"
+  },
+  "northDumfriesMobilityplusRoute": {
+    "short": "Check residency and the age or disability rules",
+    "who": ["you"],
+    "reason": "City record, its own rule (2027-01-01)"
+  },
+  "quebecStacRoute": {
+    "short": "Vérifiez les critères du STAC",
+    "who": ["you"],
+    "reason": "City record, its own rule (2027-01-01)"
+  },
+  "quebecRtcAccompagnateurRoute": {
+    "short": "Vérifiez les règles du laissez-passer",
+    "who": ["you"],
+    "reason": "City record, its own rule (2027-01-01)"
+  },
+  "rimouskiTransportAdapteRoute": {
+    "short": "Vérifiez les critères du transport adapté",
+    "who": ["you"],
+    "reason": "City record, its own rule (2027-01-01)"
+  },
+  "shawiniganTransportAdapteRoute": {
+    "short": "Vérifiez les règles d’admission",
+    "who": ["you"],
+    "reason": "City record, its own rule (2027-01-01)"
+  },
+  "victoriavilleServiceTacRoute": {
+    "short": "Vérifiez les critères du Service TAC",
+    "who": ["you"],
+    "reason": "City record, its own rule (2027-01-01)"
+  },
+  "rouynNorandaTransportAdapteRoute": {
+    "short": "Vérifiez votre admission au transport adapté",
+    "who": ["you"],
+    "reason": "City record, its own rule (2027-01-01)"
+  },
+  "rouynNorandaAccesLoisirsRoute": {
+    "short": "Vérifiez le seuil de revenu du programme",
+    "who": ["you"],
+    "reason": "City record, its own rule (2027-01-01)"
+  },
+  "jolietteTransportAdapteRoute": {
+    "short": "Vérifiez les critères de la MRC",
+    "who": ["you"],
+    "reason": "City record, its own rule (2027-01-01)"
+  },
+  "septIlesTransportAdapteRoute": {
+    "short": "Vérifiez vos besoins avec la CTASI",
+    "who": ["you"],
+    "reason": "City record, its own rule (2027-01-01)"
+  },
+  "valleyfieldCampIntegrationRoute": {
+    "short": "Vérifiez les critères du camp de jour",
+    "who": ["you"],
+    "reason": "City record, its own rule (2027-01-01)"
+  },
+  "valleyfieldTransportAdapteRoute": {
+    "short": "Vérifiez les critères de transport adapté",
+    "who": ["you"],
+    "reason": "City record, its own rule (2027-01-01)"
+  },
+  "saintHyacintheTransportAdapteRoute": {
+    "short": "Vérifiez les critères de transport adapté",
+    "who": ["you"],
+    "reason": "City record, its own rule (2027-01-01)"
+  },
+  "magogTransportAdapteRoute": {
+    "short": "Vérifiez les critères de transport adapté",
+    "who": ["you"],
+    "reason": "City record, its own rule (2027-01-01)"
+  },
+  "thetfordMinesTransportAdapteRoute": {
+    "short": "Vérifiez les critères et demandez l’admission",
+    "who": ["you"],
+    "reason": "City record, its own rule (2027-01-01)"
+  },
+  "saintGeorgesCampIntegrationRoute": {
+    "short": "Vérifiez l’âge, le lieu de résidence et les besoins",
+    "who": ["you"],
+    "reason": "City record, its own rule (2027-01-01)"
+  },
+  "blainvilleLoisirsEntreeAccompagnateurRoute": {
+    "short": "Vérifiez les règles de la carte et de l’activité",
+    "who": ["you"],
+    "reason": "City record, its own rule (2027-01-01)"
+  },
+  "mirabelLoisirsEntreeAccompagnateurRoute": {
+    "short": "Vérifiez si vous avez la carte et le type d’activité",
+    "who": ["you"],
+    "reason": "City record, its own rule (2027-01-01)"
+  },
+  "chateauguayCampIntegrationRoute": {
+    "short": "Vérifiez l’âge, la résidence et les besoins",
+    "who": ["you"],
+    "reason": "City record, its own rule (2027-01-01)"
+  },
+  "chamblyCampAccompagnementRoute": {
+    "short": "Vérifiez l’âge, la résidence et les besoins",
+    "who": ["you"],
+    "reason": "City record, its own rule (2027-01-01)"
+  },
+  "bridgewaterLowIncomeTaxExemptionRoute": {
+    "short": "Check your home and income",
+    "who": ["you"],
+    "reason": "City record, its own rule (2027-01-01)"
+  },
+  "halifaxPropertyTaxExemptionDeferralRoute": {
+    "short": "Check your home value, income and ownership",
+    "who": ["you"],
+    "reason": "City record, its own rule (2027-01-01)"
+  },
+  "halifaxSnowRemovalRoute": {
+    "short": "Check the age or disability, home and income rules",
+    "who": ["you"],
+    "reason": "City record, its own rule (2027-01-01)"
+  },
+  "halifaxRecreationInclusionSupportRoute": {
+    "short": "Check support needs and staff availability",
+    "who": ["you"],
+    "reason": "City record, its own rule (2027-01-01)"
+  },
+  "halifaxRecreationAslRoute": {
+    "short": "Check the program and registration",
+    "who": ["you"],
+    "reason": "City record, its own rule (2027-01-01)"
+  },
+  "cornwallPeiEverybodyPlaysRoute": {
+    "short": "Ask the town about financial need",
+    "who": ["you"],
+    "reason": "City record, its own rule (2027-01-01)"
+  },
+  "stJohnsAdaptiveEquipmentRoute": {
+    "short": "Check the loan and reservation rules",
+    "who": ["you"],
+    "reason": "City record, its own rule (2027-01-01)"
+  },
+  "stJohnsSeniorsTaxReductionRoute": {
+    "short": "Check your age, benefit and home ownership",
+    "who": ["you"],
+    "reason": "City record, its own rule (2027-01-01)"
+  },
+  "cbsAccessibleTransitRoute": {
+    "short": "Check residence, transit needs and assessment",
+    "who": ["you"],
+    "reason": "City record, its own rule (2027-01-01)"
+  },
+  "mountPearlPearlRecreationAidRoute": {
+    "short": "Check residence, financial need and reference",
+    "who": ["you"],
+    "reason": "City record, its own rule (2027-01-01)"
+  },
+  "stJohnsRecreationSupportRoute": {
+    "short": "Check recreation support needs and deadlines",
+    "who": ["you"],
+    "reason": "City record, its own rule (2027-01-01)"
+  },
+  "whitehorseGamesCentreDisabilityRoute": {
+    "short": "Check that your disability is permanent",
+    "who": ["you"],
+    "reason": "City record, its own rule (2027-01-01)"
+  },
+  "whitehorseAccessibleParkingRoute": {
+    "short": "Check the walking or vision rule",
+    "who": ["you"],
+    "reason": "City record, its own rule (2027-01-01)"
+  },
+  "yellowknifeYkflexRoute": {
+    "short": "Check your address, transit needs and form",
+    "who": ["you"],
+    "reason": "City record, its own rule (2027-01-01)"
+  },
+  "yellowknifeDisabilityFareRoute": {
+    "short": "Check the discounted fare categories",
+    "who": ["you"],
+    "reason": "City record, its own rule (2027-01-01)"
+  },
+  "yellowknifeAccessForAllRoute": {
+    "short": "Check your address and household income",
+    "who": ["you"],
+    "reason": "City record, its own rule (2027-01-01)"
+  },
+  "yellowknifeDisabilityTaxReliefRoute": {
+    "short": "Check home ownership, and age or disability",
+    "who": ["you"],
+    "reason": "City record, its own rule (2027-01-01)"
+  },
+  "iqaluitAttendantFreeRoute": {
+    "short": "Check that you need an attendant",
+    "who": ["you"],
+    "reason": "City record, its own rule (2027-01-01)"
+  },
+  "iqaluitAccessibleAdditionFeesRoute": {
+    "short": "Check that the work is an accessible addition",
+    "who": ["you"],
+    "reason": "City record, its own rule (2027-01-01)"
+  },
+  "iqaluitFeeReductionRoute": {
+    "short": "Check that the fee causes financial hardship",
+    "who": ["you"],
+    "reason": "City record, its own rule (2027-01-01)"
+  },
+  "leducLatsRoute": {
+    "short": "Check age or disability",
+    "who": ["you"],
+    "reason": "City record, its own rule (2027-01-01)"
+  },
+  "leducCnibFreeTransitRoute": {
+    "short": "Check that you have a CNIB card",
+    "who": ["you"],
+    "reason": "City record, its own rule (2027-01-01)"
+  },
+  "coaldaleFeeAssistanceRoute": {
+    "short": "Check your household income",
+    "who": ["you"],
+    "reason": "City record, its own rule (2027-01-01)"
+  },
+  "coaldaleSnowAngelsRoute": {
+    "short": "Check that no one at home can shovel",
+    "who": ["you"],
+    "reason": "City record, its own rule (2027-01-01)"
+  },
+  "kelownaAccessPassRoute": {
+    "short": "Check that your disability is permanent",
+    "who": ["you"],
+    "reason": "City record, its own rule (2027-01-01)"
+  },
+  "ottawaTaxDeferralRoute": {
+    "short": "Check income, home value and ownership",
+    "who": ["you"],
+    "reason": "City record, its own rule (2027-01-01)"
+  },
+  "londonIncomeTransitPassRoute": {
+    "short": "Check your household income",
+    "who": ["you"],
+    "reason": "City record, its own rule (2027-01-01)"
+  },
+  "londonPlayYourWayRoute": {
+    "short": "Check your family income",
+    "who": ["you"],
+    "reason": "City record, its own rule (2027-01-01)"
+  },
+  "vaughanRecassistRoute": {
+    "short": "Check your family income",
+    "who": ["you"],
+    "reason": "City record, its own rule (2027-01-01)"
+  },
+  "vaughanSupportPersonRoute": {
+    "short": "Ask for the City's assessment",
+    "who": ["you"],
+    "reason": "City record, its own rule (2027-01-01)"
+  },
+  "hvgbLowIncomeTaxReliefRoute": {
+    "short": "Check your household income",
+    "who": ["you"],
+    "reason": "City record, its own rule (2027-01-01)"
+  },
+  "labradorCityTaxRebateRoute": {
+    "short": "Check your income with the Town",
+    "who": ["you"],
+    "reason": "City record, its own rule (2027-01-01)"
+  },
+  "lavalTarificationLoisirRoute": {
+    "short": "Vérifiez votre revenu familial",
+    "who": ["you"],
+    "reason": "City record, its own rule (2027-01-01)"
+  },
+  "lavalSubvention65Route": {
+    "short": "Vérifiez votre âge et votre résidence",
+    "who": ["you"],
+    "reason": "City record, its own rule (2027-01-01)"
+  },
+  "longueuilSecoursAdapteRoute": {
+    "short": "Vérifiez votre besoin d’aide pour évacuer",
+    "who": ["you"],
+    "reason": "City record, its own rule (2027-01-01)"
+  },
+  "brossardCampAccompagnementRoute": {
+    "short": "Vérifiez que c’est pour un enfant",
+    "who": ["you"],
+    "reason": "City record, its own rule (2027-01-01)"
+  },
+  "anjouAccompagnementLoisirRoute": {
+    "short": "Vérifiez que vous habitez à Anjou",
+    "who": ["you"],
+    "reason": "City record, its own rule (2027-01-01)"
   }
 }
