@@ -164,7 +164,7 @@
         line(FOOD, [call("1-844-387-3598", "western Quebec, with Montréal, Laval and Outaouais", "ouest du Québec, avec Montréal, Laval et l’Outaouais"), call("1-877-211-9933", "eastern and northern Quebec, with Québec City and Estrie", "est et nord du Québec, avec la Capitale-Nationale et l’Estrie"), web("qc211"), web("n211list")],
           ["Montréal-area line: open 24 hours a day, every day. Hours elsewhere are not on the pages we read.", "Ligne de la région de Montréal : jour et nuit, tous les jours. Les heures ailleurs ne sont pas sur les pages consultées."]),
       ],
-      abuse: [line(["SOS violence conjugale", "SOS violence conjugale"], [call("1-800-363-9010"), text("438-601-1211"), web("sosvc")], ["Phone line open 24 hours a day, every day.", "Ligne téléphonique ouverte jour et nuit, tous les jours."], ["The phone line also works with a TTY.", "La ligne téléphonique fonctionne aussi avec un ATS."])],
+      abuse: [line(["SOS violence conjugale", "SOS violence conjugale"], [call("1-800-363-9010"), text("438-601-1211"), web("sosvc")], ["Phone line open 24 hours a day, every day.", "Ligne téléphonique ouverte jour et nuit, tous les jours."])],
       health: [line(["Info-Santé 811, option 1", "Info-Santé 811, option 1"], [call("811"), web("qc811")], ALWAYS, ["You can call through a telephone relay service.", "Vous pouvez appeler par un service de relais téléphonique."])],
     },
     {

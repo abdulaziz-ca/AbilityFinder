@@ -55,7 +55,7 @@ test("Back on About returns to the page before it", async ({ page }) => {
   await gotoReady(page);
   await page.evaluate(() => setState("browse"));
   await page.evaluate(() => setState("about"));
-  await page.reload();
+  await Promise.all([page.waitForEvent("load"), page.evaluate(() => { setTimeout(() => location.reload(), 0); })]); // Firefox drops history on page.reload()
   await page.waitForFunction(() => history.state !== null && view === "about");
   await page.locator("#a-back").click();
   await expect.poll(() => page.evaluate(() => view)).toBe("browse");

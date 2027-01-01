@@ -74,7 +74,7 @@ test("the appeal link opens that program's own steps", async ({ page }) => {
   await page.emulateMedia({ media: "screen" });
   await page.goForward();
   await expect(page.locator(`#topic-${key}`)).toBeInViewport();
-  await page.reload();
+  await Promise.all([page.waitForEvent("load"), page.evaluate(() => { setTimeout(() => location.reload(), 0); })]); // Firefox drops history on page.reload()
   await expect(page.locator(`#topic-${key}`)).toBeInViewport();
 });
 
