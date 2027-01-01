@@ -161,12 +161,32 @@ test("each territory is its own choice, and the student grant follows it", async
     answers.province = keep;
     return res;
   });
-  expect(out.values.slice(-3)).toEqual(["YT", "NT", "NU"]);
-  expect(out.values).not.toContain("other");
+  // Canada-wide only is the last choice, for people who would rather not name a place.
+  expect(out.values.slice(-4)).toEqual(["YT", "NT", "NU", "other"]);
   expect(out.YT).toEqual([true, true]);
   expect(out.NU).toEqual([false, true]);
   expect(out.NT).toEqual([false, true]);
-  // An older save never named the territory: still open, not ruled out, and still shown.
+  // Canada-wide only names no place: still open, not ruled out, and still shown.
   expect(out.other).toEqual([false, false]);
   expect(out.old).toBe(true);
 });
+
+for (const [lang, label, sub] of [["en", "Canada-wide programs only", "will not show"], ["fr", "Programmes pancanadiens seulement", "ne s’afficheront pas"]]) {
+  test(`someone can choose Canada-wide programs only (${lang})`, async ({ page }) => {
+    await gotoReady(page);
+    await page.evaluate(async (lang) => {
+      if (LANG !== lang) await toggleLang();
+      answers = { ...BLANK(), forWho: "self", disabilities: ["physical"], ageBand: "19to59" };
+      view = "wizard"; stepIndex = visibleSteps().findIndex((s) => s.id === "residency"); render();
+    }, lang);
+    const choice = page.locator(".opt", { hasText: label });
+    await expect(choice).toContainText(sub);
+    await choice.click();
+    expect(await page.evaluate(() => answers.province)).toBe("other");
+    await page.evaluate(() => { view = "results"; render(); });
+    await expect(page.locator("main")).toContainText(lang === "fr" ? "partout au Canada" : "These are Canada-wide programs only");
+    const levels = await page.evaluate(() => [...document.querySelectorAll("main [data-fact-program]")].map((c) => BENEFITS.find((b) => b.id === c.dataset.factProgram)?.level));
+    expect(levels.length).toBeGreaterThan(0);
+    expect([...new Set(levels)]).toEqual(["Federal"]);
+  });
+}

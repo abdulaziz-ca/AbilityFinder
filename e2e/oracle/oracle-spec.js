@@ -233,7 +233,7 @@ const GATES = {
       { name: "Quebec resident", fragment: { set: { province: "QC" } }, expect: "no" },
       { name: "Nunavut resident", fragment: { set: { province: "NU" } }, expect: "no" },
       { name: "Northwest Territories resident", fragment: { set: { province: "NT" } }, expect: "no" },
-      { name: "older save that never named the territory", fragment: { set: { province: "other" } }, expect: "almost" },
+      { name: "Canada-wide programs only, no place named", fragment: { set: { province: "other" } }, expect: "almost" },
     ],
   },
   notBcStudentAidDuplicate: {

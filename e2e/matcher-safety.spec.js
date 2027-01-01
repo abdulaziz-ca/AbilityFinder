@@ -8,9 +8,9 @@ test("the old other answer can be updated from the student grant check", async (
     setState("detail", { detailId: "csg-disability" });
   }, answerModel({ province: "other", city: null, disabilities: ["physical"], canWalkFar: true, situation: ["student"], receives: ["none"] }));
   const check = page.locator('.req-cue[data-req-key="federalStudentGrantArea"]');
-  await expect(check).toContainText("Pick your territory so we can check this rule.");
+  await expect(check).toContainText("Pick your province or territory so we can check this rule.");
   await page.locator("#langBtn").click();
-  await expect(check).toContainText("Choisissez votre territoire");
+  await expect(check).toContainText("Choisissez votre province ou territoire");
   await check.getByRole("button", { name: "Changer votre lieu de résidence" }).click();
   await expect(page.locator("#wizard-question")).toBeFocused();
   const yukon = page.getByRole("radio", { name: /Yukon/ });

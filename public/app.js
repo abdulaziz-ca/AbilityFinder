@@ -322,8 +322,8 @@ const SCOPE_DESTINATION = _joinOr(_SCOPE_FULL);
 // programs, not every provincial or municipal benefit. Both languages keep the
 // residency explanation, which is the whole point of help on a residency question
 // and was never a completeness claim.
-const SCOPE_RESIDENCY_HELP = "Pick where the person lives. Programs differ by province and territory.";
-const SCOPE_RESIDENCY_HELP_FR = "Indiquez où la personne habite. Les programmes varient selon la province et le territoire.";
+const SCOPE_RESIDENCY_HELP = "Pick where the person lives. Programs differ by province and territory. If you would rather not say, use the last choice.";
+const SCOPE_RESIDENCY_HELP_FR = "Indiquez où la personne habite. Les programmes varient selon la province et le territoire. Si vous préférez ne pas le dire, prenez le dernier choix.";
 
 /* -------------------------------------------------- answer state (defaults) */
 const BLANK = () => ({
@@ -336,7 +336,7 @@ const BLANK = () => ({
   onsetBefore18: null, // true | false  (dynamic: autism/intellectual)
   canWalkFar: null,    // true | false  (dynamic: physical)
   functionalNeeds: [],// selected functional impacts; never a diagnosis verdict
-  province: null,      // "AB" | "BC" | "ON" | "SK" | "MB" | "NB" | "NS" | "PE" | "NL" | "QC" | "YT" | "NT" | "NU" | "other" (old saves only)
+  province: null,      // "AB" | "BC" | "ON" | "SK" | "MB" | "NB" | "NS" | "PE" | "NL" | "QC" | "YT" | "NT" | "NU" | "other" (Canada-wide programs only)
   msp: null,           // "yes" | "no" | "unsure" (BC only)
   bcAssistance: null,  // "pwd" | "other" | "none" | "unsure" (BC only)
   circumstances: [],  // concrete ownership/education facts used by a few BC programs
@@ -828,7 +828,7 @@ const REQS = {
     action: { text: "Review ODSP eligibility", url: "https://www.ontario.ca/page/ontario-disability-support-program-eligibility-income-support" },
   },
   federalStudentGrantArea: {
-    // Old saves may hold the former "Another province or territory" choice, which cannot settle this.
+    // "Canada-wide programs only" names no place, so it cannot settle this.
     met: () => !["QC", "NU", "NT", "other"].includes(answers.province),
     fixed: () => answers.province !== "other",
     unmet: () => answers.province === "other" ? t("req.studentTerritory") : "Quebec, Nunavut and the Northwest Territories have their own student aid instead of this grant." },
@@ -5805,8 +5805,8 @@ const STEPS = [
       ...(NL_ENABLED ? [{ value: "NL", label: "Newfoundland and Labrador" }] : []),
       ...(QC_ENABLED ? [{ value: "QC", label: "Quebec" }] : []),
       ...[["YT", "Yukon"], ["NT", "Northwest Territories"], ["NU", "Nunavut"]].map(([value, label]) => ({ value, label })),
-      // Kept for an older save, so the answer still shows until the person names the territory.
-      ...(answers.province === "other" ? [{ value: "other", label: "Another province or territory", sub: t("res.nationalOnly") }] : []),
+      // For people who would rather not say. "other" is the code older saves already hold.
+      { value: "other", label: t("res.nationalOnly"), sub: t("res.nationalOnlySub") },
     ],
     onPick(v) {
       // a city from another province is no longer valid
@@ -6093,7 +6093,7 @@ const PERSISTENCE_SELECTIONS = {
   functionalNeeds: ["childHighNeeds", "childThreeAdls", "dailyLiving", "transitBarrier", "equipment", "nutrition", "medicalTravel", "communication", "memorySafety", "sensory", "homeAccess", "careCoordination", "fatiguePain", "none", "unsure"],
   circumstances: ["homeowner", "vehicleOwner", "recentGraduate", "none", "unsure"],
   receives: [...RECEIVES_OPTIONS.map((o) => o.value), "none", "unsure"],
-  provinces: [...STEPS.find((step) => step.key === "province").options().map((item) => item.value), "other"],
+  provinces: [...STEPS.find((step) => step.key === "province").options().map((item) => item.value)],
   cities: [...ALBERTA_CITIES, ...(BC_ENABLED ? BC_CITIES : []), ...(ON_ENABLED ? ON_CITIES : []), ...(SK_ENABLED ? SK_CITIES.filter((c) => !ALBERTA_CITIES.includes(c)) : []), ...(MB_ENABLED ? MB_CITIES : []), ...(NB_ENABLED ? NB_CITIES : []), ...(NS_ENABLED ? NS_CITIES : []), ...(PE_ENABLED ? PE_CITIES : []), ...(NL_ENABLED ? NL_CITIES : []), ...(QC_ENABLED ? QC_CITIES : [])],
   citiesByProvince: { AB: ALBERTA_CITIES, BC: BC_ENABLED ? BC_CITIES : [], ON: ON_ENABLED ? ON_CITIES : [], SK: SK_ENABLED ? SK_CITIES : [], MB: MB_ENABLED ? MB_CITIES : [], NB: NB_ENABLED ? NB_CITIES : [], NS: NS_ENABLED ? NS_CITIES : [], PE: PE_ENABLED ? PE_CITIES : [], NL: NL_ENABLED ? NL_CITIES : [], QC: QC_ENABLED ? QC_CITIES : [] },
   browseLevels: BROWSE_LEVELS.map((level) => level.key),
