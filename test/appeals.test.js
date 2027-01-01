@@ -89,7 +89,8 @@ test("the static appeals page and covered guides show the same text as the app",
   for (const [id, r] of Object.entries(byId)) {
     const file = path.join(ROOT, "public/guides", `${id}.html`);
     if (!fs.existsSync(file)) continue;
-    const html = fs.readFileSync(file, "utf8");
+    // On a French page each link into the app also carries lang=fr (test/behave-links.test.js).
+    const html = fs.readFileSync(file, "utf8").replaceAll("&amp;lang=fr", "");
     assert.ok(html.includes(guideBody(id, records.get(id).lang === "fr" ? "fr" : "en", t)), `${id} (${r.key})`);
   }
 });

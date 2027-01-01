@@ -92,6 +92,12 @@
       ],
       "programs": 1
     },
+    "nsPreschoolAutismRoute": {
+      "values": [
+        "autism"
+      ],
+      "programs": 1
+    },
     "palliativeCandidateCondition": {
       "values": [
         "chronic"

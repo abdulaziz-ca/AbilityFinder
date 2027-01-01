@@ -48,7 +48,10 @@ test('editorial statuses have provenance, a real expiry and bounded, valid trans
       }
     }
   }
-  assert.deepEqual(intake.sort(), ['london-ontario-renovates', 'ns-seniors-care-grant', 'ns-seniors-property-tax-rebate']);
+  assert.deepEqual(intake.sort(), ['antigonish-low-income-tax-exemption', 'kentville-property-tax-exemption', 'london-ontario-renovates',
+    'nb-low-income-seniors-benefit', 'ns-seniors-care-grant', 'ns-seniors-property-tax-rebate', 'saint-john-pro-kids',
+    'sydney-cbrm-low-income-tax-exemption', 'torbay-property-tax-reductions', 'truro-low-income-tax-exemption',
+    'wolfville-low-income-tax-exemption', 'yarmouth-low-income-tax-exemption']);
 });
 
 test('deadline day stays open in local time; reopening supersedes an expired intake', () => {

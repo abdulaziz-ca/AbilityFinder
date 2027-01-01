@@ -44,7 +44,7 @@ test("every immutable-cached file is referenced only with ?v=N, everywhere", () 
   assert.deepEqual(problems, []);
 });
 
-test("unversioned embed.js and the HTML are never long-cached", () => {
+test("unversioned files and the HTML are never long-cached", () => {
   const paths = immutablePaths();
-  for (const p of ["/embed.js", "/index.html", "/embed.html", "/*"]) assert.ok(!paths.includes(p), p);
+  for (const p of ["/index.html", "/embed.html", "/*"]) assert.ok(!paths.includes(p), p);
 });

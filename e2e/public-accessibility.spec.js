@@ -138,6 +138,7 @@ test("pressed filter ticks do not change names and forced colors show the outlin
   await page.evaluate(() => setState("grants"));
   await check(page.locator('[data-grants-filter="all"]'));
   await page.goto("/?view=help");
+  await page.locator(".fh-filter").first().click();
   await check(page.locator('.fh-filter[aria-pressed="true"]').first());
   await results(page);
   await check(page.locator('[data-group="priority"]'));

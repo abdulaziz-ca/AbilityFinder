@@ -19,7 +19,7 @@ test("benefit guides, topics and the index get a real icon and sharing metadata"
   assert.ok(ico.readUInt32LE(18) + ico.readUInt32LE(14) <= ico.length);
   for (const html of [benefitPage(guide("dtc")), topicPage(TOPICS[0]), guideIndex]) {
     assert.match(html, /rel="icon" href="\/favicon\.svg\?v=\d+"/);
-    assert.match(html, /property="og:image" content="https:\/\/abilityfinder\.ca\/og-image\.jpg"/);
+    assert.match(html, /property="og:image" content="https:\/\/abilityfinder\.ca\/share-en\.jpg"/);
     assert.match(html, /property="og:title" content="[^"]+"/);
     assert.match(html, /property="og:description" content="[^"]+"/);
     assert.match(html, /name="twitter:card" content="summary_large_image"/);

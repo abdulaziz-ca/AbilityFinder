@@ -17,25 +17,27 @@
     <meta property="og:title" content="AbilityFinder — disability benefits you may qualify for" />
     <meta property="og:description" content="Answer a few quick questions and get a tailored list of Canada-wide federal, provincial and local disability benefits — with plain-language guides and direct links to apply. Free &amp; private." />
     <meta property="og:url" content="https://abilityfinder.ca/" />
-    <meta property="og:image" content="https://abilityfinder.ca/og-image.jpg" />
+    <meta property="og:locale" content="en_CA" />
+    <meta property="og:image" content="https://abilityfinder.ca/share-en.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AbilityFinder: disability benefits across Canada" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="AbilityFinder — disability benefits you may qualify for" />
     <meta name="twitter:description" content="Find Canada-wide federal, provincial and local disability benefits with plain-language guides and direct links to apply. Free &amp; private." />
-    <meta name="twitter:image" content="https://abilityfinder.ca/og-image.jpg" />
+    <meta name="twitter:image" content="https://abilityfinder.ca/share-en.jpg" />
     <meta name="theme-color" content="#14110e" media="(prefers-color-scheme: dark)" />
     <meta name="theme-color" content="#f7f2e9" media="(prefers-color-scheme: light)" />
 
-    <script src="dbManager.js?v=289"></script>
-    <script src="stateManager.js?v=289"></script>
-    <script src="theme-init.js?v=289"></script>
+    <script src="dbManager.js?v=290"></script>
+    <script src="stateManager.js?v=290"></script>
+    <script src="theme-init.js?v=290"></script>
 
     <!-- Fonts are self-hosted (see styles.css @font-face), so loading them does
          not contact an external font CDN. -->
     <link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="styles.css?v=289" />
-    <link rel="icon" href="favicon.svg?v=289" type="image/svg+xml" />
+    <link rel="stylesheet" href="styles.css?v=290" />
+    <link rel="icon" href="favicon.svg?v=290" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="apple-touch-icon.png" />
   </head>
   <body>
@@ -154,7 +156,9 @@
 
     <div class="wrap">
       <div class="progress"><span id="progress-bar"></span></div>
-      <main id="app"><p role="status">Loading your saved progress…</p></main>
+      <!-- Readers without scripts see the heading and link. With scripts, theme-init.js marks the
+           page v2 before first paint, and only the loading line shows until the app starts. -->
+      <main id="app"><div class="no-script-home"><h1>Find disability benefits in Canada</h1><p>AbilityFinder helps people find disability benefits, grants and discounts, and see how to apply.</p><p><a href="/guides/">Read the program guides</a></p></div><noscript><p>The questions need JavaScript. Turn it on in your browser, or read the guides instead.</p></noscript><p class="boot-loading" role="status">Loading your saved progress…</p></main>
       <p class="sr-only" id="routeLive" aria-live="polite"></p>
     </div>
 
@@ -248,19 +252,19 @@
       </div>
     </div>
 
-    <script src="icons.js?v=289"></script>
-    <script src="i18n.js?v=289"></script>
-    <script src="data-core.js?v=289" data-full-source="data.js?v=289"></script>
-    <script src="changelog.js?v=289"></script>
-    <script src="grants-data.js?v=289"></script>
-    <script src="orgs-data.js?v=289"></script>
-    <script src="programStatus.js?v=289"></script>
-    <script src="applications.js?v=289"></script>
-    <script src="backup.js?v=289"></script>
-    <script src="resultsGroups.js?v=289"></script>
-    <script src="topicIndex.js?v=289"></script>
-    <script src="freeHelp.js?v=289"></script>
-    <script src="app.js?v=289"></script>
+    <script src="icons.js?v=290"></script>
+    <script src="i18n.js?v=290"></script>
+    <script src="data-core.js?v=290" data-full-source="data.js?v=290"></script>
+    <script src="changelog.js?v=290"></script>
+    <script src="grants-data.js?v=290"></script>
+    <script src="orgs-data.js?v=290"></script>
+    <script src="programStatus.js?v=290"></script>
+    <script src="applications.js?v=290"></script>
+    <script src="backup.js?v=290"></script>
+    <script src="resultsGroups.js?v=290"></script>
+    <script src="topicIndex.js?v=290"></script>
+    <script src="freeHelp.js?v=290"></script>
+    <script src="app.js?v=290"></script>
     <!-- Cloudflare Web Analytics: cookieless visit counts (owner decision 2026-10-20). See the privacy page. -->
     <script defer src="/analytics.js"></script>
   </body>

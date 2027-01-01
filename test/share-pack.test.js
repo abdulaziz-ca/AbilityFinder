@@ -67,8 +67,8 @@ test("the sheet holds everything a person without a phone camera needs", () => {
     const s = sheet(lang), text = words(s);
     assert.ok(text.includes(facts));
     assert.equal([...s.matchAll(/<li>/g)].length, 3);
-    assert.match(s, /<img src="\/qr-home\.svg" alt="[^"]+"/);
-    assert.match(s, /class="share-address">abilityfinder\.ca</);
+    assert.match(s, lang === "fr" ? /<img src="\/qr-home-fr\.svg" alt="[^"]+"/ : /<img src="\/qr-home\.svg" alt="[^"]+"/);
+    assert.match(s, lang === "fr" ? /class="share-address">abilityfinder\.ca\/\?lang=fr</ : /class="share-address">abilityfinder\.ca</);
     assert.match(text, /2-1-1/);
     assert.ok(text.includes(pack.EMAIL));
     assert.doesNotMatch(s, /<a |<button/);
@@ -79,7 +79,7 @@ test("print rules keep the sizes that photocopy well", () => {
   const print = read("public/share.css").split("@media print")[1];
   assert.match(print, /\.share-sheet \{[^}]*font-size: 14pt/);
   const mm = Number(/\.share-scan img \{ width: (\d+)mm/.exec(print)[1]);
-  assert.ok(mm * 25 / 33 >= 30, "the code without its quiet zone is at least 3 cm");
+  for (const [modules, box] of [[25, 33], [29, 37]]) assert.ok(mm * modules / box >= 30, "the code without its quiet zone is at least 3 cm");
 });
 
 test("facts shared with the rest of the site have not drifted", () => {

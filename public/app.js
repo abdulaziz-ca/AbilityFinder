@@ -38,6 +38,56 @@ function ensurePacks(provs) {
     return packRequests.get(p);
   }));
 }
+/* Programs a page would like to show but can do without, such as ones a person saved in
+   another province. They load apart: a slow or missing file leaves a note with a retry,
+   and never holds the page back for longer than this. */
+const EXTRA_PACK_WAIT = 2500;
+const packsSetAside = new Set();
+function missingPacks(provs) {
+  if (!DATA_PACKS || typeof AF_LOADED_PACKS === "undefined") return [];
+  return [...new Set(provs)].filter(p => COVERED_PROVINCES.includes(p) && !AF_LOADED_PACKS.has(p));
+}
+function settleExtraPacks(provs) {
+  if (!provs.length) return Promise.resolve();
+  const loads = provs.map(p => ensurePacks([p]).catch(() => {}));
+  let timer;
+  const limit = new Promise(resolve => { timer = setTimeout(resolve, EXTRA_PACK_WAIT); });
+  return Promise.race([Promise.all(loads), limit]).then(() => {
+    clearTimeout(timer);
+    provs.forEach((p, i) => {
+      if (!missingPacks([p]).length) return;
+      packsSetAside.add(p);
+      void loads[i].then(showLatePacks);
+    });
+  });
+}
+// A late file fills its gap by itself, but never under someone's hands: then Retry shows it.
+function showLatePacks() {
+  const note = document.querySelector("#app [data-missing-packs]");
+  if (!note || note.dataset.missingPacks.split(" ").every(p => missingPacks([p]).length)) return;
+  const app = document.getElementById("app"), at = document.activeElement;
+  const heading = app.contains(at) && at.matches("h1, h2");
+  if (app.contains(at) && !heading || appsFieldOpen()) return;
+  render();
+  if (heading) focusPageHeading();
+}
+function focusPageHeading() {
+  const heading = document.querySelector("#app h1, #app h2");
+  if (heading) { heading.tabIndex = -1; heading.focus({ preventScroll: true }); }
+}
+function missingPacksHtml(ids = Object.keys(progress), key = "packs.saved") {
+  const missing = missingPacks(packsForIds(ids));
+  if (!missing.length) return "";
+  return `<div class="callout packs-missing" role="note" data-missing-packs="${missing.join(" ")}"><div><p>${t(key).replace("{places}", missing.map(v2PlaceName).join(", "))}</p><button class="btn btn-secondary" type="button" data-pack-retry>${t("load.retry")}</button></div></div>`;
+}
+let packRetryFocus = false;
+function retryPacks() {
+  missingPacks([...packsSetAside]).forEach(p => packRequests.delete(p)); // a stalled download is asked for again
+  packsSetAside.clear();
+  packRetryFocus = true;
+  appsAnnounce(t("packs.loading"));
+  render();
+}
 /* The topic pages' text is only needed once a topic is opened; topicIndex.js has
    what the rest of the app needs about them. */
 let topicsRequest = null;
@@ -153,12 +203,15 @@ function packsForIds(ids) {
 }
 function packsForView() {
   if (view === "letter" || view === "tribunal") return packsForIds([detailId]);
-  if (view === "applications" || view === "summary") return packsForIds(Object.keys(progress));
   if (view === "topic") return typeof AbilityFinderTopics === "undefined" ? [] : packsForIds(AbilityFinderTopics.topicById(topicId)?.related || []);
   if (["browse", "coverage", "updates", "impact"].includes(view)) return COVERED_PROVINCES;
-  if (["results", "detail"].includes(view)) {
-    return [answers.province, ...packsForIds([...Object.keys(progress), ...(view === "detail" ? [detailId, ...(BENEFIT_EXTRA[detailId]?.related || [])] : [])])];
-  }
+  if (view === "results") return [answers.province];
+  if (view === "detail") return packsForIds([detailId]);
+  return [];
+}
+function extraPacksForView() {
+  if (["results", "applications", "summary"].includes(view)) return packsForIds(Object.keys(progress));
+  if (view === "detail") return packsForIds(BENEFIT_EXTRA[detailId]?.related || []);
   return [];
 }
 const BC_ENABLED = true;
@@ -324,6 +377,14 @@ let browseNeed = "all";  // a browseable functional-need value, or "all" — sor
 let helpTopic = null;    // current contextual "I'm not sure" help page
 let helpReturnStep = 0;  // which wizard step to come back to
 
+// An answer being changed from the results is a draft until Done. Leaving any other way
+// puts the saved answers back.
+function endEdit() { editingReturn = false; editBefore = null; }
+function dropDraft() {
+  if (editBefore) { answers = editBefore.answers; confirmedFacts = editBefore.confirmedFacts; }
+  endEdit();
+}
+
 /* the application journey, in order. No entry = "Not started". */
 const STAGES = [
   { key: "saved",     label: "Saved for later",         short: "Saved",     ic: "bookmark", cls: "saved" },
@@ -354,6 +415,9 @@ const hasDisability = (v) => has(answers.disabilities, v);
 const hasFunctionalNeed = (v) => has(answers.functionalNeeds, v);
 const functionalNeedUnknown = () => hasFunctionalNeed("unsure");
 const hasCircumstance = (v) => has(answers.circumstances, v);
+// Halton SPLIT there is only for registered ActiVan or Taxi Scrip users. Kept out of the
+// gate body because the context generator reads gates that name a city as service areas.
+const inHaltonHills = () => answers.city === "Halton Hills";
 const circumstanceUnknown = () => hasCircumstance("unsure");
 const AGE_BANDS = [
   { value: "under6", label: "Younger than 6", sub: "Baby, toddler or preschool age" },
@@ -395,6 +459,8 @@ const DRES_URL = "https://www.alberta.ca/disability-related-employment-supports"
 const ACHB_URL = "https://www.alberta.ca/alberta-child-health-benefit";
 const ACHB_DEPENDENT_DECLARATION_URL = "https://cfr.forms.gov.ab.ca/Form/AEHB3654";
 
+const APPLY_BEFORE_18 = "You can apply up to about six months before you turn 18.";
+
 const REQS = {
   dtc: {
     met: () => answers.dtc === "yes",
@@ -431,6 +497,21 @@ const REQS = {
     fixed: true,
     unmet: "Fair Pass lists applicants as between 20 and 64 years of age. If you are 13 to 19 or 65 and over, the City points you to the TTC's youth, student and seniors fares instead.",
   },
+  // The application opens before 18, and "16 to 17" cannot tell how close the birthday is.
+  cdbAge: {
+    short: "Check how close you are to turning eighteen",
+    who: ["you"],
+    met: isAdultAge,
+    fixed: () => !ageIn("16to17"),
+    unmet: () => ageIn("16to17") ? "You can start applying up to six months before your 18th birthday." : "This is for people aged 18–64.",
+  },
+  ottawaTransportBenefits: {
+    short: "Check that you do not get transportation benefits from Social Services",
+    who: ["you"],
+    met: () => false,
+    fixed: false,
+    unmet: "You must not already get transportation benefits from Social Services.",
+  },
   workingAge: { met: isAdultAge, fixed: true, unmet: "This is for people aged 18–64." },
   child: { met: isUnder18, fixed: true, unmet: "This is for children under 18." },
   under6: { met: () => ageIn("under6"), fixed: true, unmet: "This program is only for children younger than 6." },
@@ -451,6 +532,41 @@ const REQS = {
   age18plus: { met: () => ageIn("18", "19to59", "60to64", "65plus"), fixed: true, unmet: "You must be at least 18." },
   age60plus: { met: () => ageIn("60to64", "65plus"), fixed: true, unmet: "This is for people aged 60 or older." },
   age65plus: { met: isSeniorAge, fixed: true, unmet: "This is for people aged 65 or older." },
+  // ODSP and PWD take applications up to about six months before 18, and the
+  // "16 to 17" answer cannot tell how close the birthday is.
+  adultBenefitAge: {
+    short: "Check how close you are to turning eighteen",
+    who: ["you"],
+    met: () => ageIn("18", "19to59", "60to64", "65plus"),
+    fixed: () => !ageIn("16to17"),
+    unmet: () => ageIn("16to17") ? APPLY_BEFORE_18 : "You must be at least 18.",
+  },
+  // The service page sends parents with concerns to their care provider, so not
+  // picking autism is never a refusal.
+  nsPreschoolAutismRoute: {
+    short: "Have concerns? Talk to your care provider",
+    who: ["you", "professional"],
+    met: () => hasDisability("autism"),
+    fixed: false,
+    unmet: "This service is for children with autism. If you have concerns about your child's development, talk to your care provider.",
+  },
+  nsSeniorsPharmacareCoverage: {
+    short: "Check that you have no other drug coverage",
+    who: ["you"],
+    met: () => false,
+    fixed: false,
+    unmet: "You must not have prescription drug coverage under another program or plan.",
+  },
+  // Nineteen to 21 and in school still fits, and the age answer cannot tell 21 from 59.
+  onChildrensRehabAge: {
+    short: "Check the age limit for people in school",
+    who: ["you"],
+    met: () => isUnder18() || ageIn("18"),
+    fixed: () => !(ageIn("19to59") && (isStudent() || has(answers.situation, "secondary"))),
+    unmet: () => ageIn("19to59") && (isStudent() || has(answers.situation, "secondary"))
+      ? "If you are in school, you can use this service up to age 21."
+      : "This is for children and youth up to 19, or up to 21 if in school.",
+  },
   age19plus: { met: () => ageIn("19to59", "60to64", "65plus"), fixed: true, unmet: "This program starts at age 19." },
   under60: { met: () => ageIn("under6", "6to11", "12to15", "16to17", "18", "19to59"), fixed: true, unmet: "You must be under 60 to open this." },
   ab: { met: () => answers.province === "AB", fixed: true, unmet: "This is an Alberta program." },
@@ -623,7 +739,27 @@ const REQS = {
     action: { text: "Review coverage and coordination rules", url: ACHB_URL },
   },
 
-  lowIncome: { met: () => lowIncome(), fixed: () => answers.income !== "unsure", unmet: "This is for lower-income households." },
+  // We never ask household size. Published limits rise with it, and some pages give no
+  // dollar limit, so "Middle income" is a limit to check, not a refusal.
+  lowIncome: {
+    short: "Check the income limit for your family size",
+    who: ["you", "program"],
+    met: () => lowIncome(),
+    fixed: () => answers.income === "high",
+    unmet: () => answers.income === "high"
+      ? "This is for lower-income households."
+      : "Check the program's income limit. Some limits are higher for bigger families.",
+  },
+  // The B.C. credit is gone well below the "Middle income" answer, for singles and couples.
+  bcStcIncome: {
+    short: "Check your net income against the credit's limits",
+    who: ["you"],
+    met: () => lowIncome(),
+    fixed: () => ["moderate", "high"].includes(answers.income),
+    unmet: () => ["moderate", "high"].includes(answers.income)
+      ? "This credit phases out at a low income."
+      : "Check your net income. The credit gets smaller above $15,000 if you are single, or $18,000 for a couple.",
+  },
   hamiltonFareRoute: {
     short: "Check the Ontario Works, ODSP or household income route",
     who: ["you", "program"],
@@ -649,7 +785,7 @@ const REQS = {
   haltonSplitRoute: {
     short: "Check the low-income, Ontario Works or ODSP route",
     who: ["you", "program"],
-    met: () => lowIncome(),
+    met: () => lowIncome() && !inHaltonHills(),
     fixed: false,
     unmet: "Low income, Ontario Works or ODSP (the Region decides), plus ActiVan or Taxi Scrip in Halton Hills.",
   },
@@ -903,11 +1039,11 @@ const REQS = {
   // Post-secondary study is asked in the wizard; these programs exclude those students.
   noPostSecondaryStudents: { met: () => !isStudent(), fixed: true, unmet: "This program does not accept post-secondary students." },
   brantfordRecreationSubsidyRoute: {
-    short: "Check the program's income test",
+    short: "Check the child's age and the City's income chart",
     who: ["you", "program"],
-    met: () => lowIncome(),
+    met: () => lowIncome() && isUnder18(),
     fixed: false,
-    unmet: "Family gross income within the City chart, or on Ontario Works or ODSP.",
+    unmet: "For children and youth 17 and under, with income within the City chart or on Ontario Works or ODSP.",
   },
   cornwallCommunityBusPassRoute: {
     short: "Check that you get the assistance program it names",
@@ -959,9 +1095,9 @@ const REQS = {
     unmet: "Family income within the LICO table, or a Community Partner referral.",
   },
   sarniaCnibPassRoute: {
-    short: "Check the disability documents the program asks for",
-    who: ["you", "professional"],
-    met: () => answers.disabilityVerified === "yes",
+    short: "Check that you hold a CNIB card",
+    who: ["you"],
+    met: () => false,
     fixed: false,
     unmet: "You need a valid CNIB card.",
   },
@@ -994,18 +1130,18 @@ const REQS = {
     unmet: "Adult with a developmental disability confirmed by a psychologist, living in Ontario.",
   },
   onEnhancedRespiteRoute: {
-    short: "Check the disability documents the program asks for",
-    who: ["you", "professional"],
-    met: () => answers.disabilityVerified === "yes",
+    short: "Check the round-the-clock care and medical equipment rules",
+    who: ["you", "program"],
+    met: () => false,
     fixed: false,
     unmet: "Child under 18 at home, medically fragile or technology dependent, needing 24-hour care.",
   },
   onGainsRoute: {
-    short: "Check the program's income test",
+    short: "Check that you get Old Age Security and the Supplement",
     who: ["you", "program"],
-    met: () => lowIncome(),
+    met: () => false,
     fixed: false,
-    unmet: "Age 65 or older, getting Old Age Security and Guaranteed Income Supplement, with low private income.",
+    unmet: "You must get Old Age Security and the Guaranteed Income Supplement, and have low private income.",
   },
   onHealthySmilesRoute: {
     short: "Check the program's income test",
@@ -1022,11 +1158,11 @@ const REQS = {
     unmet: "People who need help with food and housing and are in financial need.",
   },
   onSeniorsDentalRoute: {
-    short: "Check the program's income test",
+    short: "Check other dental benefits and the income limit",
     who: ["you", "program"],
-    met: () => lowIncome(),
+    met: () => false,
     fixed: false,
-    unmet: "Age 65 or older, net income $25,480 or less (single) or $42,290 or less (couple), no other dental benefits.",
+    unmet: "You must have no other dental benefits except the Canadian Dental Care Plan, with income within the limit.",
   },
   onTrilliumBenefitRoute: {
     short: "Check the program's income test",
@@ -1071,11 +1207,11 @@ const REQS = {
     unmet: "People who get ODSP income support and their families.",
   },
   onOespRoute: {
-    short: "Check the program's income test",
+    short: "Check whose name is on the electricity bill, and the income levels",
     who: ["you", "program"],
-    met: () => lowIncome(),
+    met: () => false,
     fixed: false,
-    unmet: "Your household size and after-tax income must be within the OESP levels.",
+    unmet: "You must be the electricity customer, or be billed for your own meter, with income within the program levels.",
   },
   bcCsilRoute: {
     short: "Ask for a care needs assessment",
@@ -1136,18 +1272,24 @@ const REQS = {
     unmet: "You already get income or hardship assistance and meet the PPMB health and barrier tests.",
   },
   bcRentalAssistanceProgramRoute: {
-    short: "Check the income test, your dependent child and that you are not on assistance",
+    short: "Check your rent, income and dependent child, and that you are not on assistance",
     who: ["you", "program"],
-    met: () => lowIncome() && isUnder18() && !["pwd", "other"].includes(answers.bcAssistance),
+    met: () => false,
     fixed: false,
-    unmet: "Family with a dependent child; household income $60,000 or less before tax.",
+    unmet: () => ["pwd", "other"].includes(answers.bcAssistance)
+      ? "You must not be on income or disability assistance, unless it ended and you only get Medical Services Only."
+      : hasCircumstance("homeowner")
+        ? "More than 30% of your income must go to pad rental for the home you own, and you need a dependent child."
+        : "You must pay more than 30% of your income in rent, have a dependent child and have income of $60,000 or less.",
   },
   bcSaferRoute: {
-    short: "Check the program's income test",
+    short: "Check your rent and the income limit",
     who: ["you", "program"],
-    met: () => lowIncome(),
+    met: () => false,
     fixed: false,
-    unmet: "A renter aged 60 or older with income under $40,000 who pays over 30% of it on rent.",
+    unmet: () => hasCircumstance("homeowner")
+      ? "If you own a manufactured home, its pad rental counts as rent. It must be more than 30% of your income."
+      : "You must rent and pay more than 30% of your income in rent, with income under $40,000 a year.",
   },
   abBlueCrossNonGroupRoute: {
     short: "Check the program's income test",
@@ -1185,39 +1327,39 @@ const REQS = {
     unmet: "You cannot pay for basic needs and your income and assets are under the limits.",
   },
   abRentAssistanceBenefitRoute: {
-    short: "Check the program's income test",
+    short: "Check that you rent, and the local income limit",
     who: ["you", "program"],
-    met: () => lowIncome(),
+    met: () => false,
     fixed: false,
-    unmet: "Your household income must be below the local income limit.",
+    unmet: "You must be a tenant, and your income must be below the local limit for your community.",
   },
   abSeniorsBenefitRoute: {
-    short: "Check the program's income test",
+    short: "Check that you get Old Age Security, and the income test",
     who: ["you", "program"],
-    met: () => lowIncome(),
+    met: () => false,
     fixed: false,
-    unmet: "You are 65 or older, get Old Age Security and have a low enough income.",
+    unmet: "You must get the Old Age Security pension and meet the income rules.",
   },
   abSeniorsDentalOpticalRoute: {
-    short: "Check the program's income test",
+    short: "Check that you are approved for Seniors Financial Assistance",
     who: ["you", "program"],
-    met: () => lowIncome(),
+    met: () => false,
     fixed: false,
-    unmet: "You are 65 or older, approved for Seniors Financial Assistance and within the income limits.",
+    unmet: "You must be approved for Seniors Financial Assistance programs and be within the income limits.",
   },
   abSeniorsSpecialNeedsAssistanceRoute: {
-    short: "Check the program's income test",
+    short: "Check your Seniors Financial Assistance application and income",
     who: ["you", "program"],
-    met: () => lowIncome(),
+    met: () => false,
     fixed: false,
-    unmet: "You are 65 or older with income of $32,690 or less (single) or $53,800 or less (couple).",
+    unmet: "You must have sent in a Seniors Financial Assistance application and meet the income rules.",
   },
   abSharpRoute: {
-    short: "Check the program's income test",
+    short: "Check that you own your home, and the income limit",
     who: ["you", "program"],
-    met: () => lowIncome(),
+    met: () => false,
     fixed: false,
-    unmet: "You are 65 or older, own your home and have income of $75,000 or less.",
+    unmet: "You must be a registered owner of your home, with income of $75,000 or less.",
   },
   bcSubsidizedHousingRoute: {
     short: "Check the income limits and your disability pension or DTC",
@@ -1250,16 +1392,16 @@ const REQS = {
   skEmploymentIncentiveRoute: {
     short: "Check the income test, your work earnings and that you are raising a child",
     who: ["you", "program"],
-    met: () => lowIncome() && isUnder18(),
+    met: () => false,
     fixed: false,
-    unmet: "You are a working parent with at least $500 a month earned and family income under the limit.",
+    unmet: "You must earn at least $500 a month from work, be raising a child, and be under the family income limit.",
   },
   skHousingBenefitRoute: {
-    short: "Check the program's income test",
+    short: "Check that you rent, your rent share and the income limit",
     who: ["you", "program"],
-    met: () => lowIncome(),
+    met: () => false,
     fixed: false,
-    unmet: "You rent, spend 35 per cent or more of income on shelter, and are under the income limit.",
+    unmet: "You must rent, spend 35 per cent or more of income on rent and utilities, and be under the income limit.",
   },
   skSailRoute: {
     short: "Ask a health professional for a referral",
@@ -1276,11 +1418,11 @@ const REQS = {
     unmet: "You must be enrolled in SAID, Saskatchewan Income Support or the Employment Incentive, or in a listed group.",
   },
   skFamilyHealthBenefitsRoute: {
-    short: "Check the income test and that you are raising a child",
+    short: "Check the income test and that you are a working family",
     who: ["you", "program"],
-    met: () => lowIncome() && isUnder18(),
+    met: () => false,
     fixed: false,
-    unmet: "You are a low-income working family who meets the income test.",
+    unmet: "You must be a low-income working family and meet the income test.",
   },
   skSpecialSupportRoute: {
     short: "Check the program's income test",
@@ -1297,11 +1439,11 @@ const REQS = {
     unmet: "You are 65 or older and your net income is under the age credit limit.",
   },
   skSeniorsIncomePlanRoute: {
-    short: "Check the program's income test",
+    short: "Check that you get Old Age Security and the Supplement",
     who: ["you", "program"],
-    met: () => lowIncome(),
+    met: () => false,
     fixed: false,
-    unmet: "You are 65 or older, get OAS and GIS, and have income below the set level.",
+    unmet: "You must get Old Age Security and the Guaranteed Income Supplement, with income below the set level.",
   },
   skAutismIndividualizedFundingRoute: {
     short: "Check the diagnosis and that the child is under twelve",
@@ -1332,11 +1474,11 @@ const REQS = {
     unmet: "The health authority assesses your need for home care and decides your services.",
   },
   skAdaptationsForIndependenceRoute: {
-    short: "Check the disability, income and asset limits",
+    short: "Check that you own the home, and the disability, income and asset limits",
     who: ["you", "program"],
-    met: () => lowIncome() && answers.disabilityVerified === "yes",
+    met: () => false,
     fixed: false,
-    unmet: "A household member has a housing-related disability, and your income and assets are within limits.",
+    unmet: "You must own the home, with a resident who has a housing-related disability, and meet the income and asset limits.",
   },
   skEapdRoute: {
     short: "Check the disability documents the program asks for",
@@ -1346,18 +1488,18 @@ const REQS = {
     unmet: "You are at least 16 and declare a disability that needs specialized supports for work.",
   },
   skPersonalCareHomeBenefitRoute: {
-    short: "Check the program's income test",
+    short: "Check the care home and income rules",
     who: ["you", "program"],
-    met: () => lowIncome(),
+    met: () => false,
     fixed: false,
     unmet: "You are 65 or older, in a licensed personal care home, and your income is below set levels.",
   },
   skActiveFamiliesBenefitRoute: {
-    short: "Check the family income limit and the child's age",
+    short: "Check your child's activity and age, and the family income limit",
     who: ["you", "program"],
-    met: () => answers.income !== "high" && answers.income !== "unsure" && (isUnder18() || ageIn("18")),
+    met: () => false,
     fixed: false,
-    unmet: "Family adjusted income of $120,000 or less, with a child 18 or younger in an eligible activity.",
+    unmet: "Your child, 18 or younger, must have joined an eligible activity, with family income of $120,000 or less.",
   },
   skLowIncomeTaxCreditRoute: {
     short: "Check the program's income test",
@@ -1409,11 +1551,11 @@ const REQS = {
     unmet: "You must be in SIS, SEI, SAID or SES and show proof.",
   },
   saskatoonAccessibleParkingPermitSubsidyRoute: {
-    short: "Check the program's income test",
+    short: "Check your SaskAbilities placard and the income limit",
     who: ["you", "program"],
-    met: () => lowIncome(),
+    met: () => false,
     fixed: false,
-    unmet: "You need a SaskAbilities placard and household income below the LICO.",
+    unmet: "You must have a valid SaskAbilities parking placard, with household income below the Low Income Cut-Off.",
   },
   yorktonDiscountedMonthlyPassRoute: {
     short: "Check that you get the assistance program it names",
@@ -1437,11 +1579,11 @@ const REQS = {
     unmet: "You live in Manitoba and are in financial need; a disability route applies to adults 18 or older.",
   },
   mbRentAssistRoute: {
-    short: "Check the program's income test",
+    short: "Check that you rent, and the income limit",
     who: ["you", "program"],
-    met: () => lowIncome(),
+    met: () => false,
     fixed: false,
-    unmet: "Net annual income under the limit for your household size, and you rent in the private market.",
+    unmet: "You must pay rent or room and board for unsubsidized housing, with net income under your household limit.",
   },
   mbPharmacareRoute: {
     short: "Check the program's income test",
@@ -1486,25 +1628,25 @@ const REQS = {
     unmet: "The person you care for is assessed at care level 2 or higher and lives at home.",
   },
   mbChildBenefitRoute: {
-    short: "Check the income test and that you are raising a child",
+    short: "Check the income test, your child and that you do not get EIA",
     who: ["you", "program"],
-    met: () => lowIncome() && isUnder18(),
+    met: () => false,
     fixed: false,
-    unmet: "Your family income is below a set level, based on last year's income.",
+    unmet: "You must be raising a child, be under the income level, and not get EIA unless it is only health benefits.",
   },
   mb55PlusRoute: {
-    short: "Check your age and the income ranges",
+    short: "Check your age, the income ranges and that you do not get EIA",
     who: ["you", "program"],
-    met: () => lowIncome() && ageIn("60to64", "65plus"),
+    met: () => false,
     fixed: false,
-    unmet: "You are 55 or older with income within the allowable ranges.",
+    unmet: "You must be 55 or older, be within the income ranges, and not get EIA unless it is only health benefits.",
   },
   mbResidentialAdaptationsRoute: {
-    short: "Check the disability and income limits",
+    short: "Check that you own the home, and the disability and income limits",
     who: ["you", "professional"],
-    met: () => lowIncome() && answers.disabilityVerified === "yes",
+    met: () => false,
     fixed: false,
-    unmet: "A household member has a disability, and household income is within your community's limit.",
+    unmet: "You must own the home, be within the income limit, and have a household member with a disability.",
   },
   winnipegRecreationFeeAssistanceRoute: {
     short: "Check the program's income test",
@@ -1535,9 +1677,9 @@ const REQS = {
     unmet: "Your household income must be under the CMHC Program Income Limits.",
   },
   mbPrenatalBenefitRoute: {
-    short: "Check the program's income test",
+    short: "Check the pregnancy and income rules",
     who: ["you", "program"],
-    met: () => lowIncome(),
+    met: () => false,
     fixed: false,
     unmet: "You must be pregnant, live in Manitoba and have net family income under $32,000 a year.",
   },
@@ -1598,18 +1740,18 @@ const REQS = {
     unmet: "Individuals need a physical disability; some organizations may also apply.",
   },
   nbPrescriptionDrugProgramRoute: {
-    short: "Check the income or disability route",
+    short: "Check that you fit one of the listed groups",
     who: ["you", "program"],
-    met: () => lowIncome() || answers.disabilityVerified === "yes",
+    met: () => false,
     fixed: false,
-    unmet: "You qualify through a listed group, such as a Social Development card or a listed condition.",
+    unmet: "You must fit a listed group, such as having a Social Development card, or being 65 with no other drug coverage.",
   },
   nbHealthySmilesClearVisionRoute: {
-    short: "Check the program's income test",
+    short: "Check the federal dental plan, other coverage and the income limit",
     who: ["you", "program"],
-    met: () => lowIncome(),
+    met: () => false,
     fixed: false,
-    unmet: "Your family net income must be at or under the limit for your family size.",
+    unmet: "Your child must be in the Canadian Dental Care Plan, with no other coverage and income within the limit.",
   },
   nbPreschoolAutismRoute: {
     short: "Check the autism diagnosis",
@@ -1654,25 +1796,25 @@ const REQS = {
     unmet: "You are a Social Development client or dependent with the Health Card the program requires.",
   },
   nbPortableRentSupplementRoute: {
-    short: "Check the disability and income ceiling",
+    short: "Check your housing situation, the disability and the income ceiling",
     who: ["you", "professional"],
-    met: () => lowIncome() && answers.disabilityVerified === "yes",
+    met: () => false,
     fixed: false,
-    unmet: "You need a verified disability and household income under the ceiling for your area.",
+    unmet: "Your housing must meet a listed condition, you need a verified disability, and income must be under the ceiling.",
   },
   nbRentSupplementRoute: {
-    short: "Check the program's income test",
+    short: "Check your housing situation and the income ceiling",
     who: ["you", "program"],
-    met: () => lowIncome(),
+    met: () => false,
     fixed: false,
-    unmet: "Your household income must be under the ceiling for your area and bedrooms needed.",
+    unmet: "You must be in a listed housing situation, such as crowded housing, with income under the ceiling.",
   },
   nbRrapRoute: {
-    short: "Check the activity restriction and income limit",
+    short: "Check home ownership and the income limit",
     who: ["you", "professional"],
-    met: () => lowIncome() && answers.disabilityVerified === "yes",
+    met: () => false,
     fixed: false,
-    unmet: "The suite is for a person with an activity restriction, and your income is under the limit.",
+    unmet: "You own the home, the suite is for a person with an activity restriction, and income is under the limit.",
   },
   nbAmbulanceFeeExemptionRoute: {
     short: "Check that you get the assistance program it names",
@@ -2408,11 +2550,11 @@ const REQS = {
     unmet: "You must be a Social Development client or dependent with a qualifying health card.",
   },
   nbPublicHousingRoute: {
-    short: "Check the program's income test",
+    short: "Check your housing situation and the income ceiling",
     who: ["you", "program"],
-    met: () => lowIncome(),
+    met: () => false,
     fixed: false,
-    unmet: "Household income must be under the ceiling for your area and home size.",
+    unmet: "You must be in a listed housing situation, such as crowded housing, with income under the ceiling.",
   },
   nbSeniorsHomeRenovationCreditRoute: {
     short: "Check the senior and household rules",
@@ -2422,11 +2564,11 @@ const REQS = {
     unmet: "No income test: seniors and family living with them can claim at any income.",
   },
   nbChildcareAssistanceRoute: {
-    short: "Check the income limit and your child's age",
+    short: "Check your child's program, the parents' work or study, and the income limit",
     who: ["you", "program"],
-    met: () => lowIncome() && ageIn("under6", "6to11"),
+    met: () => false,
     fixed: false,
-    unmet: "Gross household income must be up to $80,000, and parents must work, study or have a referral.",
+    unmet: "Parents must work, study or have a referral, your child must be in a program, and income must be up to $80,000.",
   },
   nbHomeownerRepairRoute: {
     short: "Check the income limit and that you own your home",
@@ -2450,9 +2592,9 @@ const REQS = {
     unmet: "You meet Disability Support Program policy, including a functional and financial assessment.",
   },
   nsDirectFamilySupportChildrenRoute: {
-    short: "Check the disability documents the program asks for",
+    short: "Check the disability documents and the income guidelines",
     who: ["you", "professional"],
-    met: () => answers.disabilityVerified === "yes",
+    met: () => lowIncome() && answers.disabilityVerified === "yes",
     fixed: false,
     unmet: "Your child under 19 has a documented disability and your family net income meets guidelines.",
   },
@@ -2478,18 +2620,18 @@ const REQS = {
     unmet: "Residents with a Health Card can register; costs scale with family size and income.",
   },
   nsHarpRoute: {
-    short: "Check the program's income test",
+    short: "Check that you pay for your own heat, and the income test",
     who: ["you", "program"],
-    met: () => lowIncome(),
+    met: () => false,
     fixed: false,
-    unmet: "Low income, Income Assistance, or the Guaranteed Income Supplement or Allowance.",
+    unmet: "You must pay for your own heat, and be under the income limit or get one of the listed benefits.",
   },
   nsSeniorsCareGrantRoute: {
-    short: "Check the program's income test",
+    short: "Check whose name is on your title or lease, and the income limit",
     who: ["you", "program"],
-    met: () => lowIncome(),
+    met: () => false,
     fixed: false,
-    unmet: "Age 65 or older by 31 March 2027, with household net income of $45,100 or less.",
+    unmet: "Your name must be on the title or lease of your home, with household net income of $45,100 or less.",
   },
   nsSeniorsPropertyTaxRebateRoute: {
     short: "Check that you get the assistance program it names",
@@ -2506,11 +2648,11 @@ const REQS = {
     unmet: "Homeowner with household income under the Program Guide limits; accessible stream needs a disability.",
   },
   nsRentSupplementRoute: {
-    short: "Check the program's income test",
+    short: "Check that you rent, your rent share and the income limits",
     who: ["you", "program"],
-    met: () => lowIncome(),
+    met: () => false,
     fixed: false,
-    unmet: "Renters with gross household income below the benefit limits who spend over 40% on average rent.",
+    unmet: "You must rent an eligible unit, be under the income limits, and spend over 40% of income on average market rent.",
   },
   nsPovertyReductionCreditRoute: {
     short: "Check that you get the assistance program it names",
@@ -2555,25 +2697,25 @@ const REQS = {
     unmet: "Your household income must be below the limit for your area and bedrooms.",
   },
   nsAmbulanceFeeWaiverRoute: {
-    short: "Check the program's income test",
+    short: "Check your ambulance bill date and income",
     who: ["you", "program"],
-    met: () => lowIncome(),
+    met: () => false,
     fixed: false,
-    unmet: "You cannot pay the bill because your income is low, judged by the Low Income Measure.",
+    unmet: "You have an ambulance bill from the last 90 days and your income is too low to pay it.",
   },
   nsStudentLoanForgivenessDisabilitiesRoute: {
-    short: "Check the disability documents the program asks for",
+    short: "Check your student loan and course load",
     who: ["you", "professional"],
-    met: () => answers.disabilityVerified === "yes",
+    met: () => false,
     fixed: false,
-    unmet: "You count as a student with a disability under the student assistance rules.",
+    unmet: "You have a Nova Scotia student loan and studied at 40% to 60% of a full course load with a disability.",
   },
   bridgewaterProKidsRoute: {
-    short: "Check the program's income test",
+    short: "Check the income test and that you are raising a child",
     who: ["you", "program"],
-    met: () => lowIncome(),
+    met: () => lowIncome() && isUnder18(),
     fixed: false,
-    unmet: "Family income must be under the limit for your size; an endorsement can verify it.",
+    unmet: "Your child cannot join an activity because of cost, and family income is under the limit for your size.",
   },
   nsChildBenefitRoute: {
     short: "Check the income test and that you are raising a child",
@@ -2632,11 +2774,11 @@ const REQS = {
     unmet: "The person needs personal care and a Care Coordinator confirms eligibility.",
   },
   nsChildCareSubsidyRoute: {
-    short: "Check the income limit and your child's age",
+    short: "Check your child care setting, your child's age and the income limit",
     who: ["you", "program"],
-    met: () => lowIncome() && ageIn("under6", "6to11"),
+    met: () => false,
     fixed: false,
-    unmet: "Your assessed family income is under $70,000 and your child is 12 or younger.",
+    unmet: "Your child, 12 or younger, must be in an approved child care setting, with family income under $70,000.",
   },
   peCaregiverBenefitRoute: {
     short: "Ask Home Care for an assessment",
@@ -2674,11 +2816,11 @@ const REQS = {
     unmet: "You need an active PEI Health Card and either qualifying assistance or income within the limit for your family size.",
   },
   peHomeEnergyLowIncomeRoute: {
-    short: "Check the program's income test",
+    short: "Check that you own the home or pay its heating, and the income limit",
     who: ["you", "program"],
-    met: () => lowIncome(),
+    met: () => false,
     fixed: false,
-    unmet: "Your household income must be $35,000 or less; the form also lists two low-income benefits.",
+    unmet: "The home must be in your name, or a rental where you pay all heating, with income of $35,000 or less.",
   },
   peAccessabilitySupportsRoute: {
     short: "Check the diagnosis and that you apply before age sixty-five",
@@ -2711,7 +2853,7 @@ const REQS = {
   peGenericDrugRoute: {
     short: "Check that you have no drug insurance and are under sixty-five",
     who: ["you", "program"],
-    met: () => !isSeniorAge(),
+    met: () => false,
     fixed: false,
     unmet: "You are under 65 with no private drug insurance and a PEI Health Card.",
   },
@@ -2744,11 +2886,11 @@ const REQS = {
     unmet: "You are 60 or older (55 with a disability); income is compared with a limit for unit size.",
   },
   peChildCareSubsidyRoute: {
-    short: "Check the income test and your child's age",
+    short: "Check your child care, your child's age and the income test",
     who: ["you", "program"],
-    met: () => lowIncome() && ageIn("under6", "6to11"),
+    met: () => false,
     fixed: false,
-    unmet: "You have a child aged 12 or under and your income and needs support a subsidy.",
+    unmet: "You must need child care for a child aged 12 or under, and your needs assessment and income must support it.",
   },
   peAutismAge: {
     short: "Check preschool or school enrolment and support needs",
@@ -2836,11 +2978,11 @@ const REQS = {
     unmet: "Your family has children under eighteen and income below the program limit.",
   },
   nlPrenatalNutritionRoute: {
-    short: "Check the income test and your child's age",
+    short: "Check the pregnancy or child rule, and the income benefit",
     who: ["you", "program"],
-    met: () => lowIncome() && ageIn("under6"),
+    met: () => false,
     fixed: false,
-    unmet: "You are pregnant or have a child under five, with a low income or on Income Support.",
+    unmet: "You must be pregnant or have a child under five, and be eligible for the Child Benefit or get Income Support.",
   },
   nlFoundationPlanRoute: {
     short: "Check that you get the assistance program it names",
@@ -2885,11 +3027,11 @@ const REQS = {
     unmet: "You need home support and pass a functional and financial assessment.",
   },
   nlSpecialChildWelfareAllowanceRoute: {
-    short: "Check the disability documents the program asks for",
+    short: "Check the disability documents and the financial needs test",
     who: ["you", "professional"],
-    met: () => answers.disabilityVerified === "yes",
+    met: () => lowIncome() && answers.disabilityVerified === "yes",
     fixed: false,
-    unmet: "Your child under eighteen has a physical or intellectual disability and lives at home.",
+    unmet: "Your child has a physical or intellectual disability and lives at home, and you pass a financial needs test.",
   },
   nlDirectHomeServicesRoute: {
     short: "Ask for a developmental assessment",
@@ -2927,11 +3069,11 @@ const REQS = {
     unmet: "You are a homeowner with combined yearly income under the limit for your area.",
   },
   nlRentalHousingRoute: {
-    short: "Check the program's income test",
+    short: "Check your rent share or home, and the income levels",
     who: ["you", "program"],
-    met: () => lowIncome(),
+    met: () => false,
     fixed: false,
-    unmet: "Your household income is low and you cannot find suitable, affordable rental housing.",
+    unmet: "Check if you pay over 30 per cent of income on rent and heat, or your home is unsuitable, and the income levels.",
   },
   nlHousingBenefitRoute: {
     short: "Check the housing need test",
@@ -2941,9 +3083,10 @@ const REQS = {
     unmet: "Your household net income may be at or under the limit and you are in severe core housing need.",
   },
   nlSeniorsBenefitRoute: {
-    short: "Check the program's income test",
+    short: "Check your age at year end and the income test",
+    // The "60 to 64" answer cannot tell 64 from 60.
     who: ["you", "program"],
-    met: () => lowIncome(),
+    met: () => lowIncome() && isSeniorAge(),
     fixed: false,
     unmet: "You are 64 or older by year end and your family net income is under the limit.",
   },
@@ -2955,11 +3098,11 @@ const REQS = {
     unmet: "Your family net income is low; the credit phases out as income rises.",
   },
   nlChildCareSubsidyRoute: {
-    short: "Check the program's income test",
+    short: "Check the child care, service need and income rules",
     who: ["you", "program"],
-    met: () => lowIncome(),
+    met: () => false,
     fixed: false,
-    unmet: "Your yearly family net income is at or under the limit for your number of children.",
+    unmet: "Your child is in regulated care, you have a need such as work or study, and income is under the limit.",
   },
   nlStudentDisabilitiesRoute: {
     short: "Check the disability verification form",
@@ -2976,18 +3119,18 @@ const REQS = {
     unmet: "Need is judged by Statistics Canada's Low Income Cut Off, using family income and size.",
   },
   stJohnsAdultRecreationSubsidyRoute: {
-    short: "Check the program's income test",
+    short: "Check the adult age rule and the income test",
     who: ["you", "program"],
-    met: () => lowIncome(),
+    met: () => lowIncome() && ageIn("19to59", "60to64", "65plus"),
     fixed: false,
-    unmet: "Need is judged by Statistics Canada's Low Income Cut Off, using family income and size.",
+    unmet: "You must be over eighteen, and need is judged by Statistics Canada's Low Income Cut Off.",
   },
   stJohnsAttendantPassRoute: {
-    short: "Check the disability documents the program asks for",
+    short: "Ask a professional to confirm you need a support person",
     who: ["you", "professional"],
-    met: () => answers.disabilityVerified === "yes",
+    met: () => false,
     fixed: false,
-    unmet: "You live with a disability that needs a support person, verified by a professional.",
+    unmet: "You must need another person's support to join activities, and a professional must verify it.",
   },
   cornerBrookFreeTransitPassRoute: {
     short: "Check that you get the assistance program it names",
@@ -3226,12 +3369,12 @@ const REQS = {
     unmet: "Votre ménage a un faible revenu et respecte les règles d'un des deux volets.",
   },
   qcAdaptationVehiculeRoute: {
-    short: "Vérifiez les documents sur l’incapacité demandés",
+    short: "Vérifiez le handicap physique et la recommandation d’un ergothérapeute",
     who: ["you", "professional"],
     lang: "fr",
-    met: () => answers.disabilityVerified === "yes",
+    met: () => false,
     fixed: false,
-    unmet: "Un handicap physique vous empêche de conduire ou d'utiliser un véhicule de façon sécuritaire.",
+    unmet: "Un handicap physique doit vous empêcher d'utiliser un véhicule, et un ergothérapeute doit recommander l'adaptation.",
   },
   qcCarteAccompagnementLoisirRoute: {
     short: "Vérifiez les documents sur l’incapacité demandés",
@@ -3242,10 +3385,10 @@ const REQS = {
     unmet: "Vous êtes une personne handicapée résidant au Québec et vous avez cinq ans ou plus.",
   },
   qcAllocationLogementRoute: {
-    short: "Vérifiez le critère de revenu du programme",
+    short: "Vérifiez l’âge ou la famille, et le revenu",
     who: ["you", "program"],
     lang: "fr",
-    met: () => lowIncome(),
+    met: () => lowIncome() && (ageIn("60to64", "65plus") || (answers.forWho === "child" && isUnder18())),
     fixed: false,
     unmet: "Le programme s'adresse aux familles et aux personnes de 50 ans ou plus; Revenu Québec confirme l'admissibilité.",
   },
@@ -3322,12 +3465,12 @@ const REQS = {
     unmet: "Un organisme communautaire accrédité juge que vous êtes en situation de vulnérabilité.",
   },
   qcCarteAccompagnementAutocarRoute: {
-    short: "Vérifiez les documents sur l’incapacité demandés",
+    short: "Vérifiez que vous avez besoin d’un accompagnateur",
     who: ["you", "professional"],
     lang: "fr",
-    met: () => answers.disabilityVerified === "yes",
+    met: () => false,
     fixed: false,
-    unmet: "Vous avez 8 ans ou plus et un handicap permanent qui exige un accompagnateur en autocar.",
+    unmet: "Vous devez avoir 8 ans ou plus, un handicap permanent et besoin d'un accompagnateur pour vos trajets interurbains.",
   },
   qcAgirTotRoute: {
     short: "Vérifiez l'âge de votre enfant",
@@ -3418,11 +3561,11 @@ const REQS = {
     unmet: "Aucun test de revenu : l'âge ou un carnet de réclamation depuis 12 mois détermine l'accès.",
   },
   halifaxAffordableTransitPassRoute: {
-    short: "Check the program's income test",
+    short: "Check that you do not get Community Services assistance, and your income",
     who: ["you", "program"],
-    met: () => lowIncome(),
+    met: () => false,
     fixed: false,
-    unmet: "Household income of $59,000 or less, and not on Community Services assistance.",
+    unmet: "You must not get assistance from the Department of Community Services, with income of $59,000 or less.",
   },
   halifaxRecreationAccessRoute: {
     short: "Check the program's income test",
@@ -3675,15 +3818,15 @@ const REQS = {
     short: "Check your age and Old Age Security eligibility",
     who: ["you"],
     met: () => isAdultAge(),
-    fixed: () => isUnder18(),
-    unmet: "AISH is for adults aged 18 and older who are not eligible to receive an Old Age Security pension. If you are 65 or older, check whether you are eligible to receive an Old Age Security pension.",
+    fixed: () => isUnder18() && !ageIn("16to17"),
+    unmet: () => ageIn("16to17") ? APPLY_BEFORE_18 : "AISH is for adults aged 18 and older who are not eligible to receive an Old Age Security pension. If you are 65 or older, check whether you are eligible to receive an Old Age Security pension.",
   },
   adapAge: {
     short: "Check your age and Old Age Security eligibility",
     who: ["you"],
     met: () => isAdultAge(),
-    fixed: () => isUnder18(),
-    unmet: "ADAP is for adults aged eighteen and older who are not eligible to receive an Old Age Security pension. If you are sixty-five or older, check whether you are eligible to receive an Old Age Security pension.",
+    fixed: () => isUnder18() && !ageIn("16to17"),
+    unmet: () => ageIn("16to17") ? APPLY_BEFORE_18 : "ADAP is for adults aged eighteen and older who are not eligible to receive an Old Age Security pension. If you are sixty-five or older, check whether you are eligible to receive an Old Age Security pension.",
   },
   adapMedical: {
     short: "Check Alberta's disability review for AISH and ADAP",
@@ -3882,9 +4025,11 @@ const REQS = {
   bcBusPassStatus: {
     short: "Check the bus pass routes for disability assistance or senior status",
     who: ["you"],
-    met: () => answers.bcAssistance === "pwd" || (isSeniorAge() && lowIncome()),
+    met: () => answers.bcAssistance === "pwd",
     fixed: false,
-    unmet: "This requires B.C. disability assistance/PWD status or one of the listed low-income senior categories.",
+    unmet: () => isSeniorAge()
+      ? "You must get the Guaranteed Income Supplement (GIS), or be 65 or older and miss it only because of residency rules."
+      : "This requires B.C. disability assistance/PWD status or one of the listed low-income senior categories.",
   },
   bcPwdMedical: {
     short: "Ask about the ministry review and the health reports it needs",
@@ -4461,7 +4606,11 @@ const REQS = {
     unmet: "You must live in the Town of Okotoks or Foothills County.",
   },
   canmore: { met: () => answers.city === "Canmore", fixed: true, unmet: "This is a Town of Canmore program." },
-  lloydminster: { met: () => answers.city === "Lloydminster", fixed: true,
+  // First Nations, Métis and Inuit applicants are exempt from the residency rule. We do
+  // not ask about identity, so living elsewhere is a rule to check, never a refusal.
+  // The City drops its residency rule for First Nations, Métis and Inuit applicants. We never ask
+  // about identity, so people elsewhere in its two provinces see it as a thing to check.
+  lloydminster: { met: () => answers.city === "Lloydminster", fixed: () => !["AB", "SK"].includes(answers.province),
     short: "Check the City of Lloydminster residency rule",
     who: ["you"],
     unmet: "This is a City of Lloydminster program. The residency requirement does not apply to First Nations, Metis, and/or Inuit applicants, who must still meet the income eligibility." },
@@ -4793,30 +4942,35 @@ function valueParts(b) {
   const v = BENEFIT_VALUES[b.id];
   if (!v) return { head: b.amount, sub: "", est: false };
   if (v.excludeFromEstimate) return { head: b.amount, sub: "", est: false };
-  const m = (n) => "$" + Number(n).toLocaleString("en-CA", {
+  // Our own wording around a typed amount follows the page language. Text from the record never changes.
+  const fr = LANG === "fr";
+  const m = (n) => fr ? v2Money(n) : "$" + Number(n).toLocaleString("en-CA", {
     minimumFractionDigits: Number.isInteger(n) ? 0 : 2,
     maximumFractionDigits: 2,
   });
-  let head = "";
+  const upTo = fr ? "Jusqu’à" : "Up to", perYear = fr ? "/ an" : "/ year", perMonth = fr ? "/ mois" : "/ month";
+  let head = "", ours = true;
   if (["services", "coverage", "access", "discount"].includes(v.kind)) {
-    head = v.note || b.amount;
+    head = v.note || b.amount; ours = false;
   } else if (v.monthlyMin && v.monthlyMax && v.monthlyMin !== v.monthlyMax) {
-    head = `${m(v.monthlyMin)}–${m(v.monthlyMax)} / month`;
+    head = `${m(v.monthlyMin)}–${m(v.monthlyMax)} ${perMonth}`;
   } else if (v.annualMax) {
-    const range = v.annualMin && v.annualMin !== v.annualMax ? `${m(v.annualMin)}–${m(v.annualMax)}` : `Up to ${m(v.annualMax)}`;
-    if (v.kind === "taxCredit") head = `≈ ${range} / year`;
-    else { head = `${range} / year`; if (v.monthlyMax) head += ` (${m(v.monthlyMax)}/mo)`; }
+    const range = v.annualMin && v.annualMin !== v.annualMax ? `${m(v.annualMin)}–${m(v.annualMax)}` : `${upTo} ${m(v.annualMax)}`;
+    if (v.kind === "taxCredit") head = `≈ ${range} ${perYear}`;
+    else { head = `${range} ${perYear}`; if (v.monthlyMax) head += ` (${m(v.monthlyMax)}/${fr ? "mois" : "mo"})`; }
   } else if (v.monthlyMax) {
-    head = `Up to ${m(v.monthlyMax)} / month`;
-  } else head = v.note || b.amount;
+    head = `${upTo} ${m(v.monthlyMax)} ${perMonth}`;
+  } else { head = v.note || b.amount; ours = false; }
   if (v.year) head += ` · ${v.year}`;
 
   const subs = [];
   if (v.kind === "taxCredit" && v.note) subs.push(v.note);
   if (v.aside) subs.push(v.aside);
-  if (v.lifetimeMax) subs.push(`up to ${m(v.lifetimeMax)} lifetime`);
+  // In French this line is ours, so it stays apart from the record's own words.
+  const life = fr && v.lifetimeMax ? `jusqu’à ${m(v.lifetimeMax)} à vie` : "";
+  if (v.lifetimeMax && !fr) subs.push(`up to ${m(v.lifetimeMax)} lifetime`);
   const cash = ["cash", "taxCredit", "grant"].includes(v.kind);
-  return { head, sub: subs.join(" · "), est: cash };
+  return { head, sub: subs.join(" · "), est: cash, life, ours: fr && ours };
 }
 
 // "What you get" for services and coverage, "How much" for money.
@@ -4834,21 +4988,24 @@ function saysMaximum(b, head) {
   return !!(v.annualMax || v.monthlyMax);
 }
 function cardValue(b) {
-  const { head, sub, est } = valueParts(b);
+  const { head, sub, est, life, ours } = valueParts(b);
   const label = valueLabelKey(b), service = label === "g2.whatYouGet";
   const capital = (text) => text.charAt(0).toLocaleUpperCase(recLang(b)) + text.slice(1);
   const divider = head.indexOf(" — ");
   const value = divider < 0 ? head : head.slice(0, divider);
   const note = divider < 0 ? "" : capital(head.slice(divider + 3));
   const currency = /^(?:(?:≈\s*)?(?:(?:Living allowance )?Up to |Maximum )?\$\d+(?:,\d{3})*(?:\.\d+)?(?:(?:–| to | or )\$\d+(?:,\d{3})*(?:\.\d+)?)?|\d[\d   ,]*\s\$)(?=\s|[/,;.)]|$)/i;
-  const amount = service ? "" : (value.match(currency)?.[0] || "");
-  const period = amount && value.slice(amount.length).trim().replace(/^\/\s*(year|month|mo)\b/, (_, unit) => t(`g2.per.${unit === "mo" ? "month" : unit}`));
+  const frenchMoney = /^(?:≈\s)?(?:Jusqu’à\s)?\d[\d\s,]*\$(?:–\d[\d\s,]*\$)?/;
+  const amount = service ? "" : (value.match(ours ? frenchMoney : currency)?.[0] || "");
+  const period = amount && value.slice(amount.length).trim().replace(/^\/\s*(year|month|mois|mo|an)\b/, (_, unit) => t(`g2.per.${unit[0] === "m" ? "month" : "year"}`));
+  const A = recAttr(b), own = ours ? "" : A;
+  const under = ours ? [[period, own], [sub, A]] : [[[period, sub].filter(Boolean).join(" · "), A]];
   return `<span class="value-label">${t(label)}</span>
-    <span class="amount${amount ? " amount-money" : ""}"><span${recAttr(b)}>${reqEscape(capital(amount || value))}</span>${est && saysMaximum(b, head) ? `<span class="amount-tag">${icon("info")}${t("g2.publishedMax")}</span>` : ""}</span>
-    ${[[period, sub].filter(Boolean).join(" · "), note].filter(Boolean).map(line => `<span class="amount-sub"${recAttr(b)}>${reqEscape(line)}</span>`).join("")}`;
+    <span class="amount${amount ? " amount-money" : ""}"><span${own}>${reqEscape(capital(amount || value))}</span>${est && saysMaximum(b, head) ? `<span class="amount-tag">${icon("info")}${t("g2.publishedMax")}</span>` : ""}</span>
+    ${[...under, [note, A], [life, ""]].filter(([line]) => line).map(([line, lang]) => `<span class="amount-sub"${lang}>${reqEscape(line)}</span>`).join("")}`;
 }
 
-const money = (n) => "$" + Math.round(n).toLocaleString("en-CA");
+const money = (n) => LANG === "fr" ? v2Money(Math.round(n)) : "$" + Math.round(n).toLocaleString("en-CA");
 
 function difficultyInfo(d) {
   d = d || 3;
@@ -5475,7 +5632,9 @@ const stateChanges = new AbilityFinderState.StateChangeEmitter();
 
 function persistentState() {
   return AbilityFinderState.buildPersistedState({
-    answers, confirmedFacts, view, stepIndex, detailId,
+    // A half-made edit is never saved: what is stored stays as it was until Done.
+    answers: editBefore ? editBefore.answers : answers,
+    confirmedFacts: editBefore ? editBefore.confirmedFacts : confirmedFacts, view, stepIndex, detailId,
     topicId, topicTicks, detailFrom, progress, progressDates, progressLog, renewals, appsOnlyNext, groupMode,
     browseQuery, browseTheme, browseLevel, browseDis, browseNeed, a11y, lang: LANG,
     helpTopic, helpReturnStep, programChanges,
@@ -5484,13 +5643,13 @@ function persistentState() {
   });
 }
 
-async function saveState(importing = false) {
-  const saved = await AbilityFinderDB.saveState(persistentState());
-  if (!saved && importing && AbilityFinderDB.lastWriteConflict) window.alert(t("backup.conflict"));
-  // Another tab saved a newer full snapshot. Never overwrite it with stale
-  // answers: reload that authoritative record instead.
-  if (!saved && AbilityFinderDB.lastWriteConflict) window.location.reload();
-  else storageNotice(!saved);
+// Another tab saved a newer full snapshot. Never overwrite it with stale answers: this
+// tab stops saving and says so, until the person reloads to get the newer record.
+let saveConflict = false;
+async function saveState() {
+  const saved = !saveConflict && await AbilityFinderDB.saveState(persistentState());
+  if (!saved && AbilityFinderDB.lastWriteConflict) saveConflict = true;
+  storageNotice(!saved);
   return saved;
 }
 
@@ -5499,13 +5658,24 @@ let storageBlocked = false;
 function storageNotice(blocked = storageBlocked) {
   storageBlocked = blocked;
   let note = document.getElementById("storageNote");
-  if (!blocked) { note?.remove(); return; }
+  if (!blocked && !saveConflict) { note?.remove(); return; }
+  if (note && saveConflict && !note.querySelector("button")) { note.remove(); note = null; }
   if (!note) {
-    note = document.createElement("p");
-    note.id = "storageNote"; note.className = "storage-note"; note.setAttribute("role", "status");
+    note = document.createElement("div");
+    note.id = "storageNote"; note.className = `storage-note${saveConflict ? " save-conflict" : ""}`;
+    note.setAttribute("role", saveConflict ? "alert" : "status");
+    note.append(document.createElement("p"));
+    if (saveConflict) {
+      const reload = document.createElement("button");
+      reload.type = "button"; reload.className = "btn btn-primary";
+      reload.addEventListener("click", () => window.location.reload());
+      note.append(reload);
+    }
     document.getElementById("app")?.before(note);
   }
-  if (note.textContent !== t("storage.blocked")) note.textContent = t("storage.blocked");
+  const say = (el, text) => { if (el && el.textContent !== text) el.textContent = text; };
+  say(note.querySelector("p"), t(saveConflict ? "storage.conflict" : "storage.blocked"));
+  say(note.querySelector("button"), t("storage.reload"));
 }
 
 function notifyStateChange(reason) {
@@ -5555,6 +5725,7 @@ function restoreSnapshot(saved) {
 }
 
 function applyRestored(restored) {
+  endEdit();
   programChanges = restored.programChanges;
   answers = restored.answers;
   // v43 returns to the smaller tap-to-select age ranges. v42 also persisted the
@@ -5742,7 +5913,8 @@ function attrEscape(value) {
   }[c]));
 }
 function splitSentences(text) {
-  const m = text.replace(/\s+/g, " ").trim().match(/[^.!?]+[.!?]*/g);
+  // A stop ends a sentence only before a space, so "$204.20" is read as one amount.
+  const m = text.replace(/\s+/g, " ").trim().match(/.+?(?:[.!?]+["”’»)]*(?=\s|$)|$)/g);
   return m ? m.map((s) => s.trim()).filter(Boolean) : [text.trim()];
 }
 function buildTtsUnits() {
@@ -6017,14 +6189,14 @@ function setState(nextView, opts = {}, push = true) {
   pendingGuideSection = nextView === "detail" ? opts.section : null;
   if (nextView !== "results") clearScenario();
   if (nextView !== "wizard" && nextView !== "help") lifeEventNote = null;
-  if (!editingReturn || !["wizard", "help"].includes(nextView)) editBefore = null;
+  if (!editingReturn || !["wizard", "help"].includes(nextView)) dropDraft();
   view = nextView;
   if ("stepIndex" in opts) stepIndex = opts.stepIndex;
   if ("detailId" in opts) detailId = opts.detailId;
   if ("topicId" in opts) topicId = opts.topicId;
   const snap = { view, stepIndex, detailId, topicId };
   if (push) snap.inApp = true; // the page before this one is ours, so Back can go there
-  if (editingReturn && view === "wizard") snap.editing = true;
+  if (editingReturn) snap.editing = true;
   if (opts.fromStep != null) snap.fromStep = opts.fromStep;
   if (push && opts.homeFrom) snap.homeFrom = opts.homeFrom;
   if (push && nextView === "topic" && pendingTopicSection) snap.section = pendingTopicSection;
@@ -6039,6 +6211,8 @@ window.addEventListener("popstate", (e) => {
   pendingGuideSection = null;
   clearScenario();
   const s = e.state;
+  const editing = !!s?.editing && ["wizard", "help"].includes(s.view);
+  if (!editing) dropDraft(); // Back out of an edit is the same as Cancel
   if (s) {
     view = s.view;
     stepIndex = s.stepIndex ?? stepIndex;
@@ -6051,7 +6225,7 @@ window.addEventListener("popstate", (e) => {
     view = "landing";
   }
   // Forward into a question opened from the results: it is still an edit, with Cancel and Done.
-  editingReturn = !!s?.editing && view === "wizard";
+  editingReturn = editing;
   // Cancel still means the answers from before the edit began, even after Back and Forward.
   if (editingReturn) editBefore ||= { answers: cloneAnswers(), confirmedFacts };
   landingFocus = view === "landing" ? s?.from || null : null;
@@ -6139,6 +6313,7 @@ function render() {
     setState("topic", { topicId: "appeals", detailId: null }, false);
     return;
   }
+  const extraPacks = missingPacks(extraPacksForView()).filter(p => !packsSetAside.has(p));
   const needsLetter = view === "letter" && typeof AbilityFinderLetter === "undefined";
   const needsTribunal = view === "tribunal" && typeof AbilityFinderTribunal === "undefined";
   const required = packsForView();
@@ -6149,10 +6324,10 @@ function render() {
   const needsHelping = needsHelpingForView();
   const needsSitePages = needsSitePagesForView();
   const topicModule = ensureTopicModule();
-  if (needsLetter || needsTribunal || needsTopics || needsAppeals || needsPayments || needsMoving || needsHelping || needsSitePages || topicModule || DATA_PACKS && typeof AF_LOADED_PACKS !== "undefined" && required.some(p => COVERED_PROVINCES.includes(p) && !AF_LOADED_PACKS.has(p))) {
+  if (needsLetter || needsTribunal || needsTopics || needsAppeals || needsPayments || needsMoving || needsHelping || needsSitePages || topicModule || extraPacks.length || DATA_PACKS && typeof AF_LOADED_PACKS !== "undefined" && required.some(p => COVERED_PROVINCES.includes(p) && !AF_LOADED_PACKS.has(p))) {
     // Keep the current page visible while its successor downloads. A newer
     // navigation wins over an older in-flight render (including Back/Forward).
-    void Promise.all([needsTopics ? ensureTopics() : null, needsAppeals ? ensureAppeals() : null, needsPayments ? ensurePayments() : null, needsMoving ? ensureMoving() : null, needsHelping ? ensureHelping() : null, needsSitePages ? ensureSitePages() : null, topicModule, needsLetter ? ensureLetter() : null, needsTribunal ? ensureTribunal() : null, ensurePacks(required)]).then(() => {
+    void Promise.all([needsTopics ? ensureTopics() : null, needsAppeals ? ensureAppeals() : null, needsPayments ? ensurePayments() : null, needsMoving ? ensureMoving() : null, needsHelping ? ensureHelping() : null, needsSitePages ? ensureSitePages() : null, topicModule, needsLetter ? ensureLetter() : null, needsTribunal ? ensureTribunal() : null, ensurePacks(required), settleExtraPacks(extraPacks)]).then(() => {
       if (revision === packRenderRevision) render();
     }).catch(error => {
       if (revision !== packRenderRevision) return;
@@ -6163,7 +6338,7 @@ function render() {
       announcePage();
       document.getElementById("reRetry")?.addEventListener("click", () => render());
       document.getElementById("reReset")?.addEventListener("click", () => {
-        answers = BLANK(); confirmedFacts = {}; progress = {}; progressDates = {}; progressLog = {}; renewals = {}; topicTicks = []; clearLetterDraft(); clearAskWhyForm(); clearProgramSearch(); stepIndex = 0; detailId = null;
+        endEdit(); answers = BLANK(); confirmedFacts = {}; progress = {}; progressDates = {}; progressLog = {}; renewals = {}; topicTicks = []; clearLetterDraft(); clearAskWhyForm(); clearProgramSearch(); stepIndex = 0; detailId = null;
         setState("landing");
       });
     });
@@ -6304,12 +6479,19 @@ function render() {
   const reReset = document.getElementById("reReset");
   if (reReset)
     reReset.addEventListener("click", () => {
-      answers = BLANK(); confirmedFacts = {}; progress = {}; progressDates = {}; progressLog = {}; renewals = {}; topicTicks = []; clearLetterDraft(); clearAskWhyForm(); clearProgramSearch(); stepIndex = 0; detailId = null;
+      endEdit(); answers = BLANK(); confirmedFacts = {}; progress = {}; progressDates = {}; progressLog = {}; renewals = {}; topicTicks = []; clearLetterDraft(); clearAskWhyForm(); clearProgramSearch(); stepIndex = 0; detailId = null;
       setState("landing");
     });
   // Content CTAs can appear on results and information pages as well as the
   // landing page. Wire them after every render so none become inert links.
   wireNavigation(app);
+  const packRetry = app.querySelector("[data-pack-retry]");
+  packRetry?.addEventListener("click", retryPacks);
+  if (packRetryFocus && samePage) {
+    appsAnnounce(t(packRetry ? "packs.failed" : "packs.loaded"));
+    if (packRetry) packRetry.focus({ preventScroll: true }); else focusPageHeading();
+  }
+  packRetryFocus = false;
   // Re-run after the scroll settles: "is it on screen already?" is meaningless
   // if we ask before scrollTo has moved us.
   wireReveals();
@@ -7757,10 +7939,10 @@ function startFromLifeEvent(startingPoint) {
   const hasWork = JSON.stringify(answers) !== JSON.stringify(BLANK()) || Object.keys(progress).length > 0 || topicTicks.length > 0;
   if ((hasWork || hasLetterDraft() || hasAskWhyForm()) && !window.confirm(t("brand.confirmStartOver"))) return;
   // Preseeds are applied by the same validated selection helper the wizard's own taps use.
+  endEdit();
   answers = BLANK();
   confirmedFacts = {};
   progress = {}; progressDates = {}; progressLog = {}; renewals = {}; topicTicks = []; clearLetterDraft(); clearAskWhyForm(); clearProgramSearch();
-  editingReturn = false;
   selections.forEach(([key, value]) => {
     const step = STEPS.find((candidate) => candidate.key === key);
     if (!step) return;
@@ -7832,13 +8014,13 @@ function wireLanding() {
           body: JSON.stringify({ kind, email, message }),
           signal: controller.signal,
         });
-        if (!res.ok) { let m = t("fb.failGeneric"); try { m = (await res.json()).error || m; } catch (e) {} throw new Error(m); }
+        if (!res.ok) { let code; try { code = (await res.json()).code; } catch (e) {} throw new Error(serverErrorText("fb", code)); }
         status.classList.remove("err");
         status.innerHTML = `${icon("check")} ${t("fb.sent")}`;
         document.getElementById("fb-msg").value = ""; // clear only on success
       } catch (err) {
         status.classList.add("err");
-        const msg = err.name === "AbortError" ? t("fb.timeout") : err.message;
+        const msg = err.name === "AbortError" ? t("fb.timeout") : err instanceof TypeError ? serverErrorText("fb") : err.message;
         status.textContent = `${msg} ${t("fb.orMailApp")}`; // message text preserved for retry
       } finally {
         clearTimeout(timer);
@@ -8265,7 +8447,7 @@ function renderProfessionals() {
     ${block(t("pro.use.h"), infoList(["pro.use.1", "pro.use.2", "pro.use.3", "pro.use.4"]))}
     ${block(t("pro.not.h"), `<p>${t("pro.not.p")} <button class="linklike" type="button" data-prof-nav="browse">${t("trust.official")}</button></p>`)}
     ${block(t("pro.link.h"), `<p>${t("pro.link.p")}</p><p class="stable-links"><a href="https://abilityfinder.ca/">abilityfinder.ca</a><span>abilityfinder.ca/guides/&lt;program&gt;.html</span></p>`)}
-    ${block("Embed AbilityFinder on your site", `<p>Add the private, one-question AbilityFinder card to your organization’s website.</p><div class="embed-snippet"><code id="embedSnippet" tabindex="0">&lt;iframe src=&quot;https://abilityfinder.ca/embed&quot; title=&quot;AbilityFinder benefit check&quot; width=&quot;100%&quot; height=&quot;420&quot; style=&quot;border:0&quot; loading=&quot;lazy&quot;&gt;&lt;/iframe&gt;</code><button class="btn btn-secondary" id="copyEmbedSnippet" type="button">Copy snippet</button></div>`)}
+    ${block("Embed AbilityFinder on your site", `<p>Add the AbilityFinder card to your organization’s website.</p><div class="embed-snippet"><code id="embedSnippet" tabindex="0">&lt;iframe src=&quot;https://abilityfinder.ca/embed&quot; title=&quot;AbilityFinder benefit check&quot; width=&quot;100%&quot; height=&quot;360&quot; style=&quot;border:0&quot; loading=&quot;lazy&quot;&gt;&lt;/iframe&gt;</code><button class="btn btn-secondary" id="copyEmbedSnippet" type="button">Copy snippet</button></div>`)}
     ${block(t("pro.share.h"), `<p>${t("pro.share.p")}</p><p><a class="btn btn-primary cred-cta" href="${LANG === "fr" ? "/fr/partager" : "/share"}">${t("pro.share.button")} ${icon("arrowRight")}</a></p>`)}
     ${block(t("pro.partner.h"), `<p>${t("pro.partner.p")}</p><p><button class="btn btn-primary cred-cta" type="button" data-prof-nav="partner">${t("pro.partner.button")} ${icon("arrowRight")}</button></p>`)}
     ${block(t("pro.dtc.h"), `<p>${t("pro.dtc.p")}</p><p><button class="btn btn-primary cred-cta" type="button" data-prof-nav="dtc-prep">${t("pro.dtc.button")} ${icon("arrowRight")}</button></p>`)}
@@ -8448,61 +8630,111 @@ function renderDtcPrep() {
   if (!dtc) return `<div class="card">DTC catalog entry not found.</div>`;
   const formUrl = resolveUrl(dtc.applyUrl);
   const sourceUrl = resolveUrl(dtc.source);
-  const check = (key) => `<li><span class="dtc-prep-box" aria-hidden="true"></span><span>${t(key)}</span></li>`;
-  const lines = (key) => `<div class="dtc-prep-prompt"><p>${t(key)}</p><span></span><span></span></div>`;
+  const sheet = getDtcSheet(), kit = AbilityFinderTopicIndex.ui;
+  const check = (key) => `<li><label><input type="checkbox" data-dtc-tick="${key}"${sheet.ticks.includes(key) ? " checked" : ""}><span>${t(`dtcPrep.before.${key}`)}</span></label></li>`;
+  const note = (key) => `<div class="dtc-prep-prompt"><label for="dtc-note-${key}">${t(`dtcPrep.notes.${key}`)}</label>
+      <textarea id="dtc-note-${key}" data-dtc-note="${key}" rows="3" maxlength="5000" autocomplete="off"${exampleAttr(`dtcPrep.example.${key}`)}>${reqEscape(sheet.notes[key] || "")}</textarea>
+      <p class="dtc-note-print" aria-hidden="true"></p></div>`;
+  const official = (href, title) => kit.action({ href, title, attrs: 'target="_blank" rel="noopener noreferrer" data-ext' });
   return `<article class="dtc-prep" id="dtcPrepSheet">
+    <button class="back-link" type="button" data-dtc-prep-back>${icon("arrowLeft")} ${t("dtcPrep.back")}</button>
     <header class="dtc-prep-head">
-      <div>
-        <p class="section-label">${t("dtcPrep.kicker")}</p>
-        <h1>${t("dtcPrep.title")}</h1>
-        <p class="dtc-prep-lede">${t("dtcPrep.lede")}</p>
-        <p class="dtc-prep-bring">${icon("check")}<strong>${t("dtcPrep.bring")}</strong></p>
-      </div>
-      <div class="dtc-prep-actions">
-        <button class="tool-btn" type="button" data-dtc-prep-print>${icon("print")}${t("dtcPrep.print")}</button>
-        <button class="back-link" type="button" data-dtc-prep-back>${icon("arrowLeft")}${t("dtcPrep.back")}</button>
-      </div>
+      <div><h1>${t("dtcPrep.title")}</h1>
+        <p class="dtc-prep-lede">${t("dtcPrep.lede")}</p></div>
+      <button class="btn btn-primary" type="button" data-dtc-prep-print>${icon("print")} ${t("dtcPrep.print")}</button>
     </header>
-
-    <section class="dtc-prep-section">
-      <h2>${icon("check")}${t("dtcPrep.before.h")}</h2>
-      <ul class="dtc-prep-checklist">
-        ${check("dtcPrep.before.sin")}
-        ${check("dtcPrep.before.practitioner")}
-        ${check("dtcPrep.before.examples")}
-        ${check("dtcPrep.before.route")}
-      </ul>
-    </section>
-
-    <section class="dtc-prep-section dtc-prep-notes">
-      <h2>${icon("info")}${t("dtcPrep.notes.h")}</h2>
-      <p class="dtc-prep-note-label">${t("dtcPrep.notes.label")}</p>
-      ${lines("dtcPrep.notes.1")}
-      ${lines("dtcPrep.notes.2")}
-      ${lines("dtcPrep.notes.3")}
-    </section>
-
-    <section class="dtc-prep-section">
-      <h2>${icon("compass")}${t("dtcPrep.practitioner.h")}</h2>
-      <ul class="dtc-prep-facts">
-        <li>${t("dtcPrep.practitioner.partB")}</li>
-        <li>${t("dtcPrep.practitioner.digital")}</li>
-      </ul>
-      ${AbilityFinderTopicIndex.ui.actions([AbilityFinderTopicIndex.ui.action({ href: sourceUrl, title: t("dtcPrep.practitioner.list"), attrs: 'target="_blank" rel="noopener noreferrer" data-ext' })])}
-    </section>
-
-    <section class="dtc-prep-section dtc-prep-sources">
-      <h2>${icon("link")}${t("dtcPrep.sources.h")}</h2>
-      <p><strong>${t("dtcPrep.sources.form")}</strong><br><a href="${formUrl}" target="_blank" rel="noopener noreferrer" data-ext>${formUrl}</a></p>
-      <p><strong>${t("dtcPrep.sources.dtc")}</strong><br><a href="${sourceUrl}" target="_blank" rel="noopener noreferrer" data-ext>${sourceUrl}</a></p>
-    </section>
+    <div class="dtc-prep-grid">
+      <div class="dtc-prep-main">
+        <section class="dtc-prep-section" aria-labelledby="dtc-before">
+          <div class="dtc-prep-row"><h2 id="dtc-before">${t("dtcPrep.before.h")}</h2><p class="dtc-prep-count" role="status" id="dtcPrepCount">${dtcSheetCount()}</p></div>
+          <ul class="dtc-prep-checklist" role="list">${DTC_TICKS.map(check).join("")}</ul>
+          ${kit.actions([kit.action({ href: `/guides/find-practitioner${LANG === "fr" ? "?lang=fr" : ""}`, title: t("dtcPrep.find"), icon: "person", attrs: "data-dtc-find" })])}
+        </section>
+        <section class="dtc-prep-section" aria-labelledby="dtc-notes">
+          <h2 id="dtc-notes">${t("dtcPrep.notes.h")}</h2>
+          <p class="dtc-prep-note-label">${t("dtcPrep.notes.label")}</p>
+          ${["1", "2", "3"].map(note).join("")}
+          <div class="dtc-prep-private"><p>${t("letter.privacy")}</p>
+            <button type="button" class="tool-btn" data-dtc-clear${hasDtcSheet() ? "" : " hidden"}>${t("dtcPrep.clear")}</button></div>
+          <p class="sr-only" role="status" id="dtcPrepStatus"></p>
+        </section>
+      </div>
+      <aside class="dtc-prep-side" aria-labelledby="dtc-theirs">
+        <section class="dtc-prep-section">
+          <h2 id="dtc-theirs">${t("dtcPrep.practitioner.h")}</h2>
+          <p>${t("dtcPrep.practitioner.partB")}</p>
+          <dl><div><dt>${t("dtcPrep.digital.h")}</dt><dd>${t("dtcPrep.digital.p")}</dd></div>
+            <div><dt>${t("dtcPrep.paper.h")}</dt><dd>${t("dtcPrep.paper.p")}</dd></div></dl>
+          <p class="dtc-prep-warn">${icon("info")}<span>${t("dtcPrep.noUpload")}</span></p>
+        </section>
+        <section class="dtc-prep-section dtc-prep-sources">
+          <h2>${t("dtcPrep.sources.h")}</h2>
+          ${kit.actions([official(formUrl, t("dtcPrep.sources.form")), official(sourceUrl, t("dtcPrep.practitioner.list"))])}
+        </section>
+      </aside>
+    </div>
     <footer>${t("dtcPrep.footer")}</footer>
   </article>`;
 }
 
+// What someone ticks and types on the sheet stays in this tab, like a letter draft.
+const DTC_TICKS = ["sin", "practitioner", "examples", "route"], dtcSheetKey = "af-dtc-sheet";
+let dtcSheet = null;
+function getDtcSheet() {
+  if (!dtcSheet) {
+    let raw;
+    try { raw = JSON.parse(sessionStorage.getItem(dtcSheetKey)); } catch { /* memory only */ }
+    dtcSheet = { ticks: DTC_TICKS.filter(k => Array.isArray(raw?.ticks) && raw.ticks.includes(k)), notes: {} };
+    for (const k of ["1", "2", "3"]) if (typeof raw?.notes?.[k] === "string") dtcSheet.notes[k] = raw.notes[k].slice(0, 5000);
+  }
+  return dtcSheet;
+}
+function hasDtcSheet() {
+  const sheet = getDtcSheet();
+  return sheet.ticks.length > 0 || Object.values(sheet.notes).some(text => text.trim());
+}
+function clearDtcSheet() {
+  dtcSheet = null;
+  try { sessionStorage.removeItem(dtcSheetKey); } catch { /* memory only */ }
+}
+const dtcSheetCount = () => t("dtcPrep.count").replace("{n}", getDtcSheet().ticks.length).replace("{total}", DTC_TICKS.length);
+
 function wireDtcPrep() {
-  document.querySelector("[data-dtc-prep-print]")?.addEventListener("click", () => window.print());
-  document.querySelector("[data-dtc-prep-back]")?.addEventListener("click", () => setState(dtcPrepFrom, dtcPrepFrom === "detail" ? { detailId: "dtc" } : {}));
+  const root = document.getElementById("dtcPrepSheet");
+  if (!root) return;
+  const clear = root.querySelector("[data-dtc-clear]");
+  const notes = [...root.querySelectorAll("[data-dtc-note]")];
+  // A text box cuts long notes off on paper, so print a plain copy of them.
+  const mirror = input => { input.nextElementSibling.textContent = input.value; };
+  const save = () => {
+    try { sessionStorage.setItem(dtcSheetKey, JSON.stringify(getDtcSheet())); } catch { /* memory only */ }
+    clear.hidden = !hasDtcSheet();
+  };
+  notes.forEach(input => {
+    mirror(input);
+    input.addEventListener("input", () => { getDtcSheet().notes[input.dataset.dtcNote] = input.value; mirror(input); save(); });
+  });
+  root.querySelectorAll("[data-dtc-tick]").forEach(box => box.addEventListener("change", () => {
+    const sheet = getDtcSheet();
+    sheet.ticks = DTC_TICKS.filter(k => k === box.dataset.dtcTick ? box.checked : sheet.ticks.includes(k));
+    root.querySelector("#dtcPrepCount").textContent = dtcSheetCount();
+    save();
+  }));
+  clear.addEventListener("click", () => {
+    if (!window.confirm(t("dtcPrep.clearConfirm"))) return;
+    clearDtcSheet();
+    render();
+    document.getElementById("dtc-note-1")?.focus();
+    const status = document.getElementById("dtcPrepStatus");
+    if (status) status.textContent = t("dtcPrep.cleared");
+  });
+  root.querySelector("[data-dtc-find]").addEventListener("click", event => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.button) return;
+    event.preventDefault();
+    navigateTopic("find-practitioner");
+  });
+  root.querySelector("[data-dtc-prep-print]").addEventListener("click", () => window.print());
+  root.querySelector("[data-dtc-prep-back]").addEventListener("click", () => setState(dtcPrepFrom, dtcPrepFrom === "detail" ? { detailId: "dtc" } : {}));
 }
 
 function wirePartnerOverview() {
@@ -9095,8 +9327,9 @@ function hasLetterDraft() {
   if (letterDraft) return Object.values(letterDraft.fields).some(Boolean);
   try { return !!sessionStorage.getItem(letterStorageKey); } catch { return false; }
 }
-const hasAskWhyForm = () => typeof AbilityFinderReasons !== "undefined" && AbilityFinderReasons.hasForm();
+const hasAskWhyForm = () => hasDtcSheet() || (typeof AbilityFinderReasons !== "undefined" && AbilityFinderReasons.hasForm());
 function clearAskWhyForm() {
+  clearDtcSheet();
   if (typeof AbilityFinderReasons !== "undefined") AbilityFinderReasons.clearForm();
 }
 function clearLetterDraft() {
@@ -9587,15 +9820,22 @@ function wireBackup() {
     try {
       const text = await file.text();
       if (!current()) return;
-      const { made, data } = await api.open(text, password.value);
+      const opened = await api.open(text, password.value);
       if (!current()) return;
-      const restored = restoreSnapshot(data);
+      const { made } = opened;
+      const restored = restoreSnapshot(opened.data);
+      // Repeated choices, or "none" beside a real one, are put right here and said in the preview.
+      const exclusive = Object.fromEntries(STEPS.filter((step) => step.type === "multi").map((step) => [step.key, [step.exclusive || []].flat()]));
+      restored.answers = api.tidyAnswers(restored.answers, exclusive).answers;
+      const tidy = api.tidyAnswers(opened.data.answers, exclusive);
+      const data = { ...opened.data, answers: tidy.answers };
       // Match applyRestored and the write allowlist, not just the read allowlist.
       restored.answers.ageGroup = ageGroupForBand(restored.answers.ageBand);
       const saved = AbilityFinderState.buildPersistedState({ ...restored, validSelections: PERSISTENCE_SELECTIONS });
       const info = api.summary(api.build(saved), data, PERSISTENCE_SELECTIONS.benefitIds);
       const lines = [b("made").replace("{date}", appsDay(made)), b("programs").replace("{n}", info.programs),
         b(info.answers ? "answers" : "noAnswers"), b("dates").replace("{n}", info.dates)];
+      if (tidy.changed) lines.push(b("tidied"));
       if (info.dropped > 0) lines.push(b("dropped").replace("{n}", info.dropped));
       if (info.losses.length) lines.push(b("partial"), ...info.losses.map(key => b(`loss.${key}`)));
       el("counts").replaceChildren(...lines.map(line => {
@@ -9648,7 +9888,7 @@ function wireBackup() {
       applyRestored(next);
       view = ids.length ? "applications" : "landing";
       resetAskConversation(true);
-      saved = await saveState(true);
+      saved = await saveState();
     } catch {
       try {
         if (previous) applyRestored(previous);
@@ -9663,7 +9903,14 @@ function wireBackup() {
     } finally {
       root.inert = false;
     }
-    if (!saved && AbilityFinderDB.lastWriteConflict) return;
+    if (!saved && saveConflict) {
+      // Another tab saved first. This file is not opened over it, here or there.
+      applyRestored(previous);
+      view = "backup";
+      discard();
+      error("openError", "conflict");
+      return;
+    }
     AbilityFinderDisplay.prefs.set("theme", next.theme);
     AbilityFinderDisplay.prefs.set("fontScale", a11y.fontScale);
     applyStaticI18n();
@@ -9682,7 +9929,57 @@ function wireBackup() {
   };
 }
 
+/* A page left open past midnight. Next steps, waits and renewals count from today, so they
+   are worked out again when the local date changes, or when the tab is shown again. */
+let appsShownDay = null;   // the day the whole page was drawn
+let appsPatchedDay = null; // the day its words were last updated around a control in use
+let appsDayTimer = 0;
+// Someone is on a control here, or a field holds a date that is not saved yet.
+function appsFieldOpen() {
+  const root = document.querySelector("#appsRoot, .phone-sheet"), at = document.activeElement;
+  if (!root) return false;
+  if (root.contains(at) && !at.matches("h1")) return true;
+  return [...root.querySelectorAll("input")].some((input) => input.validity?.badInput || input.getAttribute("aria-invalid") === "true"
+    || input.matches("[data-track-date]") && input.value !== (progressDates[input.dataset.trackDate] || ""));
+}
+function refreshAppsDay() {
+  const today = isoToday();
+  if (!["applications", "summary"].includes(view) || !appsShownDay || appsShownDay === today) return;
+  const root = document.querySelector("#appsRoot, .phone-sheet");
+  if (!root) return;
+  if (!appsFieldOpen()) {
+    const heading = root.contains(document.activeElement);
+    const open = [...root.querySelectorAll(".apps-history[open]")].map((d) => d.closest("[data-app]").dataset.app);
+    render();
+    open.forEach((id) => document.querySelector(`#appsRoot [data-app="${id}"] .apps-history`)?.setAttribute("open", ""));
+    if (heading) focusPageHeading();
+    return;
+  }
+  if (view === "summary" || appsPatchedDay === today) return;
+  // Change only words that hold no focus. The cards move to their new group later, once nobody is on them.
+  const cases = applicationCases();
+  let all = true;
+  const fill = (el, change) => { if (!el) return; if (el.contains(document.activeElement)) all = false; else change(el); };
+  fill(root.querySelector(".apps-next"), (el) => { el.outerHTML = appsNextCard(cases); });
+  fill(root.querySelector("#appsUpcoming"), (el) => { el.innerHTML = appsUpcoming(cases); });
+  root.querySelectorAll("[data-app]").forEach((card) => {
+    const item = cases.find((c) => c.id === card.dataset.app);
+    if (!item) return;
+    fill(card.querySelector(".apps-step"), (el) => { el.innerHTML = appsCardBody(item); });
+    const status = card.querySelector(".renew-status");
+    if (status && !card.querySelector("[aria-invalid]")) status.textContent = renewalStatus(item);
+    card.querySelector("[data-track-date]")?.setAttribute("max", today);
+  });
+  if (all) appsPatchedDay = today;
+}
+function watchAppsDay() {
+  refreshAppsDay();
+  clearTimeout(appsDayTimer);
+  if (["applications", "summary"].includes(view)) appsDayTimer = setTimeout(watchAppsDay, 30000);
+}
+
 function renderPhoneSummary() {
+  appsShownDay = isoToday();
   const cases = applicationCases();
   const programs = cases.map(item => {
     const { b, id, phoneText } = item;
@@ -9706,10 +10003,12 @@ function renderPhoneSummary() {
       <button type="button" class="tool-btn" data-info-nav="applications">${t("apps.back")}</button>
       <span role="status" id="copyStatus" tabindex="-1"></span>
     </div>
-    ${programs || `<p>${t("apps.empty")}</p>`}
+    ${missingPacksHtml()}
+    ${programs || (missingPacks(packsForIds(Object.keys(progress))).length ? "" : `<p>${t("apps.empty")}</p>`)}
   </div>`;
 }
 function wirePhoneSummary() {
+  watchAppsDay();
   document.getElementById("phonePrint")?.addEventListener("click", () => window.print());
   document.getElementById("phoneCopy")?.addEventListener("click", async () => {
     const status = document.getElementById("copyStatus");
@@ -9727,13 +10026,14 @@ function wirePhoneSummary() {
 }
 
 function renderApplications() {
+  appsShownDay = isoToday();
   const cases = applicationCases();
   const tools = `<button class="tool-btn" type="button" data-info-nav="backup">${t("backup.link")}</button>
     <button class="tool-btn" type="button" data-info-nav="summary">${t("summary.title")}</button>`;
   const head = `<div class="apps-head"><h1>${t("apps.title")}</h1><p>${t("apps.privacy")}</p></div>`;
   if (!cases.length) {
     return `<div class="apps" id="appsRoot">${head}
-      <section class="apps-empty"><p>${t("apps.empty")}</p>
+      <section class="apps-empty">${missingPacksHtml() || `<p>${t("apps.empty")}</p>`}
         <div class="apps-actions">
           <button class="btn btn-primary js-start" type="button">${t("apps.start")}</button>
           <button class="btn btn-ghost js-browse" type="button">${t("apps.browse")}</button>
@@ -9749,6 +10049,7 @@ function renderApplications() {
     return items.length ? `<section class="apps-section" aria-labelledby="apps-${key}"><h2 id="apps-${key}">${t(`apps.group.${key}`)}</h2><div class="apps-list">${items.map(appsCard).join("")}</div></section>` : "";
   }).join("");
   return `<div class="apps${appsOnlyNext ? " only-next" : ""}" id="appsRoot">${head}
+    ${missingPacksHtml()}
     ${appsNextCard(cases)}
     <div class="apps-actions">
       ${tools}
@@ -9777,6 +10078,7 @@ let appsChange = 0;
 function wireApplications() {
   const root = document.getElementById("appsRoot");
   if (!root) return;
+  watchAppsDay();
   root.addEventListener("click", event => {
     const link = event.target.closest("[data-apps-topic]");
     if (!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
@@ -9867,6 +10169,7 @@ function wireApplications() {
 
 // Paper shows the history too, then the page goes back to how it was.
 if (typeof window !== "undefined" && window.addEventListener) {
+  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") watchAppsDay(); });
   window.addEventListener("beforeprint", () => document.querySelectorAll(".apps-history:not([open])").forEach((d) => { d.open = true; d.dataset.printOpened = ""; }));
   window.addEventListener("afterprint", () => document.querySelectorAll(".apps-history[data-print-opened]").forEach((d) => { d.open = false; delete d.dataset.printOpened; }));
 }
@@ -10001,12 +10304,26 @@ function stepAnswered(step) {
   return answers[step.key] !== null;
 }
 
+/* Another person means other answers. Ask first, then keep only where they live. Saved
+   applications and display settings are not answers, so they stay. */
+function changePerson(value) {
+  if (answers.forWho === null || answers.forWho === value) return true;
+  const { forWho, province, city } = answers;
+  const asked = ({ postal, ...rest }) => JSON.stringify(rest);
+  if (asked(answers) === asked({ ...BLANK(), forWho, province, city })) return true;
+  if (!window.confirm(t("wiz.confirmPerson"))) return false;
+  answers = { ...BLANK(), forWho, province, city };
+  return true;
+}
+
 function applyWizardSelection(step, value) {
   const validOption = stepOptions(step).some((option) => {
     const optionValue = typeof option === "object" ? option.value : option;
     return optionValue === value;
   });
   if (!validOption) return false;
+
+  if (step.key === "forWho" && !changePerson(value)) return false;
 
   // Presentation-only answers (step.keepsFacts) never affect a gate, so they
   // must not clear the person's program-scoped fact checks.
@@ -10064,7 +10381,7 @@ function wireStep(step) {
   }
 
   const choices = [...document.querySelectorAll(".wizard-choice")];
-  let advancePending = false;
+  let advancePending = false, advanceTimer = 0;
   choices.forEach((choice, index) => {
     // Label activation can forward a detail=0 click in WebKit. Track the
     // originating pointer instead, scoped to this option and this render.
@@ -10102,7 +10419,7 @@ function wireStep(step) {
       if (step.type !== "multi" && pointerActivation && !advancePending) {
         advancePending = true;
         const idx = stepIndex;
-        setTimeout(() => {
+        advanceTimer = setTimeout(() => {
           if (stepIndex !== idx) return;
           goNext();
         }, 200);
@@ -10110,7 +10427,13 @@ function wireStep(step) {
     });
     choice.addEventListener("change", () => {
       const value = JSON.parse(choice.dataset.value);
-      if (!applyWizardSelection(step, value)) return;
+      if (!applyWizardSelection(step, value)) {
+        // The person chose to keep their answers: stay here and show the saved choice.
+        clearTimeout(advanceTimer);
+        advancePending = false;
+        refreshWizardSelectionControls(step);
+        return;
+      }
       refreshWizardSelectionControls(step);
       if (isDesignV2()) v2RefreshRail();
       // Keep native selection and focus without replacing the question.
@@ -10152,7 +10475,7 @@ function toggleMulti(step, value) {
 }
 
 function finishEdit() {
-  editingReturn = false; editBefore = null;
+  endEdit();
   if (!wizardDone()) {
     const firstMissing = visibleSteps().findIndex((step) => !stepAnswered(step));
     setState("wizard", { stepIndex: Math.max(0, firstMissing) });
@@ -10168,10 +10491,7 @@ function goNext() {
 }
 function goBack() {
   if (editingReturn) {
-    if (editBefore) {
-      answers = editBefore.answers; confirmedFacts = editBefore.confirmedFacts;
-      notifyStateChange("wizard-answer");
-    }
+    dropDraft();
     return finishEdit();
   }
   // The browser's Back button and this one share the same history entries.
@@ -10489,14 +10809,15 @@ function benefitDateCalendarEligible(entry) {
 function formatBenefitDate(entry) {
   const date = localDateFromIso(entry.date);
   if (!date) return entry.date;
+  const fr = typeof LANG !== "undefined" && LANG === "fr", locale = fr ? "fr-CA" : "en-CA";
   if (/^\d{4}-\d{2}$/.test(entry.date)) {
-    return new Intl.DateTimeFormat("en-CA", { month: "long", year: "numeric" }).format(date);
+    return new Intl.DateTimeFormat(locale, { month: "long", year: "numeric" }).format(date);
   }
-  let formatted = new Intl.DateTimeFormat("en-CA", { month: "long", day: "numeric", year: "numeric" }).format(date);
+  let formatted = new Intl.DateTimeFormat(locale, { month: "long", day: "numeric", year: "numeric" }).format(date);
   if (entry.time) {
     const [hour, minute] = entry.time.split(":").map(Number);
     date.setHours(hour, minute, 0, 0);
-    formatted += ` at ${new Intl.DateTimeFormat("en-CA", { hour: "numeric", minute: "2-digit", hour12: true }).format(date)}`;
+    formatted += ` ${fr ? "à" : "at"} ${new Intl.DateTimeFormat(locale, { hour: "numeric", minute: "2-digit", hour12: !fr }).format(date)}`;
   }
   return formatted;
 }
@@ -10596,8 +10917,9 @@ function renderResults() {
   const almost = groups.g1.filter((e) => e.r.status === "almost");
   // "not a match" excludes programs that belong to a DIFFERENT province
   const no = groups.no.filter((e) => {
-    const p = benefitProvince(e.b);
-    return !p || p === answers.province;
+    // Same scope check as above: a border city (Lloydminster) belongs to two provinces.
+    const provinces = benefitProvinces(e.b);
+    return !provinces.length || provinces.includes(answers.province);
   });
 
   // Every in-scope ready/almost program, each exactly once (G1, G2, G3, paused), plus
@@ -10624,10 +10946,11 @@ function renderResults() {
     </div>` : ""}
   </div>
   ${trackerSummary(matched)}
+  ${missingPacksHtml()}
   <p class="results-privacy">${icon("lock")}<span>${t("res.privacyLine")}</span></p>
   ${skippedAnswersLine()}
   ${localCoverageNote()}
-  ${renderPrintActionPlan(groups.g1, groups.paused)}`;
+  ${renderPrintActionPlan(groups.g1, groups.paused, groups.g2, groups.g3)}`;
 
   html += renderAlreadyGet(groups.g0);
   html += renderMatchedGroups(ready, almost);
@@ -11769,9 +12092,7 @@ function wireResults() {
   const print = document.getElementById("printList");
   if (print) print.addEventListener("click", () => {
     const date = document.querySelector(".print-action-plan .print-date");
-    if (date) date.textContent = new Date().toLocaleDateString(undefined, {
-      year: "numeric", month: "long", day: "numeric",
-    });
+    if (date) date.textContent = appsDay(isoToday());
     window.print();
   });
 
@@ -11781,6 +12102,7 @@ function wireResults() {
   if (r)
     r.addEventListener("click", () => {
       if (!confirmStartOver()) return;
+      endEdit();
       answers = BLANK();
       confirmedFacts = {};
       progress = {}; progressDates = {}; progressLog = {}; renewals = {}; topicTicks = []; clearLetterDraft(); clearAskWhyForm(); clearProgramSearch();
@@ -11837,15 +12159,30 @@ function actionPlanBenefits(matched) {
   return listed;
 }
 
+/* On paper: programs outside the main list, with what is still to check for each. */
+function printOtherPrograms(heading, sub, items, why = () => "") {
+  if (!items.length) return "";
+  return `<section class="print-others"><h2>${heading} (${items.length})</h2><p>${sub}</p>${items.map((e) => `<section class="print-benefit">
+      <h3${recAttr(e.b)}>${reqEscape(e.b.name)}</h3>
+      ${statusBadge(e.b)}${why(e)}
+      ${e.r.needs.length ? `<p><b>${t("req.heading")}</b></p><ul lang="en">${e.r.needs.map((n) => `<li${needLang(n)}>${reqEscape(n.text)}</li>`).join("")}</ul>` : ""}
+      <p class="print-url">${reqEscape(resolveUrl(e.b.applyUrl || e.b.source))}</p>
+    </section>`).join("")}</section>`;
+}
+
 /* ---- print-only action plan; built entirely from the local catalog ---- */
-function renderPrintActionPlan(matched, paused = []) {
+function renderPrintActionPlan(matched, paused = [], others = [], later = []) {
   const esc = reqEscape; // one shared helper that also escapes quotes (site audit D-ENGINEERING P3)
   const plan = actionPlanBenefits(matched);
   const listed = plan.map((e) => e.b);
+  // A tracked program is already in the main list, so it is not printed twice.
+  const rest = (items) => items.filter((e) => !listed.includes(e.b));
+  const otherPrograms = printOtherPrograms(t("grp.g2"), t("grp.g2Sub"), rest(others),
+    (e) => `<p>${LANG === "fr" ? "Si" : "If"} ${reqEscape(LANG === "fr" ? e.situationFr : e.situation)}</p>`)
+    + printOtherPrograms(t("grp.g3"), t("grp.g3Sub"), rest(later),
+      (e) => `<p>${t(e.reason === "dtc" ? "grp.g3Dtc" : "grp.g3Autism")}</p>`);
   const documentsToGather = buildDocumentChecklist(plan);
-  const printDate = new Date().toLocaleDateString(undefined, {
-    year: "numeric", month: "long", day: "numeric",
-  });
+  const printDate = appsDay(isoToday());
   const items = listed.map((b) => {
     const url = resolveUrl(b.applyUrl);
     const nextStep = b.detail && Array.isArray(b.detail.steps) && b.detail.steps.length
@@ -11866,9 +12203,10 @@ function renderPrintActionPlan(matched, paused = []) {
   }).join("");
   return `<article class="print-action-plan" aria-hidden="true">
     <header><h1>AbilityFinder — My action plan</h1><p class="print-date">${esc(printDate)}</p><p>${t("res.acknowledgement")} ${t("res.notSent")}</p></header>
-    ${items || (paused.length ? "" : "<p>No matched or tracked benefits yet.</p>")}
+    ${items || (paused.length || otherPrograms ? "" : "<p>No matched or tracked benefits yet.</p>")}
     ${renderPaused(paused, true)}
     ${documentsToGather.length ? `<section class="print-document-checklist" lang="en"><h2>Documents to gather</h2>${renderDocumentChecklist(documentsToGather)}</section>` : ""}
+    ${otherPrograms}
     <footer>Generated by abilityfinder.ca — free, independent, not affiliated with any government. Details change; confirm with official sources.</footer>
   </article>`;
 }
@@ -12047,9 +12385,9 @@ function browseCatalog(records = BENEFITS) {
   if (!QC_ENABLED) list = list.filter((b) => !benefitIsQuebec(b));
   return list;
 }
-/* Search ignores accents, apostrophes and punctuation, and knows the common short names. */
+/* Search ignores accents and punctuation, reads an apostrophe as a space, and knows the common short names. */
 const searchFold = (text) => String(text || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "")
-  .replace(/['’ʼ`]/g, "'").replace(/[^a-z0-9$%'+&]+/g, " ").trim();
+  .replace(/[^a-z0-9$%+&]+/g, " ").trim();
 const SEARCH_ALIASES = {
   "dtc": ["ciph", "credit d'impot pour personnes handicapees"],
   "rdsp": ["reei", "regime enregistre d'epargne invalidite"],
@@ -12073,18 +12411,23 @@ function benefitSearchText(b) {
 /* A close spelling, offered only when a search finds nothing. Never applied by itself. */
 function editDistance(a, b, max) {
   if (Math.abs(a.length - b.length) > max) return max + 1;
-  let row = Array.from({ length: b.length + 1 }, (_, i) => i);
+  let before = [], row = Array.from({ length: b.length + 1 }, (_, i) => i);
   for (let i = 1; i <= a.length; i++) {
     const next = [i];
-    for (let j = 1; j <= b.length; j++) next[j] = Math.min(row[j] + 1, next[j - 1] + 1, row[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
-    if (Math.min(...next) > max) return max + 1;
+    for (let j = 1; j <= b.length; j++) {
+      next[j] = Math.min(row[j] + 1, next[j - 1] + 1, row[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+      // Two letters in the wrong order are one slip.
+      if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) next[j] = Math.min(next[j], before[j - 2] + 1);
+    }
+    if (Math.min(...next) > max && Math.min(...row) > max) return max + 1;
+    before = row;
     row = next;
   }
   return row[b.length];
 }
 function browseSuggestion() {
   const words = searchFold(browseQuery).split(" ").filter(Boolean);
-  if (!words.length || words.length > 5) return "";
+  if (!words.length || words.length > 7) return "";
   const known = new Map();
   for (const b of browsePrograms())
     for (const word of searchFold(`${b.name} ${b.summary} ${b.level}`).split(" ")) if (word.length > 3) known.set(word, (known.get(word) || 0) + 1);
@@ -12502,7 +12845,7 @@ function guidePaperProperty({ heading, label, count, ready, total, esc }) {
 }
 
 function guideVerifiedProperty({ month, wording, label, lang, wordingLang = lang, esc }) {
-  const date = new Intl.DateTimeFormat(lang, { month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(`${month}-01T00:00:00Z`));
+  const date = new Intl.DateTimeFormat(`${lang}-CA`, { month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(`${month}-01T00:00:00Z`));
   return `<div class="g-property"><dt>${esc(label)}</dt><dd><span class="verified"><time datetime="${esc(month)}" aria-hidden="true">${esc(date)}</time><span class="sr-only" lang="${esc(wordingLang)}">${esc(wording)}</span></span></dd></div>`;
 }
 
@@ -12635,7 +12978,7 @@ function renderGuideBody(b, r = evaluate(b), options = {}) {
   // the short meta wait. Two rows ("Wait for a decision" and "Processing") often
   // disagreed (site audit 2026-10, C-CONTENT-TRUST P1-09/P2-07).
   const facts = [
-    b.amount ? [t(valueLabelKey(b)), `<p class="detail-amount"${A}>${reqEscape(b.amount)}</p>${v.sub ? `<p class="detail-amount-sub"${A}>${v.sub}</p>` : ""}`] : null,
+    b.amount ? [t(valueLabelKey(b)), `<p class="detail-amount"${A}>${reqEscape(b.amount)}</p>${v.sub ? `<p class="detail-amount-sub"${A}>${v.sub}</p>` : ""}${v.life ? `<p class="detail-amount-sub">${v.life}</p>` : ""}`] : null,
     d.time || mm.wait ? [t("g2.howLong"), `<p${A}>${d.time || mm.wait}</p>`] : null,
     mm.difficulty || mm.effort ? [t("g2.effort"), `${mm.difficulty ? `<p class="fact-diff ${di.cls}">${di.label}</p>` : ""}${mm.effort ? `<p${A}>${mm.effort}</p>` : ""}`] : null,
   ].filter(Boolean);
@@ -12696,6 +13039,7 @@ function renderGuideBody(b, r = evaluate(b), options = {}) {
   const payment = !paymentKey ? "" : typeof AbilityFinderPayments !== "undefined"
     ? AbilityFinderPayments.guideBody(b.id, LANG, t)
     : ui.actions([ui.action({ href: `/guides/payments#topic-${paymentKey}`, title: t("payments.steps"), icon: "money" })]).replace("<ul ", `<ul data-payment-slot="${b.id}" `);
+  const relatedGap = !inline && typeof missingPacksHtml === "function" ? missingPacksHtml(x.related || [], "packs.related") : "";
   const topicRows = typeof AbilityFinderTopicIndex === "undefined" ? [] : [
     ...Object.entries(AbilityFinderTopicIndex.META).filter(([, topic]) => topic.guideLinks.includes(b.id)).map(([id, topic]) => {
       const anchor = topic.anchors?.[b.id] || "";
@@ -12714,7 +13058,7 @@ function renderGuideBody(b, r = evaluate(b), options = {}) {
     row("pay", t("g2.pay"), payment),
     row("help", t("g2.freeHelp"), typeof freeHelpBody === "function" ? freeHelpBody(b) : "", { cls: "free-help" }),
     topicRows.length ? row("related", t("g2.related"), ui.actions(topicRows), { hint: count(topicRows.length === 1 ? "g2.nLink" : "g2.nLinks", topicRows.length) }) : "",
-    p2.related && p2.related.length ? row("works", t("g2.works"), ui.actions(p2.related.map((rb) => ui.action({ href: `/guides/${guideSlug(rb)}`, title: rb.name, attrs: `data-related-id="${rb.id}"` })))) : "",
+    row("works", t("g2.works"), (p2.related && p2.related.length ? ui.actions(p2.related.map((rb) => ui.action({ href: `/guides/${guideSlug(rb)}`, title: rb.name, attrs: `data-related-id="${rb.id}"` }))) : "") + relatedGap),
     row("faqs", t("guide.faqs"), p2.faqs),
     glossaryBlock(b),
     d.phone ? row("phone", t("g2.phone"), `<p${A}>${d.phone}</p>`) : "",
@@ -12727,8 +13071,9 @@ function renderGuideBody(b, r = evaluate(b), options = {}) {
     : "";
   // The match result, or the one way into the questionnaire. Shown in the side
   // card, and again above the guide on a phone (CSS shows only one of the two).
+  const have = typeof receivedIds === "function" && receivedIds().includes(b.id);
   const matchBlock = wizardDone()
-    ? `<div class="g-match"><span data-fact-status="${b.id}" class="side-status ${r.status}">${sideStatus}</span><p class="match-note">${t(`g2.match.${r.status}`)}</p>${r.checkedFacts ? '<p class="checked-facts-note" lang="en">Includes facts you checked on this device.</p>' : ""}</div>`
+    ? `<div class="g-match">${have ? `<p class="g-have"><b>${t("guide.have")}</b></p><p>${t("guide.haveCheck")}</p>` : ""}<span data-fact-status="${b.id}" class="side-status ${r.status}">${sideStatus}</span><p class="match-note">${t(`g2.match.${r.status}`)}</p>${r.checkedFacts ? '<p class="checked-facts-note" lang="en">Includes facts you checked on this device.</p>' : ""}</div>`
     : `<div class="g-fit"><h2>${t("g2.fit")}</h2><p>${t("g2.fitBody")}</p></div>`;
   const primary = b.applyUrl
     ? `<a class="apply g-primary" href="${resolveUrl(b.applyUrl)}" target="_blank" rel="noopener noreferrer" data-ext><span${A}>${applyLabel(b)}</span> ${icon("external")}</a>`
@@ -13116,6 +13461,17 @@ function askSetBusy(busy) {
   if (stop) stop.hidden = !busy;
 }
 
+/* The server sends a fixed code with each error. Say it in the page language, never in the
+   server's own words, and fall back to a general message for a code we do not know. */
+const SERVER_ERRORS = {
+  ask: { daily_limit: "ask.dailyLimit", busy: "ask.busy", rate_limited: "ask.tooFast", too_long: "ask.tooLong", unavailable: "ask.unavailable", forbidden: "err.forbidden" },
+  fb: { rate_limited: "fb.tooFast", too_long: "fb.tooLong", unavailable: "fb.unavailable", send_failed: "fb.unavailable", forbidden: "err.forbidden" },
+};
+function serverErrorText(kind, code) {
+  const known = Object.hasOwn(SERVER_ERRORS[kind], String(code));
+  return t(known ? SERVER_ERRORS[kind][code] : kind === "ask" ? "ask.generic" : "fb.failGeneric");
+}
+
 async function askSend(question) {
   askHistory.push({ role: "user", content: question });
   askBubble("me", question);
@@ -13143,16 +13499,14 @@ async function askSend(question) {
     if (controller !== askController) return;
     if (!res.ok) {
       clearIdle();
-      let msg = t("ask.generic");
-      try {
-        const data = await res.json();
-        msg = data.code === "daily_limit" ? t("ask.dailyLimit") : data.error || msg;
-      } catch (e) {}
+      let code;
+      try { code = (await res.json()).code; } catch (e) {}
+      const msg = serverErrorText("ask", code);
       if (controller !== askController) return;
       bubble.remove();
       askBubble("err", msg);
       askHistory.pop();
-      if (/too long/i.test(msg) || askHistory.length >= ASK_MAX_MESSAGES) showAskCap(msg);
+      if (code === "too_long" || askHistory.length >= ASK_MAX_MESSAGES) showAskCap(msg);
       else askAnnounce(msg);
       return;
     }
@@ -13179,7 +13533,7 @@ async function askSend(question) {
           bubble.textContent = answer;
           document.getElementById("askLog").scrollTop = 99999;
         } else if (ev === "error") {
-          failed = data.code === "daily_limit" ? t("ask.dailyLimit") : data.message;
+          failed = serverErrorText("ask", data.code);
         }
       }
     }
@@ -13380,7 +13734,10 @@ document.addEventListener("DOMContentLoaded", async () => {
   } catch (_) { /* malformed query strings must never block boot */ }
   if (view === "topic") await ensureTopics().catch(() => {});
   // A pack that does not load must not stop the site: render() asks again and offers a retry.
-  if (view !== "landing" && view !== "backup") await ensurePacks([answers.province, ...packsForView()]).catch(() => {});
+  if (view !== "landing" && view !== "backup") await Promise.all([
+    ensurePacks(packsForView()).catch(() => {}),
+    settleExtraPacks(missingPacks([answers.province, ...extraPacksForView()])),
+  ]);
   applyA11y();
   applyStaticI18n();
   wireAccessibility();
@@ -13393,7 +13750,12 @@ document.addEventListener("DOMContentLoaded", async () => {
   // wireAccessibility() above; test/app-init-order.test.js guards the order so a
   // future reorder cannot silently disarm the readiness wait.
   // After a reload of the same page, Back and an opened topic section still work.
-  const kept = entry && !homeEntry && entry.view === view && entry.topicId === topicId ? { inApp: entry.inApp, section: entry.section } : null;
+  const kept = entry && !homeEntry && entry.view === view && entry.topicId === topicId ? { inApp: entry.inApp, section: entry.section, ...(entry.editing ? { editing: true } : {}) } : null;
+  // A reload in the middle of an edit: the saved answers are back, still with Cancel and Done.
+  if (kept?.editing && ["wizard", "help"].includes(view)) {
+    editingReturn = true;
+    editBefore = { answers: cloneAnswers(), confirmedFacts };
+  }
   if (view === "topic" && kept?.section) pendingTopicSection = kept.section;
   history.replaceState({ ...homeEntry, ...kept, view, stepIndex, detailId, topicId }, "");
   render();
@@ -13440,6 +13802,7 @@ document.addEventListener("DOMContentLoaded", async () => {
       e.preventDefault();
       if (!confirmStartOver()) return;
       stopReadAloud();
+      endEdit();
       answers = BLANK();
       confirmedFacts = {};
       progress = {}; progressDates = {}; progressLog = {}; renewals = {}; topicTicks = []; clearLetterDraft(); clearAskWhyForm(); clearProgramSearch();

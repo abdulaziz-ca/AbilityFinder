@@ -884,6 +884,34 @@ const DTC_SIGNER_SOURCE =
    never turned into one confident calendar event.
    test/benefit-dates.test.js checks every date also appears in the record's own text. */
 const BENEFIT_DATES = {
+  "sydney-cbrm-low-income-tax-exemption": [
+    { kind: "deadline", date: "2026-12-31", intake: true, label: "Application deadline", text: "The 2026 form was due December 31, 2026." },
+  ],
+  "nb-low-income-seniors-benefit": [
+    { kind: "deadline", date: "2026-12-31", intake: true, label: "Application deadline", text: "The listed deadline for the 2026 benefit is December 31, 2026." },
+  ],
+  "truro-low-income-tax-exemption": [
+    { kind: "deadline", date: "2026-11-30", intake: true, label: "Application deadline", text: "The 2026-27 deadline was November 30, 2026." },
+  ],
+  "wolfville-low-income-tax-exemption": [
+    { kind: "deadline", date: "2026-07-31", intake: true, label: "Application deadline", text: "The application deadline was July 31, 2026." },
+  ],
+  "yarmouth-low-income-tax-exemption": [
+    { kind: "deadline", date: "2026-08-07", intake: true, label: "Application deadline", text: "The 2026/27 deadline was 5 p.m. on August 7, 2026." },
+  ],
+  "antigonish-low-income-tax-exemption": [
+    { kind: "deadline", date: "2026-05-31", intake: true, label: "Application deadline", text: "The deadline was May 31, 2026." },
+  ],
+  "kentville-property-tax-exemption": [
+    { kind: "deadline", date: "2026-07-31", intake: true, label: "Application deadline", text: "The 2026 date was July 31, 2026." },
+  ],
+  "torbay-property-tax-reductions": [
+    { kind: "deadline", date: "2026-06-30", intake: true, label: "Application deadline", text: "The 2026 deadline was June 30, 2026." },
+  ],
+  "saint-john-pro-kids": [
+    { kind: "opens", date: "2027-01-01", label: "Spring applications open", text: "The spring application period runs January 1, 2027 to February 15, 2027." },
+    { kind: "deadline", date: "2027-02-15", intake: true, label: "Apply for spring by", text: "The spring application period runs January 1, 2027 to February 15, 2027." },
+  ],
   "london-ontario-renovates": [
     { kind: "deadline", date: "2026-10-30", intake: true, time: "16:30", label: "Applications close", text: "Applications close October 30, 2026 at 4:30 p.m." },
     { kind: "opens", date: "2027-04-01", expected: true, label: "Expected to reopen", text: "The program is expected to reopen April 1, 2027." },
@@ -893,10 +921,10 @@ const BENEFIT_DATES = {
     { kind: "deadline", date: "2026-12-15", purpose: "agreement", label: "Signed agreement needed", text: "You also need a signed agreement by December 15, 2026." },
   ],
   "ns-seniors-care-grant": [
-    { kind: "deadline", date: "2026-12-31", intake: true, methodCutoff: true, label: "Apply by", text: "Online: received by 4 pm on 31 December 2026. By mail: postmarked by 31 December 2026." },
+    { kind: "deadline", date: "2026-12-31", intake: true, methodCutoff: true, label: "Application deadline", text: "Online: received by 4 pm on 31 December 2026. By mail: postmarked by 31 December 2026." },
   ],
   "ns-seniors-property-tax-rebate": [
-    { kind: "deadline", date: "2026-12-31", intake: true, label: "Apply by", text: "Listed application deadline: 31 December 2026." },
+    { kind: "deadline", date: "2026-12-31", intake: true, label: "Application deadline", text: "The application deadline was 31 December 2026." },
   ],
   "passport-program": [
     { kind: "deadline", date: "2027-03-31", label: "Claim older receipts by", text: "Claims for a service or product you received on or before March 31, 2026 must be submitted by March 31, 2027." },
@@ -3315,7 +3343,7 @@ const BENEFITS = [
     summary:
       "A discounted OC Transpo pass for Ottawa residents whose family income is below the federal low income threshold, provided they do not already receive transportation benefits from Social Services.",
     note: "You cannot get EquiPass if you get transportation benefits from Social Services. If you get ODSP, look at the Community Pass instead. It costs less at $43.25 and includes Para Transpo.",
-    requires: ["ottawa", "lowIncome"],
+    requires: ["ottawa", "lowIncome", "ottawaTransportBenefits"],
     eligibility: {
       mode: "all",
       items: [
@@ -4333,7 +4361,7 @@ const BENEFITS = [
     summary:
       "Monthly income support for Ontario adults with a disability who are in financial need. It gives money toward basic needs and shelter, plus health benefits including prescription drugs and vision care. The amount depends on your family size, shelter costs and other income.",
     note: "If you already get CPP-D or QPP-D, you are in a \"prescribed class\", so you skip the disability determination process. You must still apply and meet all the other rules. The federal Canada Disability Benefit is exempt as income and does not reduce your ODSP payment.",
-    requires: ["on", "age18plus", "odspMedical", "odspFinancial"],
+    requires: ["on", "adultBenefitAge", "odspMedical", "odspFinancial"],
     eligibility: {
       mode: "all",
       items: [
@@ -4509,7 +4537,7 @@ const BENEFITS = [
     amount: "Up to $204.20 / month for July 2026–June 2027",
     summary:
       "A monthly payment for working-age adults with a disability and lower income.",
-    requires: ["dtc", "workingAge", "cdbTaxFiling", "cdbStatus"],
+    requires: ["dtc", "cdbAge", "cdbTaxFiling", "cdbStatus"],
     note:
       "The amount is reassessed each year from adjusted family net income. July 2026–June 2027 payments use the 2025 federal tax return. You must be approved for the DTC first.",
     applyText: "Learn how to apply",
@@ -4613,14 +4641,13 @@ const BENEFITS = [
         lead: "Savings for people approved for the DTC. Canada may pay grants and bonds depending on family income and contributions. Grants can match deposits until December 31 of the year the beneficiary turns 49. Bonds can be paid through that year.",
         items: [
           // CRA RC4460, read 2026-12-30. Keep these conditions together before the five-item cutoff.
-          "Ends December 31, 2026: a family member may open an adult’s plan only if no one is legally authorized to act for them.",
-          "After reasonable inquiry, the issuer must doubt the adult’s ability to enter the plan contract.",
-          "Only a parent, blood or adopted sibling, spouse or common-law partner can use this rule.",
+          "Ended December 31, 2026 for family members, unless a new law has passed: ask the bank before you go.",
+          "To open an adult’s plan: after reasonable inquiry, the issuer must doubt the adult can enter the plan contract.",
+          "Only a parent, blood or adopted sibling, spouse or common-law partner, and only if no one is legally authorized to act.",
           "Spouses and partners living apart because their relationship broke down cannot use it.",
           "An existing RDSP rules this out unless its holder is a qualifying family member who took over as successor holder.",
           "Bill C-43 would make the rule permanent from January 1, 2027.", // parl.ca/legisinfo/en/bill/45-1/c-43
           "It was not law on December 31, 2026.",
-          "From January 1, 2027, this needs a new law, so ask the bank if one has passed.",
           "Grants and bonds follow a different, earlier deadline than contributions.",
           "Bonds are for people with lower incomes.",
           "A beneficiary's RDSP can receive a grant on contributions made until December 31 of the year in which the beneficiary turns 49.",
@@ -6392,7 +6419,7 @@ const BENEFITS = [
     "category": "Money",
     "amount": "No direct payment on its own. The designation is required to access disability assistance, and a recipient with it may be eligible for higher rates, health supplements, an annual earnings exemption and a bus pass.",
     "summary": "BC's disability status for adults 18 and over with a severe impairment expected to last at least two years. You need it to get disability assistance.",
-    "requires": ["bc", "age18plus", "dailyLivingLimit", "bcPwdMedical", "bcPwdDesignationFinancial"],
+    "requires": ["bc", "adultBenefitAge", "dailyLivingLimit", "bcPwdMedical", "bcPwdDesignationFinancial"],
     eligibility: {
       mode: "all",
       items: [
@@ -6823,7 +6850,7 @@ const BENEFITS = [
     "category": "Money",
     "amount": "Up to $1,483.50/month single ($983.50 support + $500 shelter) plus $52/month transportation supplement; up to $2,662/month for a couple where both have PWD",
     "summary": "Monthly income support for adults with the Persons with Disabilities (PWD) designation — a support allowance plus shelter allowance, an automatic $52 transportation supplement, health supplements and PharmaCare Plan C coverage.",
-    "requires": ["bc", "age18plus", "dailyLivingLimit", "bcPwdMedical", "bcDisabilityAssistanceFinancial"],
+    "requires": ["bc", "adultBenefitAge", "dailyLivingLimit", "bcPwdMedical", "bcDisabilityAssistanceFinancial"],
     "note": "Rates took effect December 1, 2025. As of July 2026, $1,483.50 for a single person is the current maximum. You can also work. Starting January 1, 2026, you can earn up to $16,200 a year before earnings change your payment. The limit is $23,400 for a couple where one of you has PWD and $32,400 where both do. There is no monthly cap, so you can earn it whenever suits you. Even if you go over the limit, you always keep 100% of the money you earn. Only the assistance payment is reduced.",
     "applyText": "Apply on My Self Serve",
     "applyUrl": "https://myselfserve.gov.bc.ca/",
@@ -7853,7 +7880,7 @@ const BENEFITS = [
     "category": "Tax",
     "amount": "Up to $75 for yourself and $75 for a cohabiting spouse or common-law partner",
     "summary": "A small refundable credit you claim on your tax return. It is not a disability program. It helps people with a low income who file a return.",
-    "requires": ["bc", "bcStcAgeOrFamily", "lowIncome"],
+    "requires": ["bc", "bcStcAgeOrFamily", "bcStcIncome"],
     eligibility: {
       mode: "all",
       items: [
@@ -12796,7 +12823,7 @@ const BENEFITS = [
     "note": "Children's Treatment Centres also give these services in schools to students in Ontario public schools. Students in publicly funded schools may use them until they finish school.",
     "requires": [
       "on",
-      "under19",
+      "onChildrensRehabAge",
       "onChildrensRehabRoute"
     ],
     "eligibility": {
@@ -13861,7 +13888,7 @@ const BENEFITS = [
     "name": "Saskatchewan Low-Income Tax Credit",
     "level": "Saskatchewan",
     "category": "Money & taxes",
-    "amount": "Up to $1,196 a year for families earning less than $38,590 (July 1, 2025 to June 30, 2026)",
+    "amount": "Up to $1,196 a year for families earning less than $38,590 (July 1, 2025 to June 30, 2026). The official page has not posted newer amounts.",
     "summary": "A refundable, non-taxable payment for Saskatchewan residents with low and modest incomes. You do not need to pay income tax to get it. There is no application.",
     "note": "The benefit is reduced by 2.88 per cent of family net income above $38,590. Amounts are indexed to inflation each year.",
     "requires": [
@@ -16373,7 +16400,7 @@ const BENEFITS = [
     "category": "Income support",
     "amount": "$629 a year (2026 benefit)",
     "summary": "Gives $629 in annual financial support to eligible New Brunswick seniors who get certain federal Old Age Security benefits.",
-    "note": "The $629 is the 2026 amount. People may apply until Dec. 31.",
+    "note": "The $629 is the 2026 amount. The listed deadline for it is December 31, 2026.",
     "requires": [
       "nb",
       "age18plus",
@@ -16402,7 +16429,7 @@ const BENEFITS = [
       },
       "steps": [
         "Apply online, or get a form at a Service New Brunswick location.",
-        "Apply any time until Dec. 31.",
+        "Apply any time until December 31, 2026 for the 2026 benefit.",
         "For details, email LISB-PAFR@snb.ca."
       ],
       "documents": [
@@ -18270,7 +18297,7 @@ const BENEFITS = [
     "category": "Tax",
     "amount": "Up to $300 a year off municipal property tax",
     "summary": "Cape Breton Regional Municipality homeowners in all its communities, including Sydney and Glace Bay, with household income under $41,664 can apply for a tax reduction.",
-    "note": "The 2026 form must be sworn or affirmed and sent in by December 31, 2026. Apply again each year. No back-dated exemptions. 2027 figures are not published. Tax returns and T4 slips are not accepted.",
+    "note": "The 2026 form was due, sworn or affirmed, by December 31, 2026. Apply again each year. No back-dated exemptions. 2027 figures are not published. Tax returns and T4 slips are not accepted.",
     "requires": [
       "ns",
       "sydneyArea",
@@ -18300,7 +18327,7 @@ const BENEFITS = [
       "steps": [
         "Get the Notice of Assessment for every person living in the home.",
         "Fill in the form and swear or affirm it.",
-        "Send it by December 31, 2026 to 320 Esplanade, Sydney, or taxbill@cbrm.ns.ca."
+        "Send it to 320 Esplanade, Sydney, or taxbill@cbrm.ns.ca. The 2026 form was due December 31, 2026."
       ],
       "documents": [
         "Last year's CRA Notice of Assessment for each household member; without them you are not eligible"
@@ -18362,7 +18389,7 @@ const BENEFITS = [
     "category": "Tax",
     "amount": "$650 or $450 a year off municipal property tax",
     "summary": "Tax relief on your main home in Kentville if your total household income is $37,000 or less.",
-    "note": "Apply every year by July 31. The 2026 date has passed. Amounts and income limits are adjusted each year. It does not cover area rates, interest or other charges. Some veterans' allowances and pensions are not income.",
+    "note": "Apply every year by July 31. The 2026 date, July 31, 2026, has passed. Amounts and income limits are adjusted each year. It does not cover area rates, interest or other charges. Some veterans' allowances and pensions are not income.",
     "requires": [
       "ns",
       "kentville",
@@ -18449,7 +18476,7 @@ const BENEFITS = [
     "category": "Tax",
     "amount": "$350 credit on property tax for 2026-27",
     "summary": "A $350 credit on the property tax account for Town of Truro homeowners with low household income.",
-    "note": "The two official pages disagree: the policy says income of $32,982 or less, the web page says $32,918. The 2026-27 deadline, November 30, has passed.",
+    "note": "The two official pages disagree: the policy says income of $32,982 or less, the web page says $32,918. The 2026-27 deadline, November 30, 2026, has passed.",
     "requires": [
       "ns",
       "truro",
@@ -22070,7 +22097,7 @@ const BENEFITS = [
         "Latest Notice of Assessment for every adult in the home, or latest Canada Child Benefit statement"
       ],
       "tips": [
-        "The next application period, for spring, runs January 1 to February 15, 2027."
+        "The next application period, for spring, runs January 1, 2027 to February 15, 2027."
       ]
     }
   },
@@ -22255,7 +22282,8 @@ const BENEFITS = [
     "note": "Seniors and family members at all income levels can claim. Keep your receipts. You do not send them in, but the CRA may ask to see them.",
     "requires": [
       "nb",
-      "nbSeniorsHomeRenovationCreditRoute"
+      "nbSeniorsHomeRenovationCreditRoute",
+      "qualifyingRenovationSpend"
     ],
     "eligibility": {
       "mode": "all",
@@ -22669,7 +22697,8 @@ const BENEFITS = [
     "note": "Both the premium and the copayment have annual maximums. Some members may get a reduced or waived premium.",
     "requires": [
       "ns",
-      "age65plus"
+      "age65plus",
+      "nsSeniorsPharmacareCoverage"
     ],
     "eligibility": {
       "mode": "all",
@@ -22827,7 +22856,7 @@ const BENEFITS = [
     "level": "Nova Scotia",
     "category": "Money",
     "amount": "$750 per household",
-    "summary": "Helps low-income seniors pay for household services, healthcare services and home heating. The grant is $750 for each household. Listed application deadline: 31 December 2026.",
+    "summary": "Helps low-income seniors pay for household services, healthcare services and home heating. The grant is $750 for each household. The application deadline for 2026 to 2027 was 31 December 2026.",
     "note": "Costs must be paid in the period 1 April 2026 to 31 March 2027. Only 1 person per household can apply.",
     "requires": [
       "ns",
@@ -22843,9 +22872,9 @@ const BENEFITS = [
         "Your name is on the title, Land Titles Initiative Certificate of Claim, lease or a Band administrative letter from a First Nation community.",
         "You paid or will pay for eligible services between 1 April 2026 and 31 March 2027."
       ],
-      "note": "Online: it must arrive by 4 pm on 31 December 2026. By mail: it must be postmarked by 31 December 2026."
+      "note": "Online, it had to arrive by 4 pm on 31 December 2026. By mail, it had to be postmarked by 31 December 2026."
     },
-    "applyText": "Apply online by 4 pm on 31 December 2026",
+    "applyText": "See the Seniors Care Grant page",
     "applyUrl": "https://www.novascotia.ca/apply-help-household-healthcare-and-home-heating-costs-seniors-care-grant",
     "source": "https://www.novascotia.ca/apply-help-household-healthcare-and-home-heating-costs-seniors-care-grant",
     "detail": {
@@ -22859,8 +22888,8 @@ const BENEFITS = [
         ]
       },
       "steps": [
-        "Have all adults on the application ready to sign.",
-        "Apply online. You need an email address.",
+        "Check the official page to see if applications are open.",
+        "Have all adults on the application ready to sign. To apply online, you need an email address.",
         "If you cannot apply online, mail both sides of the paper form.",
         "Keep your receipts in case the program asks for them."
       ],
@@ -22883,7 +22912,7 @@ const BENEFITS = [
     "level": "Nova Scotia",
     "category": "Money & taxes",
     "amount": "50% of 2025 property taxes, up to $800",
-    "summary": "Helps low-income seniors with municipal residential property taxes. The rebate is 50% of what you paid in 2025, up to $800. Listed application deadline: 31 December 2026.",
+    "summary": "Helps low-income seniors with municipal residential property taxes. The rebate is 50% of what you paid in 2025, up to $800. The application deadline was 31 December 2026.",
     "note": "Your tax bill is the base. Some amounts on it do not count.",
     "requires": [
       "ns",
@@ -23399,7 +23428,8 @@ const BENEFITS = [
     "note": "Services end when the child enters grade primary. The page says these services are evolving.",
     "requires": [
       "ns",
-      "under6"
+      "under6",
+      "nsPreschoolAutismRoute"
     ],
     "eligibility": {
       "mode": "all",
@@ -26425,7 +26455,7 @@ const BENEFITS = [
     "name": "NL Income Supplement",
     "level": "Newfoundland and Labrador",
     "category": "Money & taxes",
-    "amount": "Yearly credit of $254 to $520, plus extra amounts (2025 benefit year)",
+    "amount": "Yearly credit of $254 to $520, plus extra amounts (2025 benefit year). The official page has not posted newer amounts.",
     "summary": "A yearly tax credit for people, families and seniors with low income. Extra amounts apply for a spouse, eligible children or the Disability Tax Credit. You do not need to apply.",
     "note": "The amounts shown are for one benefit year. It is paid in quarterly installments.",
     "requires": [
@@ -30772,6 +30802,28 @@ function glossaryTermsFor(b) {
 }
 
 const BENEFIT_STATUS = {
+  "bc-work-able-internship": {
+    kind: "paused", text: "The 2026/27 intake is closed. Check back in Spring 2027 for the 2027/28 intake.", until: "2027-02",
+    after: { kind: "info", text: "The 2026/27 intake is closed. The page said to check back in Spring 2027 for the 2027/28 intake." },
+    source: "https://www2.gov.bc.ca/gov/content/careers-myhr/job-seekers/internship-co-op-opportunities/work-able", verified: "2026-10",
+  },
+  "saint-john-pro-kids": {
+    kind: "paused", text: "Winter 2026/27 is closed. Spring applications run January 1, 2027 to February 15, 2027.", until: "2026-12-31",
+    source: "https://saintjohn.ca/en/parks-and-recreation/pro-kids/application-and-eligibility", verified: "2026-12",
+  },
+  "sylvan-lake-you-can-play-too": {
+    kind: "paused", text: "Closed for 2026: all the money has been used. The page does not say when 2027 applications open.", until: "2026-12-31",
+    after: { kind: "info", text: "The page did not say when 2027 applications open. Call 403-887-2199 to ask." },
+    source: "https://www.sylvanlake.ca/your-government/grant-programs", verified: "2026-12",
+  },
+  "oshawa-snow-clearing-assistance": {
+    kind: "info", text: "The 2026 application period ended December 18, 2026. Later applications are reviewed case by case.", until: "2027-04",
+    source: "https://www.oshawa.ca/getting-around/snow-clearing/snow-clearing-help/", verified: "2026-12",
+  },
+  "pickering-snow-clearing-program": {
+    kind: "info", text: "Registration for 2026-27 closed October 16, 2026. Late applications only if there is still space.", until: "2027-04-30",
+    source: "https://www.pickering.ca/property-roads-safety/parking-roads-and-driveways/snow-removal-and-clearing/seniors-and-persons-with-disabilities-snow-clearing/", verified: "2026-12",
+  },
   "bc-autism-funding-under-6": {
     kind: "info", text: "Open to new applications until further notice",
     source: "https://www2.gov.bc.ca/gov/content/health/managing-your-health/child-behaviour-development/support-needs/autism-spectrum-disorder/autism-funding/funding-amount", verified: "2026-12",

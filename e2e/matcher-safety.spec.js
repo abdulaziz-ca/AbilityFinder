@@ -824,8 +824,8 @@ test("money and all-conditional result copy is complete in English and French", 
   expect(copy.fr.one + copy.fr.many).not.toMatch(/CIPH|crédit d.impôt/i);
   expect(copy.fr.mixed).not.toMatch(/CIPH|crédit d.impôt/i);
   expect(copy.fr.almost).toBe("");
-  expect(copy.fr.ready).toContain("Jusqu’à ~$4,500 / an");
-  expect(copy.fr.ready).toContain("jusqu’à $90,000 à vie (REEI)");
+  expect(copy.fr.ready).toMatch(/Jusqu’à ~4\s500\s\$ \/ an/);
+  expect(copy.fr.ready).toMatch(/jusqu’à 90\s000\s\$ à vie \(REEI\)/);
   expect(copy.fr.group).toMatch(/group-title almost primary/);
   expect(copy.fr.group).toContain("D’autres points à vérifier");
 });
@@ -1012,7 +1012,8 @@ test("jurisdiction, age and status produce a clean no-match", async ({ page }) =
 
   for (const ageBand of ["under6", "6to11", "12to15", "16to17"]) {
     const underage = await evaluateProfile(page, { ageBand });
-    expect(underage.adap.status).toBe("no");
+    // Applications open about six months before 18, so 16 to 17 is one step away.
+    expect(underage.adap.status).toBe(ageBand === "16to17" ? "almost" : "no");
   }
 
   const senior = await evaluateProfile(page, { ageBand: "65plus" });
@@ -1591,7 +1592,8 @@ test("ready remains reachable while the Alberta child profile stays conditional"
   // Only the 2026-10-17 provincial income-tested benefits, whose rule is the
   // income answer itself, may be ready; everything else stays conditional.
   const abReady = Object.keys(albertaLowIncomeChild).filter((id) => albertaLowIncomeChild[id].status === "ready").sort();
-  expect(abReady).toEqual(["ab-blue-cross-non-group", "ab-child-family-benefit", "ab-rent-assistance-benefit"]);
+  expect(abReady).toEqual(["ab-blue-cross-non-group", "ab-child-family-benefit"]);
+  expect(albertaLowIncomeChild["ab-rent-assistance-benefit"].status).toBe("almost"); // renting is never asked
   expect(albertaLowIncomeChild["child-health-benefit"].status).toBe("almost");
   expect(albertaLowIncomeChild["child-health-benefit"].needs.map((need) => need.text).join(" ")).toMatch(/government health-benefit coverage/i);
 
@@ -1977,8 +1979,8 @@ test("Ottawa transit discounts are city-gated and honest about proof", async ({ 
   const base = { province: "ON", city: "Ottawa", income: "low", ageBand: "19to59", ageGroup: "adult" };
   const inOttawa = await evaluateProfile(page, base);
 
-  // EquiPass turns on income alone, which the wizard does ask.
-  expect(inOttawa["ottawa-equipass"].status).toBe("ready");
+  // EquiPass excludes people with transportation benefits from Social Services, which is never asked.
+  expect(inOttawa["ottawa-equipass"].status).toBe("almost");
   // The rest depend on proof the wizard never collects.
   expect(inOttawa["ottawa-community-pass"].status).toBe("almost");
   expect(inOttawa["ottawa-access-pass"].status).toBe("almost");
@@ -2041,6 +2043,8 @@ test("Halton SPLIT reaches Burlington, Oakville and Milton only", async ({ page 
   for (const city of ["Burlington", "Oakville", "Milton"]) {
     expect((await evaluateProfile(page, { ...base, city }))["halton-split"].status, city).toBe("ready");
   }
+  // In Halton Hills it is only for registered ActiVan or Taxi Scrip users, which is never asked.
+  expect((await evaluateProfile(page, { ...base, city: "Halton Hills" }))["halton-split"].status).toBe("almost");
   expect((await evaluateProfile(page, { ...base, city: "Mississauga" }))["halton-split"].status).toBe("no");
   expect((await evaluateProfile(page, { ...base, city: "Oakville", income: "moderate" }))["halton-split"].status).toBe("almost");
 });
@@ -2073,7 +2077,7 @@ test("city-sweep programs are city-gated and reach ready only through their own 
 });
 
 test("retried city-sweep programs are city-gated and reach ready only through their own routes", async ({ page }) => {
-  const cases = [["brantford-recreation-subsidy","ON","Brantford","ready"],["cornwall-community-bus-pass","ON","Cornwall","almost"],["dawson-creek-leisure-access","BC","Dawson Creek","ready"],["high-river-community-access-program","AB","High River","ready"],["langley-leisure-access-grant","BC","Langley","ready"],["morinville-wrap","AB","Morinville","ready"],["nelson-rdck-leisure-access","BC","Nelson","ready"],["port-coquitlam-financial-assistance","BC","Port Coquitlam","ready"],["sarnia-cnib-pass","ON","Sarnia","ready"],["taber-fee-assistance","AB","Taber","ready"],["west-vancouver-recreation-financial-assistance","BC","West Vancouver","ready"]];
+  const cases = [["brantford-recreation-subsidy","ON","Brantford","almost"],["cornwall-community-bus-pass","ON","Cornwall","almost"],["dawson-creek-leisure-access","BC","Dawson Creek","ready"],["high-river-community-access-program","AB","High River","ready"],["langley-leisure-access-grant","BC","Langley","ready"],["morinville-wrap","AB","Morinville","ready"],["nelson-rdck-leisure-access","BC","Nelson","ready"],["port-coquitlam-financial-assistance","BC","Port Coquitlam","ready"],["sarnia-cnib-pass","ON","Sarnia","almost"],["taber-fee-assistance","AB","Taber","ready"],["west-vancouver-recreation-financial-assistance","BC","West Vancouver","ready"]];
   for (const [id, province, city, best] of cases) {
     const base = { province, city, income: "low", ageBand: "19to59", ageGroup: "adult", disabilityVerified: "yes", situation: ["none"] };
     expect((await evaluateProfile(page, base))[id].status, id).toBe(best);

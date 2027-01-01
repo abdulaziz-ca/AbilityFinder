@@ -208,11 +208,10 @@ test("a later edit from another tab wins and the person is told to keep the file
   const second = await context.newPage();
   await gotoReady(second);
   expect(await second.evaluate(async () => { progress = { rdsp: "approved" }; return saveState(); })).toBe(true);
-  let notice;
-  page.once("dialog", async dialog => { notice = dialog.message(); await dialog.accept(); });
-  await Promise.all([page.waitForEvent("load"), page.click("#replaceFile")]);
+  await page.click("#replaceFile");
+  await expect(page.locator("#openError")).toContainText("Keep your file");
+  await Promise.all([page.waitForEvent("load"), page.locator("#storageNote button").click()]);
   await expect(page.locator("#backupFile")).toBeVisible();
-  expect(notice).toContain("Keep your file");
   const { live, db } = await snapshot(page);
   expect(live.progress).toEqual({ rdsp: "approved" });
   expect(db.progress).toEqual(live.progress);

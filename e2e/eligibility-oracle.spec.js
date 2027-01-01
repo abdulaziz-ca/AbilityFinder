@@ -201,8 +201,10 @@ test.describe("eligibility oracle", () => {
     // because a rough low-income or transit answer does not settle the program's own rule.
     // 318/255 on 2026-12-30: 109 local programs added (43 ready, 66 almost).
     // 277/296 on 2026-12-31: Guelph and Thunder Bay transit approve each rider themselves.
-    expect(results.filter(r => r.status === "ready")).toHaveLength(277);
-    expect(results.filter(r => r.status === "almost")).toHaveLength(296);
+    // 226/347 on 2026-12-31: programs whose own record names a fact we never ask (renting,
+    // owning, pregnancy, work, another benefit) are checks, never ready.
+    expect(results.filter(r => r.status === "ready")).toHaveLength(226);
+    expect(results.filter(r => r.status === "almost")).toHaveLength(347);
   });
 
   test("every program's best-case persona lands on its specified outcome", async ({ page }) => {

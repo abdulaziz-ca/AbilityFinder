@@ -38,7 +38,7 @@ test("REL-02: reaching the conversation cap reveals Start-new and recovers", asy
   await page.route("**/api/ask", (route) => route.fulfill({
     status: 400,
     contentType: "application/json",
-    body: JSON.stringify({ error: "This conversation is too long. Please start a new one." }),
+    body: JSON.stringify({ error: "This conversation is too long. Please start a new one.", code: "too_long" }),
   }));
 
   await openChat(page);
@@ -80,7 +80,7 @@ test("REL-02: starting a new conversation does not clear questionnaire/profile",
   // panel and #askLog live outside it, so a conversation reset must not touch this).
   const profileBefore = await question.textContent();
   // Reach the conversation cap, then start a new conversation.
-  await page.route("**/api/ask", (r) => r.fulfill({ status: 400, contentType: "application/json", body: JSON.stringify({ error: "This conversation is too long. Please start a new one." }) }));
+  await page.route("**/api/ask", (r) => r.fulfill({ status: 400, contentType: "application/json", body: JSON.stringify({ error: "This conversation is too long. Please start a new one.", code: "too_long" }) }));
   await openChat(page);
   await ask(page, "hi");
   await expect(page.locator("#askNew")).toBeVisible();
@@ -190,7 +190,7 @@ test("REL-02/03: accessible names and EN/FR copy", async ({ page }) => {
   await page.route("**/api/ask", (route) => route.fulfill({
     status: 400,
     contentType: "application/json",
-    body: JSON.stringify({ error: "This conversation is too long. Please start a new one." }),
+    body: JSON.stringify({ error: "This conversation is too long. Please start a new one.", code: "too_long" }),
   }));
   await openChat(page);
   await ask(page, "hi");

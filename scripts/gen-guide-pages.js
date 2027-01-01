@@ -317,7 +317,19 @@ function breadcrumbJson(name, canonical, lang) {
   }).replace(/</g, "\\u003c"); // Prevent HTML parsing from closing the data block.
 }
 
+/* A French page opens the app in French: add lang=fr to each link into the app that does
+   not name a language. Links to other pages, files and sites stay as they are. */
+function appLinksInFrench(html) {
+  return html.replace(/(<a\b[^>]*?\shref="(?:https:\/\/abilityfinder\.ca)?\/)(\?[^"#]*)?(?=["#])/g, (link, start, query) =>
+    /[?;&]lang=/.test(query || "") ? link : `${start}${query ? `${query}&amp;` : "?"}lang=fr`);
+}
+
+const SHARE_IMAGE = {
+  en: { file: "share-en.jpg", alt: "AbilityFinder: disability benefits across Canada", locale: "en_CA" },
+  fr: { file: "share-fr.jpg", alt: "AbilityFinder : prestations d’invalidité partout au Canada", locale: "fr_CA" },
+};
 function head({ title, desc, canonical, name, lang = "en", papers = false, alternates = null, share = false }) {
+  const image = SHARE_IMAGE[lang.startsWith("fr") ? "fr" : "en"];
   return `  <head>
     <!-- template r2 -->
     <meta charset="UTF-8" />
@@ -332,8 +344,13 @@ function head({ title, desc, canonical, name, lang = "en", papers = false, alter
     <meta property="og:description" content="${esc(desc)}" />
     <meta property="og:url" content="${esc(canonical)}" />
     <meta property="og:site_name" content="AbilityFinder" />
-    <meta property="og:image" content="${SITE}/og-image.jpg" />
+    <meta property="og:locale" content="${image.locale}" />
+    <meta property="og:image" content="${SITE}/${image.file}" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="${esc(image.alt)}" />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="${SITE}/${image.file}" />
     <link rel="icon" href="/favicon.svg${esc(assetQuery)}" type="image/svg+xml" />
     <script type="application/ld+json">${breadcrumbJson(name, canonical, lang)}</script>
     <link rel="stylesheet" href="${esc(styleHref)}" />${share ? `
@@ -486,7 +503,7 @@ function benefitPage(b) {
   const warning = tr("g2.stale");
   const stale = `<p class="side-stale" data-stale-after="${ctx.guideStaleMonths}" data-stale-warning="${esc(warning)}"${fresh.stale ? "" : " hidden"}>${ctx.icon("info")} <span>${esc(warning.replace("{n}", fresh.months))}</span></p>`;
   const link = (url, label, glyph) => `<li><a class="source-link guide-link" href="${esc(url)}" data-ext>${ctx.icon(glyph)}<span>${esc(label)}</span></a></li>`;
-  return `<!DOCTYPE html>
+  const document = `<!DOCTYPE html>
 <html lang="${L.html}">
 ${head({ title: `${pageName} — AbilityFinder`, name: pageName, desc, canonical, lang, papers: papers.length > 0 })}
   <body>
@@ -535,6 +552,7 @@ ${footer(L)}
   </body>
 </html>
 `;
+  return lang.startsWith("fr") ? appLinksInFrench(document) : document;
 }
 
 function topicPage(topic) {
@@ -592,7 +610,7 @@ function sitePage({ id, lang, path: route }) {
   });
   const other = lang === "en" ? "fr" : "en";
   const name = PERMANENT.NAMES[id][lang];
-  return `<!DOCTYPE html>
+  const document = `<!DOCTYPE html>
 <html lang="${L.html}">
 ${head({ title: `${name} — AbilityFinder`, name, desc: page.lede, canonical: SITE + route, lang, alternates: PERMANENT.PATHS[id], share: id === "share" })}
   <body>
@@ -612,6 +630,7 @@ ${footer(L)}
   </body>
 </html>
 `;
+  return lang.startsWith("fr") ? appLinksInFrench(document) : document;
 }
 
 const skippedIds = [];

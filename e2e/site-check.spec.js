@@ -218,6 +218,6 @@ test("Back from a home page guide returns to its card; Read Aloud reads all four
   await expect(page.locator("html")).toHaveAttribute("data-view", "privacy");
   await page.goBack();
   await expect(page.locator('[data-start-guide="rdsp"]')).toBeFocused();
-  const read = await page.evaluate(() => { buildTtsUnits(); return ttsUnits.map((el) => el.textContent.replace(/\s+/g, " ")); });
+  const read = await page.evaluate(() => { buildTtsUnits(); return ttsUnits.map(({ text }) => text.replace(/\s+/g, " ")); });
   for (const amount of ["$204.20", "$290", "$4,500", "$860"]) expect(read.filter((text) => text.includes(amount)).length, amount).toBeGreaterThanOrEqual(1);
 });

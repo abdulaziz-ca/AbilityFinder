@@ -17,7 +17,7 @@ test('converted context stays on guides while unresolved checks prevent false re
   for (const [id, status] of statuses) expect(status, id).toBe('almost');
   const cdb = catalogue.find(b => b.id === 'cdb-adult');
   const rdsp = catalogue.find(b => b.id === 'rdsp');
-  expect(cdb.requires).toEqual(['dtc', 'workingAge', 'cdbTaxFiling', 'cdbStatus']);
+  expect(cdb.requires).toEqual(['dtc', 'cdbAge', 'cdbTaxFiling', 'cdbStatus']);
   expect(rdsp.requires).toEqual(['dtc', 'under60', 'rdspOpening', 'rdspContributionWindow']);
   expect(catalogue.find(b => b.id === 'bc-cy-disability-benefit').requires).toContain('bcCydbIntake');
   const gates = await page.evaluate(() => ({

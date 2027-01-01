@@ -29,8 +29,11 @@ for (const persona of personas) {
       // depends on family size and the Disability Tax Credit, which nobody is asked here.
       // bc-child is 28 since 2026-12-29: the B.C. disability supplement was added, and SAET
       // is no longer ruled out under six, because it can start at five or on school entry.
-      'ab-self': [3, 23], 'bc-child': [5, 28], 'on-family': [6, 22],
-      'bc-self': [11, 24], 'no-matches': [0, 11], returning: [3, 23],
+      // 2026-12-31: one rent or electricity program in each of AB, BC and ON moved from ready to
+      // check, because nobody is asked who rents or whose name is on the bill. Lloydminster
+      // recreation is a check across Alberta: its residency rule has an exception.
+      'ab-self': [2, 25], 'bc-child': [4, 29], 'on-family': [5, 23],
+      'bc-self': [11, 24], 'no-matches': [0, 11], returning: [2, 25],
     };
     const [ready, almost] = counts[persona.id];
     await expect(page.locator('.benefit.ready')).toHaveCount(ready);

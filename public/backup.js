@@ -102,6 +102,23 @@
     // Project again on input: even a handwritten file cannot grant consent.
     return { made, data: build(data) };
   }
+  /* One answer list as the questionnaire would have made it: each choice once, and "none" or
+     "not sure" only when nothing else is chosen. Of two such choices alone, the last
+     listed ("not sure") stays, since it rules nothing out. exclusive: { key: [values] } */
+  function tidyAnswers(answers, exclusive) {
+    const tidy = { ...answers };
+    let changed = false;
+    for (const [key, alone] of Object.entries(exclusive)) {
+      if (!Array.isArray(answers[key])) continue;
+      let list = [...new Set(answers[key])];
+      const real = list.filter(value => !alone.includes(value));
+      if (real.length) list = real;
+      else if (list.length > 1) list = [[...alone].reverse().find(value => list.includes(value))];
+      if (list.length !== answers[key].length) changed = true;
+      tidy[key] = list;
+    }
+    return { answers: tidy, changed };
+  }
   // Defaults added by the current app are harmless. Every value in the file
   // must survive, including ordered log entries and individual answer choices.
   function kept(before, after) {
@@ -127,5 +144,5 @@
       losses: fields.filter(key => !kept(before[key], restored[key])),
     };
   }
-  return Object.freeze({ MAX_BYTES, build, seal, open, summary });
+  return Object.freeze({ MAX_BYTES, build, seal, open, summary, tidyAnswers });
 });

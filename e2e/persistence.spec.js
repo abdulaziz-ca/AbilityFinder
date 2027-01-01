@@ -394,7 +394,8 @@ test("browse filters, UI flags and consent recover while free text stays out of 
   });
   expect(JSON.stringify(state)).not.toContain("askHistory");
   expect(JSON.stringify(state)).not.toContain("postal");
-  expect(await page.evaluate(() => Object.keys(localStorage))).toEqual([]);
+  // Only the theme and text size, which guide pages share. Never an answer.
+  expect(await page.evaluate(() => Object.keys(localStorage))).toEqual(["abilityfinder.display.theme"]);
   expect(await page.evaluate(() => document.cookie)).toBe("");
   await expectHealthy(page);
 });
@@ -596,7 +597,15 @@ test("a stale second tab cannot overwrite newer wizard state", async ({ page, co
   await expect.poll(async () => (await storedState(page)).view).toBe("wizard");
 
   await stale.locator(".js-browse").first().click();
+  // The older tab writes nothing, says so, and keeps saying so while it is used.
+  const notice = stale.locator("#storageNote");
+  await expect(notice).toContainText("Your last change was not saved");
+  await stale.evaluate(() => { answers.province = "AB"; return saveState(); });
+  await expect(notice).toBeVisible();
+  expect(await storedState(stale)).toMatchObject({ view: "wizard", answers: { province: null } });
+  await notice.getByRole("button", { name: "Reload" }).click();
   await expect(stale.locator(".step-q")).toBeVisible();
+  await expect(notice).toHaveCount(0);
   expect((await storedState(stale)).view).toBe("wizard");
   expect(errors).toEqual([]);
 });

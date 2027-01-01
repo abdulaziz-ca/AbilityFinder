@@ -142,7 +142,7 @@ test("Other programs groups programs by situation and each one opens its guide",
   expect(new Set(heads).size).toBe(heads.length);
   await expect(section.locator("h2")).toHaveText(`Other programs to check (${await section.locator('[data-result-group="g2"]').count()})`);
   // Read Aloud says each program once.
-  expect(await page.evaluate(() => { buildTtsUnits(); return [...document.querySelectorAll(".os-prog .cr-name")].map((el) => ttsUnits.filter((u) => u.contains(el)).length); })).toEqual(Array(await section.locator(".os-prog").count()).fill(1));
+  expect(await page.evaluate(() => { buildTtsUnits(); return [...document.querySelectorAll(".os-prog .cr-name")].map((el) => ttsUnits.filter((u) => u.el.contains(el)).length); })).toEqual(Array(await section.locator(".os-prog").count()).fill(1));
   const shared = cards.filter({ hasText: "Medical Expense Tax Credit" });
   await expect(shared).toContainText("Disability Supports Deduction");
   await shared.getByRole("link", { name: /Medical Expense Tax Credit/ }).click();
@@ -466,7 +466,7 @@ test("Read Aloud reads Start with one but no example window", async ({ page }) =
   await gotoReady(page);
   expect(await page.evaluate(() => {
     buildTtsUnits();
-    return [ttsUnits.some((el) => el.closest(".v2-start")), ttsUnits.some((el) => el.closest(".bx-win"))];
+    return [ttsUnits.some(({ el }) => el.closest(".v2-start")), ttsUnits.some(({ el }) => el.closest(".bx-win"))];
   })).toEqual([true, false]);
 });
 
@@ -608,7 +608,7 @@ test("the demos hold nothing focusable, each panel says what it shows, and Read 
   const said = await page.locator('.v2-stage [role="tabpanel"] > .sr-only').allTextContents();
   expect(said).toHaveLength(7);
   expect(said.every((s) => s.startsWith("Example:"))).toBe(true);
-  expect(await page.evaluate(() => { buildTtsUnits(); return ttsUnits.some((el) => el.closest(".bx-win")); })).toBe(false);
+  expect(await page.evaluate(() => { buildTtsUnits(); return ttsUnits.some(({ el }) => el.closest(".bx-win")); })).toBe(false);
 });
 
 test("at 320px the page and every demo fit, in English and French", async ({ page }) => {
@@ -703,7 +703,7 @@ test("the move shortcut focuses the explorer with no province and Read Aloud inc
   await expect(page.locator("#v2ex-prov")).toBeFocused();
   expect(await page.evaluate(() => {
     buildTtsUnits();
-    return ttsUnits.filter((el) => el.closest(".v2-life-panel")).map((el) => el.textContent.trim());
+    return ttsUnits.filter(({ el }) => el.closest(".v2-life-panel")).map(({ text }) => text.trim());
   })).toEqual([
     "Check what changes after a move",
     "Moving to another province See what moves with you and what stops.",

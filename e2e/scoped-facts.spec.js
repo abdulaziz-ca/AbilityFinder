@@ -58,6 +58,7 @@ for (const id of ids) test(`${id}: scoped optional answers, stable focus, persis
   await checks.locator('summary').click();
   await expect(checks.locator('input:checked')).toHaveCount(0);
   await checks.getByRole('radio', {name:'Yes', exact:true}).check();
+  page.once('dialog', dialog => dialog.accept()); // switching person asks first
   await page.evaluate(async () => { applyWizardSelection(STEPS.find(s => s.id === 'forWho'), 'family'); await saveState(); });
   expect(await page.evaluate(() => confirmedFacts)).toEqual({});
   await page.reload(); await waitForAppReady(page);

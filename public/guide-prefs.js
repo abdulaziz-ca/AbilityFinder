@@ -42,7 +42,7 @@ var DESIGN_V2 = true;
     if (notFound) {
       document.title = `${t("notFound.title", lang)} · AbilityFinder`;
       document.querySelectorAll("[data-i18n]").forEach(el => { el.textContent = t(el.dataset.i18n, lang); });
-      if (lang === "fr") document.querySelector(".not-found a").href = "/?lang=fr";
+      if (lang === "fr") document.querySelectorAll("[data-href-fr]").forEach(el => { el.href = el.dataset.hrefFr; });
     }
     themeChoice = document.querySelector("#guideTheme");
     textChoice = document.querySelector("#guideText");

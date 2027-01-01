@@ -32,8 +32,7 @@
 # Every page loads these as name?v=N, and a given N never changes content: the
 # data-procedure guard (test/data-procedure.test.js) fails CI when one of them
 # changes without a ?v bump. So a returning visitor needs no revalidation round
-# trip per file (site audit 2026-10, D-ENGINEERING.md P2-1). embed.js is
-# unversioned and deliberately absent.
+# trip per file (site audit 2026-10, D-ENGINEERING.md P2-1).
 /app.js
   Cache-Control: public, max-age=31536000, immutable
 /data-core.js

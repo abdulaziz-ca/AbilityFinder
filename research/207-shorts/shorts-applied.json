@@ -1,4 +1,44 @@
 {
+  "cdbAge": {
+    "short": "Check how close you are to turning eighteen",
+    "who": ["you"],
+    "reason": "Canada Disability Benefit record, its own sentence on applying before 18 (2026-12-31)"
+  },
+  "ottawaTransportBenefits": {
+    "short": "Check that you do not get transportation benefits from Social Services",
+    "who": ["you"],
+    "reason": "Ottawa EquiPass record, its own rule (2026-12-31)"
+  },
+  "adultBenefitAge": {
+    "short": "Check how close you are to turning eighteen",
+    "who": ["you"],
+    "reason": "Names the fact the questions did not settle (2026-12-31)"
+  },
+  "nsPreschoolAutismRoute": {
+    "short": "Have concerns? Talk to your care provider",
+    "who": ["you", "professional"],
+    "reason": "Names the fact the questions did not settle (2026-12-31)"
+  },
+  "nsSeniorsPharmacareCoverage": {
+    "short": "Check that you have no other drug coverage",
+    "who": ["you"],
+    "reason": "Names the fact the questions did not settle (2026-12-31)"
+  },
+  "onChildrensRehabAge": {
+    "short": "Check the age limit for people in school",
+    "who": ["you"],
+    "reason": "Names the fact the questions did not settle (2026-12-31)"
+  },
+  "lowIncome": {
+    "short": "Check the income limit for your family size",
+    "who": ["you", "program"],
+    "reason": "Names the fact the questions did not settle (2026-12-31)"
+  },
+  "bcStcIncome": {
+    "short": "Check your net income against the credit's limits",
+    "who": ["you"],
+    "reason": "Names the fact the questions did not settle (2026-12-31)"
+  },
   "beaumont": {
     "short": "Check that you live in the City's service area",
     "who": ["you"],
@@ -1062,7 +1102,7 @@
     "reason": "City-sweep record white-rock-leisure-access (2026-10-17)"
   },
   "brantfordRecreationSubsidyRoute": {
-    "short": "Check the program's income test",
+    "short": "Check the child's age and the City's income chart",
     "who": ["you", "program"],
     "reason": "City-sweep record brantford-recreation-subsidy (2026-10-17)"
   },
@@ -1102,9 +1142,9 @@
     "reason": "City-sweep record port-coquitlam-financial-assistance (2026-10-17)"
   },
   "sarniaCnibPassRoute": {
-    "short": "Check the disability documents the program asks for",
-    "who": ["you", "professional"],
-    "reason": "City-sweep record sarnia-cnib-pass (2026-10-17)"
+    "short": "Check that you hold a CNIB card",
+    "who": ["you"],
+    "reason": "Names the fact the questions did not settle (2026-12-31)"
   },
   "taberFeeAssistanceRoute": {
     "short": "Check the program's income test",
@@ -1127,12 +1167,12 @@
     "reason": "Provincial-sweep record on-dso-adult-services (2026-10-17)"
   },
   "onEnhancedRespiteRoute": {
-    "short": "Check the disability documents the program asks for",
-    "who": ["you", "professional"],
-    "reason": "Provincial-sweep record on-enhanced-respite (2026-10-17)"
+    "short": "Check the round-the-clock care and medical equipment rules",
+    "who": ["you", "program"],
+    "reason": "Names the fact the questions did not settle (2026-12-31)"
   },
   "onGainsRoute": {
-    "short": "Check the program's income test",
+    "short": "Check that you get Old Age Security and the Supplement",
     "who": ["you", "program"],
     "reason": "Provincial-sweep record on-gains (2026-10-17)"
   },
@@ -1147,7 +1187,7 @@
     "reason": "Provincial-sweep record on-ontario-works (2026-10-17)"
   },
   "onSeniorsDentalRoute": {
-    "short": "Check the program's income test",
+    "short": "Check other dental benefits and the income limit",
     "who": ["you", "program"],
     "reason": "Provincial-sweep record on-seniors-dental (2026-10-17)"
   },
@@ -1182,7 +1222,7 @@
     "reason": "Provincial-sweep record on-odsp-health-benefits (2026-10-17)"
   },
   "onOespRoute": {
-    "short": "Check the program's income test",
+    "short": "Check whose name is on the electricity bill, and the income levels",
     "who": ["you", "program"],
     "reason": "Provincial-sweep record on-oesp (2026-10-17)"
   },
@@ -1217,12 +1257,12 @@
     "reason": "Provincial-sweep record bc-ppmb (2026-10-17)"
   },
   "bcRentalAssistanceProgramRoute": {
-    "short": "Check the income test, your dependent child and that you are not on assistance",
+    "short": "Check your rent, income and dependent child, and that you are not on assistance",
     "who": ["you", "program"],
     "reason": "Provincial-sweep record bc-rental-assistance-program (2026-10-17)"
   },
   "bcSaferRoute": {
-    "short": "Check the program's income test",
+    "short": "Check your rent and the income limit",
     "who": ["you", "program"],
     "reason": "Provincial-sweep record bc-safer (2026-10-17)"
   },
@@ -1252,27 +1292,27 @@
     "reason": "Provincial-sweep record ab-income-support (2026-10-17)"
   },
   "abRentAssistanceBenefitRoute": {
-    "short": "Check the program's income test",
+    "short": "Check that you rent, and the local income limit",
     "who": ["you", "program"],
     "reason": "Provincial-sweep record ab-rent-assistance-benefit (2026-10-17)"
   },
   "abSeniorsBenefitRoute": {
-    "short": "Check the program's income test",
+    "short": "Check that you get Old Age Security, and the income test",
     "who": ["you", "program"],
     "reason": "Provincial-sweep record ab-seniors-benefit (2026-10-17)"
   },
   "abSeniorsDentalOpticalRoute": {
-    "short": "Check the program's income test",
+    "short": "Check that you are approved for Seniors Financial Assistance",
     "who": ["you", "program"],
     "reason": "Provincial-sweep record ab-seniors-dental-optical (2026-10-17)"
   },
   "abSeniorsSpecialNeedsAssistanceRoute": {
-    "short": "Check the program's income test",
+    "short": "Check your Seniors Financial Assistance application and income",
     "who": ["you", "program"],
     "reason": "Provincial-sweep record ab-seniors-special-needs-assistance (2026-10-17)"
   },
   "abSharpRoute": {
-    "short": "Check the program's income test",
+    "short": "Check that you own your home, and the income limit",
     "who": ["you", "program"],
     "reason": "Provincial-sweep record ab-sharp (2026-10-17)"
   },
@@ -1302,7 +1342,7 @@
     "reason": "Provincial-sweep record sk-employment-incentive (2026-10-17)"
   },
   "skHousingBenefitRoute": {
-    "short": "Check the program's income test",
+    "short": "Check that you rent, your rent share and the income limit",
     "who": ["you", "program"],
     "reason": "Provincial-sweep record sk-housing-benefit (2026-10-17)"
   },
@@ -1317,7 +1357,7 @@
     "reason": "Provincial-sweep record sk-supplementary-health (2026-10-17)"
   },
   "skFamilyHealthBenefitsRoute": {
-    "short": "Check the income test and that you are raising a child",
+    "short": "Check the income test and that you are a working family",
     "who": ["you", "program"],
     "reason": "Provincial-sweep record sk-family-health-benefits (2026-10-17)"
   },
@@ -1332,7 +1372,7 @@
     "reason": "Provincial-sweep record sk-seniors-drug-plan (2026-10-17)"
   },
   "skSeniorsIncomePlanRoute": {
-    "short": "Check the program's income test",
+    "short": "Check that you get Old Age Security and the Supplement",
     "who": ["you", "program"],
     "reason": "Provincial-sweep record sk-seniors-income-plan (2026-10-17)"
   },
@@ -1357,7 +1397,7 @@
     "reason": "Provincial-sweep record sk-home-care (2026-10-17)"
   },
   "skAdaptationsForIndependenceRoute": {
-    "short": "Check the disability, income and asset limits",
+    "short": "Check that you own the home, and the disability, income and asset limits",
     "who": ["you", "program"],
     "reason": "Provincial-sweep record sk-adaptations-for-independence (2026-10-17)"
   },
@@ -1367,12 +1407,12 @@
     "reason": "Provincial-sweep record sk-eapd (2026-10-17)"
   },
   "skPersonalCareHomeBenefitRoute": {
-    "short": "Check the program's income test",
+    "short": "Check the care home and income rules",
     "who": ["you", "program"],
-    "reason": "Provincial-sweep record sk-personal-care-home-benefit (2026-10-17)"
+    "reason": "Names the fact the questions did not settle (2026-12-31)"
   },
   "skActiveFamiliesBenefitRoute": {
-    "short": "Check the family income limit and the child's age",
+    "short": "Check your child's activity and age, and the family income limit",
     "who": ["you", "program"],
     "reason": "Provincial-sweep record sk-active-families-benefit (2026-10-17)"
   },
@@ -1412,7 +1452,7 @@
     "reason": "Saskatchewan city record moose-jaw-discounted-monthly-pass (2026-10-18)"
   },
   "saskatoonAccessibleParkingPermitSubsidyRoute": {
-    "short": "Check the program's income test",
+    "short": "Check your SaskAbilities placard and the income limit",
     "who": ["you", "program"],
     "reason": "Saskatchewan city record saskatoon-accessible-parking-permit-subsidy (2026-10-18)"
   },
@@ -1432,7 +1472,7 @@
     "reason": "Provincial-sweep record mb-eia (2026-10-17)"
   },
   "mbRentAssistRoute": {
-    "short": "Check the program's income test",
+    "short": "Check that you rent, and the income limit",
     "who": ["you", "program"],
     "reason": "Provincial-sweep record mb-rent-assist (2026-10-17)"
   },
@@ -1467,17 +1507,17 @@
     "reason": "Provincial-sweep record mb-primary-caregiver-tax-credit (2026-10-17)"
   },
   "mbChildBenefitRoute": {
-    "short": "Check the income test and that you are raising a child",
+    "short": "Check the income test, your child and that you do not get EIA",
     "who": ["you", "program"],
     "reason": "Provincial-sweep record mb-child-benefit (2026-10-17)"
   },
   "mb55PlusRoute": {
-    "short": "Check your age and the income ranges",
+    "short": "Check your age, the income ranges and that you do not get EIA",
     "who": ["you", "program"],
     "reason": "Provincial-sweep record mb-55-plus (2026-10-17)"
   },
   "mbResidentialAdaptationsRoute": {
-    "short": "Check the disability and income limits",
+    "short": "Check that you own the home, and the disability and income limits",
     "who": ["you", "professional"],
     "reason": "Provincial-sweep record mb-residential-adaptations (2026-10-17)"
   },
@@ -1502,9 +1542,9 @@
     "reason": "Provincial-sweep record mb-rent-supplement (2026-10-17)"
   },
   "mbPrenatalBenefitRoute": {
-    "short": "Check the program's income test",
+    "short": "Check the pregnancy and income rules",
     "who": ["you", "program"],
-    "reason": "Provincial-sweep record mb-prenatal-benefit (2026-10-17)"
+    "reason": "Names the fact the questions did not settle (2026-12-31)"
   },
   "brandonCnibFreeTransitRoute": {
     "short": "Check that you hold a CNIB card",
@@ -1547,12 +1587,12 @@
     "reason": "Provincial-sweep record nb-vehicle-retrofit (2026-10-17)"
   },
   "nbPrescriptionDrugProgramRoute": {
-    "short": "Check the income or disability route",
+    "short": "Check that you fit one of the listed groups",
     "who": ["you", "program"],
     "reason": "Provincial-sweep record nb-prescription-drug-program (2026-10-17)"
   },
   "nbHealthySmilesClearVisionRoute": {
-    "short": "Check the program's income test",
+    "short": "Check the federal dental plan, other coverage and the income limit",
     "who": ["you", "program"],
     "reason": "Provincial-sweep record nb-healthy-smiles-clear-vision (2026-10-17)"
   },
@@ -1587,19 +1627,19 @@
     "reason": "Provincial-sweep record nb-health-services-equipment (2026-10-17)"
   },
   "nbPortableRentSupplementRoute": {
-    "short": "Check the disability and income ceiling",
+    "short": "Check your housing situation, the disability and the income ceiling",
     "who": ["you", "professional"],
     "reason": "Provincial-sweep record nb-portable-rent-supplement (2026-10-17)"
   },
   "nbRentSupplementRoute": {
-    "short": "Check the program's income test",
+    "short": "Check your housing situation and the income ceiling",
     "who": ["you", "program"],
     "reason": "Provincial-sweep record nb-rent-supplement (2026-10-17)"
   },
   "nbRrapRoute": {
-    "short": "Check the activity restriction and income limit",
+    "short": "Check home ownership and the income limit",
     "who": ["you", "professional"],
-    "reason": "Provincial-sweep record nb-rrap (2026-10-17)"
+    "reason": "Names the fact the questions did not settle (2026-12-31)"
   },
   "nbAmbulanceFeeExemptionRoute": {
     "short": "Check that you get the assistance program it names",
@@ -1627,7 +1667,7 @@
     "reason": "Provincial-sweep record nb-hearing-aid-program (2026-10-17)"
   },
   "nbPublicHousingRoute": {
-    "short": "Check the program's income test",
+    "short": "Check your housing situation and the income ceiling",
     "who": ["you", "program"],
     "reason": "Provincial-sweep record nb-public-housing (2026-10-17)"
   },
@@ -1637,7 +1677,7 @@
     "reason": "Provincial-sweep record nb-seniors-home-renovation-credit (2026-10-17)"
   },
   "nbChildcareAssistanceRoute": {
-    "short": "Check the income limit and your child's age",
+    "short": "Check your child's program, the parents' work or study, and the income limit",
     "who": ["you", "program"],
     "reason": "Provincial-sweep record nb-childcare-assistance (2026-10-17)"
   },
@@ -1657,7 +1697,7 @@
     "reason": "Provincial-sweep record ns-disability-support-program (2026-10-17)"
   },
   "nsDirectFamilySupportChildrenRoute": {
-    "short": "Check the disability documents the program asks for",
+    "short": "Check the disability documents and the income guidelines",
     "who": ["you", "professional"],
     "reason": "Provincial-sweep record ns-direct-family-support-children (2026-10-17)"
   },
@@ -1677,12 +1717,12 @@
     "reason": "Provincial-sweep record ns-family-pharmacare (2026-10-17)"
   },
   "nsHarpRoute": {
-    "short": "Check the program's income test",
+    "short": "Check that you pay for your own heat, and the income test",
     "who": ["you", "program"],
     "reason": "Provincial-sweep record ns-harp (2026-10-17)"
   },
   "nsSeniorsCareGrantRoute": {
-    "short": "Check the program's income test",
+    "short": "Check whose name is on your title or lease, and the income limit",
     "who": ["you", "program"],
     "reason": "Provincial-sweep record ns-seniors-care-grant (2026-10-17)"
   },
@@ -1697,7 +1737,7 @@
     "reason": "Provincial-sweep record ns-housing-repair-accessibility (2026-10-17)"
   },
   "nsRentSupplementRoute": {
-    "short": "Check the program's income test",
+    "short": "Check that you rent, your rent share and the income limits",
     "who": ["you", "program"],
     "reason": "Provincial-sweep record ns-rent-supplement (2026-10-17)"
   },
@@ -1732,17 +1772,17 @@
     "reason": "Provincial-sweep record ns-public-housing (2026-10-17)"
   },
   "nsAmbulanceFeeWaiverRoute": {
-    "short": "Check the program's income test",
+    "short": "Check your ambulance bill date and income",
     "who": ["you", "program"],
-    "reason": "Provincial-sweep record ns-ambulance-fee-waiver (2026-10-17)"
+    "reason": "Names the fact the questions did not settle (2026-12-31)"
   },
   "nsStudentLoanForgivenessDisabilitiesRoute": {
-    "short": "Check the disability documents the program asks for",
+    "short": "Check your student loan and course load",
     "who": ["you", "professional"],
-    "reason": "Provincial-sweep record ns-student-loan-forgiveness-disabilities (2026-10-17)"
+    "reason": "Names the fact the questions did not settle (2026-12-31)"
   },
   "bridgewaterProKidsRoute": {
-    "short": "Check the program's income test",
+    "short": "Check the income test and that you are raising a child",
     "who": ["you", "program"],
     "reason": "Nova Scotia city record bridgewater-pro-kids (2026-10-18)"
   },
@@ -1787,7 +1827,7 @@
     "reason": "Provincial-sweep record ns-respite-care (2026-10-17)"
   },
   "nsChildCareSubsidyRoute": {
-    "short": "Check the income limit and your child's age",
+    "short": "Check your child care setting, your child's age and the income limit",
     "who": ["you", "program"],
     "reason": "Provincial-sweep record ns-child-care-subsidy (2026-10-17)"
   },
@@ -1817,7 +1857,7 @@
     "reason": "Provincial-sweep record pe-dental-care (2026-10-17)"
   },
   "peHomeEnergyLowIncomeRoute": {
-    "short": "Check the program's income test",
+    "short": "Check that you own the home or pay its heating, and the income limit",
     "who": ["you", "program"],
     "reason": "Provincial-sweep record pe-home-energy-low-income (2026-10-17)"
   },
@@ -1867,7 +1907,7 @@
     "reason": "Provincial-sweep record pe-seniors-housing (2026-10-17)"
   },
   "peChildCareSubsidyRoute": {
-    "short": "Check the income test and your child's age",
+    "short": "Check your child care, your child's age and the income test",
     "who": ["you", "program"],
     "reason": "Provincial-sweep record pe-child-care-subsidy (2026-10-17)"
   },
@@ -1927,7 +1967,7 @@
     "reason": "Provincial-sweep record nl-child-benefit (2026-10-17)"
   },
   "nlPrenatalNutritionRoute": {
-    "short": "Check the income test and your child's age",
+    "short": "Check the pregnancy or child rule, and the income benefit",
     "who": ["you", "program"],
     "reason": "Provincial-sweep record nl-prenatal-nutrition (2026-10-17)"
   },
@@ -1962,7 +2002,7 @@
     "reason": "Provincial-sweep record nl-home-support (2026-10-17)"
   },
   "nlSpecialChildWelfareAllowanceRoute": {
-    "short": "Check the disability documents the program asks for",
+    "short": "Check the disability documents and the financial needs test",
     "who": ["you", "professional"],
     "reason": "Provincial-sweep record nl-special-child-welfare-allowance (2026-10-17)"
   },
@@ -1992,7 +2032,7 @@
     "reason": "Provincial-sweep record nl-home-repair (2026-10-17)"
   },
   "nlRentalHousingRoute": {
-    "short": "Check the program's income test",
+    "short": "Check your rent share or home, and the income levels",
     "who": ["you", "program"],
     "reason": "Provincial-sweep record nl-rental-housing (2026-10-17)"
   },
@@ -2002,9 +2042,9 @@
     "reason": "Provincial-sweep record nl-housing-benefit (2026-10-17)"
   },
   "nlSeniorsBenefitRoute": {
-    "short": "Check the program's income test",
+    "short": "Check your age at year end and the income test",
     "who": ["you", "program"],
-    "reason": "Provincial-sweep record nl-seniors-benefit (2026-10-17)"
+    "reason": "Names the fact the questions did not settle (2026-12-31)"
   },
   "nlIncomeSupplementRoute": {
     "short": "Check the program's income test",
@@ -2012,9 +2052,9 @@
     "reason": "Provincial-sweep record nl-income-supplement (2026-10-17)"
   },
   "nlChildCareSubsidyRoute": {
-    "short": "Check the program's income test",
+    "short": "Check the child care, service need and income rules",
     "who": ["you", "program"],
-    "reason": "Provincial-sweep record nl-child-care-subsidy (2026-10-17)"
+    "reason": "Names the fact the questions did not settle (2026-12-31)"
   },
   "nlStudentDisabilitiesRoute": {
     "short": "Check the disability verification form",
@@ -2027,12 +2067,12 @@
     "reason": "Newfoundland and Labrador city record st-johns-children-recreation-subsidy (2026-10-18)"
   },
   "stJohnsAdultRecreationSubsidyRoute": {
-    "short": "Check the program's income test",
+    "short": "Check the adult age rule and the income test",
     "who": ["you", "program"],
     "reason": "Newfoundland and Labrador city record st-johns-adult-recreation-subsidy (2026-10-18)"
   },
   "stJohnsAttendantPassRoute": {
-    "short": "Check the disability documents the program asks for",
+    "short": "Ask a professional to confirm you need a support person",
     "who": ["you", "professional"],
     "reason": "Newfoundland and Labrador city record st-johns-attendant-pass (2026-10-18)"
   },
@@ -2187,7 +2227,7 @@
     "reason": "Provincial-sweep record qc-supplement-loyer (2026-10-17)"
   },
   "qcAdaptationVehiculeRoute": {
-    "short": "Vérifiez les documents sur l’incapacité demandés",
+    "short": "Vérifiez le handicap physique et la recommandation d’un ergothérapeute",
     "who": ["you", "professional"],
     "reason": "Provincial-sweep record qc-adaptation-vehicule (2026-10-17)"
   },
@@ -2197,9 +2237,9 @@
     "reason": "Provincial-sweep record qc-carte-accompagnement-loisir (2026-10-17)"
   },
   "qcAllocationLogementRoute": {
-    "short": "Vérifiez le critère de revenu du programme",
+    "short": "Vérifiez l’âge ou la famille, et le revenu",
     "who": ["you", "program"],
-    "reason": "Provincial-sweep record qc-allocation-logement (2026-10-17)"
+    "reason": "Names the fact the questions did not settle (2026-12-31)"
   },
   "qcHlmRoute": {
     "short": "Vérifiez le critère de revenu du programme",
@@ -2247,7 +2287,7 @@
     "reason": "Quebec city record trois-rivieres-tarification-sociale (2026-10-18)"
   },
   "qcCarteAccompagnementAutocarRoute": {
-    "short": "Vérifiez les documents sur l’incapacité demandés",
+    "short": "Vérifiez que vous avez besoin d’un accompagnateur",
     "who": ["you", "professional"],
     "reason": "Provincial-sweep record qc-carte-accompagnement-autocar (2026-10-17)"
   },
@@ -2307,7 +2347,7 @@
     "reason": "Provincial-sweep record qc-services-optometriques (2026-10-17)"
   },
   "halifaxAffordableTransitPassRoute": {
-    "short": "Check the program's income test",
+    "short": "Check that you do not get Community Services assistance, and your income",
     "who": ["you", "program"],
     "reason": "Nova Scotia city record halifax-affordable-transit-pass (2026-10-18)"
   },
