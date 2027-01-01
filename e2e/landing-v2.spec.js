@@ -497,7 +497,12 @@ test("print holds a paused window where it was", async ({ page }) => {
   await page.locator(".v2-how .v2-pause").click();
   const before = await windowState(panel);
   await page.evaluate(() => { window.dispatchEvent(new Event("beforeprint")); window.dispatchEvent(new Event("afterprint")); });
-  expect(await windowState(panel)).toEqual(before);
+  const after = await windowState(panel);
+  // Firefox can place the same spot a few hundredths of a pixel away; half a pixel is not a move.
+  const spot = (state) => state.pointer.match(/-?[\d.]+(?=px)/g).map(Number);
+  expect(spot(after)).toHaveLength(2);
+  spot(after).forEach((v, i) => expect(Math.abs(v - spot(before)[i])).toBeLessThan(0.5));
+  expect({ ...after, pointer: "" }).toEqual({ ...before, pointer: "" });
 });
 
 // One window per tab in "How it works" and "Everything you need to apply".
