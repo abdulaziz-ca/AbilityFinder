@@ -205,8 +205,9 @@ test.describe("eligibility oracle", () => {
     // owning, pregnancy, work, another benefit) are checks, never ready.
     // 221/352 on 2027-01-01: the BC Sales Tax Credit, PEI Catastrophic Drug, two child
     // disability programs (NS, NL) and NS preschool autism each name a fact we never ask.
-    expect(results.filter(r => r.status === "ready")).toHaveLength(221);
-    expect(results.filter(r => r.status === "almost")).toHaveLength(352);
+    // 217/356 after the launch check: four last-resort income programs became checks.
+    expect(results.filter(r => r.status === "ready")).toHaveLength(217);
+    expect(results.filter(r => r.status === "almost")).toHaveLength(356);
   });
 
   test("every program's best-case persona lands on its specified outcome", async ({ page }) => {

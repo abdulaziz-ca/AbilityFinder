@@ -9,7 +9,7 @@ test("catalog explorer filters by province and topic and opens a guide that retu
   await page.emulateMedia({ reducedMotion: "reduce" });
   await gotoReady(page);
   const explorer = page.locator(".v2-explore");
-  await expect(page.locator(".eyebrow").first()).toHaveText(/Canada-wide/);
+  await expect(page.locator(".eyebrow").first()).toHaveText("Federal, provincial and selected local programs");
   await expect(explorer.locator(".v2-ex-item")).toHaveCount(5);
   const federal = Number(await page.locator("#v2ex-n").getAttribute("data-n"));
 
@@ -273,7 +273,7 @@ test("catalog filter chips are in French on the French site, English unchanged",
   await page.evaluate(() => { LANG = "fr"; render(); });
   await expect(page.locator('[data-blevel="Federal"]')).toHaveText("Fédéral");
   await expect(page.locator('[data-blevel="British Columbia"]')).toHaveText("Colombie-Britannique");
-  await expect(page.locator('[data-bdis="physical"]')).toHaveText("Physique / mobilité");
+  await expect(page.locator('[data-bdis="physical"]')).toHaveText("Handicap physique ou mobilité réduite");
   await expect(page.locator('[data-btheme="all"]')).toHaveText("Toutes les catégories");
 });
 

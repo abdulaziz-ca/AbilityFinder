@@ -253,11 +253,11 @@
     {
       title: ["Danger right now", "Danger immédiat"],
       parts: [
-        line(["Nunavut has no 9-1-1", "Le Nunavut n’a pas de 9-1-1"], [call("1-867-979-1111", "RCMP emergency line", "ligne d’urgence de la GRC"), web("rcmpNu")],
-          ["You can also dial the first three digits of your local RCMP number, then 1111.", "Vous pouvez aussi composer les trois premiers chiffres du numéro local de la GRC, puis 1111."],
-          ["Fire and ambulance have their own local numbers. If you are not sure, call the RCMP emergency line.", "Les pompiers et l’ambulance ont leurs propres numéros locaux. En cas de doute, appelez la ligne d’urgence de la GRC."],
+        line(["Nunavut has no 9-1-1", "Le Nunavut n’a pas de 9-1-1"], [call("1-867-979-1111", "RCMP emergency line", "ligne d’urgence de la GRC")]),
+        line(["Police, fire or ambulance", "Police, pompiers ou ambulance"], [call("911", "not in Nunavut", "sauf au Nunavut"), web("rcmpNu")],
+          ["In Nunavut, you can also dial the first three digits of your local RCMP number, then 1111.", "Au Nunavut, vous pouvez aussi composer les trois premiers chiffres du numéro local de la GRC, puis 1111."],
+          ["In Nunavut, fire and ambulance have their own local numbers. If you are not sure, call the RCMP emergency line.", "Au Nunavut, les pompiers et l’ambulance ont leurs propres numéros locaux. En cas de doute, appelez la ligne d’urgence de la GRC."],
           ["Some other remote places may not have full 9-1-1. Ask locally for the police, fire and ambulance numbers before you need them.", "D’autres endroits éloignés n’ont peut-être pas le service 9-1-1 complet. Demandez à l’avance les numéros locaux de la police, des pompiers et de l’ambulance."]),
-        line(["Police, fire or ambulance", "Police, pompiers ou ambulance"], [call("911", "not in Nunavut", "sauf au Nunavut")]),
         line(["Text with 9-1-1, if you are deaf, hard of hearing or cannot speak", "Texto au 9-1-1, si vous êtes une personne sourde, malentendante ou qui ne peut pas parler"], [web("t911"), web("t911where")],
           ["You must sign up with your cell phone company before you need it.", "Il faut vous inscrire à l’avance auprès de votre fournisseur de téléphone cellulaire."],
           ["In an emergency, dial 9-1-1 on that phone. You do not need to speak. The call taker then texts you.", "En cas d’urgence, composez le 9-1-1 sur ce téléphone. Vous n’avez pas à parler. Le centre d’appels vous envoie ensuite un texto."],

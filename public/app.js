@@ -11155,11 +11155,11 @@ function resultsTerritoryNotice(code) {
   const indigenous = typeof HELP_ORGS !== "undefined" && HELP_ORGS.find(o => o.id === "idc-nins");
   const help = LANG === "fr" ? "/fr/aide-maintenant" : "/help-today";
   const twoOneOne = LANG === "fr" ? "https://211.ca/fr/" : "https://211.ca/";
-  return `<p class="callout" role="note">${t("res.territories")} <a href="${help}">${t("menu.helpToday")}</a> · <a href="${twoOneOne}">${t("fh.211")}</a>${indigenous ? ` · <a href="${reqEscape(indigenous.url)}">${t("res.indigenousHelp")}</a>` : ""}</p>`;
+  return `<p class="callout" role="note"><span>${t("res.territories")} <a class="linklike" href="${help}">${t("menu.helpToday")}</a> · <a class="linklike" href="${twoOneOne}">${t("fh.211")}</a>${indigenous ? ` · <a class="linklike" href="${reqEscape(indigenous.url)}">${t("res.indigenousHelp")}</a>` : ""}</span></p>`;
 }
 
 function resultsDtcNotice() {
-  return answers.dtc === "no" ? `<p class="callout">${t("res.noDtc")} <a href="/guides/dtc">${t("res.dtcGuide")}</a></p>` : "";
+  return answers.dtc === "no" ? `<p class="callout"><span>${t("res.noDtc")} <a class="linklike" href="/guides/dtc">${t("res.dtcGuide")}</a></span></p>` : "";
 }
 
 function renderResults() {
