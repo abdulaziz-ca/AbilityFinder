@@ -12,7 +12,7 @@ Every record is a "check" result: the questions do not settle any of the definin
 - Nunavut: medical travel for Inuit (paid by NIHB, which is listed), rehabilitation, elders' property tax relief.
 - Help directory: five organizations added in v297. NWT Disabilities Council not listed: its site (nwtdc.net) did not resolve on 2027-01-01. NWT Seniors' Society and Yukon seniors groups not read.
 - Appeals: nine territorial routes added in v298. Not found: Yukon health programs, Nunavut health, housing and student aid. Yukon social assistance: the 30 day limit is from the regulation; the committee page now sends people to a search tool.
-- Payment, moving and helping pages: no territorial routes yet.
+- Payment, moving and helping pages: territories added in v302. Not found or left out: Yukon overpayment rules, the Nunavut deadline to switch a driver's licence (only in a 2014 manual), the Yukon Public Guardian phone number, and payment help for the Yukon rental benefit, Nunavut fuel subsidy and Nunavut housing benefit.
 
 ## Re-check
 - 2027-03-15: NWT Senior Home Heating Subsidy closes for 2026-2027.
