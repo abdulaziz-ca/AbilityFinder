@@ -650,7 +650,7 @@ function toClientStream(aiStream, guard) {
             if (parsed?.error || parsed?.errors?.length) throw parsed;
             const finish = parsed?.finish_reason ?? parsed?.choices?.[0]?.finish_reason;
             lengthLimited ||= finish === "length";
-            completed ||= Boolean(finish);
+            if (finish) ended = completed = true;
             const t = parsed?.response;
             // Workers AI streams numeric tokens as JSON numbers, including 0.
             if (t !== undefined && t !== null && t !== "") {

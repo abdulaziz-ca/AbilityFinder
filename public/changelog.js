@@ -1,5 +1,15 @@
 /* Public record of material catalog and guide changes. Keep newest entries first. */
 const DATA_CHANGELOG = [
+  { date: "2027-01-02", text: "Small corrections from a third review. Guides that still show last year’s amounts or rules now say so clearly.",
+    revision: 43,
+    changes: [
+      { recordId: "oas-allowance", kind: "rule", summary: "Added the last rule for applying online." },
+      { recordId: "oas-allowance-survivor", kind: "rule", summary: "Added the last rule for applying online." },
+      { recordId: "nb-low-income-seniors-benefit", kind: "rule", summary: "The rules shown are last year's. New ones are not posted yet." },
+      { recordId: "bc-additional-home-owner-grant", kind: "amount", summary: "Put back last year's higher amount for northern and rural homes, for late claims." },
+      { recordId: "ns-income-assistance", kind: "amount", summary: "The rates shown are last year's. New ones are not posted yet." },
+    ],
+  },
   { date: "2027-01-02", text: "A second review of the two federal Allowance guides and the territory pages. We added rules that were missing or too short, such as who can apply online, financial need and when payments can switch. The question box now tells you when an answer was cut off partway.",
     revision: 42,
     changes: [

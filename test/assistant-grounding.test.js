@@ -434,6 +434,14 @@ test("an answer is complete only when the model says so; a stream that just clos
   for (const end of ["data: [DONE]\n\n", 'data: {"choices":[{"delta":{},"finish_reason":"stop"}]}\n\n', "data: [DONE]"]) {
     assert.equal(await read('data: {"response":"Whole answer."}\n\n', end), frame("delta", { text: "Whole answer." }) + frame("done", {}), end);
   }
+  // A finished answer must not wait for the upstream to close its connection.
+  let cancelled = false;
+  const open = await ask(worker, async () => new ReadableStream({
+    start(controller) { controller.enqueue(encode('data: {"response":"Whole answer.","finish_reason":"stop"}\n')); },
+    cancel() { cancelled = true; },
+  }));
+  assert.equal(await open.text(), frame("delta", { text: "Whole answer." }) + frame("done", {}));
+  assert.equal(cancelled, true);
 });
 
 test("cancelling the client stream cancels a pending upstream read without logging an error", async () => {

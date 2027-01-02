@@ -706,7 +706,8 @@
     "launch-nt-senior launch-nt-senior-act", {
       late: late("launch-nt-senior", null, ["Call Income Security Programs if the supplement is missing."]),
       phones: [tel("Income Security Programs", "867-767-9355", "launch-nt-senior")],
-      paid: block("launch-nt-senior", "The monthly payment is included with Old Age Security and the Guaranteed Income Supplement or Spouse’s Allowance.",
+      paid: block("launch-nt-senior", "If you get Old Age Security and the Guaranteed Income Supplement, it is included in that payment.",
+        "You can also get it with the Spouse’s Allowance.",
         "Direct deposit arrives on the third-to-last banking day of the month.",
         "Cheques usually go out in the last three banking days of the month."),
       overpaid: seniorDebt("launch-nt-senior-act"),

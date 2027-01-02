@@ -3795,7 +3795,7 @@ const BENEFITS = [
         "You are a Canadian citizen or legal resident.",
         "You have lived in Canada for at least 10 years since age 18.",
         "Jan to Mar 2027: your combined annual net income must be under $42,960 if your partner gets the GIS and a full OAS pension.",
-        "If your partner gets a partial OAS pension, ask Service Canada which limit applies.",
+        "If your partner gets a partial OAS pension, ask Service Canada which limit and amount apply.",
         "A sponsorship agreement for you or your partner can block payments."
       ],
       "note": {
@@ -3814,6 +3814,7 @@ const BENEFITS = [
     "detail": {
       "steps": [
         "Apply through My Service Canada Account if you live in Canada and no one else manages your account.",
+        "You cannot apply online if you already applied, unless Service Canada is still assessing it.",
         "If you cannot apply online, mail forms ISP3008 and ISP3026."
       ],
       "documents": [
@@ -3840,7 +3841,7 @@ const BENEFITS = [
           "Vous avez la citoyenneté canadienne ou le statut de résident autorisé.",
           "Vous avez vécu au Canada au moins 10 ans depuis vos 18 ans.",
           "De janvier à mars 2027 : revenu net annuel combiné inférieur à 42 960 $ si votre conjoint reçoit le SRG et la pleine pension de la SV.",
-          "Si votre conjoint reçoit une pension partielle de la SV, demandez à Service Canada quelle limite s’applique.",
+          "Si votre conjoint reçoit une pension partielle de la SV, demandez à Service Canada quels limite et montant s’appliquent.",
           "Une entente de parrainage visant vous ou votre conjoint peut bloquer les versements."
         ],
         "note": {
@@ -3858,6 +3859,7 @@ const BENEFITS = [
       "detail": {
         "steps": [
           "Utilisez Mon dossier Service Canada si vous vivez au Canada et que personne d’autre ne gère votre compte.",
+          "Vous ne pouvez pas le faire en ligne si vous avez déjà présenté une demande, sauf si Service Canada l’évalue encore.",
           "Si vous ne pouvez pas faire la demande en ligne, postez les formulaires ISP3008 et ISP3026."
         ],
         "documents": [
@@ -3908,6 +3910,7 @@ const BENEFITS = [
       "steps": [
         "If your partner died before you turned 60, you can apply 11 months before your 60th birthday.",
         "Apply through My Service Canada Account if you live in Canada and no one else manages your account.",
+        "You cannot apply online if you already applied, unless Service Canada is still assessing it.",
         "If you cannot apply online, mail forms ISP3008 and ISP3026."
       ],
       "documents": [
@@ -3930,7 +3933,7 @@ const BENEFITS = [
       "eligibility": {
         "items": [
           "Vous avez de 60 à 64 ans.",
-          "Votre époux ou conjoint de fait est décédé, et vous n’êtes ni remarié ni dans une nouvelle union de fait.",
+          "Votre époux ou conjoint de fait est décédé. Depuis, vous ne vous êtes pas remarié et n’avez pas formé de nouvelle union de fait.",
           "Vous vivez au Canada et avez la citoyenneté canadienne ou le statut de résident autorisé.",
           "Vous avez vécu au Canada au moins 10 ans depuis vos 18 ans.",
           "De janvier à mars 2027 : votre revenu net annuel doit être inférieur à 31 272 $.",
@@ -3952,6 +3955,7 @@ const BENEFITS = [
         "steps": [
           "Si votre conjoint est décédé avant vos 60 ans, vous pouvez faire la demande 11 mois avant vos 60 ans.",
           "Utilisez Mon dossier Service Canada si vous vivez au Canada et que personne d’autre ne gère votre compte.",
+          "Vous ne pouvez pas le faire en ligne si vous avez déjà présenté une demande, sauf si Service Canada l’évalue encore.",
           "Si vous ne pouvez pas faire la demande en ligne, postez les formulaires ISP3008 et ISP3026."
         ],
         "documents": [
@@ -9048,13 +9052,13 @@ const BENEFITS = [
       ]
     },
     "requiresNote": "You must be the registered owner, a Canadian citizen or permanent resident, live in B.C., and occupy the property as your principal residence. You must also pay at least $100 in property taxes. One of two routes applies. A: the ministry designates you a person with disabilities and you get disability assistance, hardship assistance or a supplement under the Employment and Assistance for Persons with Disabilities Act. B: you, your spouse or a relative living with you has a disability, with qualifying care costs or home changes.",
-    "note": "The extra $200 for northern and rural homes ended on January 1, 2027. The page does not show the 2027 amount for people with disabilities yet.",
+    "note": "The extra $200 for northern and rural homes ended on January 1, 2027, so the 2026 amount there was up to $1,045. The page does not show the 2027 amount for people with disabilities yet.",
     "applyText": "Apply for the home owner grant",
     "applyUrl": "https://www2.gov.bc.ca/gov/content/taxes/property-taxes/annual-property-tax/home-owner-grant/person-with-disabilities",
     "source": "https://www2.gov.bc.ca/gov/content/taxes/property-taxes/annual-property-tax/home-owner-grant/person-with-disabilities",
     "detail": {
-      "about": "The home owner grant lowers the property tax on your principal residence. The regular grant is up to $570 everywhere in B.C. If you are a person with a disability, or you live with a relative who has one, the additional grant raised that to up to $845 for 2026. The 2026 grant threshold is an assessed value of $2,075,000, and the grant is reduced by $5 for each $1,000 of assessed value above it. For Option B (the daily-living or structural-modification route), a health professional must certify on Form B (FIN 74) that the person has a severe mental or physical impairment likely to continue for at least two years. If your assessed value is above the threshold, a separate low income grant supplement may apply when adjusted net income is $32,000 or less.",
-      "aboutList": { "lead": "The home owner grant lowers the property tax on your principal residence.", "items": ["The regular grant is up to $570 everywhere in B.C.", "If you are a person with a disability, or you live with a relative who has one, the additional grant raised that to up to $845 for 2026.", "The 2026 grant threshold is an assessed value of $2,075,000, and the grant is reduced by $5 for each $1,000 of assessed value above it.", "Option B is the daily-living or structural-modification route.", "For Option B, Form B (FIN 74) requires health-professional certification of a severe mental or physical impairment likely to continue for at least two years.", "If your assessed value is above the threshold, a separate low income grant supplement may apply when adjusted net income is $32,000 or less."] },
+      "about": "The home owner grant lowers the property tax on your principal residence. The regular grant is up to $570 everywhere in B.C. If you are a person with a disability, or you live with a relative who has one, the additional grant raised that to up to $845 for 2026, or $1,045 in a northern and rural area. The 2026 grant threshold is an assessed value of $2,075,000, and the grant is reduced by $5 for each $1,000 of assessed value above it. For Option B (the daily-living or structural-modification route), a health professional must certify on Form B (FIN 74) that the person has a severe mental or physical impairment likely to continue for at least two years. If your assessed value is above the threshold, a separate low income grant supplement may apply when adjusted net income is $32,000 or less.",
+      "aboutList": { "lead": "The home owner grant lowers the property tax on your principal residence.", "items": ["The regular grant is up to $570 everywhere in B.C.", "If you are a person with a disability, or you live with a relative who has one, the additional grant raised that to up to $845 for 2026, or $1,045 in a northern and rural area.", "The 2026 grant threshold is an assessed value of $2,075,000, and the grant is reduced by $5 for each $1,000 of assessed value above it.", "Option B is the daily-living or structural-modification route.", "For Option B, Form B (FIN 74) requires health-professional certification of a severe mental or physical impairment likely to continue for at least two years.", "If your assessed value is above the threshold, a separate low income grant supplement may apply when adjusted net income is $32,000 or less."] },
       "steps": ["Read the eligibility page for people with disabilities", "If you qualify through disability assistance, no health professional form is needed and you may optionally file Form FIN 81, Home Owner Grant Consent for Release of Information", "If you qualify on the daily-living or structural-modification route, complete Form B (FIN 74) with a health professional before your first application. Keep it with your records and send them only if asked", "Apply for the grant each year, through the province rather than your municipality"],
       "documents": ["Form B (FIN 74), Certificate of Health Professional and Property Owner, for route B, completed once per principal residence", "Optionally Form FIN 81, Home Owner Grant Consent for Release of Information", "Your property tax notice"],
       "tips": ["You must apply every year, the grant is not automatic", "You must still pay at least $100 in property taxes", "Route B care costs: at least $150 a month, or $1,800 a calendar year, paid by you or the person with a disability for daily living help.", "Route B home changes: at least $2,000 spent on qualifying changes, or a home bought with qualifying changes that cost that much.", "Apply by December 31 of the current tax year, even if you have not paid your property taxes.", "If you were eligible last year but missed the grant, you may still apply for it by December 31."],
@@ -17844,8 +17848,8 @@ const BENEFITS = [
     "level": "New Brunswick",
     "category": "Income support",
     "amount": "$629 a year (2026 benefit)",
-    "summary": "Gives $629 in annual financial support to eligible New Brunswick seniors who get certain federal Old Age Security benefits.",
-    "note": "Applications for 2026 closed on December 31, 2026. The 2027 amount and dates are not posted yet. In 2026, applications opened on April 1.",
+    "summary": "A yearly payment for New Brunswick seniors with low income who get certain federal Old Age Security benefits. It was $629 for 2026.",
+    "note": "Applications for 2026 closed on December 31, 2026. The 2027 amount, rules and dates are not posted yet. In 2026, applications opened on April 1.",
     "requires": [
       "nb",
       "age18plus",
@@ -17854,9 +17858,9 @@ const BENEFITS = [
     "eligibility": {
       "mode": "all",
       "items": [
-        "You lived in New Brunswick on December 31 of the year before the benefit year.",
-        "You got the Guaranteed Income Supplement that year (you must be 65 or older).",
-        "Or you got the Allowance or the Allowance for the Survivor that year (you must be 60 to 64)."
+        "For the 2026 benefit, you lived in New Brunswick on December 31, 2025.",
+        "During 2025, you got the Guaranteed Income Supplement (you must be 65 or older).",
+        "Or during 2025, you got the Allowance or the Allowance for the Survivor (you must be 60 to 64)."
       ],
       "note": "If both spouses get the Guaranteed Income Supplement and live together, only one benefit is paid."
     },
@@ -17873,8 +17877,8 @@ const BENEFITS = [
         ]
       },
       "steps": [
-        "Apply online, or get a form at a Service New Brunswick location.",
-        "Apply again each year. For 2027, check the page around April 1 or call.",
+        "Wait for the next applications to open. For 2027, check the page around April 1 or call.",
+        "Then apply online, or get a form at a Service New Brunswick location. Apply again each year.",
         "For details, email LISB-PAFR@snb.ca."
       ],
       "documents": [
@@ -22816,9 +22820,9 @@ const BENEFITS = [
     "level": "Saint-Jean-sur-Richelieu",
     "lang": "fr",
     "category": "Transit",
-    "amount": "Passage : 5,50 $ (2027)",
+    "amount": "Passage à Saint-Jean-sur-Richelieu : 5,50 $ (2027)",
     "summary": "La Ville offre le transport adapté aux personnes ayant une déficience significative et persistante et des limitations de mobilité. Il faut être admis.",
-    "note": "Mensuel à Saint-Jean : 83,00 $ (réduit 45,25 $) en 2027. Réduit : étudiants à temps plein et 60 ans et plus. Des pénalités s’appliquent aux voyages manqués.",
+    "note": "Mensuel à Saint-Jean : 83,00 $ (réduit 45,25 $) en 2027. Réduit : 60 ans et plus, et étudiants à temps plein dans un établissement reconnu. Des pénalités s’appliquent aux voyages manqués.",
     "requires": [
       "qc",
       "saintJeanSurRichelieu",
@@ -23883,9 +23887,9 @@ const BENEFITS = [
     "name": "Employment Support and Income Assistance",
     "level": "Nova Scotia",
     "category": "Income support",
-    "amount": "Monthly rate for basic needs, from $410 to $1,497",
+    "amount": "Monthly rate for basic needs, from $410 to $1,497 (2026 rates)",
     "summary": "Money each month for food, clothing, shelter and other basic needs if you cannot support yourself or your family. Special needs may also be covered.",
-    "note": "Rates usually go up each January. The page showed no 2027 rates on January 2, 2027. Rates depend on household size and living situation. Single renters or owners with a disability, a limiting chronic condition, age 55 or older, age 16 to 18, or fleeing abuse get a higher rate.",
+    "note": "Rates usually go up each January. The page showed no 2027 rates on January 2, 2027. Rates depend on household size and living situation. Single renters or owners with a disability, a chronic condition that limits taking part in employment services, age 55 or older, age 16 to 18, or fleeing abuse get a higher rate.",
     "requires": [
       "ns",
       "nsIncomeAssistanceRoute"
@@ -23902,7 +23906,7 @@ const BENEFITS = [
     "source": "https://novascotia.ca/coms/employment/income_assistance/",
     "detail": {
       "aboutList": {
-        "lead": "What you can get:",
+        "lead": "What you can get (2026 rates):",
         "items": [
           "A Standard Household Rate for food, clothing, shelter, fuel, utilities and personal items.",
           "A single adult with no children gets $738 a month if renting or owning, or $655 if boarding.",
@@ -32821,9 +32825,9 @@ const BENEFITS = [
     "applyUrl": "https://gnwt.ca/family-and-social-supports/income-security/nwt-senior-citizen-supplementary-benefit",
     "source": "https://gnwt.ca/family-and-social-supports/income-security/nwt-senior-citizen-supplementary-benefit",
     "detail": {
-      "about": "The benefit is paid with your Old Age Security and Guaranteed Income Supplement. It is not taxable, but you must report it on your tax return.",
+      "about": "The benefit is paid with your federal pension or allowance payment. It is not taxable, but you must report it on your tax return.",
       "steps": [
-        "Apply for the federal Guaranteed Income Supplement.",
+        "Apply for the federal benefit that fits you: the Guaranteed Income Supplement, or the Spouse's Allowance.",
         "File your taxes every year."
       ],
       "tips": [
