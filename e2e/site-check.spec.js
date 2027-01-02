@@ -1,6 +1,6 @@
 // Regression tests for the December 2026 whole-site check.
 import { test, expect } from "@playwright/test";
-import { gotoReady } from "./app-ready.js";
+import { gotoReady, showAllPrograms } from "./app-ready.js";
 
 const ADULT = `({ ...BLANK(), forWho: "self", disabilities: ["physical"], ageBand: "19to59", ageGroup: "adult", disabilityVerified: "yes", canWalkFar: true,
   functionalNeeds: ["none"], circumstances: ["none"], receives: ["none"], situation: ["none"], province: "ON", citizenPR: true, dtc: "no", income: "low", city: "Toronto" })`;
@@ -107,8 +107,23 @@ test("search understands accents, apostrophes and short names, and offers a clos
 test("every program is listed, and French pages mark English program text", async ({ page }) => {
   await gotoReady(page);
   await open(page, "browse");
-  await expect(page.locator("#browseResults [data-filling]")).toHaveCount(0);
-  // The list fills in batches and does not count the community help pointer as a program.
+  // The list opens 48 at a time; "Show more" adds to it and moves focus to the first new card.
+  const shown = page.locator("#browseResults .browse-card");
+  await expect(shown).toHaveCount(48);
+  await page.locator('[data-bmore="next"]').click();
+  await expect(shown).toHaveCount(96);
+  await expect(shown.nth(48).locator(".js-detail")).toBeFocused();
+  await expect(page.locator("#browseStatus")).toContainText("96");
+  // Back from a guide keeps the longer list; a new filter starts at the top again.
+  await shown.nth(60).locator(".js-detail").click();
+  await expect(page.locator(".detail h1")).toBeVisible();
+  await page.goBack();
+  await expect(shown).toHaveCount(96);
+  await page.locator('[data-blevel="Federal"]').click();
+  await page.locator('[data-blevel="all"]').click();
+  await expect(shown).toHaveCount(48);
+  await showAllPrograms(page);
+  // The list does not count the community help pointer as a program.
   await expect(page.locator("#browseResults .browse-card")).toHaveCount(await page.evaluate(() => CATALOGUE_INDEX.filter(row => row[1] !== "Your community").length));
   await expect(page.locator('#browseResults [data-id="local-supports"]')).toHaveCount(0);
   await page.locator("#langBtn").click();

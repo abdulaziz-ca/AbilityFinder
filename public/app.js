@@ -10033,7 +10033,7 @@ function renderSupport() {
     <button class="back-link" id="s-back">${icon("arrowLeft")} Back</button>
     <p class="section-label">Support AbilityFinder</p>
     <h1 class="legal-title">Help keep AbilityFinder useful</h1>
-    <p class="legal-lede">Small actions can help more disabled ${SCOPE_RESIDENTS} find support.</p>
+    <p class="legal-lede">Small actions can help more disabled people across Canada find support.</p>
 
     <div class="legal-block">
       <h2>Keep it free</h2>
@@ -10042,7 +10042,7 @@ function renderSupport() {
     <div class="legal-block">
       <h2>Ways to help</h2>
       <p>Share AbilityFinder with someone who may need it. If you find an error, please use the <button class="linklike js-feedback">feedback form</button> to tell us.</p>
-      <p>Organizations that help disabled ${SCOPE_RESIDENTS} are welcome to link to AbilityFinder or get in touch through the <button class="linklike js-feedback">feedback form</button>.</p>
+      <p>Organizations that help disabled people anywhere in Canada are welcome to link to AbilityFinder or get in touch through the <button class="linklike js-feedback">feedback form</button>.</p>
     </div>
     ${donation}
 
@@ -14376,27 +14376,40 @@ function browseCard(b) {
 }
 /* The first cards appear at once; the rest follow right after, so typing stays quick. */
 const BROWSE_FIRST = 48;
-let browseFill = 0;
+let browseShown = BROWSE_FIRST;
+let browseShownFor = ""; // the filters browseShown belongs to
 function browseResultsHtml(items) {
   if (!items.length) {
     const hint = browseSuggestion();
     return `<div class="browse-empty"><p>${icon("search")} ${t("l2b.empty")}</p>${hint ? `<p>${t("l2b.didYouMean")} <button class="linklike" type="button" data-bsuggest="${attrEscape(hint)}">${reqEscape(hint)}</button></p>` : ""}</div>`;
   }
-  return `<div class="benefits-grid"${items.length > BROWSE_FIRST ? " data-filling" : ""}>${items.slice(0, BROWSE_FIRST).map(browseCard).join("")}</div>`;
+  // New filters start at the top again; coming back from a guide keeps the place.
+  const filters = JSON.stringify([browseTheme, browseLevel, browseDis, browseNeed, browseQuery.trim()]);
+  if (filters !== browseShownFor) { browseShownFor = filters; browseShown = BROWSE_FIRST; }
+  return `<div class="benefits-grid">${items.slice(0, browseShown).map(browseCard).join("")}</div>${browseMoreHtml(items.length)}`;
 }
-function fillBrowse(items = browseFiltered()) {
-  clearTimeout(browseFill);
-  const grid = document.querySelector("#browseResults .benefits-grid[data-filling]");
+// A long list shows a page at a time, so the footer and the filters stay in reach.
+function browseMoreHtml(total) {
+  const shown = Math.min(browseShown, total);
+  if (shown >= total) return "";
+  const next = Math.min(BROWSE_FIRST, total - shown);
+  return `<div class="browse-more"><p>${t("l2b.showing").replace("{n}", shown).replace("{total}", total)}</p>
+    <div><button class="btn btn-primary" type="button" data-bmore="next">${t("l2b.more").replace("{n}", next)}</button>
+    <button class="btn btn-ghost" type="button" data-bmore="all">${t("l2b.showAll").replace("{n}", total)}</button></div></div>`;
+}
+function showMoreBrowse(all) {
+  const items = browseFiltered();
+  const grid = document.querySelector("#browseResults .benefits-grid");
   if (!grid) return;
-  let at = BROWSE_FIRST;
-  const more = () => {
-    if (!grid.isConnected) return;
-    grid.insertAdjacentHTML("beforeend", items.slice(at, at + BROWSE_FIRST).map(browseCard).join(""));
-    at += BROWSE_FIRST;
-    if (at < items.length) browseFill = setTimeout(more, 0);
-    else grid.removeAttribute("data-filling");
-  };
-  browseFill = setTimeout(more, 180);
+  const from = grid.children.length;
+  browseShown = all ? items.length : from + BROWSE_FIRST;
+  grid.insertAdjacentHTML("beforeend", items.slice(from, browseShown).map(browseCard).join(""));
+  const more = document.querySelector("#browseResults .browse-more");
+  if (more) more.outerHTML = browseMoreHtml(items.length);
+  const status = document.getElementById("browseStatus");
+  if (status) status.textContent = t("l2b.showing").replace("{n}", grid.children.length).replace("{total}", items.length);
+  // The button may be gone: carry on from the first new card.
+  grid.children[from]?.querySelector("button, a")?.focus();
 }
 function browseChip(active, key, label, kind) {
   return `<button class="browse-chip ${active ? "on" : ""}" type="button" aria-pressed="${active}" data-${kind}="${key}">${label}</button>`;
@@ -14527,7 +14540,7 @@ function refreshBrowse() {
   const results = document.getElementById("browseResults");
   const count = document.getElementById("browseCount");
   const items = browseFiltered();
-  if (results) { results.innerHTML = browseResultsHtml(items); fillBrowse(items); }
+  if (results) { results.innerHTML = browseResultsHtml(items); }
   const notes = document.getElementById("browseNotes");
   if (notes) notes.innerHTML = browseNotesHtml(items);
   if (count) {
@@ -14622,7 +14635,6 @@ function wireBrowse() {
 
   // delegate "View guide" clicks (survives partial innerHTML refreshes)
   const results = document.getElementById("browseResults");
-  fillBrowse();
   if (results) results.addEventListener("click", (e) => {
     const hint = e.target.closest("[data-bsuggest]");
     if (hint && input) {
@@ -14632,6 +14644,8 @@ function wireBrowse() {
       input.focus();
       return;
     }
+    const more = e.target.closest("[data-bmore]");
+    if (more) { showMoreBrowse(more.dataset.bmore === "all"); return; }
     const btn = e.target.closest(".js-detail");
     if (btn) { detailFrom = "browse"; setState("detail", { detailId: btn.dataset.id }); }
   });

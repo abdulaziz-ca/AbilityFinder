@@ -923,7 +923,7 @@ html.v2[data-view="results"] .scenario-toggle { border-radius: 16px; }
   html.v2 .v2-ov-tile { min-height: 0; padding: 14px; border-radius: 14px; }
   html.v2 .v2-ov-tile b { font-size: 1.7rem; }
   html.v2 .v2-ov-tile small { display: none; }
-  html.v2 .v2-overview > li.tracked { grid-column: 1 / -1; }
+  html.v2 .v2-ov-tile { align-content: space-between; }
   html.v2 .v2-ov-top { font-size: 0.8125rem; }
 }
 @media (max-width: 760px) {
@@ -1451,7 +1451,7 @@ html.v2 .transfer .protect { display: flex; align-items: center; gap: 12px; min-
 html.v2 .protect input { flex: none; width: 22px; height: 22px; accent-color: var(--accent); }
 html.v2 .transfer input:not([type="checkbox"]) { display: block; width: 100%; min-width: 0; border: 1px solid var(--text-dim); border-radius: 10px; background: var(--bg); color: var(--text); min-height: 46px; padding: 8px 12px; margin: 6px 0 12px; font: inherit; }
 html.v2 .transfer input[type="file"] { padding: 5px; overflow: hidden; }
-html.v2 .transfer ::file-selector-button { min-height: 44px; padding: 6px; max-width: 100%; white-space: normal; border: none; border-radius: 6px; background: var(--accent-soft); color: var(--text); font: inherit; cursor: pointer; }
+html.v2 .transfer ::file-selector-button { min-height: 44px; margin-inline-end: 12px; padding: 6px 16px; max-width: 100%; white-space: normal; border: none; border-radius: 6px; background: var(--accent-soft); color: var(--text); font: inherit; cursor: pointer; }
 html.v2 .transfer button, html.v2 .apps-actions button, html.v2 [data-info-nav="backup"] { min-height: 44px; max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
 html.v2 .transfer .btn-primary:hover { background: #5141e0; border-color: currentColor; }
 html.v2.motion .transfer .btn-primary::before { content: none; }
@@ -2687,6 +2687,76 @@ html.v2[data-not-found] .not-found .not-found-links { display: flex; flex-wrap: 
 html.v2[data-not-found] .not-found p { color: var(--text-dim); line-height: 1.6; margin: 0 0 26px; }
 html.v2[data-not-found] .not-found a[href] { display: inline-block; border: 1px solid var(--field-line); color: var(--text); text-decoration: none; font-weight: 600; padding: 12px 22px; border-radius: 999px; }
 html.v2[data-not-found] .not-found a[href]:first-child { border-color: transparent; background: var(--btn); color: var(--btn-ink); }
+
+/* Polish round, January 2027 */
+html.v2 :is(section.legal, .v2-browse, .topic-page, .dtc-prep) > .back-link { margin-top: 20px; }
+html.v2 .hero-title, html.v2 .legal-title, html.v2 .browse-head h1, html.v2 .apps-head h1 { text-wrap: balance; }
+html.v2 .eyebrow .dot { flex: none; }
+html.v2 .topic-page > .v2-toc { align-content: start; }
+html.v2 .topic-page > .v2-toc > p { margin-bottom: 8px; }
+/* The long list, a page at a time. */
+html.v2 .browse-more { display: grid; justify-items: center; gap: 14px; margin: 32px 0 8px; text-align: center; }
+html.v2 .browse-more p { margin: 0; color: var(--text-dim); font-size: 0.92rem; font-variant-numeric: tabular-nums; }
+html.v2 .browse-more div { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+html.v2 .browse-more .btn { min-height: 48px; }
+/* Dates line up with the edge of the card, not with the reading width. */
+html.v2 section.legal > .legal-block ol.updates-feed { max-width: none; }
+html.v2 .letter .apps-next p.k-due { max-width: none; }
+/* A call or text in an emergency is the main thing on that page. */
+html.v2 .site-page .fh-links a:is([href^="tel:"], [href^="sms:"]) {
+  background: var(--accent-soft); border-color: var(--accent-line); color: var(--text);
+  font-size: 1rem; font-weight: 600; text-decoration: none;
+  height: auto; max-width: 100%; line-height: 1.4; white-space: normal; overflow-wrap: break-word;
+}
+html.v2 .site-page .fh-links a:is([href^="tel:"], [href^="sms:"]):hover { border-color: var(--accent); text-decoration: underline; }
+/* After the letter page's own field rule, which resets the background. */
+html.v2 .letter select {
+  -webkit-appearance: none; appearance: none; padding-right: 40px; text-overflow: ellipsis;
+  background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%);
+  background-position: right 18px center, right 13px center; background-size: 5px 5px; background-repeat: no-repeat;
+}
+html.v2 .phone-sheet .tool-btn { margin-block: 12px 20px; }
+/* One look for ticks and round choices. Print has its own. */
+@media screen {
+  html.v2 .dtc-prep-checklist input {
+    appearance: none; -webkit-appearance: none; display: grid; place-items: center; padding: 0;
+    border: 1px solid var(--text-dim); border-radius: 7px; background: var(--panel); cursor: pointer;
+  }
+  html.v2 .dtc-prep-checklist input:checked { border-color: var(--accent); background: var(--accent); color: var(--btn-ink); }
+  html.v2 .dtc-prep-checklist input:checked::after { content: ""; width: 6px; height: 12px; margin-top: -2px; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+  html.v2 .letter input[type=radio] {
+    appearance: none; -webkit-appearance: none; display: grid; place-items: center; margin: 0; padding: 0;
+    border: 1px solid var(--text-dim); border-radius: 50%; background: var(--panel); cursor: pointer;
+  }
+  html.v2 .letter input[type=radio]:checked { border: 7px solid var(--accent); background: var(--btn-ink); }
+}
+@media screen and (forced-colors: active) {
+  html.v2 .dtc-prep-checklist input, html.v2 .letter input[type=radio], html.v2 .letter input[type=radio]:checked { appearance: auto; -webkit-appearance: auto; border: revert; }
+  html.v2 .dtc-prep-checklist input:checked::after { content: none; }
+}
+@media (min-width: 900px) {
+  html.v2 .letter .apps-next .k-acts { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: none; }
+}
+html.v2[data-view="guide"] .nav .brand { display: inline-flex; align-items: center; gap: 10px; }
+html.v2[data-view="guide"] .nav .brand::before { content: ""; flex: none; width: 28px; height: 28px; background: url("/favicon.svg") center / contain no-repeat; }
+@media (max-width: 640px) {
+  html.v2 .results-privacy { align-items: flex-start; }
+  html.v2 .results-privacy .ic { margin-top: 3px; }
+  html.v2 .eyebrow, html.v2 .v2-kicker, html.v2 .section-label { font-size: 0.8125rem; }
+  /* The name already leads home, so the same link twice only crowds the bar. */
+  html.v2[data-view="guide"] .nav-right > a.guide-link:first-child, html.v2 .nav-right .nav-more { display: none; }
+  html.v2[data-view="guide"] .nav-right { flex-wrap: nowrap; gap: 8px; }
+  html.v2[data-view="guide"] .nav .nav-inner { padding-inline: 0; }
+  html.v2[data-view="guide"] .nav-right { flex: none; gap: 6px; }
+  html.v2[data-view="guide"] .nav-right a.guide-link, html.v2 .guide-display > summary { padding: 8px 10px; font-size: 0.8125rem; white-space: nowrap; }
+  html.v2[data-view="guide"] .nav .brand { flex: none; gap: 8px; }
+  html.v2[data-view="guide"] .nav .brand-name { font-size: 1rem; }
+  html.v2[data-view="guide"] .nav .brand::before { width: 24px; height: 24px; }
+}
+@media (max-width: 380px) { html.v2[data-view="guide"] .nav .brand::before { display: none; } }
+@media (max-width: 340px) {
+  html.v2[data-view="guide"] .nav-right { flex: 0 1 auto; flex-wrap: wrap; justify-content: flex-end; }
+}
 
 @media print {
   html.v2 { scroll-padding-top: 0; }

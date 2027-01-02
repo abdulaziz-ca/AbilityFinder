@@ -48,4 +48,10 @@ async function menuGo(page, nav) {
   if (groupId) await page.locator(`#headerMenuPanel .menu-group-btn[aria-controls="${groupId}"]`).click();
   await link.click();
 }
-module.exports = { menuGo, waitForAppReady, gotoReady, loadAllPrograms, waitForAppReadyAllPrograms, gotoReadyAllPrograms };
+// The program list shows 48 at a time. Tests that read all of it ask for all of it.
+async function showAllPrograms(page) {
+  const all = page.locator('[data-bmore="all"]');
+  if (await all.count()) await all.click();
+  await all.waitFor({ state: "detached" });
+}
+module.exports = { showAllPrograms, menuGo, waitForAppReady, gotoReady, loadAllPrograms, waitForAppReadyAllPrograms, gotoReadyAllPrograms };

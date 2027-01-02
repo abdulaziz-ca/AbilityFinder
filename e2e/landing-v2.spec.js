@@ -1,6 +1,6 @@
 "use strict";
 const { test, expect } = require("@playwright/test");
-const { gotoReady } = require("./app-ready");
+const { gotoReady, showAllPrograms } = require("./app-ready");
 
 // Landing v2.1: the catalog explorer reads the real index, demos can be paused,
 // and topic cards open the catalog on that topic.
@@ -217,17 +217,20 @@ test("catalog filters sit in labelled groups and Clear filters resets them", asy
   await page.evaluate(() => setState("browse"));
   // Every province pack loads before the full catalog is listed; count only once it is complete.
   const expected = await page.evaluate(async () => { await ensurePacks(COVERED_PROVINCES); render(); return browseFiltered().length; });
+  await showAllPrograms(page);
   await expect(page.locator("#browseResults .browse-card")).toHaveCount(expected);
   const all = expected;
   await expect(page.locator("#bClear")).toBeHidden();
   await expect(page.getByRole("group", { name: "Where" })).toBeVisible();
   await page.locator('[data-blevel="Federal"]').click();
   await expect(page.locator("#bClear")).toBeVisible();
+  await showAllPrograms(page);
   expect(await page.locator("#browseResults .browse-card").count()).toBeLessThan(all);
   await page.locator("#bClear").click();
   await expect(page.locator('[data-blevel="all"]')).toHaveClass(/on/);
-  await expect(page.locator("#browseResults .browse-card")).toHaveCount(all);
   await expect(page.locator("#browseInput")).toBeFocused();
+  await showAllPrograms(page);
+  await expect(page.locator("#browseResults .browse-card")).toHaveCount(all);
 });
 
 test("organizations directory filters by place (with Canada-wide entries) and by search", async ({ page }) => {
@@ -754,6 +757,7 @@ test("province topic counts, chips and level legends reflect the catalogue index
   await expect(page.locator('[data-blevel="Prince Edward Island"]')).toHaveAttribute("aria-pressed", "true");
   const count = expected[1].employment.total;
   await expect(page.locator("#browseCount")).toHaveText(new RegExp(`^${count}\\b`));
+  await showAllPrograms(page);
   await expect(page.locator("#browseResults .browse-card")).toHaveCount(count);
   await page.locator("#b-back").click();
   await expect(card).toBeFocused();
@@ -781,13 +785,7 @@ test("all 66 home topic counts match the programs Browse will show", async ({ pa
         const home = Number(card.querySelector(".v2-cat-n b").textContent);
         card.click();
         const count = Number($("#browseCount").textContent.match(/^\d+/)?.[0]);
-        const grid = $("#browseResults .benefits-grid[data-filling]");
-        if (grid) await new Promise(resolve => {
-          const observer = new MutationObserver(() => {
-            if (!grid.hasAttribute("data-filling")) { observer.disconnect(); resolve(); }
-          });
-          observer.observe(grid, { attributeFilter: ["data-filling"] });
-        });
+        $('[data-bmore="all"]')?.click();
         const browse = [...document.querySelectorAll("#browseResults .browse-card [data-id]")].map(b => b.dataset.id).sort();
         const ids = expected.map(([id]) => id).sort();
         const explorer = v2CatalogRows(code, key).map(([id]) => id).sort();

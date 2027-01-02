@@ -1,6 +1,6 @@
 const { test, expect } = require("@playwright/test");
 const { settleWizardCard } = require("./wizard-helpers");
-const { menuGo } = require("./app-ready");
+const { menuGo, showAllPrograms } = require("./app-ready");
 
 const ALBERTA_PROGRAM = /AISH|Alberta Adult Health|Alberta Child Health|AADL|Persons with Developmental Disabilities|Family Support for Children with Disabilities|Disability Related Employment Supports/i;
 
@@ -494,12 +494,14 @@ test("every uncertainty choice has contextual help and returns to its question",
 test("the BC Browse chip includes provincial and local BC programs, not federal programs", async ({ page }) => {
   await page.locator(".js-browse").first().click();
   await page.locator('[data-blevel="British Columbia"]').click();
+  await showAllPrograms(page);
   const levels = page.locator("#browseResults .tag.lvl");
   await expect(levels.filter({ hasText: /^British Columbia$/ }).first()).toBeVisible();
   await expect(levels.filter({ hasText: /^Vancouver$/ }).first()).toBeVisible();
   await expect(levels.filter({ hasText: /^(Federal|Alberta|Calgary)$/ })).toHaveCount(0);
 
   await page.locator('[data-blevel="local"]').click();
+  await showAllPrograms(page);
   await expect(page.locator("#browseResults .tag.lvl").filter({ hasText: /^Vancouver$/ })).toBeVisible();
   await expect(page.locator("#browseResults .tag.lvl", { hasText: /^(Federal|Alberta|British Columbia)$/ })).toHaveCount(0);
 });

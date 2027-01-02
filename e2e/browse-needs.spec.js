@@ -1,13 +1,12 @@
 const { test, expect } = require("@playwright/test");
-const { gotoReadyAllPrograms } = require("./app-ready");
+const { gotoReadyAllPrograms, showAllPrograms } = require("./app-ready");
 
 async function openBrowse(page) {
   await gotoReadyAllPrograms(page);
   await page.locator(".js-browse").first().click();
   await expect(page.locator("#browseResults .browse-card").first()).toBeVisible();
 }
-// The first 48 cards appear at once and the rest follow; wait for the whole list.
-const filled = (page) => expect(page.locator("#browseResults [data-filling]")).toHaveCount(0);
+const filled = showAllPrograms;
 const total = async (page) => { await filled(page); return page.locator("#browseResults .browse-card").count(); };
 // Name + whether each rendered card carries the "aimed at this" marker, in order.
 const cards = async (page) => {

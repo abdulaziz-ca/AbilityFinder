@@ -246,7 +246,7 @@ const GUIDE_LABELS = {
       const when = `${months[m[2]] || m[2]} ${m[3]}`;
       return m[1] === "Info verified" ? `Information vérifiée en ${when}` : `Revue du catalogue de ${when}`;
     },
-    html: "fr-CA", home: "Accueil AbilityFinder", find: "Trouver des prestations", guides: "Guides des programmes",
+    html: "fr-CA", home: "Accueil AbilityFinder", find: "Trouver des prestations", guides: "Guides des programmes", guidesShort: "Guides",
     independent: "AbilityFinder est indépendant et n’est affilié à aucun gouvernement. Confirmez toujours les détails auprès de la source officielle.",
     whatItIs: "En quoi consiste le programme", goodToKnow: "Bon à savoir", mustMeet: "Conditions à remplir",
     mustAny: "Le programme exige au moins une de ces conditions :", mustAll: "Vous devez remplir toutes ces conditions :",
@@ -371,7 +371,7 @@ function header(L = GUIDE_LABELS.en) {
         <a class="brand" href="https://abilityfinder.ca/" aria-label="${L.home}"><span class="brand-name">AbilityFinder</span></a>
         <div class="nav-right">
           <a class="guide-link" href="https://abilityfinder.ca/">${L.find}</a>
-          <a class="guide-link" href="https://abilityfinder.ca/guides/">${L.guides}</a>
+          <a class="guide-link" href="https://abilityfinder.ca/guides/">${L.guidesShort ? `${L.guidesShort}<span class="nav-more">${L.guides.slice(L.guidesShort.length)}</span>` : L.guides}</a>
           <details class="guide-display" hidden>
             <summary>${esc(t("display.label", lang))}</summary>
             <div class="guide-display-options">
