@@ -360,7 +360,7 @@
     { code: "YT", name: "Yukon", rows: [
       row("help", "Social assistance", "ytsa", ["The person can bring a support person to the intake appointment."]),
       row("help", "Supported decision-making", "ytsdm", ["The person can sign an agreement naming you as their associate, from age 19.", "You can go to appointments and help them decide. You do not decide for them.", "Two witnesses must watch you both sign."]),
-      row("money", "Representation agreement", "ytrep", ["The person can name you for daily money and personal decisions, from age 19.", "You can pay bills and take steps to get benefits for them.", "You must keep records and use their own bank account.", "It lasts 1 year with one representative, or 3 years with two.", "It cannot be used for an illness such as Alzheimer’s, or for health care decisions."]),
+      row("money", "Representation agreement", "ytrep", ["The person can name you for daily money and personal decisions, from age 19.", "You can pay bills and take steps to get benefits for them.", "You must keep records and use their own bank account.", "It lasts 1 year with one representative, or 3 years with two.", "It cannot be used if the person has a degenerative disease such as Alzheimer’s, or for health care decisions."]),
       row("legal", "Enduring power of attorney", "ytepa", ["It names someone to handle the person’s money if they cannot.", "They must be mentally capable when they make it."]),
       row("legal", "Court", "ytguard", ["The Yukon Supreme Court can name a guardian.", "For urgent money matters, a temporary guardian can act for up to 180 days."]),
       row("legal", "Public Guardian and Trustee", "ytguard", ["It may act as guardian for an adult who has no one to help."]),

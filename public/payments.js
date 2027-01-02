@@ -721,7 +721,7 @@
         "If approved after the season starts, ask to be repaid for bills you already paid.",
         "Apply by March 15. Prior heating years are not covered."),
       overpaid: owed("launch-nt-heat-policy", ["The program can recover money if a change means you no longer need the subsidy.",
-        "If an income reassessment was wrong, you may get a bill or a smaller subsidy next year."], [], { appeal: "nt-heat" }),
+        "If you asked for a current-year income review and the estimate was wrong, you may get a bill. Or your subsidy may be smaller next year."], [], { appeal: "nt-heat" }),
       report: block("launch-nt-heat-policy", "Tell your Client Navigator right away about changes in income, a home sale or a move.",
         "Tell them if you will be away for more than 3 months. Longer absences need approval."),
     });

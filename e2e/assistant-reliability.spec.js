@@ -227,6 +227,31 @@ test("both daily-limit responses use the selected language", async ({ page }) =>
 });
 
 for (const lang of ["en", "fr"]) {
+  test(`${lang}: an answer stopped at the length limit says the end is missing and stays in history`, async ({ page }) => {
+    const bodies = [];
+    await page.route("**/api/ask", route => {
+      bodies.push(route.request().postDataJSON());
+      const body = bodies.length === 1
+        ? 'event: delta\ndata: {"text":"Partial."}\n\nevent: done\ndata: {"finish_reason":"length"}\n\n'
+        : SSE("Complete.");
+      return route.fulfill({ contentType: "text/event-stream", body });
+    });
+    await gotoReady(page);
+    if (lang === "fr") await page.locator("#langBtn").click();
+    await openChat(page);
+    await ask(page, "First question");
+    const note = lang === "fr"
+      ? "Cette réponse était trop longue et la fin manque. Posez une question plus courte ou ouvrez la fiche du programme."
+      : "This answer was too long, so the end is missing. Ask a smaller question, or open the program’s guide.";
+    const partial = page.locator("#askLog .bot").last();
+    await expect(partial).toHaveText("Partial.");
+    await expect(partial.locator("+ .ask-msg")).toHaveText(note);
+    await expect(page.locator("#askLive")).toContainText(note);
+    await ask(page, "Next question");
+    await expect(page.locator("#askLog .bot").last()).toHaveText("Complete.");
+    await expect(partial.locator("xpath=..").getByText(note)).toHaveCount(1);
+    expect(bodies[1].messages.map(m => m.content)).toEqual(["First question", "Partial.", "Next question"]);
+  });
   for (const mode of ["error", "end without done", "network drop", "idle timeout", "stop"]) {
     test(`${lang}: ${mode} keeps released text and drops the incomplete turn from history`, async ({ page }) => {
       await page.addInitScript(({ mode, complete, delta }) => {

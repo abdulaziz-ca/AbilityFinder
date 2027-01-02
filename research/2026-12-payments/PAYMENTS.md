@@ -701,14 +701,10 @@ Records: nt-child-benefit, nu-child-benefit
 
 ### Territorial gaps and blocked sources
 
-- BLOCKED (403): https://yukon.ca/en/legal-and-social-supports/supports-adults-and-seniors/apply-social-assistance
 - BLOCKED (403): https://laws.yukon.ca/cms/images/LEGISLATION/SUBORDINATE/2012/2012-0083/2012-0083_1.pdf
-- BLOCKED (403): https://www.gov.nu.ca/en/social-supports/income-assistance-program
-- Yukon: No usable source for these payment routes. Left out Social Assistance, Supplementary Allowance, Seniors Income Supplement, Pioneer Utility Grant and the rental benefit.
 - Nunavut: Left out the seniors fuel subsidy and renter housing benefit. The housing corporation's homeowner guide is for a different benefit stream.
 - No program-specific emergency provisions were confirmed for the added supplements, heating subsidy, housing benefit or child benefits.
 - No replacement timelines were confirmed for the territorial programs outside the CRA. No reporting rule was confirmed for Canada-NWT Housing Benefit or Nunavut's seniors supplement.
-- The Nunavut Income Assistance appeal entry needs a separate correction to match ss. 27 and 33 of the regulations.
 
 ## Scam advice sources
 

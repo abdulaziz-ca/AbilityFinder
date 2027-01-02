@@ -15365,6 +15365,7 @@ async function askSend(question) {
   const bubble = askBubble("bot", "");
   let answer = "";
   let finished = false;
+  let lengthLimited = false; // the server stopped the answer at its length limit
   askCancelled = false;
   let askTimedOut = false;
   let idleTimer = null;
@@ -15433,6 +15434,7 @@ async function askSend(question) {
           break;
         } else if (ev === "done") {
           finished = true;
+          lengthLimited = data.finish_reason === "length";
           break;
         }
       }
@@ -15447,6 +15449,10 @@ async function askSend(question) {
       bubble.remove(); const m = t("ask.noreply"); askBubble("err", m); askAnnounce(m); askHistory.pop();
     } else {
       askHistory.push({ role: "assistant", content: answer });
+      if (lengthLimited) {
+        askBubble("note", t("ask.lengthCut"));
+        answer += `\n${t("ask.lengthCut")}`; // announced with the answer
+      }
       if (askHistory.length >= ASK_MAX_MESSAGES) showAskCap(answer);
       else askAnnounce(answer);
     }
