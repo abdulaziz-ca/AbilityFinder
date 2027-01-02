@@ -26,6 +26,8 @@ module.exports = defineConfig({
   // interactions, inside one test. Give CI proportionate headroom rather than
   // trimming coverage or weakening waits to fit an arbitrary limit.
   timeout: process.env.CI ? 90_000 : 45_000,
+  // GitHub's WebKit runner can be 50% slower from one run to the next. Same checks, longer wait.
+  expect: { timeout: process.env.CI ? 15_000 : 5_000 },
   fullyParallel: false,
   // On CI the default reporter writes failures only into the job log, which is
   // not readable without a token — a failure there is undiagnosable from
