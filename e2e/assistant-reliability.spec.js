@@ -257,7 +257,8 @@ for (const lang of ["en", "fr"]) {
       await page.addInitScript(({ mode, complete, delta }) => {
         const fetchReal = window.fetch.bind(window);
         window.__askRequests = [];
-        window.__ASK_TIMEOUT_MS = 1500;
+        // Only the timeout case may time out: a slow machine needs longer to click Stop.
+        if (mode === "idle timeout") window.__ASK_TIMEOUT_MS = 1500;
         window.fetch = async (url, init) => {
           if (url !== "/api/ask") return fetchReal(url, init);
           const calls = window.__askRequests;
