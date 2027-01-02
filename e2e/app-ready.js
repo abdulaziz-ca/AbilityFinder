@@ -51,6 +51,7 @@ async function menuGo(page, nav) {
 // The program list shows 48 at a time. Tests that read all of it ask for all of it.
 async function showAllPrograms(page) {
   const all = page.locator('[data-bmore="all"]');
+  await page.locator("#browseResults :is(.browse-card, .browse-empty)").first().waitFor(); // the list loads its own file first
   if (await all.count()) await all.click();
   await all.waitFor({ state: "detached" });
 }

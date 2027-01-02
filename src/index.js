@@ -650,12 +650,16 @@ function toClientStream(aiStream, guard) {
             if (parsed?.error || parsed?.errors?.length) throw parsed;
             const finish = parsed?.finish_reason ?? parsed?.choices?.[0]?.finish_reason;
             lengthLimited ||= finish === "length";
-            if (finish) ended = completed = true;
-            const t = parsed?.response;
+            const t = parsed?.response ?? parsed?.choices?.[0]?.delta?.content;
             // Workers AI streams numeric tokens as JSON numbers, including 0.
             if (t !== undefined && t !== null && t !== "") {
               const safe = guard.push(String(t));
               if (safe) send("delta", { text: safe });
+            }
+            // Nothing after the finish matters, whichever read it arrives in.
+            if (finish) {
+              ended = completed = true;
+              break;
             }
           }
 

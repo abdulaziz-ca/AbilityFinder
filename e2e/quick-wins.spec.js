@@ -1,5 +1,4 @@
 const { test, expect } = require("@playwright/test");
-const { showAllPrograms } = require("./app-ready");
 const fs = require("node:fs");
 const path = require("node:path");
 
@@ -80,7 +79,7 @@ test('SEC-05 "postal text cannot inject markup into the input attribute"', async
   });
   const hostilePostal = '\"><img src=x onerror=alert(1)>';
   await page.locator(".js-browse").first().click();
-  await showAllPrograms(page);
+  await page.locator("#browseInput").fill("DTC");
   await page.locator('.js-detail[data-id="dtc"]').click();
   await page.locator(".detail .k-more.g-finder > summary").click();
   await page.locator("#finderPostal").fill(hostilePostal);

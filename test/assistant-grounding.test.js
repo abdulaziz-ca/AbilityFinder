@@ -434,6 +434,14 @@ test("an answer is complete only when the model says so; a stream that just clos
   for (const end of ["data: [DONE]\n\n", 'data: {"choices":[{"delta":{},"finish_reason":"stop"}]}\n\n', "data: [DONE]"]) {
     assert.equal(await read('data: {"response":"Whole answer."}\n\n', end), frame("delta", { text: "Whole answer." }) + frame("done", {}), end);
   }
+  // The last words can share a frame with the finish, in either format the model uses.
+  const last = 'data: {"choices":[{"delta":{"content":"Final."},"finish_reason":"stop"}]}\n\n';
+  assert.equal(await read(last), frame("delta", { text: "Final." }) + frame("done", {}));
+  // An error frame after the finish changes nothing, in the same read or a later one.
+  const late = 'data: {"error":"late"}\n\n';
+  for (const chunks of [[last + late], [last, late]]) {
+    assert.equal(await read(...chunks), frame("delta", { text: "Final." }) + frame("done", {}));
+  }
   // A finished answer must not wait for the upstream to close its connection.
   let cancelled = false;
   const open = await ask(worker, async () => new ReadableStream({

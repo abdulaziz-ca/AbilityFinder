@@ -119,6 +119,22 @@ test("every program is listed, and French pages mark English program text", asyn
   await expect(page.locator(".detail h1")).toBeVisible();
   await page.goBack();
   await expect(shown).toHaveCount(96);
+  await expect(shown.nth(60).locator(".js-detail")).toBeFocused();
+  await expect(shown.nth(60)).toBeInViewport();
+  // The guide's own Back button returns to the same card.
+  await shown.nth(70).locator(".js-detail").click();
+  await page.locator("#d-back").click();
+  await expect(shown.nth(70).locator(".js-detail")).toBeFocused();
+  // Paper has no Show more: print every match, then put the screen back.
+  const all = await page.evaluate(() => browseFiltered().length);
+  await page.evaluate(() => window.dispatchEvent(new Event("beforeprint")));
+  await expect(shown).toHaveCount(all);
+  await page.evaluate(() => window.dispatchEvent(new Event("afterprint")));
+  await expect(shown).toHaveCount(96);
+  // A search with no result also starts the list again.
+  await page.locator("#browseInput").fill("zzzzzz");
+  await page.locator("#browseInput").fill("");
+  await expect(shown).toHaveCount(48);
   await page.locator('[data-blevel="Federal"]').click();
   await page.locator('[data-blevel="all"]').click();
   await expect(shown).toHaveCount(48);
@@ -131,6 +147,19 @@ test("every program is listed, and French pages mark English program text", asyn
   await expect(page.locator('#browseResults .browse-card:has([data-id="dtc"]) h3')).toHaveAttribute("lang", "en");
   await page.locator("#browseInput").fill("zzzzzz");
   await expect(page.locator(".browse-empty")).toContainText("Aucune prestation");
+});
+
+test("switching language changes program names and search text at once, and the support page", async ({ page }) => {
+  await gotoReady(page);
+  await open(page, "browse");
+  await page.locator("#browseInput").fill("veterans");
+  await expect.poll(() => names(page)).toContain("Veterans Affairs Canada Disability Benefits");
+  await page.locator("#langBtn").click();
+  await page.locator("#browseInput").fill("anciens combattants");
+  await expect.poll(() => names(page)).toContain("Prestations d’invalidité d’Anciens Combattants Canada");
+  await open(page, "support");
+  await expect(page.locator("h1")).toHaveText("Aidez AbilityFinder à rester utile");
+  await expect(page.locator(".js-feedback").first()).toHaveText("formulaire de commentaires");
 });
 
 test("phone filters and Back are easy to tap; nothing decorative loops for ever", async ({ page }) => {

@@ -1,5 +1,14 @@
 /* Public record of material catalog and guide changes. Keep newest entries first. */
 const DATA_CHANGELOG = [
+  { date: "2027-01-02", text: "Amounts now say who they are for, in four guides. The program list shows a page at a time, and returning from a guide takes you back to the same program.",
+    revision: 44,
+    changes: [
+      { recordId: "oas-allowance", kind: "amount", summary: "The maximum may not apply if your partner gets a partial pension." },
+      { recordId: "bc-additional-home-owner-grant", kind: "amount", summary: "The higher amount for northern and rural homes now shows at the top." },
+      { recordId: "nt-senior-supplementary-benefit", kind: "rule", summary: "Now names both federal benefits that lead to this payment." },
+      { recordId: "saint-jean-sur-richelieu-transport-adapte", kind: "amount", summary: "The fare shown is for one town only." },
+    ],
+  },
   { date: "2027-01-02", text: "Small corrections from a third review. Guides that still show last year’s amounts or rules now say so clearly.",
     revision: 43,
     changes: [

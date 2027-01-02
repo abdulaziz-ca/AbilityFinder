@@ -1953,7 +1953,7 @@ const REQS = {
     who: ["you"],
     met: () => false,
     fixed: false,
-    unmet: "You must get the Guaranteed Income Supplement, Allowance or Allowance for the Survivor.",
+    unmet: "The 2026 benefit was for people who got the Guaranteed Income Supplement, Allowance or Allowance for the Survivor during 2025. The 2027 rules are not posted yet.",
   },
   nbChildTaxBenefitRoute: {
     short: "Check the income test and that you are raising a child",
@@ -7821,6 +7821,8 @@ function clearScenario() {
 
 let pendingGuideSection = null;
 // The home control to focus on the next render.
+let browseOpened = null; // the program whose guide was opened from the list
+let browseFocus = null; // set on the way back, so the list returns to that card
 let landingFocus = null;
 function focusLandingOrigin(app) {
   if (view !== "landing" || !landingFocus) return;
@@ -7828,6 +7830,14 @@ function focusLandingOrigin(app) {
     .find(el => (el.dataset.homeReturn || el.dataset.startGuide) === landingFocus);
   if (!control) return; // An explorer row may still be loading.
   landingFocus = null;
+  control.scrollIntoView({ block: "center", behavior: "instant" });
+  control.focus({ preventScroll: true });
+}
+function focusBrowseOrigin(app) {
+  if (view !== "browse" || !browseFocus) return;
+  const control = app.querySelector(`#browseResults .js-detail[data-id="${CSS.escape(browseFocus)}"]`);
+  browseFocus = null;
+  if (!control) return; // no longer in the list: the heading keeps focus
   control.scrollIntoView({ block: "center", behavior: "instant" });
   control.focus({ preventScroll: true });
 }
@@ -7885,6 +7895,7 @@ window.addEventListener("popstate", (e) => {
   pendingGuideSection = null;
   clearScenario();
   const s = e.state;
+  browseFocus = view === "detail" && s?.view === "browse" ? browseOpened : null;
   const editing = !!s?.editing && ["wizard", "help"].includes(s.view);
   if (!editing) dropDraft(); // Back out of an edit is the same as Cancel
   if (s) {
@@ -8147,6 +8158,7 @@ function render() {
   }
   if (!samePage) announcePage();
   focusLandingOrigin(app);
+  focusBrowseOrigin(app);
   // Error-card recovery actions, wired here so they work from any view.
   // Recovery actions are wired here, not inline, so the self-only script CSP
   // never has to allow inline event handlers.
@@ -10022,31 +10034,32 @@ function leaveSitePage() { if (history.state?.inApp) history.back(); else setSta
 function renderAbout() { return renderSitePage("about", "a"); }
 
 function renderSupport() {
+  const form = `<button class="linklike js-feedback">${t("support.form")}</button>`;
   const donation = DONATION_URL ? `
     <div class="legal-block">
-      <h2>Donations</h2>
-      <p>If you would like to help cover the cost of running AbilityFinder, you can support the project.</p>
-      <p><a class="btn btn-primary" href="${ttsEscape(DONATION_URL)}" target="_blank" rel="noopener noreferrer">Support this project ${icon("external")}</a></p>
+      <h2>${t("support.donate.h")}</h2>
+      <p>${t("support.donate.p")}</p>
+      <p><a class="btn btn-primary" href="${ttsEscape(DONATION_URL)}" target="_blank" rel="noopener noreferrer">${t("support.donate.button")} ${icon("external")}</a></p>
     </div>` : "";
   return `
   <section class="legal">
-    <button class="back-link" id="s-back">${icon("arrowLeft")} Back</button>
-    <p class="section-label">Support AbilityFinder</p>
-    <h1 class="legal-title">Help keep AbilityFinder useful</h1>
-    <p class="legal-lede">Small actions can help more disabled people across Canada find support.</p>
+    <button class="back-link" id="s-back">${icon("arrowLeft")} ${t("menu.back")}</button>
+    <p class="section-label">${t("menu.support")}</p>
+    <h1 class="legal-title">${t("support.h")}</h1>
+    <p class="legal-lede">${t("support.lede")}</p>
 
     <div class="legal-block">
-      <h2>Keep it free</h2>
-      <p>AbilityFinder is free and independent, and it will stay free for the people who need it.</p>
+      <h2>${t("support.free.h")}</h2>
+      <p>${t("support.free.p")}</p>
     </div>
     <div class="legal-block">
-      <h2>Ways to help</h2>
-      <p>Share AbilityFinder with someone who may need it. If you find an error, please use the <button class="linklike js-feedback">feedback form</button> to tell us.</p>
-      <p>Organizations that help disabled people anywhere in Canada are welcome to link to AbilityFinder or get in touch through the <button class="linklike js-feedback">feedback form</button>.</p>
+      <h2>${t("support.ways.h")}</h2>
+      <p>${t("support.ways.share").replace("{form}", form)}</p>
+      <p>${t("support.ways.orgs").replace("{form}", form)}</p>
     </div>
     ${donation}
 
-    <button class="back-link bottom" id="s-back2">${icon("arrowLeft")} Back</button>
+    <button class="back-link bottom" id="s-back2">${icon("arrowLeft")} ${t("menu.back")}</button>
   </section>`;
 }
 
@@ -14333,7 +14346,7 @@ function browsePrograms(scope = "all", theme = "all") {
 let browseRanked = { key: "", records: null, list: [] };
 function browseInOrder() {
   const records = browseRecords();
-  const key = [records.length, browseLevel, browseTheme, browseDis, browseNeed].join("|");
+  const key = [LANG, records.length, browseLevel, browseTheme, browseDis, browseNeed].join("|");
   if (browseRanked.records !== records || browseRanked.key !== key) {
     const scope = V2_PROVINCES.find(([, name]) => name === browseLevel)?.[0] || browseLevel;
     // Both selected targets first, then either target, then everything else.
@@ -14374,18 +14387,17 @@ function browseCard(b) {
     </div>
   </div>`;
 }
-/* The first cards appear at once; the rest follow right after, so typing stays quick. */
 const BROWSE_FIRST = 48;
 let browseShown = BROWSE_FIRST;
 let browseShownFor = ""; // the filters browseShown belongs to
 function browseResultsHtml(items) {
+  // New filters start at the top again; coming back from a guide keeps the place.
+  const filters = JSON.stringify([browseTheme, browseLevel, browseDis, browseNeed, browseQuery.trim()]);
+  if (filters !== browseShownFor) { browseShownFor = filters; browseShown = BROWSE_FIRST; }
   if (!items.length) {
     const hint = browseSuggestion();
     return `<div class="browse-empty"><p>${icon("search")} ${t("l2b.empty")}</p>${hint ? `<p>${t("l2b.didYouMean")} <button class="linklike" type="button" data-bsuggest="${attrEscape(hint)}">${reqEscape(hint)}</button></p>` : ""}</div>`;
   }
-  // New filters start at the top again; coming back from a guide keeps the place.
-  const filters = JSON.stringify([browseTheme, browseLevel, browseDis, browseNeed, browseQuery.trim()]);
-  if (filters !== browseShownFor) { browseShownFor = filters; browseShown = BROWSE_FIRST; }
   return `<div class="benefits-grid">${items.slice(0, browseShown).map(browseCard).join("")}</div>${browseMoreHtml(items.length)}`;
 }
 // A long list shows a page at a time, so the footer and the filters stay in reach.
@@ -14406,6 +14418,7 @@ function showMoreBrowse(all) {
   grid.insertAdjacentHTML("beforeend", items.slice(from, browseShown).map(browseCard).join(""));
   const more = document.querySelector("#browseResults .browse-more");
   if (more) more.outerHTML = browseMoreHtml(items.length);
+  clearTimeout(browseStatusTimer); // a count still waiting from a filter would talk over this one
   const status = document.getElementById("browseStatus");
   if (status) status.textContent = t("l2b.showing").replace("{n}", grid.children.length).replace("{total}", items.length);
   // The button may be gone: carry on from the first new card.
@@ -14528,6 +14541,21 @@ function renderBrowseV2({ themeChips, levelChips, disChips, needChips, disNote, 
   </section>`;
 }
 let browseStatusTimer = 0;
+// Paper has no "Show more", so print every match and put the screen back after.
+let browsePrintedFrom = 0;
+window.addEventListener("beforeprint", () => {
+  const grid = view === "browse" && document.querySelector("#browseResults .benefits-grid");
+  if (!grid || browsePrintedFrom) return;
+  const rest = browseFiltered().slice(grid.children.length);
+  if (!rest.length) return;
+  browsePrintedFrom = grid.children.length;
+  grid.insertAdjacentHTML("beforeend", rest.map(browseCard).join(""));
+});
+window.addEventListener("afterprint", () => {
+  const grid = browsePrintedFrom && document.querySelector("#browseResults .benefits-grid");
+  while (grid && grid.children.length > browsePrintedFrom) grid.lastElementChild.remove();
+  browsePrintedFrom = 0;
+});
 const browseCountText = (n) => isDesignV2() ? t(n === 1 ? "l2b.countOne" : "l2b.count").replace("{n}", n) : `${n} benefit${n === 1 ? "" : "s"}`;
 function announceBrowseCount() {
   clearTimeout(browseStatusTimer);
@@ -14647,7 +14675,7 @@ function wireBrowse() {
     const more = e.target.closest("[data-bmore]");
     if (more) { showMoreBrowse(more.dataset.bmore === "all"); return; }
     const btn = e.target.closest(".js-detail");
-    if (btn) { detailFrom = "browse"; setState("detail", { detailId: btn.dataset.id }); }
+    if (btn) { detailFrom = "browse"; browseOpened = btn.dataset.id; setState("detail", { detailId: btn.dataset.id }); }
   });
 }
 
@@ -15043,6 +15071,7 @@ function wireDetail() {
     const el = document.getElementById(id);
     if (el) el.addEventListener("click", () => {
       if (v2ReturnHome()) return;
+      browseFocus = detailFrom === "browse" ? browseOpened : null;
       setState(["browse", "landing", "applications"].includes(detailFrom) ? detailFrom : "results");
     });
   });
