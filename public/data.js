@@ -819,6 +819,8 @@ const BENEFIT_VALUES = {
   "ei-sickness": {"kind":"cash","excludeFromEstimate":true,"year":2027},
   "ei-caregiving": {"kind":"cash","excludeFromEstimate":true,"year":2027},
   "oas-gis": {"kind":"cash","excludeFromEstimate":true,"year":2027},
+  "oas-allowance": {"kind":"cash","excludeFromEstimate":true,"year":2027},
+  "oas-allowance-survivor": {"kind":"cash","excludeFromEstimate":true,"year":2027},
   "veterans-disability": {"kind":"cash","excludeFromEstimate":true,"year":2026},
   "nihb": {"kind":"coverage","excludeFromEstimate":true},
   "jordans-principle": {"kind":"coverage","excludeFromEstimate":true},
@@ -1860,6 +1862,8 @@ const BENEFIT_META = {
   "ei-sickness": {"difficulty":2,"effort":"Online form: about one hour, plus a medical certificate","wait":"First payment about 28 days after you apply"},
   "ei-caregiving": {"difficulty":2,"effort":"Online form and medical certificate","wait":"First payment about 28 days after you apply"},
   "oas-gis": {"difficulty":1,"effort":"Check your enrolment letter first","wait":"About 14 days online or 120 days by mail"},
+  "oas-allowance": {"difficulty":2,"effort":"Apply online or by mail","wait":"About 14 days online or 120 days by mail"},
+  "oas-allowance-survivor": {"difficulty":2,"effort":"Apply online or by mail","wait":"About 14 days online or 120 days by mail"},
   "veterans-disability": {"difficulty":3,"effort":"Form, proof of service and medical papers","wait":"Not stated on the apply page"},
   "nihb": {"difficulty":2,"effort":"Show client ID to your provider","wait":"Prior approval wait not stated"},
   "jordans-principle": {"difficulty":3,"effort":"Request form, cost list and support letter","wait":"The program warns of delays"},
@@ -2450,7 +2454,9 @@ const BENEFIT_META = {
 const BENEFIT_EXTRA = {
   "ei-sickness": {"confirm":"A medical reason you cannot work, at least 600 insured hours, and a drop in weekly pay of more than 40% for at least one week. Otherwise, you must be able to work.","faqs":[{"q":"When should I apply?","a":"Apply as soon as you stop work. You may lose benefits if you apply more than four weeks after your last day of work."}],"related":[]},
   "ei-caregiving": {"confirm":"The caregiver's work or earnings record, a family or family-like tie, and the medical certificate.","faqs":[{"q":"Who signs the medical certificate?","a":"A doctor or nurse practitioner. If the person is abroad, a medical practitioner in that country can sign."}],"related":[]},
-  "oas-gis": {"confirm":"Age 65 or older for OAS and GIS. Service Canada checks status, residence and income. GIS also needs OAS.","faqs":[{"q":"Do I need to apply?","a":"Many people are enrolled in OAS without applying. Call Service Canada if you have no letter a month after you turn 64."}],"related":[]},
+  "oas-gis": {"confirm":"Age 65 or older for OAS and GIS. Service Canada checks status, residence and income. GIS also needs OAS.","faqs":[{"q":"Do I need to apply?","a":"Many people are enrolled in OAS without applying. Call Service Canada if you have no letter a month after you turn 64."}],"related":["oas-allowance","oas-allowance-survivor"]},
+  "oas-allowance": {"confirm":"Service Canada checks your age, partner’s benefits, income, status and residence.","related":["oas-gis","oas-allowance-survivor"]},
+  "oas-allowance-survivor": {"confirm":"Service Canada checks your age, marital status, income, status and residence.","related":["oas-gis","oas-allowance"]},
   "veterans-disability": {"confirm":"The type of service and the link between service and the diagnosed condition.","faqs":[{"q":"Can I get help with the form?","a":"The Royal Canadian Legion and The War Amps offer free help."}],"related":[]},
   "nihb": {"confirm":"Residence in Canada and registration, recognition, or coverage through a parent for a child under two.","faqs":[{"q":"Who runs this coverage for BC First Nations?","a":"The First Nations Health Authority runs the coverage."}],"related":["bc-fnha-health-benefits"]},
   "jordans-principle": {"confirm":"The child's age, permanent residence in Canada, link to a First Nation, and the gap, delay or denial of a service.","faqs":[{"q":"Should I pay first?","a":"No. Wait for the program to approve the request before you pay."}],"related":[]},
@@ -3710,7 +3716,7 @@ const BENEFITS = [
       "oasGisAge",
       "oasGisIncomeResidence"
     ],
-    "note": "If you are 19 to 59, read ahead about the Allowance. It is for ages 60 to 64, not for your current age.",
+    "note": "Ages 19 to 59: read ahead about the Allowance and the Allowance for the Survivor. Neither pays before 60.",
     "applyText": "Learn how to apply for Old Age Security",
     "applyUrl": "https://www.canada.ca/en/services/benefits/publicpensions/old-age-security/apply.html",
     "source": "https://www.canada.ca/en/services/benefits/publicpensions/old-age-security/eligibility.html",
@@ -3730,7 +3736,8 @@ const BENEFITS = [
       "tips": [
         "For Jan to Mar 2027, the OAS maximum is $765.55 a month at 65 to 74 and $842.11 at 75 or older. Check the limits on 2025 net world income.",
         "Use the official payment table to check the GIS limit for your income and family status.",
-        "Ages 60 to 64: check the Allowance if your spouse gets OAS and meets the GIS rules. Check the income, status, residence and sponsorship rules. If your spouse died, see the Allowance for the Survivor in the payment table.",
+        "Ages 60 to 64: check the Allowance if your spouse or common-law partner gets OAS and can get GIS.",
+        "Ages 60 to 64: check the Allowance for the Survivor if your spouse or common-law partner died.",
         "Ask for a review if you disagree. Use My Service Canada Account, form ISP-3134 or a signed letter.",
         "The official apply page used here does not state a back payment limit."
       ],
@@ -3741,7 +3748,7 @@ const BENEFITS = [
       "name": "Sécurité de la vieillesse et Supplément de revenu garanti",
       "summary": "Une pension dès 65 ans et un supplément mensuel pour les personnes qui la reçoivent et ont un faible revenu.",
       "amount": "De janvier à mars 2027 : jusqu’à 842,11 $ par mois pour la SV et jusqu’à 1 143,46 $ pour le SRG, selon le revenu et la situation familiale.",
-      "note": "Si vous avez de 19 à 59 ans, vous pouvez vous renseigner sur l’Allocation. Elle s’adresse aux personnes de 60 à 64 ans, pas à votre groupe d’âge.",
+      "note": "De 19 à 59 ans, renseignez-vous sur les deux allocations. Les versements commencent au plus tôt à 60 ans.",
       "applyText": "Voir comment demander la pension de la Sécurité de la vieillesse",
       "detail": {
         "about": "La pension de la SV commence à partir de 65 ans. Si vous vivez au Canada, vérifiez votre citoyenneté ou votre statut de résident légal et vos années de résidence. Il faut y avoir vécu au moins 10 ans depuis l’âge de 18 ans. Si vous vivez à l’étranger, vérifiez la règle des 20 ans. Pour le SRG, il faut recevoir la SV, vivre au Canada et avoir un revenu sous la limite. Une entente de parrainage peut vous priver du SRG, sauf exception.",
@@ -3759,12 +3766,192 @@ const BENEFITS = [
         "tips": [
           "De janvier à mars 2027, le maximum mensuel de la SV est de 765,55 $ de 65 à 74 ans et de 842,11 $ dès 75 ans. Vérifiez les limites de revenu net mondial de 2025.",
           "Consultez le tableau officiel des paiements pour vérifier la limite du SRG selon votre revenu et votre situation familiale.",
-          "De 60 à 64 ans, renseignez-vous sur l’Allocation si votre conjoint reçoit la SV et répond aux critères du SRG. Vérifiez les règles de revenu, de statut, de résidence et de parrainage. Si votre conjoint est décédé, voyez l’Allocation au survivant dans le tableau des paiements.",
+          "De 60 à 64 ans, voyez l’Allocation si votre conjoint reçoit la SV et peut recevoir le SRG.",
+          "De 60 à 64 ans, voyez l’Allocation au survivant si votre époux ou conjoint de fait est décédé.",
           "Demandez une révision si vous n’êtes pas d’accord. Utilisez Mon dossier Service Canada, le formulaire ISP-3134 ou une lettre signée.",
           "La page officielle de demande consultée ne donne pas de limite pour les paiements rétroactifs."
         ],
         "time": "Environ 14 jours en ligne ou 120 jours par la poste. Le délai peut être plus long.",
         "phone": "Service Canada : 1-800-277-9914. ATS : 1-800-255-4786."
+      }
+    }
+  },
+  {
+    "id": "oas-allowance",
+    "name": "Allowance (Old Age Security)",
+    "level": "Federal",
+    "category": "Money",
+    "amount": "Jan to Mar 2027: up to $1,453.85 a month.",
+    "summary": "Monthly help for people aged 60 to 64 whose spouse or common-law partner gets Old Age Security.",
+    "requires": ["oasAllowanceAge", "oasAllowancePartner", "oasGisIncomeResidence"],
+    "note": "You must apply. Payments stop at 65.",
+    "applyText": "See how to apply for the Allowance",
+    "applyUrl": "https://www.canada.ca/en/services/benefits/publicpensions/old-age-security/guaranteed-income-supplement/allowance/apply.html",
+    "source": "https://www.canada.ca/en/services/benefits/publicpensions/old-age-security/guaranteed-income-supplement/allowance/eligibility.html",
+    "eligibility": {
+      "items": [
+        "You are 60 to 64.",
+        "Your spouse or common-law partner gets the OAS pension and can get the Guaranteed Income Supplement (GIS).",
+        "You are a Canadian citizen or legal resident.",
+        "You have lived in Canada for at least 10 years since age 18.",
+        "Jan to Mar 2027: your combined annual net income must be under $42,960.",
+        "A sponsorship agreement can block payments."
+      ],
+      "note": {
+        "lead": "Other rules to check",
+        "items": [
+          "An agreement with another country may help if you lived in Canada for less than 10 years.",
+          "Tell Service Canada if you separate.",
+          "Different rules apply if you have to live apart for reasons beyond your control.",
+          "Payments stop if you are outside Canada for more than 6 months.",
+          "Payments stop during a federal prison sentence of 2 years or more.",
+          "Ask about an exception if your sponsor died or went to prison for more than 6 months."
+        ],
+        "after": "Also ask if your sponsor declared bankruptcy or was convicted of an offence against you."
+      }
+    },
+    "detail": {
+      "steps": [
+        "Apply through My Service Canada Account or mail forms ISP3008 and ISP3026."
+      ],
+      "documents": [
+        "Your Social Insurance Number",
+        "Your partner’s Social Insurance Number, date of birth and foreign income details",
+        "Countries where you lived since age 18",
+        "Bank details if you want direct deposit"
+      ],
+      "time": "About 14 days online or 120 days by mail. It may take longer."
+    },
+    "fr": {
+      "name": "Allocation (Sécurité de la vieillesse)",
+      "amount": "De janvier à mars 2027 : jusqu’à 1 453,85 $ par mois.",
+      "summary": "Une aide mensuelle de 60 à 64 ans si votre époux ou conjoint de fait reçoit la Sécurité de la vieillesse.",
+      "note": "Vous devez faire une demande. Les versements cessent à 65 ans.",
+      "applyText": "Voir comment demander l’Allocation",
+      "applyUrl": "https://www.canada.ca/fr/services/prestations/pensionspubliques/securite-vieillesse/supplement-revenu-garanti/allocation/demande.html",
+      "source": "https://www.canada.ca/fr/services/prestations/pensionspubliques/securite-vieillesse/supplement-revenu-garanti/allocation/admissibilite.html",
+      "eligibility": {
+        "items": [
+          "Vous avez de 60 à 64 ans.",
+          "Votre époux ou conjoint de fait reçoit la SV et peut recevoir le SRG.",
+          "Vous avez la citoyenneté canadienne ou le statut de résident autorisé.",
+          "Vous avez vécu au Canada au moins 10 ans depuis vos 18 ans.",
+          "De janvier à mars 2027 : votre revenu net annuel combiné doit être inférieur à 42 960 $.",
+          "Une entente de parrainage peut bloquer les versements."
+        ],
+        "note": {
+          "lead": "Autres règles à vérifier",
+          "items": [
+            "Un accord avec un autre pays peut aider si vous avez vécu moins de 10 ans au Canada.",
+            "Signalez une séparation à Service Canada. Si vous devez vivre à part malgré vous, les règles diffèrent.",
+            "Les versements cessent si vous quittez le Canada pendant plus de 6 mois.",
+            "Les versements cessent pendant une peine de 2 ans ou plus dans une prison fédérale.",
+            "Demandez une exception si votre répondant est mort ou a été emprisonné plus de 6 mois."
+          ],
+          "after": "Faites de même si votre répondant a fait faillite ou a été condamné pour une infraction contre vous."
+        }
+      },
+      "detail": {
+        "steps": [
+          "Utilisez Mon dossier Service Canada ou postez les formulaires ISP3008 et ISP3026."
+        ],
+        "documents": [
+          "Votre numéro d’assurance sociale",
+          "Numéro d’assurance sociale, date de naissance et revenus étrangers de votre conjoint",
+          "Pays où vous avez vécu depuis vos 18 ans",
+          "Renseignements bancaires si vous voulez le dépôt direct"
+        ],
+        "time": "Environ 14 jours en ligne ou 120 jours par la poste. Le délai peut être plus long."
+      }
+    }
+  },
+  {
+    "id": "oas-allowance-survivor",
+    "name": "Allowance for the Survivor",
+    "level": "Federal",
+    "category": "Money",
+    "amount": "Jan to Mar 2027: up to $1,733.09 a month.",
+    "summary": "Monthly help for people aged 60 to 64 whose spouse or common-law partner has died.",
+    "requires": ["oasAllowanceAge", "oasAllowanceSurvivorPartner", "oasGisIncomeResidence"],
+    "note": "You must apply. Payments stop at 65.",
+    "applyText": "See how to apply for the Allowance for the Survivor",
+    "applyUrl": "https://www.canada.ca/en/services/benefits/publicpensions/old-age-security/guaranteed-income-supplement/allowance-survivor/apply.html",
+    "source": "https://www.canada.ca/en/services/benefits/publicpensions/old-age-security/guaranteed-income-supplement/allowance-survivor/eligibility.html",
+    "eligibility": {
+      "items": [
+        "You are 60 to 64.",
+        "Your spouse or common-law partner has died.",
+        "You live in Canada and are a Canadian citizen or legal resident.",
+        "You have lived in Canada for at least 10 years since age 18.",
+        "Jan to Mar 2027: your annual net income must be under $31,272.",
+        "A sponsorship agreement can block payments."
+      ],
+      "note": {
+        "lead": "Other rules to check",
+        "items": [
+          "Payments stop if you remarry or enter a new common-law relationship.",
+          "An agreement with another country may help if you lived in Canada for less than 10 years.",
+          "Payments stop if you are outside Canada for more than 6 months.",
+          "Payments stop during a federal prison sentence of 2 years or more.",
+          "Ask about an exception if your sponsor died or went to prison for more than 6 months."
+        ],
+        "after": "Also ask if your sponsor declared bankruptcy or was convicted of an offence against you."
+      }
+    },
+    "detail": {
+      "steps": [
+        "If your partner died before you turned 60, you can apply 11 months before your 60th birthday.",
+        "Apply through My Service Canada Account or mail forms ISP3008 and ISP3026."
+      ],
+      "documents": [
+        "Your late partner’s Social Insurance Number, date of birth and date of death",
+        "Countries where you lived since age 18",
+        "Your foreign income details, if any",
+        "Bank details if you want direct deposit"
+      ],
+      "time": "About 14 days online or 120 days by mail. It may take longer."
+    },
+    "fr": {
+      "name": "Allocation au survivant",
+      "amount": "De janvier à mars 2027 : jusqu’à 1 733,09 $ par mois.",
+      "summary": "Une aide mensuelle de 60 à 64 ans si votre époux ou conjoint de fait est décédé.",
+      "note": "Vous devez faire une demande. Les versements cessent à 65 ans.",
+      "applyText": "Voir comment demander l’Allocation au survivant",
+      "applyUrl": "https://www.canada.ca/fr/services/prestations/pensionspubliques/securite-vieillesse/supplement-revenu-garanti/allocation-survivant/demande.html",
+      "source": "https://www.canada.ca/fr/services/prestations/pensionspubliques/securite-vieillesse/supplement-revenu-garanti/allocation-survivant/admissibilite.html",
+      "eligibility": {
+        "items": [
+          "Vous avez de 60 à 64 ans.",
+          "Votre époux ou conjoint de fait est décédé.",
+          "Vous vivez au Canada et avez la citoyenneté canadienne ou le statut de résident autorisé.",
+          "Vous avez vécu au Canada au moins 10 ans depuis vos 18 ans.",
+          "De janvier à mars 2027 : votre revenu net annuel doit être inférieur à 31 272 $.",
+          "Une entente de parrainage peut bloquer les versements."
+        ],
+        "note": {
+          "lead": "Autres règles à vérifier",
+          "items": [
+            "Les versements cessent si vous vous remariez ou formez une nouvelle union de fait.",
+            "Un accord avec un autre pays peut aider si vous avez vécu moins de 10 ans au Canada.",
+            "Les versements cessent si vous quittez le Canada pendant plus de 6 mois.",
+            "Les versements cessent pendant une peine de 2 ans ou plus dans une prison fédérale.",
+            "Demandez une exception si votre répondant est mort ou a été emprisonné plus de 6 mois."
+          ],
+          "after": "Faites de même si votre répondant a fait faillite ou a été condamné pour une infraction contre vous."
+        }
+      },
+      "detail": {
+        "steps": [
+          "Si votre conjoint est décédé avant vos 60 ans, faites la demande dès 11 mois avant vos 60 ans.",
+          "Utilisez Mon dossier Service Canada ou postez les formulaires ISP3008 et ISP3026."
+        ],
+        "documents": [
+          "Numéro d’assurance sociale et dates de naissance et de décès de votre conjoint",
+          "Pays où vous avez vécu depuis vos 18 ans",
+          "Renseignements sur vos revenus étrangers, le cas échéant",
+          "Renseignements bancaires si vous voulez le dépôt direct"
+        ],
+        "time": "Environ 14 jours en ligne ou 120 jours par la poste. Le délai peut être plus long."
       }
     }
   },
@@ -41680,6 +41867,8 @@ const BENEFIT_VERIFIED = {
   "ei-sickness": "2027-01",
   "ei-caregiving": "2027-01",
   "oas-gis": "2027-01",
+  "oas-allowance": "2027-01",
+  "oas-allowance-survivor": "2027-01",
   "veterans-disability": "2027-01",
   "nihb": "2027-01",
   "jordans-principle": "2027-01",

@@ -20,7 +20,7 @@ test("menu opens the guide; a pick shows one plan and saves nothing", async ({ p
   const before = await page.evaluate(() => [JSON.stringify(answers), location.href, localStorage.length, JSON.stringify(history.state)]);
   const plan = page.locator("[data-moving-plan]");
   await pick(page, "AB", "AB");
-  await expect(plan).toHaveText("Pick two different provinces.");
+  await expect(plan).toHaveText("Pick two different provinces or territories.");
   await pick(page, "AB", "ON");
   await expect(plan.locator("h3")).toHaveText(["Before you leave Alberta", "When you get to Ontario", "What carries on"]);
   await expect(plan).toContainText("No waiting period.");
@@ -43,7 +43,7 @@ test("an AISH guide links to the moving page", async ({ page }) => {
 test("static page: full guide, working tool, 320px reflow", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 720 });
   await page.goto("/guides/moving.html");
-  await expect(page.locator(".moving-card")).toHaveCount(20);
+  await expect(page.locator(".moving-card")).toHaveCount(26);
   await expect(page.locator(".moving-card[open]")).toHaveCount(0);
   await pick(page, "PE", "QC");
   const plan = page.locator("[data-moving-plan]");
@@ -72,6 +72,6 @@ test("static page without scripts shows the guide and no dead selects", async ({
   const page = await context.newPage();
   await page.goto("/guides/moving.html");
   await expect(page.locator("[data-moving-tool]")).toBeHidden();
-  await expect(page.locator(".moving-card")).toHaveCount(20);
+  await expect(page.locator(".moving-card")).toHaveCount(26);
   await context.close();
 });

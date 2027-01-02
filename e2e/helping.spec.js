@@ -41,7 +41,7 @@ for (const theme of ["light", "dark"]) {
     await page.setViewportSize({ width: 320, height: 720 });
     await page.goto("/guides/helping.html");
     await page.evaluate(value => { document.documentElement.dataset.theme = value; }, theme);
-    await expect(page.locator(".moving-card")).toHaveCount(15);
+    await expect(page.locator(".moving-card")).toHaveCount(18);
     await expect(page.locator(".moving-card[open]")).toHaveCount(0);
     await pick(page, "QC", "money");
     const result = page.locator("[data-helping-result]");
@@ -71,6 +71,6 @@ test("static page without scripts shows the guide and no dead selects", async ({
   const page = await context.newPage();
   await page.goto("/guides/helping.html");
   await expect(page.locator("[data-helping-tool]")).toBeHidden();
-  await expect(page.locator(".moving-card")).toHaveCount(15);
+  await expect(page.locator(".moving-card")).toHaveCount(18);
   await context.close();
 });

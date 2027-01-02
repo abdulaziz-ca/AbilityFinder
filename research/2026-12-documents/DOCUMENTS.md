@@ -250,7 +250,7 @@ Produced by a word-matching script over detail.documents, with named exclusions;
 
 ### SIN (30 records)
 - Rule: `SIN`, `social insurance` (case-sensitive SIN)
-- Records: grt-affordable-transit, odsp, dtc, cdb-adult, rdsp, bc-fair-pharmacare, bc-disability-assistance-pwd, bc-bus-pass, bc-csg-students-disabilities, bc-workbc-employment-services, bc-property-tax-deferment-disabilities, on-healthy-smiles, on-ontario-works, on-seniors-dental, on-oesp, bc-income-assistance, sk-said, sk-income-support, sk-employment-incentive, sk-autism-individualized-funding, mb-prenatal-benefit, nb-social-assistance, ns-seniors-pharmacare, ns-family-pharmacare, ns-harp, ns-seniors-care-grant, ns-seniors-property-tax-rebate, ns-rent-supplement, ns-public-housing, pe-caregiver-benefit, ei-sickness, oas-gis
+- Records: grt-affordable-transit, odsp, dtc, cdb-adult, rdsp, bc-fair-pharmacare, bc-disability-assistance-pwd, bc-bus-pass, bc-csg-students-disabilities, bc-workbc-employment-services, bc-property-tax-deferment-disabilities, on-healthy-smiles, on-ontario-works, on-seniors-dental, on-oesp, bc-income-assistance, sk-said, sk-income-support, sk-employment-incentive, sk-autism-individualized-funding, mb-prenatal-benefit, nb-social-assistance, ns-seniors-pharmacare, ns-family-pharmacare, ns-harp, ns-seniors-care-grant, ns-seniors-property-tax-rebate, ns-rent-supplement, ns-public-housing, pe-caregiver-benefit, ei-sickness, oas-gis, oas-allowance, oas-allowance-survivor
 
 ### Birth certificate / proof of age (14 records)
 - Rule: `birth certificate`, `birth or baptismal`, `proof of age`, `preuve d'âge`, `certificat de naissance`
@@ -276,7 +276,7 @@ Produced by a word-matching script over detail.documents, with named exclusions;
 
 ### Direct deposit details / void cheque (20 records)
 - Rule: `direct deposit`, `void cheque`, `banking (details|information)`, `dépôt direct`
-- Records: odsp, cdb-adult, on-ontario-works, bc-income-assistance, bc-rental-assistance-program, bc-safer, ab-seniors-benefit, ab-sharp, sk-said, sk-income-support, sk-employment-incentive, sk-autism-individualized-funding, sk-personal-care-home-benefit, mb-child-benefit, mb-55-plus, pe-caregiver-benefit, pe-accessability-supports, pe-social-assistance, qc-prets-bourses-dfm, qc-credit-solidarite, ei-sickness, oas-gis
+- Records: odsp, cdb-adult, on-ontario-works, bc-income-assistance, bc-rental-assistance-program, bc-safer, ab-seniors-benefit, ab-sharp, sk-said, sk-income-support, sk-employment-incentive, sk-autism-individualized-funding, sk-personal-care-home-benefit, mb-child-benefit, mb-55-plus, pe-caregiver-benefit, pe-accessability-supports, pe-social-assistance, qc-prets-bourses-dfm, qc-credit-solidarite, ei-sickness, oas-gis, oas-allowance, oas-allowance-survivor
 - Excluded false matches: edson-leisure-assist
 
 ### Bank statements (20 records)

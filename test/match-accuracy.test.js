@@ -35,6 +35,23 @@ function run(id, answers) {
 const needs = (r) => r.needs.map((n) => n.text).join(" ");
 const status = (id, day) => programStatus(id, day, STATUS[id], DATES[id]);
 
+test("the two Allowances point ages 60 to 64 to checks, not matches", () => {
+  for (const [id, partnerGate] of [
+    ["oas-allowance", "oasAllowancePartner"],
+    ["oas-allowance-survivor", "oasAllowanceSurvivorPartner"],
+  ]) {
+    for (const ageBand of [...AGES, null]) {
+      const result = run(id, { province: "AB", ageBand, income: "low", citizenPR: "yes" });
+      assert.equal(result.status, ageBand === "60to64" || ageBand === null ? "almost" : "no", `${id}: ${ageBand}`);
+      if (ageBand === "60to64") {
+        assert.deepEqual(Array.from(result.needs, n => n.key), [partnerGate, "oasGisIncomeResidence"]);
+      }
+    }
+  }
+  assert.equal(run("oas-gis", { ageBand: "60to64" }).status, "no");
+  assert.equal(run("oas-gis", { ageBand: "65plus" }).status, "almost");
+});
+
 test("1: the preschool autism service needs autism, and a child who has not started grade primary", () => {
   const base = { province: "NS", ageBand: "under6" };
   const other = run("ns-preschool-autism", { ...base, disabilities: ["physical"] });

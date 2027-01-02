@@ -12,7 +12,8 @@ const { t } = require("../public/i18n.js");
 const ctx = vm.createContext({ window: {} });
 vm.runInContext(`${fs.readFileSync("public/data.js", "utf8")}\nglobalThis.records = BENEFITS;`, ctx);
 const known = new Set(ctx.records.map(b => b.id));
-const CODES = ["AB", "BC", "SK", "MB", "ON", "QC", "NB", "NS", "PE", "NL"];
+const CODES = ["AB", "BC", "SK", "MB", "ON", "QC", "NB", "NS", "PE", "NL", "YT", "NT", "NU"];
+const placeName = p => p.code === "NT" ? "the Northwest Territories" : p.name;
 const text = html => html.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
 const BANNED = /you qualify|transfers? automatically|automatically transfer|\bundefined\b|\bnull\b|\(more\)|nm1\.txt|ar\.txt/i;
 
@@ -68,7 +69,7 @@ test("moving phone links preserve both spaced and hyphenated numbers", () => {
   assert.match(plan("ON", "PE"), /href="tel:18775690546">1-877-569-0546<\/a>/);
 });
 
-test("all ten provinces have both sides, in the site’s order", () => {
+test("all 13 provinces and territories have both sides, in the site’s order", () => {
   assert.deepEqual(moving.provinces.map(p => p.code), CODES);
   for (const p of moving.provinces) {
     for (const rows of [p.leave, p.arrive]) {
@@ -96,22 +97,37 @@ test("every row and every section names official https sources", () => {
   assert.deepEqual(Object.keys(moving.pages).filter(id => !used.has(id)), []);
 });
 
-test("all 90 moves give one complete plan", () => {
+test("all 156 moves give one complete plan", () => {
   let count = 0;
   for (const a of moving.provinces) {
     for (const b of moving.provinces) {
       if (a === b) continue;
       count += 1;
       const html = moving.planHtml(a.code, b.code, "en");
-      for (const heading of [`Before you leave ${a.name}`, `When you get to ${b.name}`, "What carries on"]) assert.ok(html.includes(`>${heading}</h3>`), heading);
+      for (const heading of [`Before you leave ${placeName(a)}`, `When you get to ${placeName(b)}`, "What carries on"]) assert.ok(html.includes(`>${heading}</h3>`), heading);
       assert.doesNotMatch(html, /<li><\/li>|<p><\/p>|<ul[^>]*><\/ul>/);
       assert.doesNotMatch(text(html), BANNED, `${a.code} ${b.code}`);
       assert.doesNotMatch(html, /<details[^>]* open/);
     }
   }
-  assert.equal(count, 90);
-  assert.match(moving.planHtml("AB", "AB"), /Pick two different provinces\./);
-  for (const [from, to] of [["", "ON"], ["AB", ""], ["__proto__", "ON"], ["YT", "ON"]]) assert.equal(moving.planHtml(from, to), "");
+  assert.equal(count, 156);
+  for (const code of CODES) assert.match(moving.planHtml(code, code), /Pick two different provinces or territories\./);
+  for (const [from, to] of [["", "ON"], ["AB", ""], ["__proto__", "ON"], ["ZZ", "ON"]]) assert.equal(moving.planHtml(from, to), "");
+});
+
+test("territory plans show key deadlines and exceptions without opening sources", () => {
+  const coming = plan("YT", "NT");
+  assert.match(coming, /covers insured care during the new plan’s wait, up to three months/);
+  assert.match(coming, /Apply with all documents by the end of the month/);
+  assert.match(coming, /Transfer your licence within 30 days of moving/);
+  assert.match(coming, /An assessment must find that home care best meets your needs/);
+  const leaving = plan("NT", "NU");
+  assert.match(leaving, /Report a change of residence or a move for medical care within 60 days/);
+  assert.match(leaving, /approved exceptional reasons/);
+  assert.match(leaving, /Day-one coverage includes newborns with an insured parent/);
+  assert.match(plan("NU", "YT"), /Apply as soon as you arrive.*3-month wait.*within 120 days.*30 days if you have an air-brake/);
+  assert.match(plan("YT", "NU"), /stops if you leave Yukon.*medical travel.*up to 6 months.*be at least 18/);
+  assert.match(plan("NU", "YT"), /There is no wait for Canadian Armed Forces members and their families/);
 });
 
 test("Quebec rows are French, with a note in the English site only", () => {
@@ -126,10 +142,14 @@ test("the topic page and the static page carry the same guide", () => {
   const html = renderSections(topicById("moving"));
   const page = fs.readFileSync("public/guides/moving.html", "utf8");
   for (const p of moving.provinces) {
+    const name = placeName(p);
     for (const source of [html, page]) {
-      assert.ok(source.includes(`<h3 class="k-more-t">Leaving ${p.name}</h3>`) && source.includes(`<h3 class="k-more-t">Moving to ${p.name}</h3>`), p.name);
+      assert.ok(source.includes(`<h3 class="k-more-t">Leaving ${name}</h3>`) && source.includes(`<h3 class="k-more-t">Moving to ${name}</h3>`), p.name);
     }
   }
+  assert.deepEqual([...moving.topic.tool().matchAll(/<option value="([A-Z]{2})">/g)].map(m => m[1]), [...CODES, ...CODES]);
+  assert.match(moving.topic.tool(), /Choose a province or territory/);
+  assert.equal(moving.topic.title, "Moving to another province");
   const order = ["data-moving-tool", "topic-start", "topic-federal", "topic-ab", "topic-nl", "topic-unclear"].map(x => page.indexOf(x));
   assert.ok(order.every((at, i) => at > (order[i - 1] ?? -1)), order.join());
   assert.match(fs.readFileSync("public/guide-prefs.js", "utf8"), /guideToolSrc\("moving\.js"\)/);
@@ -137,7 +157,7 @@ test("the topic page and the static page carry the same guide", () => {
 });
 
 test("guide links: listed records exist and only they link", () => {
-  assert.equal(new Set(MOVING_IDS).size, 16);
+  assert.equal(new Set(MOVING_IDS).size, 20);
   for (const id of MOVING_IDS) {
     assert.ok(known.has(id), id);
     const link = moving.guideHtml(id, "en", t);

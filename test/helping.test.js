@@ -12,7 +12,7 @@ const { t } = require("../public/i18n.js");
 const ctx = vm.createContext({ window: {} });
 vm.runInContext(`${fs.readFileSync("public/data.js", "utf8")}\nglobalThis.records = BENEFITS;`, ctx);
 const known = new Set(ctx.records.map(b => b.id));
-const CODES = ["AB", "BC", "SK", "MB", "ON", "QC", "NB", "NS", "PE", "NL"];
+const CODES = ["AB", "BC", "SK", "MB", "ON", "QC", "NB", "NS", "PE", "NL", "YT", "NT", "NU"];
 const TASKS = ["help", "talk", "sign", "money", "adult"];
 const text = html => html.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
 const BANNED = /you qualify|\bundefined\b|\bnull\b|\(more\)/i;
@@ -79,7 +79,7 @@ test("one navigation card reveals the rules, including guide-only legal rows", (
   assert.match(visible(helping.sectionHtml({ id: "federal" }, link)), /AUT-01.*within six months/);
 });
 
-test("all ten provinces, in the site’s order, with complete rows", () => {
+test("all 13 provinces and territories, in the site’s order, with complete rows", () => {
   assert.deepEqual(helping.provinces.map(p => p.code), CODES);
   assert.deepEqual(helping.tasks.map(([id]) => id), TASKS);
   for (const r of [...helping.federal, ...helping.provinces.flatMap(p => p.rows)]) {
@@ -100,18 +100,28 @@ test("every section names official https sources and no page is unused", () => {
   assert.deepEqual(Object.keys(helping.pages).filter(id => !used.has(id)), []);
 });
 
-test("every province and task gives one complete answer", () => {
+test("every province or territory and task gives one complete answer", () => {
   for (const p of helping.provinces) {
     for (const task of TASKS) {
       const html = helping.resultHtml(p.code, task, "en");
-      assert.ok(html.indexOf(`>In ${p.name}</h3>`) > -1 && html.indexOf(">Canada-wide programs</h3>") > html.indexOf(`>In ${p.name}</h3>`), `${p.code} ${task}`);
+      const heading = `>In ${p.code === "NT" ? "the Northwest Territories" : p.name}</h3>`;
+      assert.ok(html.indexOf(heading) > -1 && html.indexOf(">Canada-wide programs</h3>") > html.indexOf(heading), `${p.code} ${task}`);
       assert.equal(html.includes("We found no published rule. Ask the program."), !p.rows.some(r => r.task === task), `${p.code} ${task}`);
       assert.doesNotMatch(html, /<li><\/li>|<p><\/p>|<ul[^>]*><\/ul>/);
       assert.doesNotMatch(text(html), BANNED, `${p.code} ${task}`);
       assert.doesNotMatch(html, /<details[^>]* open/);
     }
   }
-  for (const [code, task] of [["", "sign"], ["AB", ""], ["__proto__", "sign"], ["YT", "sign"], ["AB", "legal"]]) assert.equal(helping.resultHtml(code, task), "");
+  for (const [code, task] of [["", "sign"], ["AB", ""], ["__proto__", "sign"], ["ZZ", "sign"], ["AB", "legal"]]) assert.equal(helping.resultHtml(code, task), "");
+});
+
+test("NWT deadlines, signing limits and legal contacts are visible", () => {
+  assert.match(visible(helping.resultHtml("NT", "talk")), /up to one year from signing unless they cancel it sooner/);
+  assert.match(visible(helping.resultHtml("NT", "sign")), /In exceptional cases, the officer may let someone else apply for the family/);
+  assert.match(visible(helping.resultHtml("NT", "money")), /at least every 12 months/);
+  const cards = visible(helping.sectionHtml({ id: "provinces" }, (label, url) => `<a href="${url}">${label}</a>`));
+  assert.match(cards, /href="tel:8677679155">867-767-9155<\/a>, extension 49460/);
+  assert.match(cards, /href="tel:8677679252">867-767-9252<\/a>/);
 });
 
 test("Quebec rows are French, with a note in the English site only", () => {
@@ -126,8 +136,14 @@ test("the topic page and the static page carry the same guide", () => {
   const html = renderSections(topicById("helping"));
   const page = fs.readFileSync("public/guides/helping.html", "utf8");
   for (const p of helping.provinces) {
-    for (const source of [html, page]) assert.ok(source.includes(`<summary><h3 class="k-more-t">${p.name}</h3></summary>`), p.name);
+    for (const source of [html, page]) {
+      assert.ok(source.includes(`<summary><h3 class="k-more-t">${p.name}</h3></summary>`), p.name);
+    }
   }
+  assert.deepEqual([...helping.topic.tool().matchAll(/<option value="([A-Z]{2})">/g)].map(m => m[1]), CODES);
+  assert.match(helping.topic.tool(), /Their province or territory/);
+  assert.match(helping.topic.tool(), /Choose a province or territory/);
+  assert.match(html, /By province or territory/);
   const order = ["data-helping-tool", "topic-start", "topic-federal", "topic-provinces", "topic-unclear"].map(x => page.indexOf(x));
   assert.ok(order.every((at, i) => at > (order[i - 1] ?? -1)), order.join());
   assert.match(fs.readFileSync("public/guide-prefs.js", "utf8"), /guideToolSrc\("helping\.js"\)/);

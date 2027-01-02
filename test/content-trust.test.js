@@ -17,7 +17,7 @@ function context() {
     AbilityFinderTopicIndex: require('../public/topicIndex'), guideRowState: new Map(), progress: {}, guideSlug: b => b.id,
     resolveUrl: s => s,
   });
-  vm.runInContext(data + '\n' + translations + '\n' + fn('reqEscape') + '\n' + fn('recLang') + '\n' + fn('recAttr') + '\n' + fn('glossaryBlock') + '\n' + fn('applyLabel') + '\n' + fn('statusFor') + '\n' + fn('statusBadge') + '\n' + app.match(/const PROGRAM_TYPES = \[[^]*?\n\];/)[0] + '\n' + app.match(/const PROVINCE_LEVELS = [^;]*;/)[0] + '\n' + app.match(/const TYPE_BY_ID = [^]*?\n\};/)[0] + '\n' + app.match(/const RIDE_SERVICE = [^\n]*/)[0] + '\n' + fn('saysMaximum') + '\n' + ['benefitType', 'benefitTypeLabel', 'typeBadge', 'levelBadge'].map(fn).join('\n') + '\n' + fn('valueParts') + '\n' + fn('difficultyInfo') + '\n' + ['valueLabelKey', 'cardValue', 'guideItem', 'guideList', 'guidePaperCount', 'guidePapers', 'guidePaperProperty', 'guideVerifiedProperty', 'guideRow', 'matchStatusLabel'].map(fn).join('\n') +'\n' + fn('renderGuideBody') + '\n' + fn('resultsBlurb') + '\nglobalThis.benefits = BENEFITS; globalThis.render = renderGuideBody;', ctx);
+  vm.runInContext(data + '\n' + translations + '\n' + fn('reqEscape') + '\n' + fn('recLang') + '\n' + fn('recAttr') + '\n' + fn('guidePaperMarks') + '\n' + fn('glossaryBlock') + '\n' + fn('applyLabel') + '\n' + fn('statusFor') + '\n' + fn('statusBadge') + '\n' + app.match(/const PROGRAM_TYPES = \[[^]*?\n\];/)[0] + '\n' + app.match(/const PROVINCE_LEVELS = [^;]*;/)[0] + '\n' + app.match(/const TYPE_BY_ID = [^]*?\n\};/)[0] + '\n' + app.match(/const RIDE_SERVICE = [^\n]*/)[0] + '\n' + fn('saysMaximum') + '\n' + ['benefitType', 'benefitTypeLabel', 'typeBadge', 'levelBadge'].map(fn).join('\n') + '\n' + fn('valueParts') + '\n' + fn('difficultyInfo') + '\n' + ['valueLabelKey', 'cardValue', 'guideItem', 'guideList', 'guidePaperCount', 'guidePapers', 'guidePaperProperty', 'guideVerifiedProperty', 'guideRow', 'matchStatusLabel'].map(fn).join('\n') +'\n' + fn('renderGuideBody') + '\n' + fn('resultsBlurb') + '\nglobalThis.benefits = BENEFITS; globalThis.render = renderGuideBody;', ctx);
   return ctx;
 }
 test('every live guide amount equals the qualified catalogue amount and generated static guide', () => {
@@ -42,7 +42,7 @@ test('every live guide amount equals the qualified catalogue amount and generate
     assert.equal(staticHtml.match(/<p class="detail-amount">([^]*?)<\/p>/)?.[1], answer, `${b.id}: static amount`);
     compared++;
   }
-  assert.equal(compared, 784);
+  assert.equal(compared, 786);
 });
 test('privacy copy describes local saving, including the French wizard', () => {
   assert.doesNotMatch(translations, /never saved|jamais enregistrées|ne conservons ni n'envoyons/);
@@ -76,16 +76,16 @@ test('French scope follows both province flags and French results match the Engl
 test('changelog is newest-first, has no future dates, and October review count matches the data', () => {
   const ctx = context();
   vm.runInContext(fs.readFileSync('public/changelog.js', 'utf8') + '\nglobalThis.entries = DATA_CHANGELOG;', ctx);
-  assert.equal(ctx.entries[0].date, '2027-01-02');
-  for (let i = 1; i <= 7; i++) assert.equal(ctx.entries[i].date, '2027-01-01');
-  for (let i = 8; i <= 13; i++) assert.equal(ctx.entries[i].date, '2026-12-31');
-  for (let i = 14; i <= 17; i++) assert.equal(ctx.entries[i].date, '2026-12-30');
-  for (let i = 18; i <= 27; i++) assert.equal(ctx.entries[i].date, '2026-12-29');
-  for (let i = 28; i <= 42; i++) assert.equal(ctx.entries[i].date, '2026-12-28');
-  assert.equal(ctx.entries[43].date, '2026-10-22');
+  for (let i = 0; i <= 1; i++) assert.equal(ctx.entries[i].date, '2027-01-02');
+  for (let i = 2; i <= 8; i++) assert.equal(ctx.entries[i].date, '2027-01-01');
+  for (let i = 9; i <= 14; i++) assert.equal(ctx.entries[i].date, '2026-12-31');
+  for (let i = 15; i <= 18; i++) assert.equal(ctx.entries[i].date, '2026-12-30');
+  for (let i = 19; i <= 28; i++) assert.equal(ctx.entries[i].date, '2026-12-29');
+  for (let i = 29; i <= 43; i++) assert.equal(ctx.entries[i].date, '2026-12-28');
+  assert.equal(ctx.entries[44].date, '2026-10-22');
   // New-page notes have no record revision.
-  assert.deepEqual(Array.from(ctx.entries.slice(0, 40), e => e.revision), [
-    undefined, undefined, undefined, undefined, undefined, 39, 38, 37, 36, undefined, undefined, 35, 34, 33, 32, 31, 30, 29, 28, undefined, 27, 26, undefined, undefined, 25, 24, 23, undefined, 22, 21, 20, 19, undefined, undefined, undefined, 18, undefined, 17, undefined, 16,
+  assert.deepEqual(Array.from(ctx.entries.slice(0, 41), e => e.revision), [
+    40, undefined, undefined, undefined, undefined, undefined, 39, 38, 37, 36, undefined, undefined, 35, 34, 33, 32, 31, 30, 29, 28, undefined, 27, 26, undefined, undefined, 25, 24, 23, undefined, 22, 21, 20, 19, undefined, undefined, undefined, 18, undefined, 17, undefined, 16,
   ]);
   for (let i = 0; i < ctx.entries.length; i++) {
     assert.ok(ctx.entries[i].date <= '2027-01-02');

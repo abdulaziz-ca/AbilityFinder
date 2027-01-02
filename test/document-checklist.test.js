@@ -11,6 +11,26 @@ vm.runInContext(source.slice(source.indexOf("function renderDocumentChecklist(")
 ctx.reqEscape = text => text;
 const benefit = (name, documents, status = "ready") => ({ b: { name, detail: { documents } }, r: { status } });
 
+const records = vm.runInNewContext(fs.readFileSync("public/data.js", "utf8") + "\n;BENEFITS;");
+
+test("every French document list has one item per English document", () => {
+  const translated = records.filter(b => b.fr?.detail?.documents);
+  assert.ok(translated.length >= 6);
+  for (const b of translated) assert.equal(b.fr.detail.documents.length, b.detail?.documents?.length, b.id);
+});
+
+test("paper marks use English IDs and read old French IDs in either language", () => {
+  const state = require("../public/stateManager.js");
+  const b = records.find(b => b.id === "oas-gis");
+  const id = state.docTickId(b.id, b.detail.documents[0]);
+  const legacy = state.docTickId(b.id, b.fr.detail.documents[0]);
+  const context = vm.createContext({ AbilityFinderState: state, BENEFITS: records, topicTicks: [legacy] });
+  vm.runInContext(source.match(/^function guidePaperMarks\([^]*?\n\}/m)[0], context);
+  for (const view of [b, { ...b, ...b.fr }]) {
+    assert.deepEqual({ ...context.guidePaperMarks(view, view.detail.documents)[0] }, { id, legacy, checked: true });
+  }
+});
+
 test("checklist preserves verbatim text and groups only case/whitespace/trailing punctuation duplicates", () => {
   const entries = [benefit("B", ["  Photo  identification.  ", "Notice of Assessment", "Your most recent tax return filed"]), benefit("A", ["PHOTO identification!", "Notice of Assessment.", "Medical form (signed)"]), benefit("C", ["Photo identification", "Medical form signed"], "almost")];
   const original = JSON.stringify(entries);

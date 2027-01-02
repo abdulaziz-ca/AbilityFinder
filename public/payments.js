@@ -146,6 +146,32 @@
     "nl-over": ["Overpayments policy", `${nl}policymanual/files/policymanual-pdf-is-uor-overpayments.pdf`],
     "nl-regs": ["Income Support regulations", "https://www.assembly.nl.ca/legislation/sr/regulations/rc040144.htm"],
     "nl-db": ["NL Disability Benefit (CRA)", `${cra}child-family-benefits/provincial-territorial-programs/province-newfoundland-labrador.html`],
+
+    "launch-yt-sa": ["Yukon social assistance", "https://yukon.ca/en/legal-and-social-supports/supports-adults-and-seniors/apply-social-assistance"],
+    "launch-yt-ysis": ["Yukon Seniors Income Supplement", "https://yukon.ca/en/legal-and-social-supports/supports-adults-and-seniors/apply-low-income-seniors-income-supplement"],
+    "launch-yt-pug": ["Yukon Pioneer Utility Grant", "https://yukon.ca/en/pioneer-utility-grant"],
+    "launch-nu-ia": ["Nunavut Income Assistance", "https://www.gov.nu.ca/en/social-supports/income-assistance-program"],
+    "launch-nu-scsb": ["Nunavut Senior Citizen Supplementary Benefit", "https://www.gov.nu.ca/en/social-supports/senior-citizen-supplementary-benefit-scsb"],
+    "launch-nt-ia": ["NWT Income Assistance", "https://gnwt.ca/family-and-social-supports/income-security/income-assistance-program"],
+    "launch-nt-iaspd": ["NWT Income Assistance for Seniors and Persons with Disabilities", "https://gnwt.ca/family-and-social-supports/income-support/income-assistance-seniors-and-persons-disabilities"],
+    "launch-nt-ia-policy": ["Income Assistance policy manual", "https://gnwt.ca/sites/default/files/legacy_ece/resources/ia_policy_manual_-_june_2025_0.pdf"],
+    "launch-nt-iaspd-policy": ["Seniors and Persons with Disabilities policy manual", "https://gnwt.ca/sites/default/files/legacy_ece/resources/iaspd_program_policy_manual_-_june_2025_0.pdf"],
+    "launch-nt-ia-appeals": ["Social Assistance Appeals Regulations", "https://gnwt.ca/sites/default/files/legacy_justice/files/legislation/social-assistance/social-assistance.r4.pdf"],
+    "launch-nt-senior": ["NWT Senior Citizen Supplementary Benefit", "https://gnwt.ca/family-and-social-supports/income-security/nwt-senior-citizen-supplementary-benefit"],
+    "launch-nt-senior-act": ["NWT Senior Citizens Benefits Act", "https://gnwt.ca/sites/default/files/legacy_justice/files/legislation/senior-citizens-benefits/senior-citizens-benefits.a.pdf"],
+    "launch-nt-heat": ["NWT Senior Home Heating Subsidy", "https://gnwt.ca/family-and-social-supports/income-security/senior-home-heating-subsidy"],
+    "launch-nt-heat-policy": ["Senior Home Heating Subsidy policy manual", "https://gnwt.ca/sites/default/files/documents/Senior%20Home%20Heating%20Subsidy%20Policy%20Manual.pdf"],
+    "launch-nt-child": ["Northwest Territories child benefit (CRA)", `${cra}child-family-benefits/provincial-territorial-programs/northwest-territories.html`],
+    "launch-nt-housing": ["Canada-NWT Housing Benefit", "https://gnwt.ca/housing-tenancy-and-land/residential-tenancies-and-rental-agreements/canada-nwt-housing-benefit-cnhb"],
+    "launch-nt-housing-form": ["Canada-NWT Housing Benefit application form", "https://gnwt.ca/sites/default/files/documents/CNHB%20Application%20Form%20Fillable.pdf"],
+    "launch-nu-ia-act": ["Nunavut Income Assistance Act", "https://www.nunavutlegislation.ca/en/consolidated-law/income-assistance-act-consolidation"],
+    "launch-nu-ia-regs": ["Nunavut Income Assistance Regulations", "https://www.nunavutlegislation.ca/en/consolidated-law/income-assistance-regulations-consolidation"],
+    "launch-nu-ia-2023": ["2023 amendments to the Income Assistance Regulations", "https://www.nunavutlegislation.ca/en/regulation/r-006-2023-income-assistance-regulations-amendment"],
+    "launch-nu-ia-2026": ["2026 amendments to the Income Assistance Regulations", "https://www.nunavutlegislation.ca/en/regulation/r-009-2026-income-assistance-regulations-amendment"],
+    "launch-nu-senior-act": ["Nunavut Senior Citizens Benefits Act", "https://www.nunavutlegislation.ca/en/consolidated-law/senior-citizens-benefits-act-consolidation"],
+    "launch-nu-senior-2019": ["2019 amendments to the Senior Citizens Benefits Act", "https://www.nunavutlegislation.ca/en/media/1589"],
+    "launch-nu-legislation": ["Nunavut Legislation Act", "https://www.nunavutlegislation.ca/en/statutes/legislation-act-c15"],
+    "launch-nu-child": ["Nunavut child benefit (CRA)", `${cra}child-family-benefits/provincial-territorial-programs/nunavut.html`],
   };
 
   const NOT_PUBLISHED = {
@@ -218,7 +244,7 @@
       bank: block("cppd", "Contact Service Canada to sign up for or update direct deposit."),
     });
 
-  route("FED", "oas", "Old Age Security, GIS and Allowance", "oas-gis", "cal lost oas-contact oas-while esdc-repay", {
+  route("FED", "oas", "Old Age Security, GIS and Allowance", "oas-gis oas-allowance oas-allowance-survivor", "cal lost oas-contact oas-while esdc-repay", {
     dates: "cal",
     late: late("cal oas-while oas-contact lost",
       "If it has not come, wait **5 to 10 business days** after the payment date, then call.",
@@ -606,6 +632,133 @@
     overpaid: craOwed(["The CRA runs this benefit. It can keep future payments and refunds until the amount is paid."]),
     bank: craBank,
   });
+
+  const territorialChildPayment = source => ({
+    dates: "cra-dates",
+    late: late("ccb-dates cra-cheque cra-dd", "If it is still missing, wait **5 business days** after the payment date before calling.",
+      ["Check the payment status in your CRA account.",
+        "If the deposit went to the wrong account or was returned, wait 10 business days after the payment date.",
+        "Call the CRA benefits line after the wait.", craCheque]),
+    phones: craPhones,
+    paid: block(`${source} ccb-dates`, "Paid with the Canada child benefit in one monthly payment.",
+      "If your Canada child benefit total is under $240 for the year, check for a single payment in July."),
+    overpaid: owed("cra-balance", ["The CRA may keep some or all of future child benefit payments, other benefits or tax refunds."],
+      ["To set up payments or talk about hardship, call 1-888-863-8662."]),
+    report: block("ccb-keep", "Tell the CRA right away if custody changes.",
+      "Each parent must tell the CRA when shared custody starts.", "Tell the CRA if your personal information changes."),
+    bank: craBank,
+  });
+  const territorialChildRefs = "ccb-dates ccb-keep cra-dates cra-balance cra-dd cra-moving cra-cheque";
+  const ntIncomePolicies = "launch-nt-ia-policy launch-nt-iaspd-policy";
+  const seniorDebt = source => owed(source, [
+    "Return any overpayment to the Director of Senior Citizens Benefits without delay.",
+    "The program can deduct the debt from later benefits.",
+    "Court action to collect must start within one year of receipt.",
+    "There is no time limit for court action if there was fraud or a deliberate false statement to get the benefit.",
+  ]);
+
+  route("YT", "yt-sa", "Yukon social assistance", "yt-social-assistance", "launch-yt-sa", {
+    late: late("launch-yt-sa", "Check when you sent your monthly report. After the **15th**, your cheque may come late.",
+      ["Call your social worker or the social assistance office."], ["Your monthly report and papers"]),
+    phones: [tel("Social assistance, Whitehorse", "867-667-5674", "launch-yt-sa")],
+    paid: block("launch-yt-sa", "You must apply every month to keep getting it.", "For example, the report for February’s payment is due January 1."),
+    overpaid: owed("launch-yt-sa", [], [], { appeal: "yt-sa" }),
+    report: block("launch-yt-sa", "Report changes right away.", "It stops if you leave Yukon, except for approved medical travel or treatment for up to 6 months."),
+  });
+  route("YT", "yt-ysis", "Yukon Seniors Income Supplement", "yt-seniors-income-supplement", "launch-yt-ysis", {
+    late: late("launch-yt-ysis", null, ["Call the program. If your federal pension is late too, call Service Canada: 1-800-277-9914."]),
+    phones: [tel("Yukon Seniors Income Supplement", "867-667-5674", "launch-yt-ysis")],
+    paid: block("launch-yt-ysis", "It is monthly. A payment day is not published."),
+    wrong: block("launch-yt-ysis", "The amount depends on your Guaranteed Income Supplement.", "File your taxes every year to keep getting it."),
+    overpaid: owed("launch-yt-ysis"),
+    report: block("launch-yt-ysis", "Tell both the program and Service Canada about a new address, bank account or marriage status."),
+  });
+  route("YT", "yt-pug", "Yukon Pioneer Utility Grant", "yt-pioneer-utility-grant", "launch-yt-pug", {
+    late: late("launch-yt-pug", "A complete application is normally paid within **30 business days**.", ["Call the helpline after that, or email pioneerutilitygrant@yukon.ca."]),
+    phones: [tel("Pioneer Utility Grant helpline", "867-667-8772", "launch-yt-pug")],
+    paid: block("launch-yt-pug", "It is paid once a year. You must apply every year, from July 1 to December 31."),
+    overpaid: owed("launch-yt-pug"),
+    report: block("launch-yt-pug", "Call the helpline to report a new address."),
+  });
+
+  route("NT", "nt-ia", "NWT Income Assistance", "nt-income-assistance nt-income-assistance-disability",
+    `launch-nt-ia launch-nt-iaspd ${ntIncomePolicies} launch-nt-ia-appeals`, {
+      late: late(ntIncomePolicies, "The program sends payment within **2 business days** of approval.", [
+        "Call your Client Navigator if the payment is missing.", "That time does not include bank processing or mail delivery.",
+      ]),
+      phones: [tel("Income Security Programs", "867-767-9355", "launch-nt-ia")],
+      paid: block("launch-nt-ia launch-nt-iaspd", "For regular Income Assistance, apply and submit documents by the end of each month.",
+        "For the seniors and disability program, apply once a year from July 1 onward.",
+        "The seniors and disability program may ask for utility bills each month before paying them."),
+      overpaid: owed(ntIncomePolicies, ["The program deducts at least $25 a month for an overpayment.",
+        "If you also owe for a repayable need such as a security deposit, the minimum is $50 a month in total."],
+        [], { appeal: "nt-ia" }),
+      report: block(ntIncomePolicies, "Report changes that may affect your payment, such as a move, a change in assets or a change in your family.",
+        "For regular Income Assistance, report by the first day of the next month after you receive assistance.",
+        "For the seniors and disability program, report within 60 days of the change."),
+      emergency: block(ntIncomePolicies, "Ask your Client Navigator about emergency help if a disaster makes your home unsafe.",
+        "You can also ask if you left home to escape family violence.",
+        "Other emergencies need the Director’s approval.", "The usual limits are $500 for one person and $1,000 for a family."),
+    });
+  route("NT", "nt-scsb", "NWT Senior Citizen Supplementary Benefit", "nt-senior-supplementary-benefit",
+    "launch-nt-senior launch-nt-senior-act", {
+      late: late("launch-nt-senior", null, ["Call Income Security Programs if the supplement is missing."]),
+      phones: [tel("Income Security Programs", "867-767-9355", "launch-nt-senior")],
+      paid: block("launch-nt-senior", "The monthly payment is included with Old Age Security and the Guaranteed Income Supplement.",
+        "Direct deposit arrives on the third-to-last banking day of the month.",
+        "Cheques usually go out in the last three banking days of the month."),
+      overpaid: seniorDebt("launch-nt-senior-act"),
+      report: block("launch-nt-senior", "File your tax return each year.", "Report the benefit on your tax return even though it is not taxable."),
+    });
+  route("NT", "nt-heat", "NWT Senior Home Heating Subsidy", "nt-senior-home-heating",
+    "launch-nt-heat launch-nt-heat-policy", {
+      late: late("launch-nt-heat launch-nt-heat-policy", null, ["Call your Client Navigator if the subsidy is missing.",
+        "If the subsidy goes to your heating supplier, check your bill for the credit."]),
+      phones: [tel("Income Security Programs", "867-767-9355", "launch-nt-heat")],
+      paid: block("launch-nt-heat launch-nt-heat-policy", "The monthly subsidy covers September through April.",
+        "Unused money carries over to the next month in the same heating season.",
+        "The program pays your heating supplier unless you choose direct payment to yourself.",
+        "If approved after the season starts, ask to be repaid for bills you already paid.",
+        "Apply by March 15. Prior heating years are not covered."),
+      overpaid: owed("launch-nt-heat-policy", ["The program can recover money if a change means you no longer need the subsidy.",
+        "If an income reassessment was wrong, you may get a bill or a smaller subsidy next year."], [], { appeal: "nt-heat" }),
+      report: block("launch-nt-heat-policy", "Tell your Client Navigator right away about changes in income, a home sale or a move.",
+        "Tell them if you will be away for more than 3 months. Longer absences need approval."),
+    });
+  route("NT", "nt-child", "Northwest Territories Child Benefit", "nt-child-benefit",
+    `launch-nt-child ${territorialChildRefs}`, territorialChildPayment("launch-nt-child"));
+  route("NT", "nt-cnhb", "Canada-NWT Housing Benefit", "nt-housing-benefit",
+    "launch-nt-housing launch-nt-housing-form", {
+      late: late("launch-nt-housing", null, ["Call Housing NWT or email CNHB@gov.nt.ca if the payment is missing."]),
+      phones: [tel("Housing NWT", "1-855-698-2642", "launch-nt-housing")],
+      paid: block("launch-nt-housing", "The benefit is monthly. A payment day is not published."),
+      overpaid: owed("launch-nt-housing-form", ["Housing NWT can order repayment if information you gave was false.",
+        "Ask Housing NWT how to repay."]),
+    });
+
+  route("NU", "nu-ia", "Nunavut Income Assistance", "nu-income-assistance",
+    "launch-nu-ia launch-nu-ia-act launch-nu-ia-regs launch-nu-ia-2023 launch-nu-ia-2026 launch-nu-legislation", {
+      late: late("launch-nu-ia-regs", null, ["Call your community Income Assistance Worker or your regional office. Ask when and how it was sent."]),
+      phones: [tel("South Qikiqtani", "1-855-975-6580", "launch-nu-ia"), tel("North Qikiqtani", "1-800-567-1514", "launch-nu-ia"),
+        tel("Kivalliq", "1-800-953-8516", "launch-nu-ia"), tel("Kitikmeot", "1-800-661-0845", "launch-nu-ia")],
+      paid: block("launch-nu-ia-regs", "Income Assistance is paid in advance, monthly or in smaller payments during the month.",
+        "The officer may approve up to 2 months in advance for an extended stay in a remote or hard-to-reach place."),
+      overpaid: owed("launch-nu-ia-act", ["Nunavut can recover an overpayment as a debt at any time."], [], { appeal: "nu-ia" }),
+      report: block("launch-nu-ia-regs", "Tell your Income Assistance Worker right away about changes that could affect your payment."),
+      emergency: block("launch-nu-ia-regs", "Ask your Income Assistance Worker for emergency help if you cannot support yourself and your dependants.",
+        "If your need is urgent and eligibility cannot be checked yet, ask about temporary basic help."),
+    });
+  route("NU", "nu-scsb", "Nunavut Senior Citizen Supplementary Benefit", "nu-senior-supplementary-benefit",
+    "launch-nu-scsb launch-nu-senior-act launch-nu-senior-2019 launch-nu-legislation oas-contact", {
+      late: late("launch-nu-scsb", null, ["It comes with your Old Age Security payment. Call Service Canada if that is missing."]),
+      phones: [tel("Service Canada, Old Age Security", "1-800-277-9914", "oas-contact")],
+      paid: block("launch-nu-senior-act", "The supplement can be paid for each month you get the Guaranteed Income Supplement or Spouse’s Allowance.",
+        "A payment day is not published."),
+      overpaid: seniorDebt("launch-nu-senior-act"),
+      wrong: block("launch-nu-senior-act", "The benefit can stop if you no longer live in Nunavut or no longer get the federal supplement or allowance."),
+    });
+  route("NU", "nu-child", "Nunavut Child Benefit", "nu-child-benefit",
+    `launch-nu-child ${territorialChildRefs}`, territorialChildPayment("launch-nu-child"));
 
   const byId = Object.fromEntries(routes.flatMap(r => r.ids.map(id => [id, r])));
   const sections = regionSections(routes, "payments");

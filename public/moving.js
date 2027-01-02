@@ -221,6 +221,42 @@
     ["nllic", "NL: licences for new residents", "motorregistration/new-residents-and-visitors/licence-application-process/"],
   ]);
 
+  const healthReport = `${ca}health-canada/services/publications/health-system-services/canada-health-act-annual-report-2024-2025.html`;
+  add(healthReport, [
+    ["ythc", "Health Canada: Yukon health coverage", "#a3.11.3"],
+    ["nuhc", "Health Canada: Nunavut health coverage", "#a3.13.3"],
+  ]);
+  const yk = "https://yukon.ca/en/";
+  add(yk, [
+    ["ytsa", "Yukon: social assistance", "legal-and-social-supports/supports-adults-and-seniors/apply-social-assistance"],
+    ["ytcard", "Yukon: apply for a health care card", "health-and-wellness/care-services/apply-health-care-card"],
+    ["ytcover", "Yukon: your health care coverage", "health-and-wellness/care-services/find-out-about-your-health-care-coverage"],
+    ["ytlic", "Yukon: transfer your driver’s licence", "transfer-licence-registration"],
+  ]);
+  add("https://www.gov.nu.ca/en/", [
+    ["nuia", "Nunavut: Income Assistance", "social-supports/income-assistance-program"],
+    ["nucard", "Nunavut: health care cards", "health/nunavut-health-care-cards-qa"],
+  ]);
+  const nt = "https://gnwt.ca/";
+  const ntHealth = `${nt}health-and-wellness/health-care-card-and-benefits/`;
+  add(nt, [
+    ["ntia", "NWT Income Assistance", "family-and-social-supports/income-security/income-assistance-program"],
+    ["ntdis", "NWT Income Assistance for Seniors and Persons with Disabilities", "family-and-social-supports/income-support/income-assistance-seniors-and-persons-disabilities"],
+    ["ntreg", "NWT Income Assistance Regulations (PDF)", "sites/default/files/documents/Income%20Assistance%20Regulations_0.pdf"],
+    ["ntdisreg", "NWT senior and disability assistance regulations (PDF)", "sites/default/files/documents/Income%20Assistance%20for%20Seniors%20and%20Persons%20with%20Disabilities%20Regulations_0.pdf"],
+    ["nthome", "NWT Home and Community Care", "health-and-wellness/health-care-services/home-and-community-care"],
+  ]);
+  add(ntHealth, [
+    ["ntout", "NWT health coverage: moving away", "nwt-health-care-card-and-basic-coverage/moving-away-nwt"],
+    ["ntin", "NWT health coverage: moving in", "moving-nwt-and-your-health-coverage"],
+    ["nthc", "NWT health card: apply", "nwt-health-care-card-and-basic-coverage/applying-health-care"],
+    ["ntehb", "NWT Extended Health Benefits: apply", "extended-health-benefits/apply-or-renew-extended-health-benefits"],
+    ["ntmetis", "NWT Métis Health Benefits: apply", "applying-metis-health-benefits-program"],
+  ]);
+  add("https://www.idmv.inf.gov.nt.ca/", [
+    ["ntlic", "NWT: transfer a driver’s licence", "Drivers/Drivers/Transfer-an-NWT-drivers-licence"],
+  ]);
+
   /* One row: a short label, the lines shown, the lines behind "More". */
   const row = (label, src, lines, more = []) => ({ label, src: src.split(" "), lines: [].concat(lines), more: [].concat(more) });
   const licence = (src, time) => row("Driver’s licence", src, time);
@@ -361,6 +397,33 @@
       row("Home support", "nlhome", "Needs a provincial health card."),
       licence("nllic", "Switch your licence within three months."),
     ] },
+    { code: "YT", name: "Yukon", leave: [
+      row("Social assistance", "ytsa", ["It stops if you leave Yukon.", "The exception is approved medical travel or treatment for up to 6 months.", "Report changes right away."]),
+      row("Health card", "cha ytcover", ["Tell Insured Health Services: 867-667-5209.", "Your old plan covers insured care during the new plan’s wait, up to three months."]),
+    ], arrive: [
+      row("Social assistance", "ytsa", ["You must live in Yukon.", "Call 867-667-5674 to book an intake appointment. Outside Whitehorse, call your local office.", "You can bring a support person."]),
+      row("Health card", "ytcard ythc", ["Apply as soon as you arrive. A delay can change your start date.", "There is a 3-month wait. Your old plan covers you during it.", "You must register in person and bring proof that you live in Yukon.", "There is no wait for eligible newborns or children adopted by insured people.", "There is no wait for Canadian Armed Forces members and their families."]),
+      licence("ytlic", ["Switch your licence within 120 days of moving.", "It is 30 days if you have an air-brake endorsement.", "From age 70, and for commercial drivers, you need a current driver’s medical."]),
+    ] },
+    { code: "NT", name: "Northwest Territories", leave: [
+      row("Income Assistance", "ntreg", ["Regular Income Assistance stops when you leave.", "Report a change of residence or a move for medical care by the first of the month after you are paid.", "Assistance continues on trips of up to three months for medical care or approved exceptional reasons.", "The director may approve longer trips for those reasons in blocks of up to three months."]),
+      row("Income Assistance for Seniors and Persons with Disabilities", "ntdisreg", ["Report a change of residence or a move for medical care within 60 days.", "Assistance normally stops if you leave for more than three months in your benefit period.", "It may continue for medical trips under six months.", "The director may approve medical trips over six months or other trips over three months."]),
+      row("Health card", "ntout cha", ["Report your move with the Notification of Change Form.", "Insured care is covered during the new plan’s wait, up to three months."]),
+    ], arrive: [
+      row("Income Assistance", "ntia", ["You must live in the Northwest Territories and be at least 19.", "Apply with all documents by the end of the month.", "Call 1-866-973-7252."]),
+      row("Income Assistance for Seniors and Persons with Disabilities", "ntdis", ["You must live in the Northwest Territories.", "The program is for ages 19 to 59 with a permanent or long-term disability, or ages 60 and up.", "Apply yearly from July 1.", "Call 1-866-973-7252."]),
+      row("Health card", "ntin nthc", ["Coverage usually starts on the first day of the third month after arrival from within Canada.", "Apply online or send the form by email, mail or fax.", "Send proof of identity, your right to be in Canada and where you live."]),
+      row("Extended Health Benefits", "ntehb", ["You need a valid NWT health card.", "Provide last year’s tax return information or alternate proof of income.", "You cannot get these benefits if you chose not to use another plan available to you."]),
+      row("Métis Health Benefits", "ntmetis", ["You need a valid NWT health card and must live in the territory permanently.", "You need proof of membership with an eligible NWT Métis government or organization.", "You must use any employer or private insurance first."]),
+      row("Home and Community Care", "nthome", ["You need a valid NWT health card.", "An assessment must find that home care best meets your needs."]),
+      licence("ntlic", ["Transfer your licence within 30 days of moving.", "Go to a driver and vehicle office.", "For a class 1, 2, 3 or 4 licence, you need an NWT medical exam."]),
+    ] },
+    { code: "NU", name: "Nunavut", leave: [
+      row("Health card", "cha nucard", ["Tell the Health Insurance Programs Office: 1-800-661-0833.", "Your old plan covers insured care during the new plan’s wait, up to three months."]),
+    ], arrive: [
+      row("Income Assistance", "nuia", ["You must live in Nunavut and be at least 18.", "Contact your community Income Assistance Worker for an appointment.", "South Qikiqtani: 1-855-975-6580. North Qikiqtani: 1-800-567-1514.", "Kivalliq: 1-800-953-8516. Kitikmeot: 1-800-661-0845."]),
+      row("Health card", "nucard nuhc", ["Send the New Health Care Coverage form with copies of your papers. It is free.", "Coverage usually starts on the first day of the third month after arrival.", "Day-one coverage includes newborns with an insured parent and permanent residents.", "It also includes returning or repatriated Canadians and returning permanent residents.", "It also includes people with a work visa for at least 12 months.", "Members of the Canadian Armed Forces and federal inmates get day-one coverage on discharge."]),
+    ] },
   ];
 
   const federal = [
@@ -385,8 +448,8 @@
       "For a move to a more accessible home, up to $2,000 may count as a medical expense.",
       "This is for someone with a severe and prolonged mobility impairment or who lacks normal physical development.",
     ]),
-    row("Health coverage", "cha care", ["Your old province covers hospital and doctor care for up to three months.", "Drugs and ambulances may not be covered."]),
-    row("Social assistance waits", "fin", "Provinces can lose federal money if they set a waiting period for social assistance for Canadian citizens, permanent residents and some others."),
+    row("Health coverage", "cha care", ["Your old province or territory covers insured hospital and doctor care for up to three months.", "Drugs and ambulances may not be covered."]),
+    row("Social assistance waits", "fin", ["A province or territory can lose federal money if it sets a wait for some groups.", "This includes Canadian citizens, permanent residents and protected persons without permanent residence.", "It also includes trafficking victims with a temporary resident permit."]),
   ];
 
   const sourcesFor = rows => [...new Set(rows.flatMap(r => r.src))].map(id => pages[id]);
@@ -412,14 +475,16 @@
   // The French note is for readers of the English site only.
   const forLang = (html, uiLang) => uiLang === "fr" ? html.replace(/<p class="detail-about moving-note">[^<]*<\/p>/g, "") : html;
 
+  const placeName = p => p.code === "NT" ? `the ${p.name}` : p.name;
+
   function planHtml(from, to, uiLang = "en") {
     const a = Object.prototype.hasOwnProperty.call(byCode, from) && byCode[from];
     const b = Object.prototype.hasOwnProperty.call(byCode, to) && byCode[to];
     if (!a || !b) return "";
-    if (a === b) return '<p class="moving-same">Pick two different provinces.</p>';
+    if (a === b) return '<p class="moving-same">Pick two different provinces or territories.</p>';
     const part = (title, rows, fr) => `<section class="moving-part"><h3 class="topic-sub">${esc(title)}</h3>${rowsHtml(rows, title, linkTo, fr)}</section>`;
-    return forLang(part(`Before you leave ${a.name}`, a.leave, a.code === "QC")
-      + part(`When you get to ${b.name}`, b.arrive, b.code === "QC")
+    return forLang(part(`Before you leave ${placeName(a)}`, a.leave, a.code === "QC")
+      + part(`When you get to ${placeName(b)}`, b.arrive, b.code === "QC")
       + part("What carries on", federal, false), uiLang);
   }
 
@@ -428,25 +493,25 @@
     if (!section.province) return rowsHtml(federal, section.heading, link);
     const p = byCode[section.province];
     const fr = p.code === "QC";
-    return forLang([[`Leaving ${p.name}`, p.leave], [`Moving to ${p.name}`, p.arrive]].map(([title, rows]) =>
+    return forLang([[`Leaving ${placeName(p)}`, p.leave], [`Moving to ${placeName(p)}`, p.arrive]].map(([title, rows]) =>
       `<details class="k-more moving-card"><summary><h3 class="k-more-t">${esc(title)}</h3></summary><div class="k-more-b">${rowsHtml(rows, title, link, fr)}</div></details>`).join(""), uiLang);
   }
 
-  const options = () => `<option value="">Choose a province</option>${provinces.map(p => `<option value="${p.code}">${esc(p.name)}</option>`).join("")}`;
+  const options = () => `<option value="">Choose a province or territory</option>${provinces.map(p => `<option value="${p.code}">${esc(p.name)}</option>`).join("")}`;
   // Hidden until wire() runs, so a page without scripts shows only the full guide.
   const toolHtml = (attrs = "") => `<section class="guide-block topic-section moving-tool" data-moving-tool hidden${attrs}><h2 class="guide-h">Your move</h2><div class="moving-picks"><label>I’m leaving<select data-moving-from>${options()}</select></label><label>I’m moving to<select data-moving-to>${options()}</select></label></div><div class="moving-plan" aria-live="polite" data-moving-plan></div></section>`;
 
   const unclear = [
-    "If another province’s disability decision counts. No province we read says it does.",
+    "If a disability decision from your old province or territory counts in the new one.",
     "The date of the last payment, except Manitoba EIA and Newfoundland and Labrador Income Support.",
     "If funding for care or children’s programs moves with you.",
-    "If a new province will replace equipment from the old one.",
+    "If your new province or territory will replace equipment from the old one.",
     "How long you can use your old parking permit after a move, except Manitoba.",
   ];
 
   const topic = {
-    id: "moving", title: "Moving to another province", kickerKey: "menu.moving", place: "Canada-wide", updated: "2026-12",
-    lead: "What stops, what to apply for again and what carries on when you move within Canada.",
+    id: "moving", title: "Moving to another province", kickerKey: "menu.moving", place: "Canada-wide", updated: "2027-01",
+    lead: "What stops or carries on when you move to another province or territory. Find out what to apply for again.",
     related: ["dtc", "cdb-adult", "cpp-disability"],
     tool: toolHtml,
     advice: {

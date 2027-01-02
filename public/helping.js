@@ -162,6 +162,29 @@
     ["nlpt", "NL Public Trustee", "www.gov.nl.ca/jps/department/branches/division/trustee/"],
   ]);
 
+  add("https://yukon.ca/en/", [
+    ["ytsa", "Yukon: social assistance", "legal-and-social-supports/supports-adults-and-seniors/apply-social-assistance"],
+    ["ytsdm", "Yukon: supported decision-making agreements", "health-and-wellness/care-services/get-someone-help-you-make-decisions"],
+    ["ytrep", "Yukon: representation agreements", "health-and-wellness/care-services/get-someone-make-your-financial-and-personal-decisions"],
+    ["ytepa", "Yukon: enduring power of attorney", "enduring-power-of-attorney"],
+    ["ytguard", "Yukon: adult guardianship", "legal-and-social-supports/wills-estates-and-guardianship/find-out-about-applying-adult-guardianship"],
+  ]);
+  add("https://www.gov.nu.ca/en/", [
+    ["nuia", "Nunavut: Income Assistance", "social-supports/income-assistance-program"],
+    ["nupgt", "Nunavut: Public Guardian and Trustee", "justice-and-individual-protection/office-public-guardian-and-trustee"],
+  ]);
+  add("https://gnwt.ca/", [
+    ["ntpol", "NWT Income Assistance policy manual (PDF)", "sites/default/files/legacy_ece/resources/ia_policy_manual_-_june_2025_0.pdf"],
+    ["ntreg", "NWT Income Assistance Regulations (PDF)", "sites/default/files/documents/Income%20Assistance%20Regulations_0.pdf"],
+    ["ntcons", "NWT Income Assistance: consent to release information (PDF)", "sites/default/files/legacy_ece/resources/form_m_-_consent_for_release_of_info_0.pdf"],
+    ["ntia", "NWT Income Assistance", "family-and-social-supports/income-security/income-assistance-program"],
+    ["ntdis", "NWT Income Assistance for Seniors and Persons with Disabilities", "family-and-social-supports/income-support/income-assistance-seniors-and-persons-disabilities"],
+    ["ntgact", "NWT Guardianship and Trusteeship Act", "resources/guardianship-and-trusteeship-act"],
+    ["ntpact", "NWT Powers of Attorney Act", "resources/powers-attorney-act"],
+    ["ntopg", "NWT Office of the Public Guardian", "family-and-social-supports/persons-disabilities/office-public-guardian"],
+    ["ntopt", "NWT Office of the Public Trustee", "laws-crime-and-justice/legal-services/trusteeship-vulnerable-and-disabled-persons"],
+  ]);
+
   const row = (task, label, src, lines, more = []) => ({ task, label, src: src.split(" "), lines, more });
 
   const federal = [
@@ -201,7 +224,7 @@
     row("adult", "Canada Disability Benefit", "cdbelig", ["They can apply up to six months before 18.", "It is not looked at until 18."]),
     row("adult", "Child disability benefit", "cdbchild", ["It is for children under 18."]),
     row("adult", "CPP children’s benefit", "cppchild", ["From 18 to 25, a student applies and is paid directly. Full-time and part-time both count."]),
-    row("adult", "CRA", "replegal", ["A parent acts for a child until 18 or 19, depending on the province.", "18 in Alberta, Manitoba, Ontario, P.E.I., Quebec and Saskatchewan.", "19 in B.C., New Brunswick, Newfoundland and Labrador, Nova Scotia and the territories."]),
+    row("adult", "CRA", "replegal", ["A parent acts for a child until 18 or 19, depending on the province or territory.", "18 in Alberta, Manitoba, Ontario, P.E.I., Quebec and Saskatchewan.", "19 in B.C., New Brunswick, Newfoundland and Labrador, Nova Scotia and the territories."]),
     row("adult", "RDSP", "rc4460", ["A parent who already holds the plan can stay on."]),
   ];
 
@@ -334,6 +357,30 @@
       row("legal", "Enduring power of attorney", "nlepa", ["It still works if the person loses capacity."]),
       row("legal", "Public Trustee", "nlpt", ["709-729-0850."]),
     ] },
+    { code: "YT", name: "Yukon", rows: [
+      row("help", "Social assistance", "ytsa", ["The person can bring a support person to the intake appointment."]),
+      row("help", "Supported decision-making", "ytsdm", ["The person can sign an agreement naming you as their associate, from age 19.", "You can go to appointments and help them decide. You do not decide for them.", "Two witnesses must watch you both sign."]),
+      row("money", "Representation agreement", "ytrep", ["The person can name you for daily money and personal decisions, from age 19.", "You can pay bills and take steps to get benefits for them.", "You must keep records and use their own bank account.", "It lasts 1 year with one representative, or 3 years with two.", "It cannot be used for an illness such as Alzheimer’s, or for health care decisions."]),
+      row("legal", "Enduring power of attorney", "ytepa", ["It names someone to handle the person’s money if they cannot.", "They must be mentally capable when they make it."]),
+      row("legal", "Court", "ytguard", ["The Yukon Supreme Court can name a guardian.", "For urgent money matters, a temporary guardian can act for up to 180 days."]),
+      row("legal", "Public Guardian and Trustee", "ytguard", ["It may act as guardian for an adult who has no one to help."]),
+    ] },
+    { code: "NT", name: "Northwest Territories", rows: [
+      row("help", "Income Assistance", "ntpol", ["If the person cannot fill in the form, they can ask an adult relative or another responsible adult.", "They can also ask their Client Navigator."]),
+      row("talk", "Income Assistance", "ntcons", ["The person can sign Form M to share selected information with a named helper.", "Consent lasts up to one year from signing unless they cancel it sooner."]),
+      row("sign", "Income Assistance", "ntpol ntreg", ["The applicant normally signs the forms.", "In exceptional cases, the officer may let someone else apply for the family.", "This can be an adult relative or a responsible person outside the family."]),
+      row("money", "Income Assistance", "ntreg", ["The program can pay a legally named trustee by cheque.", "The trustee must report spending to the officer at least every 12 months."]),
+      row("adult", "Income Assistance", "ntia", ["Applications start at 19."]),
+      row("adult", "Income Assistance for Seniors and Persons with Disabilities", "ntdis", ["Applications for people with a permanent or long-term disability start at 19.", "The seniors part starts at 60."]),
+      row("legal", "Guardianship and trusteeship", "ntgact ntopg ntopt", ["The court can appoint a guardian to make personal care decisions.", "It can appoint a trustee to make decisions about money and property."]),
+      row("legal", "Enduring power of attorney", "ntpact", ["It can stay in effect if the person loses capacity."]),
+      row("legal", "Public Guardian", "ntopg", ["Call 867-767-9155, extension 49460."]),
+      row("legal", "Public Trustee", "ntopt", ["Call 867-767-9252."]),
+    ] },
+    { code: "NU", name: "Nunavut", rows: [
+      row("adult", "Income Assistance", "nuia", ["It starts at 18."]),
+      row("legal", "Public Guardian and Trustee", "nupgt", ["The Public Guardian can make decisions for adults found to lack capacity.", "The Public Trustee may look after property for an adult under trusteeship.", "Call 1-866-294-2127."]),
+    ] },
   ];
 
   const tasks = [
@@ -376,7 +423,8 @@
       const body = rows.length ? `${fr ? frNote : ""}${list(rows, "lines", lang)}${moreHtml(rows, `${title}, ${known[1]}`, linkTo, lang)}` : `<p class="detail-about">${NONE}</p>`;
       return `<section class="moving-part"><h3 class="topic-sub">${esc(title)}</h3>${body}</section>`;
     };
-    return forLang(part(`In ${p.name}`, p.rows.filter(r => r.task === task), p.code === "QC")
+    const place = p.code === "NT" ? `the ${p.name}` : p.name;
+    return forLang(part(`In ${place}`, p.rows.filter(r => r.task === task), p.code === "QC")
       + part("Canada-wide programs", federal.filter(r => r.task === task), false), uiLang);
   }
 
@@ -403,7 +451,7 @@
 
   const options = (first, entries) => `<option value="">${first}</option>${entries.map(([value, name]) => `<option value="${value}">${esc(name)}</option>`).join("")}`;
   // Hidden until wire() runs, so a page without scripts shows only the full guide.
-  const toolHtml = (attrs = "") => `<section class="guide-block topic-section moving-tool" data-helping-tool hidden${attrs}><h2 class="guide-h">Find the rule</h2><div class="moving-picks"><label>Their province<select data-helping-province>${options("Choose a province", provinces.map(p => [p.code, p.name]))}</select></label><label>What do you need to do?<select data-helping-task>${options("Choose one", tasks)}</select></label></div><div class="moving-plan" aria-live="polite" data-helping-result></div></section>`;
+  const toolHtml = (attrs = "") => `<section class="guide-block topic-section moving-tool" data-helping-tool hidden${attrs}><h2 class="guide-h">Find the rule</h2><div class="moving-picks"><label>Their province or territory<select data-helping-province>${options("Choose a province or territory", provinces.map(p => [p.code, p.name]))}</select></label><label>What do you need to do?<select data-helping-task>${options("Choose one", tasks)}</select></label></div><div class="moving-plan" aria-live="polite" data-helping-result></div></section>`;
 
   const unclear = [
     "If you can phone with the person beside you, without papers. Only some programs say.",
@@ -414,8 +462,8 @@
   ];
 
   const topic = {
-    id: "helping", title: "Applying for someone else", kickerKey: "menu.helping", place: "Canada-wide", updated: "2026-12",
-    lead: "How to help someone apply, speak for them or look after their benefit money.",
+    id: "helping", title: "Applying for someone else", kickerKey: "menu.helping", place: "Canada-wide", updated: "2027-01",
+    lead: "Help someone apply, speak for them or look after their benefit money. Find the rules for their province or territory.",
     related: ["dtc", "cdb-adult", "rdsp"],
     tool: toolHtml,
     advice: {
@@ -431,7 +479,7 @@
     },
     sections: [
       { id: "federal", kind: "helping", heading: "Canada-wide", sources: sourcesFor(federal) },
-      { id: "provinces", kind: "helping", heading: "By province", sources: sourcesFor(provinces.flatMap(p => p.rows)) },
+      { id: "provinces", kind: "helping", heading: "By province or territory", sources: sourcesFor(provinces.flatMap(p => p.rows)) },
       { id: "unclear", kind: "list", heading: "Not clear or not published", items: unclear,
         sources: ["dtc", "onodsp", "sksaid", "mbapply", "dental"].map(id => pages[id]) },
     ],

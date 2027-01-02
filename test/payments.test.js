@@ -21,6 +21,9 @@ const PHONE = /\b1[- ]\d{3}[- ]\d{3}-\d{4}\b|\b\d{3}[- ]\d{3}-\d{4}\b/g;
 // Each was read on the saved official page named by the entry's source.
 const NUMBERS = new Set([
   "1-800-206-7218", "1-800-529-3742", // EI, read on canada.ca 2027-01-01
+  "867-667-5674", "867-667-8772", // Yukon social assistance and Pioneer Utility Grant
+  "1-855-975-6580", "1-800-567-1514", "1-800-953-8516", "1-800-661-0845", // Nunavut Income Assistance regions
+  "867-767-9355", "1-855-698-2642", // NWT Income Security Programs and Housing NWT
   "1-800-277-9914", "1-800-255-4786", "1-613-957-1954", "1-866-864-5823", "1-833-486-3007", "1-833-467-2700", "1-833-486-2919",
   "1-800-387-1193", "1-800-665-0354", "1-888-863-8662", "1-877-644-9992", "711", "1-866-644-5135", "1-866-232-0214",
   "1-866-866-0800", "1-888-567-7243", "1-866-995-0099", "1-866-221-5200", "306-798-0660", "1-800-633-5326",
@@ -74,7 +77,7 @@ test("appeal deadlines come only from the appeals page", () => {
   const html = renderSections(topicById("payments"));
   for (const r of payments.routes) {
     const key = r.overpaid.disagree.appeal;
-    if (!key || r.overpaid.disagree.noDeadline) continue;
+    if (!key) continue;
     const first = appeals.routes.find(a => a.key === key).first;
     assert.ok(html.includes(appeals.esc(first.deadline)), key);
   }
@@ -101,6 +104,50 @@ test("the topic page and static guides show the same entries", () => {
   assert.equal(payments.guideHtml("no-such-record", "en", t), "");
   for (const id of ["aish", "nl-income-support", "cpp-disability"]) {
     assert.ok(fs.readFileSync(`public/guides/${id}.html`, "utf8").includes(payments.guideBody(id, "en", t)), id);
+  }
+});
+
+test("territorial payment sections follow Newfoundland and Labrador in regional order", () => {
+  const expected = [
+    ["NL", "Newfoundland and Labrador"], ["YT", "Yukon"],
+    ["NT", "Northwest Territories"], ["NU", "Nunavut"],
+  ];
+  const territoryAndNl = s => expected.some(([code]) => code === s.region);
+  const names = sections => sections.filter(territoryAndNl).map(s => [s.region, s.heading]);
+  assert.deepEqual(names(appeals.topic.sections), expected);
+  assert.deepEqual(names(payments.topic.sections), expected);
+  const covered = {
+    YT: ["yt-social-assistance", "yt-seniors-income-supplement", "yt-pioneer-utility-grant"],
+    NT: ["nt-income-assistance", "nt-income-assistance-disability", "nt-senior-supplementary-benefit",
+      "nt-senior-home-heating", "nt-child-benefit", "nt-housing-benefit"],
+    NU: ["nu-income-assistance", "nu-senior-supplementary-benefit", "nu-child-benefit"],
+  };
+  for (const [code, ids] of Object.entries(covered)) {
+    const section = payments.topic.sections.find(s => s.region === code);
+    assert.deepEqual(section.cards.flatMap(r => r.ids), ids);
+    assert.ok(section.sources.some(s => s.verified === "2027-01"));
+  }
+});
+
+test("territorial cards carry payment conditions, deadlines and appeals", () => {
+  const card = id => {
+    return payments.cardsHtml({ cards: [payments.byId[id]] }, (label, url) => `<a href="${url}">${label}</a>`);
+  };
+  assert.equal(payments.byId["nt-income-assistance"], payments.byId["nt-income-assistance-disability"]);
+  assert.match(card("nt-income-assistance"), /<strong>2 business days<\/strong> of approval/);
+  assert.match(card("nt-income-assistance"), /first day of the next month/);
+  assert.match(card("nt-income-assistance-disability"), /within 60 days of the change/);
+  assert.match(card("nt-income-assistance"), /\$50 a month in total/);
+  assert.match(card("nt-senior-home-heating"), /March 15/);
+  assert.match(card("nu-income-assistance"), /emergency help/);
+  assert.match(card("nu-income-assistance"), /data-topic-section="nu-ia"/);
+  assert.match(card("nu-income-assistance"), /Use the earlier date to be safe/);
+  assert.match(card("yt-social-assistance"), /After the <strong>15th<\/strong>/);
+  assert.match(card("yt-pioneer-utility-grant"), /30 business days/);
+  for (const id of ["nt-child-benefit", "nu-child-benefit"]) {
+    assert.match(card(id), /<strong>5 business days<\/strong>/);
+    assert.match(card(id), /Canada child benefit in one monthly payment/);
+    assert.match(card(id), /tel:18003871193/);
   }
 });
 

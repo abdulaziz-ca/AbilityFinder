@@ -2,7 +2,7 @@ const { test, expect } = require("@playwright/test");
 const path = require("node:path");
 const { gotoReady } = require("./app-ready");
 
-const sse = text => `event: delta\ndata: ${JSON.stringify({ text })}\n\n`;
+const sse = text => `event: delta\ndata: ${JSON.stringify({ text })}\n\nevent: done\ndata: {}\n\n`;
 async function openChat(page) {
   await page.locator("#askFab").click();
   await page.locator("#askAccept").click();

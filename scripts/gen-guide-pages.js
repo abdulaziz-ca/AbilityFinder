@@ -462,11 +462,13 @@ function benefitPage(b) {
     ? section(L.covers, `${detail.coversList.lead ? prose(detail.coversList.lead, "eligibility-lead") : ""}${list(detail.coversList.items)}`)
     : "";
   const papers = detail.documents || [];
+  const englishPapers = b.fr ? allBenefits.find(record => record.id === b.id)?.detail?.documents : papers;
+  const marks = papers.map((text, i) => ({ id: docTickId(b.id, englishPapers?.[i] ?? text), checked: false }));
   const paperHeading = `papers-${b.id}`;
   const docs = papers.length ? ctx.guidePapers(papers, {
     id: b.id, heading: paperHeading, title: L.need, esc,
     split: (text, over) => prose(text, "", { inline: true, over, esc: escWithLinks }),
-    more: tr("g2.showMore"), tickId: docTickId, count: tr("g2.papersCount"),
+    more: tr("g2.showMore"), marks, count: tr("g2.papersCount"),
     after: docHelpHtml(b.id, { lang: b.lang }),
   }) : "";
   const papersProperty = papers.length ? ctx.guidePaperProperty({

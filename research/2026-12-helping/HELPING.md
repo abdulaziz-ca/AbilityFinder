@@ -324,6 +324,55 @@ Read 2026-12-30, official pages only (FCNB is a New Brunswick Crown body). One b
 - Public Trustee: 709-729-0850.
   "Tel: (709) 729-0850" https://www.gov.nl.ca/jps/department/branches/division/trustee/
 
+## Yukon
+
+Yukon and Nunavut pages were read in the owner's Chrome on 2027-01-02.
+
+- Social assistance: "You can bring a support person to this appointment if you want to." https://yukon.ca/en/legal-and-social-supports/supports-adults-and-seniors/apply-social-assistance
+- Supported decision-making: "An associate does not make decisions for you."; "19 years of age or older"; "allows your associate to go to appointments and meetings with you"; "have 2 people (witnesses) watch you and your associate sign the form" https://yukon.ca/en/health-and-wellness/care-services/get-someone-help-you-make-decisions
+- Representation agreement: "take steps to get benefits or entitlements for you"; "If 2 people are your representatives then the agreement will be good for 3 years. If you have 1 representative, then the agreement will be good for 1 year."; "A person with a degenerative disease such as Alzheimer's cannot use a representation agreement."; "They cannot make health care decisions for you." https://yukon.ca/en/health-and-wellness/care-services/get-someone-make-your-financial-and-personal-decisions
+- Enduring power of attorney: "allows you to choose who will handle your financial affairs if you’re unable to do so"; "considered mentally capable by law" https://yukon.ca/en/enduring-power-of-attorney
+- Court and Public Guardian and Trustee: "The Yukon Supreme Court may appoint a guardian"; "a maximum of 180 days"; "may act as a guardian for adults who have no one to assist them" https://yukon.ca/en/legal-and-social-supports/wills-estates-and-guardianship/find-out-about-applying-adult-guardianship
+
+## Northwest Territories
+
+- Income Assistance, help: If the applicant cannot fill in the forms, they can ask a responsible adult or their Client Navigator.
+  "from another adult member of the family, another responsible adult, or the Client Navigator." https://gnwt.ca/sites/default/files/legacy_ece/resources/ia_policy_manual_-_june_2025_0.pdf
+- Income Assistance, talk: The person signs Form M to release selected information to a named helper for up to a year.
+  "Type of Information Requested for Release"; "Release Information to"; "valid for up to one year from date of signature, unless I cancel the consent at an earlier date." https://gnwt.ca/sites/default/files/legacy_ece/resources/form_m_-_consent_for_release_of_info_0.pdf
+- Income Assistance, sign: The applicant normally signs the forms.
+  "An applicant must complete and sign all necessary forms to apply for Income Assistance." https://gnwt.ca/sites/default/files/legacy_ece/resources/ia_policy_manual_-_june_2025_0.pdf
+- Income Assistance, sign: An officer can allow another person to apply for a family in exceptional cases (s. 8).
+  "another member of the family who is an adult or a senior, or by a responsible person outside of the family"; "extraordinary circumstances exist that render the head of the family unable to make the application." https://gnwt.ca/sites/default/files/documents/Income%20Assistance%20Regulations_0.pdf
+- Income Assistance, money: A legally named trustee can be paid by cheque and must report spending at least yearly (ss. 1 and 17).
+  "a person named in a legal instrument"; "by cheque to a trustee"; "at intervals of not longer than 12 months, provide an accounting of expenditures to the Officer". https://gnwt.ca/sites/default/files/documents/Income%20Assistance%20Regulations_0.pdf
+- Income Assistance, adult: The regular program starts at 19.
+  "NWT residents who are aged 19 and over". https://gnwt.ca/family-and-social-supports/income-security/income-assistance-program
+- Income Assistance for Seniors and Persons with Disabilities: The disability part starts at 19. The senior part starts at 60.
+  "NWT residents who are between 19 and 59 with a permanent or long-term disability"; "NWT residents who are seniors (60+)". https://gnwt.ca/family-and-social-supports/income-support/income-assistance-seniors-and-persons-disabilities
+- Guardianship: The court can appoint a guardian for personal care decisions.
+  "The Court may appoint as a guardian" (s. 8). https://gnwt.ca/resources/guardianship-and-trusteeship-act
+  "an adult lacks the cognitive capacity to make personal or health care decisions." https://gnwt.ca/family-and-social-supports/persons-disabilities/office-public-guardian
+- Trusteeship: The court can appoint a trustee for money and property decisions.
+  "The Court may appoint as trustee" (s. 32). https://gnwt.ca/resources/guardianship-and-trusteeship-act
+  "Trusteeship concerns financial decision making". https://gnwt.ca/laws-crime-and-justice/legal-services/trusteeship-vulnerable-and-disabled-persons
+- Enduring power of attorney: It can continue after a loss of capacity (s. 11).
+  "it is to continue notwithstanding any mental incapacity of the donor that occurs after the execution of the power of attorney." https://gnwt.ca/resources/powers-attorney-act
+- Public Guardian: 867-767-9155, extension 49460.
+  "Phone: 867-767-9155 Extension: 49460". https://gnwt.ca/family-and-social-supports/persons-disabilities/office-public-guardian
+- Public Trustee: 867-767-9252.
+  "Phone: 867-767-9252". https://gnwt.ca/laws-crime-and-justice/legal-services/trusteeship-vulnerable-and-disabled-persons
+
+## Nunavut
+
+- Income Assistance: "Any person 18 years of age and older" https://www.gov.nu.ca/en/social-supports/income-assistance-program
+- Public Guardian and Trustee: "making decisions for Nunavummiut who have been found to lack capacity"; "administer the properties of minors and incapable adults under trusteeship"; "Toll-Free: 1-866-294-2127" https://www.gov.nu.ca/en/justice-and-individual-protection/office-public-guardian-and-trustee
+
+## Federal wording for the territories
+
+- CRA: A parent can act until the age of adulthood where the child lives. The age is 19 in all three territories.
+  "until the child reaches the age of adulthood in their province or territory of residence"; "19 years old in British Columbia, New Brunswick, Newfoundland and Labrador, Northwest Territories, Nova Scotia, Nunavut and Yukon". https://www.canada.ca/en/revenue-agency/services/tax/representative-authorization/legal-representative.html
+
 ## Not clear or not published
 
 - If you can phone with the person beside you, without papers. Only some programs say.

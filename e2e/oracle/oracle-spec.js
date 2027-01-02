@@ -1890,6 +1890,15 @@ const GATES = {
     violations: [{ name: "under 65", fragment: { set: { ageBand: "19to59" } }, expect: "no" }],
   },
   oasGisIncomeResidence: external("Years of residence and the exact income are never asked."),
+  oasAllowanceAge: {
+    ...ageGate("60to64", "19to59"),
+    violations: [
+      { name: "under 60", fragment: { set: { ageBand: "19to59" } }, expect: "no" },
+      { name: "65 or older", fragment: { set: { ageBand: "65plus" } }, expect: "no" },
+    ],
+  },
+  oasAllowancePartner: external("The wizard does not ask about a partner's OAS and GIS."),
+  oasAllowanceSurvivorPartner: external("The wizard does not ask about bereavement, remarriage or a new partner."),
   vacServiceCheck: external("Military or other listed service is never asked."),
   nihbClientCheck: external("Registration or recognition is never asked."),
   jordanChildProfile: {
@@ -2630,6 +2639,8 @@ const PROGRAM_BEST_CASE = {
   "ei-sickness": "almost",
   "ei-caregiving": "almost",
   "oas-gis": "almost",
+  "oas-allowance": "almost",
+  "oas-allowance-survivor": "almost",
   "veterans-disability": "almost",
   "nihb": "almost",
   "jordans-principle": "almost",

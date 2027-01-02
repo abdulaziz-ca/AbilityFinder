@@ -142,6 +142,7 @@
     "nl-over": ["Overpayment rules", "https://www.gov.nl.ca/sswb/policymanual/files/policymanual-pdf-is-uor-overpayments.pdf"],
     "yt-sa-regs": ["Social Assistance Regulation", "https://laws.yukon.ca/cms/images/LEGISLATION/SUBORDINATE/2012/2012-0083/2012-0083_1.pdf"],
     "yt-sa-page": ["Social assistance", "https://yukon.ca/en/legal-and-social-supports/supports-adults-and-seniors/apply-social-assistance"],
+    "nu-ia-regs": ["Nunavut Income Assistance Regulations", "https://www.nunavutlegislation.ca/en/consolidated-law/income-assistance-regulations-consolidation"],
     "yt-housing-appeal": ["Appeal a Yukon Housing decision", "https://yukon.ca/en/housing-and-property/social-housing-tenant-supports/appeal-decision-yukon-housing-program"],
     "nt-ia-regs": ["Social Assistance Appeals Regulations", "https://gnwt.ca/resources/social-assistance-appeals-regulations"],
     "nt-ia-form": ["Form O: Application to Appeal", "https://gnwt.ca/resources/income-assistance-form-o-application-appeal"],
@@ -210,7 +211,7 @@
       late: `For reconsideration, explain what stopped you from sending your request sooner. ${sstLate}`,
       help: ["A legal representative can ask for reconsideration. Permission just to talk to Service Canada is not enough.", "The tribunal offers help with the process. There is no fee to appeal.", sstNext],
     });
-  route("FED", "oas", "Old Age Security (OAS), GIS and Allowance", "oas-gis", "oas-recon isp3134 sst-oas-gd-when",
+  route("FED", "oas", "Old Age Security (OAS), GIS and Allowance", "oas-gis oas-allowance oas-allowance-survivor", "oas-recon isp3134 sst-oas-gd-when",
     step(reconsider, received, "Use My Service Canada Account, form ISP-3134 or a letter.", "oas-recon"), sst("sst-oas-gd-when"), {
       late: `Service Canada may accept a late reconsideration request in some cases. ${sstLate}`, help: [sstNext], timing: "Reconsideration can take several months.",
     });
@@ -439,9 +440,9 @@
     });
   route("NT", "nt-heat", "Senior Home Heating Subsidy", "nt-senior-home-heating", "nt-heat-policy",
     step("Appeal in writing after you get a refusal letter.", "30 days from the date of the letter.", "Send it to the Registrar of Appeals or take it to your local ECE Service Centre. Include the decision, such as a copy of the refusal letter. Give your name, address and phone number, and say why you disagree.", "nt-heat-policy"));
-  route("NU", "nu-ia", "Income Assistance", "nu-income-assistance", "nu-ia-appeal",
-    step("Appeal to the Income Assistance Appeal Committee.", "7 days from the date of the assessment.", "Get the Appeal Form from your Income Assistance Worker, fill it out and give it back to them.", "nu-ia-appeal"),
-    step("Appeal to the Income Assistance Appeal Board.", "7 days. The page does not say from when, so act as soon as you get the decision.", "Give the second appeal form to your Income Assistance Worker. This decision is final.", "nu-ia-appeal"), {
+  route("NU", "nu-ia", "Income Assistance", "nu-income-assistance", "nu-ia-appeal nu-ia-regs",
+    step("Appeal to the Income Assistance Appeal Committee.", "7 days from the date of the assessment. The regulations count from when you receive the decision. Use the earlier date to be safe.", "Get the Appeal Form from your Income Assistance Worker, fill it out and give it back to them.", "nu-ia-appeal"),
+    step("Appeal to the Income Assistance Appeal Board.", "7 days after you receive the committee's decision.", "Give the second appeal form to your Income Assistance Worker. This decision is final.", "nu-ia-regs"), {
       kind: "attach", help: ["You can take part in the hearing. Your worker must tell you how."], timing: "Each appeal is heard within 30 days.",
     });
 

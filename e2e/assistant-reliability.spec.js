@@ -3,7 +3,7 @@ const { test, expect } = require("@playwright/test");
 // click on #askFab before the listener exists is silently lost.
 const { gotoReady } = require("./app-ready");
 
-const SSE = (text) => `event: delta\ndata: ${JSON.stringify({ text })}\n\n`;
+const SSE = (text) => `event: delta\ndata: ${JSON.stringify({ text })}\n\nevent: done\ndata: {}\n\n`;
 
 async function openChat(page) {
   await page.locator("#askFab").click();
@@ -225,6 +225,66 @@ test("both daily-limit responses use the selected language", async ({ page }) =>
   await expect(errors).toHaveCount(2);
   await expect(errors.last()).toContainText("L’assistant a atteint sa petite limite quotidienne");
 });
+
+for (const lang of ["en", "fr"]) {
+  for (const mode of ["error", "end without done", "network drop", "idle timeout", "stop"]) {
+    test(`${lang}: ${mode} keeps released text and drops the incomplete turn from history`, async ({ page }) => {
+      await page.addInitScript(({ mode, complete, delta }) => {
+        const fetchReal = window.fetch.bind(window);
+        window.__askRequests = [];
+        window.__ASK_TIMEOUT_MS = 1500;
+        window.fetch = async (url, init) => {
+          if (url !== "/api/ask") return fetchReal(url, init);
+          const calls = window.__askRequests;
+          calls.push(JSON.parse(init.body));
+          if (calls.length !== 2) return new Response(complete);
+          const encode = text => new TextEncoder().encode(text);
+          return new Response(new ReadableStream({
+            start(controller) {
+              controller.enqueue(encode(delta));
+              if (mode === "end without done") controller.close();
+              else if (mode === "error") {
+                controller.enqueue(encode('event: error\ndata: {"code":"busy"}\n\n'));
+                controller.close();
+              } else if (mode === "network drop") {
+                // Let the test wait for the delta before simulating a read failure.
+                window.__dropAsk = () => controller.error(new TypeError("Connection dropped"));
+              } else {
+                init.signal.addEventListener("abort", () => controller.error(init.signal.reason), { once: true });
+              }
+            },
+          }));
+        };
+      }, { mode, complete: SSE("Complete."), delta: 'event: delta\ndata: {"text":"Partial."}\n\n' });
+      await gotoReady(page);
+      if (lang === "fr") await page.locator("#langBtn").click();
+      await openChat(page);
+      await ask(page, "First question");
+      await expect(page.locator("#askLive")).toHaveText("Complete.");
+      await ask(page, "Interrupted question");
+      const partial = page.locator("#askLog .bot").last();
+      await expect(partial).toHaveText("Partial.");
+      if (mode === "stop") await page.locator("#askStop").click();
+      if (mode === "network drop") await page.evaluate(() => window.__dropAsk());
+      const message = mode === "stop"
+        ? (lang === "fr" ? "Réponse arrêtée." : "Response stopped.")
+        : (lang === "fr"
+          ? "La réponse a été interrompue. Il peut manquer un détail important. Posez votre question de nouveau."
+          : "The answer was cut short. It may be missing something important. Please ask again.");
+      await expect(partial.locator("+ .ask-msg")).toHaveText(message);
+      await expect(page.locator("#askLive")).toHaveText(message);
+      await expect(page.locator("#askSend")).toBeVisible();
+      await expect(page.locator("#askNew")).toBeHidden();
+      await ask(page, "Next question");
+      await expect(page.locator("#askLog .bot").last()).toHaveText("Complete.");
+      expect(await page.evaluate(() => window.__askRequests.at(-1))).toEqual({ lang, messages: [
+        { role: "user", content: "First question" },
+        { role: "assistant", content: "Complete." },
+        { role: "user", content: "Next question" },
+      ] });
+    });
+  }
+}
 
 test("the privacy page shows the IP and log disclosures in both languages", async ({ page }) => {
   await gotoReady(page, "/?view=privacy");

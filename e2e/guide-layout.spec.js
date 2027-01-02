@@ -141,6 +141,44 @@ test("paper checks agree across results, full and static guides and clear with l
   await expect(staticBox).not.toBeChecked();
 });
 
+test("a federal paper mark and both counts follow the language", async ({ page }) => {
+  await gotoReady(page);
+  await page.evaluate(() => setState("detail", { detailId: "oas-gis" }));
+  const papers = page.locator('.guide-papers');
+  const box = papers.getByRole('checkbox').first();
+  const count = papers.locator('[data-doc-count]');
+  const total = page.locator('[data-doc-total]');
+  const id = await box.getAttribute('data-doc-tick');
+  await box.check();
+  await expect(count).toHaveText('1 of 4 ready');
+  await page.locator('#langBtn').click();
+  await expect(box).toHaveAttribute('data-doc-tick', id);
+  await expect(box).toBeChecked();
+  await expect(count).toHaveText('Documents prêts : 1 sur 4');
+  await expect(total).toHaveText('1 sur 4');
+  await box.uncheck();
+  await page.locator('#langBtn').click();
+  await expect(box).not.toBeChecked();
+  await expect(count).toHaveText('0 of 4 ready');
+  await expect(total).toHaveText('0 of 4');
+});
+
+test("unchecking a federal paper clears both its old French and current IDs", async ({ page }) => {
+  await gotoReady(page);
+  await page.evaluate(() => {
+    const b = BENEFITS.find(b => b.id === "oas-gis");
+    topicTicks = [b.detail.documents[0], b.fr.detail.documents[0]].map(text => AbilityFinderState.docTickId(b.id, text));
+    setState("detail", { detailId: b.id });
+  });
+  const box = page.locator('.guide-papers').getByRole('checkbox').first();
+  await expect(box).toBeChecked();
+  await box.uncheck();
+  await expect.poll(() => page.evaluate(() => topicTicks)).toEqual([]);
+  await page.locator('#langBtn').click();
+  await expect(box).not.toBeChecked();
+  await expect(page.locator('[data-doc-total]')).toHaveText('0 sur 4');
+});
+
 test("a static guide can save a paper under Show more on a first visit", async ({ page }) => {
   await page.goto('/guides/london-ontario-renovates.html');
   const more = page.locator('.guide-papers .g-show');

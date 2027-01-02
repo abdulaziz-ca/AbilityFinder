@@ -3,7 +3,7 @@
 // Sources of truth: public/data.js (BENEFITS.applyUrl/.source, HELP_ORGS),
 // public/grants-data.js (GRANTS_DIRECTORY), public/orgs-data.js (ORGS_DIRECTORY)
 //
-// 1003 links. The monitor checks a bounded rotating batch every
+// 1007 links. The monitor checks a bounded rotating batch every
 // three hours, so this catalog can grow past the Workers FREE plan's 50
 // external-subrequest per-invocation limit without dropping coverage.
 // 4 dynamic (function) URLs are skipped — they depend on the
@@ -38,6 +38,26 @@ export const LINKS = [
   {
     "url": "https://www.canada.ca/en/services/benefits/publicpensions/old-age-security/eligibility.html",
     "label": "Old Age Security and Guaranteed Income Supplement — official source",
+    "kind": "source"
+  },
+  {
+    "url": "https://www.canada.ca/en/services/benefits/publicpensions/old-age-security/guaranteed-income-supplement/allowance/apply.html",
+    "label": "Allowance (Old Age Security) — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://www.canada.ca/en/services/benefits/publicpensions/old-age-security/guaranteed-income-supplement/allowance/eligibility.html",
+    "label": "Allowance (Old Age Security) — official source",
+    "kind": "source"
+  },
+  {
+    "url": "https://www.canada.ca/en/services/benefits/publicpensions/old-age-security/guaranteed-income-supplement/allowance-survivor/apply.html",
+    "label": "Allowance for the Survivor — apply",
+    "kind": "apply"
+  },
+  {
+    "url": "https://www.canada.ca/en/services/benefits/publicpensions/old-age-security/guaranteed-income-supplement/allowance-survivor/eligibility.html",
+    "label": "Allowance for the Survivor — official source",
     "kind": "source"
   },
   {

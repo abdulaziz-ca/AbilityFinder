@@ -567,6 +567,26 @@ const REQS = {
       ? "Vérifiez les règles de revenu, de statut et de résidence."
       : "Check income, status and years of residence.",
   },
+  oasAllowanceAge: {
+    get lang() { return LANG; },
+    met: () => answers.ageBand === "60to64",
+    fixed: () => Boolean(answers.ageBand) && answers.ageBand !== "60to64",
+    unmet: () => LANG === "fr" ? "Cette prestation s’adresse aux personnes de 60 à 64 ans." : "This benefit is for people aged 60 to 64.",
+  },
+  oasAllowancePartner: {
+    get lang() { return LANG; },
+    met: () => false,
+    unmet: () => LANG === "fr"
+      ? "Vérifiez si votre conjoint reçoit la SV et peut recevoir le SRG."
+      : "Check if your spouse or common-law partner gets OAS and can get GIS.",
+  },
+  oasAllowanceSurvivorPartner: {
+    get lang() { return LANG; },
+    met: () => false,
+    unmet: () => LANG === "fr"
+      ? "Vérifiez les règles sur le décès de votre conjoint, le remariage et les nouvelles unions de fait."
+      : "Check the rules on the death of a partner, remarriage and new common-law relationships.",
+  },
   vacServiceCheck: {
     get lang() { return LANG; },
     met: () => false,
@@ -12791,6 +12811,7 @@ function renderResults() {
 /* which province a benefit belongs to (federal / nationwide → null) */
 function benefitInResultsScope(b, model) {
   if (b.id === "oas-gis" && model.ageBand !== "65plus") return false;
+  if (b.id.startsWith("oas-allowance") && model.ageBand !== "60to64") return false;
   if (["veterans-disability", "nihb", "jordans-principle"].includes(b.id)) return false;
   const provinces = benefitProvinces(b);
   if (provinces.length && !provinces.includes(model.province)) return false;
@@ -14060,8 +14081,9 @@ function printResults() {
       "Gather the documents named on that page, apply through the official link, and save your confirmation.",
     ];
     const steps = `<p class="lbl">How to apply</p><ol>${printSteps.map((s) => `<li>${esc(s)}</li>`).join("")}</ol>`;
-    const docs = b.detail && b.detail.documents && b.detail.documents.length
-      ? `<p class="lbl">What you'll need</p><ul>${b.detail.documents.map((s) => `<li>${topicTicks.includes(AbilityFinderState.docTickId(b.id, s)) ? "☑" : "☐"} ${esc(s)}</li>`).join("")}</ul>` : "";
+    const papers = b.detail?.documents || [];
+    const docs = papers.length
+      ? `<p class="lbl">What you'll need</p><ul>${guidePaperMarks(b, papers).map((mark, i) => `<li>${mark.checked ? "☑" : "☐"} ${esc(papers[i])}</li>`).join("")}</ul>` : "";
     const tracked = progress[b.id] && STAGE[progress[b.id]] ? STAGE[progress[b.id]].label : null;
     const status = matchStatusLabel(r.status);
     const phone = b.detail && b.detail.phone ? `<p class="lnk">Phone: ${esc(b.detail.phone)}</p>` : "";
@@ -14201,7 +14223,9 @@ const searchFold = (text) => String(text || "").toLowerCase().normalize("NFD").r
 const SEARCH_ALIASES = {
   "ei-sickness": ["ei sick leave","assurance-emploi","prestations de maladie de l’assurance-emploi"],
   "ei-caregiving": ["ei caregiver","assurance-emploi","prestations pour proches aidants de l’assurance-emploi","prestations de compassion"],
-  "oas-gis": ["oas","gis","sécurité de la vieillesse","supplément de revenu garanti","sv","srg","allocation au survivant"],
+  "oas-gis": ["oas","gis","sécurité de la vieillesse","supplément de revenu garanti","sv","srg"],
+  "oas-allowance": ["oas allowance","allocation de la sv"],
+  "oas-allowance-survivor": ["oas survivor allowance","allocation au survivant"],
   "veterans-disability": ["vac","anciens combattants canada","prestations d’invalidité","indemnité pour douleur et souffrance"],
   "nihb": ["nihb","ssna","services de santé non assurés"],
   "jordans-principle": ["jordan principle","principe de jordan","initiative : les enfants inuits d’abord"],
@@ -14652,16 +14676,28 @@ function guidePaperCount(template, n, total) {
   return template.replace("{n}", n).replace("{total}", total);
 }
 
+function guidePaperMarks(b, items) {
+  const record = b.fr ? BENEFITS.find(record => record.id === b.id) : b;
+  const english = record?.detail?.documents;
+  const french = b.fr?.detail?.documents;
+  const tickId = text => AbilityFinderState.docTickId(b.id, text);
+  return items.map((text, i) => {
+    const id = tickId(english?.[i] ?? text);
+    const old = french?.[i] == null ? id : tickId(french[i]);
+    return { id, legacy: old === id ? "" : old, checked: topicTicks.includes(id) || topicTicks.includes(old) };
+  });
+}
+
 // Shared with the static generator. Interactive prose stays outside the label.
-function guidePapers(items, { id, heading, title, esc, split, attr = "", more, open, ticks = [], tickId, count, after = "" }) {
-  const keys = items.map(text => tickId(id, text));
-  const ready = keys.filter(key => ticks.includes(key)).length;
+function guidePapers(items, { id, heading, title, esc, split, attr = "", more, open, marks, count, after = "" }) {
+  const ready = marks.filter(mark => mark.checked).length;
   return `<section class="guide-block guide-papers" data-guide-papers="${esc(heading)}">
     <h2 class="guide-h" id="${esc(heading)}" tabindex="-1">${esc(title)}</h2>
     <p class="doc-count" role="status" data-doc-count="${esc(count)}">${esc(guidePaperCount(count, ready, items.length))}</p>
     ${guideList(items, { cls: "doc-list", attr, more, open, row: `${id}:docs`, item: (text, i) => {
       const body = guideItem(text, esc, split).slice(4, -5);
-      const box = `<input type="checkbox" data-doc-tick="${esc(keys[i])}"${ticks.includes(keys[i]) ? " checked" : ""}>`;
+      const { id: key, legacy, checked } = marks[i];
+      const box = `<input type="checkbox" data-doc-tick="${esc(key)}"${legacy ? ` data-doc-legacy="${esc(legacy)}"` : ""}${checked ? " checked" : ""}>`;
       // A label allows phrasing content only. Leave the disclosure outside it,
       // and for text containing a link use a separate label for the checkbox.
       const tailAt = body.indexOf('<details class="k-rest"');
@@ -14852,16 +14888,17 @@ function renderGuideBody(b, r = evaluate(b), options = {}) {
   const coversSection = covers ? section(t("guide.covers"), `${covers.lead ? prose(covers.lead, "eligibility-lead") : ""}${list("covers", covers.items)}`) : "";
 
   const papers = d.documents || [];
+  const marks = guidePaperMarks(b, papers);
   const paperHeading = `papers-${inline ? "inline" : "detail"}-${b.id}`;
   const docs = papers.length ? guidePapers(papers, {
     id: b.id, heading: paperHeading, title: t("guide.need"), attr: A,
     split, esc: reqEscape, more: t("g2.showMore"), open: guideRowState.get(`${b.id}:docs`),
-    ticks: topicTicks, tickId: AbilityFinderState.docTickId, count: t("g2.papersCount"),
+    marks, count: t("g2.papersCount"),
     after: typeof AbilityFinderTopicIndex !== "undefined" ? AbilityFinderTopicIndex.docHelpHtml(b.id, { lang: LANG, app: true }) : "",
   }) : "";
   const papersProperty = papers.length ? guidePaperProperty({
     heading: paperHeading, label: t("g2.papers"), count: t("g2.papersShort"), esc: reqEscape,
-    ready: papers.filter(text => topicTicks.includes(AbilityFinderState.docTickId(b.id, text))).length, total: papers.length,
+    ready: marks.filter(mark => mark.checked).length, total: papers.length,
   }) : "";
 
   // Everything else is one closed row each under "More details".
@@ -15072,9 +15109,9 @@ function wireGuideInteractions(root) {
   root.addEventListener("change", (event) => {
     const box = event.target.closest("[data-doc-tick]");
     if (!box) return;
-    const id = box.dataset.docTick;
-    topicTicks = AbilityFinderState.cleanTopicTicks(
-      box.checked ? [id, ...topicTicks] : topicTicks.filter(tick => tick !== id), PERSISTENCE_SELECTIONS);
+    const { docTick: id, docLegacy: legacy } = box.dataset;
+    const otherTicks = topicTicks.filter(tick => tick !== id && tick !== legacy);
+    topicTicks = AbilityFinderState.cleanTopicTicks(box.checked ? [id, ...otherTicks] : otherTicks, PERSISTENCE_SELECTIONS);
     const papers = box.closest("[data-guide-papers]");
     const inputs = [...papers.querySelectorAll("[data-doc-tick]")];
     const ready = inputs.filter(input => input.checked).length;
@@ -15327,6 +15364,7 @@ async function askSend(question) {
 
   const bubble = askBubble("bot", "");
   let answer = "";
+  let finished = false;
   askCancelled = false;
   let askTimedOut = false;
   let idleTimer = null;
@@ -15334,6 +15372,16 @@ async function askSend(question) {
   askController = controller;
   const clearIdle = () => { if (idleTimer) { clearTimeout(idleTimer); idleTimer = null; } };
   const bumpIdle = () => { clearIdle(); idleTimer = setTimeout(() => { askTimedOut = true; controller.abort(); }, askTimeoutMs()); };
+  const interrupted = (fallback, code) => {
+    // Keep released text on screen, but drop the whole exchange from request history.
+    askHistory.pop();
+    const partial = answer.trim() !== "";
+    if (!partial) bubble.remove();
+    const message = askCancelled ? t("ask.stopped") : partial ? t("ask.cutShort") : fallback;
+    if (askCancelled) askBubble("note", message);
+    else askErrorBubble(message, partial ? undefined : code);
+    askAnnounce(message);
+  };
 
   try {
     bumpIdle();
@@ -15361,9 +15409,10 @@ async function askSend(question) {
     const decoder = new TextDecoder();
     let buf = "";
     let failed = null;
-    for (;;) {
+    while (!finished && !failed) {
       const { done, value } = await reader.read();
       if (controller !== askController) return;
+      if (controller.signal.aborted) throw controller.signal.reason;
       if (done) break;
       bumpIdle();
       buf += decoder.decode(value, { stream: true });
@@ -15381,12 +15430,19 @@ async function askSend(question) {
           document.getElementById("askLog").scrollTop = 99999;
         } else if (ev === "error") {
           failed = { message: serverErrorText("ask", data.code), code: data.code };
+          break;
+        } else if (ev === "done") {
+          finished = true;
+          break;
         }
       }
     }
     clearIdle();
+    if (finished || failed) reader.cancel().catch(() => {});
     if (failed) {
-      bubble.remove(); askErrorBubble(failed.message, failed.code); askAnnounce(failed.message); askHistory.pop();
+      interrupted(failed.message, failed.code);
+    } else if (!finished && answer.trim() !== "") {
+      interrupted();
     } else if (answer.trim() === "") {
       bubble.remove(); const m = t("ask.noreply"); askBubble("err", m); askAnnounce(m); askHistory.pop();
     } else {
@@ -15397,11 +15453,7 @@ async function askSend(question) {
   } catch (e) {
     clearIdle();
     if (controller !== askController) return;
-    bubble.remove();
-    askHistory.pop();
-    const m = askCancelled ? t("ask.stopped") : askTimedOut ? t("ask.timeout") : t("ask.netfail");
-    askBubble(askCancelled ? "note" : "err", m);
-    askAnnounce(m);
+    interrupted(askTimedOut ? t("ask.timeout") : t("ask.netfail"));
   } finally {
     clearIdle();
     if (controller === askController) {

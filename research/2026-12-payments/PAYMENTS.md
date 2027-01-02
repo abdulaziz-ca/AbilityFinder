@@ -560,6 +560,156 @@ Sources:
 - https://www.canada.ca/en/revenue-agency/services/uncashed-cheque.html
 - https://www.canada.ca/en/revenue-agency/services/about-canada-revenue-agency-cra/complaints-disputes/cancel-waive-penalties-interest/who-can-apply.html
 
+## Territorial payments (2027-01)
+
+### NWT Income Assistance (nt-ia, NT)
+
+Records: nt-income-assistance, nt-income-assistance-disability
+
+- Wait: Payment is issued within 2 business days of approval. Bank processing and mail delivery are extra.
+- If late: Call your Client Navigator. Income Security Programs: 867-767-9355.
+- Paid: The regular program requires documents by the end of each month. The seniors and disability program has annual intake from July 1 and may need monthly utility bills.
+- Taken back: The minimum deduction is $25 monthly for an overpayment, or $50 total with a separate recoverable need such as a security deposit.
+- Disagree: appeals page entry "nt-ia".
+- Report: For regular assistance, report changes by the first of the month after receiving assistance. For seniors and disability assistance, report within 60 days of the change.
+- Emergency: Ask about disaster displacement or family violence. The Director decides on other emergencies. Usual limits are $500 for one person and $1,000 for a family.
+- Quote: "Applications need to be received by the end of the month." (https://gnwt.ca/family-and-social-supports/income-security/income-assistance-program)
+- Quote: "867-767-9355" (https://gnwt.ca/family-and-social-supports/income-security/income-assistance-program)
+- Quote: "Applications are accepted July 1 of each year, or any time afterwards. Clients may be required to provide their utility bills each month for payment." (https://gnwt.ca/family-and-social-supports/income-support/income-assistance-seniors-and-persons-disabilities)
+- Quote: "If approved, we will issue payment within two (2) business days." (https://gnwt.ca/sites/default/files/legacy_ece/resources/ia_policy_manual_-_june_2025_0.pdf, section 1.02; also in the seniors and disability manual at section 1.02)
+- Quote: "This does not include time for the bank to process the payment or mail time." (https://gnwt.ca/sites/default/files/legacy_ece/resources/iaspd_program_policy_manual_-_june_2025_0.pdf, section 1.02)
+- Quote: "shall inform an Officer, on or before the first of the month following the month in which assistance is provided" (https://gnwt.ca/sites/default/files/legacy_ece/resources/ia_policy_manual_-_june_2025_0.pdf, section 2.07)
+- Quote: "A recipient shall, within 60 days of the change, inform an Officer" (https://gnwt.ca/sites/default/files/legacy_ece/resources/iaspd_program_policy_manual_-_june_2025_0.pdf, section 2.08)
+- Quote: "$25 per month, regardless of the amount outstanding" (https://gnwt.ca/sites/default/files/legacy_ece/resources/ia_policy_manual_-_june_2025_0.pdf, Collection of the Debt)
+- Quote: "an outstanding overpayment and a recoverable need, $25 per debt" (https://gnwt.ca/sites/default/files/legacy_ece/resources/iaspd_program_policy_manual_-_june_2025_0.pdf, Collection of the Debt)
+- Quote: "Other potential emergencies, as determined by the Director" (https://gnwt.ca/sites/default/files/legacy_ece/resources/ia_policy_manual_-_june_2025_0.pdf, section 3.11)
+- Quote: "Loss of a home due to a disaster" and "Family violence" (https://gnwt.ca/sites/default/files/legacy_ece/resources/iaspd_program_policy_manual_-_june_2025_0.pdf, section 3.09)
+- Quote: "Single: Up to $500" and "Family: Up to $1,000" (https://gnwt.ca/sites/default/files/legacy_ece/resources/iaspd_program_policy_manual_-_june_2025_0.pdf, section 3.09; same limits in the regular manual)
+- Quote: "within seven days after receiving it to the appeal committee" (https://gnwt.ca/sites/default/files/legacy_justice/files/legislation/social-assistance/social-assistance.r4.pdf)
+
+### NWT Senior Citizen Supplementary Benefit (nt-scsb, NT)
+
+Records: nt-senior-supplementary-benefit
+
+- Wait: Not published. Income Security Programs: 867-767-9355.
+- Paid: Monthly with Old Age Security and GIS. Deposit on the third-to-last banking day. Cheques usually mailed during the last three banking days.
+- Taken back: Return overpayments without delay. The program can deduct debt from later benefits. Court action must start within a year unless there was fraud or deliberate misrepresentation.
+- Disagree: ask the office.
+- Report: File a tax return each year and report the benefit, though it is not taxable.
+- Quote: "The monthly payment is included with OAS and GIS payments." (https://gnwt.ca/family-and-social-supports/income-security/nwt-senior-citizen-supplementary-benefit)
+- Quote: "third-from-last banking day of each month" and "usually during the last three banking days of each month" (same program page)
+- Quote: "The benefits are not taxable, but you are required to report this income when filing your taxes." (same program page)
+- Quote: "867-767-9355" (same program page)
+- Quote: "without delay return that sum of money to the Director" (https://gnwt.ca/sites/default/files/legacy_justice/files/legislation/senior-citizens-benefits/senior-citizens-benefits.a.pdf, s. 5)
+- Quote: "within one year of its receipt" and "wilful misrepresentation or committed fraud" (same Act, s. 5)
+- Quote: "deducted and retained out of any benefit otherwise payable" (same Act, s. 5)
+
+### NWT Senior Home Heating Subsidy (nt-heat, NT)
+
+Records: nt-senior-home-heating
+
+- Wait: Not published. Check the supplier's bill and call your Client Navigator. Income Security Programs: 867-767-9355.
+- Paid: Monthly from September to April. Unused amounts roll into the following month. Paid to the supplier unless you choose to receive it yourself.
+- Late approval: Ask about reimbursement for bills already paid. Apply by March 15. Prior heating years are not covered.
+- Taken back: The program can recover the subsidy if a change removes the need. An inaccurate reassessment can lead to an invoice or lower subsidy next year.
+- Disagree: appeals page entry "nt-heat" for a refusal.
+- Report: Tell your navigator about changes right away. Notify them if away from home for more than 3 months. Longer absences require approval.
+- Quote: "a monthly amount from September through April" (https://gnwt.ca/family-and-social-supports/income-security/senior-home-heating-subsidy)
+- Quote: "the unused portion will be carried forward to the following month" (same program page)
+- Quote: "the senior can request to be reimbursed for invoices already paid" (same program page)
+- Quote: "867-767-9355" (same program page)
+- Quote: "An applicant can choose to receive the payment directly." (https://gnwt.ca/sites/default/files/documents/Senior%20Home%20Heating%20Subsidy%20Policy%20Manual.pdf)
+- Quote: "Applications will be accepted any time up until March 15" and "Applications will not be accepted for prior years." (same manual)
+- Quote: "the applicant may be invoiced or the subsidy received in the subsequent year will be reduced by the same amount" (same manual, current year reassessment)
+- Quote: "it may be recovered from the applicant" (same manual, compliance and recovery)
+- Quote: "notify their Client Navigator immediately of any changes that may affect their application" (same manual)
+- Quote: "away from their unit for more than three months, they must notify their Client Navigator" (same manual)
+- Quote: "Appeals must be made in writing within 30 days of the date of the denial letter." (same manual)
+
+### Canada-NWT Housing Benefit (nt-cnhb, NT)
+
+Records: nt-housing-benefit
+
+- Wait: Not published. Call Housing NWT at 1-855-698-2642 or email CNHB@gov.nt.ca.
+- Paid: Monthly. No payment day given.
+- Taken back: False information can lead to repayment. The application does not give a recovery method.
+- Disagree: ask the office.
+- Quote: "rental assistance up to $800 per month" (https://gnwt.ca/housing-tenancy-and-land/residential-tenancies-and-rental-agreements/canada-nwt-housing-benefit-cnhb)
+- Quote: "CNHB@gov.nt.ca" and "1-855-698-2642" (same program page)
+- Quote: "If any of the information provided is shown to be fraudulent or untrue, I/we understand that I/we may be ordered to repay benefits" (https://gnwt.ca/sites/default/files/documents/CNHB%20Application%20Form%20Fillable.pdf)
+
+### Nunavut Income Assistance (nu-ia, NU)
+
+Records: nu-income-assistance
+
+- Wait: Not published. Regional numbers are on https://www.gov.nu.ca/en/social-supports/income-assistance-program (read in the owner's Chrome, 2027-01-02).
+- Paid: In advance, monthly or in parts through the month. An extended stay in an inaccessible or remote place can permit up to 2 months in advance.
+- Taken back: Recoverable as a debt at any time. No deduction rate given in the Act.
+- Disagree: "nu-ia". The program page counts 7 days from the assessment date; the regulations count 7 days from receipt (ss. 27 and 33). The appeals page says both and tells the reader to use the earlier date.
+- Report: Tell the officer immediately about changes affecting the payment.
+- Emergency: Support may be available if the recipient cannot support themselves and their dependants. Minimal urgent help may be available while eligibility is unresolved for reasons beyond the applicant's or officer's control.
+- Quote: "Assistance shall be provided in advance either monthly or on a pro rata monthly calculation at intervals during the month" (https://www.nunavutlegislation.ca/en/consolidated-law/income-assistance-regulations-consolidation, s. 12)
+- Quote: "provided in advance for up to two months" and "residing in a remote or inaccessible location for an extended period of time" (same regulations, s. 12)
+- Quote: "report immediately any change in circumstances that would affect the amount of the assistance" (same regulations, s. 10)
+- Quote: "a grant of minimal assistance may be made" (same regulations, s. 11)
+- Quote: "Emergency assistance may be provided" and "unable to sustain himself or herself and his or her dependants" (same regulations, Schedule B, s. 18)
+- Quote: "within seven days after receiving a decision" and "receiving a ruling of the Appeal Committee" (same regulations, ss. 27 and 33)
+- Quote: "may be recovered from the recipient at any time as a debt due to the Government of Nunavut" (https://www.nunavutlegislation.ca/en/consolidated-law/income-assistance-act-consolidation, s. 10)
+- Amendments leave those provisions unchanged: https://www.nunavutlegislation.ca/en/regulation/r-006-2023-income-assistance-regulations-amendment (Schedule A), https://www.nunavutlegislation.ca/en/regulation/r-009-2026-income-assistance-regulations-amendment (s. 20) and https://www.nunavutlegislation.ca/en/statutes/legislation-act-c15 (regulation-making authority).
+
+### Nunavut Senior Citizen Supplementary Benefit (nu-scsb, NU)
+
+Records: nu-senior-supplementary-benefit
+
+- Wait: Not published. "automatically includes the SCSB benefit payment to the monthly Old Age Security cheque" (https://www.gov.nu.ca/en/social-supports/senior-citizen-supplementary-benefit-scsb), so the card sends people to Service Canada.
+- Paid: Each month the person receives GIS or the spouse's allowance. The benefit can stop if that payment or Nunavut residency ends.
+- Taken back: Return overpayments without delay. The program may deduct the debt from future benefits. Court action must start within a year unless there was fraud or deliberate misrepresentation.
+- Disagree: ask the office.
+- Quote: "Payment of a benefit may be made in respect of each month in which the beneficiary receives a supplement or spouse's allowance." (https://www.nunavutlegislation.ca/en/consolidated-law/senior-citizens-benefits-act-consolidation, s. 3)
+- Quote: "on the beneficiary ceasing to comply with paragraph 3(1)(a) or (b)" (same Act, s. 4)
+- Quote: "without delay return that sum of money to the Director" (same Act, s. 5)
+- Quote: "within one year of its receipt" and "wilful misrepresentation or committed fraud" (same Act, s. 5)
+- Quote: "deducted and retained out of any benefit otherwise payable" (same Act, s. 5)
+- Amendments leave those provisions unchanged: https://www.nunavutlegislation.ca/en/media/1589 and https://www.nunavutlegislation.ca/en/statutes/legislation-act-c15.
+
+### Territorial child benefits (nt-child, NT; nu-child, NU)
+
+Records: nt-child-benefit, nu-child-benefit
+
+- Wait: Check the CRA account. If still missing, wait 5 business days then call. Wrong or returned deposits: wait 10 business days. For lost or stolen cheques, call for a replacement form.
+- Phones: CRA benefits 1-800-387-1193. TTY 1-800-665-0354. For hardship or repayment arrangements, call 1-888-863-8662.
+- Paid: Combined with the monthly Canada child benefit. For a Canada child benefit total under $240 for the year, check for one July payment.
+- Taken back: The CRA may keep future benefits or tax refunds until the debt is resolved.
+- Disagree: ask the CRA.
+- Report: Tell the CRA about personal details and custody changes. Each parent reports starting shared custody immediately.
+- Bank or address: Use a CRA account or your bank for online direct deposit. Keep the old account open until the new one receives a deposit. Tell other departments of address changes separately.
+- Quote: "These amounts are combined with the CCB into a single monthly payment." (https://www.canada.ca/en/revenue-agency/services/child-family-benefits/provincial-territorial-programs/northwest-territories.html)
+- Quote: "This amount is combined with the CCB into a single monthly payment." (https://www.canada.ca/en/revenue-agency/services/child-family-benefits/provincial-territorial-programs/nunavut.html)
+- Quote: "wait 5 business days after your expected payment date before you contact us" (https://www.canada.ca/en/revenue-agency/services/child-family-benefits/canada-child-benefit/payment-dates.html)
+- Quote: "Check the status of your payment in your CRA account" and "one lump sum payment with your July payment" (same payment dates page)
+- Quote: "if your total benefit amount for the year is less than $240" (same payment dates page)
+- Quote: "Get the pre-filled form mailed to you" and "1-800-387-1193" (https://www.canada.ca/en/revenue-agency/services/uncashed-cheque.html)
+- Quote: "1-800-665-0354" and "The CRA will not share your change of address" (https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/change-your-address.html)
+- Quote: "may keep all or a portion of future CCB payments, income tax refunds, CGEB payments or CCR until your debt is resolved" (https://www.canada.ca/en/revenue-agency/services/child-family-benefits/balance-owing-benefits-overpayment.html)
+- Quote: "Call 1-888-863-8662 for benefit debt" (same overpayment page)
+- Quote: "Each parent must immediately tell the CRA of their new custody arrangement" (https://www.canada.ca/en/revenue-agency/services/child-family-benefits/canada-child-benefit/get-payments.html)
+- Quote: "of any changes to your personal information or custody arrangements" (same keep getting payments page)
+- Quote: "don't close your old account until your first payment is deposited in your new account" (same keep getting payments page)
+- Quote: "You can not update or start direct deposit by phone." (https://www.canada.ca/en/revenue-agency/services/about-canada-revenue-agency-cra/direct-deposit/individuals.html)
+- Quote: "made to the wrong account or returned to the CRA, and 10 business days have passed since the payment date" (same direct deposit page)
+- Published annual dates: https://www.canada.ca/en/revenue-agency/services/child-family-benefits/benefit-payment-dates.html
+
+### Territorial gaps and blocked sources
+
+- BLOCKED (403): https://yukon.ca/en/legal-and-social-supports/supports-adults-and-seniors/apply-social-assistance
+- BLOCKED (403): https://laws.yukon.ca/cms/images/LEGISLATION/SUBORDINATE/2012/2012-0083/2012-0083_1.pdf
+- BLOCKED (403): https://www.gov.nu.ca/en/social-supports/income-assistance-program
+- Yukon: No usable source for these payment routes. Left out Social Assistance, Supplementary Allowance, Seniors Income Supplement, Pioneer Utility Grant and the rental benefit.
+- Nunavut: Left out the seniors fuel subsidy and renter housing benefit. The housing corporation's homeowner guide is for a different benefit stream.
+- No program-specific emergency provisions were confirmed for the added supplements, heating subsidy, housing benefit or child benefits.
+- No replacement timelines were confirmed for the territorial programs outside the CRA. No reporting rule was confirmed for Canada-NWT Housing Benefit or Nunavut's seniors supplement.
+- The Nunavut Income Assistance appeal entry needs a separate correction to match ss. 27 and 33 of the regulations.
+
 ## Scam advice sources
 
 - "CRA will not send refunds or payments by e-transfer or text message" (https://www.canada.ca/en/revenue-agency/corporate/scams-fraud/recognize-scam.html)
@@ -595,3 +745,12 @@ Sources:
 - The PEI minimum repayment comes from the 2022 handbook, and the page says so.
 - The Nova Scotia and Ontario phone numbers shown were published for applying or intake, and are labelled that way.
 - Child benefit entry covers only the child disability benefit record; there is no separate record for the child benefit, the groceries benefit or Old Age Security.
+
+### Yukon (yt-sa, yt-ysis, yt-pug)
+
+Read in the owner's Chrome on 2027-01-02, because yukon.ca refuses automated visits. No page says how an overpayment is taken back.
+
+- Social assistance: "If you submit your monthly report after the 15th of the month you may receive your cheque late."; "You must apply every month to keep receiving assistance."; "report changes right away"; "867-667-5674" (https://yukon.ca/en/legal-and-social-supports/supports-adults-and-seniors/apply-social-assistance)
+- Seniors Income Supplement: "File your annual taxes to make sure you continue to receive the YSIS."; "To make sure there are no delays in payments of YSIS, OAS or GIS, update your personal information"; "867-667-5674" (https://yukon.ca/en/legal-and-social-supports/supports-adults-and-seniors/apply-low-income-seniors-income-supplement)
+- Pioneer Utility Grant: "If your application package is complete, you can expect your pioneer utility grant within 30 business days."; "867-667-8772"; "between July 1 and December 31, 2026" (https://yukon.ca/en/pioneer-utility-grant)
+- Left out: Canada-Yukon Housing Rental Benefit and the Nunavut fuel subsidy and housing benefit. Their pages say nothing about late or wrong payments beyond a phone number.
