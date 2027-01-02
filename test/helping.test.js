@@ -117,7 +117,7 @@ test("every province or territory and task gives one complete answer", () => {
 
 test("NWT deadlines, signing limits and legal contacts are visible", () => {
   assert.match(visible(helping.resultHtml("NT", "talk")), /up to one year from signing unless they cancel it sooner/);
-  assert.match(visible(helping.resultHtml("NT", "sign")), /In exceptional cases, the officer may let someone else apply for the family/);
+  assert.match(visible(helping.resultHtml("NT", "sign")), /apply only if extraordinary circumstances stop the head of the family from applying/);
   assert.match(visible(helping.resultHtml("NT", "money")), /at least every 12 months/);
   const cards = visible(helping.sectionHtml({ id: "provinces" }, (label, url) => `<a href="${url}">${label}</a>`));
   assert.match(cards, /href="tel:8677679155">867-767-9155<\/a>, extension 49460/);

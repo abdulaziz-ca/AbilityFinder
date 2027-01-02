@@ -610,6 +610,7 @@ function toClientStream(aiStream, guard) {
   let buffer = "";
   let cancelled = false;
   let lengthLimited = false;
+  let completed = false; // the model said it finished, by finish_reason or [DONE]
 
   async function cancelUpstream(reason) {
     try {
@@ -641,12 +642,15 @@ function toClientStream(aiStream, guard) {
             const payload = trimmed.slice(5).trim();
             if (payload === "[DONE]") {
               ended = true;
+              completed = true;
               break;
             }
             let parsed;
             try { parsed = JSON.parse(payload); } catch { continue; }
             if (parsed?.error || parsed?.errors?.length) throw parsed;
-            lengthLimited ||= (parsed?.finish_reason ?? parsed?.choices?.[0]?.finish_reason) === "length";
+            const finish = parsed?.finish_reason ?? parsed?.choices?.[0]?.finish_reason;
+            lengthLimited ||= finish === "length";
+            completed ||= Boolean(finish);
             const t = parsed?.response;
             // Workers AI streams numeric tokens as JSON numbers, including 0.
             if (t !== undefined && t !== null && t !== "") {
@@ -654,6 +658,10 @@ function toClientStream(aiStream, guard) {
               if (safe) send("delta", { text: safe });
             }
           }
+
+          // A stream that closes without saying it finished was cut off. Never
+          // pass half a sentence off as a whole answer.
+          if (ended && !completed) throw new Error("AI stream ended early");
 
           if (ended || lengthLimited) {
             // A token cap is a normal completion. The page keeps and announces

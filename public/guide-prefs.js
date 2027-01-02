@@ -86,7 +86,7 @@ document.addEventListener("DOMContentLoaded", function () {
   });
   window.AbilityFinderDB?.loadState(null).then(state => {
     const ticks = Array.isArray(state?.topicTicks) ? state.topicTicks : [];
-    boxes.forEach(box => { if (!touched.has(box)) box.checked = ticks.includes(box.dataset.docTick); });
+    boxes.forEach(box => { if (!touched.has(box)) box.checked = ticks.includes(box.dataset.docTick) || ticks.includes(box.dataset.docLegacy); });
     refresh();
   }).catch(() => {});
 
@@ -96,7 +96,7 @@ document.addEventListener("DOMContentLoaded", function () {
     if (!boxes.includes(box)) return;
     touched.add(box);
     refresh();
-    const id = box.dataset.docTick;
+    const { docTick: id, docLegacy: legacy } = box.dataset;
     const checked = box.checked;
     writes = writes.then(async () => {
       const stateApi = window.AbilityFinderState;
@@ -114,7 +114,7 @@ document.addEventListener("DOMContentLoaded", function () {
         const state = existing === null ? stateApi.buildPersistedState() : existing;
         if (!state || typeof state !== "object" || Array.isArray(state)) return;
         let ticks = Array.isArray(state.topicTicks) ? state.topicTicks : [];
-        ticks = ticks.filter(tick => tick !== id);
+        ticks = ticks.filter(tick => tick !== id && tick !== legacy);
         if (checked) ticks = [id, ...ticks];
         if (ticks.length) state.topicTicks = ticks.slice(0, stateApi.TOPIC_TICK_LIMIT);
         else delete state.topicTicks;

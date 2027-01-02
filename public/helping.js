@@ -368,7 +368,7 @@
     { code: "NT", name: "Northwest Territories", rows: [
       row("help", "Income Assistance", "ntpol", ["If the person cannot fill in the form, they can ask an adult relative or another responsible adult.", "They can also ask their Client Navigator."]),
       row("talk", "Income Assistance", "ntcons", ["The person can sign Form M to share selected information with a named helper.", "Consent lasts up to one year from signing unless they cancel it sooner."]),
-      row("sign", "Income Assistance", "ntpol ntreg", ["The applicant normally signs the forms.", "In exceptional cases, the officer may let someone else apply for the family.", "This can be an adult relative or a responsible person outside the family."]),
+      row("sign", "Income Assistance", "ntpol ntreg", ["The applicant normally signs the forms.", "The officer may let someone else apply only if extraordinary circumstances stop the head of the family from applying.", "This can be an adult relative or a responsible person outside the family."]),
       row("money", "Income Assistance", "ntreg", ["The program can pay a legally named trustee by cheque.", "The trustee must report spending to the officer at least every 12 months."]),
       row("adult", "Income Assistance", "ntia", ["Applications start at 19."]),
       row("adult", "Income Assistance for Seniors and Persons with Disabilities", "ntdis", ["Applications for people with a permanent or long-term disability start at 19.", "The seniors part starts at 60."]),

@@ -179,6 +179,25 @@ test("unchecking a federal paper clears both its old French and current IDs", as
   await expect(page.locator('[data-doc-total]')).toHaveText('0 sur 4');
 });
 
+test("an old French paper tick shows on the separate guide page and stays off once cleared", async ({ page }) => {
+  await gotoReady(page);
+  await page.evaluate(() => {
+    const b = BENEFITS.find(b => b.id === "oas-gis");
+    topicTicks = [AbilityFinderState.docTickId(b.id, b.fr.detail.documents[0])];
+    notifyStateChange("topicTicks");
+  });
+  const saved = () => page.evaluate(async () => (await new IndexedDBManager().loadState(null))?.topicTicks ?? []);
+  await expect.poll(async () => (await saved()).length).toBe(1);
+  await page.goto('/guides/oas-gis.html');
+  const box = page.locator('[data-guide-papers] [data-doc-tick]').first();
+  await expect(box).toBeChecked();
+  await box.uncheck();
+  await expect.poll(saved).toEqual([]);
+  await page.reload();
+  await expect(page.locator('[data-doc-count]')).toHaveText(/^0 of/);
+  await expect(box).not.toBeChecked();
+});
+
 test("a static guide can save a paper under Show more on a first visit", async ({ page }) => {
   await page.goto('/guides/london-ontario-renovates.html');
   const more = page.locator('.guide-papers .g-show');

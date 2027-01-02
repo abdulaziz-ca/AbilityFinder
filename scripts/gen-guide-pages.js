@@ -463,7 +463,13 @@ function benefitPage(b) {
     : "";
   const papers = detail.documents || [];
   const englishPapers = b.fr ? allBenefits.find(record => record.id === b.id)?.detail?.documents : papers;
-  const marks = papers.map((text, i) => ({ id: docTickId(b.id, englishPapers?.[i] ?? text), checked: false }));
+  const frenchPapers = b.fr?.detail?.documents;
+  const marks = papers.map((text, i) => {
+    const id = docTickId(b.id, englishPapers?.[i] ?? text);
+    // Ticks made before v302 in French used the French text.
+    const old = frenchPapers?.[i] == null ? id : docTickId(b.id, frenchPapers[i]);
+    return { id, legacy: old === id ? "" : old, checked: false };
+  });
   const paperHeading = `papers-${b.id}`;
   const docs = papers.length ? ctx.guidePapers(papers, {
     id: b.id, heading: paperHeading, title: L.need, esc,

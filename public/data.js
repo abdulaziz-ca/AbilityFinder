@@ -3794,8 +3794,9 @@ const BENEFITS = [
         "Your spouse or common-law partner gets the OAS pension and can get the Guaranteed Income Supplement (GIS).",
         "You are a Canadian citizen or legal resident.",
         "You have lived in Canada for at least 10 years since age 18.",
-        "Jan to Mar 2027: your combined annual net income must be under $42,960.",
-        "A sponsorship agreement can block payments."
+        "Jan to Mar 2027: your combined annual net income must be under $42,960 if your partner gets the GIS and a full OAS pension.",
+        "If your partner gets a partial OAS pension, ask Service Canada which limit applies.",
+        "A sponsorship agreement for you or your partner can block payments."
       ],
       "note": {
         "lead": "Other rules to check",
@@ -3812,12 +3813,14 @@ const BENEFITS = [
     },
     "detail": {
       "steps": [
-        "Apply through My Service Canada Account or mail forms ISP3008 and ISP3026."
+        "Apply through My Service Canada Account if you live in Canada and no one else manages your account.",
+        "If you cannot apply online, mail forms ISP3008 and ISP3026."
       ],
       "documents": [
         "Your Social Insurance Number",
         "Your partner’s Social Insurance Number, date of birth and foreign income details",
         "Countries where you lived since age 18",
+        "Date your job or pension income stopped or fell, and the new monthly amount, if this applies",
         "Bank details if you want direct deposit"
       ],
       "time": "About 14 days online or 120 days by mail. It may take longer."
@@ -3836,8 +3839,9 @@ const BENEFITS = [
           "Votre époux ou conjoint de fait reçoit la SV et peut recevoir le SRG.",
           "Vous avez la citoyenneté canadienne ou le statut de résident autorisé.",
           "Vous avez vécu au Canada au moins 10 ans depuis vos 18 ans.",
-          "De janvier à mars 2027 : votre revenu net annuel combiné doit être inférieur à 42 960 $.",
-          "Une entente de parrainage peut bloquer les versements."
+          "De janvier à mars 2027 : revenu net annuel combiné inférieur à 42 960 $ si votre conjoint reçoit le SRG et la pleine pension de la SV.",
+          "Si votre conjoint reçoit une pension partielle de la SV, demandez à Service Canada quelle limite s’applique.",
+          "Une entente de parrainage visant vous ou votre conjoint peut bloquer les versements."
         ],
         "note": {
           "lead": "Autres règles à vérifier",
@@ -3853,12 +3857,14 @@ const BENEFITS = [
       },
       "detail": {
         "steps": [
-          "Utilisez Mon dossier Service Canada ou postez les formulaires ISP3008 et ISP3026."
+          "Utilisez Mon dossier Service Canada si vous vivez au Canada et que personne d’autre ne gère votre compte.",
+          "Si vous ne pouvez pas faire la demande en ligne, postez les formulaires ISP3008 et ISP3026."
         ],
         "documents": [
           "Votre numéro d’assurance sociale",
           "Numéro d’assurance sociale, date de naissance et revenus étrangers de votre conjoint",
           "Pays où vous avez vécu depuis vos 18 ans",
+          "Date où votre revenu d’emploi ou de pension a cessé ou baissé, et le nouveau montant mensuel, le cas échéant",
           "Renseignements bancaires si vous voulez le dépôt direct"
         ],
         "time": "Environ 14 jours en ligne ou 120 jours par la poste. Le délai peut être plus long."
@@ -3880,7 +3886,7 @@ const BENEFITS = [
     "eligibility": {
       "items": [
         "You are 60 to 64.",
-        "Your spouse or common-law partner has died.",
+        "Your spouse or common-law partner has died, and you have not remarried or entered a new common-law relationship.",
         "You live in Canada and are a Canadian citizen or legal resident.",
         "You have lived in Canada for at least 10 years since age 18.",
         "Jan to Mar 2027: your annual net income must be under $31,272.",
@@ -3901,11 +3907,13 @@ const BENEFITS = [
     "detail": {
       "steps": [
         "If your partner died before you turned 60, you can apply 11 months before your 60th birthday.",
-        "Apply through My Service Canada Account or mail forms ISP3008 and ISP3026."
+        "Apply through My Service Canada Account if you live in Canada and no one else manages your account.",
+        "If you cannot apply online, mail forms ISP3008 and ISP3026."
       ],
       "documents": [
         "Your late partner’s Social Insurance Number, date of birth and date of death",
         "Countries where you lived since age 18",
+        "Date your job or pension income stopped or fell, and the new monthly amount, if this applies",
         "Your foreign income details, if any",
         "Bank details if you want direct deposit"
       ],
@@ -3922,7 +3930,7 @@ const BENEFITS = [
       "eligibility": {
         "items": [
           "Vous avez de 60 à 64 ans.",
-          "Votre époux ou conjoint de fait est décédé.",
+          "Votre époux ou conjoint de fait est décédé, et vous n’êtes ni remarié ni dans une nouvelle union de fait.",
           "Vous vivez au Canada et avez la citoyenneté canadienne ou le statut de résident autorisé.",
           "Vous avez vécu au Canada au moins 10 ans depuis vos 18 ans.",
           "De janvier à mars 2027 : votre revenu net annuel doit être inférieur à 31 272 $.",
@@ -3942,12 +3950,14 @@ const BENEFITS = [
       },
       "detail": {
         "steps": [
-          "Si votre conjoint est décédé avant vos 60 ans, faites la demande dès 11 mois avant vos 60 ans.",
-          "Utilisez Mon dossier Service Canada ou postez les formulaires ISP3008 et ISP3026."
+          "Si votre conjoint est décédé avant vos 60 ans, vous pouvez faire la demande 11 mois avant vos 60 ans.",
+          "Utilisez Mon dossier Service Canada si vous vivez au Canada et que personne d’autre ne gère votre compte.",
+          "Si vous ne pouvez pas faire la demande en ligne, postez les formulaires ISP3008 et ISP3026."
         ],
         "documents": [
           "Numéro d’assurance sociale et dates de naissance et de décès de votre conjoint",
           "Pays où vous avez vécu depuis vos 18 ans",
+          "Date où votre revenu d’emploi ou de pension a cessé ou baissé, et le nouveau montant mensuel, le cas échéant",
           "Renseignements sur vos revenus étrangers, le cas échéant",
           "Renseignements bancaires si vous voulez le dépôt direct"
         ],

@@ -125,7 +125,7 @@ test("territory plans show key deadlines and exceptions without opening sources"
   assert.match(leaving, /Report a change of residence or a move for medical care within 60 days/);
   assert.match(leaving, /approved exceptional reasons/);
   assert.match(leaving, /Day-one coverage includes newborns with an insured parent/);
-  assert.match(plan("NU", "YT"), /Apply as soon as you arrive.*3-month wait.*within 120 days.*30 days if you have an air-brake/);
+  assert.match(plan("NU", "YT"), /Apply as soon as you arrive.*first day of the third month after the month you arrive.*within 120 days.*30 days if you have an air-brake/);
   assert.match(plan("YT", "NU"), /stops if you leave Yukon.*medical travel.*up to 6 months.*be at least 18/);
   assert.match(plan("NU", "YT"), /There is no wait for Canadian Armed Forces members and their families/);
 });

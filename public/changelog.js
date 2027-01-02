@@ -1,5 +1,12 @@
 /* Public record of material catalog and guide changes. Keep newest entries first. */
 const DATA_CHANGELOG = [
+  { date: "2027-01-02", text: "A second review of the two federal Allowance guides and the territory pages. We added rules that were missing or too short, such as who can apply online, financial need and when payments can switch. The question box now tells you when an answer was cut off partway.",
+    revision: 42,
+    changes: [
+      { recordId: "oas-allowance", kind: "rule", summary: "Explained when the income limit applies, whose sponsorship counts and who can apply online." },
+      { recordId: "oas-allowance-survivor", kind: "rule", summary: "Added that you must not have remarried or started a new union, and who can apply online." },
+    ],
+  },
   { date: "2027-01-02", text: "January check of amounts and dates. Guides that still described 2026 as the current year now show what changed on January 1. We looked for new 2027 Nova Scotia income assistance rates, and none were posted yet.",
     revision: 41,
     changes: [

@@ -422,8 +422,18 @@ test("a length-limited reply keeps its text and completes even without an upstre
     },
   }));
   assert.equal(await stream.text(), frame("delta", { text: "Partial answer" }) + frame("done", { finish_reason: "length" }));
-  const eof = await ask(worker, async () => aiChunks('data: {"response":"Partial answer"}'));
-  assert.equal(await eof.text(), frame("delta", { text: "Partial answer" }) + frame("done", {}));
+});
+
+test("an answer is complete only when the model says so; a stream that just closes is an error", async () => {
+  const worker = loadWorkerForTest();
+  const read = async (...chunks) => (await ask(worker, async () => aiChunks(...chunks))).text();
+  const cut = await read('data: {"response":"First, do not. Then"}\n\n');
+  assert.ok(cut.endsWith(frame("error", { message: "Something went wrong reaching the assistant. Please try again.", code: "unavailable" })));
+  assert.doesNotMatch(cut, /event: done/);
+  // Either signal is enough, including one in a last line without a newline.
+  for (const end of ["data: [DONE]\n\n", 'data: {"choices":[{"delta":{},"finish_reason":"stop"}]}\n\n', "data: [DONE]"]) {
+    assert.equal(await read('data: {"response":"Whole answer."}\n\n', end), frame("delta", { text: "Whole answer." }) + frame("done", {}), end);
+  }
 });
 
 test("cancelling the client stream cancels a pending upstream read without logging an error", async () => {
