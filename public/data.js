@@ -1342,7 +1342,7 @@ const BENEFIT_VALUES = {
     note: "A community access coordinator and an individual service plan to reduce social isolation" },
   "ab-special-needs-housing": { kind: "services", excludeFromEstimate: true,
     note: "Subsidized housing applied for through a local housing provider" },
-  "calgary-fair-entry": { kind: "discount", note: "from January 1, 2027, transit $6.55–$65.50/mo by income band + lower-cost recreation" },
+  "calgary-fair-entry": { kind: "discount", note: "transit $6.55–$65.50/mo by income band + lower-cost recreation" },
   "edmonton-fare-assistance": { kind: "discount", note: "Reduced-cost monthly Arc card ($35 or $50 depending on household income) + Leisure Access Pass" },
   // Municipal programs researched 2026-07-15 — figures from each city's own page.
   "reddeer-fee-assistance": { kind: "discount", note: "$34/mo transit pass + up to $200/yr recreation" },
@@ -1474,7 +1474,7 @@ const BENEFIT_DATES = {
     { kind: "deadline", date: "2026-12-31", intake: true, label: "Application deadline", text: "The 2026 form was due December 31, 2026." },
   ],
   "nb-low-income-seniors-benefit": [
-    { kind: "deadline", date: "2026-12-31", intake: true, label: "Application deadline", text: "The listed deadline for the 2026 benefit is December 31, 2026." },
+    { kind: "deadline", date: "2026-12-31", intake: true, label: "Application deadline", text: "The deadline for the 2026 benefit was December 31, 2026." },
   ],
   "truro-low-income-tax-exemption": [
     { kind: "deadline", date: "2026-11-30", intake: true, label: "Application deadline", text: "The 2026-27 deadline was November 30, 2026." },
@@ -6756,9 +6756,9 @@ const BENEFITS = [
       "tips": [
         "Describe functional limits and fluctuating or episodic barriers — not only your diagnosis name.",
         "ADAP has work duties: seek and accept reasonable work, do not cut it back, and use an employment support. If supports do not lead to a job, benefits continue.",
-        "Moved from AISH to ADAP? If eligible, you get $200 a month to keep your benefit at the AISH level. This rises to $204 on January 1, 2027, and runs to December 31, 2027.",
+        "Moved from AISH to ADAP? If eligible, you get $204 a month to keep your benefit at the AISH level. It runs to December 31, 2027.",
         "No transition payment goes to people on the modified living allowance, or who lost ADAP eligibility after July 2, 2026 and later got it back.",
-        "If you are single, benefits go down gradually once monthly earnings pass the amount in the earnings table. You may still get some while net job earnings are up to $45,240 a year in 2026, or $45,600 in 2027. If earnings end your payment, health coverage can continue to age 65, with conditions.",
+        "If you are single, benefits go down gradually once monthly earnings pass the amount in the earnings table. You may still get some while net job earnings are up to $45,600 a year in 2027. If earnings end your payment, health coverage can continue to age 65, with conditions.",
         "Use Alberta's AISH/ADAP benefit estimator for a household-specific estimate before relying on any amount.",
         "If you receive ADAP or AISH, report the outcome of your CDB and/or DTC application to Alberta, including the approved CDB amount or a denial. Alberta’s AISH fact sheet says not applying or not reporting costs $200 a month. Ask how this works on ADAP.",
         "Getting help with the online application: phone the Alberta Supports Contact Centre at 1-877-644-9992, or 780-644-9992 in Edmonton.",
@@ -7272,12 +7272,12 @@ const BENEFITS = [
     name: "Calgary Fair Entry — Transit & Recreation",
     level: "Calgary",
     category: "Getting around & recreation",
-    amount: "From January 1, 2027: transit pass $6.55–$65.50 a month by income band, plus lower-cost recreation",
+    amount: "Transit pass $6.55–$65.50 a month by income band, plus lower-cost recreation",
     summary:
       "One application gets you a low-income monthly transit pass and lower-cost City of Calgary pools, fitness and recreation programs.",
     requires: ["calgary", "lowIncome"],
     note:
-      "Apply once through Fair Entry. From January 1, 2027, the monthly pass costs $6.55 (Band A), $45.85 (Band B) or $65.50 (Band C).",
+      "Apply once through Fair Entry. In 2027 the monthly pass costs $6.55 (Band A), $45.85 (Band B) or $65.50 (Band C).",
     applyText: "Apply through Calgary Fair Entry",
     applyUrl: "https://www.calgary.ca/social-services/low-income/fair-entry-subsidy.html",
     source: "https://www.calgary.ca/social-services/low-income/fair-entry-subsidy.html",
@@ -7295,7 +7295,6 @@ const BENEFITS = [
       ],
       tips: [
         "One approval covers transit and recreation. You do not apply separately.",
-        "Until December 31, 2026, the three income bands are $6.30, $44.10 and $63.00 per month.",
       ],
       time: "Usually processed within a couple of weeks.",
       phone: "City of Calgary 311",
@@ -9027,7 +9026,7 @@ const BENEFITS = [
     "name": "B.C. Home Owner Grant — additional grant for people with disabilities",
     "level": "British Columbia",
     "category": "Tax",
-    "amount": "For 2026, up to $845, or up to $1,045 in a northern and rural area",
+    "amount": "Up to $845 (2026 amount)",
     "summary": "A larger property tax grant for B.C. homeowners with a disability, or who live with a relative who has one. It reduces the property tax you owe; it is not a payment.",
     "requires": ["bc", "homeowner", "bcHomeOwnerGrantDisabilityRoute"],
     "eligibility": {
@@ -9039,13 +9038,13 @@ const BENEFITS = [
       ]
     },
     "requiresNote": "You must be the registered owner, a Canadian citizen or permanent resident, live in B.C., and occupy the property as your principal residence. You must also pay at least $100 in property taxes. One of two routes applies. A: the ministry designates you a person with disabilities and you get disability assistance, hardship assistance or a supplement under the Employment and Assistance for Persons with Disabilities Act. B: you, your spouse or a relative living with you has a disability, with qualifying care costs or home changes.",
-    "note": "From January 1, 2027, the regular grant is up to $570 across B.C., with no northern or rural top-up. Check the official page for the 2027 amount for people with disabilities.",
+    "note": "The extra $200 for northern and rural homes ended on January 1, 2027. The page does not show the 2027 amount for people with disabilities yet.",
     "applyText": "Apply for the home owner grant",
     "applyUrl": "https://www2.gov.bc.ca/gov/content/taxes/property-taxes/annual-property-tax/home-owner-grant/person-with-disabilities",
     "source": "https://www2.gov.bc.ca/gov/content/taxes/property-taxes/annual-property-tax/home-owner-grant/person-with-disabilities",
     "detail": {
-      "about": "The home owner grant lowers the property tax on your principal residence. For 2026 the regular grant is up to $570, plus an extra $200 for northern and rural properties; from January 1, 2027 it is up to $570 everywhere. If you are a person with a disability, or you live with a relative who has one, for 2026 the additional grant raises that to up to $845, or up to $1,045 in a northern and rural area. The 2026 grant threshold is an assessed value of $2,075,000, and the grant is reduced by $5 for each $1,000 of assessed value above it. For Option B (the daily-living or structural-modification route), a health professional must certify on Form B (FIN 74) that the person has a severe mental or physical impairment likely to continue for at least two years. If your assessed value is above the threshold, a separate low income grant supplement may apply when adjusted net income is $32,000 or less.",
-      "aboutList": { "lead": "The home owner grant lowers the property tax on your principal residence.", "items": ["For 2026 the regular grant is up to $570, plus an extra $200 for northern and rural properties; from January 1, 2027 it is up to $570 everywhere.", "If you are a person with a disability, or you live with a relative who has one, for 2026 the additional grant raises that to up to $845, or up to $1,045 in a northern and rural area.", "The 2026 grant threshold is an assessed value of $2,075,000, and the grant is reduced by $5 for each $1,000 of assessed value above it.", "Option B is the daily-living or structural-modification route.", "For Option B, Form B (FIN 74) requires health-professional certification of a severe mental or physical impairment likely to continue for at least two years.", "If your assessed value is above the threshold, a separate low income grant supplement may apply when adjusted net income is $32,000 or less."] },
+      "about": "The home owner grant lowers the property tax on your principal residence. The regular grant is up to $570 everywhere in B.C. If you are a person with a disability, or you live with a relative who has one, the additional grant raised that to up to $845 for 2026. The 2026 grant threshold is an assessed value of $2,075,000, and the grant is reduced by $5 for each $1,000 of assessed value above it. For Option B (the daily-living or structural-modification route), a health professional must certify on Form B (FIN 74) that the person has a severe mental or physical impairment likely to continue for at least two years. If your assessed value is above the threshold, a separate low income grant supplement may apply when adjusted net income is $32,000 or less.",
+      "aboutList": { "lead": "The home owner grant lowers the property tax on your principal residence.", "items": ["The regular grant is up to $570 everywhere in B.C.", "If you are a person with a disability, or you live with a relative who has one, the additional grant raised that to up to $845 for 2026.", "The 2026 grant threshold is an assessed value of $2,075,000, and the grant is reduced by $5 for each $1,000 of assessed value above it.", "Option B is the daily-living or structural-modification route.", "For Option B, Form B (FIN 74) requires health-professional certification of a severe mental or physical impairment likely to continue for at least two years.", "If your assessed value is above the threshold, a separate low income grant supplement may apply when adjusted net income is $32,000 or less."] },
       "steps": ["Read the eligibility page for people with disabilities", "If you qualify through disability assistance, no health professional form is needed and you may optionally file Form FIN 81, Home Owner Grant Consent for Release of Information", "If you qualify on the daily-living or structural-modification route, complete Form B (FIN 74) with a health professional before your first application. Keep it with your records and send them only if asked", "Apply for the grant each year, through the province rather than your municipality"],
       "documents": ["Form B (FIN 74), Certificate of Health Professional and Property Owner, for route B, completed once per principal residence", "Optionally Form FIN 81, Home Owner Grant Consent for Release of Information", "Your property tax notice"],
       "tips": ["You must apply every year, the grant is not automatic", "You must still pay at least $100 in property taxes", "Route B care costs: at least $150 a month, or $1,800 a calendar year, paid by you or the person with a disability for daily living help.", "Route B home changes: at least $2,000 spent on qualifying changes, or a home bought with qualifying changes that cost that much.", "Apply by December 31 of the current tax year, even if you have not paid your property taxes.", "If you were eligible last year but missed the grant, you may still apply for it by December 31."],
@@ -17836,7 +17835,7 @@ const BENEFITS = [
     "category": "Income support",
     "amount": "$629 a year (2026 benefit)",
     "summary": "Gives $629 in annual financial support to eligible New Brunswick seniors who get certain federal Old Age Security benefits.",
-    "note": "The $629 is the 2026 amount. The listed deadline for it is December 31, 2026.",
+    "note": "Applications for 2026 closed on December 31, 2026. The 2027 amount and dates are not posted yet. In 2026, applications opened on April 1.",
     "requires": [
       "nb",
       "age18plus",
@@ -17845,34 +17844,34 @@ const BENEFITS = [
     "eligibility": {
       "mode": "all",
       "items": [
-        "You are 60 or older and live in New Brunswick.",
-        "You get the Guaranteed Income Supplement (you must be 65 or older).",
-        "Or you get the Allowance or the Allowance for the Survivor (you must be 60 to 64)."
+        "You lived in New Brunswick on December 31 of the year before the benefit year.",
+        "You got the Guaranteed Income Supplement that year (you must be 65 or older).",
+        "Or you got the Allowance or the Allowance for the Survivor that year (you must be 60 to 64)."
       ],
       "note": "If both spouses get the Guaranteed Income Supplement and live together, only one benefit is paid."
     },
     "applyText": "Apply for the benefit",
-    "applyUrl": "https://www.gnb.ca/en/news/n-b.2026.04.applications-for-2026-low-income-seniors-benefit-now-available.html",
-    "source": "https://www.gnb.ca/en/news/n-b.2026.04.applications-for-2026-low-income-seniors-benefit-now-available.html",
+    "applyUrl": "https://www2.gnb.ca/content/gnb/en/corporate/promo/new-brunswick-low-income-seniors-benefit.html",
+    "source": "https://www2.gnb.ca/content/gnb/en/corporate/promo/new-brunswick-low-income-seniors-benefit.html",
     "detail": {
       "aboutList": {
-        "lead": "What to know about the 2026 benefit:",
+        "lead": "What the 2026 benefit was:",
         "items": [
-          "It pays $629 in annual financial support.",
+          "It paid $629 once for the year.",
           "Spouses who live separately, such as one in a nursing home, can both get it.",
           "Applications can be sent online or on forms from Service New Brunswick."
         ]
       },
       "steps": [
         "Apply online, or get a form at a Service New Brunswick location.",
-        "Apply any time until December 31, 2026 for the 2026 benefit.",
+        "Apply again each year. For 2027, check the page around April 1 or call.",
         "For details, email LISB-PAFR@snb.ca."
       ],
       "documents": [
         "The application form"
       ],
       "tips": [
-        "The page shows 2026 information; ask whether the amount changes for later years.",
+        "Allow up to 4 weeks after you apply. Applying online with direct deposit is faster.",
         "Call the toll-free line if you are unsure whether you qualify."
       ],
       "phone": "1-833-796-0944"
@@ -20460,9 +20459,9 @@ const BENEFITS = [
     "name": "Ajax Snow Removal Program for Seniors and Qualified Residents",
     "level": "Ajax",
     "category": "Daily living supports",
-    "amount": "Paid service: $360.70 or $41.13 with tax; price changes January 1, 2027",
+    "amount": "Paid service. 2026 price: $360.70 or $41.13 with tax",
     "summary": "Town snow removal for Ajax homes where the person is over 65 or cannot clear snow because of a physical disability. You pay a fee.",
-    "note": "No closing date or new price is listed for 2026-27. Price changes January 1, 2027, with no refunds after that date. No rental tenants. You must accept a liability waiver. No freezing rain service, sanding or salting.",
+    "note": "The price changed on January 1, 2027. The form does not show the new one, so call 905-683-2951 first. No refunds after January 1, 2027. No closing date is listed for 2026-27. No rental tenants. You must accept a liability waiver. No freezing rain service, sanding or salting.",
     "requires": [
       "on",
       "ajax",
@@ -20483,8 +20482,8 @@ const BENEFITS = [
       "aboutList": {
         "lead": "Choose a service level:",
         "items": [
-          "$360.70: driveway, windrow, city sidewalk and path to one door.",
-          "$41.13: windrow and city sidewalk only.",
+          "$360.70 in 2026: driveway, windrow, city sidewalk and path to one door.",
+          "$41.13 in 2026: windrow and city sidewalk only.",
           "Service starts after more than 5 cm of snow, 24 hours after it stops."
         ]
       },
@@ -22807,9 +22806,9 @@ const BENEFITS = [
     "level": "Saint-Jean-sur-Richelieu",
     "lang": "fr",
     "category": "Transit",
-    "amount": "Passage : 5,25 $ en 2026, 5,50 $ dès le 1er janvier 2027",
+    "amount": "Passage : 5,50 $ (2027)",
     "summary": "La Ville offre le transport adapté aux personnes ayant une déficience significative et persistante et des limitations de mobilité. Il faut être admis.",
-    "note": "Mensuel à Saint-Jean : 80,50 $ (réduit 44,00 $) en 2026; 83,00 $ (réduit 45,25 $) en 2027. Réduit : étudiants à temps plein et 60 ans et plus. Des pénalités s’appliquent aux voyages manqués.",
+    "note": "Mensuel à Saint-Jean : 83,00 $ (réduit 45,25 $) en 2027. Réduit : étudiants à temps plein et 60 ans et plus. Des pénalités s’appliquent aux voyages manqués.",
     "requires": [
       "qc",
       "saintJeanSurRichelieu",
@@ -23876,7 +23875,7 @@ const BENEFITS = [
     "category": "Income support",
     "amount": "Monthly rate for basic needs, from $410 to $1,497",
     "summary": "Money each month for food, clothing, shelter and other basic needs if you cannot support yourself or your family. Special needs may also be covered.",
-    "note": "Rates depend on household size and living situation. Single renters or owners with a disability, a limiting chronic condition, age 55 or older, age 16 to 18, or fleeing abuse get a higher rate.",
+    "note": "Rates usually go up each January. The page showed no 2027 rates on January 2, 2027. Rates depend on household size and living situation. Single renters or owners with a disability, a limiting chronic condition, age 55 or older, age 16 to 18, or fleeing abuse get a higher rate.",
     "requires": [
       "ns",
       "nsIncomeAssistanceRoute"
@@ -42156,7 +42155,7 @@ const BENEFIT_VERIFIED = {
   "nb-portable-rent-supplement": "2026-10", // new 2026-10-17 from the official page (research/2026-10-prov-sweep/snapshots)
   "nb-health-services-equipment": "2026-10", // new 2026-10-17 from the official page (research/2026-10-prov-sweep/snapshots)
   "nb-child-tax-benefit": "2026-10", // new 2026-10-17 from the official page (research/2026-10-prov-sweep/snapshots)
-  "nb-low-income-seniors-benefit": "2026-10", // new 2026-10-17 from the official page (research/2026-10-prov-sweep/snapshots)
+  "nb-low-income-seniors-benefit": "2027-01", // re-read 2027-01-02 (research/2027-01-rechecks)
   "nb-extra-mural": "2026-10", // new 2026-10-17 from the official page (research/2026-10-prov-sweep/snapshots)
   "nb-long-term-care-home-support": "2026-10", // new 2026-10-17 from the official page (research/2026-10-prov-sweep/snapshots)
   "nb-preschool-autism": "2026-10", // new 2026-10-17 from the official page (research/2026-10-prov-sweep/snapshots)
@@ -42425,7 +42424,7 @@ const BENEFIT_VERIFIED = {
   "calgary-fair-entry": "2026-10", // re-verified 2026-10-19 (full audit round 2; official secondary pages, research/2026-10-full-audit/rv)
   "strathcona-subsidy": "2026-10", // re-verified 2026-10-19 (full audit round 2; official secondary pages, research/2026-10-full-audit/rv)
   "bc-csg-services-equipment": "2026-10", // re-verified 2026-10-19 (full audit round 2; official secondary pages, research/2026-10-full-audit/rv)
-  "bc-additional-home-owner-grant": "2026-10", // re-verified 2026-10-19 (full audit round 2; official secondary pages, research/2026-10-full-audit/rv)
+  "bc-additional-home-owner-grant": "2027-01", // re-read 2027-01-02 (research/2027-01-rechecks)
   "kamloops-arch": "2026-10", // re-verified 2026-10-19 (full audit round 2; official secondary pages, research/2026-10-full-audit/rv)
   "ottawa-community-pass": "2026-10", // re-verified 2026-10-19 (full audit round 2; official secondary pages, research/2026-10-full-audit/rv)
   "bc-clbc": "2026-10", // re-verified 2026-10-19 (full audit round 2; official secondary pages, research/2026-10-full-audit/rv)

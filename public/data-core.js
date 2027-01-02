@@ -1344,7 +1344,7 @@ const BENEFIT_VALUES = {
     note: "A community access coordinator and an individual service plan to reduce social isolation" },
   "ab-special-needs-housing": { kind: "services", excludeFromEstimate: true,
     note: "Subsidized housing applied for through a local housing provider" },
-  "calgary-fair-entry": { kind: "discount", note: "from January 1, 2027, transit $6.55–$65.50/mo by income band + lower-cost recreation" },
+  "calgary-fair-entry": { kind: "discount", note: "transit $6.55–$65.50/mo by income band + lower-cost recreation" },
   "edmonton-fare-assistance": { kind: "discount", note: "Reduced-cost monthly Arc card ($35 or $50 depending on household income) + Leisure Access Pass" },
   // Municipal programs researched 2026-07-15 — figures from each city's own page.
   "reddeer-fee-assistance": { kind: "discount", note: "$34/mo transit pass + up to $200/yr recreation" },
@@ -1476,7 +1476,7 @@ const BENEFIT_DATES = {
     { kind: "deadline", date: "2026-12-31", intake: true, label: "Application deadline", text: "The 2026 form was due December 31, 2026." },
   ],
   "nb-low-income-seniors-benefit": [
-    { kind: "deadline", date: "2026-12-31", intake: true, label: "Application deadline", text: "The listed deadline for the 2026 benefit is December 31, 2026." },
+    { kind: "deadline", date: "2026-12-31", intake: true, label: "Application deadline", text: "The deadline for the 2026 benefit was December 31, 2026." },
   ],
   "truro-low-income-tax-exemption": [
     { kind: "deadline", date: "2026-11-30", intake: true, label: "Application deadline", text: "The 2026-27 deadline was November 30, 2026." },
@@ -4280,7 +4280,7 @@ const BENEFIT_VERIFIED = {
   "nb-portable-rent-supplement": "2026-10", // new 2026-10-17 from the official page (research/2026-10-prov-sweep/snapshots)
   "nb-health-services-equipment": "2026-10", // new 2026-10-17 from the official page (research/2026-10-prov-sweep/snapshots)
   "nb-child-tax-benefit": "2026-10", // new 2026-10-17 from the official page (research/2026-10-prov-sweep/snapshots)
-  "nb-low-income-seniors-benefit": "2026-10", // new 2026-10-17 from the official page (research/2026-10-prov-sweep/snapshots)
+  "nb-low-income-seniors-benefit": "2027-01", // re-read 2027-01-02 (research/2027-01-rechecks)
   "nb-extra-mural": "2026-10", // new 2026-10-17 from the official page (research/2026-10-prov-sweep/snapshots)
   "nb-long-term-care-home-support": "2026-10", // new 2026-10-17 from the official page (research/2026-10-prov-sweep/snapshots)
   "nb-preschool-autism": "2026-10", // new 2026-10-17 from the official page (research/2026-10-prov-sweep/snapshots)
@@ -4549,7 +4549,7 @@ const BENEFIT_VERIFIED = {
   "calgary-fair-entry": "2026-10", // re-verified 2026-10-19 (full audit round 2; official secondary pages, research/2026-10-full-audit/rv)
   "strathcona-subsidy": "2026-10", // re-verified 2026-10-19 (full audit round 2; official secondary pages, research/2026-10-full-audit/rv)
   "bc-csg-services-equipment": "2026-10", // re-verified 2026-10-19 (full audit round 2; official secondary pages, research/2026-10-full-audit/rv)
-  "bc-additional-home-owner-grant": "2026-10", // re-verified 2026-10-19 (full audit round 2; official secondary pages, research/2026-10-full-audit/rv)
+  "bc-additional-home-owner-grant": "2027-01", // re-read 2027-01-02 (research/2027-01-rechecks)
   "kamloops-arch": "2026-10", // re-verified 2026-10-19 (full audit round 2; official secondary pages, research/2026-10-full-audit/rv)
   "ottawa-community-pass": "2026-10", // re-verified 2026-10-19 (full audit round 2; official secondary pages, research/2026-10-full-audit/rv)
   "bc-clbc": "2026-10", // re-verified 2026-10-19 (full audit round 2; official secondary pages, research/2026-10-full-audit/rv)

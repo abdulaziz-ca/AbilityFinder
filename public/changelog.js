@@ -1,5 +1,16 @@
 /* Public record of material catalog and guide changes. Keep newest entries first. */
 const DATA_CHANGELOG = [
+  { date: "2027-01-02", text: "January check of amounts and dates. Guides that still described 2026 as the current year now show what changed on January 1. We looked for new 2027 Nova Scotia income assistance rates, and none were posted yet.",
+    revision: 41,
+    changes: [
+      { recordId: "nb-low-income-seniors-benefit", kind: "rule", summary: "Last year's applications are closed. Added the residence date and when you must have had the federal benefit." },
+      { recordId: "bc-additional-home-owner-grant", kind: "amount", summary: "The extra amount for northern and rural homes has ended." },
+      { recordId: "calgary-fair-entry", kind: "amount", summary: "Now shows only this year's transit pass prices." },
+      { recordId: "saint-jean-sur-richelieu-transport-adapte", kind: "amount", summary: "Now shows only this year's fares." },
+      { recordId: "adap", kind: "amount", summary: "Now shows only this year's transition amount and earnings limit." },
+      { recordId: "ajax-snow-removal-program", kind: "amount", summary: "The price changed in January. Call for the new one." },
+    ],
+  },
   { date: "2027-01-02", text: "Two new guides for people aged 60 to 64: the Allowance, and the Allowance for the Survivor. The pages on late payments, moving and applying for someone else now cover Yukon, the Northwest Territories and Nunavut. Papers you tick now stay ticked when you change language. If an assistant answer is cut off, the part you have stays on screen with a warning.",
     revision: 40,
     changes: [

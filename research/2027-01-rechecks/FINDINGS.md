@@ -36,3 +36,15 @@ the amounts on the pages, so they are recorded as 2027.
 - January 2 to 8: Nova Scotia rates, Leduc, Sylvan Lake, Yorkton fares, Ajax price, Torbay, CBRM.
 - Late January to February: CRA filing dates, NETFILE, SimpleFile, Bill C-43 when the House returns, DABC clinic.
 - February: remove the Alberta January payment note.
+
+## Second look, 2027-01-02
+
+- Nova Scotia Income Assistance: page still shows $738, $655, $1,022 and $410. No 2027 release found. Look again the week of January 4.
+- Leduc: still "will reopen in January 2027". Sylvan Lake: still closed for 2026; Link Card limits unchanged.
+- Yorkton: on-demand service starts January 4. The transit page still lists 2026 fees.
+- Ajax snow: the form still shows only the 2026 prices. Torbay and CBRM: still the 2026 limits.
+- B.C. home owner grant: the $200 northern and rural amount ended January 1, 2027 (page updated 2026-09-22). The page for people with disabilities gives no 2027 amount.
+- New Brunswick Low-Income Seniors' Benefit: 2026 closed December 31. It needs residence on December 31 of the prior year and a federal benefit during that year. 2026 applications opened April 1. Look again April 1, 2027.
+- Nova Scotia Seniors Care Grant: applications are closed.
+- Bill C-43: still in House committee.
+- sdhhs.com: still does not load.

@@ -1671,7 +1671,7 @@ export const LINKS = [
     "kind": "apply"
   },
   {
-    "url": "https://www.gnb.ca/en/news/n-b.2026.04.applications-for-2026-low-income-seniors-benefit-now-available.html",
+    "url": "https://www2.gnb.ca/content/gnb/en/corporate/promo/new-brunswick-low-income-seniors-benefit.html",
     "label": "Low-Income Seniors' Benefit — apply",
     "kind": "apply"
   },

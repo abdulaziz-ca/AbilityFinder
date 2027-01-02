@@ -797,7 +797,7 @@
       {
         id: "moved", heading: "Were you moved from AISH to ADAP?", kind: "list",
         items: [
-          "A transition benefit may be paid: $200 a month from August to December 2026, then $204 from January 1 to December 31, 2027.",
+          "A transition benefit may be paid: $204 a month until December 31, 2027.",
           "It is not paid on the modified living allowance.",
           "It is not paid if you lost ADAP eligibility after July 2, 2026 and later got it back.",
           "You can apply for AISH with a shorter form. A medical report is still needed.",

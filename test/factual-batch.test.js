@@ -365,16 +365,17 @@ function joinedBenefitText(benefit) {
   ].filter(Boolean).join("\n");
 }
 
-test("DATA-07: Calgary shows the current 2026 transit bands", () => {
+test("DATA-07: Calgary shows the current 2027 transit bands", () => {
   const benefit = benefitById("calgary-fair-entry");
   assert.ok(benefit, "calgary-fair-entry record was found");
   const value = BENEFIT_VALUES["calgary-fair-entry"];
   assert.ok(value, "calgary-fair-entry BENEFIT_VALUES entry was found");
 
   const text = [joinedBenefitText(benefit), value.note].filter(Boolean).join("\n");
-  assert.match(text, /6\.30/);
-  assert.match(text, /44\.10/);
-  assert.match(text, /63/);
+  assert.match(text, /\$6\.55 \(Band A\)/);
+  assert.match(text, /\$45\.85 \(Band B\)/);
+  assert.match(text, /\$65\.50 \(Band C\)/);
+  assert.doesNotMatch(text, /6\.30|44\.10|63\.00/);
   assert.doesNotMatch(text, /5\.90/);
   assert.doesNotMatch(text, /\$59\b/);
   assert.doesNotMatch(text, /600\+/);

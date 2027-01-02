@@ -76,16 +76,16 @@ test('French scope follows both province flags and French results match the Engl
 test('changelog is newest-first, has no future dates, and October review count matches the data', () => {
   const ctx = context();
   vm.runInContext(fs.readFileSync('public/changelog.js', 'utf8') + '\nglobalThis.entries = DATA_CHANGELOG;', ctx);
-  for (let i = 0; i <= 1; i++) assert.equal(ctx.entries[i].date, '2027-01-02');
-  for (let i = 2; i <= 8; i++) assert.equal(ctx.entries[i].date, '2027-01-01');
-  for (let i = 9; i <= 14; i++) assert.equal(ctx.entries[i].date, '2026-12-31');
-  for (let i = 15; i <= 18; i++) assert.equal(ctx.entries[i].date, '2026-12-30');
-  for (let i = 19; i <= 28; i++) assert.equal(ctx.entries[i].date, '2026-12-29');
-  for (let i = 29; i <= 43; i++) assert.equal(ctx.entries[i].date, '2026-12-28');
-  assert.equal(ctx.entries[44].date, '2026-10-22');
+  for (let i = 0; i <= 2; i++) assert.equal(ctx.entries[i].date, '2027-01-02');
+  for (let i = 3; i <= 9; i++) assert.equal(ctx.entries[i].date, '2027-01-01');
+  for (let i = 10; i <= 15; i++) assert.equal(ctx.entries[i].date, '2026-12-31');
+  for (let i = 16; i <= 19; i++) assert.equal(ctx.entries[i].date, '2026-12-30');
+  for (let i = 20; i <= 29; i++) assert.equal(ctx.entries[i].date, '2026-12-29');
+  for (let i = 30; i <= 44; i++) assert.equal(ctx.entries[i].date, '2026-12-28');
+  assert.equal(ctx.entries[45].date, '2026-10-22');
   // New-page notes have no record revision.
-  assert.deepEqual(Array.from(ctx.entries.slice(0, 41), e => e.revision), [
-    40, undefined, undefined, undefined, undefined, undefined, 39, 38, 37, 36, undefined, undefined, 35, 34, 33, 32, 31, 30, 29, 28, undefined, 27, 26, undefined, undefined, 25, 24, 23, undefined, 22, 21, 20, 19, undefined, undefined, undefined, 18, undefined, 17, undefined, 16,
+  assert.deepEqual(Array.from(ctx.entries.slice(0, 42), e => e.revision), [
+    41, 40, undefined, undefined, undefined, undefined, undefined, 39, 38, 37, 36, undefined, undefined, 35, 34, 33, 32, 31, 30, 29, 28, undefined, 27, 26, undefined, undefined, 25, 24, 23, undefined, 22, 21, 20, 19, undefined, undefined, undefined, 18, undefined, 17, undefined, 16,
   ]);
   for (let i = 0; i < ctx.entries.length; i++) {
     assert.ok(ctx.entries[i].date <= '2027-01-02');

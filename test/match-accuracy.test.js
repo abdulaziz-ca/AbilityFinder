@@ -153,7 +153,9 @@ test("10 to 12: passed deadlines show a status from the record's own dates", () 
   }
   assert.equal(status("sydney-cbrm-low-income-tax-exemption", "2026-12-31"), null, "open on its last day");
   const nb = byId("nb-low-income-seniors-benefit");
-  for (const text of [nb.note, nb.detail.steps.join(" ")]) assert.match(text, /December 31, 2026/);
+  assert.match(nb.note, /Applications for 2026 closed on December 31, 2026/);
+  assert.match(nb.detail.steps.join(" "), /Apply again each year/);
+  assert.match(nb.eligibility.items.join(" "), /lived in New Brunswick on December 31 of the year before/);
   assert.equal(status("sylvan-lake-you-can-play-too", "2026-12-31").state, "paused");
   // Late requests are still taken, so these are never hidden as closed.
   for (const id of ["oshawa-snow-clearing-assistance", "pickering-snow-clearing-program"]) assert.equal(status(id, "2026-12-31").state, "info", id);

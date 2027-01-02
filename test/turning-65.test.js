@@ -93,16 +93,11 @@ test("federal exceptions are visible beside the rules", () => {
 
 test("provincial exceptions and application deadlines are visible in their rows", () => {
   const line = (id, index) => byId[id].rows[index].lines.join(" ");
-  const deadline = /The listed deadline is December 31, 2026\./;
-  const next = /After that date, ask when the next applications open/;
-  for (const id of ["nb", "ns"]) {
-    assert.match(line(id, 3), deadline);
-    assert.match(line(id, 3), next);
-    assert.doesNotMatch(line(id, 3), /deadline was/i);
-  }
+  for (const id of ["nb", "ns"]) assert.match(line(id, 3), /closed on December 31, 2026/);
+  assert.match(line("nb", 3), /You must apply each year.*2027 dates are not posted yet/);
+  assert.match(line("ns", 3), /Ask when the next ones open/);
   assert.match(line("nb", 3), /both spouses get GIS and live together, only one benefit is paid/);
   assert.match(line("ns", 3), /Only one person per household can apply/);
-  assert.match(line("ns", 3), /Apply online by 4 pm that day or have your mailed application postmarked by that date/);
   assert.match(line("pe", 1), /enrolled automatically at 65 if you live in PEI and have a valid PEI Health Card/);
   assert.match(line("on", 2), /cannot have other dental benefits, including ODSP dental coverage\. The Canadian Dental Care Plan is the exception/);
   assert.ok(byId.on.sources.some(source => source.url === "https://www.ontario.ca/page/dental-care-seniors"));
