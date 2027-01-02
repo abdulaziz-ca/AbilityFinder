@@ -15,7 +15,7 @@ test("DATA-15: each organization card shows its own verified date", async ({ pag
   // app.js is a classic script; wait until it has actually executed before
   // touching its globals, so a slow or restarting dev server surfaces as a
   // clear wait rather than a confusing ReferenceError.
-  await page.waitForFunction(() => typeof window.renderOrganizations === "function");
+  await page.waitForFunction(() => history.state !== null && typeof window.renderOrganizations === "function");
   await renderOrganizationsView(page);
 
   const cards = page.locator("#app article.org-card");
@@ -38,7 +38,7 @@ test("the label is derived from the record, not hardcoded", async ({ page }) => 
   // app.js is a classic script; wait until it has actually executed before
   // touching its globals, so a slow or restarting dev server surfaces as a
   // clear wait rather than a confusing ReferenceError.
-  await page.waitForFunction(() => typeof window.orgVerifiedLabel === "function");
+  await page.waitForFunction(() => history.state !== null && typeof window.orgVerifiedLabel === "function");
 
   const labels = await page.evaluate(() => [
     window.orgVerifiedLabel({ verified: "2026-07-21" }),
@@ -54,7 +54,7 @@ test("missing or malformed dates omit the line instead of inventing one", async 
   // app.js is a classic script; wait until it has actually executed before
   // touching its globals, so a slow or restarting dev server surfaces as a
   // clear wait rather than a confusing ReferenceError.
-  await page.waitForFunction(() => typeof window.orgVerifiedLabel === "function");
+  await page.waitForFunction(() => history.state !== null && typeof window.orgVerifiedLabel === "function");
 
   const labels = await page.evaluate(() => [
     window.orgVerifiedLabel({}),
@@ -75,7 +75,7 @@ test("no page errors and the view renders", async ({ page }) => {
   // app.js is a classic script; wait until it has actually executed before
   // touching its globals, so a slow or restarting dev server surfaces as a
   // clear wait rather than a confusing ReferenceError.
-  await page.waitForFunction(() => typeof window.renderOrganizations === "function");
+  await page.waitForFunction(() => history.state !== null && typeof window.renderOrganizations === "function");
   await renderOrganizationsView(page);
 
   const cardCount = await page.locator("#app article.org-card").count();

@@ -5,7 +5,7 @@ async function catalogEntry(page, id) {
   // app.js is a classic script; wait until it has actually executed before
   // touching its globals, so a slow or restarting dev server surfaces as a
   // clear wait rather than a confusing ReferenceError.
-  await page.waitForFunction(() => typeof window.valueParts === "function");
+  await page.waitForFunction(() => history.state !== null && typeof window.valueParts === "function");
   // The engine probes below need every province, not only the federal set loaded at boot.
   await page.evaluate(() => typeof ensurePacks === "function" ? ensurePacks(COVERED_PROVINCES) : null);
   return page.evaluate((benefitId) => {

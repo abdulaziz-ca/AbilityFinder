@@ -20,7 +20,7 @@ test('REL-05 "error-card recovery works under a self-only script CSP"', async ({
   // app.js is a classic script; wait until it has actually executed before
   // touching its globals, so a slow or restarting dev server surfaces as a
   // clear wait rather than a confusing ReferenceError.
-  await page.waitForFunction(() => typeof window.renderSafely === "function");
+  await page.waitForFunction(() => history.state !== null && typeof window.renderSafely === "function");
   const errorHtml = await page.evaluate(() => {
     const html = window.renderSafely(() => {
       throw new Error("injected");
@@ -45,7 +45,7 @@ test('SEC-05 "postal text cannot inject markup into the input attribute"', async
   // app.js is a classic script; wait until it has actually executed before
   // touching its globals, so a slow or restarting dev server surfaces as a
   // clear wait rather than a confusing ReferenceError.
-  await page.waitForFunction(() => typeof window.attrEscape === "function");
+  await page.waitForFunction(() => history.state !== null && typeof window.attrEscape === "function");
 
   const escaped = await page.evaluate(() => {
     const values = [
@@ -98,7 +98,7 @@ test('AQ-03 "British Columbia browse filter survives a reload"', async ({ page }
   // app.js is a classic script; wait until it has actually executed before
   // touching its globals, so a slow or restarting dev server surfaces as a
   // clear wait rather than a confusing ReferenceError.
-  await page.waitForFunction(() => typeof window.AbilityFinderState === "object");
+  await page.waitForFunction(() => history.state !== null && typeof window.AbilityFinderState === "object");
   const restored = await page.evaluate(() => {
     const validSelections = {
       browseLevels: ["all", "Federal", "Alberta", "British Columbia", "local"],
@@ -126,7 +126,7 @@ test('AQ-04 "a cross-jurisdiction province/city pair does not survive a restore"
   // app.js is a classic script; wait until it has actually executed before
   // touching its globals, so a slow or restarting dev server surfaces as a
   // clear wait rather than a confusing ReferenceError.
-  await page.waitForFunction(() => typeof window.AbilityFinderState === "object");
+  await page.waitForFunction(() => history.state !== null && typeof window.AbilityFinderState === "object");
   const cities = await page.evaluate(() => {
     const validSelections = {
       provinces: ["AB", "BC", "other"],
