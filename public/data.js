@@ -57,6 +57,10 @@ const ALBERTA_CITIES = [
   "Anzac",
   "Janvier",
   "Parkland County",
+  "Lethbridge County",
+  "Nisku",
+  "Ardrossan",
+  "Strathcona County (rural)",
   "Other / my town isn't listed",
 ];
 
@@ -75,6 +79,11 @@ const BC_CITIES = [
   "Oak Bay",
   "Sooke",
   "Whistler",
+  "Central Saanich",
+  "Highlands",
+  "Metchosin",
+  "Sidney",
+  "View Royal",
   "Other / my town isn't listed",
 ];
 
@@ -157,6 +166,14 @@ const ON_CITIES = [
   "Southgate",
   "Wasaga Beach",
   "West Grey",
+  "Angus",
+  "Coldwater",
+  "Elmvale",
+  "Lindsay",
+  "Midhurst",
+  "Oro Station",
+  "Stayner",
+  "Waubaushene",
   "Other / my town isn't listed",
 ];
 /* Every province in COVERED_PROVINCES gets a key here, even when its list is still
@@ -223,6 +240,13 @@ const NS_CITIES = [
   "Kentville", "Lunenburg", "New Glasgow", "Sydney", "Truro", "Wolfville",
   "Yarmouth",
   "Shelburne (Municipality)",
+  "Bedford",
+  "Cole Harbour",
+  "Eastern Passage",
+  "Hammonds Plains",
+  "Lower Sackville",
+  "Musquodoboit Harbour",
+  "Sheet Harbour",
   "Other / my town isn't listed",
 ];
 /* Prince Edward Island municipalities offered in the questionnaire. */
@@ -454,6 +478,73 @@ const QC_CITIES = [
   "Val-Morin",
   "Vallée-Jonction",
   "Wentworth",
+  "Ange-Gardien",
+  "Barkmere",
+  "Berthier-sur-Mer",
+  "Cap-Saint-Ignace",
+  "Caplan",
+  "Château-Richer",
+  "Chute-aux-Outardes",
+  "Coin-du-Banc",
+  "Escuminac",
+  "Estérel",
+  "Hatley",
+  "Hope",
+  "Hope Town",
+  "Ivry-sur-le-Lac",
+  "L'Ange-Gardien (Côte-de-Beaupré)",
+  "L'Ascension",
+  "La Macaza",
+  "La Martre",
+  "La Minerve",
+  "Lac-des-Seize-Îles",
+  "Lac-Frontière",
+  "Lac-Supérieur",
+  "Lac-Tremblant-Nord",
+  "Lantier",
+  "Maria",
+  "Marsoui",
+  "Matapédia",
+  "Mont-Saint-Pierre",
+  "Montcalm",
+  "New Carlisle",
+  "New Richmond",
+  "Notre-Dame-du-Rosaire",
+  "Nouvelle",
+  "Paspébiac",
+  "Pointe-à-la-Croix",
+  "Pointe-aux-Outardes",
+  "Pointe-Lebel",
+  "Ragueneau",
+  "Rivière-à-Claude",
+  "Saint-Antoine-de-l'Isle-aux-Grues",
+  "Saint-Fabien-de-Panet",
+  "Saint-Ferréol-les-Neiges",
+  "Saint-François-de-l'Île-d'Orléans",
+  "Saint-François-de-la-Rivière-du-Sud",
+  "Saint-Georges-de-Malbaie",
+  "Saint-Godefroi",
+  "Saint-Jean-de-l'Île-d'Orléans",
+  "Saint-Joachim",
+  "Saint-Laurent-de-l'Île-d'Orléans",
+  "Saint-Maxime-du-Mont-Louis",
+  "Saint-Paul-de-Montminy",
+  "Saint-Pierre-de-l'Île-d'Orléans",
+  "Saint-Pierre-de-la-Rivière-du-Sud",
+  "Saint-Tite-des-Caps",
+  "Sainte-Anne-de-Beaupré",
+  "Sainte-Anne-des-Lacs",
+  "Sainte-Apolline-de-Patton",
+  "Sainte-Brigide-d'Iberville",
+  "Sainte-Euphémie-sur-Rivière-du-Sud",
+  "Sainte-Famille-de-l'Île-d'Orléans",
+  "Sainte-Lucie-des-Laurentides",
+  "Sainte-Madeleine-de-la-Rivière-Madeleine",
+  "Sainte-Marguerite-du-Lac-Masson",
+  "Sainte-Pétronille",
+  "Shigawake",
+  "Val-des-Lacs",
+  "Wentworth-Nord",
   "Other / my town isn't listed",
 ];
 const YT_CITIES = [
@@ -519,36 +610,36 @@ const EMPLOYMENT = {
    official source). These are ESTIMATES — actual amounts depend on the person.
    ========================================================================== */
 const BENEFIT_VALUES = {
-  "melfort-special-needs-transit": { kind: "access", note: "Door-to-door rides, $6 one way or $9 return in the city" },
+  "melfort-special-needs-transit": { kind: "access", note: "Local fares per person: $6 one way or $9 return" },
   "nipawin-paratransit": { kind: "access", note: "Door-to-door rides in an accessible van" },
-  "whistler-play-credit": { kind: "access", note: "A yearly credit of about $155 to $163 for recreation" },
+  "whistler-play-credit": { kind: "access", note: "A yearly credit of $155 or $163 a person (the two official pages differ)" },
   "hay-river-disability-tax-relief": { kind: "access", note: "A possible 50% cut in your property taxes" },
   "kawartha-lakes-limo": { kind: "access", note: "Shared door-to-door rides in Lindsay" },
   "cobourg-wheels": { kind: "access", note: "Pre-booked shared rides inside Cobourg" },
   "port-hope-rolls": { kind: "access", note: "Accessible bus rides at the regular transit fare" },
   "owen-sound-mobility-bus": { kind: "access", note: "Door-to-door rides on an accessible bus" },
-  "collingwood-transit-plus": { kind: "access", note: "Door-to-door accessible rides in three towns" },
+  "collingwood-transit-plus": { kind: "access", note: "Door-to-door rides in Collingwood, Wasaga Beach and parts of Clearview" },
   "kenora-handitransit": { kind: "access", note: "Door-to-door rides on a bus with a lift" },
   "bracebridge-mobility": { kind: "access", note: "Shared door-to-door rides in the town's urban area" },
   "dryden-mylift": { kind: "access", note: "Accessible bus rides in Dryden, booked by phone" },
   "meaford-moves-plus": { kind: "access", note: "Door-to-door rides, $2 in town or $8 to nearby towns" },
-  "dysart-dymo-bus": { kind: "access", note: "Door-to-door rides, from $9 one way in the village" },
-  "saugeen-mobility-transit": { kind: "access", note: "Booked accessible rides in 11 Grey and Bruce towns" },
+  "dysart-dymo-bus": { kind: "access", note: "$9 one way in Area 1; $7 for Wednesday grocery trips" },
+  "saugeen-mobility-transit": { kind: "access", note: "Accessible rides in 11 member municipalities and some destinations outside them" },
   "simcoe-linx-plus": { kind: "access", note: "Door-to-door rides between Simcoe County towns" },
-  "prince-edward-county-specialized-transit": { kind: "access", note: "On-demand rides from $5, plus lower bus fares" },
+  "prince-edward-county-specialized-transit": { kind: "access", note: "Scheduled specialized rides from $5, plus lower regular bus fares" },
   "norfolk-support-person": { kind: "access", note: "Your support person rides free on Ride Norfolk" },
   "shelburne-low-income-tax-exemption": { kind: "access", note: "Up to $150, $300 or $600 off your property tax" },
   "regim-transport-adapte": { kind: "access", note: "Du transport adapté sur demande d’admission" },
   "brome-missisquoi-transport-adapte": { kind: "access", note: "Trajets de porte à porte, 5 $ par trajet simple" },
-  "nouvelle-beauce-transport-adapte": { kind: "access", note: "Trajets de porte à porte, de 5 $ à 15 $" },
-  "montmagny-transport-adapte": { kind: "access", note: "Trajets de porte à porte sur réservation" },
+  "nouvelle-beauce-transport-adapte": { kind: "access", note: "Tarifs ordinaires de 5 $ à 15 $ par trajet" },
+  "montmagny-transport-adapte": { kind: "access", note: "Trajets à 6 $ au tarif courant ou à 4 $ au tarif réduit" },
   "lac-saint-jean-est-transport-adapte": { kind: "access", note: "Trajets de porte à porte, 3 $ à l’aller et 3 $ au retour" },
-  "montcalm-transport-adapte": { kind: "access", note: "Trajets de porte à porte, dès 4 $ dans la MRC" },
-  "argenteuil-transport-adapte": { kind: "access", note: "Trajets de porte à porte tous les jours de l’année" },
+  "montcalm-transport-adapte": { kind: "access", note: "De 4,25 $ à 6,50 $ le passage simple dans la MRC" },
+  "argenteuil-transport-adapte": { kind: "access", note: "De 4,50 $ à 5,50 $ selon la zone" },
   "bellechasse-transport-adapte": { kind: "access", note: "Trajets de porte à porte, 7 $ dans Bellechasse ou 10 $ vers Lévis" },
   "amos-transport-adapte": { kind: "access", note: "Trajets en autobus adapté, 4 $ dans la première zone" },
   "matawinie-transport-adapte": { kind: "access", note: "Transport adapté dans 15 municipalités" },
-  "charlevoix-transport-adapte": { kind: "access", note: "Trajets de porte accessible à porte accessible" },
+  "charlevoix-transport-adapte": { kind: "access", note: "7 $ par trajet simple" },
   "laurentides-tacl-transport-adapte": { kind: "access", note: "Trajets de porte à porte, dès 6,50 $ dans une zone" },
   "plumobile-transport-adapte": { kind: "access", note: "Transport adapté sur réservation" },
   "calgary-transit-access": { kind: "access", note: "Shared door-to-door rides" },
@@ -622,36 +713,36 @@ const BENEFIT_VALUES = {
   "waterloo-townships-kiwanis-transit": { kind: "access", note: "Specialized rides in Wellesley, Wilmot and Woolwich" },
   "aurora-recreation-one-to-one-support": { kind: "access", note: "Free one-to-one staff support during a registered seasonal program" },
   "north-dumfries-mobilityplus": { kind: "access", note: "Door-to-door rides in North Dumfries and Cambridge" },
-  "quebec-stac": { kind: "access", note: "Trajets de porte à porte sur réservation, à 2,05 $ le passage ou 51 $ par mois." },
-  "quebec-rtc-accompagnateur": { kind: "access", note: "Trajet gratuit pour la personne qui vous aide dans l’autobus du RTC." },
-  "rimouski-transport-adapte": { kind: "access", note: "Trajets de porte à porte sur réservation, à 4 $ le passage au tarif courant." },
-  "shawinigan-transport-adapte": { kind: "access", note: "Trajets partagés de porte à porte sur réservation." },
-  "victoriaville-service-tac": { kind: "access", note: "Trajets de porte à porte entre des lieux déterminés." },
-  "rouyn-noranda-transport-adapte": { kind: "access", note: "Trajets gratuits sur réservation en minibus adapté." },
-  "rouyn-noranda-acces-loisirs": { kind: "access", note: "Places gratuites dans des activités de loisir." },
-  "joliette-transport-adapte": { kind: "access", note: "Trajets de porte à porte en minibus ou en taxi." },
-  "sept-iles-transport-adapte": { kind: "access", note: "Trajets payants de porte à porte sur réservation." },
-  "valleyfield-camp-integration": { kind: "access", note: "Aide pour prendre part aux activités du camp de jour." },
-  "valleyfield-transport-adapte": { kind: "access", note: "Aller simple au tarif courant : 4,60 $ dans votre ville ou 8,25 $ dans la zone B." },
-  "saint-hyacinthe-transport-adapte": { kind: "access", note: "Trajets de porte à porte en autobus, minibus ou taxi." },
-  "magog-transport-adapte": { kind: "access", note: "Trajets de porte à porte à 5 $ dans la MRC, ou 45 $ pour 10 trajets." },
-  "thetford-mines-transport-adapte": { kind: "access", note: "Trajets de transport adapté à Thetford Mines." },
-  "saint-georges-camp-integration": { kind: "access", note: "Soutien d’un animateur pour participer aux activités du camp de jour." },
-  "blainville-loisirs-entree-accompagnateur": { kind: "access", note: "Entrée gratuite pour la personne qui accompagne un titulaire de la CAL." },
-  "mirabel-loisirs-entree-accompagnateur": { kind: "access", note: "Entrée gratuite pour la personne qui vous accompagne aux activités de la Ville." },
-  "chateauguay-camp-integration": { kind: "access", note: "Soutien d’un animateur pour participer aux activités du camp de jour." },
-  "chambly-camp-accompagnement": { kind: "access", note: "Soutien pour participer au camp de jour et à la Semaine des voyageurs." },
-  "bridgewater-low-income-tax-exemption": { kind: "access", note: "Up to half your property tax bill, with an income-based cap of $100 to $800." },
-  "halifax-property-tax-exemption-deferral": { kind: "access", note: "A property tax rebate and an option to delay paying the rest of the bill." },
-  "halifax-snow-removal": { kind: "access", note: "The program pays for snow clearing on steps, walkways and ramps." },
-  "halifax-recreation-inclusion-support": { kind: "access", note: "Adapted equipment, changes to activities or one-to-one recreation support." },
-  "halifax-recreation-asl": { kind: "access", note: "Request an American Sign Language interpreter for a municipal program." },
-  "cornwall-pei-everybody-plays": { kind: "access", note: "Help with registration, equipment and program costs for children and youth." },
-  "st-johns-adaptive-equipment": { kind: "access", note: "Free loans of adaptive recreation gear, when gear is available." },
-  "st-johns-seniors-tax-reduction": { kind: "access", note: "A reduction in city property tax. The city page does not list the amount." },
-  "cbs-accessible-transit": { kind: "access", note: "Free door-to-door rides within town limits, with one companion at no extra cost." },
-  "mount-pearl-pearl-recreation-aid": { kind: "access", note: "Help paying for one city recreation activity per person per season." },
-  "st-johns-recreation-support": { kind: "access", note: "Adaptations, staff help or one-to-one support in city recreation programs." },
+  "quebec-stac": { kind: "access", note: "Tarif ÉquiMobilité : 2,05 $ le passage ou 51 $ par mois" },
+  "quebec-rtc-accompagnateur": { kind: "access", note: "Trajet gratuit pour la personne qui vous aide dans l’autobus du RTC" },
+  "rimouski-transport-adapte": { kind: "access", note: "4 $ au tarif courant, en monnaie exacte au comptant" },
+  "shawinigan-transport-adapte": { kind: "access", note: "Trajets partagés de porte à porte sur réservation" },
+  "victoriaville-service-tac": { kind: "access", note: "Trajets de porte à porte entre des lieux déterminés" },
+  "rouyn-noranda-transport-adapte": { kind: "access", note: "Trajets gratuits sur réservation en minibus adapté" },
+  "rouyn-noranda-acces-loisirs": { kind: "access", note: "Places gratuites dans des activités de loisir" },
+  "joliette-transport-adapte": { kind: "access", note: "De 3,50 $ à 6 $ dans la MRC selon le trajet" },
+  "sept-iles-transport-adapte": { kind: "access", note: "Trajets payants de porte à porte sur réservation" },
+  "valleyfield-camp-integration": { kind: "access", note: "Aide pour prendre part aux activités du camp de jour" },
+  "valleyfield-transport-adapte": { kind: "access", note: "Aller simple local : 4,60 $ dans la même ville ou 8,25 $ en zone B" },
+  "saint-hyacinthe-transport-adapte": { kind: "access", note: "Trajets de porte à porte en autobus, minibus ou taxi" },
+  "magog-transport-adapte": { kind: "access", note: "Trajets de porte à porte à 5 $ dans la MRC, ou 45 $ pour 10 trajets" },
+  "thetford-mines-transport-adapte": { kind: "access", note: "4,75 $ par trajet à Thetford Mines" },
+  "saint-georges-camp-integration": { kind: "access", note: "Soutien d’un animateur pour participer aux activités du camp de jour" },
+  "blainville-loisirs-entree-accompagnateur": { kind: "access", note: "Entrée gratuite pour la personne qui accompagne un titulaire de la CAL" },
+  "mirabel-loisirs-entree-accompagnateur": { kind: "access", note: "Entrée gratuite pour la personne qui vous accompagne aux activités de la Ville" },
+  "chateauguay-camp-integration": { kind: "access", note: "Soutien d’un animateur pour participer aux activités du camp de jour" },
+  "chambly-camp-accompagnement": { kind: "access", note: "Soutien pour participer au camp de jour et à la Semaine des voyageurs" },
+  "bridgewater-low-income-tax-exemption": { kind: "access", note: "Up to half your property tax bill, with an income-based cap of $100 to $800" },
+  "halifax-property-tax-exemption-deferral": { kind: "access", note: "A property tax rebate and an option to delay paying the rest of the bill" },
+  "halifax-snow-removal": { kind: "access", note: "The program pays for snow clearing on steps, walkways and ramps" },
+  "halifax-recreation-inclusion-support": { kind: "access", note: "Adapted equipment, changes to activities or one-to-one recreation support" },
+  "halifax-recreation-asl": { kind: "access", note: "Request an American Sign Language interpreter for a municipal program" },
+  "cornwall-pei-everybody-plays": { kind: "access", note: "Help with registration, equipment and program costs for children and youth" },
+  "st-johns-adaptive-equipment": { kind: "access", note: "Free loans of adaptive recreation gear, when gear is available" },
+  "st-johns-seniors-tax-reduction": { kind: "access", note: "30% off city property tax in 2027, if you get GIS" },
+  "cbs-accessible-transit": { kind: "access", note: "Free door-to-door rides within town limits, with one companion at no extra cost" },
+  "mount-pearl-pearl-recreation-aid": { kind: "access", note: "Help paying for one city recreation activity per person per season" },
+  "st-johns-recreation-support": { kind: "access", note: "Adaptations, staff help or one-to-one support in city recreation programs" },
   "whitehorse-handy-bus": { kind: "access", note: "$3.50 a ride, $14 for 10 tickets, $39 a month" },
   "whitehorse-games-centre-disability": { kind: "access", note: "$4.63 a visit or $309.52 a year, before GST" },
   "whitehorse-accessible-parking": { kind: "access", note: "Permit to use accessible parking spots; $35 fee" },
@@ -662,19 +753,19 @@ const BENEFIT_VALUES = {
   "iqaluit-attendant-free": { kind: "access", note: "Free entry for an attendant at public skating and the indoor skate park" },
   "iqaluit-accessible-addition-fees": { kind: "access", note: "50% off City application fees for a ramp or other accessible addition" },
   "iqaluit-fee-reduction": { kind: "access", note: "A lower City fee or charge; a committee decides" },
-  "leduc-lats": { kind: "access", note: "$2 a ride" },
+  "leduc-lats": { kind: "access", note: "$2 one way" },
   "leduc-cnib-free-transit": { kind: "access", note: "Free rides on Leduc Transit buses" },
   "coaldale-handi-ride": { kind: "access", note: "$5 one way in Coaldale; 5 round trips for $25" },
   "coaldale-fee-assistance": { kind: "access", note: "50% off memberships at the Shift Community Recreation Centre" },
   "coaldale-snow-angels": { kind: "access", note: "Free snow shovelling by volunteers, if one is available" },
   "kelowna-access-pass": { kind: "access", note: "$136.94 to $175.54 a year, or $81.00 to $106.92 for six months" },
-  "ottawa-tax-deferral": { kind: "access", note: "Put off all or part of your property tax; it is a loan at 5% interest" },
-  "london-income-transit-pass": { kind: "access", note: "$72 a month instead of $112" },
+  "ottawa-tax-deferral": { kind: "access", note: "Put off all or part of your property tax; it is a loan at 5% interest a year" },
+  "london-income-transit-pass": { kind: "access", note: "$72 a month for a bus pass" },
   "london-play-your-way": { kind: "access", note: "50% or 100% of recreation fees, up to $300 a person a year" },
   "vaughan-recassist": { kind: "access", note: "Lowers the cost of recreation programs and swim lessons" },
   "vaughan-support-person": { kind: "access", note: "A caregiver can join your program free" },
-  "hvgb-low-income-tax-relief": { kind: "access", note: "25% to 100% off your property tax, based on income" },
-  "labrador-city-tax-rebate": { kind: "access", note: "50% or 90% back on your property tax, based on income" },
+  "hvgb-low-income-tax-relief": { kind: "access", note: "25% to 100% off your property tax balance, based on income" },
+  "labrador-city-tax-rebate": { kind: "access", note: "50% or 90% back on property tax you have paid in full" },
   "baie-comeau-transport-adapte": { kind: "access", note: "Transport adapté ; les tarifs sont dans le dépliant de la Ville" },
   "laval-tarification-loisir": { kind: "access", note: "50 % de réduction sur les frais d’inscription, à chaque session" },
   "laval-subvention-65": { kind: "access", note: "150 $ ou 300 $ par logement, par an" },
@@ -1565,33 +1656,33 @@ const BENEFIT_META = {
   "whistler-play-credit": { difficulty: 1, effort: "Short form or call", wait: "Not published" },
   "hay-river-disability-tax-relief": { difficulty: 1, effort: "Short form or call", wait: "Not published" },
   "kawartha-lakes-limo": { difficulty: 2, effort: "Short form or call", wait: "Not published" },
-  "cobourg-wheels": { difficulty: 2, effort: "Short form or call", wait: "Not published" },
+  "cobourg-wheels": { difficulty: 2, effort: "Short form or call", wait: "Within 14 business days of submitting the application" },
   "port-hope-rolls": { difficulty: 2, effort: "Short form or call", wait: "Not published" },
-  "owen-sound-mobility-bus": { difficulty: 2, effort: "Short form or call", wait: "Not published" },
-  "collingwood-transit-plus": { difficulty: 2, effort: "Short form or call", wait: "Call if you hear nothing in 14 days" },
+  "owen-sound-mobility-bus": { difficulty: 2, effort: "Short form or call", wait: "Call if there is no reply after 14 days" },
+  "collingwood-transit-plus": { difficulty: 2, effort: "Short form or call", wait: "Within 14 calendar days of a complete form" },
   "kenora-handitransit": { difficulty: 1, effort: "Short form or call", wait: "Not published" },
-  "bracebridge-mobility": { difficulty: 1, effort: "Short form or call", wait: "Not published" },
+  "bracebridge-mobility": { difficulty: 1, effort: "Short form or call", wait: "Within 14 calendar days of a complete form" },
   "dryden-mylift": { difficulty: 1, effort: "Short form or call", wait: "Not published" },
-  "meaford-moves-plus": { difficulty: 1, effort: "Short form or call", wait: "Not published" },
+  "meaford-moves-plus": { difficulty: 1, effort: "Short form or call", wait: "Within 14 calendar days of a complete form" },
   "dysart-dymo-bus": { difficulty: 2, effort: "Short form or call", wait: "Within 14 days of a complete form" },
   "saugeen-mobility-transit": { difficulty: 2, effort: "Short form or call", wait: "Not published" },
   "simcoe-linx-plus": { difficulty: 2, effort: "Short form or call", wait: "Within 7 days of a complete form" },
   "prince-edward-county-specialized-transit": { difficulty: 1, effort: "Short form or call", wait: "Not published" },
   "norfolk-support-person": { difficulty: 1, effort: "Short form or call", wait: "Not published" },
   "shelburne-low-income-tax-exemption": { difficulty: 1, effort: "Short form or call", wait: "Not published" },
-  "regim-transport-adapte": { difficulty: 1, effort: "Formulaire court ou appel", wait: "Non précisé" },
-  "brome-missisquoi-transport-adapte": { difficulty: 1, effort: "Formulaire court ou appel", wait: "45 jours ouvrables" },
-  "nouvelle-beauce-transport-adapte": { difficulty: 1, effort: "Formulaire court ou appel", wait: "Non précisé" },
-  "montmagny-transport-adapte": { difficulty: 1, effort: "Formulaire court ou appel", wait: "Non précisé" },
-  "lac-saint-jean-est-transport-adapte": { difficulty: 1, effort: "Formulaire court ou appel", wait: "Non précisé" },
-  "montcalm-transport-adapte": { difficulty: 1, effort: "Formulaire court ou appel", wait: "Non précisé" },
-  "argenteuil-transport-adapte": { difficulty: 1, effort: "Formulaire court ou appel", wait: "Réponse dans les 45 jours" },
-  "bellechasse-transport-adapte": { difficulty: 1, effort: "Formulaire court ou appel", wait: "Non précisé" },
-  "amos-transport-adapte": { difficulty: 1, effort: "Formulaire court ou appel", wait: "Non précisé" },
-  "matawinie-transport-adapte": { difficulty: 1, effort: "Formulaire court ou appel", wait: "Réponse dans les 45 jours ouvrables" },
-  "charlevoix-transport-adapte": { difficulty: 1, effort: "Formulaire court ou appel", wait: "Non précisé" },
-  "laurentides-tacl-transport-adapte": { difficulty: 1, effort: "Formulaire court ou appel", wait: "Non précisé" },
-  "plumobile-transport-adapte": { difficulty: 1, effort: "Formulaire court ou appel", wait: "Jusqu’à 45 jours ouvrables" },
+  "regim-transport-adapte": { difficulty: 1, effort: "Formulaire court ou appel", wait: "Dans les 45 jours suivant la réception de la demande complète" },
+  "brome-missisquoi-transport-adapte": { difficulty: 1, effort: "Formulaire court ou appel", wait: "30 jours selon la politique ou 45 jours ouvrables selon la page du service; à confirmer" },
+  "nouvelle-beauce-transport-adapte": { difficulty: 1, effort: "Formulaire court ou appel", wait: "45 jours après un formulaire complet (règle du Québec)" },
+  "montmagny-transport-adapte": { difficulty: 1, effort: "Formulaire court ou appel", wait: "45 jours après un formulaire complet (règle du Québec)" },
+  "lac-saint-jean-est-transport-adapte": { difficulty: 1, effort: "Formulaire court ou appel", wait: "45 jours après un formulaire complet (règle du Québec)" },
+  "montcalm-transport-adapte": { difficulty: 1, effort: "Formulaire court ou appel", wait: "45 jours après un formulaire complet (règle du Québec)" },
+  "argenteuil-transport-adapte": { difficulty: 1, effort: "Formulaire court ou appel", wait: "Réponse écrite dans les 45 jours suivant la réception du formulaire complet" },
+  "bellechasse-transport-adapte": { difficulty: 1, effort: "Formulaire court ou appel", wait: "45 jours après un formulaire complet (règle du Québec)" },
+  "amos-transport-adapte": { difficulty: 1, effort: "Formulaire court ou appel", wait: "45 jours après un formulaire complet (règle du Québec)" },
+  "matawinie-transport-adapte": { difficulty: 1, effort: "Formulaire court ou appel", wait: "Réponse dans les 45 jours ouvrables suivant une demande complète" },
+  "charlevoix-transport-adapte": { difficulty: 1, effort: "Formulaire court ou appel", wait: "Dans les 45 jours ouvrables après réception (délai de l’opérateur)" },
+  "laurentides-tacl-transport-adapte": { difficulty: 1, effort: "Formulaire court ou appel", wait: "45 jours après un formulaire complet (règle du Québec)" },
+  "plumobile-transport-adapte": { difficulty: 1, effort: "Formulaire court ou appel", wait: "Traitement en 45 jours ouvrables au plus pour un dossier complet (délai de l’opérateur)" },
   "calgary-transit-access": { difficulty: 1, effort: "Form and papers", wait: "Not published" },
   "edmonton-dats": { difficulty: 2, effort: "Short form or call", wait: "Not published" },
   "edmonton-dats-companion": { difficulty: 1, effort: "Short form or call", wait: "Not published" },
@@ -1663,30 +1754,30 @@ const BENEFIT_META = {
   "waterloo-townships-kiwanis-transit": { difficulty: 1, effort: "Short form or call", wait: "Not published" },
   "aurora-recreation-one-to-one-support": { difficulty: 1, effort: "Form and papers", wait: "Not published" },
   "north-dumfries-mobilityplus": { difficulty: 1, effort: "Short form or call", wait: "Not published" },
-  "quebec-stac": { difficulty: 1, effort: "Formulaire et documents", wait: "Réponse dans les 45 jours" },
+  "quebec-stac": { difficulty: 1, effort: "Formulaire et documents", wait: "Réponse écrite dans les 45 jours suivant la réception du formulaire" },
   "quebec-rtc-accompagnateur": { difficulty: 1, effort: "Formulaire court ou appel", wait: "Non précisé" },
-  "rimouski-transport-adapte": { difficulty: 1, effort: "Formulaire et documents", wait: "Non précisé" },
+  "rimouski-transport-adapte": { difficulty: 1, effort: "Formulaire et documents", wait: "45 jours après un formulaire complet (règle du Québec)" },
   "shawinigan-transport-adapte": { difficulty: 1, effort: "Formulaire et documents", wait: "Réponse dans les 45 jours" },
-  "victoriaville-service-tac": { difficulty: 1, effort: "Formulaire court ou appel", wait: "Non précisé" },
-  "rouyn-noranda-transport-adapte": { difficulty: 1, effort: "Formulaire court ou appel", wait: "Non précisé" },
+  "victoriaville-service-tac": { difficulty: 1, effort: "Formulaire court ou appel", wait: "45 jours après un formulaire complet (règle du Québec)" },
+  "rouyn-noranda-transport-adapte": { difficulty: 1, effort: "Formulaire court ou appel", wait: "45 jours après un formulaire complet (règle du Québec)" },
   "rouyn-noranda-acces-loisirs": { difficulty: 1, effort: "Formulaire court ou appel", wait: "Non précisé" },
-  "joliette-transport-adapte": { difficulty: 1, effort: "Formulaire court ou appel", wait: "Réponse dans les 45 jours ouvrables" },
-  "sept-iles-transport-adapte": { difficulty: 1, effort: "Formulaire court ou appel", wait: "Non précisé" },
-  "valleyfield-camp-integration": { difficulty: 1, effort: "Formulaire et documents", wait: "Non précisé" },
-  "valleyfield-transport-adapte": { difficulty: 1, effort: "Formulaire court ou appel", wait: "Non précisé" },
-  "saint-hyacinthe-transport-adapte": { difficulty: 1, effort: "Formulaire court ou appel", wait: "Non précisé" },
-  "magog-transport-adapte": { difficulty: 1, effort: "Formulaire court ou appel", wait: "Réponse dans les 45 jours" },
-  "thetford-mines-transport-adapte": { difficulty: 1, effort: "Formulaire court ou appel", wait: "Non précisé" },
+  "joliette-transport-adapte": { difficulty: 1, effort: "Formulaire court ou appel", wait: "MRC : 45 jours ouvrables après réception du dossier complet" },
+  "sept-iles-transport-adapte": { difficulty: 1, effort: "Formulaire court ou appel", wait: "45 jours après un formulaire complet (règle du Québec)" },
+  "valleyfield-camp-integration": { difficulty: 1, effort: "Formulaire et documents", wait: "Courriel d’acceptation avant le 1er avril 2027" },
+  "valleyfield-transport-adapte": { difficulty: 1, effort: "Formulaire court ou appel", wait: "Traitement STSV : au plus 24 heures ouvrables" },
+  "saint-hyacinthe-transport-adapte": { difficulty: 1, effort: "Formulaire court ou appel", wait: "45 jours après un formulaire complet (règle du Québec)" },
+  "magog-transport-adapte": { difficulty: 1, effort: "Formulaire court ou appel", wait: "Réponse écrite dans les 45 jours après réception du formulaire complet" },
+  "thetford-mines-transport-adapte": { difficulty: 1, effort: "Formulaire court ou appel", wait: "45 jours après un formulaire complet (règle du Québec)" },
   "saint-georges-camp-integration": { difficulty: 1, effort: "Formulaire court ou appel", wait: "Non précisé" },
-  "blainville-loisirs-entree-accompagnateur": { difficulty: 1, effort: "Formulaire court ou appel", wait: "Non précisé" },
-  "mirabel-loisirs-entree-accompagnateur": { difficulty: 1, effort: "Formulaire court ou appel", wait: "Non précisé" },
+  "blainville-loisirs-entree-accompagnateur": { difficulty: 1, effort: "Formulaire court ou appel", wait: "4 à 6 semaines pour obtenir la carte" },
+  "mirabel-loisirs-entree-accompagnateur": { difficulty: 1, effort: "Formulaire court ou appel", wait: "4 à 6 semaines pour obtenir la carte" },
   "chateauguay-camp-integration": { difficulty: 1, effort: "Formulaire et documents", wait: "Non précisé" },
-  "chambly-camp-accompagnement": { difficulty: 1, effort: "Formulaire et documents", wait: "Non précisé" },
+  "chambly-camp-accompagnement": { difficulty: 1, effort: "Formulaire et documents", wait: "Offre la semaine du 26 avril ou du 3 mai 2027" },
   "bridgewater-low-income-tax-exemption": { difficulty: 1, effort: "Short form or call", wait: "Not published" },
   "halifax-property-tax-exemption-deferral": { difficulty: 1, effort: "Form and papers", wait: "Not published" },
-  "halifax-snow-removal": { difficulty: 1, effort: "Short form or call", wait: "Not published" },
+  "halifax-snow-removal": { difficulty: 1, effort: "Short form or call", wait: "Early Nov. 2026 if accepted; allow 2 weeks if filed after Nov. 1" },
   "halifax-recreation-inclusion-support": { difficulty: 1, effort: "Form and papers", wait: "Not published" },
-  "halifax-recreation-asl": { difficulty: 1, effort: "Short form or call", wait: "Not published" },
+  "halifax-recreation-asl": { difficulty: 1, effort: "Short form", wait: "Not published" },
   "cornwall-pei-everybody-plays": { difficulty: 1, effort: "Short form or call", wait: "Not published" },
   "st-johns-adaptive-equipment": { difficulty: 1, effort: "Short form or call", wait: "Not published" },
   "st-johns-seniors-tax-reduction": { difficulty: 1, effort: "Short form or call", wait: "Not published" },
@@ -1716,12 +1807,12 @@ const BENEFIT_META = {
   "vaughan-support-person": { difficulty: 1, effort: "Short form or call", wait: "Not published" },
   "hvgb-low-income-tax-relief": { difficulty: 1, effort: "Short form or call", wait: "Not published" },
   "labrador-city-tax-rebate": { difficulty: 1, effort: "Short form or call", wait: "Not published" },
-  "baie-comeau-transport-adapte": { difficulty: 2, effort: "Formulaire court ou appel", wait: "Réponse dans les 45 jours" },
+  "baie-comeau-transport-adapte": { difficulty: 2, effort: "Formulaire court ou appel", wait: "Dans les 45 jours suivant la réception du dossier complet" },
   "laval-tarification-loisir": { difficulty: 1, effort: "Formulaire et documents", wait: "Non précisé" },
   "laval-subvention-65": { difficulty: 1, effort: "Formulaire court ou appel", wait: "Non précisé" },
   "longueuil-secours-adapte": { difficulty: 1, effort: "Formulaire court ou appel", wait: "Non précisé" },
   "brossard-camp-accompagnement": { difficulty: 1, effort: "Formulaire court ou appel", wait: "Non précisé" },
-  "anjou-accompagnement-loisir": { difficulty: 1, effort: "Formulaire court ou appel", wait: "Non précisé" },
+  "anjou-accompagnement-loisir": { difficulty: 1, effort: "Formulaire court ou appel", wait: "Aucun délai publié pour la relâche 2027" },
   "yt-social-assistance": { difficulty: 3, effort: "Application and review of your needs", wait: "Not published" },
   "yt-supplementary-allowance": { difficulty: 2, effort: "Talk to your case manager", wait: "Not published" },
   "yt-seniors-income-supplement": { difficulty: 1, effort: "No separate form if you get the federal supplement", wait: "Not published" },
@@ -36812,9 +36903,9 @@ const BENEFITS = [
     "level": "Ville de Québec",
     "lang": "fr",
     "category": "Transit",
-    "amount": "Trajets de porte à porte sur réservation, à 2,05 $ le passage ou 51 $ par mois.",
+    "amount": "Tarif ÉquiMobilité : 2,05 $ le passage ou 51 $ par mois",
     "summary": "Le STAC offre des déplacements aux personnes dont le handicap limite beaucoup la mobilité.",
-    "note": "Le comité a 45 jours pour traiter la demande. Une difficulté à communiquer ne suffit pas seule. La carte OPUS-STAC est gratuite et valide 7 ans.",
+    "note": "Une difficulté à communiquer ne suffit pas seule. La carte OPUS-STAC est gratuite et valide 7 ans.",
     "requires": [
       "qc",
       "quebecStacArea",
@@ -36835,25 +36926,26 @@ const BENEFITS = [
       "aboutList": {
         "lead": "Le STAC examine chaque demande.",
         "items": [
-          "Le comité d’admission se réunit une fois par mois.",
-          "Les personnes admises reçoivent une carte et un numéro d’utilisateur."
+          "Les dates ne suivent pas toujours le rythme annoncé : vérifiez le calendrier sur la page d’admission.",
+          "Le dossier complet doit arriver cinq jours ouvrables avant la réunion.",
+          "Les personnes admises reçoivent une carte et un numéro d’utilisateur.",
+          "La carte OPUS-STAC est nécessaire pour le laissez-passer ÉquiMobilité, mais pas pour les billets en carton."
         ]
       },
       "steps": [
         "Imprimez le formulaire ou demandez-le au STAC.",
         "Faites remplir la partie 2 par un professionnel de la santé ou de l’école qui connaît votre diagnostic.",
-        "Postez le formulaire signé avec une photo récente et une preuve d’âge.",
-        "Après admission, réservez un déplacement."
+        "Postez le formulaire signé avec les pièces demandées.",
+        "Après l’admission, réservez normalement avant 18 h la veille du trajet."
       ],
       "documents": [
-        "Formulaire de demande d’admission signé",
-        "Photo récente de format passeport",
-        "Preuve d’âge"
+        "Joignez une photo récente de format passeport et une preuve d’âge"
       ],
       "tips": [
-        "Si vous habitez hors du territoire, demandez au STAC d’ouvrir un dossier de visiteur."
+        "Ouvrez un dossier de visiteur avant de voyager.",
+        "Sans admission à un service québécois ou si vous venez de l’extérieur du Québec, il faut utiliser un fauteuil roulant."
       ],
-      "phone": "418 687-2641, option 2"
+      "phone": "418 687-2641, option 2 pour l’admission, option 0 pour réserver"
     }
   },
   {
@@ -36862,7 +36954,7 @@ const BENEFITS = [
     "level": "Ville de Québec",
     "lang": "fr",
     "category": "Transit",
-    "amount": "Trajet gratuit pour la personne qui vous aide dans l’autobus du RTC.",
+    "amount": "Trajet gratuit pour la personne qui vous aide dans l’autobus du RTC",
     "summary": "Le laissez-passer est pour les personnes qui ont besoin d’aide pour prendre l’autobus.",
     "note": "Vous payez votre trajet. Le laissez-passer est valide 3 ans et ne se prête pas. Montrez-le au chauffeur à chaque montée.",
     "requires": [
@@ -36907,9 +36999,9 @@ const BENEFITS = [
     "level": "Rimouski",
     "lang": "fr",
     "category": "Transit",
-    "amount": "Trajets de porte à porte sur réservation, à 4 $ le passage au tarif courant.",
+    "amount": "4 $ au tarif courant, en monnaie exacte au comptant",
     "summary": "Le chauffeur aide à monter et à descendre. Un comité local examine les demandes.",
-    "note": "Le tarif réduit vise les 65 ans et plus et les étudiants. Les enfants de 0 à 12 ans voyagent sans frais avec une personne de 16 ans ou plus, dans les limites fixées par la Société.",
+    "note": "Les enfants de 0 à 12 ans voyagent sans frais avec une personne de 16 ans ou plus. La gratuité est limitée à trois enfants de 6 à 12 ans par accompagnateur.",
     "requires": [
       "qc",
       "rimouski",
@@ -36931,18 +37023,22 @@ const BENEFITS = [
         "lead": "La Société des transports de Rimouski offre ce service.",
         "items": [
           "Le service est offert tous les jours.",
-          "Le chauffeur peut aider à monter et à descendre."
+          "Pour le tarif réduit à partir de 65 ans, présentez une pièce d’identité.",
+          "Pour le tarif réduit étudiant, montrez en montant une carte d’un établissement reconnu.",
+          "Le bureau de réservation est ouvert en semaine de 8 h à 17 h, sauf les jours fériés.",
+          "Réservez avant 16 h le vendredi pour la fin de semaine, ou le jour ouvrable avant un congé férié.",
+          "Annulez au moins 30 minutes avant le trajet pour éviter une pénalité."
         ]
       },
       "steps": [
         "Remplissez votre partie du formulaire.",
-        "Faites remplir l’attestation par un professionnel et joignez une photo et une preuve d’âge.",
-        "Attendez la décision du comité.",
-        "Réservez votre trajet après votre admission."
+        "Faites remplir l’attestation par un professionnel.",
+        "Postez le dossier au 376, avenue de la Cathédrale, Rimouski (Québec) G5L 5K9.",
+        "Attendez la décision du comité avant de réserver."
       ],
       "documents": [
-        "Formulaire avec l’attestation des incapacités",
-        "Photo récente et preuve d’âge"
+        "Joignez le formulaire avec l’attestation des incapacités",
+        "Joignez une photo récente et, si le formulaire l’exige, une preuve d’âge"
       ],
       "tips": [],
       "phone": "418-723-5555"
@@ -36954,7 +37050,7 @@ const BENEFITS = [
     "level": "Shawinigan",
     "lang": "fr",
     "category": "Transit",
-    "amount": "Trajets partagés de porte à porte sur réservation.",
+    "amount": "Trajets partagés de porte à porte sur réservation",
     "summary": "La régie de transport combine les trajets de plusieurs personnes dans un autobus adapté.",
     "note": "Avisez le transporteur si vous annulez. Sinon, vous risquez de perdre l’accès au service.",
     "requires": [
@@ -36977,20 +37073,19 @@ const BENEFITS = [
       "aboutList": {
         "lead": "Un comité examine votre demande.",
         "items": [
-          "Le comité rend sa décision dans les 45 jours suivant la réception.",
-          "Le service dessert Shawinigan et quatre autres municipalités."
+          "Le service dessert Shawinigan et quatre autres municipalités.",
+          "Réservez 48 heures à l’avance au 819 538-4545.",
+          "La répartition répond du lundi au vendredi de 8 h 30 à 16 h 30."
         ]
       },
       "steps": [
         "Remplissez le formulaire de demande.",
         "Demandez à un professionnel de la santé ou de l’école qui connaît votre diagnostic de remplir la partie 2.",
-        "Joignez une photo récente et une preuve d’âge.",
+        "Joignez les pièces demandées.",
         "Envoyez le tout par courriel ou par la poste."
       ],
       "documents": [
-        "Formulaire de demande",
-        "Photo récente",
-        "Preuve d’âge"
+        "Joignez une photo récente et une preuve d’âge au formulaire"
       ],
       "tips": []
     }
@@ -37001,9 +37096,9 @@ const BENEFITS = [
     "level": "Victoriaville",
     "lang": "fr",
     "category": "Transit",
-    "amount": "Trajets de porte à porte entre des lieux déterminés.",
+    "amount": "Trajets de porte à porte entre des lieux déterminés",
     "summary": "Le service vise les personnes qui ne peuvent pas prendre le transport régulier à cause d’un handicap physique, intellectuel ou visuel.",
-    "note": "Les limites temporaires ne sont pas acceptées. Les trajets occasionnels dépendent des places libres.",
+    "note": "Les limites temporaires ne sont pas acceptées. Les trajets occasionnels dépendent des places libres. La Ville indique « dans les plus brefs délais » sans chiffrer le délai.",
     "requires": [
       "qc",
       "victoriaville",
@@ -37030,13 +37125,15 @@ const BENEFITS = [
       },
       "steps": [
         "Remplissez le formulaire officiel.",
-        "Demandez à votre médecin traitant de remplir sa section.",
-        "Après l’admission, appelez pour réserver."
+        "Faites remplir la partie 2 comme indiqué sur le formulaire.",
+        "Après l’admission, appelez entre 8 h et 17 h pour réserver."
       ],
       "documents": [
-        "Formulaire d’admission avec la section du médecin"
+        "Le formulaire accepte en partie 2 un professionnel de la santé ou de l’école qui a accès au diagnostic"
       ],
-      "tips": [],
+      "tips": [
+        "La Ville indique « médecin traitant » : à défaut de confirmation du service, demandez à votre médecin de remplir la partie 2."
+      ],
       "phone": "819-758-5959"
     }
   },
@@ -37046,9 +37143,9 @@ const BENEFITS = [
     "level": "Rouyn-Noranda",
     "lang": "fr",
     "category": "Transit",
-    "amount": "Trajets gratuits sur réservation en minibus adapté.",
+    "amount": "Trajets gratuits sur réservation en minibus adapté",
     "summary": "La Ville confie le service à Transport adapté Rouyn-Noranda.",
-    "note": "Il faut être admis ici ou à un autre service de transport adapté du Québec. Réservez ou annulez au moins 24 heures à l’avance.",
+    "note": "Une admission à un autre service de transport adapté du Québec permet de voyager comme visiteur. Réservez ou annulez au moins 24 heures à l’avance.",
     "requires": [
       "qc",
       "rouynNoranda",
@@ -37057,8 +37154,8 @@ const BENEFITS = [
     "eligibility": {
       "mode": "all",
       "items": [
-        "Vous avez un handicap ou une perte d’autonomie.",
-        "Vous êtes admis au transport adapté à Rouyn-Noranda ou ailleurs au Québec."
+        "Votre handicap entraîne une incapacité importante et durable qui gêne les activités courantes.",
+        "Votre mobilité est limitée au point de nécessiter le transport adapté."
       ],
       "note": ""
     },
@@ -37070,17 +37167,18 @@ const BENEFITS = [
         "lead": "Le service utilise un minibus adapté.",
         "items": [
           "Le minibus peut servir pour aller au travail, aux études ou à des soins.",
-          "Les trajets sont gratuits."
+          "Les réservations se prennent en semaine de 8 h 30 à 16 h, sauf les jours fériés."
         ]
       },
       "steps": [
-        "Remplissez le formulaire et joignez les attestations demandées.",
-        "Envoyez la demande par courriel ou par la poste.",
-        "Après admission, appelez pour réserver."
+        "Remplissez la partie 1 du formulaire.",
+        "Faites remplir la partie 2 par un professionnel de la santé ou du réseau scolaire qui a accès au diagnostic.",
+        "Envoyez le dossier à direction@ta-rn.com ou au 102, 13e Rue, Rouyn-Noranda (Québec) J9X 5H7.",
+        "Après l’admission, appelez pour réserver."
       ],
       "documents": [
-        "Formulaire de demande",
-        "Attestations demandées dans le formulaire"
+        "Joignez une photo récente au formulaire rempli",
+        "Joignez une preuve d’âge si le formulaire l’exige pour l’accompagnement, la gratuité ou un tarif réduit"
       ],
       "tips": [],
       "phone": "819 762-7368"
@@ -37092,7 +37190,7 @@ const BENEFITS = [
     "level": "Rouyn-Noranda",
     "lang": "fr",
     "category": "Recreation",
-    "amount": "Places gratuites dans des activités de loisir.",
+    "amount": "Places gratuites dans des activités de loisir",
     "summary": "Le programme aide les personnes à faible revenu à faire des activités sans frais.",
     "note": "Inscrivez-vous en personne le 7 janvier 2027 de 17 h à 19 h ou le 8 janvier de 9 h à midi. Les places varient selon l’activité.",
     "requires": [
@@ -37115,19 +37213,21 @@ const BENEFITS = [
       "aboutList": {
         "lead": "Les places viennent des organismes partenaires.",
         "items": [
-          "Les activités offertes dépendent des places libres.",
+          "Aucun changement de cours n’est permis après la période d’inscription.",
           "L’inscription d’hiver se fait sans rendez-vous."
         ]
       },
       "steps": [
         "Vérifiez le seuil de revenu dans le tableau.",
-        "Apportez vos preuves aux inscriptions à la bibliothèque municipale."
+        "Présentez-vous aux inscriptions à la bibliothèque municipale."
       ],
       "documents": [
-        "Preuve de revenu",
-        "Preuve d’identité"
+        "Apportez une preuve de revenu et une pièce d’identité"
       ],
-      "tips": [],
+      "tips": [
+        "Si vous abandonnez un cours, prévenez vite Accès-Loisirs et l’organisme qui donne le cours.",
+        "Si vous n’avisez pas Accès-Loisirs, vous ne pourrez pas vous réinscrire pendant un an."
+      ],
       "phone": "819 797-7110, poste 7387"
     }
   },
@@ -37137,9 +37237,9 @@ const BENEFITS = [
     "level": "Joliette",
     "lang": "fr",
     "category": "Transit",
-    "amount": "Trajets de porte à porte en minibus ou en taxi.",
+    "amount": "De 3,50 $ à 6 $ dans la MRC selon le trajet",
     "summary": "Le service est offert sur demande aux résidents admis de la MRC de Joliette.",
-    "note": "Réservez avant 15 h la veille pour mardi à vendredi. Pour samedi à lundi, réservez avant 15 h le vendredi. Les jours fériés peuvent changer l’horaire.",
+    "note": "En général, réservez avant 15 h la veille pour mardi à vendredi. Pour samedi à lundi, réservez avant 15 h le vendredi. Les jours fériés peuvent changer l’horaire.",
     "requires": [
       "qc",
       "jolietteTransportAdapteArea",
@@ -37162,20 +37262,27 @@ const BENEFITS = [
         "lead": "La MRC utilise des minibus et des taxis.",
         "items": [
           "Le véhicule dépend des disponibilités.",
-          "Le comité répond par écrit dans les 45 jours ouvrables après réception du formulaire."
+          "Le Québec indique 45 jours sans dire « ouvrables » : vérifiez auprès de la MRC dès le 45e jour.",
+          "Une demande incomplète ou illisible est retournée.",
+          "Selon les places, des exceptions visent les soins urgents, les réparations de fauteuil roulant et le travail salarié.",
+          "La MRC peut demander une preuve du motif du trajet.",
+          "En hiver, si le centre scolaire des Samares ferme, seuls les trajets de travail et de soins sont maintenus.",
+          "Annulez au moins deux heures à l’avance.",
+          "La troisième annulation à la porte coûte 10 $."
         ]
       },
       "steps": [
         "Remplissez le formulaire.",
         "Faites remplir la partie sur les incapacités par un professionnel de la santé.",
-        "Renvoyez le formulaire avec une photo, ou faites prendre la photo au terminus."
+        "Renvoyez le formulaire avec les pièces requises ou faites prendre la photo au terminus."
       ],
       "documents": [
-        "Formulaire de demande",
-        "Attestation des incapacités",
-        "Photo"
+        "Signez le formulaire",
+        "Joignez l’attestation des incapacités et une photo"
       ],
-      "tips": [],
+      "tips": [
+        "La grille tarifaire de la MRC donne les tarifs hors MRC."
+      ],
       "phone": "450 759-8931"
     }
   },
@@ -37185,7 +37292,7 @@ const BENEFITS = [
     "level": "Sept-Îles",
     "lang": "fr",
     "category": "Transit",
-    "amount": "Trajets payants de porte à porte sur réservation.",
+    "amount": "Trajets payants de porte à porte sur réservation",
     "summary": "La Corporation de transport adapté de Sept-Îles offre des trajets aux personnes admises.",
     "note": "Réservez au moins 24 heures à l’avance. À Moisie, Clarke et Gallix, le service se fait sur demande en dehors des heures les plus occupées.",
     "requires": [
@@ -37210,15 +37317,18 @@ const BENEFITS = [
         "lead": "Appelez la CTASI pour demander votre admission.",
         "items": [
           "L’admission peut être permanente, saisonnière ou temporaire pour une durée de 6 à 18 mois.",
-          "Le service facture chaque trajet."
+          "Un trajet non annulé est facturé à la sortie suivante.",
+          "Le chauffeur attend au plus deux minutes avant de repartir."
         ]
       },
       "steps": [
         "Appelez la CTASI pour faire votre demande.",
-        "Une fois admis, appelez pendant les heures de bureau pour réserver."
+        "Après l’admission, appelez en semaine de 9 h à midi ou de 13 h à 17 h pour réserver."
       ],
       "documents": [],
-      "tips": [],
+      "tips": [
+        "Pour une demande liée à une mobilité réduite temporaire, confirmez le délai avec la CTASI."
+      ],
       "phone": "418 962-7111"
     }
   },
@@ -37228,9 +37338,9 @@ const BENEFITS = [
     "level": "Salaberry-de-Valleyfield",
     "lang": "fr",
     "category": "Recreation",
-    "amount": "Aide pour prendre part aux activités du camp de jour.",
+    "amount": "Aide pour prendre part aux activités du camp de jour",
     "summary": "Le camp peut offrir un accompagnateur ou adapter les activités selon les besoins de l’enfant.",
-    "note": "Demandes du 11 janvier au 26 février 2027. Ce n’est pas un service spécialisé, de répit ou de gardiennage.",
+    "note": "Demandes du 11 janvier au 26 février 2027. Ce n’est pas un service spécialisé, de répit ou de gardiennage. La politique prévoit une décision avant la fin d’avril.",
     "requires": [
       "qc",
       "salaberryDeValleyfield",
@@ -37240,10 +37350,11 @@ const BENEFITS = [
       "mode": "all",
       "items": [
         "L’enfant réside à Salaberry-de-Valleyfield.",
-        "L’enfant a de 5 à 12 ans, ou a 4 ans et a terminé la maternelle 4 ans avant le début du camp.",
-        "L’enfant a un handicap ou des besoins particuliers."
+        "L’enfant a de 5 à 12 ans au 30 septembre de l’année en cours.",
+        "L’enfant a un handicap ou des besoins particuliers.",
+        "L’enfant peut participer activement aux activités régulières du camp."
       ],
-      "note": ""
+      "note": "Pour un enfant de 4 ans, confirmez avec la Ville si l’exception du camp régulier vaut pour l’intégration."
     },
     "applyText": "Remplir le formulaire Métaprisme",
     "applyUrl": "https://salaberry-de-valleyfield.metaprisme.com/",
@@ -37253,16 +37364,20 @@ const BENEFITS = [
         "lead": "L’enfant reste avec son groupe au camp.",
         "items": [
           "La personne qui accompagne l’enfant ne remplace pas l’animateur.",
-          "Le camp peut aussi adapter le matériel, les lieux ou l’organisation."
+          "Le camp peut aussi adapter le matériel, les lieux ou l’organisation.",
+          "La demande ne garantit pas une place."
         ]
       },
       "steps": [
         "Écrivez à cdj@ville.valleyfield.qc.ca si votre enfant a des besoins particuliers.",
         "Remplissez le formulaire Métaprisme.",
-        "Attendez la réponse du camp, prévue avant le 1er avril.",
+        "Si vous n’avez pas reçu d’offre, confirmez le délai avec la Ville.",
+        "Acceptez ou refusez l’offre si vous en recevez une.",
         "Si le camp accepte la demande, inscrivez l’enfant à partir du 1er avril 2027."
       ],
-      "documents": [],
+      "documents": [
+        "Questionnaire rempli par un intervenant qui suit l’enfant"
+      ],
       "tips": [],
       "phone": "450 370-4300, option 2"
     }
@@ -37273,9 +37388,9 @@ const BENEFITS = [
     "level": "Salaberry-de-Valleyfield",
     "lang": "fr",
     "category": "Transit",
-    "amount": "Aller simple au tarif courant : 4,60 $ dans votre ville ou 8,25 $ dans la zone B.",
+    "amount": "Aller simple local : 4,60 $ dans la même ville ou 8,25 $ en zone B",
     "summary": "La STSV gère les demandes d’admission et les réservations pour ce service municipal.",
-    "note": "Réservez au moins quatre heures à l’avance. La difficulté à communiquer ne suffit pas à elle seule.",
+    "note": "La difficulté à communiquer ne suffit pas à elle seule.",
     "requires": [
       "qc",
       "valleyfieldTransportAdapteArea",
@@ -37296,18 +37411,24 @@ const BENEFITS = [
       "aboutList": {
         "lead": "Le service est offert toute l’année.",
         "items": [
-          "La STSV reçoit les demandes d’admission.",
-          "Les tarifs varient selon la destination."
+          "Le comité répond par écrit dans les 45 jours après réception du formulaire complet.",
+          "La liste des villes indique le territoire régulier.",
+          "Réservations : en semaine de 7 h à 18 h ou le samedi de 8 h 30 à 16 h, au moins quatre heures à l’avance.",
+          "Pour un trajet en fauteuil le dimanche, réservez 24 heures à l’avance et vérifiez les places.",
+          "Les trajets hors territoire vont à Châteauguay, Huntingdon, Vaudreuil-Dorion, Beauharnois, Ormstown et L’Île-Perrot.",
+          "Faites remplir le formulaire hors territoire par un professionnel de la santé.",
+          "Le tarif courant hors territoire passe de 11 $ à 16 $ le 1er février 2027."
         ]
       },
       "steps": [
-        "Demandez à un professionnel de la santé de remplir le formulaire.",
-        "Envoyez la demande à la STSV par courriel.",
+        "Remplissez la partie 1 du formulaire.",
+        "Faites remplir la partie 2 par un professionnel du réseau de la santé ou du réseau scolaire.",
+        "Envoyez le dossier à ta@stsv.ca.",
         "Après admission, réservez auprès de la STSV."
       ],
       "documents": [
-        "Formulaire de demande d’admission",
-        "Attestation des incapacités"
+        "Formulaire d’admission signé",
+        "Preuve d’âge"
       ],
       "tips": [],
       "phone": "450 370-0155"
@@ -37319,7 +37440,7 @@ const BENEFITS = [
     "level": "Saint-Hyacinthe",
     "lang": "fr",
     "category": "Transit",
-    "amount": "Trajets de porte à porte en autobus, minibus ou taxi.",
+    "amount": "Trajets de porte à porte en autobus, minibus ou taxi",
     "summary": "La MRC dessert les personnes dont le handicap limite la mobilité. Il faut être admis avant de voyager.",
     "note": "La difficulté à communiquer ne suffit pas seule. Montrez votre carte au transporteur en montant.",
     "requires": [
@@ -37331,8 +37452,7 @@ const BENEFITS = [
       "mode": "all",
       "items": [
         "Vous avez un handicap durable qui limite vos activités courantes.",
-        "Vous avez une des limites de mobilité reconnues par la politique.",
-        "Un professionnel de la santé atteste vos limites."
+        "Vous avez une des limites de mobilité reconnues par la politique."
       ],
       "note": ""
     },
@@ -37348,16 +37468,20 @@ const BENEFITS = [
           "Si votre admission est temporaire, envoyez un nouveau formulaire à la fin de la période.",
           "Une admission saisonnière est valide du 1er octobre au 30 avril.",
           "Après plus d’un an sans trajet, demandez la réouverture de votre dossier.",
-          "Après plus de sept ans sans trajet, faites une nouvelle demande."
+          "Après plus de sept ans sans trajet, faites une nouvelle demande.",
+          "Comptez environ cinq jours ouvrables pour réactiver un dossier en règle.",
+          "Saint-Denis-sur-Richelieu est desservie par une entente intermunicipale."
         ]
       },
       "steps": [
-        "Téléchargez le formulaire.",
-        "Demandez à un professionnel de la santé de le remplir.",
-        "Présentez votre carte au transporteur après admission."
+        "Remplissez la partie 1 du formulaire.",
+        "Faites remplir la partie 2 par un professionnel du réseau de la santé ou scolaire qui a accès à votre diagnostic.",
+        "Envoyez le dossier à la MRC ou déposez-le à ses bureaux."
       ],
       "documents": [
-        "Formulaire d’admission"
+        "Formulaire d’admission",
+        "Photo récente",
+        "Preuve d’âge pour l’accompagnement parental ou la gratuité des jeunes enfants"
       ],
       "tips": [],
       "phone": "450 774-8810, option 3"
@@ -37369,9 +37493,9 @@ const BENEFITS = [
     "level": "Magog",
     "lang": "fr",
     "category": "Transit",
-    "amount": "Trajets de porte à porte à 5 $ dans la MRC, ou 45 $ pour 10 trajets.",
+    "amount": "Trajets de porte à porte à 5 $ dans la MRC, ou 45 $ pour 10 trajets",
     "summary": "Acti-Bus gère le service de la MRC. Un comité examine les demandes des personnes qui ont un handicap et des limites de mobilité.",
-    "note": "Une difficulté à communiquer ne suffit pas seule. Le comité répond dans les 45 jours suivant la réception du formulaire.",
+    "note": "Une difficulté à communiquer ne suffit pas seule. L’ancien guide indique 45 jours ouvrables. Confirmez le délai avec le service.",
     "requires": [
       "qc",
       "magogTransportAdapteArea",
@@ -37392,21 +37516,23 @@ const BENEFITS = [
       "aboutList": {
         "lead": "Un comité examine la demande.",
         "items": [
-          "Les déplacements de porte à porte couvrent les municipalités qui participent.",
+          "Confirmez le service à Saint-Benoît-du-Lac avant de compter sur un trajet.",
           "Les demandes incomplètes sont retournées.",
           "Réservez avant midi un jour ouvrable avant le trajet.",
           "Pour un trajet du samedi au lundi, réservez avant midi le vendredi.",
-          "Annulez par téléphone au moins une heure avant le trajet pour éviter des frais."
+          "Annulez par téléphone au moins une heure avant le trajet pour éviter des frais.",
+          "Réservez l’aller et le retour en même temps par téléphone."
         ]
       },
       "steps": [
-        "Remplissez le formulaire.",
-        "Joignez les documents demandés dans le formulaire.",
+        "Remplissez votre partie du formulaire.",
+        "Faites remplir l’autre partie par un professionnel du réseau de la santé ou scolaire ayant accès à votre diagnostic.",
         "Envoyez le dossier à Transport MRC de Memphrémagog."
       ],
       "documents": [
         "Formulaire d’admission",
-        "Documents demandés dans le formulaire"
+        "Photo récente",
+        "Preuve d’âge pour l’accompagnement parental ou la gratuité des jeunes enfants"
       ],
       "tips": [],
       "phone": "819 849-3024, poste 3"
@@ -37418,7 +37544,7 @@ const BENEFITS = [
     "level": "Thetford Mines",
     "lang": "fr",
     "category": "Transit",
-    "amount": "Trajets de transport adapté à Thetford Mines.",
+    "amount": "4,75 $ par trajet à Thetford Mines",
     "summary": "Une corporation créée par des municipalités offre des trajets aux personnes handicapées admises.",
     "note": "Réservez par téléphone au moins un jour ouvrable à l’avance. Le bureau ferme les jours fériés.",
     "requires": [
@@ -37429,7 +37555,7 @@ const BENEFITS = [
     "eligibility": {
       "mode": "all",
       "items": [
-        "Vous avez un handicap qui vous empêche parfois ou toujours de prendre le transport régulier ou de conduire.",
+        "Vous avez un handicap et une limitation de mobilité reconnue par la politique du Québec.",
         "Le comité a accepté votre demande d’admission."
       ],
       "note": ""
@@ -37442,12 +37568,17 @@ const BENEFITS = [
         "lead": "Le service fonctionne sur réservation.",
         "items": [
           "Le comité examine la demande selon les règles du Québec.",
-          "Le service peut annuler les trajets quand les écoles ferment pour une tempête."
+          "Quand les écoles ferment pour une tempête, seuls certains trajets médicaux urgents sont maintenus.",
+          "Réservez en semaine de 8 h à 16 h 30.",
+          "Réservez au moins deux semaines à l’avance pour un groupe.",
+          "Une réservation tardive coûte 5 $ de plus si un chauffeur est disponible.",
+          "Même en retard, réservez au moins une plage horaire à l’avance."
         ]
       },
       "steps": [
-        "Remplissez le formulaire d’admission.",
-        "Renvoyez-le au bureau du transport adapté.",
+        "Remplissez votre partie du formulaire d’admission.",
+        "Faites remplir l’attestation des incapacités par un professionnel.",
+        "Renvoyez le formulaire au bureau du transport adapté.",
         "Après admission, appelez le bureau pour réserver."
       ],
       "documents": [
@@ -37465,7 +37596,7 @@ const BENEFITS = [
     "level": "Saint-Georges",
     "lang": "fr",
     "category": "Recreation",
-    "amount": "Soutien d’un animateur pour participer aux activités du camp de jour.",
+    "amount": "Soutien d’un animateur pour participer aux activités du camp de jour",
     "summary": "La Ville aide les enfants ayant des besoins particuliers à prendre part aux activités avec leur groupe.",
     "note": "Faites une nouvelle demande au plus tard le dernier vendredi de février chaque année. Le nombre de places dépend du personnel disponible. Le camp ne donne pas de soins médicaux.",
     "requires": [
@@ -37481,7 +37612,7 @@ const BENEFITS = [
         "L’enfant a des besoins particuliers et doit être accompagné au camp.",
         "L’enfant veut et peut participer à la plupart des activités avec l’aide de l’animateur.",
         "Le parent lit la politique et signe une autorisation de partager les renseignements.",
-        "L’enfant respecte les règles de sécurité du camp."
+        "L’enfant respecte le code de discipline et ne présente pas de danger pour lui ou pour les autres."
       ],
       "note": ""
     },
@@ -37515,7 +37646,7 @@ const BENEFITS = [
     "level": "Blainville",
     "lang": "fr",
     "category": "Recreation",
-    "amount": "Entrée gratuite pour la personne qui accompagne un titulaire de la CAL.",
+    "amount": "Entrée gratuite pour la personne qui accompagne un titulaire de la CAL",
     "summary": "La Ville de Blainville accepte la Carte accompagnement loisir pour les activités qu’elle offre.",
     "note": "La gratuité vise la personne qui accompagne le titulaire, pas le titulaire lui-même.",
     "requires": [
@@ -37551,7 +37682,9 @@ const BENEFITS = [
         "Présentez la carte pour l’entrée de la personne qui vous accompagne."
       ],
       "documents": [
-        "Carte accompagnement loisir"
+        "Carte accompagnement loisir",
+        "Pour demander ou renouveler la carte, fournissez une preuve d’admissibilité à jour ou les sections D et E",
+        "Joignez une photo récente à la demande de carte ou de renouvellement"
       ],
       "tips": []
     }
@@ -37562,7 +37695,7 @@ const BENEFITS = [
     "level": "Mirabel",
     "lang": "fr",
     "category": "Recreation",
-    "amount": "Entrée gratuite pour la personne qui vous accompagne aux activités de la Ville.",
+    "amount": "Entrée gratuite pour la personne qui vous accompagne aux activités de la Ville",
     "summary": "La Ville accepte la Carte accompagnement loisir pour ses activités culturelles, physiques et sportives.",
     "note": "Il faut détenir la carte. La gratuité vise la personne qui vous accompagne.",
     "requires": [
@@ -37597,7 +37730,9 @@ const BENEFITS = [
         "Présentez la carte pour l’entrée de la personne qui vous accompagne."
       ],
       "documents": [
-        "Carte accompagnement loisir"
+        "Carte accompagnement loisir",
+        "Pour demander ou renouveler la carte, fournissez une preuve d’admissibilité à jour ou les sections D et E",
+        "Joignez une photo récente à la demande de carte ou de renouvellement"
       ],
       "tips": []
     }
@@ -37608,7 +37743,7 @@ const BENEFITS = [
     "level": "Châteauguay",
     "lang": "fr",
     "category": "Recreation",
-    "amount": "Soutien d’un animateur pour participer aux activités du camp de jour.",
+    "amount": "Soutien d’un animateur pour participer aux activités du camp de jour",
     "summary": "Le programme aide les jeunes ayant un handicap ou des besoins particuliers à participer avec leur groupe.",
     "note": "Pour 2027, demandez l’aide au plus tard le 23 janvier pour la relâche et le 15 février pour l’été. Une demande ne garantit pas une place.",
     "requires": [
@@ -37621,7 +37756,7 @@ const BENEFITS = [
       "items": [
         "L’enfant réside à Châteauguay.",
         "L’enfant a de 5 à 15 ans pour le camp régulier ou de 12 à 15 ans pour La Centrale.",
-        "L’enfant a des besoins particuliers ou un handicap. Aucun diagnostic n’est exigé."
+        "L’enfant a des besoins particuliers ou un handicap, avec ou sans diagnostic."
       ],
       "note": ""
     },
@@ -37633,7 +37768,7 @@ const BENEFITS = [
         "lead": "L’équipe évalue les besoins de l’enfant.",
         "items": [
           "Le comité évalue si l’enfant veut et peut participer à la plupart des activités.",
-          "Le comité examine la capacité du camp à répondre aux besoins.",
+          "Le camp peut refuser l’enfant si aucun aménagement ne peut éviter une contrainte excessive.",
           "L’offre de service ne remplace pas l’inscription au camp."
         ]
       },
@@ -37656,9 +37791,9 @@ const BENEFITS = [
     "level": "Chambly",
     "lang": "fr",
     "category": "Recreation",
-    "amount": "Soutien pour participer au camp de jour et à la Semaine des voyageurs.",
+    "amount": "Soutien pour participer au camp de jour et à la Semaine des voyageurs",
     "summary": "Le camp adapte son soutien pour les enfants ayant un handicap ou des besoins particuliers.",
-    "note": "Inscrivez l’enfant au camp dès 18 h le 20 avril 2027. L’offre de soutien arrive la semaine du 26 avril ou du 3 mai. Acceptez-la pour confirmer le soutien.",
+    "note": "Inscrivez l’enfant au camp dès 18 h le 20 avril 2027. Acceptez l’offre pour confirmer le soutien.",
     "requires": [
       "qc",
       "chambly",
@@ -37704,9 +37839,9 @@ const BENEFITS = [
     "name": "Low-Income Tax Exemption (Bridgewater)",
     "level": "Bridgewater",
     "category": "Tax",
-    "amount": "Up to half your property tax bill, with an income-based cap of $100 to $800.",
+    "amount": "Up to half your property tax bill, with an income-based cap of $100 to $800",
     "summary": "The town reduces residential property tax for owners with low household income.",
-    "note": "For 2026–27, the town asked for forms by August 31, 2026. It will not accept them after March 31, 2027.",
+    "note": "For 2026 to 2027, the town asked for forms by August 31, 2026. It will not accept them after March 31, 2027.",
     "requires": [
       "ns",
       "bridgewater",
@@ -37729,18 +37864,19 @@ const BENEFITS = [
         "items": [
           "The exemption cannot be more than half of this year’s property tax.",
           "Use line 15000 of the CRA notices to show the income of each resident over age 18.",
-          "The 2026–27 cap is $800 if household income is $20,000 or less.",
+          "The 2026 to 2027 cap is $800 if household income is $20,000 or less.",
           "The cap is $500 for $20,001 to $25,000, or $300 for $25,001 to $30,000.",
           "The cap is $100 for $30,001 to $35,000."
         ]
       },
       "steps": [
-        "Gather the 2025 notices of assessment.",
         "Fill in and sign the application.",
-        "Contact Town Hall if you need help with the form."
+        "Have any additional assessed owner sign the form.",
+        "Return the form and the 2025 notices of assessment to the town."
       ],
       "documents": [
-        "2025 Canada Revenue Agency notices of assessment"
+        "2025 Canada Revenue Agency notices of assessment",
+        "If a registered owner has died, send their death certificate to the Provincial Assessment Office"
       ],
       "tips": [],
       "phone": "902-541-4360"
@@ -37751,9 +37887,9 @@ const BENEFITS = [
     "name": "Property Tax Exemption and Deferral Program (Halifax Regional Municipality)",
     "level": "Halifax",
     "category": "Tax",
-    "amount": "A property tax rebate and an option to delay paying the rest of the bill.",
+    "amount": "A property tax rebate and an option to delay paying the rest of the bill",
     "summary": "The rebate depends on your income and tax bill. Interest applies if you defer payment.",
-    "note": "Apply each year from June 1 to December 31. Apply by August 15 for the final tax bill. If you defer taxes, the interest rate goes up if you do not reapply.",
+    "note": "Apply each year from June 1 to December 31. Apply by August 15 for the final tax bill. If you defer taxes, the interest rate goes up if you do not reapply. Applications received after August 15 are credited on the next interim bill.",
     "requires": [
       "ns",
       "halifaxPropertyTaxExemptionDeferralArea",
@@ -37764,8 +37900,8 @@ const BENEFITS = [
       "items": [
         "You are a registered owner or co-owner of the home.",
         "The property is your main home in Halifax Regional Municipality.",
-        "The 2026–27 limit on gross household income is $59,000.",
-        "The 2026–27 taxable home value cap is $425,000, with possible exceptions for GIS or disability income."
+        "The 2026 to 2027 limit on gross household income is $59,000.",
+        "The 2026 to 2027 taxable home value cap is $425,000, with possible exceptions for GIS or disability income."
       ],
       "note": ""
     },
@@ -37777,19 +37913,24 @@ const BENEFITS = [
         "lead": "The rebate reduces the amount you owe.",
         "items": [
           "Ask the municipality about proof of GIS or disability income if your assessed value is over the cap.",
-          "If you own a mobile home but not the land, you can ask for a rebate but not a deferral."
+          "If you own a mobile home but not the land, you can ask for a rebate but not a deferral.",
+          "You cannot defer if your bank pays your property tax through your mortgage.",
+          "Total deferred taxes and charges cannot exceed 75% of your assessed property value.",
+          "A deferral applies only to the fiscal year you apply for it.",
+          "If you own the land, do not count on a mobile home deferral until 311 confirms it."
         ]
       },
       "steps": [
         "Check the current Affordable Access guide.",
         "List everyone who lives in the home.",
-        "Gather income papers and have owners sign as required.",
+        "Have all owners sign except those who live outside Nova Scotia.",
         "Submit the form and your documents."
       ],
       "documents": [
-        "CRA notice of assessment or proof of income statement",
+        "Include a CRA notice of assessment or Option C statement with line 15000 for each household member aged 18 or older",
+        "Include Schedule T1 if net world income applies",
         "Rental or business income statements, if applicable",
-        "Ownership or legal papers, if requested"
+        "If applicable, include proof of power of attorney, executor, guardian, trustee or living interest if not already filed"
       ],
       "tips": [],
       "phone": "311"
@@ -37800,9 +37941,9 @@ const BENEFITS = [
     "name": "Snow Removal Program for Seniors and Persons with Disabilities (Halifax Regional Municipality)",
     "level": "Halifax",
     "category": "Daily living supports",
-    "amount": "The program pays for snow clearing on steps, walkways and ramps.",
+    "amount": "The program pays for snow clearing on steps, walkways and ramps",
     "summary": "The municipality funds the YMCA to help people get safely in and out of their homes.",
-    "note": "The subsidy does not cover driveways. Spots go in order of application. If you apply after November 1, allow two weeks for a reply. The YMCA calls past clients to renew.",
+    "note": "The subsidy does not cover driveways. Spots go in order of application. The YMCA calls past clients to renew.",
     "requires": [
       "ns",
       "halifaxSnowRemovalArea",
@@ -37811,13 +37952,13 @@ const BENEFITS = [
     "eligibility": {
       "mode": "all",
       "items": [
-        "You live in Halifax Regional Municipality and are 65 or older or have a disability.",
+        "You are 65 or older or have a disability and live in the YMCA’s service area.",
         "You live in a single dwelling home that you own or rent, and are not a landlord applicant.",
         "The total gross income of all adults living in the home is $35,000 or less."
       ],
-      "note": ""
+      "note": "The form names all of HRM, but the YMCA page names Halifax and Dartmouth, so confirm outlying addresses."
     },
-    "applyText": "Get the 2026–27 application",
+    "applyText": "Get the 2026 to 2027 application",
     "applyUrl": "https://ymcahfx.ca/wp-content/uploads/SSR-Application-Form-2026-27.pdf",
     "source": "https://ymcahfx.ca/wp-content/uploads/SSR-Application-Form-2026-27.pdf",
     "detail": {
@@ -37826,7 +37967,8 @@ const BENEFITS = [
         "items": [
           "Clearing can include front and back steps, ramps and paths to fuel tanks.",
           "Keep steps, ramps and paths clear of objects.",
-          "If the program is full, the YMCA puts new applicants on a wait-list."
+          "If the program is full, the YMCA puts new applicants on a wait-list.",
+          "The contractor has 24 hours to arrive after the snow stops."
         ]
       },
       "steps": [
@@ -37837,7 +37979,9 @@ const BENEFITS = [
       "documents": [
         "2025 notices of assessment"
       ],
-      "tips": [],
+      "tips": [
+        "Use the current YMCA income limit, and ask the YMCA if you see a lower limit on the city page."
+      ],
       "phone": "902-483-3678"
     }
   },
@@ -37846,7 +37990,7 @@ const BENEFITS = [
     "name": "Inclusion and Accessibility For Recreation Programs (Halifax Regional Municipality)",
     "level": "Halifax",
     "category": "Recreation",
-    "amount": "Adapted equipment, changes to activities or one-to-one recreation support.",
+    "amount": "Adapted equipment, changes to activities or one-to-one recreation support",
     "summary": "Municipal recreation staff can discuss what support you or your child need to take part.",
     "note": "One-to-one support depends on staff. Fall, winter and spring programs do not offer personal care, except full-day PD and March break camps.",
     "requires": [
@@ -37869,19 +38013,19 @@ const BENEFITS = [
         "lead": "Ask your centre what support is available.",
         "items": [
           "Register for inclusion swim lessons if your child needs extra support due to a disability.",
-          "Staff may ask you for a form about your child’s needs.",
           "If staff cannot offer personal care, be available to help your child during the program.",
-          "Check the page for separate registration steps for summer camps."
+          "Check the page for separate registration steps for summer camps.",
+          "Families must arrange tube feeding, suctioning, injections or support for aggressive behaviour."
         ]
       },
       "steps": [
         "Register for the recreation program.",
         "If your child needs one-to-one help, select yes to that question.",
-        "Call the recreation centre as soon as you register.",
-        "Complete the intake form if staff ask for it."
+        "Give your recreation centre at least two weeks’ notice for fall, winter or spring support.",
+        "Call the centre for the inclusion coordinator if you have not heard back two weeks before the program."
       ],
       "documents": [
-        "Inclusion Support Intake Form, if requested"
+        "Complete the intake form for fall, winter or spring one-to-one support"
       ],
       "tips": []
     }
@@ -37891,7 +38035,7 @@ const BENEFITS = [
     "name": "ASL Interpretation Request (Halifax Regional Municipality)",
     "level": "Halifax",
     "category": "Recreation",
-    "amount": "Request an American Sign Language interpreter for a municipal program.",
+    "amount": "Request an American Sign Language interpreter for a municipal program",
     "summary": "The municipality takes requests for interpretation at its own recreation programs.",
     "note": "Ask at least one month before the program starts. Look for programs marked with a star (*). An interpreter may not be available.",
     "requires": [
@@ -37932,7 +38076,7 @@ const BENEFITS = [
     "name": "Everybody Plays (Cornwall, PEI)",
     "level": "Cornwall, PEI",
     "category": "Recreation",
-    "amount": "Help with registration, equipment and program costs for children and youth.",
+    "amount": "Help with registration, equipment and program costs for children and youth",
     "summary": "The town helps families who have trouble paying for recreation, sports and community programs.",
     "note": "The town page does not list a dollar cap, income cut-off or deadline.",
     "requires": [
@@ -37972,9 +38116,9 @@ const BENEFITS = [
     "name": "Adaptive Equipment Lending Program (St. John's)",
     "level": "St. John's",
     "category": "Recreation",
-    "amount": "Free loans of adaptive recreation gear, when gear is available.",
+    "amount": "Free loans of adaptive recreation gear, when gear is available",
     "summary": "Borrow gear such as an all-terrain wheelchair, a handcycle or an ice sledge.",
-    "note": "Reserve at least one week ahead. The city page says loans last up to two weeks, but the agreement says up to one week. Ask staff before you book.",
+    "note": "Try to give at least one week’s notice. The linked agreement is for schools and groups, so ask staff about the individual form, ID and repair costs.",
     "requires": [
       "nl",
       "stJohnS",
@@ -37983,8 +38127,7 @@ const BENEFITS = [
     "eligibility": {
       "mode": "all",
       "items": [
-        "The adaptive gear helps with a mobility-related disability.",
-        "Reserve gear at least one week ahead and ask staff about the required orientation."
+        "The adaptive gear helps with a mobility-related disability."
       ],
       "note": ""
     },
@@ -37995,20 +38138,17 @@ const BENEFITS = [
       "aboutList": {
         "lead": "The city lends gear for recreation.",
         "items": [
-          "The loan agreement calls for an orientation every time you borrow gear.",
+          "Loans can last up to two weeks.",
           "Pick up and return gear at Kenmount Terrace Community Centre.",
-          "You may have to pay for repairs beyond normal wear."
+          "Use the sit ski only at Pippy Park Winter Activity Centre."
         ]
       },
       "steps": [
-        "Call or email the inclusion team.",
-        "Ask staff when to attend the orientation.",
-        "Send in the loan request form."
+        "Call or email Inclusion Services to request gear.",
+        "If you are new, schedule an orientation with staff.",
+        "Send in the loan request after confirming which form to use."
       ],
-      "documents": [
-        "Adaptive Equipment Lending Request",
-        "Copy of government ID for the person who picks up the gear"
-      ],
+      "documents": [],
       "tips": [],
       "phone": "709-576-6972"
     }
@@ -38018,9 +38158,9 @@ const BENEFITS = [
     "name": "Seniors Tax Reductions (St. John's)",
     "level": "St. John's",
     "category": "Tax",
-    "amount": "A reduction in city property tax. The city page does not list the amount.",
+    "amount": "30% off city property tax in 2027, if you get GIS",
     "summary": "The city offers a tax reduction for some older homeowners who receive a federal income benefit.",
-    "note": "Include a federal letter that confirms the benefit you receive.",
+    "note": "Include the letter even if you received the reduction last year. The form singles out new and returning applicants after a lapse, so check with Revenue Accounting.",
     "requires": [
       "nl",
       "stJohnS",
@@ -38046,12 +38186,12 @@ const BENEFITS = [
         ]
       },
       "steps": [
-        "Ask Service Canada for a letter that confirms your benefit.",
-        "Fill in the city form.",
-        "Attach the letter to your application."
+        "Request the benefit letter from Service Canada.",
+        "Fill in and sign the city form.",
+        "Send the form and letter to Revenue Accounting."
       ],
       "documents": [
-        "Federal letter confirming the Guaranteed Income Supplement or Allowance for the Survivor"
+        "Federal letter that confirms your GIS or Allowance for the Survivor and its start date"
       ],
       "tips": [],
       "phone": "709-576-8251"
@@ -38062,9 +38202,9 @@ const BENEFITS = [
     "name": "Accessible Transit Pilot Program (Conception Bay South)",
     "level": "Conception Bay South",
     "category": "Transit",
-    "amount": "Free door-to-door rides within town limits, with one companion at no extra cost.",
+    "amount": "Free door-to-door rides within town limits, with one companion at no extra cost",
     "summary": "The town partners with Jiffy Cabs to help residents who have trouble using regular transportation.",
-    "note": "You pay $2.40 per km for the part outside town. Rides depend on availability. Approval lasts up to one year. The town may ask for a new assessment.",
+    "note": "You pay $2.40 per km for the part outside town. Approval lasts up to one year. The town may ask for a new assessment.",
     "requires": [
       "nl",
       "conceptionBaySouth",
@@ -38087,20 +38227,23 @@ const BENEFITS = [
         "lead": "The town makes the admission decision.",
         "items": [
           "A diagnosis alone does not determine admission.",
-          "Approved riders must show their program card on each trip."
+          "Approved riders must show their program card on each trip.",
+          "Rides run 24 hours a day, seven days a week, with no minimum booking notice.",
+          "You may need to reschedule if a suitable vehicle is not available.",
+          "Arrange your own personal care or ongoing help at your destination."
         ]
       },
       "steps": [
         "Fill in the application and consent form.",
         "Contact Central Rehab to book an assessment.",
-        "After approval, use the booking instructions from the town."
+        "After approval, use the booking contact the town gives you to book directly with Jiffy Cabs."
       ],
       "documents": [
         "Accessible Transit Program application",
         "Privacy and information sharing consent",
         "Functional assessment",
         "Newfoundland and Labrador health card (MCP) number and expiry date",
-        "Name and phone number of an emergency contact"
+        "Provide your emergency contact’s name, phone number and relationship to you"
       ],
       "tips": [],
       "phone": "709-834-6500 ext. 601"
@@ -38111,7 +38254,7 @@ const BENEFITS = [
     "name": "P.E.A.R.L Program (Mount Pearl)",
     "level": "Mount Pearl",
     "category": "Recreation",
-    "amount": "Help paying for one city recreation activity per person per season.",
+    "amount": "Help paying for one city recreation activity per person per season",
     "summary": "The city helps residents of all ages who have trouble paying full program fees.",
     "note": "Apply by April 15 for summer, July 15 for fall or November 15 for winter and spring. Your reference cannot be a relative.",
     "requires": [
@@ -38158,7 +38301,7 @@ const BENEFITS = [
     "name": "Recreation Support Services (St. John's)",
     "level": "St. John's",
     "category": "Recreation",
-    "amount": "Adaptations, staff help or one-to-one support in city recreation programs.",
+    "amount": "Adaptations, staff help or one-to-one support in city recreation programs",
     "summary": "City staff decide the type of help based on the person’s needs and level of independence.",
     "note": "Apply by Feb. 1 for spring, Mar. 1 for after school, Mar. 17 for summer, July 17 for fall or Nov. 17 for winter. Weekend and holiday dates move to the next business day.",
     "requires": [
@@ -38674,7 +38817,7 @@ const BENEFITS = [
     "name": "Leduc Assisted Transportation Service (LATS)",
     "level": "Leduc",
     "category": "Transit",
-    "amount": "$2 a ride",
+    "amount": "$2 one way",
     "summary": "Door-to-door rides in Leduc, with help from the driver, for people with disabilities and people 65 or older.",
     "note": "You must register before you can book. Each case is reviewed on its own.",
     "requires": [
@@ -38697,22 +38840,29 @@ const BENEFITS = [
       "aboutList": {
         "lead": "How the service works:",
         "items": [
-          "You can book up to 10 days ahead.",
-          "You can book by app, online or by phone.",
-          "Hours change by day, and it runs on weekends."
+          "You can usually book up to 10 days ahead by app, online or by phone.",
+          "The service runs on weekends but not on statutory holidays.",
+          "Cancel at least 60 minutes before pickup to avoid a late cancellation.",
+          "After 10 bookings, more than 20% late cancellations or no-shows can trigger a seven-day limit.",
+          "During the limit, book up to 48 hours ahead and book no more than three trips in any 48 hours.",
+          "If LATS says you need an attendant, you cannot ride without one."
         ]
       },
       "steps": [
         "Get the LATS application form.",
-        "Fill out Part A. Ask a health care practitioner to fill out Part B.",
+        "Fill out Part A and have a health care practitioner fill out Part B.",
         "Take it to the Civic Centre, or email it to transit@leduc.ca.",
         "Once registered, call 780-986-7433 to book."
       ],
       "documents": [
-        "LATS application form, Parts A and B"
+        "LATS application form, Parts A and B",
+        "Copy of your service animal's ID card, if you use one",
+        "New letter from a qualified provider each year, for a seatbelt exemption"
       ],
       "tips": [
-        "If you need help with the form, call 780-980-8444."
+        "If you need help with the form, call 780-980-8444.",
+        "The City FAQ lists a different trigger: 10 cancellations in 60 days. Confirm with LATS if either rule might apply.",
+        "Sunday closing times differ, so plan to finish by 5 p.m. and confirm with LATS."
       ],
       "phone": "780-980-8444"
     }
@@ -38727,7 +38877,7 @@ const BENEFITS = [
     "note": "The fare page lists this for On-Demand, Route 1 and Route 10. It does not list it for LATS.",
     "requires": [
       "ab",
-      "leduc",
+      "leducCnibFreeTransitArea",
       "leducCnibFreeTransitRoute"
     ],
     "eligibility": {
@@ -38744,12 +38894,11 @@ const BENEFITS = [
       "aboutList": {
         "lead": "It covers:",
         "items": [
-          "On-Demand Transit in Leduc and Nisku.",
-          "Route 1.",
-          "Route 10."
+          "On-Demand Transit covers Leduc and the Nisku Business Park."
         ]
       },
       "steps": [
+        "Book ahead for On-Demand Transit.",
         "Show your CNIB card when you ride."
       ],
       "documents": [
@@ -38765,11 +38914,11 @@ const BENEFITS = [
     "level": "Coaldale",
     "category": "Transit",
     "amount": "$5 one way in Coaldale; 5 round trips for $25",
-    "summary": "Rides you book ahead for people with mobility challenges in Coaldale, with trips to Lethbridge too.",
-    "note": "The lower round-trip price in Coaldale is a pilot, so it can change. Rides depend on space.",
+    "summary": "Rides you book ahead for people with mobility challenges in Coaldale and nearby, with trips to and from Lethbridge.",
+    "note": "The lower round-trip price in Coaldale is a pilot, so it can change. Rides depend on space and the driver’s discretion.",
     "requires": [
       "ab",
-      "coaldale",
+      "coaldaleHandiRideArea",
       "transitBarrier",
       "transitServiceApproval"
     ],
@@ -38787,6 +38936,7 @@ const BENEFITS = [
       "aboutList": {
         "lead": "What to know:",
         "items": [
+          "County service covers the area between Coaldale and Lethbridge, north of Highway 512 and south of Township Road 92.",
           "Trips to or from Lethbridge cost $20 to $25 one way.",
           "Weekday hours are 8 a.m. to 4 p.m.",
           "Ask about evenings, weekends and holidays."
@@ -38813,14 +38963,14 @@ const BENEFITS = [
     "note": "It does not cover drop-in visits or Twisted Steel Fitness memberships. City of Lethbridge residents cannot use it.",
     "requires": [
       "ab",
-      "coaldale",
+      "coaldaleFeeAssistanceArea",
       "coaldaleFeeAssistanceRoute"
     ],
     "eligibility": {
       "mode": "all",
       "items": [
         "You live in Coaldale or Lethbridge County.",
-        "Your household income is under the limit for your family size."
+        "Your household income is under the limit for your family size (line 236 of every adult's tax notice)."
       ],
       "note": "Limits: $40,000 for 1 person, $55,000 for 2, $60,000 for 3, $65,000 for 4, and $70,000 for 5 or more."
     },
@@ -38832,19 +38982,21 @@ const BENEFITS = [
         "lead": "What to know:",
         "items": [
           "It covers individual and family memberships.",
-          "There is no set deadline."
+          "There is no set deadline.",
+          "Reapply after one year when your subsidy expires.",
+          "If you already have a membership, the discount applies when you renew it."
         ]
       },
       "steps": [
         "Fill out the form.",
         "Call or text 403-795-4627 to book an appointment.",
-        "Bring your papers to the appointment.",
+        "Bring the required papers for everyone in your household.",
         "Take your approval letter to the recreation centre."
       ],
       "documents": [
         "Photo ID",
-        "Proof of address from the last 60 days",
-        "Proof of income, such as a Notice of Assessment or Alberta Health Benefits Card"
+        "Proof of address from the last 60 days, or a letter from a person in authority",
+        "Latest Notice of Assessment for every adult, or an Alberta Health Benefits Card"
       ],
       "tips": [],
       "phone": "403-795-4627"
@@ -38880,15 +39032,19 @@ const BENEFITS = [
         "lead": "How it works:",
         "items": [
           "Signs are up from November to mid-April.",
-          "Volunteers clear the sidewalk, driveway and path to the front door."
+          "Volunteers shovel accessible parts of the sidewalk and driveway up to the front door.",
+          "They do not shovel grass, backyards or alleyways."
         ]
       },
       "steps": [
         "Call FCSS at 403-795-4627 and ask for the form.",
+        "Fill in and return the form to FCSS.",
         "Once approved, FCSS puts a sign at your home.",
         "Leave a shovel where volunteers can find it."
       ],
-      "documents": [],
+      "documents": [
+        "Signed form, with your consent to share your address"
+      ],
       "tips": [],
       "phone": "403-795-4627"
     }
@@ -38900,7 +39056,7 @@ const BENEFITS = [
     "category": "Recreation",
     "amount": "$136.94 to $175.54 a year, or $81.00 to $106.92 for six months",
     "summary": "A lower-cost recreation pass for people with a permanent physical or cognitive disability.",
-    "note": "The Community Recreation Coordinator must approve you before you buy. The Program pass runs January to December.",
+    "note": "The Community Recreation Coordinator must approve you before you buy. The Program and Combination passes run January to December.",
     "requires": [
       "bc",
       "kelowna",
@@ -38928,7 +39084,7 @@ const BENEFITS = [
       },
       "steps": [
         "Get a letter from a medical professional or a disability agency, or a government paper.",
-        "Send it in, or take it to Parkinson Recreation Centre.",
+        "Email it to accesstorecreation@kelowna.ca, or take it to Parkinson Recreation Centre.",
         "Wait for approval, then buy the pass."
       ],
       "documents": [
@@ -38937,7 +39093,7 @@ const BENEFITS = [
       "tips": [
         "If your income is low, ask about the Financial Assistance Program too."
       ],
-      "phone": "250-469-8800"
+      "phone": "250-862-0430"
     }
   },
   {
@@ -38945,7 +39101,7 @@ const BENEFITS = [
     "name": "Property Tax Deferral Programs (Ottawa)",
     "level": "Ottawa",
     "category": "Tax",
-    "amount": "Put off all or part of your property tax; it is a loan at 5% interest",
+    "amount": "Put off all or part of your property tax; it is a loan at 5% interest a year",
     "summary": "Ottawa homeowners with a low income and a disability, or who are older, can put off paying property tax.",
     "note": "You pay it back with interest when you sell, move the title or stop meeting the rules. Application and legal fees are added to your tax account.",
     "requires": [
@@ -38971,7 +39127,7 @@ const BENEFITS = [
         "lead": "What to know:",
         "items": [
           "You can ask for a full or partial deferral.",
-          "Taxes owing can be at most 20% of the home's assessed value.",
+          "Overdue taxes can be at most 20% of the home's assessed value, and keep the regular 15% a year rate.",
           "There can be no Crown or CRA liens on you or the home.",
           "All owners who are not spouses must meet the rules."
         ]
@@ -38984,7 +39140,8 @@ const BENEFITS = [
       "documents": [
         "Notice of Assessment for last year",
         "Government ID that shows your age, for new applicants",
-        "T4A or T5007 slip, if you get disability benefits"
+        "T4A or T5007 slip, if you get disability benefits",
+        "T4AP slip or Old Age Security Allowance statement, if you apply at 55 to 64"
       ],
       "tips": [
         "Ottawa also lets the same groups put off water bills."
@@ -38997,7 +39154,7 @@ const BENEFITS = [
     "name": "Income Related Transit Pass (London)",
     "level": "London",
     "category": "Transit",
-    "amount": "$72 a month instead of $112",
+    "amount": "$72 a month for a bus pass",
     "summary": "A cheaper monthly bus pass for London adults with a low income.",
     "note": "You cannot reload this pass online. Reload it at a London Transit or City location.",
     "requires": [
@@ -39163,11 +39320,12 @@ const BENEFITS = [
         "lead": "The City also offers:",
         "items": [
           "Programs made for people with disabilities, for different ages.",
-          "Free loans of accessibility devices, first come first served."
+          "Free loans of accessibility devices, first come first served.",
+          "A trained one-to-one counsellor can be arranged, but you pay for that person."
         ]
       },
       "steps": [
-        "Email inclusion@vaughan.ca or call 905-832-2281, ext. 7408.",
+        "Email inclusion@vaughan.ca, or call 905-832-2377, ext. 7405.",
         "Ask for a Support Person Access assessment.",
         "Send your supporting papers."
       ],
@@ -39175,7 +39333,7 @@ const BENEFITS = [
         "Papers that support your need for a support person"
       ],
       "tips": [],
-      "phone": "905-832-2281"
+      "phone": "905-832-2377"
     }
   },
   {
@@ -39183,9 +39341,9 @@ const BENEFITS = [
     "name": "Property Tax Low Income Relief (Happy Valley-Goose Bay)",
     "level": "Happy Valley-Goose Bay",
     "category": "Tax",
-    "amount": "25% to 100% off your property tax, based on income",
+    "amount": "25% to 100% off your property tax balance, based on income",
     "summary": "The Town lowers property tax for homeowners with a low household income.",
-    "note": "These limits are from the 2026 form. Ask the Town for the 2027 form.",
+    "note": "The Town announced a 15% increase in income limits for 2027. Ask Town Hall for the current limits.",
     "requires": [
       "nl",
       "happyValleyGooseBay",
@@ -39194,29 +39352,28 @@ const BENEFITS = [
     "eligibility": {
       "mode": "all",
       "items": [
-        "You own a home in Happy Valley-Goose Bay.",
-        "Your gross household income is in the Town's range."
+        "You own your main home in Happy Valley-Goose Bay.",
+        "Your gross household income is in the Town’s range, excluding federal family allowances."
       ],
       "note": "2026 form: 100% off up to $26,322, 75% up to $33,761, 50% up to $41,200, and 25% up to $48,639."
     },
-    "applyText": "Get the 2026 form",
+    "applyText": "See the old 2026 form",
     "applyUrl": "https://townhvgb.com/wp-content/uploads/2026/03/property_tax_exemption_application_2026.pdf",
     "source": "https://townhvgb.com/residents/property-tax-assessment/property-tax/",
     "detail": {
       "aboutList": {
         "lead": "What to know:",
         "items": [
-          "The form counts the income of everyone who lives in the home.",
+          "Count income from everyone who lives in the home.",
           "Early payment discounts may also apply."
         ]
       },
       "steps": [
-        "Call Town Hall at 709-896-3321 and ask for the current form.",
-        "Add a Notice of Assessment for each person with income.",
+        "Each year, call Town Hall at 709-896-3321 for the current form and the tax year to use.",
         "Return it to Town Hall, 212 Hamilton River Road."
       ],
       "documents": [
-        "Canada Revenue Agency Notice of Assessment for everyone in the home"
+        "CRA Notice of Assessment for everyone in the home with income (the 2026 form asked for 2024)"
       ],
       "tips": [],
       "phone": "709-896-3321"
@@ -39227,7 +39384,7 @@ const BENEFITS = [
     "name": "Residential Property Tax Rebate (Labrador City)",
     "level": "Labrador City",
     "category": "Tax",
-    "amount": "50% or 90% back on your property tax, based on income",
+    "amount": "50% or 90% back on property tax you have paid in full",
     "summary": "Labrador City gives part of your property tax back if your income is low.",
     "note": "The Town's posted income limits are from 2024. Call the Tax Department for this year's limits.",
     "requires": [
@@ -39239,7 +39396,8 @@ const BENEFITS = [
       "mode": "all",
       "items": [
         "You live in Labrador City for at least six months and a day in the year.",
-        "Your income is under the Town's limit."
+        "Your income is under the Town’s limit, counting gross income of the owners and their spouses.",
+        "Do not count a dependent child’s income unless they are on the deed as an owner."
       ],
       "note": "2024 paper: 90% back up to $36,394, or 50% up to $42,257, plus $7,236 for each dependant."
     },
@@ -39251,16 +39409,16 @@ const BENEFITS = [
         "lead": "What to know:",
         "items": [
           "It is for your main home.",
-          "You swear an affidavit in front of a witness."
+          "If you are a little over the income limit, you may still get part of the 50% rebate."
         ]
       },
       "steps": [
-        "Call 709-944-2368 or email taxation1@labradorcity.ca for this year's limits.",
-        "Fill out the affidavit.",
-        "Send it with last year's Notice of Assessment."
+        "Call 709-944-2368 or email taxation1@labradorcity.ca for this year’s limits.",
+        "The principal owner sends the written application to the Director of Finance & Administration."
       ],
       "documents": [
-        "Notice of Assessment for the year before"
+        "Affidavit, signed in front of a witness",
+        "Notices of Assessment for the year before the rebate year"
       ],
       "tips": [],
       "phone": "709-944-2368"
@@ -39274,17 +39432,17 @@ const BENEFITS = [
     "category": "Transit",
     "amount": "Transport adapté ; les tarifs sont dans le dépliant de la Ville",
     "summary": "Baie-Comeau offre un transport adapté aux personnes handicapées dont l’incapacité compromet grandement la mobilité.",
-    "note": "Un comité traite les demandes complètes dans les 45 jours suivant leur réception.",
+    "note": "Confirmez avec le service que les règles de réservation du dépliant 2026 s’appliquent toujours.",
     "requires": [
       "qc",
-      "baieComeau",
+      "baieComeauTransportAdapteArea",
       "transitBarrier",
       "transportAdapteAdmission"
     ],
     "eligibility": {
       "mode": "all",
       "items": [
-        "Vous êtes une personne handicapée.",
+        "Vous avez une incapacité durable.",
         "Votre incapacité compromet grandement votre mobilité."
       ],
       "note": "Un comité décide selon la politique d’admissibilité au transport adapté."
@@ -39296,23 +39454,25 @@ const BENEFITS = [
       "aboutList": {
         "lead": "Ce qu’il faut savoir :",
         "items": [
-          "Il dessert aussi Pointe-Lebel, Pointe-aux-Outardes, Chute-aux-Outardes et Ragueneau.",
-          "Depuis le 2 janvier 2027, il y a aussi du service le soir en semaine.",
+          "En semaine, le service va de 7 h 30 à 17 h 30 et de 18 h 30 à 21 h.",
           "Le samedi, le service va de 9 h à 17 h."
         ]
       },
       "steps": [
-        "Remplissez le formulaire de transport adapté.",
-        "Envoyez-le à transport@ville.baie-comeau.qc.ca.",
+        "Remplissez la partie 1 du formulaire.",
+        "Faites remplir la partie 2 par un professionnel de la santé ou du réseau scolaire qui a accès au diagnostic.",
+        "Envoyez le dossier à transport@ville.baie-comeau.qc.ca.",
         "Attendez la décision du comité."
       ],
       "documents": [
-        "Formulaire de demande de transport adapté"
+        "Joignez une photo récente au formulaire rempli",
+        "Joignez une preuve d’âge si le formulaire l’exige pour l’accompagnement, la gratuité ou un tarif réduit"
       ],
       "tips": [
-        "Le dépliant explique les réservations, les annulations et les accompagnateurs."
+        "Réservez au moins 24 heures à l’avance et annulez dès que possible, sinon le trajet reste payable.",
+        "Faites autoriser votre accompagnateur à l’admission et signalez sa présence à la réservation."
       ],
-      "phone": "418-589-1516"
+      "phone": "418-589-1516 pour les renseignements, 418-589-8397 pour réserver"
     }
   },
   {
@@ -39323,7 +39483,7 @@ const BENEFITS = [
     "category": "Recreation",
     "amount": "50 % de réduction sur les frais d’inscription, à chaque session",
     "summary": "Laval réduit de moitié les frais de loisir et de camp de jour des personnes et des familles à faible revenu.",
-    "note": "Faites la demande au moins 10 jours avant les inscriptions. Le rabais ne vaut pas pour l’été et s’arrête si le budget est épuisé.",
+    "note": "Faites la demande au moins 10 jours avant les inscriptions. Le rabais s’arrête si le budget est épuisé, et il exclut les activités de la session d’été.",
     "requires": [
       "qc",
       "laval",
@@ -39345,7 +39505,7 @@ const BENEFITS = [
         "lead": "Activités admissibles :",
         "items": [
           "Les loisirs de la programmation régulière des organismes participants.",
-          "Les camps de jour de ces organismes, avec le service de garde.",
+          "Les camps de jour de ces organismes, même l’été, avec le service de garde.",
           "Les seuils sont plus élevés avec des enfants.",
           "L’aide sociale répond d’office au critère de revenu."
         ]
@@ -39514,7 +39674,7 @@ const BENEFITS = [
     "category": "Recreation",
     "amount": "Accompagnement gratuit ; les frais d’activité restent à payer",
     "summary": "Un accompagnateur aide les résidents d’Anjou ayant une limitation fonctionnelle à participer aux activités de l’arrondissement.",
-    "note": "Pour la relâche (1er au 5 mars 2027), faites la demande du 14 janvier au 15 février 2027. Les places sont limitées.",
+    "note": "Les places sont limitées pour la relâche du 1er au 5 mars 2027. Par prudence, faites la demande du 14 janvier au 14 février. Les pages diffèrent sur l’envoi et l’échéance : confirmez avec Anjou.",
     "requires": [
       "qc",
       "montreal",
@@ -39524,9 +39684,11 @@ const BENEFITS = [
       "mode": "all",
       "items": [
         "Vous habitez dans l’arrondissement d’Anjou.",
-        "Vous avez une limitation fonctionnelle ou des besoins particuliers."
+        "Vous avez une limitation fonctionnelle ou des besoins particuliers.",
+        "Pour la relâche, l’enfant doit avoir de 5 à 12 ans selon l’âge scolaire.",
+        "L’enfant doit pouvoir participer aux activités régulières du camp."
       ],
-      "note": "Pour les camps de jour, l’enfant doit avoir de 5 à 14 ans au 30 septembre."
+      "note": "Pour le camp d’été, l’enfant doit avoir de 5 à 14 ans au 30 septembre."
     },
     "applyText": "Voir comment faire une demande",
     "applyUrl": "https://montreal.ca/articles/integration-en-loisirs-de-personnes-ayant-des-besoins-particuliers-44689",
@@ -39541,10 +39703,12 @@ const BENEFITS = [
       },
       "steps": [
         "Pour un camp, remplissez le formulaire d’évaluation sur la page de la Ville.",
-        "Pour une autre activité, écrivez à l’adresse indiquée sur la page.",
-        "Payez les frais d’inscription réguliers."
+        "Inscrivez l’enfant au camp et payez les frais avant l’examen officiel de la demande.",
+        "Pour une autre activité, écrivez à l’adresse indiquée sur la page."
       ],
-      "documents": [],
+      "documents": [
+        "Présentez la carte de citoyen pour le camp de la relâche"
+      ],
       "tips": [],
       "phone": "514-493-8241"
     }
@@ -39554,9 +39718,9 @@ const BENEFITS = [
     "name": "Special Needs Transit (Melfort)",
     "level": "Melfort",
     "category": "Transit",
-    "amount": "Door-to-door rides, $6 one way or $9 return in the city",
-    "summary": "For Melfort residents who cannot use regular transportation because of a disability.",
-    "note": "Book by 6 pm the day before. Trips out of town cost more and stay within 40 km. Taxes are extra.",
+    "amount": "Local fares per person: $6 one way or $9 return",
+    "summary": "Accessible rides for Melfort residents and people from local hospitals or nursing homes.",
+    "note": "Book by 6 pm the day before. Trips outside town stay within 40 km. Taxes are extra.",
     "requires": [
       "sk",
       "melfort",
@@ -39566,7 +39730,7 @@ const BENEFITS = [
     "eligibility": {
       "mode": "all",
       "items": [
-        "You live in Melfort, or are in a Melfort hospital or nursing home.",
+        "The city must approve your application as a Melfort resident or through a Melfort institution.",
         "A permanent or temporary disability stops you from using regular transportation."
       ],
       "note": ""
@@ -39580,7 +39744,10 @@ const BENEFITS = [
         "items": [
           "It runs every day from 8 am to 8 pm.",
           "You pay the operator when you board.",
-          "Cancel at least 3 hours before your pick-up."
+          "Cancel at least 3 hours before your pick-up.",
+          "Outside town, pay $9 per person, plus $2.42 per km one way and $25 per hour.",
+          "From 8 pm to 11 pm, a call-out costs $28 per person.",
+          "Door-to-door service for residents depends on whether the driver can provide it safely."
         ]
       },
       "steps": [
@@ -39602,7 +39769,7 @@ const BENEFITS = [
     "category": "Transit",
     "amount": "Door-to-door rides in an accessible van",
     "summary": "A town van with a ramp for people with mobility challenges.",
-    "note": "The town page does not list the fare, the hours or how to register. Ask when you call.",
+    "note": "The town page does not list fares or hours, so ask when you book.",
     "requires": [
       "sk",
       "nipawin",
@@ -39627,9 +39794,8 @@ const BENEFITS = [
         ]
       },
       "steps": [
-        "Call the town's paratransit line.",
-        "Ask about the fare and what you need to register.",
-        "Book your ride by phone."
+        "Contact the Nipawin Home Care office to ask if you need to apply.",
+        "Call the paratransit number to book a ride."
       ],
       "documents": [],
       "tips": [],
@@ -39641,9 +39807,9 @@ const BENEFITS = [
     "name": "PLAY Recreation Credit (Whistler)",
     "level": "Whistler",
     "category": "Recreation",
-    "amount": "A yearly credit of about $155 to $163 for recreation",
-    "summary": "Helps Whistler residents with a lower income pay for the gym, pool, skating and some classes.",
-    "note": "The town page says $163 and the partner page says $155, so ask which applies. You can apply once a year.",
+    "amount": "A yearly credit of $155 or $163 a person (the two official pages differ)",
+    "summary": "Helps Whistler residents with low incomes pay for recreation.",
+    "note": "Budget for the lower amount and confirm the current credit. You can apply once a year.",
     "requires": [
       "bc",
       "whistler",
@@ -39666,7 +39832,10 @@ const BENEFITS = [
         "items": [
           "Use it at the Meadow Park Sports Centre for passes, swim lessons and children's programs.",
           "It also covers a single membership at Lost Lake Nordic Trails.",
-          "It does not cover summer camps, Kids on the Go or family memberships."
+          "It does not cover summer camps, Kids on the Go or family memberships.",
+          "Included fitness classes require a membership purchase.",
+          "Single admissions and the dual-area Nordic pass are not covered.",
+          "Registered and flex-registration group fitness classes are not covered."
         ]
       },
       "steps": [
@@ -39674,9 +39843,9 @@ const BENEFITS = [
         "Book an appointment with an outreach worker by phone or online."
       ],
       "documents": [
-        "Photo ID for each adult in the home",
+        "Government-issued photo ID for each adult aged 19 or older",
         "Lease, hydro bill or T4 that shows 6 months in Whistler",
-        "Notice of Assessment, T4, 6 months of pay stubs or a subsidy notice"
+        "Use an assessment notice, T4, six months of pay stubs or a final Ministry of Social Services subsidy notice"
       ],
       "tips": [],
       "phone": "604-932-0113"
@@ -39698,9 +39867,10 @@ const BENEFITS = [
     "eligibility": {
       "mode": "all",
       "items": [
-        "You own or part own the home, and usually live in it.",
-        "You are 65 or older, or you have a disability the town accepts.",
-        "Any other owners are also seniors or disabled, or depend on you."
+        "You own or co-own the single-family home or mobile home you live in.",
+        "You turn 65 by December 31 of the year you apply for, or you have a disability the town accepts.",
+        "For senior relief, any other owners are seniors or your dependants.",
+        "For disability relief, any other owners have a disability the town accepts or are your dependants."
       ],
       "note": "Ask the town which rule fits if one owner is a senior and another has a disability."
     },
@@ -39713,16 +39883,17 @@ const BENEFITS = [
         "items": [
           "You get a disability pension from the Canada Pension Plan.",
           "You get a workers' compensation disability pension or allowance.",
-          "You have a medical certificate for a severe or prolonged disability."
+          "A medical certificate must satisfy the Minister responsible for Municipal and Community Affairs."
         ]
       },
       "steps": [
-        "Call or email the town's tax office for the form.",
+        "Use Schedule A of senior bylaw 1468 or ask the tax office for the disability form.",
         "Add your proof of age or disability.",
         "Apply again each year."
       ],
       "documents": [
-        "Proof of age, or proof of your disability pension or a medical certificate"
+        "Proof of age, or proof of your disability pension or a medical certificate",
+        "For senior relief, complete the Schedule A sworn declaration"
       ],
       "tips": [],
       "phone": "867-874-6522"
@@ -39738,7 +39909,7 @@ const BENEFITS = [
     "note": "LIMO runs in Lindsay only. You must be approved before you book. There is no service on statutory holidays.",
     "requires": [
       "on",
-      "kawarthaLakes",
+      "kawarthaLakesLimoArea",
       "transitBarrier",
       "transitServiceApproval"
     ],
@@ -39758,12 +39929,13 @@ const BENEFITS = [
         "items": [
           "It runs Monday to Saturday from 7 am to 10 pm, and Sunday from 9 am to 4 pm.",
           "The City page lists a $3.00 single ride, paid with exact change or a token.",
-          "You can book by phone or on the LIMO Booking Portal."
+          "You can book by phone or on the LIMO Booking Portal.",
+          "Children aged 7 and under ride free."
         ]
       },
       "steps": [
-        "Fill out Section A of the application.",
-        "Ask your health care professional to fill out Section B.",
+        "Fill out and sign Section A.",
+        "Have your health care professional fill out and sign Section B.",
         "Send the form to the Transit office by mail, email or fax."
       ],
       "documents": [
@@ -39779,8 +39951,8 @@ const BENEFITS = [
     "level": "Cobourg",
     "category": "Transit",
     "amount": "Pre-booked shared rides inside Cobourg",
-    "summary": "Rides for people whose disability keeps them off the regular bus. Support persons ride free.",
-    "note": "Rides stay within town limits. A permanent registration is renewed every 3 years.",
+    "summary": "Rides for people whose disability prevents them from using the regular bus.",
+    "note": "Rides stay within town limits. Renew permanent registration every three years unless staff approve an exception.",
     "requires": [
       "on",
       "cobourg",
@@ -39803,20 +39975,23 @@ const BENEFITS = [
         "items": [
           "The cash fare is $2.50.",
           "Book up to 10 days ahead, and 24 hours ahead if you can.",
-          "Visitors registered with another accessible service can ask to ride.",
-          "You can appeal a decision in writing within 60 days of getting the letter."
+          "Visitors must show proof of eligibility and registration with another accessible service.",
+          "You can appeal a decision in writing within 60 days of getting the letter.",
+          "Call 905-373-0582 to book, including for same-day rides if space is available.",
+          "One required attendant rides free, but other companions pay their own fare.",
+          "Children aged 6 and under ride free."
         ]
       },
       "steps": [
-        "Read the WHEELS policy.",
-        "Fill out the WHEELS application.",
-        "Send it to transit@cobourg.ca or take it to Victoria Hall."
+        "Fill in your parts of the WHEELS form.",
+        "Have your registered health care professional complete Part C.",
+        "Email the application to transit@cobourg.ca or take it to Victoria Hall."
       ],
       "documents": [
-        "WHEELS application"
+        "Include all three parts of the WHEELS form"
       ],
       "tips": [
-        "If you need a ride before your application is processed, call the Transportation Supervisor."
+        "Before approval, call the Transportation Supervisor only for an emergency or compassionate ride."
       ],
       "phone": "905-372-4555"
     }
@@ -39852,16 +40027,19 @@ const BENEFITS = [
         "items": [
           "It runs Monday to Friday from 7 am to 8 pm, and Saturday from 9 am to 4 pm.",
           "Book at least 24 hours ahead.",
-          "Urgent requests may be possible if there is room."
+          "Urgent requests may be possible if there is room.",
+          "Bring the exact fare in cash.",
+          "You may miss the ride if you do not board within five minutes of pickup."
         ]
       },
       "steps": [
-        "Apply online, or in person at 5 Mill Street South.",
-        "Wait for the municipality to tell you if you are approved.",
-        "Call to book your rides."
+        "Apply online or in person at 5 Mill Street South.",
+        "Upload the medical letter or send it to that address by mail or in person.",
+        "Wait for approval before you book a ride."
       ],
       "documents": [
-        "ROLLS application"
+        "ROLLS application",
+        "Include a letter from your attending medical professional that confirms your need for specialized transit"
       ],
       "tips": [],
       "phone": "905-885-9891"
@@ -39873,8 +40051,8 @@ const BENEFITS = [
     "level": "Owen Sound",
     "category": "Transit",
     "amount": "Door-to-door rides on an accessible bus",
-    "summary": "For Owen Sound residents whose limits keep them from using the regular accessible bus.",
-    "note": "No service on Sundays or statutory holidays. You need an approved application before you ride.",
+    "summary": "For people whose limits keep them from using the regular accessible bus.",
+    "note": "No service on Sundays or statutory holidays. Register before riding and book at least 24 hours ahead.",
     "requires": [
       "on",
       "owenSound",
@@ -39884,7 +40062,7 @@ const BENEFITS = [
     "eligibility": {
       "mode": "all",
       "items": [
-        "You live in Owen Sound.",
+        "For regular registration, you live in Owen Sound.",
         "A functional limitation stops you from boarding, riding or leaving the regular bus."
       ],
       "note": "The City looks at things like walking 400 m, stamina, and understanding the bus system."
@@ -39898,16 +40076,17 @@ const BENEFITS = [
         "items": [
           "It runs Monday to Friday from 6:30 am to 6 pm, and Saturday from 9 am to 4 pm.",
           "Regular bus passes and tickets also work on the mobility bus.",
-          "If your disability is permanent, you do not need the health form again when you reapply."
+          "Visitors can register with proof of registration for accessible transit at home.",
+          "The form waives Part B for renewals and expired or lost cards, but confirm with the City before leaving it out."
         ]
       },
       "steps": [
         "Fill out Part A of the application.",
-        "Ask your health care professional to fill out Part B.",
-        "Return both parts to the Transit Terminal at 1020 3rd Avenue East."
+        "For Part B, ask a health care professional or an approved Disability Services Executive Director.",
+        "Email mobilitytransit@owensound.ca or confirm the correct address with the City before delivering the form."
       ],
       "documents": [
-        "Mobility Transit Application, Parts A and B"
+        "Mobility Transit Application"
       ],
       "tips": [],
       "phone": "226-908-2827"
@@ -39918,9 +40097,9 @@ const BENEFITS = [
     "name": "Transit PLUS Specialized Transit (Collingwood, Wasaga Beach, Clearview)",
     "level": "Collingwood",
     "category": "Transit",
-    "amount": "Door-to-door accessible rides in three towns",
-    "summary": "For people whose limits keep them off the regular accessible bus. The three towns share one service and one form.",
-    "note": "You must register first. Approval lasts three years.",
+    "amount": "Door-to-door rides in Collingwood, Wasaga Beach and parts of Clearview",
+    "summary": "For people whose limits keep them off the regular accessible bus.",
+    "note": "Register before riding unless you are an active Collingwood Red Cross rider. Contact Landmark to transfer.",
     "requires": [
       "on",
       "collingwoodTransitPlusArea",
@@ -39941,21 +40120,26 @@ const BENEFITS = [
       "aboutList": {
         "lead": "What to know:",
         "items": [
-          "Landmark runs the service for the three towns.",
-          "You may be told that you need a support person to ride.",
-          "Call if you have not heard back within 14 days of applying."
+          "In Clearview, only areas served by Clearview Transit are covered.",
+          "You may need a support person to ride.",
+          "The card lasts up to three years, or for the expected length of a temporary disability.",
+          "If same-day rides are full, book by 8 pm in Collingwood or 6 pm in Clearview or Wasaga Beach the day before.",
+          "Call Landmark if you have not heard back within 14 days of applying."
         ]
       },
       "steps": [
         "Fill out Part A of the form.",
-        "Ask your health care professional to fill out Part B.",
-        "Return both parts to Landmark or to your town."
+        "Get the supporting document for Part B.",
+        "Email Reserve.ST@landmarkbus.com or give the form to Landmark or your municipality in a sealed envelope."
       ],
       "documents": [
-        "Application form, Parts A and B"
+        "Part A of the application",
+        "A doctor’s note or health document from a licensed health care professional"
       ],
-      "tips": [],
-      "phone": "(705)446-1196"
+      "tips": [
+        "The cutoff is three hours before service ends, so check local hours on holidays."
+      ],
+      "phone": "Clearview: 705-446-9588; Collingwood and Wasaga Beach: 705-446-1196"
     }
   },
   {
@@ -40009,8 +40193,8 @@ const BENEFITS = [
     "level": "Bracebridge",
     "category": "Transit",
     "amount": "Shared door-to-door rides in the town's urban area",
-    "summary": "For people with a physical disability who cannot use the regular bus or walk 175 metres.",
-    "note": "You must live inside the town's Urban Centre Boundary. Being older, or blind but able to board a bus, is not enough on its own.",
+    "summary": "For people with a physical disability who cannot use the regular bus and cannot walk 175 metres.",
+    "note": "Being older, or blind but able to board a bus, is not enough on its own.",
     "requires": [
       "on",
       "bracebridge",
@@ -40020,8 +40204,8 @@ const BENEFITS = [
       "mode": "all",
       "items": [
         "A physical disability stops you from using the regular bus.",
-        "You cannot walk 175 metres (about 600 feet).",
-        "You live within the Urban Centre Boundary of Bracebridge."
+        "You cannot walk 175 metres.",
+        "For regular registration, you live within the Urban Centre Boundary of Bracebridge."
       ],
       "note": "A mental health or cognitive disability counts only with a physical one that stops you from boarding."
     },
@@ -40034,18 +40218,25 @@ const BENEFITS = [
         "items": [
           "Approval can be temporary, seasonal or permanent.",
           "There is no fee to apply.",
-          "Visitors registered with another accessible service can register for up to 4 months.",
-          "A separate Support Person Transit Card lets a helper ride free on Bracebridge Transit."
+          "Visitors can register for up to four months if they meet local criteria and show proof of eligibility elsewhere.",
+          "Visitors must also explain their disability and travel needs.",
+          "You have temporary eligibility if no decision is made by the deadline.",
+          "Book up to 14 days ahead and at least 3 hours before service ends the day before.",
+          "Book Monday rides by 3 pm Friday.",
+          "Same-day trips depend on availability."
         ]
       },
       "steps": [
-        "Fill out the whole application form.",
-        "Return it in person at 1000 Taylor Court, by email or by fax."
+        "Fill out Section A.",
+        "Ask a health care professional to review Section A and fill out Section B.",
+        "Return the form in person at 1000 Taylor Court, by email or by fax."
       ],
       "documents": [
         "Bracebridge Mobility application form"
       ],
-      "tips": [],
+      "tips": [
+        "A separate Support Person Transit Card lets a helper ride free on Bracebridge Transit."
+      ],
       "phone": "705-645-5264"
     }
   },
@@ -40056,7 +40247,7 @@ const BENEFITS = [
     "category": "Transit",
     "amount": "Accessible bus rides in Dryden, booked by phone",
     "summary": "A city bus you register for once and then book by phone.",
-    "note": "The City page does not list the fare, the hours or the exact rider rules. Ask when you call.",
+    "note": "The City page does not list fares or hours, so ask when you call.",
     "requires": [
       "on",
       "dryden",
@@ -40065,11 +40256,11 @@ const BENEFITS = [
     "eligibility": {
       "mode": "any",
       "items": [
-        "You have a disability or an accessibility issue.",
-        "You are a senior or a youth.",
-        "You have a low income."
+        "You are 55 or older.",
+        "You have a low income or a disability, including a temporary disability.",
+        "You are a Patricia Senior Services client or have a referral from another agency."
       ],
-      "note": "The City names these groups for community transportation in the area."
+      "note": "These are screening categories on the form, not automatic approval."
     },
     "applyText": "Register for MyLift",
     "applyUrl": "https://www.dryden.ca/public-services/transportation/",
@@ -40110,10 +40301,10 @@ const BENEFITS = [
     "eligibility": {
       "mode": "all",
       "items": [
-        "You live in the Municipality of Meaford.",
+        "For regular registration, you live in the Municipality of Meaford.",
         "You have a permanent or temporary disability."
       ],
-      "note": "Show it with a health professional's signature, or with proof such as an Accessible Parking Permit or ODSP."
+      "note": ""
     },
     "applyText": "Read how to apply",
     "applyUrl": "https://www.meaford.ca/transit/",
@@ -40124,21 +40315,27 @@ const BENEFITS = [
         "items": [
           "Income and age do not count.",
           "A support person you need rides free.",
-          "Up to two companions can come and pay the same fare.",
-          "Medical trips go to Collingwood, Thornbury and Owen Sound."
+          "Declare up to two companions at booking, subject to space.",
+          "Companions pay the regular fare unless they are under three.",
+          "Medical trips go to Collingwood, Thornbury and Owen Sound.",
+          "Visitors can apply with proof of home service registration and details of their stay.",
+          "The card lasts up to three years, or for the expected length of a temporary disability."
         ]
       },
       "steps": [
-        "Fill out the Meaford Moves application.",
-        "Have a health professional sign it, or give your parking permit details.",
+        "Fill out Parts A and B using one of the listed kinds of proof.",
+        "Send the form to the Accessibility Coordinator at 21 Trowbridge Street West.",
         "Call to book once you have your pass."
       ],
       "documents": [
         "Meaford Moves application",
-        "Health professional's signature, or proof such as a parking permit or ODSP"
+        "For Part B, give proof of a parking permit, ODSP or CPP disability pension",
+        "Instead of that proof, a health professional or client care coordinator can fill out Part B"
       ],
       "tips": [
-        "Check that your scooter or power wheelchair fits before your first ride."
+        "Check that your scooter or power wheelchair fits before your first ride.",
+        "If you use a three-wheel scooter, you must transfer to a regular seat.",
+        "The policy lists transit@meaford.ca and the form lists info@meaford.ca, so confirm before emailing."
       ],
       "phone": "519-538-5577"
     }
@@ -40148,8 +40345,8 @@ const BENEFITS = [
     "name": "DYMO Bus (Dysart et al, Haliburton)",
     "level": "Dysart et al (Haliburton)",
     "category": "Transit",
-    "amount": "Door-to-door rides, from $9 one way in the village",
-    "summary": "A wheelchair accessible bus for residents who cannot use regular transportation because of a disability.",
+    "amount": "$9 one way in Area 1; $7 for Wednesday grocery trips",
+    "summary": "A wheelchair accessible bus for people who cannot use regular transportation because of a disability.",
     "note": "Weekdays from 9 am to 3 pm. Longer trips cost more, and the listed rates date from August 2023, so confirm yours.",
     "requires": [
       "on",
@@ -40160,7 +40357,7 @@ const BENEFITS = [
     "eligibility": {
       "mode": "all",
       "items": [
-        "You live in Dysart et al.",
+        "For regular registration, you live in Dysart et al.",
         "A disability stops you from using regular transportation."
       ],
       "note": "It is not based on a particular disability, age or income."
@@ -40172,10 +40369,10 @@ const BENEFITS = [
       "aboutList": {
         "lead": "What to know:",
         "items": [
-          "Approval can be temporary or permanent.",
-          "You hear back within 14 days of a complete application.",
-          "If it takes longer, you can ride until there is a decision.",
-          "You can appeal a refusal in writing."
+          "Approval can be unconditional, conditional or temporary.",
+          "You have temporary eligibility if no decision is made by the deadline.",
+          "You can appeal a refusal in writing.",
+          "Visitors on another accessible service must meet local rules and stay less than 3 weeks in any 12 months."
         ]
       },
       "steps": [
@@ -40186,7 +40383,7 @@ const BENEFITS = [
         "DYMO Bus application"
       ],
       "tips": [],
-      "phone": "705-457-1740"
+      "phone": "Application help: 705-457-1740; ride booking: 705-457-5076"
     }
   },
   {
@@ -40194,9 +40391,9 @@ const BENEFITS = [
     "name": "Saugeen Mobility and Regional Transit",
     "level": "Saugeen Shores",
     "category": "Transit",
-    "amount": "Booked accessible rides in 11 Grey and Bruce towns",
+    "amount": "Accessible rides in 11 member municipalities and some destinations outside them",
     "summary": "For residents who cannot use a regular bus or taxi because of a physical or mental challenge.",
-    "note": "You must register before you book. Fees apply, and the schedule fills quickly around holidays.",
+    "note": "Register before booking and cancel by 1 pm the previous business day. Published late fees differ, so check with SMART.",
     "requires": [
       "on",
       "saugeenMobilityTransitArea",
@@ -40206,7 +40403,7 @@ const BENEFITS = [
     "eligibility": {
       "mode": "all",
       "items": [
-        "You live in one of the 11 towns served.",
+        "For regular registration, you live in a member municipality.",
         "A physical or mental challenge stops you from using a regular bus or taxi."
       ],
       "note": "The challenge can be temporary or seasonal."
@@ -40219,8 +40416,11 @@ const BENEFITS = [
         "lead": "What to know:",
         "items": [
           "Family, friends and attendants can register and book for you.",
-          "See the user fees page for the cost of your trip.",
-          "Give as much notice as you can."
+          "Book at least two business days ahead unless a shorter-notice ride is available.",
+          "There is no service on Sundays or statutory holidays except for dialysis.",
+          "Some destinations up to 20 km beyond member borders and some farther dialysis clinics are served.",
+          "Eligible visitors staying in member municipalities can use the service.",
+          "Some hospital or care facility discharges get one-way trips from a member area to a non-member area."
         ]
       },
       "steps": [
@@ -40229,7 +40429,8 @@ const BENEFITS = [
         "Book your ride once you are approved."
       ],
       "documents": [
-        "Online client registration form"
+        "Online client registration form",
+        "A doctor’s certificate may be required"
       ],
       "tips": [],
       "phone": "519-881-2504"
@@ -40242,7 +40443,7 @@ const BENEFITS = [
     "category": "Transit",
     "amount": "Door-to-door rides between Simcoe County towns",
     "summary": "Booked rides near the LINX routes, for people approved by the county.",
-    "note": "Weekdays only, and within 1 km of a LINX route. Late cancellations cost $3 and no-shows cost $5.",
+    "note": "Rides run within 1 km of LINX routes on weekdays except statutory holidays. Cancel at least 3 hours ahead to avoid a fee.",
     "requires": [
       "on",
       "simcoeLinxPlusArea",
@@ -40252,7 +40453,7 @@ const BENEFITS = [
     "eligibility": {
       "mode": "all",
       "items": [
-        "A disability makes it hard or impossible for you to use the regular LINX bus."
+        "A disability prevents you from using regular LINX buses all the time or under certain conditions."
       ],
       "note": "The county looks at each person, and it is not based on a particular disability."
     },
@@ -40264,21 +40465,21 @@ const BENEFITS = [
         "lead": "What to know:",
         "items": [
           "The fare is the same as the regular LINX bus.",
-          "A helper you are required to have rides free.",
+          "One required attendant aged 12 or older rides free and must come on every trip.",
           "Book up to 7 days ahead.",
-          "The county reviews complete applications within 7 days."
+          "Staff review late cancellations and no-shows before charging $3 for a late cancellation or $5 for a no-show."
         ]
       },
       "steps": [
         "Download the application form or use the resident portal.",
-        "Fill out all 4 pages.",
+        "Fill out your part and have your treating licensed health care professional fill out Part B.",
         "Send it to the County of Simcoe Transit Department."
       ],
       "documents": [
         "LINX PLUS+ application, all 4 pages"
       ],
       "tips": [
-        "Barrie and Orillia residents apply through their own city's service."
+        "For cross-boundary rides, Barrie and Orillia residents apply through their home transit agency."
       ],
       "phone": "1-800-263-3199"
     }
@@ -40288,9 +40489,9 @@ const BENEFITS = [
     "name": "County Transit Specialized Service (Prince Edward County)",
     "level": "Prince Edward County",
     "category": "Transit",
-    "amount": "On-demand rides from $5, plus lower bus fares",
+    "amount": "Scheduled specialized rides from $5, plus lower regular bus fares",
     "summary": "Booked rides and lower County Transit fares for registered clients.",
-    "note": "The price starts at $5 and adds $1 for each transit zone you cross. Ask for your price before you book.",
+    "note": "Book scheduled specialized rides at least one day ahead. Medical appointments take priority.",
     "requires": [
       "on",
       "princeEdwardCounty",
@@ -40301,7 +40502,7 @@ const BENEFITS = [
       "items": [
         "You have a disability.",
         "You are 55 or older.",
-        "You are experiencing housing insecurity or homelessness."
+        "You are experiencing housing insecurity or homelessness and have a referral from a local agency."
       ],
       "note": "The form says you may be asked for papers from your health care provider."
     },
@@ -40312,6 +40513,8 @@ const BENEFITS = [
       "aboutList": {
         "lead": "What to know:",
         "items": [
+          "Scheduled specialized rides cost $5 plus $1 per zone crossed.",
+          "Spare seats booked in the app cost a flat $5.",
           "Registered clients pay $2.50, $4 or $7 on the regular bus, by distance.",
           "You can ask for curb-to-curb or door-to-door service on the form.",
           "The form also asks if you need an attendant to travel with you."
@@ -40358,13 +40561,12 @@ const BENEFITS = [
         "lead": "Also on the bus:",
         "items": [
           "Buses have a lift at the rear, with a limit of 800 lbs.",
-          "Ask the operator to lower the lift.",
+          "Wheelchairs must have tie-downs so they can be secured on the bus.",
           "Service animals are welcome."
         ]
       },
       "steps": [
-        "Tell the operator that you travel with a support person.",
-        "Ask for the lift if you need it."
+        "Ask the operator to lower the lift if needed."
       ],
       "documents": [],
       "tips": []
@@ -40406,15 +40608,16 @@ const BENEFITS = [
       },
       "steps": [
         "Fill out the form and add up the household income.",
-        "Attach a copy of your 2025 Notice of Assessment.",
+        "Have the assessed owners sign and call the Tax Office at extension 222 to confirm who else must sign.",
         "Email it, mail it, or drop it off at 414 Woodlawn Drive."
       ],
       "documents": [
-        "Application form",
-        "2025 Notice of Assessment from the Canada Revenue Agency"
+        "Signed application form",
+        "A 2025 CRA Notice of Assessment from each household member"
       ],
       "tips": [
-        "This is for the Municipality of the District, so check your tax bill if you live in the Town of Shelburne."
+        "This is for the Municipality of the District, so check your tax bill if you live in the Town of Shelburne.",
+        "The website asks for all household members to sign, but the form lists only assessed owners."
       ],
       "phone": "902-875-3544"
     }
@@ -40427,7 +40630,7 @@ const BENEFITS = [
     "category": "Transit",
     "amount": "Du transport adapté sur demande d’admission",
     "summary": "Pour les personnes dont le handicap limite les déplacements en Haute-Gaspésie, à Gaspé et dans la Baie-des-Chaleurs.",
-    "note": "Le service est offert dans les municipalités participantes. Vérifiez la vôtre avant de faire la demande.",
+    "note": "Réservez au moins 24 h à l’avance au 1 877 521-0841. Vérifiez si votre adresse est desservie.",
     "requires": [
       "qc",
       "regimTransportAdapteArea",
@@ -40436,10 +40639,11 @@ const BENEFITS = [
     "eligibility": {
       "mode": "all",
       "items": [
-        "Vous avez une déficience significative et persistante.",
-        "Vos limites de mobilité justifient le transport adapté."
+        "Votre déficience entraîne une incapacité significative et persistante qui gêne vos activités courantes.",
+        "Vos limites de mobilité justifient le transport adapté.",
+        "Un exemple est de ne pas pouvoir marcher 400 mètres sur un terrain uni."
       ],
-      "note": "Exemples : ne pas pouvoir marcher 400 mètres, monter une marche de 35 cm ou s’orienter."
+      "note": "Un autre exemple est de ne pas pouvoir monter une marche de 35 cm avec appui ou en descendre une sans appui."
     },
     "applyText": "Voir la demande d’admission",
     "applyUrl": "https://regim.info/admission-transport-adapte/",
@@ -40450,7 +40654,8 @@ const BENEFITS = [
         "items": [
           "Le paiement se fait en argent comptant ou avec la carte d’accès RÉGÎM.",
           "La carte d’accès est gratuite.",
-          "Rocher-Percé, l’Estran et les Îles ont leur propre service."
+          "La desserte va de Cap-Chat à Sainte-Madeleine-de-la-Rivière-Madeleine et de Shigawake à Matapédia.",
+          "Elle inclut Gaspé et la partie de Percé entre Saint-Georges-de-Malbaie et Coin-du-Banc."
         ]
       },
       "steps": [
@@ -40476,7 +40681,7 @@ const BENEFITS = [
     "category": "Transit",
     "amount": "Trajets de porte à porte, 5 $ par trajet simple",
     "summary": "Un transport sur réservation pour les personnes dont le handicap limite beaucoup la mobilité.",
-    "note": "Le service roule du lundi au samedi, de 7 h à 20 h. Annulez au moins 1 heure avant, sinon il y a une pénalité de 5 $.",
+    "note": "Du lundi au samedi, de 7 h à 20 h. Annulez au moins 1 h avant. La page annonce 5 $, mais la politique prévoit un possible voyage blanc; confirmez les frais.",
     "requires": [
       "qc",
       "bromeMissisquoiTransportAdapteArea",
@@ -40498,19 +40703,22 @@ const BENEFITS = [
         "lead": "À savoir :",
         "items": [
           "La passe mensuelle illimitée coûte 130 $.",
-          "Le traitement d’une demande prend 45 jours ouvrables.",
-          "Une fois admis, vous pouvez utiliser le transport adapté ailleurs au Québec."
+          "Hors du territoire, demandez une carte d’admission au 450 263-7010.",
+          "Prévoyez de payer dès 6 ans, sauf si la MRC confirme la gratuité jusqu’à 13 ans avec un adulte.",
+          "Le service couvre 19 municipalités de la MRC, en plus d’Ange-Gardien et de Sainte-Brigide-d’Iberville."
         ]
       },
       "steps": [
-        "Remplissez le formulaire d’admission.",
-        "Envoyez l’original par la poste à la MRC.",
-        "Attendez la décision écrite du comité."
+        "Remplissez la partie 1.",
+        "Faites remplir la partie 2 par un professionnel de la santé ou du réseau scolaire qui a accès au diagnostic.",
+        "Confirmez l’envoi et gardez l’original; la page exige l’original par la poste, mais la politique accepte le courriel."
       ],
       "documents": [
-        "Original du formulaire d’admission"
+        "Formulaire d’admission rempli"
       ],
-      "tips": [],
+      "tips": [
+        "Pour planifier, prévoyez le délai le plus long et vérifiez si votre municipalité est desservie."
+      ],
       "phone": "450-263-7010"
     }
   },
@@ -40520,9 +40728,9 @@ const BENEFITS = [
     "level": "Sainte-Marie",
     "lang": "fr",
     "category": "Transit",
-    "amount": "Trajets de porte à porte, de 5 $ à 15 $",
+    "amount": "Tarifs ordinaires de 5 $ à 15 $ par trajet",
     "summary": "Un transport sur réservation pour les personnes en situation de handicap de 10 municipalités.",
-    "note": "Réservez la veille avant 11 h, ou le jeudi avant 11 h pour la fin de semaine. Aucun trajet en fauteuil roulant le samedi.",
+    "note": "Réservez par téléphone avant 11 h la veille, le jeudi pour la fin de semaine ou le vendredi pour le lundi. Aucun trajet en fauteuil roulant le samedi.",
     "requires": [
       "qc",
       "nouvelleBeauceTransportAdapteArea",
@@ -40543,13 +40751,16 @@ const BENEFITS = [
       "aboutList": {
         "lead": "Le prix d’un trajet :",
         "items": [
-          "Il est de 5 $ dans la même localité.",
-          "Il est de 10 $ entre deux municipalités, jusqu’à 25 km.",
-          "Il est de 15 $ à partir de 26 km."
+          "Le trajet coûte 5 $ dans la même localité.",
+          "Entre municipalités, le trajet coûte 10 $ jusqu’à 25 km et 15 $ à partir de 26 km.",
+          "Les enfants de 6 ans ou moins voyagent gratuitement avec un adulte qui paie son trajet.",
+          "Le service ferme certains jours fériés; vérifiez les dates dans le guide.",
+          "Annulez au moins 2 heures ouvrables avant le départ, ou le jour ouvrable précédent si le trajet est avant 10 h."
         ]
       },
       "steps": [
-        "Remplissez le formulaire du site de la MRC, section « Citoyens », puis « Transport ».",
+        "Remplissez la partie 1 du formulaire.",
+        "Faites remplir la partie 2 par un professionnel qui a accès à votre diagnostic.",
         "Envoyez-le par courriel ou par la poste.",
         "Attendez la décision écrite du comité."
       ],
@@ -40568,9 +40779,9 @@ const BENEFITS = [
     "level": "Montmagny",
     "lang": "fr",
     "category": "Transit",
-    "amount": "Trajets de porte à porte sur réservation",
+    "amount": "Trajets à 6 $ au tarif courant ou à 4 $ au tarif réduit",
     "summary": "Pour les personnes qui ont du mal à se déplacer à cause d’une déficience significative et persistante.",
-    "note": "La réservation est obligatoire. La page ne donne pas le tarif : demandez-le en appelant.",
+    "note": "Réservez avant 15 h la veille, ou avant 11 h le vendredi pour la fin de semaine et le lundi. Appelez pour un trajet sur devis.",
     "requires": [
       "qc",
       "montmagnyTransportAdapteArea",
@@ -40592,14 +40803,14 @@ const BENEFITS = [
         "lead": "À savoir :",
         "items": [
           "Vous pouvez faire la demande pour vous ou pour un proche.",
-          "Un comité de quatre personnes étudie chaque dossier.",
+          "Les enfants de 6 ans ou moins voyagent gratuitement, à raison de deux par adulte accompagnateur.",
           "Une fois admis, vous pouvez utiliser le transport adapté ailleurs au Québec."
         ]
       },
       "steps": [
         "Demandez le formulaire par téléphone, par courriel ou au bureau.",
-        "Remplissez-le et retournez-le à TCA.",
-        "Attendez la décision du comité."
+        "Remplissez votre partie et faites remplir la partie 2 par un professionnel.",
+        "Retournez le formulaire à TCA et attendez la décision."
       ],
       "documents": [
         "Formulaire de demande d’admission (V-2851)"
@@ -40616,7 +40827,7 @@ const BENEFITS = [
     "category": "Transit",
     "amount": "Trajets de porte à porte, 3 $ à l’aller et 3 $ au retour",
     "summary": "Un transport collectif pour les personnes handicapées des 13 municipalités de la MRC.",
-    "note": "Du lundi au vendredi. Réservez au moins 24 heures d’avance. Une réservation non annulée coûte 5 $ de plus.",
+    "note": "Du lundi au vendredi. Réservez les trajets occasionnels au moins 24 h à l’avance. Un déplacement occasionnel inutile non annulé coûte 5 $.",
     "requires": [
       "qc",
       "lacSaintJeanEstTransportAdapteArea",
@@ -40638,13 +40849,14 @@ const BENEFITS = [
         "lead": "À savoir :",
         "items": [
           "On réserve par téléphone de 8 h à 16 h, du lundi au vendredi.",
-          "Soyez prêt 15 minutes avant l’heure convenue.",
-          "L’horaire peut changer en été."
+          "Signalez sans délai tout changement à un trajet régulier.",
+          "L’horaire peut changer en été.",
+          "Soyez prêt 15 minutes avant l’heure convenue."
         ]
       },
       "steps": [
         "Remplissez la partie 1 du formulaire.",
-        "Faites remplir la partie 2 par un professionnel de la santé ou du réseau scolaire.",
+        "Faites remplir la partie 2 par un professionnel de la santé ou du réseau scolaire qui a accès à votre diagnostic.",
         "Envoyez le tout avec une photo récente et une preuve d’âge."
       ],
       "documents": [
@@ -40662,9 +40874,9 @@ const BENEFITS = [
     "level": "Saint-Lin-Laurentides",
     "lang": "fr",
     "category": "Transit",
-    "amount": "Trajets de porte à porte, dès 4 $ dans la MRC",
+    "amount": "De 4,25 $ à 6,50 $ le passage simple dans la MRC",
     "summary": "Un transport sur réservation pour les personnes handicapées de la MRC de Montcalm.",
-    "note": "Les tarifs de 2026 vont de 4 $ à 6 $ dans la MRC et sont plus élevés vers l’extérieur. Confirmez le tarif de 2027.",
+    "note": "Réservez avant 14 h du lundi au jeudi pour le lendemain, ou avant 10 h le vendredi pour la fin de semaine et le lundi. Vérifiez les délais des jours fériés.",
     "requires": [
       "qc",
       "montcalmTransportAdapteArea",
@@ -40687,7 +40899,10 @@ const BENEFITS = [
         "items": [
           "Le service est offert tous les jours, de 6 h 30 à 23 h 30.",
           "L’accompagnateur obligatoire voyage gratuitement.",
-          "Certains trajets vont vers Joliette, Rawdon, Saint-Jérôme et Terrebonne."
+          "Les trajets hors MRC ont un horaire fixe et certaines destinations sont réservées à des rendez-vous précis.",
+          "À Terrebonne, le projet pilote dessert seulement l’Hôpital Pierre Le-Gardeur.",
+          "À Saint-Jérôme, seuls certains sites sont desservis; à Repentigny, le trajet sert à la réadaptation visuelle.",
+          "Consultez la grille tarifaire pour les prix hors MRC."
         ]
       },
       "steps": [
@@ -40710,9 +40925,9 @@ const BENEFITS = [
     "level": "Lachute",
     "lang": "fr",
     "category": "Transit",
-    "amount": "Trajets de porte à porte tous les jours de l’année",
+    "amount": "De 4,50 $ à 5,50 $ selon la zone",
     "summary": "Un transport collectif sur réservation pour les personnes vivant avec une déficience physique ou intellectuelle.",
-    "note": "Une situation temporaire, comme une convalescence, n’est pas admise.",
+    "note": "Une convalescence temporaire n’est pas admise. Réservez avant 14 h la veille, ou avant 10 h le vendredi pour la fin de semaine et le lundi. Annulez au moins 2 h avant.",
     "requires": [
       "qc",
       "argenteuilTransportAdapteArea",
@@ -40735,14 +40950,17 @@ const BENEFITS = [
         "lead": "À savoir :",
         "items": [
           "Le service roule de 7 h à 21 h 30, même les jours fériés.",
-          "Le comité répond par écrit dans les 45 jours.",
-          "Il est gratuit pour les Lachutois de 65 ans et plus qui vont à l’hôtel de ville ou en partent."
+          "Les délais de réservation changent les jours fériés.",
+          "Les réservations le jour même sont limitées aux trajets médicaux, selon les places disponibles.",
+          "Les trajets sont gratuits pour les enfants de 12 ans ou moins.",
+          "Dès 65 ans, le trajet est gratuit pour les résidents de Lachute s’il reste en ville et va de ou vers l’hôtel de ville."
         ]
       },
       "steps": [
         "Remplissez le consentement et la partie 1.",
-        "Faites remplir la partie 2 par un professionnel de la santé.",
-        "Postez le tout avec une preuve d’âge au 540, rue Berry, à Lachute."
+        "Faites remplir la partie 2 par un professionnel du réseau de la santé qui a accès à votre dossier médical.",
+        "Postez le tout avec une preuve d’âge au 540, rue Berry, à Lachute.",
+        "Vérifiez que le dossier est complet, sinon il sera retourné."
       ],
       "documents": [
         "Formulaire de demande d’admission",
@@ -40770,7 +40988,8 @@ const BENEFITS = [
       "mode": "all",
       "items": [
         "Vous avez une déficience qui entraîne une incapacité significative et persistante.",
-        "Elle crée des obstacles dans vos activités courantes."
+        "Elle crée des obstacles dans vos activités courantes.",
+        "Vos limites de mobilité justifient l’utilisation du transport adapté."
       ],
       "note": ""
     },
@@ -40787,12 +41006,14 @@ const BENEFITS = [
         ]
       },
       "steps": [
-        "Ouvrez le formulaire d’admission sur la page de la MRC.",
-        "Faites la demande pour confirmer votre admissibilité.",
-        "Appelez pour réserver une fois admis."
+        "Remplissez les pages 1 à 3.",
+        "Faites remplir les pages 4 à 8 par un professionnel.",
+        "Envoyez la demande complète et appelez pour réserver une fois admis."
       ],
       "documents": [
-        "Formulaire d’admission"
+        "Formulaire d’admission",
+        "Photo récente",
+        "Preuve d’âge"
       ],
       "tips": [],
       "phone": "418-883-2437"
@@ -40806,7 +41027,7 @@ const BENEFITS = [
     "category": "Transit",
     "amount": "Trajets en autobus adapté, 4 $ dans la première zone",
     "summary": "Un transport sur réservation pour les personnes handicapées d’Amos.",
-    "note": "Du lundi au vendredi, de 7 h 30 à 17 h, sauf les jours fériés. Réservez la veille avant 15 h.",
+    "note": "Du lundi au vendredi, de 7 h 30 à 17 h, sauf les jours fériés. Pour le lendemain, appelez avant 15 h les jours ouvrables, sauf de midi à 13 h. Réservez avant les fermetures.",
     "requires": [
       "qc",
       "amos",
@@ -40818,7 +41039,7 @@ const BENEFITS = [
         "Un handicap durable limite vos activités normales.",
         "Vous ne pouvez pas utiliser le transport en commun régulier."
       ],
-      "note": "Les personnes de 65 ans et plus peuvent aussi demander le service, mais la clientèle régulière passe en premier."
+      "note": "Le service spécial dès 65 ans suit les trajets de la clientèle régulière, qui reste prioritaire."
     },
     "applyText": "Voir le service et le formulaire",
     "applyUrl": "https://amos.quebec/services/services-aux-citoyens/transport-adapte-amos",
@@ -40833,12 +41054,14 @@ const BENEFITS = [
         ]
       },
       "steps": [
-        "Remplissez le formulaire de demande d’admission.",
-        "Envoyez-le au service et attendez la décision.",
-        "Appelez pour réserver vos trajets."
+        "Pour une admission régulière, remplissez le formulaire et faites attester le handicap par un spécialiste.",
+        "Envoyez le dossier et attendez la décision.",
+        "Pour le service spécial dès 65 ans, appelez pour demander le formulaire distinct."
       ],
       "documents": [
-        "Formulaire de demande d’admission"
+        "Formulaire de demande d’admission",
+        "Photo récente pour l’admission régulière",
+        "Preuve d’âge pour l’admission régulière, si le formulaire l’exige"
       ],
       "tips": [],
       "phone": "819 727-1500"
@@ -40852,7 +41075,7 @@ const BENEFITS = [
     "category": "Transit",
     "amount": "Transport adapté dans 15 municipalités",
     "summary": "Pour les personnes dont le handicap les empêche d’utiliser le transport en commun.",
-    "note": "Réservez la veille avant 14 h, ou le vendredi avant 10 h pour samedi, dimanche et lundi. Le prix varie selon le trajet.",
+    "note": "Réservez avant 14 h la veille, ou avant 10 h le vendredi pour la fin de semaine et le lundi. Vérifiez les délais des jours fériés et annulez au moins 2 h avant. Le prix varie selon le trajet.",
     "requires": [
       "qc",
       "matawinieTransportAdapteArea",
@@ -40873,19 +41096,19 @@ const BENEFITS = [
       "aboutList": {
         "lead": "À savoir :",
         "items": [
-          "Le comité répond dans les 45 jours ouvrables après une demande complète.",
-          "L’accompagnateur obligatoire ne paie pas.",
-          "On paie comptant, avec un billet de 20 $ ou moins."
+          "L’accompagnateur obligatoire ne paie pas, mais sans lui le trajet ne peut pas avoir lieu.",
+          "Payez le montant exact en argent comptant, sans billet de plus de 20 $."
         ]
       },
       "steps": [
         "Remplissez et signez la partie 1 du formulaire.",
-        "Faites remplir la partie 2 par un professionnel de la santé.",
-        "Retournez le tout à la MRC avec une petite photo."
+        "Faites remplir et signer la partie 2 par un professionnel de la santé.",
+        "Retournez le dossier à la MRC."
       ],
       "documents": [
         "Formulaire de demande d’admission",
-        "Photo de 1 pouce par 1 pouce"
+        "Photo de 1 pouce sur 1 pouce",
+        "Preuve d’âge si le formulaire l’exige"
       ],
       "tips": [],
       "phone": "1 877 305-1160"
@@ -40897,9 +41120,9 @@ const BENEFITS = [
     "level": "Baie-Saint-Paul",
     "lang": "fr",
     "category": "Transit",
-    "amount": "Trajets de porte accessible à porte accessible",
+    "amount": "7 $ par trajet simple",
     "summary": "Un transport sur demande pour les personnes handicapées de Charlevoix.",
-    "note": "La page ne donne pas le tarif du transport adapté. Demandez-le avant de réserver.",
+    "note": "Réservez au 418 400-8080 au plus tard à 14 h le jour ouvrable précédent.",
     "requires": [
       "qc",
       "charlevoixTransportAdapteArea",
@@ -40911,7 +41134,7 @@ const BENEFITS = [
         "Vous avez une déficience persistante et significative.",
         "Elle vous empêche d’utiliser le transport collectif régulier."
       ],
-      "note": ""
+      "note": "Ces critères donnent la priorité au service, mais d’autres personnes peuvent voyager selon les places disponibles."
     },
     "applyText": "Voir la demande d’admission",
     "applyUrl": "https://mobilitecharlevoix.ca/transport-adapte/",
@@ -40921,16 +41144,18 @@ const BENEFITS = [
         "lead": "À savoir :",
         "items": [
           "Le véhicule est choisi selon vos besoins.",
-          "Le service dessert 13 localités de Charlevoix."
+          "Vous pouvez demander un trajet en attendant la décision sur votre admission."
         ]
       },
       "steps": [
-        "Téléchargez le formulaire de demande d’admission.",
-        "Faites-le remplir par un professionnel de la santé.",
-        "Envoyez-le par courriel ou par la poste à La Malbaie."
+        "Remplissez votre partie du formulaire de demande d’admission.",
+        "Faites remplir la partie 2 par un professionnel de la santé ou du réseau scolaire qui a accès à votre diagnostic.",
+        "Envoyez le dossier à info@mobilitecharlevoix.ca ou confirmez l’adresse postale avant de l’envoyer."
       ],
       "documents": [
-        "Formulaire de demande d’admission"
+        "Formulaire de demande d’admission",
+        "Photo récente",
+        "Preuve d’âge si le formulaire l’exige"
       ],
       "tips": []
     }
@@ -40943,7 +41168,7 @@ const BENEFITS = [
     "category": "Transit",
     "amount": "Trajets de porte à porte, dès 6,50 $ dans une zone",
     "summary": "Un transport sur réservation pour les personnes handicapées, de Labelle à Saint-Sauveur.",
-    "note": "Réservez la veille avant midi, ou le vendredi avant 9 h pour samedi, dimanche et lundi. Un trajet inutile peut coûter 20 $.",
+    "note": "Réservez avant midi la veille, ou avant 9 h le vendredi pour la fin de semaine et le lundi. Annulez au moins 1 h avant pour éviter une pénalité de 20 $.",
     "requires": [
       "qc",
       "laurentidesTaclTransportAdapteArea",
@@ -40965,7 +41190,9 @@ const BENEFITS = [
         "items": [
           "Les tarifs du guide s’appliquent depuis le 2 janvier 2027.",
           "D’une zone à la zone voisine, le trajet coûte 13 $.",
-          "Hors du territoire, seuls les rendez-vous médicaux à Saint-Jérôme et à Mont-Laurier sont possibles."
+          "Hors du territoire, seuls les rendez-vous médicaux à Saint-Jérôme et à Mont-Laurier sont possibles.",
+          "Si le lundi est férié, réservez avant 9 h le vendredi pour les trajets du samedi au mardi.",
+          "Si le vendredi est férié, réservez avant 9 h le jeudi pour les trajets du vendredi au lundi."
         ]
       },
       "steps": [
@@ -40987,8 +41214,8 @@ const BENEFITS = [
     "lang": "fr",
     "category": "Transit",
     "amount": "Transport adapté sur réservation",
-    "summary": "Pour les personnes à mobilité réduite admises au service.",
-    "note": "Demandez le tarif avant de réserver. À Boischatel, réservez la veille avant 14 h.",
+    "summary": "Transport adapté sur la Côte-de-Beaupré et l’île d’Orléans pour les personnes dont le handicap limite la mobilité.",
+    "note": "À Boischatel, réservez avant 14 h la veille, ou avant 14 h le vendredi pour la fin de semaine et le lundi.",
     "requires": [
       "qc",
       "plumobileTransportAdapteArea",
@@ -41009,18 +41236,22 @@ const BENEFITS = [
       "aboutList": {
         "lead": "À savoir :",
         "items": [
-          "La réponse peut prendre jusqu’à 45 jours ouvrables.",
-          "Votre aide à la mobilité doit mesurer au plus 49 po sur 32 po.",
-          "Elle doit avoir quatre points d’ancrage."
+          "À Boischatel, le service roule tous les jours de 7 h à 23 h.",
+          "Les trajets dans Boischatel sont gratuits.",
+          "Un trajet hors de Boischatel coûte 5 $, sauf pour les enfants de 5 ans ou moins qui voyagent gratuitement.",
+          "La page fixe la limite à 49 po sur 32 po; au-delà de 49 po, confirmez la place, car le formulaire indique 51,5 po.",
+          "L’aide à la mobilité doit avoir quatre points d’ancrage et peser au plus 340 kg, personne comprise."
         ]
       },
       "steps": [
-        "Imprimez le formulaire ou demandez-le par téléphone.",
-        "Remplissez-le au complet.",
-        "Envoyez-le par courriel ou par la poste à Beaupré."
+        "Remplissez la partie 1 du formulaire.",
+        "Faites remplir la partie 2 par un professionnel de la santé ou du réseau scolaire qui a accès à votre diagnostic.",
+        "Envoyez le dossier complet par courriel ou par la poste à Beaupré."
       ],
       "documents": [
-        "Formulaire de demande d’admission"
+        "Formulaire de demande d’admission",
+        "Photo récente",
+        "Preuve d’âge si le formulaire l’exige"
       ],
       "tips": [],
       "phone": "418 827-8484"

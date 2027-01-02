@@ -181,6 +181,60 @@ test("5: the printed plan has the other groups under their own headings with wha
   assert.match(read("public", "app.js"), /renderPrintActionPlan\(groups\.g1, groups\.paused, groups\.g2, groups\.g3\)/);
 });
 
+test("Canada-wide results show only national grants and helpers, unlike standalone directories", () => {
+  const { run } = appContext();
+  run(`${PERSON} answers.province = "other"; answers.city = null;`);
+  const html = run("renderResults()");
+  const grants = [...html.matchAll(/data-result-grant="([^"]+)"/g)].map((m) => m[1]);
+  const helpers = [...html.matchAll(/data-helper="([^"]+)"/g)].map((m) => m[1]);
+  assert.ok(grants.includes("dog-guides"));
+  assert.ok(helpers.includes("rdsp-helpline"));
+  assert.ok(run(`(${JSON.stringify(grants)}).every(id => GRANTS_DIRECTORY.find(g => g.id === id).coverage.includes("CA"))`));
+  assert.ok(run(`(${JSON.stringify(helpers)}).every(id => HELP_ORGS.find(o => o.id === id).coverage.includes("CA"))`));
+  assert.match(run("renderGrants()"), /data-grant-id="easter-seals-ab"/);
+  assert.equal([...run("renderFreeHelpPage()").matchAll(/data-helper=/g)].length, run("HELP_ORGS.length"));
+});
+
+test("Canada-wide action plans omit tracked provincial programs without removing them from Applications", () => {
+  const { run } = appContext();
+  run(`${PERSON} answers.province = "other"; answers.city = null; answers.receives = [];
+    progress = { aish: "submitted", dtc: "submitted" };`);
+  const plan = run("renderPrintActionPlan([])");
+  for (const [id, printed] of [["aish", false], ["dtc", true]]) {
+    const name = run(`reqEscape(BENEFITS.find(b => b.id === "${id}").name)`);
+    assert.equal(plan.includes(`<h2>${name}</h2>`), printed, id);
+    assert.ok(run("renderApplications()").includes(`data-app="${id}"`), id);
+  }
+});
+
+test("changing province clears same-name cities except the shared border city", () => {
+  const { run } = appContext();
+  run("ensurePacks = async () => {};");
+  for (const [from, to, city, expected] of [
+    ["AB", "QC", "Beaumont", null], ["NS", "QC", "Amherst", null],
+    ["AB", "AB", "Beaumont", "Beaumont"], ["AB", "SK", "Lloydminster", "Lloydminster"],
+    ["SK", "AB", "Lloydminster", "Lloydminster"], ["SK", "other", "Lloydminster", null],
+  ]) {
+    run(`answers.province = "${from}"; answers.city = "${city}";`);
+    assert.ok(run(`applyWizardSelection(STEPS.find(s => s.id === "residency"), "${to}")`));
+    assert.equal(run("answers.city"), expected, `${city}: ${from} to ${to}`);
+  }
+});
+
+test("French results translate standard city and area reasons and mark custom English reasons", () => {
+  const { run } = appContext();
+  run(`${PERSON} LANG = "fr";`);
+  const reasons = () => [...run("renderResults()").matchAll(/<span class="why"[^>]*>[^<]+<\/span>/g)].map(m => m[0]);
+  const ab = reasons();
+  assert.ok(ab.includes('<span class="why">Lieu de résidence exigé pour ce programme local : Hinton.</span>'));
+  assert.ok(ab.includes('<span class="why">Ce programme est destiné aux résidents de la région de Spruce Grove qui remplissent ses conditions.</span>'));
+  assert.ok(ab.includes('<span class="why" lang="en">This is a Town of Cochrane program.</span>'));
+  run('answers.province = "QC"; answers.city = "Montréal"; answers.receives = [];');
+  assert.ok(reasons().includes('<span class="why">Ce programme local est destiné aux résidents de la région suivante : Côte-de-Beaupré.</span>'));
+  run(`${PERSON} LANG = "en";`);
+  assert.ok(reasons().includes('<span class="why">This is a local program for Hinton residents.</span>'));
+});
+
 test("6: a page left open past midnight is drawn again, unless a field is in use", () => {
   const { context, run } = appContext();
   let drawn = 0, busy = null;

@@ -3,7 +3,8 @@
   {
    "id": "kawartha-lakes-limo",
    "cities": [
-    "Kawartha Lakes"
+    "Kawartha Lakes",
+    "Lindsay"
    ],
    "province": "ON",
    "level": "Kawartha Lakes",
@@ -17,7 +18,8 @@
     "mode": "all",
     "items": [
      "A physical or functional disability stops you from using the regular bus."
-    ]
+    ],
+    "note": ""
    },
    "applyText": "Get the LIMO application",
    "applyUrl": "https://www.kawarthalakes.ca/media/ttxfjxou/limo-application.pdf",
@@ -28,12 +30,13 @@
      "items": [
       "It runs Monday to Saturday from 7 am to 10 pm, and Sunday from 9 am to 4 pm.",
       "The City page lists a $3.00 single ride, paid with exact change or a token.",
-      "You can book by phone or on the LIMO Booking Portal."
+      "You can book by phone or on the LIMO Booking Portal.",
+      "Children aged 7 and under ride free."
      ]
     },
     "steps": [
-     "Fill out Section A of the application.",
-     "Ask your health care professional to fill out Section B.",
+     "Fill out and sign Section A.",
+     "Have your health care professional fill out and sign Section B.",
      "Send the form to the Transit office by mail, email or fax."
     ],
     "documents": [
@@ -82,8 +85,24 @@
      "claim": "phone",
      "text": "705-324-3331",
      "url": "https://www.kawarthalakes.ca/property-environment/transportation-and-transit/accessible-and-specialized-transit/"
+    },
+    {
+     "claim": "second review",
+     "text": "LIMO operates in Lindsay",
+     "url": "https://www.kawarthalakes.ca/property-environment/transportation-and-transit/accessible-and-specialized-transit/"
+    },
+    {
+     "claim": "second review",
+     "text": "Single Ride – Kids 7 and under Free",
+     "url": "https://www.kawarthalakes.ca/property-environment/transportation-and-transit/accessible-and-specialized-transit/"
+    },
+    {
+     "claim": "second review",
+     "text": "completed in full and signed by you and your health care professional",
+     "url": "https://www.kawarthalakes.ca/media/ttxfjxou/limo-application.pdf"
     }
-   ]
+   ],
+   "reviewed": "2027-01-02"
   },
   {
    "id": "cobourg-wheels",
@@ -95,8 +114,8 @@
    "name": "WHEELS accessible transit (Cobourg)",
    "category": "Transit",
    "amount": "Pre-booked shared rides inside Cobourg",
-   "summary": "Rides for people whose disability keeps them off the regular bus. Support persons ride free.",
-   "note": "Rides stay within town limits. A permanent registration is renewed every 3 years.",
+   "summary": "Rides for people whose disability prevents them from using the regular bus.",
+   "note": "Rides stay within town limits. Renew permanent registration every three years unless staff approve an exception.",
    "gate": "transitBarrier",
    "eligibility": {
     "mode": "all",
@@ -114,20 +133,23 @@
      "items": [
       "The cash fare is $2.50.",
       "Book up to 10 days ahead, and 24 hours ahead if you can.",
-      "Visitors registered with another accessible service can ask to ride.",
-      "You can appeal a decision in writing within 60 days of getting the letter."
+      "Visitors must show proof of eligibility and registration with another accessible service.",
+      "You can appeal a decision in writing within 60 days of getting the letter.",
+      "Call 905-373-0582 to book, including for same-day rides if space is available.",
+      "One required attendant rides free, but other companions pay their own fare.",
+      "Children aged 6 and under ride free."
      ]
     },
     "steps": [
-     "Read the WHEELS policy.",
-     "Fill out the WHEELS application.",
-     "Send it to transit@cobourg.ca or take it to Victoria Hall."
+     "Fill in your parts of the WHEELS form.",
+     "Have your registered health care professional complete Part C.",
+     "Email the application to transit@cobourg.ca or take it to Victoria Hall."
     ],
     "documents": [
-     "WHEELS application"
+     "Include all three parts of the WHEELS form"
     ],
     "tips": [
-     "If you need a ride before your application is processed, call the Transportation Supervisor."
+     "Before approval, call the Transportation Supervisor only for an emergency or compassionate ride."
     ],
     "phone": "905-372-4555"
    },
@@ -196,8 +218,59 @@
      "claim": "phone",
      "text": "905-372-4555",
      "url": "https://www.cobourg.ca/parks-recreation-community/public-transit/wheelchair-accessible-transit/"
+    },
+    {
+     "claim": "second review",
+     "text": "within fourteen (14) business days of submitting your application",
+     "url": "https://www.cobourg.ca/media/ttwp4i1c/wheels-application-form-june-2021.pdf"
+    },
+    {
+     "claim": "second review",
+     "text": "Part C must be completed by your registered health care professional",
+     "url": "https://www.cobourg.ca/media/ttwp4i1c/wheels-application-form-june-2021.pdf"
+    },
+    {
+     "claim": "second review",
+     "text": "same day bookings are also available",
+     "url": "https://www.cobourg.ca/media/nbubyyu2/wheels-policy-updated-2026.pdf"
+    },
+    {
+     "claim": "second review",
+     "text": "Verification of eligibility and registration with another accessible system is required",
+     "url": "https://www.cobourg.ca/media/nbubyyu2/wheels-policy-updated-2026.pdf"
+    },
+    {
+     "claim": "second review",
+     "text": "case-by-case basis",
+     "url": "https://www.cobourg.ca/media/nbubyyu2/wheels-policy-updated-2026.pdf"
+    },
+    {
+     "claim": "second review",
+     "text": "Emergency or Compassionate Grounds",
+     "url": "https://www.cobourg.ca/media/nbubyyu2/wheels-policy-updated-2026.pdf"
+    },
+    {
+     "claim": "second review",
+     "text": "dispatch centre at 905-373-0582",
+     "url": "https://www.cobourg.ca/media/nbubyyu2/wheels-policy-updated-2026.pdf"
+    },
+    {
+     "claim": "second review",
+     "text": "One Personal Attendant is permitted to travel at no cost",
+     "url": "https://www.cobourg.ca/media/nbubyyu2/wheels-policy-updated-2026.pdf"
+    },
+    {
+     "claim": "second review",
+     "text": "A companion is required to pay their own fare",
+     "url": "https://www.cobourg.ca/media/nbubyyu2/wheels-policy-updated-2026.pdf"
+    },
+    {
+     "claim": "second review",
+     "text": "Children 6 and under FREE",
+     "url": "https://www.cobourg.ca/parks-recreation-community/public-transit/wheelchair-accessible-transit/"
     }
-   ]
+   ],
+   "reviewed": "2027-01-02"
   },
   {
    "id": "port-hope-rolls",
@@ -217,7 +290,8 @@
     "items": [
      "You live in the Municipality of Port Hope.",
      "A permanent or temporary disability stops you from boarding the regular bus."
-    ]
+    ],
+    "note": ""
    },
    "applyText": "Apply for ROLLS",
    "applyUrl": "https://www.porthope.ca/your-municipal-government/accessible-transportation",
@@ -228,16 +302,19 @@
      "items": [
       "It runs Monday to Friday from 7 am to 8 pm, and Saturday from 9 am to 4 pm.",
       "Book at least 24 hours ahead.",
-      "Urgent requests may be possible if there is room."
+      "Urgent requests may be possible if there is room.",
+      "Bring the exact fare in cash.",
+      "You may miss the ride if you do not board within five minutes of pickup."
      ]
     },
     "steps": [
-     "Apply online, or in person at 5 Mill Street South.",
-     "Wait for the municipality to tell you if you are approved.",
-     "Call to book your rides."
+     "Apply online or in person at 5 Mill Street South.",
+     "Upload the medical letter or send it to that address by mail or in person.",
+     "Wait for approval before you book a ride."
     ],
     "documents": [
-     "ROLLS application"
+     "ROLLS application",
+     "Include a letter from your attending medical professional that confirms your need for specialized transit"
     ],
     "tips": [],
     "phone": "905-885-9891"
@@ -287,8 +364,34 @@
      "claim": "phone",
      "text": "905-885-9891",
      "url": "https://www.porthope.ca/your-municipal-government/accessible-transportation"
+    },
+    {
+     "claim": "second review",
+     "text": "Applications will not be reviewed or approved until valid note from your attending medical professional is received",
+     "url": "https://www.porthope.ca/Works-and-Engineering/ROLLS-Specialized-Transit-Service-Application"
+    },
+    {
+     "claim": "second review",
+     "text": "Please upload letter confirmation",
+     "url": "https://www.porthope.ca/Works-and-Engineering/ROLLS-Specialized-Transit-Service-Application"
+    },
+    {
+     "claim": "second review",
+     "text": "can also be mailed or dropped off",
+     "url": "https://www.porthope.ca/Works-and-Engineering/ROLLS-Specialized-Transit-Service-Application"
+    },
+    {
+     "claim": "second review",
+     "text": "exact fare with you as our drivers do not carry change",
+     "url": "https://www.porthope.ca/your-municipal-government/accessible-transportation"
+    },
+    {
+     "claim": "second review",
+     "text": "If you don't board within 5 minutes for the pick-up time, you may miss the bus",
+     "url": "https://www.porthope.ca/your-municipal-government/accessible-transportation"
     }
-   ]
+   ],
+   "reviewed": "2027-01-02"
   },
   {
    "id": "owen-sound-mobility-bus",
@@ -300,13 +403,13 @@
    "name": "Mobility Bus Service (Owen Sound)",
    "category": "Transit",
    "amount": "Door-to-door rides on an accessible bus",
-   "summary": "For Owen Sound residents whose limits keep them from using the regular accessible bus.",
-   "note": "No service on Sundays or statutory holidays. You need an approved application before you ride.",
+   "summary": "For people whose limits keep them from using the regular accessible bus.",
+   "note": "No service on Sundays or statutory holidays. Register before riding and book at least 24 hours ahead.",
    "gate": "transitBarrier",
    "eligibility": {
     "mode": "all",
     "items": [
-     "You live in Owen Sound.",
+     "For regular registration, you live in Owen Sound.",
      "A functional limitation stops you from boarding, riding or leaving the regular bus."
     ],
     "note": "The City looks at things like walking 400 m, stamina, and understanding the bus system."
@@ -320,16 +423,17 @@
      "items": [
       "It runs Monday to Friday from 6:30 am to 6 pm, and Saturday from 9 am to 4 pm.",
       "Regular bus passes and tickets also work on the mobility bus.",
-      "If your disability is permanent, you do not need the health form again when you reapply."
+      "Visitors can register with proof of registration for accessible transit at home.",
+      "The form waives Part B for renewals and expired or lost cards, but confirm with the City before leaving it out."
      ]
     },
     "steps": [
      "Fill out Part A of the application.",
-     "Ask your health care professional to fill out Part B.",
-     "Return both parts to the Transit Terminal at 1020 3rd Avenue East."
+     "For Part B, ask a health care professional or an approved Disability Services Executive Director.",
+     "Email mobilitytransit@owensound.ca or confirm the correct address with the City before delivering the form."
     ],
     "documents": [
-     "Mobility Transit Application, Parts A and B"
+     "Mobility Transit Application"
     ],
     "tips": [],
     "phone": "226-908-2827"
@@ -379,8 +483,59 @@
      "claim": "phone",
      "text": "226-908-2827",
      "url": "https://www.owensound.ca/living-here/public-transit/mobility-bus-service/"
+    },
+    {
+     "claim": "second review",
+     "text": "If you have not been notified within 14 days of submitting your application, please contact us.",
+     "url": "https://www.owensound.ca/media/xojbxiix/mobility-application-002.pdf"
+    },
+    {
+     "claim": "second review",
+     "text": "Professional or approved Disability Services Executive Director complete Part B.",
+     "url": "https://www.owensound.ca/media/xojbxiix/mobility-application-002.pdf"
+    },
+    {
+     "claim": "second review",
+     "text": "New applicants. Renewal/Expired and Lost card applicants do not need to have it completed.",
+     "url": "https://www.owensound.ca/media/xojbxiix/mobility-application-002.pdf"
+    },
+    {
+     "claim": "second review",
+     "text": "or by email to mobilitytransit@owensound.ca",
+     "url": "https://www.owensound.ca/media/xojbxiix/mobility-application-002.pdf"
+    },
+    {
+     "claim": "second review",
+     "text": "Transit Terminal at 1020 3rd Avenue East",
+     "url": "https://www.owensound.ca/living-here/public-transit/mobility-bus-service/"
+    },
+    {
+     "claim": "second review",
+     "text": "Clients identified as having a permanent disability by their health care professional will not be required",
+     "url": "https://www.owensound.ca/living-here/public-transit/mobility-bus-service/"
+    },
+    {
+     "claim": "second review",
+     "text": "Visitors can register by providing proof of registration for Mobility Transit in the municipality in which they live",
+     "url": "https://www.owensound.ca/media/tu5lqt0d/os-mobility-transit-policy-revised-october-2016.pdf"
+    },
+    {
+     "claim": "second review",
+     "text": "All bookings must be made at least 24 hours in advance",
+     "url": "https://www.owensound.ca/media/tu5lqt0d/os-mobility-transit-policy-revised-october-2016.pdf"
+    },
+    {
+     "claim": "second review",
+     "text": "808 2nd Avenue East",
+     "url": "https://www.owensound.ca/media/xojbxiix/mobility-application-002.pdf"
+    },
+    {
+     "claim": "second review",
+     "text": "return the completed form to the address listed above",
+     "url": "https://www.owensound.ca/media/xojbxiix/mobility-application-002.pdf"
     }
-   ]
+   ],
+   "reviewed": "2027-01-02"
   },
   {
    "id": "collingwood-transit-plus",
@@ -393,9 +548,9 @@
    "level": "Collingwood",
    "name": "Transit PLUS Specialized Transit (Collingwood, Wasaga Beach, Clearview)",
    "category": "Transit",
-   "amount": "Door-to-door accessible rides in three towns",
-   "summary": "For people whose limits keep them off the regular accessible bus. The three towns share one service and one form.",
-   "note": "You must register first. Approval lasts three years.",
+   "amount": "Door-to-door rides in Collingwood, Wasaga Beach and parts of Clearview",
+   "summary": "For people whose limits keep them off the regular accessible bus.",
+   "note": "Register before riding unless you are an active Collingwood Red Cross rider. Contact Landmark to transfer.",
    "gate": "transitBarrier",
    "eligibility": {
     "mode": "all",
@@ -411,21 +566,26 @@
     "aboutList": {
      "lead": "What to know:",
      "items": [
-      "Landmark runs the service for the three towns.",
-      "You may be told that you need a support person to ride.",
-      "Call if you have not heard back within 14 days of applying."
+      "In Clearview, only areas served by Clearview Transit are covered.",
+      "You may need a support person to ride.",
+      "The card lasts up to three years, or for the expected length of a temporary disability.",
+      "If same-day rides are full, book by 8 pm in Collingwood or 6 pm in Clearview or Wasaga Beach the day before.",
+      "Call Landmark if you have not heard back within 14 days of applying."
      ]
     },
     "steps": [
      "Fill out Part A of the form.",
-     "Ask your health care professional to fill out Part B.",
-     "Return both parts to Landmark or to your town."
+     "Get the supporting document for Part B.",
+     "Email Reserve.ST@landmarkbus.com or give the form to Landmark or your municipality in a sealed envelope."
     ],
     "documents": [
-     "Application form, Parts A and B"
+     "Part A of the application",
+     "A doctor’s note or health document from a licensed health care professional"
     ],
-    "tips": [],
-    "phone": "(705)446-1196"
+    "tips": [
+     "The cutoff is three hours before service ends, so check local hours on holidays."
+    ],
+    "phone": "Clearview: 705-446-9588; Collingwood and Wasaga Beach: 705-446-1196"
    },
    "quotes": [
     {
@@ -462,8 +622,94 @@
      "claim": "phone",
      "text": "(705)446-1196",
      "url": "https://www.collingwood.ca/media/file/specialized-transit-application-form"
+    },
+    {
+     "claim": "second review",
+     "text": "limited to areas currently serviced by Clearview Transit",
+     "url": "https://www.collingwood.ca/community-access-mobility/public-transit"
+    },
+    {
+     "claim": "second review",
+     "text": "will not be required to reapply for TransitPLUS. Existing Red Cross users will still have to contact Landmark Bus Lines",
+     "url": "https://www.collingwood.ca/community-access-mobility/public-transit"
+    },
+    {
+     "claim": "second review",
+     "text": "Where same-day service is unavailable, booking requests for the following day will be accepted up to three hours before the end",
+     "url": "https://www.collingwood.ca/community-access-mobility/public-transit"
+    },
+    {
+     "claim": "second review",
+     "text": "Eligibility will be determined within 14 calendar days of receipt of the complete application form.",
+     "url": "https://www.collingwood.ca/media/file/specializedtransitpolicyaccessible12-2026pdf"
+    },
+    {
+     "claim": "second review",
+     "text": "valid for three (3) years, expiring at the end of the calendar year or for the anticipated length of a temporary disability.",
+     "url": "https://www.collingwood.ca/media/file/specializedtransitpolicyaccessible12-2026pdf"
+    },
+    {
+     "claim": "second review",
+     "text": "Email: Reserve.ST@landmarkbus.com",
+     "url": "https://www.collingwood.ca/media/file/specializedtransitpolicyaccessible12-2026pdf"
+    },
+    {
+     "claim": "second review",
+     "text": "Doctor’s Note or Health document from a Licensed Health Care Professional is required",
+     "url": "https://www.collingwood.ca/media/file/specialized-transit-application-form"
+    },
+    {
+     "claim": "second review",
+     "text": "in a sealed envelope to the Service Provider or respective Municipality",
+     "url": "https://www.collingwood.ca/media/file/specialized-transit-application-form"
+    },
+    {
+     "claim": "second review",
+     "text": "446-9588",
+     "url": "https://www.clearview.ca/municipal-services/public-transit"
+    },
+    {
+     "claim": "second review",
+     "text": "446-1196",
+     "url": "https://www.wasagabeach.com/programs-services/transit/"
+    },
+    {
+     "claim": "second review",
+     "text": "TransitPLUS operates 7 days a week from 6:00 a.m. to 11:00 p.m.",
+     "url": "https://www.collingwood.ca/community-access-mobility/public-transit"
+    },
+    {
+     "claim": "second review",
+     "text": "three hours before the end of the published service period on the day before travel",
+     "url": "https://www.collingwood.ca/community-access-mobility/public-transit"
+    },
+    {
+     "claim": "second review",
+     "text": "If you have not been notified within 14 days of submitting your application, please call us",
+     "url": "https://www.collingwood.ca/media/file/specialized-transit-application-form"
+    },
+    {
+     "claim": "second review",
+     "text": "Part B: Doctor’s Note or Health Document by your Health Care Professional",
+     "url": "https://www.collingwood.ca/media/file/specialized-transit-application-form"
+    },
+    {
+     "claim": "second review",
+     "text": "Schedule 7:00 AM - 9:00 PM 7 days a week",
+     "url": "https://www.clearview.ca/municipal-services/public-transit"
+    },
+    {
+     "claim": "second review",
+     "text": "running daily from 7:00 AM - 9:00 PM",
+     "url": "https://www.wasagabeach.com/programs-services/transit/"
+    },
+    {
+     "claim": "second review",
+     "text": "Specialized Transit hours of service and fares are the same as Conventional Transit Hours and Fares",
+     "url": "https://www.wasagabeach.com/programs-services/transit/"
     }
-   ]
+   ],
+   "reviewed": "2027-01-02"
   },
   {
    "id": "kenora-handitransit",
@@ -571,15 +817,15 @@
    "name": "Bracebridge Mobility (Bracebridge)",
    "category": "Transit",
    "amount": "Shared door-to-door rides in the town's urban area",
-   "summary": "For people with a physical disability who cannot use the regular bus or walk 175 metres.",
-   "note": "You must live inside the town's Urban Centre Boundary. Being older, or blind but able to board a bus, is not enough on its own.",
+   "summary": "For people with a physical disability who cannot use the regular bus and cannot walk 175 metres.",
+   "note": "Being older, or blind but able to board a bus, is not enough on its own.",
    "gate": "route",
    "eligibility": {
     "mode": "all",
     "items": [
      "A physical disability stops you from using the regular bus.",
-     "You cannot walk 175 metres (about 600 feet).",
-     "You live within the Urban Centre Boundary of Bracebridge."
+     "You cannot walk 175 metres.",
+     "For regular registration, you live within the Urban Centre Boundary of Bracebridge."
     ],
     "note": "A mental health or cognitive disability counts only with a physical one that stops you from boarding."
    },
@@ -592,18 +838,25 @@
      "items": [
       "Approval can be temporary, seasonal or permanent.",
       "There is no fee to apply.",
-      "Visitors registered with another accessible service can register for up to 4 months.",
-      "A separate Support Person Transit Card lets a helper ride free on Bracebridge Transit."
+      "Visitors can register for up to four months if they meet local criteria and show proof of eligibility elsewhere.",
+      "Visitors must also explain their disability and travel needs.",
+      "You have temporary eligibility if no decision is made by the deadline.",
+      "Book up to 14 days ahead and at least 3 hours before service ends the day before.",
+      "Book Monday rides by 3 pm Friday.",
+      "Same-day trips depend on availability."
      ]
     },
     "steps": [
-     "Fill out the whole application form.",
-     "Return it in person at 1000 Taylor Court, by email or by fax."
+     "Fill out Section A.",
+     "Ask a health care professional to review Section A and fill out Section B.",
+     "Return the form in person at 1000 Taylor Court, by email or by fax."
     ],
     "documents": [
      "Bracebridge Mobility application form"
     ],
-    "tips": [],
+    "tips": [
+     "A separate Support Person Transit Card lets a helper ride free on Bracebridge Transit."
+    ],
     "phone": "705-645-5264"
    },
    "quotes": [
@@ -661,12 +914,68 @@
      "claim": "phone",
      "text": "705-645-5264",
      "url": "https://www.bracebridge.ca/live-here/bracebridge-transit/bracebridge-mobility/"
+    },
+    {
+     "claim": "second review",
+     "text": "within 14 calendar days of receipt of a completed application",
+     "url": "https://www.bracebridge.ca/live-here/bracebridge-transit/bracebridge-mobility/"
+    },
+    {
+     "claim": "second review",
+     "text": "temporary eligibility until a decision is made",
+     "url": "https://www.bracebridge.ca/live-here/bracebridge-transit/bracebridge-mobility/"
+    },
+    {
+     "claim": "second review",
+     "text": "and unable to walk a distance of 175 metres",
+     "url": "https://www.bracebridge.ca/live-here/bracebridge-transit/bracebridge-mobility/"
+    },
+    {
+     "claim": "second review",
+     "text": "for a maximum of 4 months providing they meet current Bracebridge Mobility eligibility criteria",
+     "url": "https://www.bracebridge.ca/live-here/bracebridge-transit/bracebridge-mobility/"
+    },
+    {
+     "claim": "second review",
+     "text": "must provide proof of eligibility with another accessible specialized transit system and provide information on their disability and travel needs",
+     "url": "https://www.bracebridge.ca/live-here/bracebridge-transit/bracebridge-mobility/"
+    },
+    {
+     "claim": "second review",
+     "text": "Booking requests may be made 14 days in advance, and up to 3 hours before the end of service",
+     "url": "https://www.bracebridge.ca/live-here/bracebridge-transit/bracebridge-mobility/"
+    },
+    {
+     "claim": "second review",
+     "text": "bookings for Mondays should be arranged by 3:00 p.m. the Friday prior",
+     "url": "https://www.bracebridge.ca/live-here/bracebridge-transit/bracebridge-mobility/"
+    },
+    {
+     "claim": "second review",
+     "text": "Same day service is subject to availability",
+     "url": "https://www.bracebridge.ca/live-here/bracebridge-transit/bracebridge-mobility/"
+    },
+    {
+     "claim": "second review",
+     "text": "Health Care Professional to have Section A reviewed and Section B completed",
+     "url": "https://bracebridge.civicweb.net/document/24944/"
+    },
+    {
+     "claim": "second review",
+     "text": "Both Section A and Section B must be completed",
+     "url": "https://bracebridge.civicweb.net/document/24944/"
+    },
+    {
+     "claim": "second review",
+     "text": "Approved clients must reside within the Urban Centre Boundary of the Town of Bracebridge",
+     "url": "https://www.bracebridge.ca/live-here/bracebridge-transit/bracebridge-mobility/"
     }
    ],
    "route": {
     "short": "Check the walking and address rules",
     "unmet": "You need a physical disability that keeps you off the bus, and a home inside the town boundary."
-   }
+   },
+   "reviewed": "2027-01-02"
   },
   {
    "id": "dryden-mylift",
@@ -679,16 +988,16 @@
    "category": "Transit",
    "amount": "Accessible bus rides in Dryden, booked by phone",
    "summary": "A city bus you register for once and then book by phone.",
-   "note": "The City page does not list the fare, the hours or the exact rider rules. Ask when you call.",
+   "note": "The City page does not list fares or hours, so ask when you call.",
    "gate": "route",
    "eligibility": {
     "mode": "any",
     "items": [
-     "You have a disability or an accessibility issue.",
-     "You are a senior or a youth.",
-     "You have a low income."
+     "You are 55 or older.",
+     "You have a low income or a disability, including a temporary disability.",
+     "You are a Patricia Senior Services client or have a referral from another agency."
     ],
-    "note": "The City names these groups for community transportation in the area."
+    "note": "These are screening categories on the form, not automatic approval."
    },
    "applyText": "Register for MyLift",
    "applyUrl": "https://www.dryden.ca/public-services/transportation/",
@@ -732,12 +1041,18 @@
      "claim": "phone",
      "text": "807-223-3568",
      "url": "https://www.dryden.ca/public-services/transportation/"
+    },
+    {
+     "claim": "second review",
+     "text": "Senior (age 55+) Low Income Disabled Temporary Disabled (Post-surgery, Physio, etc.) Patricia Senior Services Client Other Agency referral",
+     "url": "https://forms.dryden.ca/MyLift-Transportation-Registration-Form"
     }
    ],
    "route": {
     "short": "Check the rider rules with the City",
     "unmet": "The City page does not give exact rules, so MyLift confirms if you can ride."
-   }
+   },
+   "reviewed": "2027-01-02"
   },
   {
    "id": "meaford-moves-plus",
@@ -755,10 +1070,10 @@
    "eligibility": {
     "mode": "all",
     "items": [
-     "You live in the Municipality of Meaford.",
+     "For regular registration, you live in the Municipality of Meaford.",
      "You have a permanent or temporary disability."
     ],
-    "note": "Show it with a health professional's signature, or with proof such as an Accessible Parking Permit or ODSP."
+    "note": ""
    },
    "applyText": "Read how to apply",
    "applyUrl": "https://www.meaford.ca/transit/",
@@ -769,21 +1084,27 @@
      "items": [
       "Income and age do not count.",
       "A support person you need rides free.",
-      "Up to two companions can come and pay the same fare.",
-      "Medical trips go to Collingwood, Thornbury and Owen Sound."
+      "Declare up to two companions at booking, subject to space.",
+      "Companions pay the regular fare unless they are under three.",
+      "Medical trips go to Collingwood, Thornbury and Owen Sound.",
+      "Visitors can apply with proof of home service registration and details of their stay.",
+      "The card lasts up to three years, or for the expected length of a temporary disability."
      ]
     },
     "steps": [
-     "Fill out the Meaford Moves application.",
-     "Have a health professional sign it, or give your parking permit details.",
+     "Fill out Parts A and B using one of the listed kinds of proof.",
+     "Send the form to the Accessibility Coordinator at 21 Trowbridge Street West.",
      "Call to book once you have your pass."
     ],
     "documents": [
      "Meaford Moves application",
-     "Health professional's signature, or proof such as a parking permit or ODSP"
+     "For Part B, give proof of a parking permit, ODSP or CPP disability pension",
+     "Instead of that proof, a health professional or client care coordinator can fill out Part B"
     ],
     "tips": [
-     "Check that your scooter or power wheelchair fits before your first ride."
+     "Check that your scooter or power wheelchair fits before your first ride.",
+     "If you use a three-wheel scooter, you must transfer to a regular seat.",
+     "The policy lists transit@meaford.ca and the form lists info@meaford.ca, so confirm before emailing."
     ],
     "phone": "519-538-5577"
    },
@@ -847,12 +1168,78 @@
      "claim": "phone",
      "text": "519-538-5577",
      "url": "https://www.meaford.ca/transit/"
+    },
+    {
+     "claim": "second review",
+     "text": "within 14 calendar days of receipt of the complete application form",
+     "url": "https://www.meaford.ca/wp-content/uploads/2026/06/2018-63-specialized-transit-policy.pdf"
+    },
+    {
+     "claim": "second review",
+     "text": "Both Part A and Part B must be completed",
+     "url": "https://www.meaford.ca/wp-content/uploads/2026/06/2018-63-specialized-transit-policy.pdf"
+    },
+    {
+     "claim": "second review",
+     "text": "Proof of CPP Disability Pension - Proof of ODSP - Proof of personal accessible parking permit",
+     "url": "https://www.meaford.ca/wp-content/uploads/2026/06/2018-63-specialized-transit-policy.pdf"
+    },
+    {
+     "claim": "second review",
+     "text": "client care coordinator can complete Part B",
+     "url": "https://www.meaford.ca/wp-content/uploads/2026/06/2018-63-specialized-transit-policy.pdf"
+    },
+    {
+     "claim": "second review",
+     "text": "Accessibility Coordinator Municipality of Meaford 21 Trowbridge Street West Meaford, N4L 1A1 transit@meaford.ca",
+     "url": "https://www.meaford.ca/wp-content/uploads/2026/06/2018-63-specialized-transit-policy.pdf"
+    },
+    {
+     "claim": "second review",
+     "text": "Visitors can apply by providing proof of registration for Specialized Transit in the municipality in which they live",
+     "url": "https://www.meaford.ca/wp-content/uploads/2026/06/2018-63-specialized-transit-policy.pdf"
+    },
+    {
+     "claim": "second review",
+     "text": "how many Companions are travelling",
+     "url": "https://www.meaford.ca/wp-content/uploads/2026/06/2018-63-specialized-transit-policy.pdf"
+    },
+    {
+     "claim": "second review",
+     "text": "subject to vehicle capacity, paying regular fare",
+     "url": "https://www.meaford.ca/wp-content/uploads/2026/06/2018-63-specialized-transit-policy.pdf"
+    },
+    {
+     "claim": "second review",
+     "text": "exception of children under the age of three (3)",
+     "url": "https://www.meaford.ca/wp-content/uploads/2026/06/2018-63-specialized-transit-policy.pdf"
+    },
+    {
+     "claim": "second review",
+     "text": "valid for three (3) years, expiring at the end of the calendar year or for the anticipated length of a temporary disability",
+     "url": "https://www.meaford.ca/wp-content/uploads/2026/06/2018-63-specialized-transit-policy.pdf"
+    },
+    {
+     "claim": "second review",
+     "text": "3-wheel scooter with or without guide wheels are required to transfer to regular Transit vehicle seats",
+     "url": "https://www.meaford.ca/wp-content/uploads/2026/06/2018-63-specialized-transit-policy.pdf"
+    },
+    {
+     "claim": "second review",
+     "text": "as well as the length of their stay",
+     "url": "https://www.meaford.ca/wp-content/uploads/2026/06/2018-63-specialized-transit-policy.pdf"
+    },
+    {
+     "claim": "second review",
+     "text": "or via E-Mail to info@meaford.ca",
+     "url": "https://www.meaford.ca/wp-content/uploads/2026/06/meaford-moves-application.pdf"
     }
    ],
    "route": {
     "short": "Check your home address and proof of disability",
     "unmet": "You must live in Meaford and show a permanent or temporary disability."
-   }
+   },
+   "reviewed": "2027-01-02"
   },
   {
    "id": "dysart-dymo-bus",
@@ -863,14 +1250,14 @@
    "level": "Dysart et al (Haliburton)",
    "name": "DYMO Bus (Dysart et al, Haliburton)",
    "category": "Transit",
-   "amount": "Door-to-door rides, from $9 one way in the village",
-   "summary": "A wheelchair accessible bus for residents who cannot use regular transportation because of a disability.",
+   "amount": "$9 one way in Area 1; $7 for Wednesday grocery trips",
+   "summary": "A wheelchair accessible bus for people who cannot use regular transportation because of a disability.",
    "note": "Weekdays from 9 am to 3 pm. Longer trips cost more, and the listed rates date from August 2023, so confirm yours.",
    "gate": "transitBarrier",
    "eligibility": {
     "mode": "all",
     "items": [
-     "You live in Dysart et al.",
+     "For regular registration, you live in Dysart et al.",
      "A disability stops you from using regular transportation."
     ],
     "note": "It is not based on a particular disability, age or income."
@@ -882,10 +1269,10 @@
     "aboutList": {
      "lead": "What to know:",
      "items": [
-      "Approval can be temporary or permanent.",
-      "You hear back within 14 days of a complete application.",
-      "If it takes longer, you can ride until there is a decision.",
-      "You can appeal a refusal in writing."
+      "Approval can be unconditional, conditional or temporary.",
+      "You have temporary eligibility if no decision is made by the deadline.",
+      "You can appeal a refusal in writing.",
+      "Visitors on another accessible service must meet local rules and stay less than 3 weeks in any 12 months."
      ]
     },
     "steps": [
@@ -896,7 +1283,7 @@
      "DYMO Bus application"
     ],
     "tips": [],
-    "phone": "705-457-1740"
+    "phone": "Application help: 705-457-1740; ride booking: 705-457-5076"
    },
    "quotes": [
     {
@@ -948,8 +1335,44 @@
      "claim": "phone",
      "text": "705-457-1740",
      "url": "https://www.dysartetal.ca/living-in-our-community/accessibility/accessible-transportation/"
+    },
+    {
+     "claim": "second review",
+     "text": "$ 9.00 per person each direction within this area $ 7.00 per person each direction for Wednesday grocery shopping",
+     "url": "https://www.dysartetal.ca/living-in-our-community/accessibility/accessible-transportation/"
+    },
+    {
+     "claim": "second review",
+     "text": "Temporary Eligibility",
+     "url": "https://www.dysartetal.ca/living-in-our-community/accessibility/accessible-transportation/"
+    },
+    {
+     "claim": "second review",
+     "text": "conditional Eligibility",
+     "url": "https://www.dysartetal.ca/living-in-our-community/accessibility/accessible-transportation/"
+    },
+    {
+     "claim": "second review",
+     "text": "less than 3 weeks in any 12-month period",
+     "url": "https://www.dysartetal.ca/living-in-our-community/accessibility/accessible-transportation/"
+    },
+    {
+     "claim": "second review",
+     "text": "Visitors must meet the eligibility requirements",
+     "url": "https://www.dysartetal.ca/living-in-our-community/accessibility/accessible-transportation/"
+    },
+    {
+     "claim": "second review",
+     "text": "Municipal Office cannot arrange bookings",
+     "url": "https://www.dysartetal.ca/living-in-our-community/accessibility/accessible-transportation/"
+    },
+    {
+     "claim": "second review",
+     "text": "Haliburton Bus Lines - 705-457-5076",
+     "url": "https://www.dysartetal.ca/living-in-our-community/accessibility/accessible-transportation/"
     }
-   ]
+   ],
+   "reviewed": "2027-01-02"
   },
   {
    "id": "saugeen-mobility-transit",
@@ -970,14 +1393,14 @@
    "level": "Saugeen Shores",
    "name": "Saugeen Mobility and Regional Transit",
    "category": "Transit",
-   "amount": "Booked accessible rides in 11 Grey and Bruce towns",
+   "amount": "Accessible rides in 11 member municipalities and some destinations outside them",
    "summary": "For residents who cannot use a regular bus or taxi because of a physical or mental challenge.",
-   "note": "You must register before you book. Fees apply, and the schedule fills quickly around holidays.",
+   "note": "Register before booking and cancel by 1 pm the previous business day. Published late fees differ, so check with SMART.",
    "gate": "transitBarrier",
    "eligibility": {
     "mode": "all",
     "items": [
-     "You live in one of the 11 towns served.",
+     "For regular registration, you live in a member municipality.",
      "A physical or mental challenge stops you from using a regular bus or taxi."
     ],
     "note": "The challenge can be temporary or seasonal."
@@ -990,8 +1413,11 @@
      "lead": "What to know:",
      "items": [
       "Family, friends and attendants can register and book for you.",
-      "See the user fees page for the cost of your trip.",
-      "Give as much notice as you can."
+      "Book at least two business days ahead unless a shorter-notice ride is available.",
+      "There is no service on Sundays or statutory holidays except for dialysis.",
+      "Some destinations up to 20 km beyond member borders and some farther dialysis clinics are served.",
+      "Eligible visitors staying in member municipalities can use the service.",
+      "Some hospital or care facility discharges get one-way trips from a member area to a non-member area."
      ]
     },
     "steps": [
@@ -1000,7 +1426,8 @@
      "Book your ride once you are approved."
     ],
     "documents": [
-     "Online client registration form"
+     "Online client registration form",
+     "A doctor’s certificate may be required"
     ],
     "tips": [],
     "phone": "519-881-2504"
@@ -1035,8 +1462,59 @@
      "claim": "phone",
      "text": "519-881-2504",
      "url": "https://saugeenmobility.ca/getting-started/"
+    },
+    {
+     "claim": "second review",
+     "text": "disabled visitors",
+     "url": "https://saugeenmobility.ca/eligibility-policy/"
+    },
+    {
+     "claim": "second review",
+     "text": "a Doctor’s Certificate may be required",
+     "url": "https://saugeenmobility.ca/eligibility-policy/"
+    },
+    {
+     "claim": "second review",
+     "text": "a non-member municipality from a hospital or care facility in a member municipality. Service will be a single one-way ride",
+     "url": "https://saugeenmobility.ca/eligibility-policy/"
+    },
+    {
+     "claim": "second review",
+     "text": "destinations up to 20 km from SMART membership area borders and to dialysis clinics in Orangeville, Palmerston or Goderich",
+     "url": "https://saugeenmobility.ca/user-fees/"
+    },
+    {
+     "claim": "second review",
+     "text": "No service Sundays or Statutory Holidays (except for dialysis)",
+     "url": "https://saugeenmobility.ca/user-fees/"
+    },
+    {
+     "claim": "second review",
+     "text": "Rides must be cancelled by 1:00pm the business day before.",
+     "url": "https://saugeenmobility.ca/user-fees/"
+    },
+    {
+     "claim": "second review",
+     "text": "A fee of 50% of the missed ride cost",
+     "url": "https://saugeenmobility.ca/user-fees/"
+    },
+    {
+     "claim": "second review",
+     "text": "at least 2 business day in advance. Short notice rides will be accommodated where possible.",
+     "url": "https://saugeenmobility.ca/clientservice-overview/"
+    },
+    {
+     "claim": "second review",
+     "text": "A charge of $25 will be invoiced for any individual ride not needed by a client",
+     "url": "https://saugeenmobility.ca/clientservice-overview/"
+    },
+    {
+     "claim": "second review",
+     "text": "that is NOT cancelled by 1:00pm the business day before",
+     "url": "https://saugeenmobility.ca/clientservice-overview/"
     }
-   ]
+   ],
+   "reviewed": "2027-01-02"
   },
   {
    "id": "simcoe-linx-plus",
@@ -1046,7 +1524,14 @@
     "Collingwood",
     "Wasaga Beach",
     "New Tecumseth",
-    "Bradford West Gwillimbury"
+    "Bradford West Gwillimbury",
+    "Elmvale",
+    "Midhurst",
+    "Angus",
+    "Stayner",
+    "Oro Station",
+    "Waubaushene",
+    "Coldwater"
    ],
    "province": "ON",
    "level": "Midland",
@@ -1054,12 +1539,12 @@
    "category": "Transit",
    "amount": "Door-to-door rides between Simcoe County towns",
    "summary": "Booked rides near the LINX routes, for people approved by the county.",
-   "note": "Weekdays only, and within 1 km of a LINX route. Late cancellations cost $3 and no-shows cost $5.",
+   "note": "Rides run within 1 km of LINX routes on weekdays except statutory holidays. Cancel at least 3 hours ahead to avoid a fee.",
    "gate": "transitBarrier",
    "eligibility": {
     "mode": "all",
     "items": [
-     "A disability makes it hard or impossible for you to use the regular LINX bus."
+     "A disability prevents you from using regular LINX buses all the time or under certain conditions."
     ],
     "note": "The county looks at each person, and it is not based on a particular disability."
    },
@@ -1071,21 +1556,21 @@
      "lead": "What to know:",
      "items": [
       "The fare is the same as the regular LINX bus.",
-      "A helper you are required to have rides free.",
+      "One required attendant aged 12 or older rides free and must come on every trip.",
       "Book up to 7 days ahead.",
-      "The county reviews complete applications within 7 days."
+      "Staff review late cancellations and no-shows before charging $3 for a late cancellation or $5 for a no-show."
      ]
     },
     "steps": [
      "Download the application form or use the resident portal.",
-     "Fill out all 4 pages.",
+     "Fill out your part and have your treating licensed health care professional fill out Part B.",
      "Send it to the County of Simcoe Transit Department."
     ],
     "documents": [
      "LINX PLUS+ application, all 4 pages"
     ],
     "tips": [
-     "Barrie and Orillia residents apply through their own city's service."
+     "For cross-boundary rides, Barrie and Orillia residents apply through their home transit agency."
     ],
     "phone": "1-800-263-3199"
    },
@@ -1144,8 +1629,99 @@
      "claim": "phone",
      "text": "1-800-263-3199",
      "url": "https://simcoe.ca/residents/linx-transit/accessible-transit/"
+    },
+    {
+     "claim": "second review",
+     "text": "prevent them from being able to access the County of Simcoe’s conventional",
+     "url": "https://simcoe.ca/wp-content/uploads/2025/07/Simcoe-County-Linx-Plus-Application.pdf"
+    },
+    {
+     "claim": "second review",
+     "text": "Have your health-care professional complete Part B",
+     "url": "https://simcoe.ca/wp-content/uploads/2025/07/Simcoe-County-Linx-Plus-Application.pdf"
+    },
+    {
+     "claim": "second review",
+     "text": "To be completed by treating Licensed Health-Care Professional",
+     "url": "https://simcoe.ca/wp-content/uploads/2025/07/Simcoe-County-Linx-Plus-Application.pdf"
+    },
+    {
+     "claim": "second review",
+     "text": "within 1 kilometer​​​ of our existing routes",
+     "url": "https://simcoe.ca/residents/linx-transit/accessible-transit/"
+    },
+    {
+     "claim": "second review",
+     "text": "There is no service on Saturdays, Sundays or Statutory Holidays",
+     "url": "https://simcoe.ca/residents/linx-transit/accessible-transit/"
+    },
+    {
+     "claim": "second review",
+     "text": "a minimum of 3 hours’ notice is required to avoid extra charges",
+     "url": "https://simcoe.ca/residents/linx-transit/accessible-transit/"
+    },
+    {
+     "claim": "second review",
+     "text": "the Attendant must accompany you on all trips. One Attendant is permitted to travel with you at no cost",
+     "url": "https://simcoe.ca/residents/linx-transit/accessible-transit/"
+    },
+    {
+     "claim": "second review",
+     "text": "must be 12 years of age or older",
+     "url": "https://simcoe.ca/residents/linx-transit/accessible-transit/"
+    },
+    {
+     "claim": "second review",
+     "text": "their home transit agency to complete a cross-boundary application",
+     "url": "https://simcoe.ca/residents/linx-transit/accessible-transit/"
+    },
+    {
+     "claim": "second review",
+     "text": "ElmvaleMid/Pen - Transit Transfer Midhurst",
+     "url": "https://simcoe.ca/residents/linx-transit/routes-schedules/route-1/"
+    },
+    {
+     "claim": "second review",
+     "text": "AngusBarrie BrentwoodStayner",
+     "url": "https://simcoe.ca/residents/linx-transit/routes-schedules/route-2/"
+    },
+    {
+     "claim": "second review",
+     "text": "Oro Station",
+     "url": "https://simcoe.ca/residents/linx-transit/routes-schedules/route-3/"
+    },
+    {
+     "claim": "second review",
+     "text": "Waubaushene",
+     "url": "https://simcoe.ca/residents/linx-transit/routes-schedules/route-6/"
+    },
+    {
+     "claim": "second review",
+     "text": "Coldwater",
+     "url": "https://simcoe.ca/residents/linx-transit/routes-schedules/route-6/"
+    },
+    {
+     "claim": "second review",
+     "text": "temporary or conditional basis, depending on the registered user’s eligibility",
+     "url": "https://simcoe.ca/residents/linx-transit/accessible-transit/"
+    },
+    {
+     "claim": "second review",
+     "text": "Transit staff will review each reported no-show or late cancellation before applying a fee or service restriction",
+     "url": "https://simcoe.ca/residents/linx-transit/accessible-transit/"
+    },
+    {
+     "claim": "second review",
+     "text": "No-shows are subject to a $5.00 added fee",
+     "url": "https://simcoe.ca/residents/linx-transit/accessible-transit/"
+    },
+    {
+     "claim": "second review",
+     "text": "subject to a $3.00 extra fee",
+     "url": "https://simcoe.ca/residents/linx-transit/accessible-transit/"
     }
-   ]
+   ],
+   "reviewed": "2027-01-02"
   },
   {
    "id": "prince-edward-county-specialized-transit",
@@ -1156,16 +1732,16 @@
    "level": "Prince Edward County",
    "name": "County Transit Specialized Service (Prince Edward County)",
    "category": "Transit",
-   "amount": "On-demand rides from $5, plus lower bus fares",
+   "amount": "Scheduled specialized rides from $5, plus lower regular bus fares",
    "summary": "Booked rides and lower County Transit fares for registered clients.",
-   "note": "The price starts at $5 and adds $1 for each transit zone you cross. Ask for your price before you book.",
+   "note": "Book scheduled specialized rides at least one day ahead. Medical appointments take priority.",
    "gate": "route",
    "eligibility": {
     "mode": "any",
     "items": [
      "You have a disability.",
      "You are 55 or older.",
-     "You are experiencing housing insecurity or homelessness."
+     "You are experiencing housing insecurity or homelessness and have a referral from a local agency."
     ],
     "note": "The form says you may be asked for papers from your health care provider."
    },
@@ -1176,6 +1752,8 @@
     "aboutList": {
      "lead": "What to know:",
      "items": [
+      "Scheduled specialized rides cost $5 plus $1 per zone crossed.",
+      "Spare seats booked in the app cost a flat $5.",
       "Registered clients pay $2.50, $4 or $7 on the regular bus, by distance.",
       "You can ask for curb-to-curb or door-to-door service on the form.",
       "The form also asks if you need an attendant to travel with you."
@@ -1222,12 +1800,38 @@
      "claim": "phone",
      "text": "1-855-283-9640",
      "url": "https://www.thecounty.ca/public-and-specialized-transit/"
+    },
+    {
+     "claim": "second review",
+     "text": "people experiencing housing insecurity (with a referral from a local agency)",
+     "url": "https://www.thecounty.ca/public-and-specialized-transit/"
+    },
+    {
+     "claim": "second review",
+     "text": "Trips must be booked at least one day in advance",
+     "url": "https://www.thecounty.ca/public-and-specialized-transit/"
+    },
+    {
+     "claim": "second review",
+     "text": "medical appointments taking precedence over other",
+     "url": "https://www.thecounty.ca/public-and-specialized-transit/"
+    },
+    {
+     "claim": "second review",
+     "text": "$5.00 plus $1.00 for each transit \"zone\" crossed during the trip",
+     "url": "https://www.thecounty.ca/wp-content/uploads/2025/06/New-fare-schedule-June-17-2025.docx.pdf"
+    },
+    {
+     "claim": "second review",
+     "text": "flat fee of $5.00 regardless of distance travelled",
+     "url": "https://www.thecounty.ca/wp-content/uploads/2025/06/New-fare-schedule-June-17-2025.docx.pdf"
     }
    ],
    "route": {
     "short": "Check that one of the client groups fits you",
     "unmet": "You must register as a person with a disability, aged 55 or older, or without stable housing."
-   }
+   },
+   "reviewed": "2027-01-02"
   },
   {
    "id": "norfolk-support-person",
@@ -1247,7 +1851,8 @@
     "items": [
      "You have a disability.",
      "A support person comes with you on the bus."
-    ]
+    ],
+    "note": ""
    },
    "applyText": "Read the accessibility rules",
    "applyUrl": "https://www.norfolkcounty.ca/home-property-and-neighbourhood/public-transit-ride-norfolk/riding-with-us/public-transit-accessibility/",
@@ -1257,13 +1862,12 @@
      "lead": "Also on the bus:",
      "items": [
       "Buses have a lift at the rear, with a limit of 800 lbs.",
-      "Ask the operator to lower the lift.",
+      "Wheelchairs must have tie-downs so they can be secured on the bus.",
       "Service animals are welcome."
      ]
     },
     "steps": [
-     "Tell the operator that you travel with a support person.",
-     "Ask for the lift if you need it."
+     "Ask the operator to lower the lift if needed."
     ],
     "documents": [],
     "tips": []
@@ -1288,12 +1892,23 @@
      "claim": "detail",
      "text": "We welcome people with disabilities and their service animals.",
      "url": "https://www.norfolkcounty.ca/home-property-and-neighbourhood/public-transit-ride-norfolk/riding-with-us/public-transit-accessibility/"
+    },
+    {
+     "claim": "second review",
+     "text": "There shall be no charge to support persons accompanying a person with a disability while using Ride Norfolk",
+     "url": "https://www.norfolkcounty.ca/home-property-and-neighbourhood/public-transit-ride-norfolk/riding-with-us/public-transit-accessibility/"
+    },
+    {
+     "claim": "second review",
+     "text": "Wheelchairs must have the appropriate tie-downs mechanisms",
+     "url": "https://www.norfolkcounty.ca/home-property-and-neighbourhood/public-transit-ride-norfolk/riding-with-us/public-transit-accessibility/"
     }
    ],
    "route": {
     "short": "Check that a support person travels with you",
     "unmet": "You need a disability and a support person who rides with you."
-   }
+   },
+   "reviewed": "2027-01-02"
   },
   {
    "id": "shelburne-low-income-tax-exemption",
@@ -1331,15 +1946,16 @@
     },
     "steps": [
      "Fill out the form and add up the household income.",
-     "Attach a copy of your 2025 Notice of Assessment.",
+     "Have the assessed owners sign and call the Tax Office at extension 222 to confirm who else must sign.",
      "Email it, mail it, or drop it off at 414 Woodlawn Drive."
     ],
     "documents": [
-     "Application form",
-     "2025 Notice of Assessment from the Canada Revenue Agency"
+     "Signed application form",
+     "A 2025 CRA Notice of Assessment from each household member"
     ],
     "tips": [
-     "This is for the Municipality of the District, so check your tax bill if you live in the Town of Shelburne."
+     "This is for the Municipality of the District, so check your tax bill if you live in the Town of Shelburne.",
+     "The website asks for all household members to sign, but the form lists only assessed owners."
     ],
     "phone": "902-875-3544"
    },
@@ -1383,12 +1999,48 @@
      "claim": "phone",
      "text": "902-875-3544",
      "url": "https://www.municipalityofshelburne.ca/wp-content/uploads/2026/04/Low-Income-Application-2026-2027.pdf"
+    },
+    {
+     "claim": "second review",
+     "text": "including all persons residing within the home",
+     "url": "https://www.municipalityofshelburne.ca/property-tax/"
+    },
+    {
+     "claim": "second review",
+     "text": "A copy of the 2025 Notice of Assessment from Canada Revenue Agency must be provided",
+     "url": "https://www.municipalityofshelburne.ca/property-tax/"
+    },
+    {
+     "claim": "second review",
+     "text": "A signed application, by all persons within the home",
+     "url": "https://www.municipalityofshelburne.ca/property-tax/"
+    },
+    {
+     "claim": "second review",
+     "text": "902-875-3544 ext. 222",
+     "url": "https://www.municipalityofshelburne.ca/property-tax/"
+    },
+    {
+     "claim": "second review",
+     "text": "Signature of Assessed Owner(s) applying for exemption",
+     "url": "https://www.municipalityofshelburne.ca/wp-content/uploads/2026/04/Low-Income-Application-2026-2027.pdf"
+    },
+    {
+     "claim": "second review",
+     "text": "Proof of such must be provided by all persons within the home providing their prior years Notice of Assessment from Canada Revenue Agency",
+     "url": "https://www.municipalityofshelburne.ca/wp-content/uploads/2025/04/Policy-12-Low-Income-Property-Tax-Exemption.pdf"
+    },
+    {
+     "claim": "second review",
+     "text": "the assessed owner that is applying for the grant to sign the application",
+     "url": "https://www.municipalityofshelburne.ca/wp-content/uploads/2025/04/Policy-12-Low-Income-Property-Tax-Exemption.pdf"
     }
    ],
    "route": {
     "short": "Check home ownership, household income and paid taxes",
     "unmet": "You must own and live in the home, have a low household income, and have last year's taxes paid."
-   }
+   },
+   "reviewed": "2027-01-02"
   },
   {
    "id": "regim-transport-adapte",
@@ -1397,7 +2049,28 @@
     "Sainte-Anne-des-Monts",
     "Cap-Chat",
     "Bonaventure",
-    "Carleton-sur-Mer"
+    "Carleton-sur-Mer",
+    "Sainte-Madeleine-de-la-Rivière-Madeleine",
+    "Shigawake",
+    "Matapédia",
+    "Saint-Georges-de-Malbaie",
+    "Coin-du-Banc",
+    "La Martre",
+    "Marsoui",
+    "Rivière-à-Claude",
+    "Mont-Saint-Pierre",
+    "Saint-Maxime-du-Mont-Louis",
+    "Saint-Godefroi",
+    "Hope Town",
+    "Hope",
+    "Paspébiac",
+    "New Carlisle",
+    "Caplan",
+    "New Richmond",
+    "Maria",
+    "Nouvelle",
+    "Escuminac",
+    "Pointe-à-la-Croix"
    ],
    "province": "QC",
    "level": "Gaspé",
@@ -1405,15 +2078,16 @@
    "category": "Transit",
    "amount": "Du transport adapté sur demande d’admission",
    "summary": "Pour les personnes dont le handicap limite les déplacements en Haute-Gaspésie, à Gaspé et dans la Baie-des-Chaleurs.",
-   "note": "Le service est offert dans les municipalités participantes. Vérifiez la vôtre avant de faire la demande.",
+   "note": "Réservez au moins 24 h à l’avance au 1 877 521-0841. Vérifiez si votre adresse est desservie.",
    "gate": "route",
    "eligibility": {
     "mode": "all",
     "items": [
-     "Vous avez une déficience significative et persistante.",
-     "Vos limites de mobilité justifient le transport adapté."
+     "Votre déficience entraîne une incapacité significative et persistante qui gêne vos activités courantes.",
+     "Vos limites de mobilité justifient le transport adapté.",
+     "Un exemple est de ne pas pouvoir marcher 400 mètres sur un terrain uni."
     ],
-    "note": "Exemples : ne pas pouvoir marcher 400 mètres, monter une marche de 35 cm ou s’orienter."
+    "note": "Un autre exemple est de ne pas pouvoir monter une marche de 35 cm avec appui ou en descendre une sans appui."
    },
    "applyText": "Voir la demande d’admission",
    "applyUrl": "https://regim.info/admission-transport-adapte/",
@@ -1424,7 +2098,8 @@
      "items": [
       "Le paiement se fait en argent comptant ou avec la carte d’accès RÉGÎM.",
       "La carte d’accès est gratuite.",
-      "Rocher-Percé, l’Estran et les Îles ont leur propre service."
+      "La desserte va de Cap-Chat à Sainte-Madeleine-de-la-Rivière-Madeleine et de Shigawake à Matapédia.",
+      "Elle inclut Gaspé et la partie de Percé entre Saint-Georges-de-Malbaie et Coin-du-Banc."
      ]
     },
     "steps": [
@@ -1486,12 +2161,63 @@
      "claim": "cities",
      "text": "(pour les municipalités entre Shigawake et Matapédia)",
      "url": "https://regim.info/admission-transport-adapte/"
+    },
+    {
+     "claim": "second review",
+     "text": "Une réponse vous sera communiquée dans les 45 jours suivant la réception de la demande complète d’admission",
+     "url": "https://regim.info/comment-lutiliser/guide-de-lusager/"
+    },
+    {
+     "claim": "second review",
+     "text": "Un délai minimum de 24 heures est exigé pour toute réservation",
+     "url": "https://regim.info/comment-lutiliser/guide-de-lusager/"
+    },
+    {
+     "claim": "second review",
+     "text": "1 877 521-0841",
+     "url": "https://regim.info/comment-lutiliser/guide-de-lusager/"
+    },
+    {
+     "claim": "second review",
+     "text": "entre Cap-Chat et Sainte-Madeleine-de-la-Rivière-Madeleine inclusivement",
+     "url": "https://regim.info/comment-lutiliser/guide-de-lusager/"
+    },
+    {
+     "claim": "second review",
+     "text": "entre Shigawake et Matapédia inclusivement",
+     "url": "https://regim.info/comment-lutiliser/guide-de-lusager/"
+    },
+    {
+     "claim": "second review",
+     "text": "Gaspé et la partie de la Ville de Percé entre Saint-Georges-de-Malbaie et Coin-du-Banc",
+     "url": "https://regim.info/comment-lutiliser/guide-de-lusager/"
+    },
+    {
+     "claim": "second review",
+     "text": "une déficience entraînant une incapacité significative et persistante",
+     "url": "https://regim.info/admission-transport-adapte/"
+    },
+    {
+     "claim": "second review",
+     "text": "des obstacles dans l’accomplissement d’activités courantes",
+     "url": "https://regim.info/admission-transport-adapte/"
+    },
+    {
+     "claim": "second review",
+     "text": "marcher sur une distance de 400 mètres sur un terrain uni",
+     "url": "https://regim.info/admission-transport-adapte/"
+    },
+    {
+     "claim": "second review",
+     "text": "monter une marche de 35 cm de hauteur avec appui ou d’en descendre une sans appui",
+     "url": "https://regim.info/admission-transport-adapte/"
     }
    ],
    "route": {
     "short": "Vérifiez les critères d’admission du service",
     "unmet": "Il faut un handicap durable qui limite vos déplacements, et l’accord du comité d’admission."
-   }
+   },
+   "reviewed": "2027-01-02"
   },
   {
    "id": "brome-missisquoi-transport-adapte",
@@ -1516,7 +2242,9 @@
     "Saint-Ignace-de-Stanbridge",
     "Sainte-Sabine",
     "Stanbridge East",
-    "Stanbridge Station"
+    "Stanbridge Station",
+    "Ange-Gardien",
+    "Sainte-Brigide-d’Iberville"
    ],
    "province": "QC",
    "level": "Cowansville",
@@ -1524,14 +2252,15 @@
    "category": "Transit",
    "amount": "Trajets de porte à porte, 5 $ par trajet simple",
    "summary": "Un transport sur réservation pour les personnes dont le handicap limite beaucoup la mobilité.",
-   "note": "Le service roule du lundi au samedi, de 7 h à 20 h. Annulez au moins 1 heure avant, sinon il y a une pénalité de 5 $.",
+   "note": "Du lundi au samedi, de 7 h à 20 h. Annulez au moins 1 h avant. La page annonce 5 $, mais la politique prévoit un possible voyage blanc; confirmez les frais.",
    "gate": "route",
    "eligibility": {
     "mode": "all",
     "items": [
      "Votre handicap limite beaucoup votre mobilité et l’usage du transport en commun.",
      "Vous répondez à la politique d’admissibilité du ministère des Transports."
-    ]
+    ],
+    "note": ""
    },
    "applyText": "Voir la demande d’admission",
    "applyUrl": "https://www.mrcbm.qc.ca/transport/transport-adapte",
@@ -1541,19 +2270,22 @@
      "lead": "À savoir :",
      "items": [
       "La passe mensuelle illimitée coûte 130 $.",
-      "Le traitement d’une demande prend 45 jours ouvrables.",
-      "Une fois admis, vous pouvez utiliser le transport adapté ailleurs au Québec."
+      "Hors du territoire, demandez une carte d’admission au 450 263-7010.",
+      "Prévoyez de payer dès 6 ans, sauf si la MRC confirme la gratuité jusqu’à 13 ans avec un adulte.",
+      "Le service couvre 19 municipalités de la MRC, en plus d’Ange-Gardien et de Sainte-Brigide-d’Iberville."
      ]
     },
     "steps": [
-     "Remplissez le formulaire d’admission.",
-     "Envoyez l’original par la poste à la MRC.",
-     "Attendez la décision écrite du comité."
+     "Remplissez la partie 1.",
+     "Faites remplir la partie 2 par un professionnel de la santé ou du réseau scolaire qui a accès au diagnostic.",
+     "Confirmez l’envoi et gardez l’original; la page exige l’original par la poste, mais la politique accepte le courriel."
     ],
     "documents": [
-     "Original du formulaire d’admission"
+     "Formulaire d’admission rempli"
     ],
-    "tips": [],
+    "tips": [
+     "Pour planifier, prévoyez le délai le plus long et vérifiez si votre municipalité est desservie."
+    ],
     "phone": "450-263-7010"
    },
    "quotes": [
@@ -1611,12 +2343,83 @@
      "claim": "phone",
      "text": "450-263-7010",
      "url": "https://www.mrcbm.qc.ca/transport/transport-adapte"
+    },
+    {
+     "claim": "second review",
+     "text": "Le délai de traitement des demandes est de 45 jours ouvrables",
+     "url": "https://www.mrcbm.qc.ca/transport/transport-adapte"
+    },
+    {
+     "claim": "second review",
+     "text": "doit être envoyé par la poste",
+     "url": "https://www.mrcbm.qc.ca/transport/transport-adapte"
+    },
+    {
+     "claim": "second review",
+     "text": "1 heure avant l'heure prévue d'embarquement. Pénalité de 5 $",
+     "url": "https://www.mrcbm.qc.ca/transport/transport-adapte"
+    },
+    {
+     "claim": "second review",
+     "text": "Gratuit pour les enfants de 5 ans et moins accompagnés d’un adulte",
+     "url": "https://www.mrcbm.qc.ca/transport/transport-adapte"
+    },
+    {
+     "claim": "second review",
+     "text": "demander une carte d'admission auprès du service à la clientèle en composant le 450 263-7010",
+     "url": "https://www.mrcbm.qc.ca/transport/transport-adapte"
+    },
+    {
+     "claim": "second review",
+     "text": "Une réponse écrite est transmise dans les 30 jours suivant la réception du dossier complet",
+     "url": "https://d12oqns8b3bfa8.cloudfront.net/mrcbm/documents-policies-studies/Politique_Transport_Adapte_10-2026.pdf?v=1796746595"
+    },
+    {
+     "claim": "second review",
+     "text": "ou par courriel à transport@mrcbm.qc.ca. L’original n’est pas exigé",
+     "url": "https://d12oqns8b3bfa8.cloudfront.net/mrcbm/documents-policies-studies/Politique_Transport_Adapte_10-2026.pdf?v=1796746595"
+    },
+    {
+     "claim": "second review",
+     "text": "au moins 30 minutes avant l’heure d’embarquement",
+     "url": "https://d12oqns8b3bfa8.cloudfront.net/mrcbm/documents-policies-studies/Politique_Transport_Adapte_10-2026.pdf?v=1796746595"
+    },
+    {
+     "claim": "second review",
+     "text": "voyage blanc",
+     "url": "https://d12oqns8b3bfa8.cloudfront.net/mrcbm/documents-policies-studies/Politique_Transport_Adapte_10-2026.pdf?v=1796746595"
+    },
+    {
+     "claim": "second review",
+     "text": "gratuit pour les enfants de 13 ans et moins accompagnés d’un adulte",
+     "url": "https://d12oqns8b3bfa8.cloudfront.net/mrcbm/documents-policies-studies/Politique_Transport_Adapte_10-2026.pdf?v=1796746595"
+    },
+    {
+     "claim": "second review",
+     "text": "un professionnel du réseau de la santé ou du réseau scolaire qui a accès au diagnostic du demandeur",
+     "url": "https://d12oqns8b3bfa8.cloudfront.net/mrcbm/documents-policies-studies/formulaire_admission_fr-sans-mention-photo.pdf?v=1739812077"
+    },
+    {
+     "claim": "second review",
+     "text": "19 dans la MRC Brome-Missisquoi, 1 dans la MRC de Rouville (municipalité d’Ange-Gardien) et 1 dans la MRC du Haut-Richelieu (Sainte-Brigide-d’Iberville)",
+     "url": "https://www.mrcbm.qc.ca/transport/a-propos"
+    },
+    {
+     "claim": "second review",
+     "text": "pas le délai applicable peut entraîner un voyage blanc et les mesures prévues à la section 7",
+     "url": "https://d12oqns8b3bfa8.cloudfront.net/mrcbm/documents-policies-studies/Politique_Transport_Adapte_10-2026.pdf?v=1796746595"
+    },
+    {
+     "claim": "second review",
+     "text": "Gratuit pour les enfants de 13 ans et moins accompagnés d’un adulte",
+     "url": "https://www.mrcbm.qc.ca/transport/nos-services-de-transport"
     }
    ],
    "route": {
     "short": "Vérifiez les critères d’admission du service",
     "unmet": "Il faut un handicap durable qui limite vos déplacements, et l’accord du comité d’admission."
-   }
+   },
+   "reviewed": "2027-01-02"
   },
   {
    "id": "nouvelle-beauce-transport-adapte",
@@ -1636,16 +2439,17 @@
    "level": "Sainte-Marie",
    "name": "Transport adapté de la MRC de La Nouvelle-Beauce",
    "category": "Transit",
-   "amount": "Trajets de porte à porte, de 5 $ à 15 $",
+   "amount": "Tarifs ordinaires de 5 $ à 15 $ par trajet",
    "summary": "Un transport sur réservation pour les personnes en situation de handicap de 10 municipalités.",
-   "note": "Réservez la veille avant 11 h, ou le jeudi avant 11 h pour la fin de semaine. Aucun trajet en fauteuil roulant le samedi.",
+   "note": "Réservez par téléphone avant 11 h la veille, le jeudi pour la fin de semaine ou le vendredi pour le lundi. Aucun trajet en fauteuil roulant le samedi.",
    "gate": "route",
    "eligibility": {
     "mode": "all",
     "items": [
      "Vous habitez une des 10 municipalités desservies.",
      "Vous répondez à la politique d’admissibilité au transport adapté du Québec."
-    ]
+    ],
+    "note": ""
    },
    "applyText": "Ouvrir le guide de l’usager",
    "applyUrl": "https://www.nouvellebeauce.com/wp-content/uploads/2025/03/011-3002-Guide-usager-Transport-adapte-2025-12-31.pdf",
@@ -1654,13 +2458,16 @@
     "aboutList": {
      "lead": "Le prix d’un trajet :",
      "items": [
-      "Il est de 5 $ dans la même localité.",
-      "Il est de 10 $ entre deux municipalités, jusqu’à 25 km.",
-      "Il est de 15 $ à partir de 26 km."
+      "Le trajet coûte 5 $ dans la même localité.",
+      "Entre municipalités, le trajet coûte 10 $ jusqu’à 25 km et 15 $ à partir de 26 km.",
+      "Les enfants de 6 ans ou moins voyagent gratuitement avec un adulte qui paie son trajet.",
+      "Le service ferme certains jours fériés; vérifiez les dates dans le guide.",
+      "Annulez au moins 2 heures ouvrables avant le départ, ou le jour ouvrable précédent si le trajet est avant 10 h."
      ]
     },
     "steps": [
-     "Remplissez le formulaire du site de la MRC, section « Citoyens », puis « Transport ».",
+     "Remplissez la partie 1 du formulaire.",
+     "Faites remplir la partie 2 par un professionnel qui a accès à votre diagnostic.",
      "Envoyez-le par courriel ou par la poste.",
      "Attendez la décision écrite du comité."
     ],
@@ -1712,27 +2519,104 @@
      "claim": "phone",
      "text": "418 390-0703",
      "url": "https://www.nouvellebeauce.com/wp-content/uploads/2025/03/011-3002-Guide-usager-Transport-adapte-2025-12-31.pdf"
+    },
+    {
+     "claim": "second review",
+     "text": "les réservations du lundi doivent être faites avant 11 h le vendredi précédent",
+     "url": "https://www.nouvellebeauce.com/citoyens/transport-de-personnes/"
+    },
+    {
+     "claim": "second review",
+     "text": "Aucune réservation par courriel ou par télécopieur n’est acceptée",
+     "url": "https://www.nouvellebeauce.com/citoyens/transport-de-personnes/"
+    },
+    {
+     "claim": "second review",
+     "text": "Il n’y a pas de service les jours fériés suivants",
+     "url": "https://www.nouvellebeauce.com/wp-content/uploads/2025/03/011-3002-Guide-usager-Transport-adapte-2025-12-31.pdf"
+    },
+    {
+     "claim": "second review",
+     "text": "au moins 2 heures ouvrables avant l’heure de départ prévue",
+     "url": "https://www.nouvellebeauce.com/wp-content/uploads/2025/03/011-3002-Guide-usager-Transport-adapte-2025-12-31.pdf"
+    },
+    {
+     "claim": "second review",
+     "text": "avant 10 h, et que la personne veut l’annuler, elle doit le faire la veille",
+     "url": "https://www.nouvellebeauce.com/wp-content/uploads/2025/03/011-3002-Guide-usager-Transport-adapte-2025-12-31.pdf"
+    },
+    {
+     "claim": "second review",
+     "text": "15 $ si déplacement intermunicipal de 26 km et plus",
+     "url": "https://www.nouvellebeauce.com/wp-content/uploads/2025/03/011-3002-Guide-usager-Transport-adapte-2025-12-31.pdf"
+    },
+    {
+     "claim": "second review",
+     "text": "6 ans ou moins : • • • Il ou elle voyage gratuitement",
+     "url": "https://www.nouvellebeauce.com/wp-content/uploads/2025/03/011-3002-Guide-usager-Transport-adapte-2025-12-31.pdf"
+    },
+    {
+     "claim": "second review",
+     "text": "L’adulte accompagnateur doit payer le tarif en vigueur",
+     "url": "https://www.nouvellebeauce.com/wp-content/uploads/2025/03/011-3002-Guide-usager-Transport-adapte-2025-12-31.pdf"
+    },
+    {
+     "claim": "second review",
+     "text": "Vous obtiendrez une réponse écrite dans un délai de 45 jours suivant la réception de votre formulaire dûment rempli",
+     "url": "https://www.quebec.ca/transports/routier-passagers/transport-adapte/demarche-admission"
+    },
+    {
+     "claim": "second review",
+     "text": "Partie 1 - Renseignements généraux",
+     "url": "https://www.nouvellebeauce.com/wp-content/uploads/2025/03/011-3001-Demande-admission-et-autorisation-transfert-FORM-2025-10-23.pdf"
+    },
+    {
+     "claim": "second review",
+     "text": "À remplir par le demandeur",
+     "url": "https://www.nouvellebeauce.com/wp-content/uploads/2025/03/011-3001-Demande-admission-et-autorisation-transfert-FORM-2025-10-23.pdf"
+    },
+    {
+     "claim": "second review",
+     "text": "Partie 2 - Attestation des incapacités (à remplir par le professionnel)",
+     "url": "https://www.nouvellebeauce.com/wp-content/uploads/2025/03/011-3001-Demande-admission-et-autorisation-transfert-FORM-2025-10-23.pdf"
+    },
+    {
+     "claim": "second review",
+     "text": "Quel est le diagnostic principal inscrit au dossier qui engendre les incapacités",
+     "url": "https://www.nouvellebeauce.com/wp-content/uploads/2025/03/011-3001-Demande-admission-et-autorisation-transfert-FORM-2025-10-23.pdf"
     }
    ],
    "route": {
     "short": "Vérifiez votre municipalité et les critères d’admission",
     "unmet": "Il faut habiter une municipalité desservie et être admis selon la politique du Québec."
-   }
+   },
+   "reviewed": "2027-01-02"
   },
   {
    "id": "montmagny-transport-adapte",
    "cities": [
     "Montmagny",
     "Saint-Just-de-Bretenières",
-    "Sainte-Lucie-de-Beauregard"
+    "Sainte-Lucie-de-Beauregard",
+    "Berthier-sur-Mer",
+    "Cap-Saint-Ignace",
+    "Lac-Frontière",
+    "Notre-Dame-du-Rosaire",
+    "Saint-Antoine-de-l’Isle-aux-Grues",
+    "Saint-Fabien-de-Panet",
+    "Saint-François-de-la-Rivière-du-Sud",
+    "Saint-Paul-de-Montminy",
+    "Saint-Pierre-de-la-Rivière-du-Sud",
+    "Sainte-Apolline-de-Patton",
+    "Sainte-Euphémie-sur-Rivière-du-Sud"
    ],
    "province": "QC",
    "level": "Montmagny",
    "name": "Transport adapté de la MRC de Montmagny (TCA)",
    "category": "Transit",
-   "amount": "Trajets de porte à porte sur réservation",
+   "amount": "Trajets à 6 $ au tarif courant ou à 4 $ au tarif réduit",
    "summary": "Pour les personnes qui ont du mal à se déplacer à cause d’une déficience significative et persistante.",
-   "note": "La réservation est obligatoire. La page ne donne pas le tarif : demandez-le en appelant.",
+   "note": "Réservez avant 15 h la veille, ou avant 11 h le vendredi pour la fin de semaine et le lundi. Appelez pour un trajet sur devis.",
    "gate": "route",
    "eligibility": {
     "mode": "all",
@@ -1750,14 +2634,14 @@
      "lead": "À savoir :",
      "items": [
       "Vous pouvez faire la demande pour vous ou pour un proche.",
-      "Un comité de quatre personnes étudie chaque dossier.",
+      "Les enfants de 6 ans ou moins voyagent gratuitement, à raison de deux par adulte accompagnateur.",
       "Une fois admis, vous pouvez utiliser le transport adapté ailleurs au Québec."
      ]
     },
     "steps": [
      "Demandez le formulaire par téléphone, par courriel ou au bureau.",
-     "Remplissez-le et retournez-le à TCA.",
-     "Attendez la décision du comité."
+     "Remplissez votre partie et faites remplir la partie 2 par un professionnel.",
+     "Retournez le formulaire à TCA et attendez la décision."
     ],
     "documents": [
      "Formulaire de demande d’admission (V-2851)"
@@ -1805,12 +2689,88 @@
      "claim": "phone",
      "text": "418 248-0445",
      "url": "https://tcamontmagny.ca/transport-adapte/"
+    },
+    {
+     "claim": "second review",
+     "text": "c’est-à-dire dans les 14 municipalités qui composent la MRC",
+     "url": "https://tcamontmagny.ca/tca-guide-usager/"
+    },
+    {
+     "claim": "second review",
+     "text": "avant 15h00 la veille de votre déplacement",
+     "url": "https://tcamontmagny.ca/tca-guide-usager/"
+    },
+    {
+     "claim": "second review",
+     "text": "avant 11h00 le vendredi précédent",
+     "url": "https://tcamontmagny.ca/tca-guide-usager/"
+    },
+    {
+     "claim": "second review",
+     "text": "Berthier-sur-Mer Voir le site Web Cap-Saint-Ignace Voir le site Web Lac-Frontière Voir le site Web Notre-Dame-du-Rosaire",
+     "url": "https://www.montmagny.com/municipalites/"
+    },
+    {
+     "claim": "second review",
+     "text": "Saint-Antoine-de-L’Isle-aux-Grues Voir le site Web Saint-Fabien-de-Panet Voir le site Web Saint-François-de-la-Rivière-du-Sud",
+     "url": "https://www.montmagny.com/municipalites/"
+    },
+    {
+     "claim": "second review",
+     "text": "Saint-Paul-de-Montminy",
+     "url": "https://www.montmagny.com/municipalites/"
+    },
+    {
+     "claim": "second review",
+     "text": "Saint-Pierre-de-la-Rivière-du-Sud",
+     "url": "https://www.montmagny.com/municipalites/"
+    },
+    {
+     "claim": "second review",
+     "text": "Sainte-Apolline-de-Patton Voir le site Web Sainte-Euphémie-sur-Rivière-du-Sud",
+     "url": "https://www.montmagny.com/municipalites/"
+    },
+    {
+     "claim": "second review",
+     "text": "17 à 64 ans 6$ 50$ 140$ 65 ans et plus 4$ – 100$ 7 à 16 ans et Étudiants 4$",
+     "url": "https://tcamontmagny.ca/tarifs/"
+    },
+    {
+     "claim": "second review",
+     "text": "0-6 ans Gratuit",
+     "url": "https://tcamontmagny.ca/tarifs/"
+    },
+    {
+     "claim": "second review",
+     "text": "Maximum de 2 enfants par adulte",
+     "url": "https://tcamontmagny.ca/tarifs/"
+    },
+    {
+     "claim": "second review",
+     "text": "Attestation des incapacités (à remplir par le professionnel)",
+     "url": "https://tcamontmagny.ca/wp-content/uploads/2023/03/Formulaire-TCA-de-demande-dadmission-au-transport-adapte.pdf"
+    },
+    {
+     "claim": "second review",
+     "text": "Vous obtiendrez une réponse écrite dans un délai de 45 jours suivant la réception de votre formulaire dûment rempli",
+     "url": "https://www.quebec.ca/transports/routier-passagers/transport-adapte/demarche-admission"
+    },
+    {
+     "claim": "second review",
+     "text": "65 ans et plus 4$ – 100$ 7 à 16 ans et Étudiants 4$",
+     "url": "https://tcamontmagny.ca/tarifs/"
+    },
+    {
+     "claim": "second review",
+     "text": "Enfant 0 – 6 ans, accompagné d’un adulte",
+     "url": "https://tcamontmagny.ca/tarifs/"
     }
    ],
    "route": {
     "short": "Vérifiez les critères d’admission du service",
     "unmet": "Il faut un handicap durable qui limite vos déplacements, et l’accord du comité d’admission."
-   }
+   },
+   "reviewed": "2027-01-02"
   },
   {
    "id": "lac-saint-jean-est-transport-adapte",
@@ -1827,7 +2787,7 @@
     "Lamarche",
     "Saint-Henri-de-Taillon",
     "Sainte-Monique",
-    "L'Ascension-de-Notre-Seigneur"
+    "L’Ascension-de-Notre-Seigneur"
    ],
    "province": "QC",
    "level": "Alma",
@@ -1835,7 +2795,7 @@
    "category": "Transit",
    "amount": "Trajets de porte à porte, 3 $ à l’aller et 3 $ au retour",
    "summary": "Un transport collectif pour les personnes handicapées des 13 municipalités de la MRC.",
-   "note": "Du lundi au vendredi. Réservez au moins 24 heures d’avance. Une réservation non annulée coûte 5 $ de plus.",
+   "note": "Du lundi au vendredi. Réservez les trajets occasionnels au moins 24 h à l’avance. Un déplacement occasionnel inutile non annulé coûte 5 $.",
    "gate": "route",
    "eligibility": {
     "mode": "all",
@@ -1853,13 +2813,14 @@
      "lead": "À savoir :",
      "items": [
       "On réserve par téléphone de 8 h à 16 h, du lundi au vendredi.",
-      "Soyez prêt 15 minutes avant l’heure convenue.",
-      "L’horaire peut changer en été."
+      "Signalez sans délai tout changement à un trajet régulier.",
+      "L’horaire peut changer en été.",
+      "Soyez prêt 15 minutes avant l’heure convenue."
      ]
     },
     "steps": [
      "Remplissez la partie 1 du formulaire.",
-     "Faites remplir la partie 2 par un professionnel de la santé ou du réseau scolaire.",
+     "Faites remplir la partie 2 par un professionnel de la santé ou du réseau scolaire qui a accès à votre diagnostic.",
      "Envoyez le tout avec une photo récente et une preuve d’âge."
     ],
     "documents": [
@@ -1910,19 +2871,50 @@
      "claim": "phone",
      "text": "(418) 668-5777",
      "url": "https://mrclacsaintjeanest.qc.ca/le-transport-adapte/"
+    },
+    {
+     "claim": "second review",
+     "text": "au moins 24 heures à l’avance (pour les réservations occasionnelles)",
+     "url": "https://mrclacsaintjeanest.qc.ca/le-transport-adapte/"
+    },
+    {
+     "claim": "second review",
+     "text": "VOUS DEVEZ AVISER LA CENTRALE DE RÉPARTITION SANS DÉLAIS",
+     "url": "https://mrclacsaintjeanest.qc.ca/le-transport-adapte/"
+    },
+    {
+     "claim": "second review",
+     "text": "réservation occasionnelle, IL SERA FACTURÉ D’UN COÛT ADDITIONNEL DE 5,00 $",
+     "url": "https://mrclacsaintjeanest.qc.ca/le-transport-adapte/"
+    },
+    {
+     "claim": "second review",
+     "text": "5,00 $ POUR AVOIR OCCASIONNÉ UN DÉPLACEMENT INUTILE",
+     "url": "https://mrclacsaintjeanest.qc.ca/le-transport-adapte/"
+    },
+    {
+     "claim": "second review",
+     "text": "qui a accès au diagnostic du demandeur",
+     "url": "https://mrclacsaintjeanest.qc.ca/wp-content/uploads/2025/04/Formulaire_admission_transport_adapte2026.pdf"
+    },
+    {
+     "claim": "second review",
+     "text": "Vous obtiendrez une réponse écrite dans un délai de 45 jours suivant la réception de votre formulaire dûment rempli",
+     "url": "https://www.quebec.ca/transports/routier-passagers/transport-adapte/demarche-admission"
     }
    ],
    "route": {
     "short": "Vérifiez les critères d’admission du service",
     "unmet": "Il faut un handicap durable qui limite vos déplacements, et l’accord du comité d’admission."
-   }
+   },
+   "reviewed": "2027-01-02"
   },
   {
    "id": "montcalm-transport-adapte",
    "cities": [
     "Saint-Lin-Laurentides",
     "Sainte-Julienne",
-    "Saint-Roch-de-l'Achigan",
+    "Saint-Roch-de-l’Achigan",
     "Saint-Calixte",
     "Saint-Esprit",
     "Saint-Jacques",
@@ -1935,9 +2927,9 @@
    "level": "Saint-Lin-Laurentides",
    "name": "Transport adapté de la MRC de Montcalm",
    "category": "Transit",
-   "amount": "Trajets de porte à porte, dès 4 $ dans la MRC",
+   "amount": "De 4,25 $ à 6,50 $ le passage simple dans la MRC",
    "summary": "Un transport sur réservation pour les personnes handicapées de la MRC de Montcalm.",
-   "note": "Les tarifs de 2026 vont de 4 $ à 6 $ dans la MRC et sont plus élevés vers l’extérieur. Confirmez le tarif de 2027.",
+   "note": "Réservez avant 14 h du lundi au jeudi pour le lendemain, ou avant 10 h le vendredi pour la fin de semaine et le lundi. Vérifiez les délais des jours fériés.",
    "gate": "route",
    "eligibility": {
     "mode": "all",
@@ -1956,7 +2948,10 @@
      "items": [
       "Le service est offert tous les jours, de 6 h 30 à 23 h 30.",
       "L’accompagnateur obligatoire voyage gratuitement.",
-      "Certains trajets vont vers Joliette, Rawdon, Saint-Jérôme et Terrebonne."
+      "Les trajets hors MRC ont un horaire fixe et certaines destinations sont réservées à des rendez-vous précis.",
+      "À Terrebonne, le projet pilote dessert seulement l’Hôpital Pierre Le-Gardeur.",
+      "À Saint-Jérôme, seuls certains sites sont desservis; à Repentigny, le trajet sert à la réadaptation visuelle.",
+      "Consultez la grille tarifaire pour les prix hors MRC."
      ]
     },
     "steps": [
@@ -2017,12 +3012,73 @@
      "claim": "phone",
      "text": "1 888 235-0714",
      "url": "https://www.mrcmontcalm.com/storage/app/media/transport-collectif-adapte/GUIDE_USAGERS_TRANSPORT_ADAPT%C3%89_AVRIL_2026.pdf"
+    },
+    {
+     "claim": "second review",
+     "text": "5,25 $ 4,25 $ 4,25 $ 6,50 $",
+     "url": "https://www.mrcmontcalm.com/storage/app/media/2026/Transport/Grille%20tarifaire%20transport_2027.pdf"
+    },
+    {
+     "claim": "second review",
+     "text": "Avant 14h pour les transports du lendemain",
+     "url": "https://www.mrcmontcalm.com/services/citoyens/transport-collectif-et-adapte"
+    },
+    {
+     "claim": "second review",
+     "text": "Fins de semaine et lundis Avant 10h le vendredi",
+     "url": "https://www.mrcmontcalm.com/services/citoyens/transport-collectif-et-adapte"
+    },
+    {
+     "claim": "second review",
+     "text": "Jours fériés et périodes des fêtes Consultez",
+     "url": "https://www.mrcmontcalm.com/services/citoyens/transport-collectif-et-adapte"
+    },
+    {
+     "claim": "second review",
+     "text": "villes à l’extérieur de la MRC selon un horaire fixe",
+     "url": "https://www.mrcmontcalm.com/services/citoyens/transport-collectif-et-adapte"
+    },
+    {
+     "claim": "second review",
+     "text": "le lieu desservi est l’Hôpital Pierre Le-Gardeur",
+     "url": "https://www.mrcmontcalm.com/services/citoyens/transport-collectif-et-adapte"
+    },
+    {
+     "claim": "second review",
+     "text": "Centre de réadaptation le Bouclier (Déficience visuelle)",
+     "url": "https://www.mrcmontcalm.com/services/citoyens/transport-collectif-et-adapte"
+    },
+    {
+     "claim": "second review",
+     "text": "EN LIGNE POUR LA PÉRIODE DU 23 DÉCEMBRE AU 4 JANVIER 2027 INCLUSIVEMENT",
+     "url": "https://www.mrcmontcalm.com/services/citoyens/transport-collectif-et-adapte"
+    },
+    {
+     "claim": "second review",
+     "text": "Vous obtiendrez une réponse écrite dans un délai de 45 jours suivant la réception de votre formulaire dûment rempli",
+     "url": "https://www.quebec.ca/transports/routier-passagers/transport-adapte/demarche-admission"
+    },
+    {
+     "claim": "second review",
+     "text": "6,50 $ 7,75 $",
+     "url": "https://www.mrcmontcalm.com/storage/app/media/2026/Transport/Grille%20tarifaire%20transport_2027.pdf"
+    },
+    {
+     "claim": "second review",
+     "text": "Selon l’heure de rendez-vous au Centre de réadaptation le Bouclier",
+     "url": "https://www.mrcmontcalm.com/services/citoyens/transport-collectif-et-adapte"
+    },
+    {
+     "claim": "second review",
+     "text": "À Saint-Jérôme, les endroits desservis sont les suivants",
+     "url": "https://www.mrcmontcalm.com/services/citoyens/transport-collectif-et-adapte"
     }
    ],
    "route": {
     "short": "Vérifiez les critères d’admission du service",
     "unmet": "Il faut un handicap durable qui limite vos déplacements, et l’accord du comité d’admission."
-   }
+   },
+   "reviewed": "2027-01-02"
   },
   {
    "id": "argenteuil-transport-adapte",
@@ -2034,16 +3090,16 @@
     "Grenville-sur-la-Rouge",
     "Harrington",
     "Mille-Isles",
-    "Saint-André-d'Argenteuil",
+    "Saint-André-d’Argenteuil",
     "Wentworth"
    ],
    "province": "QC",
    "level": "Lachute",
    "name": "Transport adapté de la MRC d’Argenteuil",
    "category": "Transit",
-   "amount": "Trajets de porte à porte tous les jours de l’année",
+   "amount": "De 4,50 $ à 5,50 $ selon la zone",
    "summary": "Un transport collectif sur réservation pour les personnes vivant avec une déficience physique ou intellectuelle.",
-   "note": "Une situation temporaire, comme une convalescence, n’est pas admise.",
+   "note": "Une convalescence temporaire n’est pas admise. Réservez avant 14 h la veille, ou avant 10 h le vendredi pour la fin de semaine et le lundi. Annulez au moins 2 h avant.",
    "gate": "route",
    "eligibility": {
     "mode": "all",
@@ -2062,14 +3118,17 @@
      "lead": "À savoir :",
      "items": [
       "Le service roule de 7 h à 21 h 30, même les jours fériés.",
-      "Le comité répond par écrit dans les 45 jours.",
-      "Il est gratuit pour les Lachutois de 65 ans et plus qui vont à l’hôtel de ville ou en partent."
+      "Les délais de réservation changent les jours fériés.",
+      "Les réservations le jour même sont limitées aux trajets médicaux, selon les places disponibles.",
+      "Les trajets sont gratuits pour les enfants de 12 ans ou moins.",
+      "Dès 65 ans, le trajet est gratuit pour les résidents de Lachute s’il reste en ville et va de ou vers l’hôtel de ville."
      ]
     },
     "steps": [
      "Remplissez le consentement et la partie 1.",
-     "Faites remplir la partie 2 par un professionnel de la santé.",
-     "Postez le tout avec une preuve d’âge au 540, rue Berry, à Lachute."
+     "Faites remplir la partie 2 par un professionnel du réseau de la santé qui a accès à votre dossier médical.",
+     "Postez le tout avec une preuve d’âge au 540, rue Berry, à Lachute.",
+     "Vérifiez que le dossier est complet, sinon il sera retourné."
     ],
     "documents": [
      "Formulaire de demande d’admission",
@@ -2123,12 +3182,83 @@
      "claim": "phone",
      "text": "450 562-5797",
      "url": "https://argenteuil.qc.ca/services/transport-adapte-et-collectif/transport-adapte/"
+    },
+    {
+     "claim": "second review",
+     "text": "les trajets doivent être réalisés sur le territoire de la ville de Lachute",
+     "url": "https://lachute.ca/aines/"
+    },
+    {
+     "claim": "second review",
+     "text": "qui a accès au dossier médical du demandeur",
+     "url": "https://argenteuil.qc.ca/services/transport-adapte-et-collectif/transport-adapte/"
+    },
+    {
+     "claim": "second review",
+     "text": "Toute demande incomplète sera retournée",
+     "url": "https://argenteuil.qc.ca/services/transport-adapte-et-collectif/transport-adapte/"
+    },
+    {
+     "claim": "second review",
+     "text": "par écrit dans les 45 jours suivant la réception de votre formulaire",
+     "url": "https://argenteuil.qc.ca/services/transport-adapte-et-collectif/transport-adapte/"
+    },
+    {
+     "claim": "second review",
+     "text": "la veille avant 14 h",
+     "url": "https://argenteuil.qc.ca/services/transport-adapte-et-collectif/transport-adapte/"
+    },
+    {
+     "claim": "second review",
+     "text": "le vendredi avant 10 h",
+     "url": "https://argenteuil.qc.ca/services/transport-adapte-et-collectif/transport-adapte/"
+    },
+    {
+     "claim": "second review",
+     "text": "Ces délais varient en fonction des jours fériés",
+     "url": "https://argenteuil.qc.ca/services/transport-adapte-et-collectif/transport-adapte/"
+    },
+    {
+     "claim": "second review",
+     "text": "au moins 2 heures avant l’heure prévue du déplacement",
+     "url": "https://argenteuil.qc.ca/services/transport-adapte-et-collectif/transport-adapte/"
+    },
+    {
+     "claim": "second review",
+     "text": "médicaux et selon les disponibilités des véhicules",
+     "url": "https://argenteuil.qc.ca/services/transport-adapte-et-collectif/transport-adapte/"
+    },
+    {
+     "claim": "second review",
+     "text": "ZONE 1: 4,50 $ par passage",
+     "url": "https://argenteuil.qc.ca/services/transport-adapte-et-collectif/transport-adapte/"
+    },
+    {
+     "claim": "second review",
+     "text": "ZONE 3: 5,50 $ par passage",
+     "url": "https://argenteuil.qc.ca/services/transport-adapte-et-collectif/transport-adapte/"
+    },
+    {
+     "claim": "second review",
+     "text": "Gratuit pour les 12 ans et moins",
+     "url": "https://argenteuil.qc.ca/services/transport-adapte-et-collectif/transport-adapte/"
+    },
+    {
+     "claim": "second review",
+     "text": "ZONE 2: 5,00 $ par passage",
+     "url": "https://argenteuil.qc.ca/services/transport-adapte-et-collectif/transport-adapte/"
+    },
+    {
+     "claim": "second review",
+     "text": "aux personnes âgées de 65 ans ou plus, en partance ou à destination de l’hôtel de ville",
+     "url": "https://lachute.ca/aines/"
     }
    ],
    "route": {
     "short": "Vérifiez votre adresse et les critères d’admission",
     "unmet": "Il faut habiter la MRC et avoir un handicap durable qui limite vos déplacements."
-   }
+   },
+   "reviewed": "2027-01-02"
   },
   {
    "id": "bellechasse-transport-adapte",
@@ -2166,8 +3296,10 @@
     "mode": "all",
     "items": [
      "Vous avez une déficience qui entraîne une incapacité significative et persistante.",
-     "Elle crée des obstacles dans vos activités courantes."
-    ]
+     "Elle crée des obstacles dans vos activités courantes.",
+     "Vos limites de mobilité justifient l’utilisation du transport adapté."
+    ],
+    "note": ""
    },
    "applyText": "Voir le service et le formulaire",
    "applyUrl": "https://www.bellechasse.ca/fr/vivre-dans-bellechasse/pour-y-vivre/service-en-transport/",
@@ -2182,12 +3314,14 @@
      ]
     },
     "steps": [
-     "Ouvrez le formulaire d’admission sur la page de la MRC.",
-     "Faites la demande pour confirmer votre admissibilité.",
-     "Appelez pour réserver une fois admis."
+     "Remplissez les pages 1 à 3.",
+     "Faites remplir les pages 4 à 8 par un professionnel.",
+     "Envoyez la demande complète et appelez pour réserver une fois admis."
     ],
     "documents": [
-     "Formulaire d’admission"
+     "Formulaire d’admission",
+     "Photo récente",
+     "Preuve d’âge"
     ],
     "tips": [],
     "phone": "418-883-2437"
@@ -2232,12 +3366,33 @@
      "claim": "phone",
      "text": "418-883-2437",
      "url": "https://www.bellechasse.ca/fr/vivre-dans-bellechasse/pour-y-vivre/service-en-transport/"
+    },
+    {
+     "claim": "second review",
+     "text": "limitations justiﬁant l'utilisation d'un service de transport adapté",
+     "url": "https://www.bellechasse.ca/fichiersUpload/fichiers/20260120102019-formulaire-transport-adapte-v2.pdf"
+    },
+    {
+     "claim": "second review",
+     "text": "PAGE 1 à 3 PAR UN PROFESSIONNEL PAGE 4 à 8",
+     "url": "https://www.bellechasse.ca/fichiersUpload/fichiers/20260120102019-formulaire-transport-adapte-v2.pdf"
+    },
+    {
+     "claim": "second review",
+     "text": "une photo récente, ainsi qu'une preuve d'âge",
+     "url": "https://www.bellechasse.ca/fichiersUpload/fichiers/20260120102019-formulaire-transport-adapte-v2.pdf"
+    },
+    {
+     "claim": "second review",
+     "text": "Vous obtiendrez une réponse écrite dans un délai de 45 jours suivant la réception de votre formulaire dûment rempli",
+     "url": "https://www.quebec.ca/transports/routier-passagers/transport-adapte/demarche-admission"
     }
    ],
    "route": {
     "short": "Vérifiez les critères d’admission du service",
     "unmet": "Il faut un handicap durable qui limite vos déplacements, et l’accord du comité d’admission."
-   }
+   },
+   "reviewed": "2027-01-02"
   },
   {
    "id": "amos-transport-adapte",
@@ -2250,7 +3405,7 @@
    "category": "Transit",
    "amount": "Trajets en autobus adapté, 4 $ dans la première zone",
    "summary": "Un transport sur réservation pour les personnes handicapées d’Amos.",
-   "note": "Du lundi au vendredi, de 7 h 30 à 17 h, sauf les jours fériés. Réservez la veille avant 15 h.",
+   "note": "Du lundi au vendredi, de 7 h 30 à 17 h, sauf les jours fériés. Pour le lendemain, appelez avant 15 h les jours ouvrables, sauf de midi à 13 h. Réservez avant les fermetures.",
    "gate": "route",
    "eligibility": {
     "mode": "all",
@@ -2258,7 +3413,7 @@
      "Un handicap durable limite vos activités normales.",
      "Vous ne pouvez pas utiliser le transport en commun régulier."
     ],
-    "note": "Les personnes de 65 ans et plus peuvent aussi demander le service, mais la clientèle régulière passe en premier."
+    "note": "Le service spécial dès 65 ans suit les trajets de la clientèle régulière, qui reste prioritaire."
    },
    "applyText": "Voir le service et le formulaire",
    "applyUrl": "https://amos.quebec/services/services-aux-citoyens/transport-adapte-amos",
@@ -2273,12 +3428,14 @@
      ]
     },
     "steps": [
-     "Remplissez le formulaire de demande d’admission.",
-     "Envoyez-le au service et attendez la décision.",
-     "Appelez pour réserver vos trajets."
+     "Pour une admission régulière, remplissez le formulaire et faites attester le handicap par un spécialiste.",
+     "Envoyez le dossier et attendez la décision.",
+     "Pour le service spécial dès 65 ans, appelez pour demander le formulaire distinct."
     ],
     "documents": [
-     "Formulaire de demande d’admission"
+     "Formulaire de demande d’admission",
+     "Photo récente pour l’admission régulière",
+     "Preuve d’âge pour l’admission régulière, si le formulaire l’exige"
     ],
     "tips": [],
     "phone": "819 727-1500"
@@ -2323,12 +3480,63 @@
      "claim": "phone",
      "text": "819 727-1500",
      "url": "https://amos.quebec/services/services-aux-citoyens/transport-adapte-amos"
+    },
+    {
+     "claim": "second review",
+     "text": "L'avis d'un spécialiste est requis pour l'attestation d'un handicap",
+     "url": "https://amos.quebec/services/services-aux-citoyens/transport-adapte-amos"
+    },
+    {
+     "claim": "second review",
+     "text": "la priorité et l’itinéraire des déplacements de la clientèle régulière",
+     "url": "https://amos.quebec/services/services-aux-citoyens/transport-adapte-amos"
+    },
+    {
+     "claim": "second review",
+     "text": "avant 15 h le jour précédant le déplacement requis, par téléphone",
+     "url": "https://amos.quebec/services/services-aux-citoyens/transport-adapte-amos"
+    },
+    {
+     "claim": "second review",
+     "text": "à titre de clientèle spéciale",
+     "url": "https://amos.quebec/services/services-aux-citoyens/transport-adapte-amos"
+    },
+    {
+     "claim": "second review",
+     "text": "Du lundi au vendredi",
+     "url": "https://amos.quebec/services/services-aux-citoyens/transport-adapte-amos"
+    },
+    {
+     "claim": "second review",
+     "text": "une photo récente, ainsi qu’une preuve d’âge",
+     "url": "https://amos.quebec/storage/app/media/services/services-aux-citoyens/transport-adapte-amos/Formulaire_admission_transport_adapte_AMOS.pdf"
+    },
+    {
+     "claim": "second review",
+     "text": "Une preuve d’âge est exigée pour l’attribution de l’accompagnement",
+     "url": "https://amos.quebec/storage/app/media/services/services-aux-citoyens/transport-adapte-amos/Formulaire_admission_transport_adapte_AMOS.pdf"
+    },
+    {
+     "claim": "second review",
+     "text": "Vous obtiendrez une réponse écrite dans un délai de 45 jours suivant la réception de votre formulaire dûment rempli",
+     "url": "https://www.quebec.ca/transports/routier-passagers/transport-adapte/demarche-admission"
+    },
+    {
+     "claim": "second review",
+     "text": "Lundi au vendredi : 8 h 30 à 12 h et 13 h à 16 h 30",
+     "url": "https://amos.quebec/services/services-aux-citoyens/transport-adapte-amos"
+    },
+    {
+     "claim": "second review",
+     "text": "Afin d’obtenir le formulaire pour la clientèle spéciale, vous devez communiquez avec nous au 819 727-1500",
+     "url": "https://amos.quebec/services/services-aux-citoyens/transport-adapte-amos"
     }
    ],
    "route": {
     "short": "Vérifiez les critères d’admission du service",
     "unmet": "Il faut un handicap durable qui limite vos déplacements, et l’accord du comité d’admission."
-   }
+   },
+   "reviewed": "2027-01-02"
   },
   {
    "id": "matawinie-transport-adapte",
@@ -2346,7 +3554,7 @@
     "Saint-Michel-des-Saints",
     "Saint-Zénon",
     "Sainte-Béatrix",
-    "Sainte-Émélie-de-l'Énergie",
+    "Sainte-Émélie-de-l’Énergie",
     "Sainte-Marcelline-de-Kildare"
    ],
    "province": "QC",
@@ -2355,7 +3563,7 @@
    "category": "Transit",
    "amount": "Transport adapté dans 15 municipalités",
    "summary": "Pour les personnes dont le handicap les empêche d’utiliser le transport en commun.",
-   "note": "Réservez la veille avant 14 h, ou le vendredi avant 10 h pour samedi, dimanche et lundi. Le prix varie selon le trajet.",
+   "note": "Réservez avant 14 h la veille, ou avant 10 h le vendredi pour la fin de semaine et le lundi. Vérifiez les délais des jours fériés et annulez au moins 2 h avant. Le prix varie selon le trajet.",
    "gate": "route",
    "eligibility": {
     "mode": "all",
@@ -2372,19 +3580,19 @@
     "aboutList": {
      "lead": "À savoir :",
      "items": [
-      "Le comité répond dans les 45 jours ouvrables après une demande complète.",
-      "L’accompagnateur obligatoire ne paie pas.",
-      "On paie comptant, avec un billet de 20 $ ou moins."
+      "L’accompagnateur obligatoire ne paie pas, mais sans lui le trajet ne peut pas avoir lieu.",
+      "Payez le montant exact en argent comptant, sans billet de plus de 20 $."
      ]
     },
     "steps": [
      "Remplissez et signez la partie 1 du formulaire.",
-     "Faites remplir la partie 2 par un professionnel de la santé.",
-     "Retournez le tout à la MRC avec une petite photo."
+     "Faites remplir et signer la partie 2 par un professionnel de la santé.",
+     "Retournez le dossier à la MRC."
     ],
     "documents": [
      "Formulaire de demande d’admission",
-     "Photo de 1 pouce par 1 pouce"
+     "Photo de 1 pouce sur 1 pouce",
+     "Preuve d’âge si le formulaire l’exige"
     ],
     "tips": [],
     "phone": "1 877 305-1160"
@@ -2439,12 +3647,63 @@
      "claim": "phone",
      "text": "1 877 305-1160",
      "url": "https://mrcmatawinie.org/services/services-aux-citoyens/transport-collectif"
+    },
+    {
+     "claim": "second review",
+     "text": "au minimum deux (2) heures avant l’heure prévue de son déplacement",
+     "url": "https://mrcmatawinie.org/services/services-aux-citoyens/transport-collectif"
+    },
+    {
+     "claim": "second review",
+     "text": "horaires des congés fériés",
+     "url": "https://mrcmatawinie.org/services/services-aux-citoyens/transport-collectif"
+    },
+    {
+     "claim": "second review",
+     "text": "Si l'usager n'est pas accompagné, le transport ne pourra avoir lieu",
+     "url": "https://mrcmatawinie.org/services/services-aux-citoyens/transport-collectif"
+    },
+    {
+     "claim": "second review",
+     "text": "vous devez faire remplir et signer par un professionnel de la santé la partie 2",
+     "url": "https://mrcmatawinie.org/services/services-aux-citoyens/transport-collectif"
+    },
+    {
+     "claim": "second review",
+     "text": "billet de 20$ ou moins",
+     "url": "https://mrcmatawinie.org/services/services-aux-citoyens/transport-collectif"
+    },
+    {
+     "claim": "second review",
+     "text": "45 jours ouvrables",
+     "url": "https://mrcmatawinie.org/services/services-aux-citoyens/transport-collectif"
+    },
+    {
+     "claim": "second review",
+     "text": "payer votre droit de passage avec la monnaie exacte",
+     "url": "https://mrcmatawinie.org/storage/app/media/services/services-aux-citoyens/transport-collectif/bulletin-info-transport-dec-2026-vc.pdf"
+    },
+    {
+     "claim": "second review",
+     "text": "pour la période du 18 décembre 2026 au 4 janvier 2027",
+     "url": "https://mrcmatawinie.org/storage/app/media/services/services-aux-citoyens/transport-collectif/bulletin-info-transport-dec-2026-vc.pdf"
+    },
+    {
+     "claim": "second review",
+     "text": "45 jours ouvrables suivant la réception de la demande complète et conforme",
+     "url": "https://mrcmatawinie.org/services/services-aux-citoyens/transport-collectif"
+    },
+    {
+     "claim": "second review",
+     "text": "Une preuve d'âge est exigée pour l'attribution de l'accompagnement pour responsabilités parentales, la gratuité pour les enfants en bas âge et l'octroi de tarifs réduits",
+     "url": "https://mrcmatawinie.org/storage/app/media/services/services-aux-citoyens/transport-collectif/formulaire-demande-admission-mtq-transport-adapte-fr.pdf"
     }
    ],
    "route": {
     "short": "Vérifiez les critères d’admission du service",
     "unmet": "Il faut un handicap durable qui limite vos déplacements, et l’accord du comité d’admission."
-   }
+   },
+   "reviewed": "2027-01-02"
   },
   {
    "id": "charlevoix-transport-adapte",
@@ -2459,7 +3718,7 @@
     "Les Éboulements",
     "Saint-Siméon",
     "Petite-Rivière-Saint-François",
-    "L'Isle-aux-Coudres",
+    "L’Isle-aux-Coudres",
     "Baie-Sainte-Catherine",
     "Notre-Dame-des-Monts"
    ],
@@ -2467,16 +3726,17 @@
    "level": "Baie-Saint-Paul",
    "name": "Transport adapté de Mobilité Collective Charlevoix",
    "category": "Transit",
-   "amount": "Trajets de porte accessible à porte accessible",
+   "amount": "7 $ par trajet simple",
    "summary": "Un transport sur demande pour les personnes handicapées de Charlevoix.",
-   "note": "La page ne donne pas le tarif du transport adapté. Demandez-le avant de réserver.",
+   "note": "Réservez au 418 400-8080 au plus tard à 14 h le jour ouvrable précédent.",
    "gate": "route",
    "eligibility": {
     "mode": "all",
     "items": [
      "Vous avez une déficience persistante et significative.",
      "Elle vous empêche d’utiliser le transport collectif régulier."
-    ]
+    ],
+    "note": "Ces critères donnent la priorité au service, mais d’autres personnes peuvent voyager selon les places disponibles."
    },
    "applyText": "Voir la demande d’admission",
    "applyUrl": "https://mobilitecharlevoix.ca/transport-adapte/",
@@ -2486,16 +3746,18 @@
      "lead": "À savoir :",
      "items": [
       "Le véhicule est choisi selon vos besoins.",
-      "Le service dessert 13 localités de Charlevoix."
+      "Vous pouvez demander un trajet en attendant la décision sur votre admission."
      ]
     },
     "steps": [
-     "Téléchargez le formulaire de demande d’admission.",
-     "Faites-le remplir par un professionnel de la santé.",
-     "Envoyez-le par courriel ou par la poste à La Malbaie."
+     "Remplissez votre partie du formulaire de demande d’admission.",
+     "Faites remplir la partie 2 par un professionnel de la santé ou du réseau scolaire qui a accès à votre diagnostic.",
+     "Envoyez le dossier à info@mobilitecharlevoix.ca ou confirmez l’adresse postale avant de l’envoyer."
     ],
     "documents": [
-     "Formulaire de demande d’admission"
+     "Formulaire de demande d’admission",
+     "Photo récente",
+     "Preuve d’âge si le formulaire l’exige"
     ],
     "tips": []
    },
@@ -2529,12 +3791,83 @@
      "claim": "cities",
      "text": "Notre-Dame-des-monts",
      "url": "https://mobilitecharlevoix.ca/transport-adapte/"
+    },
+    {
+     "claim": "second review",
+     "text": "Régulier 7$ 52$ 130$",
+     "url": "https://mobilitecharlevoix.ca/tarifs-et-achat/"
+    },
+    {
+     "claim": "second review",
+     "text": "Étudiant 7$ 42$ 100$ 60 ans et + 7$",
+     "url": "https://mobilitecharlevoix.ca/tarifs-et-achat/"
+    },
+    {
+     "claim": "second review",
+     "text": "au plus tard à 14h, le jour ouvrable précédant votre déplacement, en nous contactant au 418 400-8080",
+     "url": "https://mobilitecharlevoix.ca/tarifs-et-achat/"
+    },
+    {
+     "claim": "second review",
+     "text": "45 jours ouvrables suivant la réception de votre demande",
+     "url": "https://mobilitecharlevoix.ca/foire-aux-questions/"
+    },
+    {
+     "claim": "second review",
+     "text": "transport adapté en attendant le résultat de l’analyse de ma demande? Oui",
+     "url": "https://mobilitecharlevoix.ca/foire-aux-questions/"
+    },
+    {
+     "claim": "second review",
+     "text": "Par courriel : info@mobilitecharlevoix.ca Par la poste : Mobilité Charlevoix, 53, rue John-Nairne, suite 100, La Malbaie",
+     "url": "https://mobilitecharlevoix.ca/transport-adapte/"
+    },
+    {
+     "claim": "second review",
+     "text": "Partie 1 : à remplir par le demandeur",
+     "url": "https://mobilitecharlevoix.ca/wp-content/uploads/2025/09/mobilite_charlevoix_formulaire_admission_transport_adapte.pdf"
+    },
+    {
+     "claim": "second review",
+     "text": "un professionnel du réseau de la santé ou du réseau scolaire qui a accès au diagnostic du demandeur",
+     "url": "https://mobilitecharlevoix.ca/wp-content/uploads/2025/09/mobilite_charlevoix_formulaire_admission_transport_adapte.pdf"
+    },
+    {
+     "claim": "second review",
+     "text": "une photo récente, ainsi qu’une preuve d’âge",
+     "url": "https://mobilitecharlevoix.ca/wp-content/uploads/2025/09/mobilite_charlevoix_formulaire_admission_transport_adapte.pdf"
+    },
+    {
+     "claim": "second review",
+     "text": "342, route 138, Saint-Hilarion",
+     "url": "https://mobilitecharlevoix.ca/wp-content/uploads/2025/09/mobilite_charlevoix_formulaire_admission_transport_adapte.pdf"
+    },
+    {
+     "claim": "second review",
+     "text": "ou par courriel à : info@mobilitecharlevoix.ca",
+     "url": "https://mobilitecharlevoix.ca/wp-content/uploads/2025/09/mobilite_charlevoix_formulaire_admission_transport_adapte.pdf"
+    },
+    {
+     "claim": "second review",
+     "text": "les personnes ne répondant pas à ce critère seront quand même pris en charge, selon les disponibilités",
+     "url": "https://mobilitecharlevoix.ca/foire-aux-questions/"
+    },
+    {
+     "claim": "second review",
+     "text": "Nouveaux tarifs applicables juin-26 janv-27 RÉGULIER Unitaire livret 10 billets mensuel 7$ 52 $ 130 $ 7$ 54 $ 135 $",
+     "url": "https://mobilitecharlevoix.ca/wp-content/uploads/2025/12/AVIS-PUBLIC-Modification-de-la-tarification-Mobilite-Charlevoix-2026-2027-2.pdf"
+    },
+    {
+     "claim": "second review",
+     "text": "RÉDUIT Unitaire livret 10 billets mensuel 7$ 42 $ 100 $ 7$ 43 $ 100 $",
+     "url": "https://mobilitecharlevoix.ca/wp-content/uploads/2025/12/AVIS-PUBLIC-Modification-de-la-tarification-Mobilite-Charlevoix-2026-2027-2.pdf"
     }
    ],
    "route": {
     "short": "Vérifiez les critères d’admission du service",
     "unmet": "Il faut un handicap durable qui limite vos déplacements, et l’accord du comité d’admission."
-   }
+   },
+   "reviewed": "2027-01-02"
   },
   {
    "id": "laurentides-tacl-transport-adapte",
@@ -2556,7 +3889,23 @@
     "Amherst",
     "Arundel",
     "Nominingue",
-    "Saint-Adolphe-d'Howard"
+    "Saint-Adolphe-d’Howard",
+    "L’Ascension",
+    "La Macaza",
+    "La Minerve",
+    "Barkmere",
+    "Lac-Supérieur",
+    "Montcalm",
+    "Lac-Tremblant-Nord",
+    "Ivry-sur-le-Lac",
+    "Val-des-Lacs",
+    "Lantier",
+    "Sainte-Lucie-des-Laurentides",
+    "Estérel",
+    "Wentworth-Nord",
+    "Lac-des-Seize-Îles",
+    "Sainte-Anne-des-Lacs",
+    "Sainte-Marguerite-du-Lac-Masson"
    ],
    "province": "QC",
    "level": "Mont-Tremblant",
@@ -2564,7 +3913,7 @@
    "category": "Transit",
    "amount": "Trajets de porte à porte, dès 6,50 $ dans une zone",
    "summary": "Un transport sur réservation pour les personnes handicapées, de Labelle à Saint-Sauveur.",
-   "note": "Réservez la veille avant midi, ou le vendredi avant 9 h pour samedi, dimanche et lundi. Un trajet inutile peut coûter 20 $.",
+   "note": "Réservez avant midi la veille, ou avant 9 h le vendredi pour la fin de semaine et le lundi. Annulez au moins 1 h avant pour éviter une pénalité de 20 $.",
    "gate": "route",
    "eligibility": {
     "mode": "all",
@@ -2582,7 +3931,9 @@
      "items": [
       "Les tarifs du guide s’appliquent depuis le 2 janvier 2027.",
       "D’une zone à la zone voisine, le trajet coûte 13 $.",
-      "Hors du territoire, seuls les rendez-vous médicaux à Saint-Jérôme et à Mont-Laurier sont possibles."
+      "Hors du territoire, seuls les rendez-vous médicaux à Saint-Jérôme et à Mont-Laurier sont possibles.",
+      "Si le lundi est férié, réservez avant 9 h le vendredi pour les trajets du samedi au mardi.",
+      "Si le vendredi est férié, réservez avant 9 h le jeudi pour les trajets du vendredi au lundi."
      ]
     },
     "steps": [
@@ -2641,26 +3992,154 @@
      "claim": "phone",
      "text": "819 774-0486",
      "url": "https://www.transportlaurentides.ca/wp-content/uploads/2026/12/2027-Guide-usager-transport-adapte.pdf"
+    },
+    {
+     "claim": "second review",
+     "text": "L’Ascension ",
+     "url": "https://www.transportlaurentides.ca/wp-content/uploads/2026/12/2027-Guide-usager-transport-adapte.pdf"
+    },
+    {
+     "claim": "second review",
+     "text": "La Macaza",
+     "url": "https://www.transportlaurentides.ca/wp-content/uploads/2026/12/2027-Guide-usager-transport-adapte.pdf"
+    },
+    {
+     "claim": "second review",
+     "text": "La Minerve",
+     "url": "https://www.transportlaurentides.ca/wp-content/uploads/2026/12/2027-Guide-usager-transport-adapte.pdf"
+    },
+    {
+     "claim": "second review",
+     "text": "Barkmere",
+     "url": "https://www.transportlaurentides.ca/wp-content/uploads/2026/12/2027-Guide-usager-transport-adapte.pdf"
+    },
+    {
+     "claim": "second review",
+     "text": "Lac-Supérieur",
+     "url": "https://www.transportlaurentides.ca/wp-content/uploads/2026/12/2027-Guide-usager-transport-adapte.pdf"
+    },
+    {
+     "claim": "second review",
+     "text": "Montcalm",
+     "url": "https://www.transportlaurentides.ca/wp-content/uploads/2026/12/2027-Guide-usager-transport-adapte.pdf"
+    },
+    {
+     "claim": "second review",
+     "text": "Lac-Tremblant-Nord",
+     "url": "https://www.transportlaurentides.ca/wp-content/uploads/2026/12/2027-Guide-usager-transport-adapte.pdf"
+    },
+    {
+     "claim": "second review",
+     "text": "Ivry-sur-le-Lac",
+     "url": "https://www.transportlaurentides.ca/wp-content/uploads/2026/12/2027-Guide-usager-transport-adapte.pdf"
+    },
+    {
+     "claim": "second review",
+     "text": "Val-des-Lacs",
+     "url": "https://www.transportlaurentides.ca/wp-content/uploads/2026/12/2027-Guide-usager-transport-adapte.pdf"
+    },
+    {
+     "claim": "second review",
+     "text": "Lantier",
+     "url": "https://www.transportlaurentides.ca/wp-content/uploads/2026/12/2027-Guide-usager-transport-adapte.pdf"
+    },
+    {
+     "claim": "second review",
+     "text": "Estérel",
+     "url": "https://www.transportlaurentides.ca/wp-content/uploads/2026/12/2027-Guide-usager-transport-adapte.pdf"
+    },
+    {
+     "claim": "second review",
+     "text": "Wentworth-Nord",
+     "url": "https://www.transportlaurentides.ca/wp-content/uploads/2026/12/2027-Guide-usager-transport-adapte.pdf"
+    },
+    {
+     "claim": "second review",
+     "text": "Lac-des-Seize-Îles",
+     "url": "https://www.transportlaurentides.ca/wp-content/uploads/2026/12/2027-Guide-usager-transport-adapte.pdf"
+    },
+    {
+     "claim": "second review",
+     "text": "Ste-Anne-des-Lacs",
+     "url": "https://www.transportlaurentides.ca/wp-content/uploads/2026/12/2027-Guide-usager-transport-adapte.pdf"
+    },
+    {
+     "claim": "second review",
+     "text": "Sainte-Marguerite",
+     "url": "https://www.transportlaurentides.ca/wp-content/uploads/2026/12/2027-Guide-usager-transport-adapte.pdf"
+    },
+    {
+     "claim": "second review",
+     "text": "Lorsque le vendredi est un jour férié : vous appelez au plus tard le jeudi avant 9 h pour un déplacement du vendredi au lundi",
+     "url": "https://www.transportlaurentides.ca/wp-content/uploads/2026/12/2027-Guide-usager-transport-adapte.pdf"
+    },
+    {
+     "claim": "second review",
+     "text": "au moins une heure avant l’heure de départ prévue",
+     "url": "https://www.transportlaurentides.ca/wp-content/uploads/2026/12/2027-Guide-usager-transport-adapte.pdf"
+    },
+    {
+     "claim": "second review",
+     "text": "une pénalité de 20 $ s’applique",
+     "url": "https://www.transportlaurentides.ca/wp-content/uploads/2026/12/2027-Guide-usager-transport-adapte.pdf"
+    },
+    {
+     "claim": "second review",
+     "text": "Vous obtiendrez une réponse écrite dans un délai de 45 jours suivant la réception de votre formulaire dûment rempli",
+     "url": "https://www.quebec.ca/transports/routier-passagers/transport-adapte/demarche-admission"
+    },
+    {
+     "claim": "second review",
+     "text": "Sainte-Lucie-des-Laurentides",
+     "url": "https://www.transportlaurentides.ca/wp-content/uploads/2026/12/2027-Guide-usager-transport-adapte.pdf"
+    },
+    {
+     "claim": "second review",
+     "text": "Sainte-Marguerite- du-Lac-Masson",
+     "url": "https://www.transportlaurentides.ca/wp-content/uploads/2026/12/2027-Guide-usager-transport-adapte.pdf"
+    },
+    {
+     "claim": "second review",
+     "text": "Lorsque le lundi suivant est un jour férié",
+     "url": "https://www.transportlaurentides.ca/wp-content/uploads/2026/12/2027-Guide-usager-transport-adapte.pdf"
+    },
+    {
+     "claim": "second review",
+     "text": "le vendredi avant 9 h pour un déplacement du samedi au mardi",
+     "url": "https://www.transportlaurentides.ca/wp-content/uploads/2026/12/2027-Guide-usager-transport-adapte.pdf"
     }
    ],
    "route": {
     "short": "Vérifiez les critères d’admission du service",
     "unmet": "Il faut un handicap durable qui limite vos déplacements, et l’accord du comité d’admission."
-   }
+   },
+   "reviewed": "2027-01-02"
   },
   {
    "id": "plumobile-transport-adapte",
    "cities": [
     "Beaupré",
-    "Boischatel"
+    "Boischatel",
+    "Saint-François-de-l’Île-d’Orléans",
+    "Sainte-Famille-de-l’Île-d’Orléans",
+    "Saint-Jean-de-l’Île-d’Orléans",
+    "Saint-Pierre-de-l’Île-d’Orléans",
+    "Saint-Laurent-de-l’Île-d’Orléans",
+    "Sainte-Pétronille",
+    "Château-Richer",
+    "L'Ange-Gardien (Côte-de-Beaupré)",
+    "Sainte-Anne-de-Beaupré",
+    "Saint-Ferréol-les-Neiges",
+    "Saint-Joachim",
+    "Saint-Tite-des-Caps"
    ],
    "province": "QC",
    "level": "Beaupré",
    "name": "Transport adapté de PLUmobile (Côte-de-Beaupré)",
    "category": "Transit",
    "amount": "Transport adapté sur réservation",
-   "summary": "Pour les personnes à mobilité réduite admises au service.",
-   "note": "Demandez le tarif avant de réserver. À Boischatel, réservez la veille avant 14 h.",
+   "summary": "Transport adapté sur la Côte-de-Beaupré et l’île d’Orléans pour les personnes dont le handicap limite la mobilité.",
+   "note": "À Boischatel, réservez avant 14 h la veille, ou avant 14 h le vendredi pour la fin de semaine et le lundi.",
    "gate": "route",
    "eligibility": {
     "mode": "all",
@@ -2677,18 +4156,22 @@
     "aboutList": {
      "lead": "À savoir :",
      "items": [
-      "La réponse peut prendre jusqu’à 45 jours ouvrables.",
-      "Votre aide à la mobilité doit mesurer au plus 49 po sur 32 po.",
-      "Elle doit avoir quatre points d’ancrage."
+      "À Boischatel, le service roule tous les jours de 7 h à 23 h.",
+      "Les trajets dans Boischatel sont gratuits.",
+      "Un trajet hors de Boischatel coûte 5 $, sauf pour les enfants de 5 ans ou moins qui voyagent gratuitement.",
+      "La page fixe la limite à 49 po sur 32 po; au-delà de 49 po, confirmez la place, car le formulaire indique 51,5 po.",
+      "L’aide à la mobilité doit avoir quatre points d’ancrage et peser au plus 340 kg, personne comprise."
      ]
     },
     "steps": [
-     "Imprimez le formulaire ou demandez-le par téléphone.",
-     "Remplissez-le au complet.",
-     "Envoyez-le par courriel ou par la poste à Beaupré."
+     "Remplissez la partie 1 du formulaire.",
+     "Faites remplir la partie 2 par un professionnel de la santé ou du réseau scolaire qui a accès à votre diagnostic.",
+     "Envoyez le dossier complet par courriel ou par la poste à Beaupré."
     ],
     "documents": [
-     "Formulaire de demande d’admission"
+     "Formulaire de demande d’admission",
+     "Photo récente",
+     "Preuve d’âge si le formulaire l’exige"
     ],
     "tips": [],
     "phone": "418 827-8484"
@@ -2728,12 +4211,83 @@
      "claim": "phone",
      "text": "418 827-8484",
      "url": "https://plumobile.ca/transport-adapte-reserve/"
+    },
+    {
+     "claim": "second review",
+     "text": "territoires de la MRC de La Côte-de-Beaupré et la MRC de l’Île d’Orléans",
+     "url": "https://plumobile.ca/wp-content/uploads/2023/11/Politique_Qualite_Services_PLUmobile_Mars2023.pdf"
+    },
+    {
+     "claim": "second review",
+     "text": "tous les jours de 7h00 à 23h00, sur réservation avant 14h la veille du déplacement, le vendredi pour les déplacements",
+     "url": "https://plumobile.ca/transport-adapte-reserve/"
+    },
+    {
+     "claim": "second review",
+     "text": "quarante-cinq (45) jours ouvrables avant le traitement d’une demande",
+     "url": "https://plumobile.ca/transport-adapte-reserve/"
+    },
+    {
+     "claim": "second review",
+     "text": "Toute demande d’admission incomplète sera retournée",
+     "url": "https://plumobile.ca/transport-adapte-reserve/"
+    },
+    {
+     "claim": "second review",
+     "text": "49 po de longueur et 32 po de largeur",
+     "url": "https://plumobile.ca/transport-adapte-reserve/"
+    },
+    {
+     "claim": "second review",
+     "text": "Passage simple 5,00 $ 5,00 $ 5,00 $ Gratuit",
+     "url": "https://plumobile.ca/tarifs-2/"
+    },
+    {
+     "claim": "second review",
+     "text": "Enfant (5 ans et -)",
+     "url": "https://plumobile.ca/tarifs-2/"
+    },
+    {
+     "claim": "second review",
+     "text": "un professionnel du réseau de la santé ou du réseau scolaire qui a accès au diagnostic du demandeur",
+     "url": "https://plumobile.ca/wp-content/uploads/2025/03/PLU_transport_adapte_admission_final.pdf"
+    },
+    {
+     "claim": "second review",
+     "text": "une photo récente, ainsi qu’une preuve d’âge",
+     "url": "https://plumobile.ca/wp-content/uploads/2025/03/PLU_transport_adapte_admission_final.pdf"
+    },
+    {
+     "claim": "second review",
+     "text": "Poids maximal de 340 kg (750 lbs) incluant la personne",
+     "url": "https://plumobile.ca/wp-content/uploads/2025/03/PLU_transport_adapte_admission_final.pdf"
+    },
+    {
+     "claim": "second review",
+     "text": "Quatre (4) points d'ancrage obligatoires",
+     "url": "https://plumobile.ca/wp-content/uploads/2025/03/PLU_transport_adapte_admission_final.pdf"
+    },
+    {
+     "claim": "second review",
+     "text": "51 ½ po",
+     "url": "https://plumobile.ca/wp-content/uploads/2025/03/PLU_transport_adapte_admission_final.pdf"
+    },
+    {
+     "claim": "second review",
+     "text": "la municipalité de Boischatel demeurent entièrement gratuits",
+     "url": "https://plumobile.ca/tarifs-2/"
+    },
+    {
+     "claim": "second review",
+     "text": "Saint-François-de-l'Île-d'Orléans Sainte-Famille-de-l'Île-d'Orléans Saint-Jean-de-l'Île-d'Orléans Saint-Pierre-de-l'Île-d'Orléans Saint-Laurent-de-l'Île-d'Orléans Sainte-Pétronille",
+     "url": "https://mrc.iledorleans.com/"
     }
    ],
    "route": {
     "short": "Vérifiez les critères d’admission du service",
     "unmet": "Il faut un handicap durable qui limite vos déplacements, et l’accord du comité d’admission."
-   }
+   },
+   "reviewed": "2027-01-02"
   }
  ],
  "blocked": [

@@ -507,6 +507,20 @@ test("everyday words find the local program: parking, glasses, power bills, home
   ]) assert.equal([...retrieve([{ role: "user", content: question }]).details][0]?.id, id, question);
 });
 
+test("the wizard's national-only wording restricts all assistant matches to federal programs", () => {
+  const { retrieve } = loadWorkerForTest();
+  const { t } = require("../public/i18n.js");
+  const topic = user("What income assistance programs are available in Nunavut?");
+  assert.ok(retrieve([topic]).matches.some(row => !row.federal));
+  for (const label of [t("res.nationalOnly", "en"), "Canada wide", "national programs", t("res.nationalOnly", "fr")]) {
+    for (const turns of [[user(label)], [topic, user(label)], [user(`${topic.content} ${label}`)]]) {
+      const { matches, details } = retrieve(turns);
+      assert.ok(matches.length, label);
+      assert.ok([...matches, ...details].every(row => row.federal), label);
+    }
+  }
+});
+
 test("a federal-only question in a territory is not answered with territorial programs", () => {
   const found = JSON.stringify(loadWorkerForTest().retrieve([user("What federal income assistance programs are available in Nunavut?")]));
   assert.doesNotMatch(found, /"nu-/);

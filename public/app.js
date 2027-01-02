@@ -6074,11 +6074,12 @@ const REQS = {
   stalbert: {
     short: "Check whether the City of St. Albert program is for your area",
     who: ["you"], met: () => answers.city === "St. Albert", fixed: true, unmet: "This is a City of St. Albert program." },
-  strathcona: { met: () => answers.city === "Sherwood Park", fixed: true, unmet: "This is a Strathcona County program." },
+  strathcona: { met: () => ["Sherwood Park", "Ardrossan", "Strathcona County (rural)"].includes(answers.city), fixed: true, unmet: "This is a Strathcona County program." },
   airdrie: { met: () => answers.city === "Airdrie", fixed: true, unmet: "This is a City of Airdrie program." },
   woodbuffalo: { met: () => answers.city === "Fort McMurray", fixed: true, unmet: "This is a Wood Buffalo (Fort McMurray) program." },
   sprucegrovearea: { met: () => ["Spruce Grove", "Stony Plain"].includes(answers.city), fixed: true, unmet: "This is for eligible Spruce Grove-area residents." },
   leduc: { met: () => answers.city === "Leduc", fixed: true, unmet: "This is a City of Leduc program." },
+  leducCnibFreeTransitArea: { met: () => ["Leduc","Nisku"].includes(answers.city), fixed: true, unmet: "This is a local program for the Leduc area." },
   cochrane: { met: () => answers.city === "Cochrane", fixed: true, unmet: "This is a Town of Cochrane program." },
   okotoksArea: {
     met: () => answers.province === "AB" && ["Okotoks", "Foothills County"].includes(answers.city),
@@ -6112,7 +6113,7 @@ const REQS = {
   vancouver: { met: () => answers.city === "Vancouver", fixed: true, unmet: "This is a City of Vancouver program." },
   surrey: { met: () => answers.city === "Surrey", fixed: true, unmet: "This is a City of Surrey program." },
   morden: { met: () => answers.city === "Morden", fixed: true, unmet: "This is a local program for Morden residents." },
-  halifaxArea: { met: () => ["Halifax", "Dartmouth"].includes(answers.city), fixed: true, unmet: "This is a local program for Halifax residents." },
+  halifaxArea: { met: () => ["Halifax","Dartmouth","Bedford","Cole Harbour","Eastern Passage","Hammonds Plains","Lower Sackville","Musquodoboit Harbour","Sheet Harbour"].includes(answers.city), fixed: true, unmet: "This is a local program for Halifax Regional Municipality." },
   montrAl: { met: () => answers.city === "Montr\u00e9al", fixed: true, unmet: "This is a local program for Montréal residents." },
   laval: { met: () => answers.city === "Laval", fixed: true, unmet: "This is a local program for Laval residents." },
   longueuilEtBrossardArea: { met: () => ["Longueuil", "Brossard"].includes(answers.city), fixed: true, unmet: "This is a local program for Longueuil et Brossard residents." },
@@ -6149,7 +6150,7 @@ const REQS = {
   parklandAccessibleTransportationArea: { met: () => ["Spruce Grove","Stony Plain","Parkland County"].includes(answers.city), fixed: true, unmet: "This is a local program for Spruce Grove, Stony Plain and Parkland County." },
   woodBuffaloSpecializedTransitArea: { met: () => ["Fort McMurray","Anzac","Janvier"].includes(answers.city), fixed: true, unmet: "This is a local program for Fort McMurray, Anzac and Janvier." },
   chilliwack: { met: () => answers.city === "Chilliwack", fixed: true, unmet: "This is a local program for Chilliwack residents." },
-  greaterVictoriaLeisureAssistantPassArea: { met: () => ["Victoria","Esquimalt","Oak Bay","North Saanich","Saanich","Sooke","Colwood"].includes(answers.city), fixed: true, unmet: "This is a local program for Greater Victoria." },
+  greaterVictoriaLeisureAssistantPassArea: { met: () => ["Victoria","Esquimalt","Oak Bay","North Saanich","Saanich","Sooke","Colwood","Langford","View Royal","Central Saanich","Sidney","Metchosin","Highlands"].includes(answers.city), fixed: true, unmet: "This is a local program for Greater Victoria." },
   selkirk: { met: () => answers.city === "Selkirk", fixed: true, unmet: "This is a local program for Selkirk residents." },
   comox: { met: () => answers.city === "Comox", fixed: true, unmet: "This is a local program for Comox residents." },
   peelTranshelpArea: { met: () => ["Mississauga","Brampton","Caledon"].includes(answers.city), fixed: true, unmet: "This is a local program for Mississauga, Brampton and Caledon." },
@@ -6187,25 +6188,28 @@ const REQS = {
   salaberryDeValleyfield: { met: () => answers.city === "Salaberry-de-Valleyfield", fixed: true, unmet: "This is a local program for Salaberry-de-Valleyfield residents." },
   valleyfieldTransportAdapteArea: { met: () => ["Salaberry-de-Valleyfield","Coteau-du-Lac","Les Coteaux","Rivière-Beaudette","Saint-Louis-de-Gonzague","Saint-Polycarpe","Saint-Stanislas-de-Kostka","Saint-Zotique","Saint-Étienne-de-Beauharnois","Saint-Télesphore"].includes(answers.city), fixed: true, unmet: "This is a local program for Salaberry-de-Valleyfield and nearby communities." },
   saintHyacintheTransportAdapteArea: { met: () => ["Saint-Hyacinthe","La Présentation","Saint-Barnabé-Sud","Saint-Bernard-de-Michaudville","Saint-Damase","Saint-Denis-sur-Richelieu","Saint-Dominique","Sainte-Hélène-de-Bagot","Sainte-Madeleine","Sainte-Marie-Madeleine","Saint-Hugues","Saint-Jude","Saint-Liboire","Saint-Louis","Saint-Marcel-de-Richelieu","Saint-Pie","Saint-Simon","Saint-Valérien-de-Milton"].includes(answers.city), fixed: true, unmet: "This is a local program for the MRC des Maskoutains." },
-  magogTransportAdapteArea: { met: () => ["Magog","Austin","Ayer's Cliff","Bolton-Est","Canton de Hatley","Canton de Stanstead","Eastman","North Hatley","Orford","Potton","Sainte-Catherine-de-Hatley","Stanstead"].includes(answers.city), fixed: true, unmet: "This is a local program for the MRC de Memphrémagog." },
+  magogTransportAdapteArea: { met: () => ["Magog","Austin","Ayer's Cliff","Bolton-Est","Canton de Hatley","Canton de Stanstead","Eastman","North Hatley","Orford","Potton","Sainte-Catherine-de-Hatley","Stanstead","Hatley"].includes(answers.city), fixed: true, unmet: "This is a local program for the MRC de Memphrémagog." },
   thetfordMines: { met: () => answers.city === "Thetford Mines", fixed: true, unmet: "This is a local program for Thetford Mines residents." },
   saintGeorges: { met: () => answers.city === "Saint-Georges", fixed: true, unmet: "This is a local program for Saint-Georges residents." },
   blainville: { met: () => answers.city === "Blainville", fixed: true, unmet: "This is a local program for Blainville residents." },
   mirabel: { met: () => answers.city === "Mirabel", fixed: true, unmet: "This is a local program for Mirabel residents." },
   chateauguay: { met: () => answers.city === "Châteauguay", fixed: true, unmet: "This is a local program for Châteauguay residents." },
   chambly: { met: () => answers.city === "Chambly", fixed: true, unmet: "This is a local program for Chambly residents." },
-  halifaxPropertyTaxExemptionDeferralArea: { met: () => ["Halifax","Dartmouth"].includes(answers.city), fixed: true, unmet: "This is a local program for Halifax and Dartmouth." },
-  halifaxSnowRemovalArea: { met: () => ["Halifax","Dartmouth"].includes(answers.city), fixed: true, unmet: "This is a local program for Halifax and Dartmouth." },
-  halifaxRecreationInclusionSupportArea: { met: () => ["Halifax","Dartmouth"].includes(answers.city), fixed: true, unmet: "This is a local program for Halifax and Dartmouth." },
-  halifaxRecreationAslArea: { met: () => ["Halifax","Dartmouth"].includes(answers.city), fixed: true, unmet: "This is a local program for Halifax and Dartmouth." },
+  halifaxPropertyTaxExemptionDeferralArea: { met: () => ["Halifax","Dartmouth","Bedford","Cole Harbour","Eastern Passage","Hammonds Plains","Lower Sackville","Musquodoboit Harbour","Sheet Harbour"].includes(answers.city), fixed: true, unmet: "This is a local program for Halifax Regional Municipality." },
+  halifaxSnowRemovalArea: { met: () => ["Halifax","Dartmouth","Bedford","Cole Harbour","Eastern Passage","Hammonds Plains","Lower Sackville","Musquodoboit Harbour","Sheet Harbour"].includes(answers.city), fixed: true, unmet: "This is a local program for Halifax Regional Municipality." },
+  halifaxRecreationInclusionSupportArea: { met: () => ["Halifax","Dartmouth","Bedford","Cole Harbour","Eastern Passage","Hammonds Plains","Lower Sackville","Musquodoboit Harbour","Sheet Harbour"].includes(answers.city), fixed: true, unmet: "This is a local program for Halifax Regional Municipality." },
+  halifaxRecreationAslArea: { met: () => ["Halifax","Dartmouth","Bedford","Cole Harbour","Eastern Passage","Hammonds Plains","Lower Sackville","Musquodoboit Harbour","Sheet Harbour"].includes(answers.city), fixed: true, unmet: "This is a local program for Halifax Regional Municipality." },
   cornwallPEI: { met: () => answers.city === "Cornwall, PEI", fixed: true, unmet: "This is a local program for Cornwall, PEI residents." },
   whitehorse: { met: () => answers.city === "Whitehorse", fixed: true, unmet: "This is a local program for Whitehorse residents." },
   yellowknife: { met: () => answers.city === "Yellowknife", fixed: true, unmet: "This is a local program for Yellowknife residents." },
   iqaluit: { met: () => answers.city === "Iqaluit", fixed: true, unmet: "This is a local program for Iqaluit residents." },
   coaldale: { met: () => answers.city === "Coaldale", fixed: true, unmet: "This is a local program for Coaldale residents." },
+  coaldaleFeeAssistanceArea: { met: () => ["Coaldale","Lethbridge County"].includes(answers.city), fixed: true, unmet: "This is a local program for the Coaldale area." },
+  coaldaleHandiRideArea: { met: () => ["Coaldale","Lethbridge County"].includes(answers.city), fixed: true, unmet: "This is a local program for the Coaldale area." },
   vaughan: { met: () => answers.city === "Vaughan", fixed: true, unmet: "This is a local program for Vaughan residents." },
   happyValleyGooseBay: { met: () => answers.city === "Happy Valley-Goose Bay", fixed: true, unmet: "This is a local program for Happy Valley-Goose Bay residents." },
   baieComeau: { met: () => answers.city === "Baie-Comeau", fixed: true, unmet: "This is a local program for Baie-Comeau residents." },
+  baieComeauTransportAdapteArea: { met: () => ["Baie-Comeau","Pointe-Lebel","Pointe-aux-Outardes","Chute-aux-Outardes","Ragueneau"].includes(answers.city), fixed: true, unmet: "This is a local program for the Baie-Comeau area." },
   longueuilSecoursAdapteArea: { met: () => ["Longueuil","Brossard"].includes(answers.city), fixed: true, unmet: "This is a local program for Longueuil and Brossard." },
   brossard: { met: () => answers.city === "Brossard", fixed: true, unmet: "This is a local program for Brossard residents." },
   montreal: { met: () => answers.city === "Montréal", fixed: true, unmet: "This is a local program for Montréal residents." },
@@ -6214,24 +6218,25 @@ const REQS = {
   whistler: { met: () => answers.city === "Whistler", fixed: true, unmet: "This is a local program for Whistler residents." },
   hayRiver: { met: () => answers.city === "Hay River", fixed: true, unmet: "This is a local program for Hay River residents." },
   kawarthaLakes: { met: () => answers.city === "Kawartha Lakes", fixed: true, unmet: "This is a local program for Kawartha Lakes residents." },
+  kawarthaLakesLimoArea: { met: () => ["Kawartha Lakes","Lindsay"].includes(answers.city), fixed: true, unmet: "This is a local program for the Kawartha Lakes area." },
   cobourg: { met: () => answers.city === "Cobourg", fixed: true, unmet: "This is a local program for Cobourg residents." },
   portHope: { met: () => answers.city === "Port Hope", fixed: true, unmet: "This is a local program for Port Hope residents." },
   owenSound: { met: () => answers.city === "Owen Sound", fixed: true, unmet: "This is a local program for Owen Sound residents." },
-  collingwoodTransitPlusArea: { met: () => ["Collingwood","Wasaga Beach","Clearview"].includes(answers.city), fixed: true, unmet: "This is a local program for Collingwood, Wasaga Beach and Clearview." },
+  collingwoodTransitPlusArea: { met: () => ["Collingwood","Wasaga Beach","Clearview","Stayner"].includes(answers.city), fixed: true, unmet: "This is a local program for Collingwood, Wasaga Beach and Clearview." },
   kenora: { met: () => answers.city === "Kenora", fixed: true, unmet: "This is a local program for Kenora residents." },
   bracebridge: { met: () => answers.city === "Bracebridge", fixed: true, unmet: "This is a local program for Bracebridge residents." },
   dryden: { met: () => answers.city === "Dryden", fixed: true, unmet: "This is a local program for Dryden residents." },
   meaford: { met: () => answers.city === "Meaford", fixed: true, unmet: "This is a local program for Meaford residents." },
   dysartEtAlHaliburton: { met: () => answers.city === "Dysart et al (Haliburton)", fixed: true, unmet: "This is a local program for Dysart et al (Haliburton) residents." },
   saugeenMobilityTransitArea: { met: () => ["Saugeen Shores","Arran-Elderslie","Brockton","Chatsworth","Grey Highlands","Hanover","Huron-Kinloss","Kincardine","South Bruce","Southgate","West Grey"].includes(answers.city), fixed: true, unmet: "This is a local program for 11 towns in Grey and Bruce counties." },
-  simcoeLinxPlusArea: { met: () => ["Midland","Penetanguishene","Collingwood","Wasaga Beach","New Tecumseth","Bradford West Gwillimbury"].includes(answers.city), fixed: true, unmet: "This is a local program for Simcoe County towns near LINX routes." },
+  simcoeLinxPlusArea: { met: () => ["Midland","Penetanguishene","Collingwood","Wasaga Beach","New Tecumseth","Bradford West Gwillimbury","Elmvale","Midhurst","Angus","Stayner","Oro Station","Waubaushene","Coldwater"].includes(answers.city), fixed: true, unmet: "This is a local program for Simcoe County towns near LINX routes." },
   princeEdwardCounty: { met: () => answers.city === "Prince Edward County", fixed: true, unmet: "This is a local program for Prince Edward County residents." },
   norfolkCounty: { met: () => answers.city === "Norfolk County", fixed: true, unmet: "This is a local program for Norfolk County residents." },
   shelburneMunicipality: { met: () => answers.city === "Shelburne (Municipality)", fixed: true, unmet: "This is a local program for Shelburne (Municipality) residents." },
-  regimTransportAdapteArea: { met: () => ["Gaspé","Sainte-Anne-des-Monts","Cap-Chat","Bonaventure","Carleton-sur-Mer"].includes(answers.city), fixed: true, unmet: "This is a local program for Gaspésie towns in the RÉGÎM network." },
-  bromeMissisquoiTransportAdapteArea: { met: () => ["Cowansville","Bromont","Farnham","Lac-Brome","Bedford","Sutton","Dunham","Frelighsburg","Brigham","Abercorn","Canton de Bedford","Bolton-Ouest","Brome","East Farnham","Notre-Dame-de-Stanbridge","Pike River","Saint-Armand","Saint-Ignace-de-Stanbridge","Sainte-Sabine","Stanbridge East","Stanbridge Station"].includes(answers.city), fixed: true, unmet: "This is a local program for the MRC Brome-Missisquoi." },
+  regimTransportAdapteArea: { met: () => ["Gaspé","Sainte-Anne-des-Monts","Cap-Chat","Bonaventure","Carleton-sur-Mer","Sainte-Madeleine-de-la-Rivière-Madeleine","Shigawake","Matapédia","Saint-Georges-de-Malbaie","Coin-du-Banc","La Martre","Marsoui","Rivière-à-Claude","Mont-Saint-Pierre","Saint-Maxime-du-Mont-Louis","Saint-Godefroi","Hope Town","Hope","Paspébiac","New Carlisle","Caplan","New Richmond","Maria","Nouvelle","Escuminac","Pointe-à-la-Croix"].includes(answers.city), fixed: true, unmet: "This is a local program for Gaspésie towns in the RÉGÎM network." },
+  bromeMissisquoiTransportAdapteArea: { met: () => ["Cowansville","Bromont","Farnham","Lac-Brome","Bedford","Sutton","Dunham","Frelighsburg","Brigham","Abercorn","Canton de Bedford","Bolton-Ouest","Brome","East Farnham","Notre-Dame-de-Stanbridge","Pike River","Saint-Armand","Saint-Ignace-de-Stanbridge","Sainte-Sabine","Stanbridge East","Stanbridge Station","Ange-Gardien","Sainte-Brigide-d'Iberville"].includes(answers.city), fixed: true, unmet: "This is a local program for the MRC Brome-Missisquoi." },
   nouvelleBeauceTransportAdapteArea: { met: () => ["Sainte-Marie","Frampton","Saint-Bernard","Saint-Elzéar","Sainte-Hénédine","Saint-Isidore","Sainte-Marguerite","Saints-Anges","Scott","Vallée-Jonction"].includes(answers.city), fixed: true, unmet: "This is a local program for the MRC de La Nouvelle-Beauce." },
-  montmagnyTransportAdapteArea: { met: () => ["Montmagny","Saint-Just-de-Bretenières","Sainte-Lucie-de-Beauregard"].includes(answers.city), fixed: true, unmet: "This is a local program for the MRC de Montmagny." },
+  montmagnyTransportAdapteArea: { met: () => ["Montmagny","Saint-Just-de-Bretenières","Sainte-Lucie-de-Beauregard","Berthier-sur-Mer","Cap-Saint-Ignace","Lac-Frontière","Notre-Dame-du-Rosaire","Saint-Antoine-de-l'Isle-aux-Grues","Saint-Fabien-de-Panet","Saint-François-de-la-Rivière-du-Sud","Saint-Paul-de-Montminy","Saint-Pierre-de-la-Rivière-du-Sud","Sainte-Apolline-de-Patton","Sainte-Euphémie-sur-Rivière-du-Sud"].includes(answers.city), fixed: true, unmet: "This is a local program for the MRC de Montmagny." },
   lacSaintJeanEstTransportAdapteArea: { met: () => ["Alma","Saint-Bruno","Hébertville","Hébertville-Station","Saint-Gédéon","Métabetchouan-Lac-à-la-Croix","Desbiens","Saint-Nazaire","Labrecque","Lamarche","Saint-Henri-de-Taillon","Sainte-Monique","L'Ascension-de-Notre-Seigneur"].includes(answers.city), fixed: true, unmet: "This is a local program for the MRC de Lac-Saint-Jean-Est." },
   montcalmTransportAdapteArea: { met: () => ["Saint-Lin-Laurentides","Sainte-Julienne","Saint-Roch-de-l'Achigan","Saint-Calixte","Saint-Esprit","Saint-Jacques","Saint-Alexis","Saint-Liguori","Sainte-Marie-Salomé","Saint-Roch-Ouest"].includes(answers.city), fixed: true, unmet: "This is a local program for the MRC de Montcalm." },
   argenteuilTransportAdapteArea: { met: () => ["Lachute","Brownsburg-Chatham","Gore","Grenville","Grenville-sur-la-Rouge","Harrington","Mille-Isles","Saint-André-d'Argenteuil","Wentworth"].includes(answers.city), fixed: true, unmet: "This is a local program for the MRC d’Argenteuil." },
@@ -6239,8 +6244,8 @@ const REQS = {
   amos: { met: () => answers.city === "Amos", fixed: true, unmet: "This is a local program for Amos residents." },
   matawinieTransportAdapteArea: { met: () => ["Rawdon","Saint-Félix-de-Valois","Chertsey","Entrelacs","Notre-Dame-de-la-Merci","Saint-Alphonse-Rodriguez","Saint-Côme","Saint-Damien","Saint-Donat","Saint-Jean-de-Matha","Saint-Michel-des-Saints","Saint-Zénon","Sainte-Béatrix","Sainte-Émélie-de-l'Énergie","Sainte-Marcelline-de-Kildare"].includes(answers.city), fixed: true, unmet: "This is a local program for the MRC de Matawinie." },
   charlevoixTransportAdapteArea: { met: () => ["Baie-Saint-Paul","La Malbaie","Clermont","Saint-Irénée","Saint-Hilarion","Saint-Aimé-des-Lacs","Saint-Urbain","Les Éboulements","Saint-Siméon","Petite-Rivière-Saint-François","L'Isle-aux-Coudres","Baie-Sainte-Catherine","Notre-Dame-des-Monts"].includes(answers.city), fixed: true, unmet: "This is a local program for Charlevoix." },
-  laurentidesTaclTransportAdapteArea: { met: () => ["Mont-Tremblant","Sainte-Agathe-des-Monts","Saint-Sauveur","Sainte-Adèle","Rivière-Rouge","Labelle","Val-David","Val-Morin","Mont-Blanc","Morin-Heights","Piedmont","La Conception","Brébeuf","Huberdeau","Amherst","Arundel","Nominingue","Saint-Adolphe-d'Howard"].includes(answers.city), fixed: true, unmet: "This is a local program for the Laurentides, from Labelle to Saint-Sauveur." },
-  plumobileTransportAdapteArea: { met: () => ["Beaupré","Boischatel"].includes(answers.city), fixed: true, unmet: "This is a local program for the Côte-de-Beaupré area." },
+  laurentidesTaclTransportAdapteArea: { met: () => ["Mont-Tremblant","Sainte-Agathe-des-Monts","Saint-Sauveur","Sainte-Adèle","Rivière-Rouge","Labelle","Val-David","Val-Morin","Mont-Blanc","Morin-Heights","Piedmont","La Conception","Brébeuf","Huberdeau","Amherst","Arundel","Nominingue","Saint-Adolphe-d'Howard","L'Ascension","La Macaza","La Minerve","Barkmere","Lac-Supérieur","Montcalm","Lac-Tremblant-Nord","Ivry-sur-le-Lac","Val-des-Lacs","Lantier","Sainte-Lucie-des-Laurentides","Estérel","Wentworth-Nord","Lac-des-Seize-Îles","Sainte-Anne-des-Lacs","Sainte-Marguerite-du-Lac-Masson"].includes(answers.city), fixed: true, unmet: "This is a local program for the Laurentides, from Labelle to Saint-Sauveur." },
+  plumobileTransportAdapteArea: { met: () => ["Beaupré","Boischatel","Saint-François-de-l'Île-d'Orléans","Sainte-Famille-de-l'Île-d'Orléans","Saint-Jean-de-l'Île-d'Orléans","Saint-Pierre-de-l'Île-d'Orléans","Saint-Laurent-de-l'Île-d'Orléans","Sainte-Pétronille","Château-Richer","L'Ange-Gardien (Côte-de-Beaupré)","Sainte-Anne-de-Beaupré","Saint-Ferréol-les-Neiges","Saint-Joachim","Saint-Tite-des-Caps"].includes(answers.city), fixed: true, unmet: "This is a local program for the Côte-de-Beaupré area." },
   stettler: { met: () => answers.city === "Stettler", fixed: true, unmet: "The Handi Bus serves Stettler and the surrounding county." },
   vegreville: { met: () => answers.city === "Vegreville", fixed: true, unmet: "This service covers Vegreville and surrounding areas." },
   wetaskiwin: { met: () => answers.city === "Wetaskiwin", fixed: true, unmet: "This is a local program for Wetaskiwin residents." },
@@ -6496,6 +6501,10 @@ function coverageApplies(record, province = answers.province) {
   return hasCoverage(record, "CA") || hasCoverage(record, province);
 }
 
+function resultsDirectoryPlace() {
+  return answers.province === "other" ? "CA" : answers.province;
+}
+
 function directoryScope(entries, place) {
   if (place === "CA") return t("dir.scope.canada");
   if (!knownDirectoryPlace(place)) return t("dir.scope.choose");
@@ -6722,6 +6731,7 @@ function evaluate(benefit, scopedConfirmations = confirmedFacts) {
   let checkedFacts = false;
   const needs = [];
   const reasons = [];
+  let reasonLang;
   for (const key of benefit.requires) {
     const req = REQS[key];
     // Fail closed: a requirement key with no definition (a typo in data.js)
@@ -6738,6 +6748,7 @@ function evaluate(benefit, scopedConfirmations = confirmedFacts) {
       continue;
     }
     if (fixed) {
+      if (!reasons.length) reasonLang = req.lang;
       reasons.push(typeof req.unmet === "function" ? req.unmet() : req.unmet);
     } else {
       let text = typeof req.unmet === "function" ? req.unmet() : req.unmet;
@@ -6752,7 +6763,7 @@ function evaluate(benefit, scopedConfirmations = confirmedFacts) {
         ...(pickTerritory ? { editResidency: true } : {}) });
     }
   }
-  if (reasons.length) return { status: "no", needs, reasons };
+  if (reasons.length) return { status: "no", needs, reasons, reasonLang };
   if (needs.length) return { status: "almost", needs, reasons };
   return { status: "ready", needs, reasons, checkedFacts };
 }
@@ -6924,9 +6935,11 @@ const STEPS = [
       // For people who would rather not say. "other" is the code older saves already hold.
       { value: "other", label: t("res.nationalOnly"), sub: t("res.nationalOnlySub") },
     ],
-    onPick(v) {
-      // a city from another province is no longer valid
-      if (!(CITIES_BY_PROVINCE[v] || []).includes(answers.city)) answers.city = null;
+    onPick(v, previous) {
+      const shared = SHARED_CITIES[answers.city];
+      // The same name in another province usually means a different town.
+      if (!(CITIES_BY_PROVINCE[v] || []).includes(answers.city)
+        || (v !== previous && !(shared?.includes(previous) && shared.includes(v)))) answers.city = null;
     },
   },
   {
@@ -12679,6 +12692,27 @@ function renderFederalChecks(catalog, model) {
   </details>`;
 }
 
+function resultReason(r) {
+  const reason = r.reasons[0];
+  const span = (text, attrs = "") => `<span class="why"${attrs}>${reqEscape(text)}</span>`;
+  if (!reason) return span(t("nm.default"));
+  // These standard residency reasons differ only in the place name. Keep
+  // custom explanations intact and mark their language instead.
+  const patterns = [
+    [/^This is a local program for (.+) residents\.$/, "nm.city"],
+    [/^This is a local program for the (.+) area\.$/, "nm.area"],
+    [/^This is for eligible (.+)-area residents\.$/, "nm.areaRules"],
+    [/^This is a local program for (?:the )?(.+)\.$/, "nm.city"],
+  ];
+  for (const [pattern, key] of patterns) {
+    const match = reason.match(pattern);
+    if (!match) continue;
+    const place = LANG === "fr" ? match[1].replace(" and nearby communities", " et les environs").replace(" and ", " et ") : match[1];
+    return LANG === "en" ? span(reason) : span(t(key).replace("{place}", () => place));
+  }
+  return span(reason, recAttr({ lang: r.reasonLang }));
+}
+
 function renderResults() {
   const evaluated = browseCatalog().filter((b) => benefitInResultsScope(b, answers)).map((b) => ({ b, r: evaluate(b) }));
   const groups = resultGroups(evaluated);
@@ -12742,13 +12776,13 @@ function renderResults() {
       ${no.map((e) => `
         <div class="nm-item">
           <b${recAttr(e.b)}>${reqEscape(e.b.name)}</b>
-          <span class="why">${e.r.reasons[0] || t("nm.default")}</span>
+          ${resultReason(e.r)}
         </div>`).join("")}
     </details>`;
   }
 
   html += renderSupportsArea();
-  html += renderHelpDirectory();
+  html += renderHelpDirectory(resultsDirectoryPlace());
   html += renderAnswerChips();
   html += `<button class="btn btn-ghost restart" id="restart">${t("restart")}</button>`;
   html += renderLimitsPanel(groups.g2.length > 0);
@@ -12962,7 +12996,7 @@ function freeHelpBody(b) {
 /* Charitable funding is not a government entitlement. These matches use only
    explicit directory rules and are deliberately phrased as leads to check. */
 function grantMatchesAnswers(grant) {
-  if (!grant || grant.matchOnResults === false || !coverageApplies(grant)) return false;
+  if (!grant || grant.matchOnResults === false || !coverageApplies(grant, resultsDirectoryPlace())) return false;
   const age = answers.ageBand;
   const childProfile = answers.forWho === "child" || ["under6", "6to11", "12to15", "16to17"].includes(age);
   if (grant.audience === "children" && !childProfile) return false;
@@ -13922,7 +13956,9 @@ function actionPlanBenefits(matched) {
   // Keep tracked programs in the existing plan list, but the checklist only
   // gathers documents for ready/almost entries, not a tracked "no" program.
   browseCatalog().forEach((b) => {
-    if (progress[b.id] && !listed.some((item) => item.b.id === b.id)) listed.push({ b, r: evaluate(b) });
+    if (progress[b.id] && benefitInResultsScope(b, answers) && !listed.some((item) => item.b.id === b.id)) {
+      listed.push({ b, r: evaluate(b) });
+    }
   });
   return listed;
 }

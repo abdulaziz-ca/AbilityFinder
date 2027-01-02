@@ -228,3 +228,11 @@ Smaller towns that are not in the city list yet, and a second reader for chrome.
 - Cumberland County, Nova Scotia: applications closed December 31, 2026.
 - No official program page found: The Pas, Neepawa, Gimli, Humboldt, Meadow Lake, Drumheller, Claresholm, Crowsnest Pass, Westlock, Barrhead, Marystown, Carbonear, Bay Roberts, Deer Lake, Orangeville, Tillsonburg, Huntsville, Kapuskasing, Clare, Kings County, East Hants, Colchester.
 - Partial information only: Quinte West (no official rules), Elliot Lake, Stonewall, Brant.
+
+## Second review, 2027-01-02
+
+81 records (chrome, east, more-east, more-west) got a second, independent reading. 75 changed; each record's `quotes` now hold the second review's proofs, and `reviewed` holds the date. Eleven pages that block automated visits were read again in a normal browser.
+
+Official sources that disagree, so the record tells the reader to confirm: Magog and Joliette reply time, Brome-Missisquoi reply time, cancellation fee and children's fare, Owen Sound return address, Meaford email, Shelburne signatures, Halifax snow service area, St. John's equipment loan form, Whistler credit amount, PLUmobile device length.
+
+Not added: Hay River disability bylaw thresholds (scanned file), Saint-Benoît-du-Lac (named by the operator, not in its timetable), the two Brome-Missisquoi towns not served (not named), Saint-Siméon in the Gaspésie (the city list already has the Charlevoix town of that name).

@@ -351,7 +351,9 @@ function retrieveMatches(messages) {
   const topics = new Set(query?.topics);
   const moved = placeTurn && placeTurn < topicTurn;
   const latest = messages[messages.length - 1].content;
-  const federalOnly = /\bfederal(?:[- ]only)?(?: [\w-]+){0,3} (?:programs?|benefits?|supports?|credits?)\b|\b(?:programmes?|prestations?|aides?|crédits?) fédéra(?:l|le|ux|les)\b/i.test(latest) && !/\b(?:provinc|territor|territoire|local|municipal)/i.test(latest);
+  const nationalOnly = /\b(?:canada wide|national programs?|programmes pancanadiens)\b/.test(fold(latest))
+    && (/\b(?:only|seulement)\b/i.test(latest) || !/\b(?:provinc|territor|territoire|local|municipal)/i.test(latest));
+  const federalOnly = nationalOnly || (/\bfederal(?:[- ]only)?(?: [\w-]+){0,3} (?:programs?|benefits?|supports?|credits?)\b|\b(?:programmes?|prestations?|aides?|crédits?) fédéra(?:l|le|ux|les)\b/i.test(latest) && !/\b(?:provinc|territor|territoire|local|municipal)/i.test(latest));
   // A named program can establish the topic of a move or a comparison, but
   // moving does not carry over permission to show the old area's program.
   if (!topics.size && places.length) {
@@ -392,8 +394,8 @@ function retrieveMatches(messages) {
   const references = candidates.filter(hit => hit.reference);
   const matches = [...localHits.slice(0, 2), ...references, ...localHits.slice(2)].slice(0, 24)
     .map(({ row, reference }) => reference ? { ...row, reference } : row);
-  if (!query) {
-    matches.unshift(...fallback.filter(row => !places.length || places.some(place => serves(row, place))));
+  if (!query || (nationalOnly && !matches.length)) {
+    matches.unshift(...fallback.filter(row => (!federalOnly || row.federal) && (!places.length || places.some(place => serves(row, place)))));
     matches.length = Math.min(24, matches.length);
   }
   // A passing mention should not fill the second detail slot when a record

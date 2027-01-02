@@ -9,16 +9,17 @@
    "level": "Melfort",
    "name": "Special Needs Transit (Melfort)",
    "category": "Transit",
-   "amount": "Door-to-door rides, $6 one way or $9 return in the city",
-   "summary": "For Melfort residents who cannot use regular transportation because of a disability.",
-   "note": "Book by 6 pm the day before. Trips out of town cost more and stay within 40 km. Taxes are extra.",
+   "amount": "Local fares per person: $6 one way or $9 return",
+   "summary": "Accessible rides for Melfort residents and people from local hospitals or nursing homes.",
+   "note": "Book by 6 pm the day before. Trips outside town stay within 40 km. Taxes are extra.",
    "gate": "transitBarrier",
    "eligibility": {
     "mode": "all",
     "items": [
-     "You live in Melfort, or are in a Melfort hospital or nursing home.",
+     "The city must approve your application as a Melfort resident or through a Melfort institution.",
      "A permanent or temporary disability stops you from using regular transportation."
-    ]
+    ],
+    "note": ""
    },
    "applyText": "Read about the service and apply",
    "applyUrl": "https://melfort.ca/p/special-needs-transit",
@@ -29,7 +30,10 @@
      "items": [
       "It runs every day from 8 am to 8 pm.",
       "You pay the operator when you board.",
-      "Cancel at least 3 hours before your pick-up."
+      "Cancel at least 3 hours before your pick-up.",
+      "Outside town, pay $9 per person, plus $2.42 per km one way and $25 per hour.",
+      "From 8 pm to 11 pm, a call-out costs $28 per person.",
+      "Door-to-door service for residents depends on whether the driver can provide it safely."
      ]
     },
     "steps": [
@@ -93,8 +97,44 @@
      "claim": "phone",
      "text": "306-752-5600",
      "url": "https://melfort.ca/p/special-needs-transit"
+    },
+    {
+     "claim": "second review",
+     "text": "A one-way trip within city limits $6.00 per passenger",
+     "url": "https://melfort.ca/p/special-needs-transit"
+    },
+    {
+     "claim": "second review",
+     "text": "$9.00 per passenger, plus $2.42 per km one-way, plus $25.00 per hour",
+     "url": "https://melfort.ca/p/special-needs-transit"
+    },
+    {
+     "claim": "second review",
+     "text": "Extended call-out fee (8:00-11:00pm) $28.00 per passenger per call-out",
+     "url": "https://melfort.ca/p/special-needs-transit"
+    },
+    {
+     "claim": "second review",
+     "text": "Melfort resident who is unable, without special facilities",
+     "url": "https://melfort.ca/p/special-needs-transit"
+    },
+    {
+     "claim": "second review",
+     "text": "approved applicant of a Melfort-based institution",
+     "url": "https://melfort.ca/p/special-needs-transit"
+    },
+    {
+     "claim": "second review",
+     "text": "safe to do so in the driver’s opinion",
+     "url": "https://melfort.ca/p/special-needs-transit"
+    },
+    {
+     "claim": "second review",
+     "text": "Round trip within city limit $9.00 per passenger",
+     "url": "https://melfort.ca/p/special-needs-transit"
     }
-   ]
+   ],
+   "reviewed": "2027-01-02"
   },
   {
    "id": "nipawin-paratransit",
@@ -107,13 +147,14 @@
    "category": "Transit",
    "amount": "Door-to-door rides in an accessible van",
    "summary": "A town van with a ramp for people with mobility challenges.",
-   "note": "The town page does not list the fare, the hours or how to register. Ask when you call.",
+   "note": "The town page does not list fares or hours, so ask when you book.",
    "gate": "route",
    "eligibility": {
     "mode": "all",
     "items": [
      "You have a mobility challenge."
-    ]
+    ],
+    "note": ""
    },
    "applyText": "Read about the service",
    "applyUrl": "https://nipawin.com/para-transit/",
@@ -127,9 +168,8 @@
      ]
     },
     "steps": [
-     "Call the town's paratransit line.",
-     "Ask about the fare and what you need to register.",
-     "Book your ride by phone."
+     "Contact the Nipawin Home Care office to ask if you need to apply.",
+     "Call the paratransit number to book a ride."
     ],
     "documents": [],
     "tips": [],
@@ -160,12 +200,23 @@
      "claim": "phone",
      "text": "306-862-7901",
      "url": "https://nipawin.com/para-transit/"
+    },
+    {
+     "claim": "second review",
+     "text": "may need to complete an application process",
+     "url": "https://nipawin.com/para-transit/"
+    },
+    {
+     "claim": "second review",
+     "text": "please contact the Nipawin homecare office",
+     "url": "https://nipawin.com/para-transit/"
     }
    ],
    "route": {
     "short": "Check the rider rules with the town",
     "unmet": "The town page does not give exact rules, so the service confirms if you can ride."
-   }
+   },
+   "reviewed": "2027-01-02"
   },
   {
    "id": "whistler-play-credit",
@@ -176,9 +227,9 @@
    "level": "Whistler",
    "name": "PLAY Recreation Credit (Whistler)",
    "category": "Recreation",
-   "amount": "A yearly credit of about $155 to $163 for recreation",
-   "summary": "Helps Whistler residents with a lower income pay for the gym, pool, skating and some classes.",
-   "note": "The town page says $163 and the partner page says $155, so ask which applies. You can apply once a year.",
+   "amount": "A yearly credit of $155 or $163 a person (the two official pages differ)",
+   "summary": "Helps Whistler residents with low incomes pay for recreation.",
+   "note": "Budget for the lower amount and confirm the current credit. You can apply once a year.",
    "gate": "route",
    "eligibility": {
     "mode": "all",
@@ -197,7 +248,10 @@
      "items": [
       "Use it at the Meadow Park Sports Centre for passes, swim lessons and children's programs.",
       "It also covers a single membership at Lost Lake Nordic Trails.",
-      "It does not cover summer camps, Kids on the Go or family memberships."
+      "It does not cover summer camps, Kids on the Go or family memberships.",
+      "Included fitness classes require a membership purchase.",
+      "Single admissions and the dual-area Nordic pass are not covered.",
+      "Registered and flex-registration group fitness classes are not covered."
      ]
     },
     "steps": [
@@ -205,9 +259,9 @@
      "Book an appointment with an outreach worker by phone or online."
     ],
     "documents": [
-     "Photo ID for each adult in the home",
+     "Government-issued photo ID for each adult aged 19 or older",
      "Lease, hydro bill or T4 that shows 6 months in Whistler",
-     "Notice of Assessment, T4, 6 months of pay stubs or a subsidy notice"
+     "Use an assessment notice, T4, six months of pay stubs or a final Ministry of Social Services subsidy notice"
     ],
     "tips": [],
     "phone": "604-932-0113"
@@ -257,12 +311,53 @@
      "claim": "phone",
      "text": "604-932-0113",
      "url": "https://mywcss.org/legal-and-financial-support/play-credit/"
+    },
+    {
+     "claim": "second review",
+     "text": "$163 credit per person",
+     "url": "https://www.whistler.ca/parks-recreation-culture/meadow-park-sports-centre/recreation-promotions/"
+    },
+    {
+     "claim": "second review",
+     "text": "$155 to cover the 20 session pass",
+     "url": "https://mywcss.org/legal-and-financial-support/play-credit/"
+    },
+    {
+     "claim": "second review",
+     "text": "Included fitness classes (with membership purchase only)",
+     "url": "https://mywcss.org/legal-and-financial-support/play-credit/"
+    },
+    {
+     "claim": "second review",
+     "text": "Single admission and family memberships",
+     "url": "https://mywcss.org/legal-and-financial-support/play-credit/"
+    },
+    {
+     "claim": "second review",
+     "text": "DUAL Area Nordic Pass",
+     "url": "https://mywcss.org/legal-and-financial-support/play-credit/"
+    },
+    {
+     "claim": "second review",
+     "text": "Government issued photo ID for each adult (19 years+)",
+     "url": "https://mywcss.org/legal-and-financial-support/play-credit/"
+    },
+    {
+     "claim": "second review",
+     "text": "Final subsidy notice from Ministry of Social Services",
+     "url": "https://mywcss.org/legal-and-financial-support/play-credit/"
+    },
+    {
+     "claim": "second review",
+     "text": "Registered and flex reg group fitness classes",
+     "url": "https://mywcss.org/legal-and-financial-support/play-credit/"
     }
    ],
    "route": {
     "short": "Check how long you have lived there, and your income",
     "unmet": "You need 6 months in Whistler and a household income under the program limit."
-   }
+   },
+   "reviewed": "2027-01-02"
   },
   {
    "id": "hay-river-disability-tax-relief",
@@ -280,9 +375,10 @@
    "eligibility": {
     "mode": "all",
     "items": [
-     "You own or part own the home, and usually live in it.",
-     "You are 65 or older, or you have a disability the town accepts.",
-     "Any other owners are also seniors or disabled, or depend on you."
+     "You own or co-own the single-family home or mobile home you live in.",
+     "You turn 65 by December 31 of the year you apply for, or you have a disability the town accepts.",
+     "For senior relief, any other owners are seniors or your dependants.",
+     "For disability relief, any other owners have a disability the town accepts or are your dependants."
     ],
     "note": "Ask the town which rule fits if one owner is a senior and another has a disability."
    },
@@ -295,16 +391,17 @@
      "items": [
       "You get a disability pension from the Canada Pension Plan.",
       "You get a workers' compensation disability pension or allowance.",
-      "You have a medical certificate for a severe or prolonged disability."
+      "A medical certificate must satisfy the Minister responsible for Municipal and Community Affairs."
      ]
     },
     "steps": [
-     "Call or email the town's tax office for the form.",
+     "Use Schedule A of senior bylaw 1468 or ask the tax office for the disability form.",
      "Add your proof of age or disability.",
      "Apply again each year."
     ],
     "documents": [
-     "Proof of age, or proof of your disability pension or a medical certificate"
+     "Proof of age, or proof of your disability pension or a medical certificate",
+     "For senior relief, complete the Schedule A sworn declaration"
     ],
     "tips": [],
     "phone": "867-874-6522"
@@ -349,12 +446,53 @@
      "claim": "phone",
      "text": "867-874-6522",
      "url": "https://hayriver.com/financial-administration/property-taxes/"
+    },
+    {
+     "claim": "second review",
+     "text": "All other part owners are Senior Citizens or are dependent on the Senior Citizen",
+     "url": "https://hayriver.com/financial-administration/property-taxes/"
+    },
+    {
+     "claim": "second review",
+     "text": "All other part owners of the eligible property are Disabled Persons or dependents",
+     "url": "https://hayriver.com/financial-administration/property-taxes/"
+    },
+    {
+     "claim": "second review",
+     "text": "Ordinarily reside in a single family dwelling house or mobile home situated on that land",
+     "url": "https://hayriver.com/financial-administration/property-taxes/"
+    },
+    {
+     "claim": "second review",
+     "text": "the eligible property will only be that dwelling which is occupied",
+     "url": "https://hayriver.com/financial-administration/property-taxes/"
+    },
+    {
+     "claim": "second review",
+     "text": "on or before December 31 of the current year",
+     "url": "https://hayriver.com/wp-content/uploads/2024/09/Bylaw-1468-Land-Tax-Relief-to-Senior-Citizens-Amended-2019.pdf"
+    },
+    {
+     "claim": "second review",
+     "text": "SCHEDULE \"A\" SENIOR CITIZENS TAX RELIEF BY-LAW APPLICATION AND DECLARATION",
+     "url": "https://hayriver.com/wp-content/uploads/2024/09/Bylaw-1468-Land-Tax-Relief-to-Senior-Citizens-Amended-2019.pdf"
+    },
+    {
+     "claim": "second review",
+     "text": "produces a medical certificate satisfactory to the Minister responsible for Municipal and Community Affairs",
+     "url": "https://hayriver.com/financial-administration/property-taxes/"
+    },
+    {
+     "claim": "second review",
+     "text": "Sworn before me this",
+     "url": "https://hayriver.com/wp-content/uploads/2024/09/Bylaw-1468-Land-Tax-Relief-to-Senior-Citizens-Amended-2019.pdf"
     }
    ],
    "route": {
     "short": "Check home ownership, and age or disability",
     "unmet": "You must own and live in the home, and be 65 or older or meet the disability rules."
-   }
+   },
+   "reviewed": "2027-01-02"
   }
  ],
  "blocked": [

@@ -1,5 +1,6 @@
 /* Public record of material catalog and guide changes. Keep newest entries first. */
 const DATA_CHANGELOG = [
+  { date: "2027-01-02", text: "A second check of 81 city and regional programs. Many now show booking deadlines, cancellation rules, missing papers and how long a reply takes. Some fares and amounts were updated. About 90 communities were added to the city list, such as Bedford, Lower Sackville, towns near Victoria and Montmagny, and more of the Laurentides and the Gaspésie. Changing your province now clears a town with the same name elsewhere." },
   { date: "2027-01-01", text: "162 city and regional programs added across Canada, and the first ones in Whitehorse, Yellowknife, Hay River and Iqaluit. Many are door-to-door rides, in places such as Toronto, Ottawa, Calgary, Edmonton, Hamilton and Québec. Others help with bus fares, recreation fees, property tax and snow. More than 250 more communities are now in the city list." },
   { date: "2027-01-01", text: "The appeals page now covers Yukon, the Northwest Territories and Nunavut. We also added rent help and social housing in Yukon, and public housing and the daycare subsidy in Nunavut." },
   { date: "2027-01-01", text: "Five organizations that help people with disabilities in Yukon, the Northwest Territories and Nunavut are now in the help and organization lists." },

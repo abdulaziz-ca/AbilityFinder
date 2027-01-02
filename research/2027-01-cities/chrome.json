@@ -9,7 +9,7 @@
    "level": "Leduc",
    "name": "Leduc Assisted Transportation Service (LATS)",
    "category": "Transit",
-   "amount": "$2 a ride",
+   "amount": "$2 one way",
    "summary": "Door-to-door rides in Leduc, with help from the driver, for people with disabilities and people 65 or older.",
    "note": "You must register before you can book. Each case is reviewed on its own.",
    "gate": "route",
@@ -28,22 +28,29 @@
     "aboutList": {
      "lead": "How the service works:",
      "items": [
-      "You can book up to 10 days ahead.",
-      "You can book by app, online or by phone.",
-      "Hours change by day, and it runs on weekends."
+      "You can usually book up to 10 days ahead by app, online or by phone.",
+      "The service runs on weekends but not on statutory holidays.",
+      "Cancel at least 60 minutes before pickup to avoid a late cancellation.",
+      "After 10 bookings, more than 20% late cancellations or no-shows can trigger a seven-day limit.",
+      "During the limit, book up to 48 hours ahead and book no more than three trips in any 48 hours.",
+      "If LATS says you need an attendant, you cannot ride without one."
      ]
     },
     "steps": [
      "Get the LATS application form.",
-     "Fill out Part A. Ask a health care practitioner to fill out Part B.",
+     "Fill out Part A and have a health care practitioner fill out Part B.",
      "Take it to the Civic Centre, or email it to transit@leduc.ca.",
      "Once registered, call 780-986-7433 to book."
     ],
     "documents": [
-     "LATS application form, Parts A and B"
+     "LATS application form, Parts A and B",
+     "Copy of your service animal's ID card, if you use one",
+     "New letter from a qualified provider each year, for a seatbelt exemption"
     ],
     "tips": [
-     "If you need help with the form, call 780-980-8444."
+     "If you need help with the form, call 780-980-8444.",
+     "The City FAQ lists a different trigger: 10 cancellations in 60 days. Confirm with LATS if either rule might apply.",
+     "Sunday closing times differ, so plan to finish by 5 p.m. and confirm with LATS."
     ],
     "phone": "780-980-8444"
    },
@@ -57,17 +64,89 @@
      "claim": "read in browser 2027-01-01",
      "text": "Temporary service may be available to individuals with a temporary disability.",
      "url": "https://www.leduc.ca/residents/leduc-transit/assisted-services"
+    },
+    {
+     "claim": "second review",
+     "text": "$2.00 PER ONE-WAY TRIP Unless it’s a sponsored ride.",
+     "url": "https://www.leduc.ca/wp-content/uploads/2026/12/LATS-Community-Connector-Newsletter-January-February.pdf"
+    },
+    {
+     "claim": "second review",
+     "text": "No service on statutory holidays.",
+     "url": "https://www.leduc.ca/wp-content/uploads/2026/12/LATS-Community-Connector-Newsletter-January-February.pdf"
+    },
+    {
+     "claim": "second review",
+     "text": "You must have a minimum of 10 booked trips",
+     "url": "https://www.leduc.ca/wp-content/uploads/2026/12/LATS-Community-Connector-Newsletter-January-February.pdf"
+    },
+    {
+     "claim": "second review",
+     "text": "If more than 20% of your booked trips are late cancellations or no-shows, booking restrictions will apply.",
+     "url": "https://www.leduc.ca/wp-content/uploads/2026/12/LATS-Community-Connector-Newsletter-January-February.pdf"
+    },
+    {
+     "claim": "second review",
+     "text": "Please cancel your trips at least 60 minutes before your scheduled pickup",
+     "url": "https://www.leduc.ca/wp-content/uploads/2026/12/LATS-Community-Connector-Newsletter-January-February.pdf"
+    },
+    {
+     "claim": "second review",
+     "text": "7-DAY RESTRICTION",
+     "url": "https://www.leduc.ca/wp-content/uploads/2026/12/LATS-Community-Connector-Newsletter-January-February.pdf"
+    },
+    {
+     "claim": "second review",
+     "text": "Maximum of 3 trips in any 48-hour period. You cannot book trips beyond 48 hours.",
+     "url": "https://www.leduc.ca/wp-content/uploads/2026/12/LATS-Community-Connector-Newsletter-January-February.pdf"
+    },
+    {
+     "claim": "second review",
+     "text": "10 cancelled trips in 60 days",
+     "url": "https://www.leduc.ca/residents/leduc-transit/transit-faq"
+    },
+    {
+     "claim": "second review",
+     "text": "Applicants must attach a copy of their service animal’s identification card.",
+     "url": "https://www.leduc.ca/wp-content/uploads/2025/02/Leduc-LATS-Application-Form.pdf"
+    },
+    {
+     "claim": "second review",
+     "text": "LATS requires a letter from a qualified",
+     "url": "https://www.leduc.ca/wp-content/uploads/2025/02/Leduc-LATS-Application-Form.pdf"
+    },
+    {
+     "claim": "second review",
+     "text": "LATS requires a new letter on an annual basis.",
+     "url": "https://www.leduc.ca/wp-content/uploads/2025/02/Leduc-LATS-Application-Form.pdf"
+    },
+    {
+     "claim": "second review",
+     "text": "will not be permitted to travel without their MA.",
+     "url": "https://www.leduc.ca/wp-content/uploads/2025/02/Leduc-LATS-Application-Form.pdf"
+    },
+    {
+     "claim": "second review",
+     "text": "Sunday 8:30 a.m. - 5:00 p.m.",
+     "url": "https://www.leduc.ca/wp-content/uploads/2026/12/LATS-Community-Connector-Newsletter-January-February.pdf"
+    },
+    {
+     "claim": "second review",
+     "text": "Sunday: 8:30 a.m. – 5:30 p.m",
+     "url": "https://www.leduc.ca/residents/leduc-transit/assisted-services"
     }
    ],
    "route": {
     "short": "Check age or disability",
     "unmet": "LATS is for people 65 or older, and for people 18 or older with a physical or cognitive disability."
-   }
+   },
+   "reviewed": "2027-01-02"
   },
   {
    "id": "leduc-cnib-free-transit",
    "cities": [
-    "Leduc"
+    "Leduc",
+    "Nisku"
    ],
    "province": "AB",
    "level": "Leduc",
@@ -81,7 +160,8 @@
     "mode": "all",
     "items": [
      "You have a CNIB card."
-    ]
+    ],
+    "note": ""
    },
    "applyText": "See transit fares",
    "applyUrl": "https://www.leduc.ca/residents/leduc-transit/transit-fees",
@@ -90,12 +170,11 @@
     "aboutList": {
      "lead": "It covers:",
      "items": [
-      "On-Demand Transit in Leduc and Nisku.",
-      "Route 1.",
-      "Route 10."
+      "On-Demand Transit covers Leduc and the Nisku Business Park."
      ]
     },
     "steps": [
+     "Book ahead for On-Demand Transit.",
      "Show your CNIB card when you ride."
     ],
     "documents": [
@@ -109,25 +188,37 @@
      "claim": "read in browser 2027-01-01",
      "text": "Canadian National Institute for the Blind (CNIB) cardholders: Free",
      "url": "https://www.leduc.ca/residents/leduc-transit/transit-fees"
+    },
+    {
+     "claim": "second review",
+     "text": "Leduc and the Nisku Business Park",
+     "url": "https://www.leduc.ca/residents/leduc-transit"
+    },
+    {
+     "claim": "second review",
+     "text": "will need to book a trip to ride On-Demand Transit",
+     "url": "https://www.leduc.ca/residents/leduc-transit/transit-faq"
     }
    ],
    "route": {
     "short": "Check that you have a CNIB card",
     "unmet": "This free ride is for people who hold a CNIB card."
-   }
+   },
+   "reviewed": "2027-01-02"
   },
   {
    "id": "coaldale-handi-ride",
    "cities": [
-    "Coaldale"
+    "Coaldale",
+    "Lethbridge County"
    ],
    "province": "AB",
    "level": "Coaldale",
    "name": "Coaldale & District Handi-Ride",
    "category": "Transit",
    "amount": "$5 one way in Coaldale; 5 round trips for $25",
-   "summary": "Rides you book ahead for people with mobility challenges in Coaldale, with trips to Lethbridge too.",
-   "note": "The lower round-trip price in Coaldale is a pilot, so it can change. Rides depend on space.",
+   "summary": "Rides you book ahead for people with mobility challenges in Coaldale and nearby, with trips to and from Lethbridge.",
+   "note": "The lower round-trip price in Coaldale is a pilot, so it can change. Rides depend on space and the driver’s discretion.",
    "gate": "transitBarrier",
    "eligibility": {
     "mode": "all",
@@ -143,6 +234,7 @@
     "aboutList": {
      "lead": "What to know:",
      "items": [
+      "County service covers the area between Coaldale and Lethbridge, north of Highway 512 and south of Township Road 92.",
       "Trips to or from Lethbridge cost $20 to $25 one way.",
       "Weekday hours are 8 a.m. to 4 p.m.",
       "Ask about evenings, weekends and holidays."
@@ -168,13 +260,30 @@
      "claim": "read in browser 2027-01-01",
      "text": "Handi-Punch Pass for 5 round-trip rides within the Town of Coaldale for $25",
      "url": "https://www.coaldaletransit.ca/"
+    },
+    {
+     "claim": "second review",
+     "text": "portion of Lethbridge County North of Highway 512 and South of Township Rd 92 between Coaldale and Lethbridge",
+     "url": "https://www.coaldaletransit.ca/"
+    },
+    {
+     "claim": "second review",
+     "text": "Transportation to and from Lethbridge is also available.",
+     "url": "https://www.coaldaletransit.ca/"
+    },
+    {
+     "claim": "second review",
+     "text": "subject to availability and driver's discretion",
+     "url": "https://www.coaldaletransit.ca/"
     }
-   ]
+   ],
+   "reviewed": "2027-01-02"
   },
   {
    "id": "coaldale-fee-assistance",
    "cities": [
-    "Coaldale"
+    "Coaldale",
+    "Lethbridge County"
    ],
    "province": "AB",
    "level": "Coaldale",
@@ -188,7 +297,7 @@
     "mode": "all",
     "items": [
      "You live in Coaldale or Lethbridge County.",
-     "Your household income is under the limit for your family size."
+     "Your household income is under the limit for your family size (line 236 of every adult's tax notice)."
     ],
     "note": "Limits: $40,000 for 1 person, $55,000 for 2, $60,000 for 3, $65,000 for 4, and $70,000 for 5 or more."
    },
@@ -200,19 +309,21 @@
      "lead": "What to know:",
      "items": [
       "It covers individual and family memberships.",
-      "There is no set deadline."
+      "There is no set deadline.",
+      "Reapply after one year when your subsidy expires.",
+      "If you already have a membership, the discount applies when you renew it."
      ]
     },
     "steps": [
      "Fill out the form.",
      "Call or text 403-795-4627 to book an appointment.",
-     "Bring your papers to the appointment.",
+     "Bring the required papers for everyone in your household.",
      "Take your approval letter to the recreation centre."
     ],
     "documents": [
      "Photo ID",
-     "Proof of address from the last 60 days",
-     "Proof of income, such as a Notice of Assessment or Alberta Health Benefits Card"
+     "Proof of address from the last 60 days, or a letter from a person in authority",
+     "Latest Notice of Assessment for every adult, or an Alberta Health Benefits Card"
     ],
     "tips": [],
     "phone": "403-795-4627"
@@ -222,12 +333,48 @@
      "claim": "read in browser 2027-01-01",
      "text": "the Town of Coaldale offers a 50% discount on all memberships at the Shift Community Recreation Centre",
      "url": "https://www.coaldale.ca/recreation-centre"
+    },
+    {
+     "claim": "second review",
+     "text": "Coaldale and Lethbridge County (excluding City of Lethbridge residents)",
+     "url": "https://www.coaldale.ca/recreation-centre"
+    },
+    {
+     "claim": "second review",
+     "text": "total annual income (line 236) for all adults listed in the household",
+     "url": "https://www.coaldale.ca/recreation-centre"
+    },
+    {
+     "claim": "second review",
+     "text": "Documentation is required for each person living in the household",
+     "url": "https://www.coaldale.ca/recreation-centre"
+    },
+    {
+     "claim": "second review",
+     "text": "a letter from a person of authority",
+     "url": "https://www.coaldale.ca/recreation-centre"
+    },
+    {
+     "claim": "second review",
+     "text": "Notice of Assessment from the most recent tax year for all adults listed on the application form",
+     "url": "https://www.coaldale.ca/sites/default/files/2026-12/2026-11%20Fee%20Assistance%20Registration%20Form.pdf"
+    },
+    {
+     "claim": "second review",
+     "text": "After one year, your subsidy approval from FCSS will expire, and therefore you must reapply.",
+     "url": "https://www.coaldale.ca/recreation-centre"
+    },
+    {
+     "claim": "second review",
+     "text": "the discount will apply to your membership renewal",
+     "url": "https://www.coaldale.ca/recreation-centre"
     }
    ],
    "route": {
     "short": "Check your household income",
     "unmet": "Your household income (line 236) must be under the Town's limit for your family size."
-   }
+   },
+   "reviewed": "2027-01-02"
   },
   {
    "id": "coaldale-snow-angels",
@@ -248,7 +395,8 @@
      "You live at the property.",
      "A condition or disability stops you clearing snow.",
      "No able-bodied person in your home can help."
-    ]
+    ],
+    "note": ""
    },
    "applyText": "Read about Snow Angels",
    "applyUrl": "https://www.coaldale.ca/snow-angels-program",
@@ -258,15 +406,19 @@
      "lead": "How it works:",
      "items": [
       "Signs are up from November to mid-April.",
-      "Volunteers clear the sidewalk, driveway and path to the front door."
+      "Volunteers shovel accessible parts of the sidewalk and driveway up to the front door.",
+      "They do not shovel grass, backyards or alleyways."
      ]
     },
     "steps": [
      "Call FCSS at 403-795-4627 and ask for the form.",
+     "Fill in and return the form to FCSS.",
      "Once approved, FCSS puts a sign at your home.",
      "Leave a shovel where volunteers can find it."
     ],
-    "documents": [],
+    "documents": [
+     "Signed form, with your consent to share your address"
+    ],
     "tips": [],
     "phone": "403-795-4627"
    },
@@ -275,12 +427,38 @@
      "claim": "read in browser 2027-01-01",
      "text": "If you are needing assistance in shoveling snow then please contact FCSS at 403-795-4627",
      "url": "https://www.coaldale.ca/snow-angels-program"
+    },
+    {
+     "claim": "second review",
+     "text": "all accessible parts of the sidewalk and driveway, up to the front door",
+     "url": "https://www.coaldale.ca/sites/default/files/2024-11/Snow%20Angels%20Information%20for%20Applying%20.pdf"
+    },
+    {
+     "claim": "second review",
+     "text": "Volunteers will NOT shovel areas of grass, backyards, or alleyways.",
+     "url": "https://www.coaldale.ca/sites/default/files/2024-11/Snow%20Angels%20Information%20for%20Applying%20.pdf"
+    },
+    {
+     "claim": "second review",
+     "text": "Complete the application form.",
+     "url": "https://fcss.ca/seniors/"
+    },
+    {
+     "claim": "second review",
+     "text": "Consent to Share Address By signing below, I consent to my physical address being shared",
+     "url": "https://fcss.ca/wp-content/uploads/2026/10/2026-10-Snow-Angels-Registration-Form.pdf"
+    },
+    {
+     "claim": "second review",
+     "text": "Signature: ___________________________________ Date: _______________________ Consent to Share Address",
+     "url": "https://fcss.ca/wp-content/uploads/2026/10/2026-10-Snow-Angels-Registration-Form.pdf"
     }
    ],
    "route": {
     "short": "Check that no one at home can shovel",
     "unmet": "You need a condition or disability that stops you shovelling, and no able-bodied person at home."
-   }
+   },
+   "reviewed": "2027-01-02"
   },
   {
    "id": "kelowna-access-pass",
@@ -293,14 +471,15 @@
    "category": "Recreation",
    "amount": "$136.94 to $175.54 a year, or $81.00 to $106.92 for six months",
    "summary": "A lower-cost recreation pass for people with a permanent physical or cognitive disability.",
-   "note": "The Community Recreation Coordinator must approve you before you buy. The Program pass runs January to December.",
+   "note": "The Community Recreation Coordinator must approve you before you buy. The Program and Combination passes run January to December.",
    "gate": "route",
    "eligibility": {
     "mode": "all",
     "items": [
      "You have a permanent cognitive or physical disability.",
      "You have papers that confirm it is permanent."
-    ]
+    ],
+    "note": ""
    },
    "applyText": "Read about the Access Pass",
    "applyUrl": "https://www.kelowna.ca/parks-recreation/recreation-sport/recreation-programs-registration/adaptive-programs",
@@ -316,7 +495,7 @@
     },
     "steps": [
      "Get a letter from a medical professional or a disability agency, or a government paper.",
-     "Send it in, or take it to Parkinson Recreation Centre.",
+     "Email it to accesstorecreation@kelowna.ca, or take it to Parkinson Recreation Centre.",
      "Wait for approval, then buy the pass."
     ],
     "documents": [
@@ -325,7 +504,7 @@
     "tips": [
      "If your income is low, ask about the Financial Assistance Program too."
     ],
-    "phone": "250-469-8800"
+    "phone": "250-862-0430"
    },
    "quotes": [
     {
@@ -342,7 +521,8 @@
    "route": {
     "short": "Check that your disability is permanent",
     "unmet": "The Access Pass needs papers that confirm a permanent physical or cognitive disability."
-   }
+   },
+   "reviewed": "2027-01-02"
   },
   {
    "id": "ottawa-tax-deferral",
@@ -353,7 +533,7 @@
    "level": "Ottawa",
    "name": "Property Tax Deferral Programs (Ottawa)",
    "category": "Tax",
-   "amount": "Put off all or part of your property tax; it is a loan at 5% interest",
+   "amount": "Put off all or part of your property tax; it is a loan at 5% interest a year",
    "summary": "Ottawa homeowners with a low income and a disability, or who are older, can put off paying property tax.",
    "note": "You pay it back with interest when you sell, move the title or stop meeting the rules. Application and legal fees are added to your tax account.",
    "gate": "route",
@@ -375,7 +555,7 @@
      "lead": "What to know:",
      "items": [
       "You can ask for a full or partial deferral.",
-      "Taxes owing can be at most 20% of the home's assessed value.",
+      "Overdue taxes can be at most 20% of the home's assessed value, and keep the regular 15% a year rate.",
       "There can be no Crown or CRA liens on you or the home.",
       "All owners who are not spouses must meet the rules."
      ]
@@ -388,7 +568,8 @@
     "documents": [
      "Notice of Assessment for last year",
      "Government ID that shows your age, for new applicants",
-     "T4A or T5007 slip, if you get disability benefits"
+     "T4A or T5007 slip, if you get disability benefits",
+     "T4AP slip or Old Age Security Allowance statement, if you apply at 55 to 64"
     ],
     "tips": [
      "Ottawa also lets the same groups put off water bills."
@@ -410,7 +591,8 @@
    "route": {
     "short": "Check income, home value and ownership",
     "unmet": "For 2026: household income of $59,397.64 or less, and a home assessed at $498,000 or less."
-   }
+   },
+   "reviewed": "2027-01-02"
   },
   {
    "id": "london-income-transit-pass",
@@ -421,7 +603,7 @@
    "level": "London",
    "name": "Income Related Transit Pass (London)",
    "category": "Transit",
-   "amount": "$72 a month instead of $112",
+   "amount": "$72 a month for a bus pass",
    "summary": "A cheaper monthly bus pass for London adults with a low income.",
    "note": "You cannot reload this pass online. Reload it at a London Transit or City location.",
    "gate": "route",
@@ -469,7 +651,8 @@
    "route": {
     "short": "Check your household income",
     "unmet": "Your income must be under the Low Income Cut-Off after tax for your household size."
-   }
+   },
+   "reviewed": "2027-01-02"
   },
   {
    "id": "london-play-your-way",
@@ -614,7 +797,8 @@
     "items": [
      "You need support to take part in a program.",
      "You complete an assessment with the City's inclusion staff."
-    ]
+    ],
+    "note": ""
    },
    "applyText": "Read about inclusion support",
    "applyUrl": "https://www.vaughan.ca/residential/recreation-programs-and-fitness/inclusive-recreation",
@@ -624,11 +808,12 @@
      "lead": "The City also offers:",
      "items": [
       "Programs made for people with disabilities, for different ages.",
-      "Free loans of accessibility devices, first come first served."
+      "Free loans of accessibility devices, first come first served.",
+      "A trained one-to-one counsellor can be arranged, but you pay for that person."
      ]
     },
     "steps": [
-     "Email inclusion@vaughan.ca or call 905-832-2281, ext. 7408.",
+     "Email inclusion@vaughan.ca, or call 905-832-2377, ext. 7405.",
      "Ask for a Support Person Access assessment.",
      "Send your supporting papers."
     ],
@@ -636,7 +821,7 @@
      "Papers that support your need for a support person"
     ],
     "tips": [],
-    "phone": "905-832-2281"
+    "phone": "905-832-2377"
    },
    "quotes": [
     {
@@ -648,7 +833,8 @@
    "route": {
     "short": "Ask for the City's assessment",
     "unmet": "The City decides after an assessment and supporting papers."
-   }
+   },
+   "reviewed": "2027-01-02"
   },
   {
    "id": "hvgb-low-income-tax-relief",
@@ -659,36 +845,35 @@
    "level": "Happy Valley-Goose Bay",
    "name": "Property Tax Low Income Relief (Happy Valley-Goose Bay)",
    "category": "Tax",
-   "amount": "25% to 100% off your property tax, based on income",
+   "amount": "25% to 100% off your property tax balance, based on income",
    "summary": "The Town lowers property tax for homeowners with a low household income.",
-   "note": "These limits are from the 2026 form. Ask the Town for the 2027 form.",
+   "note": "The Town announced a 15% increase in income limits for 2027. Ask Town Hall for the current limits.",
    "gate": "route",
    "eligibility": {
     "mode": "all",
     "items": [
-     "You own a home in Happy Valley-Goose Bay.",
-     "Your gross household income is in the Town's range."
+     "You own your main home in Happy Valley-Goose Bay.",
+     "Your gross household income is in the Town’s range, excluding federal family allowances."
     ],
     "note": "2026 form: 100% off up to $26,322, 75% up to $33,761, 50% up to $41,200, and 25% up to $48,639."
    },
-   "applyText": "Get the 2026 form",
+   "applyText": "See the old 2026 form",
    "applyUrl": "https://townhvgb.com/wp-content/uploads/2026/03/property_tax_exemption_application_2026.pdf",
    "source": "https://townhvgb.com/residents/property-tax-assessment/property-tax/",
    "detail": {
     "aboutList": {
      "lead": "What to know:",
      "items": [
-      "The form counts the income of everyone who lives in the home.",
+      "Count income from everyone who lives in the home.",
       "Early payment discounts may also apply."
      ]
     },
     "steps": [
-     "Call Town Hall at 709-896-3321 and ask for the current form.",
-     "Add a Notice of Assessment for each person with income.",
+     "Each year, call Town Hall at 709-896-3321 for the current form and the tax year to use.",
      "Return it to Town Hall, 212 Hamilton River Road."
     ],
     "documents": [
-     "Canada Revenue Agency Notice of Assessment for everyone in the home"
+     "CRA Notice of Assessment for everyone in the home with income (the 2026 form asked for 2024)"
     ],
     "tips": [],
     "phone": "709-896-3321"
@@ -698,12 +883,38 @@
      "claim": "read in browser 2027-01-01",
      "text": "determined on a sliding scale in relation to your total household income",
      "url": "https://townhvgb.com/residents/property-tax-assessment/property-tax/"
+    },
+    {
+     "claim": "second review",
+     "text": "increasing the income thresholds for our Low-Income Property Tax Relief Program by 15%.",
+     "url": "https://files.constantcontact.com/8860987d701/c5151538-1acd-477c-ac33-20ed9ab0ff4d.pdf?rdr=true"
+    },
+    {
+     "claim": "second review",
+     "text": "principal residence only, based on all household annual income from all sources, except Federal Government Family Allowances",
+     "url": "https://townhvgb.com/wp-content/uploads/2023/10/Property-Tax-Residential-And-Business-And-Business-Tax-Exemption-Info.pdf"
+    },
+    {
+     "claim": "second review",
+     "text": "Exemption to be applied for annually.",
+     "url": "https://townhvgb.com/wp-content/uploads/2023/10/Property-Tax-Residential-And-Business-And-Business-Tax-Exemption-Info.pdf"
+    },
+    {
+     "claim": "second review",
+     "text": "Property Tax balance on the account at the time of application for exemption and not the annual billing.",
+     "url": "https://townhvgb.com/wp-content/uploads/2023/10/Property-Tax-Residential-And-Business-And-Business-Tax-Exemption-Info.pdf"
+    },
+    {
+     "claim": "second review",
+     "text": "Notice of Assessment for 2024-attach",
+     "url": "https://townhvgb.com/wp-content/uploads/2026/03/property_tax_exemption_application_2026.pdf"
     }
    ],
    "route": {
     "short": "Check your household income",
     "unmet": "The 2026 form covers gross household income up to $48,639."
-   }
+   },
+   "reviewed": "2027-01-02"
   },
   {
    "id": "labrador-city-tax-rebate",
@@ -714,7 +925,7 @@
    "level": "Labrador City",
    "name": "Residential Property Tax Rebate (Labrador City)",
    "category": "Tax",
-   "amount": "50% or 90% back on your property tax, based on income",
+   "amount": "50% or 90% back on property tax you have paid in full",
    "summary": "Labrador City gives part of your property tax back if your income is low.",
    "note": "The Town's posted income limits are from 2024. Call the Tax Department for this year's limits.",
    "gate": "route",
@@ -722,7 +933,8 @@
     "mode": "all",
     "items": [
      "You live in Labrador City for at least six months and a day in the year.",
-     "Your income is under the Town's limit."
+     "The income test uses gross income from all sources for the owners and their spouses.",
+     "Do not count a dependent child’s income unless they are on the deed as an owner."
     ],
     "note": "2024 paper: 90% back up to $36,394, or 50% up to $42,257, plus $7,236 for each dependant."
    },
@@ -734,16 +946,16 @@
      "lead": "What to know:",
      "items": [
       "It is for your main home.",
-      "You swear an affidavit in front of a witness."
+      "If you are a little over the income limit, you may still get part of the 50% rebate."
      ]
     },
     "steps": [
-     "Call 709-944-2368 or email taxation1@labradorcity.ca for this year's limits.",
-     "Fill out the affidavit.",
-     "Send it with last year's Notice of Assessment."
+     "Call 709-944-2368 or email taxation1@labradorcity.ca for this year’s limits.",
+     "The principal owner sends the written application to the Director of Finance & Administration."
     ],
     "documents": [
-     "Notice of Assessment for the year before"
+     "Affidavit, signed in front of a witness",
+     "Notices of Assessment for the year before the rebate year"
     ],
     "tips": [],
     "phone": "709-944-2368"
@@ -753,17 +965,67 @@
      "claim": "read in browser 2027-01-01",
      "text": "Property Tax Rebates Thresholds Affadavit",
      "url": "https://labradorwest.com/labrador-city/residents/taxes/"
+    },
+    {
+     "claim": "second review",
+     "text": "provided that taxes have been paid in full",
+     "url": "https://labradorwest.com/labrador-city/wp-content/uploads/sites/2/2024/09/Residential-Property-Tax-Rebate.pdf"
+    },
+    {
+     "claim": "second review",
+     "text": "total gross income from all sources received by the",
+     "url": "https://labradorwest.com/labrador-city/wp-content/uploads/sites/2/2024/09/Residential-Property-Tax-Rebate.pdf"
+    },
+    {
+     "claim": "second review",
+     "text": "and his/her spouse as described by the Income Tax Act of Canada",
+     "url": "https://labradorwest.com/labrador-city/wp-content/uploads/sites/2/2024/09/Residential-Property-Tax-Rebate.pdf"
+    },
+    {
+     "claim": "second review",
+     "text": "dependent children living at the residence are not included under this policy unless they are named as owners",
+     "url": "https://labradorwest.com/labrador-city/wp-content/uploads/sites/2/2024/09/Residential-Property-Tax-Rebate.pdf"
+    },
+    {
+     "claim": "second review",
+     "text": "the rebate will be approved at 50% less the amount of the variance.",
+     "url": "https://labradorwest.com/labrador-city/wp-content/uploads/sites/2/2024/09/Residential-Property-Tax-Rebate.pdf"
+    },
+    {
+     "claim": "second review",
+     "text": "by the principal property owner",
+     "url": "https://labradorwest.com/labrador-city/wp-content/uploads/sites/2/2024/09/Residential-Property-Tax-Rebate.pdf"
+    },
+    {
+     "claim": "second review",
+     "text": "Director of Finance & Administration",
+     "url": "https://labradorwest.com/labrador-city/wp-content/uploads/sites/2/2024/09/Residential-Property-Tax-Rebate.pdf"
+    },
+    {
+     "claim": "second review",
+     "text": "a signed affidavit attesting to the information supplied.",
+     "url": "https://labradorwest.com/labrador-city/wp-content/uploads/sites/2/2024/09/Residential-Property-Tax-Rebate.pdf"
+    },
+    {
+     "claim": "second review",
+     "text": "all appropriate Income Tax Assessments for year (Assessment for year preceding year of rebate)",
+     "url": "https://labradorwest.com/labrador-city/wp-content/uploads/sites/2/2024/09/Property-Tax-Rebates-Thresholds-Affadavit.pdf"
     }
    ],
    "route": {
     "short": "Check your income with the Town",
     "unmet": "The Town sets the income limits, and its posted ones are from 2024."
-   }
+   },
+   "reviewed": "2027-01-02"
   },
   {
    "id": "baie-comeau-transport-adapte",
    "cities": [
-    "Baie-Comeau"
+    "Baie-Comeau",
+    "Pointe-Lebel",
+    "Pointe-aux-Outardes",
+    "Chute-aux-Outardes",
+    "Ragueneau"
    ],
    "province": "QC",
    "level": "Baie-Comeau",
@@ -771,12 +1033,12 @@
    "category": "Transit",
    "amount": "Transport adapté ; les tarifs sont dans le dépliant de la Ville",
    "summary": "Baie-Comeau offre un transport adapté aux personnes handicapées dont l’incapacité compromet grandement la mobilité.",
-   "note": "Un comité traite les demandes complètes dans les 45 jours suivant leur réception.",
+   "note": "Confirmez avec le service que les règles de réservation du dépliant 2026 s’appliquent toujours.",
    "gate": "transitBarrier",
    "eligibility": {
     "mode": "all",
     "items": [
-     "Vous êtes une personne handicapée.",
+     "Vous avez une incapacité durable.",
      "Votre incapacité compromet grandement votre mobilité."
     ],
     "note": "Un comité décide selon la politique d’admissibilité au transport adapté."
@@ -788,32 +1050,100 @@
     "aboutList": {
      "lead": "Ce qu’il faut savoir :",
      "items": [
-      "Il dessert aussi Pointe-Lebel, Pointe-aux-Outardes, Chute-aux-Outardes et Ragueneau.",
-      "Depuis le 2 janvier 2027, il y a aussi du service le soir en semaine.",
+      "En semaine, le service va de 7 h 30 à 17 h 30 et de 18 h 30 à 21 h.",
       "Le samedi, le service va de 9 h à 17 h."
      ]
     },
     "steps": [
-     "Remplissez le formulaire de transport adapté.",
-     "Envoyez-le à transport@ville.baie-comeau.qc.ca.",
+     "Remplissez la partie 1 du formulaire.",
+     "Faites remplir la partie 2 par un professionnel de la santé ou du réseau scolaire qui a accès au diagnostic.",
+     "Envoyez le dossier à transport@ville.baie-comeau.qc.ca.",
      "Attendez la décision du comité."
     ],
     "documents": [
-     "Formulaire de demande de transport adapté"
+     "Joignez une photo récente au formulaire rempli",
+     "Joignez une preuve d’âge si le formulaire l’exige pour l’accompagnement, la gratuité ou un tarif réduit"
     ],
     "tips": [
-     "Le dépliant explique les réservations, les annulations et les accompagnateurs."
+     "Réservez au moins 24 heures à l’avance et annulez dès que possible, sinon le trajet reste payable.",
+     "Faites autoriser votre accompagnateur à l’admission et signalez sa présence à la réservation."
     ],
-    "phone": "418-589-1516"
+    "phone": "418-589-1516 pour les renseignements, 418-589-8397 pour réserver"
    },
    "quotes": [
     {
      "claim": "read in browser 2027-01-01",
      "text": "Transport adapté ; 45 jours ; 2 janvier 2027",
      "url": "https://www.ville.baie-comeau.qc.ca/services/services-essentiels/transport/"
+    },
+    {
+     "claim": "second review",
+     "text": "Baie-Comeau, Pointe-Lebel, Pointe-aux-Outardes, Chute-aux-Outardes et Ragueneau",
+     "url": "https://www.ville.baie-comeau.qc.ca/services/services-essentiels/transport/"
+    },
+    {
+     "claim": "second review",
+     "text": "7 h 30 à 17 h 30 et 18 h 30 à 21 h",
+     "url": "https://www.ville.baie-comeau.qc.ca/services/services-essentiels/transport/"
+    },
+    {
+     "claim": "second review",
+     "text": "si cette dernière est jugée complète.",
+     "url": "https://www.ville.baie-comeau.qc.ca/services/services-essentiels/transport/"
+    },
+    {
+     "claim": "second review",
+     "text": "toute limitation temporaire",
+     "url": "https://www.ville.baie-comeau.qc.ca/wp-content/uploads/2025/12/V-2851-FORMULAIRE-TRANSPORT-QUEBEC-Francais-2022-08-02.pdf"
+    },
+    {
+     "claim": "second review",
+     "text": "un professionnel du réseau de la santé ou du réseau scolaire qui a accès au diagnostic du demandeur.",
+     "url": "https://www.ville.baie-comeau.qc.ca/wp-content/uploads/2025/12/V-2851-FORMULAIRE-TRANSPORT-QUEBEC-Francais-2022-08-02.pdf"
+    },
+    {
+     "claim": "second review",
+     "text": "avec une photo récente",
+     "url": "https://www.ville.baie-comeau.qc.ca/wp-content/uploads/2025/12/V-2851-FORMULAIRE-TRANSPORT-QUEBEC-Francais-2022-08-02.pdf"
+    },
+    {
+     "claim": "second review",
+     "text": "Une preuve d’âge est exigée pour l’attribution de l’accompagnement pour responsabilités parentales",
+     "url": "https://www.ville.baie-comeau.qc.ca/wp-content/uploads/2025/12/V-2851-FORMULAIRE-TRANSPORT-QUEBEC-Francais-2022-08-02.pdf"
+    },
+    {
+     "claim": "second review",
+     "text": "la gratuité pour les enfants en bas âge et l’octroi de tarifs réduits",
+     "url": "https://www.ville.baie-comeau.qc.ca/wp-content/uploads/2025/12/V-2851-FORMULAIRE-TRANSPORT-QUEBEC-Francais-2022-08-02.pdf"
+    },
+    {
+     "claim": "second review",
+     "text": "au plus tard 24 heures avant un déplacement.",
+     "url": "https://www.ville.baie-comeau.qc.ca/wp-content/uploads/2025/12/V4_10064-i11-Depliant-transport-adapte.pdf"
+    },
+    {
+     "claim": "second review",
+     "text": "en communiquant au 418 589-8397",
+     "url": "https://www.ville.baie-comeau.qc.ca/wp-content/uploads/2025/12/V4_10064-i11-Depliant-transport-adapte.pdf"
+    },
+    {
+     "claim": "second review",
+     "text": "Un usager qui omet d’annuler son déplacement sera malgré tout tenu d’en acquitter les frais.",
+     "url": "https://www.ville.baie-comeau.qc.ca/wp-content/uploads/2025/12/V4_10064-i11-Depliant-transport-adapte.pdf"
+    },
+    {
+     "claim": "second review",
+     "text": "doit au préalable en être autorisé",
+     "url": "https://www.ville.baie-comeau.qc.ca/wp-content/uploads/2025/12/V4_10064-i11-Depliant-transport-adapte.pdf"
+    },
+    {
+     "claim": "second review",
+     "text": "l’usager doit mentionner s’il y a accompagnement ou non.",
+     "url": "https://www.ville.baie-comeau.qc.ca/wp-content/uploads/2025/12/V4_10064-i11-Depliant-transport-adapte.pdf"
     }
    ],
-   "lang": "fr"
+   "lang": "fr",
+   "reviewed": "2027-01-02"
   },
   {
    "id": "laval-tarification-loisir",
@@ -826,7 +1156,7 @@
    "category": "Recreation",
    "amount": "50 % de réduction sur les frais d’inscription, à chaque session",
    "summary": "Laval réduit de moitié les frais de loisir et de camp de jour des personnes et des familles à faible revenu.",
-   "note": "Faites la demande au moins 10 jours avant les inscriptions. Le rabais ne vaut pas pour l’été et s’arrête si le budget est épuisé.",
+   "note": "Faites la demande au moins 10 jours avant les inscriptions. Le rabais s’arrête si le budget est épuisé, et il exclut les activités de la session d’été.",
    "gate": "route",
    "eligibility": {
     "mode": "all",
@@ -844,7 +1174,7 @@
      "lead": "Activités admissibles :",
      "items": [
       "Les loisirs de la programmation régulière des organismes participants.",
-      "Les camps de jour de ces organismes, avec le service de garde.",
+      "Les camps de jour de ces organismes, même l’été, avec le service de garde.",
       "Les seuils sont plus élevés avec des enfants.",
       "L’aide sociale répond d’office au critère de revenu."
      ]
@@ -885,7 +1215,8 @@
    "route": {
     "short": "Vérifiez votre revenu familial",
     "unmet": "Le revenu familial avant impôt doit être inférieur au seuil du revenu viable."
-   }
+   },
+   "reviewed": "2027-01-02"
   },
   {
    "id": "laval-subvention-65",
@@ -1070,15 +1401,17 @@
    "category": "Recreation",
    "amount": "Accompagnement gratuit ; les frais d’activité restent à payer",
    "summary": "Un accompagnateur aide les résidents d’Anjou ayant une limitation fonctionnelle à participer aux activités de l’arrondissement.",
-   "note": "Pour la relâche (1er au 5 mars 2027), faites la demande du 14 janvier au 15 février 2027. Les places sont limitées.",
+   "note": "Les places sont limitées pour la relâche du 1er au 5 mars 2027. Par prudence, faites la demande du 14 janvier au 14 février. Les pages diffèrent sur l’envoi et l’échéance : confirmez avec Anjou.",
    "gate": "route",
    "eligibility": {
     "mode": "all",
     "items": [
      "Vous habitez dans l’arrondissement d’Anjou.",
-     "Vous avez une limitation fonctionnelle ou des besoins particuliers."
+     "Vous avez une limitation fonctionnelle ou des besoins particuliers.",
+     "Pour la relâche, l’enfant doit avoir de 5 à 12 ans selon l’âge scolaire.",
+     "L’enfant doit pouvoir participer aux activités régulières du camp."
     ],
-    "note": "Pour les camps de jour, l’enfant doit avoir de 5 à 14 ans au 30 septembre."
+    "note": "Pour le camp d’été, l’enfant doit avoir de 5 à 14 ans au 30 septembre."
    },
    "applyText": "Voir comment faire une demande",
    "applyUrl": "https://montreal.ca/articles/integration-en-loisirs-de-personnes-ayant-des-besoins-particuliers-44689",
@@ -1093,10 +1426,12 @@
     },
     "steps": [
      "Pour un camp, remplissez le formulaire d’évaluation sur la page de la Ville.",
-     "Pour une autre activité, écrivez à l’adresse indiquée sur la page.",
-     "Payez les frais d’inscription réguliers."
+     "Inscrivez l’enfant au camp et payez les frais avant l’examen officiel de la demande.",
+     "Pour une autre activité, écrivez à l’adresse indiquée sur la page."
     ],
-    "documents": [],
+    "documents": [
+     "Présentez la carte de citoyen pour le camp de la relâche"
+    ],
     "tips": [],
     "phone": "514-493-8241"
    },
@@ -1105,13 +1440,64 @@
      "claim": "read in browser 2027-01-01",
      "text": "peut bénéficier d'un service d'accompagnement gratuit afin de participer aux activités de l'arrondissement",
      "url": "https://montreal.ca/articles/integration-en-loisirs-de-personnes-ayant-des-besoins-particuliers-44689"
+    },
+    {
+     "claim": "second review",
+     "text": "être âgé entre 5 et 14 ans au 30 septembre",
+     "url": "https://montreal.ca/articles/integration-en-loisirs-de-personnes-ayant-des-besoins-particuliers-44689"
+    },
+    {
+     "claim": "second review",
+     "text": "être capable de s'intégrer aux activités régulières du camp de jour",
+     "url": "https://montreal.ca/articles/integration-en-loisirs-de-personnes-ayant-des-besoins-particuliers-44689"
+    },
+    {
+     "claim": "second review",
+     "text": "Le parent doit compléter l'inscription et le paiement des frais réguliers des activités avant l'analyse officielle de la demande",
+     "url": "https://montreal.ca/articles/integration-en-loisirs-de-personnes-ayant-des-besoins-particuliers-44689"
+    },
+    {
+     "claim": "second review",
+     "text": "à compter du 14 janvier 2027. La date limite est le 15 février 2027.",
+     "url": "https://montreal.ca/articles/integration-en-loisirs-de-personnes-ayant-des-besoins-particuliers-44689"
+    },
+    {
+     "claim": "second review",
+     "text": "Remplissez le formulaire d'évaluation",
+     "url": "https://montreal.ca/articles/integration-en-loisirs-de-personnes-ayant-des-besoins-particuliers-44689"
+    },
+    {
+     "claim": "second review",
+     "text": "avant le 10 juin 2026",
+     "url": "https://montreal.ca/articles/integration-en-loisirs-de-personnes-ayant-des-besoins-particuliers-44689"
+    },
+    {
+     "claim": "second review",
+     "text": "avant la fin du mois d’avril",
+     "url": "https://montreal.ca/articles/integration-en-loisirs-de-personnes-ayant-des-besoins-particuliers-44689"
+    },
+    {
+     "claim": "second review",
+     "text": "5 à 12 (selon l'âge scolaire)",
+     "url": "https://montreal.ca/articles/camp-de-jour-de-la-semaine-de-relache-anjou-6415"
+    },
+    {
+     "claim": "second review",
+     "text": "Carte de citoyen obligatoire.",
+     "url": "https://montreal.ca/articles/camp-de-jour-de-la-semaine-de-relache-anjou-6415"
+    },
+    {
+     "claim": "second review",
+     "text": "doit être envoyée au [email protected] avant le 15 février 2027.",
+     "url": "https://montreal.ca/articles/camp-de-jour-de-la-semaine-de-relache-anjou-6415"
     }
    ],
    "lang": "fr",
    "route": {
     "short": "Vérifiez que vous habitez à Anjou",
     "unmet": "Ce service est réservé aux résidents de l’arrondissement d’Anjou."
-   }
+   },
+   "reviewed": "2027-01-02"
   }
  ],
  "blocked": [],
